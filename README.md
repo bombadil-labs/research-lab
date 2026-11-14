@@ -6,9 +6,18 @@ Read-only research archive and working notebook for investigating standalone rig
 
 This is the **independent GitHub research repository** at [`bombadil-labs/ym-frontier-lab`](https://github.com/bombadil-labs/ym-frontier-lab), not a fork or checkout of the upstream construction. It preserves dated source-based research notes, executable finite diagnostics, negative results, and claim statuses from the conversation. The original local bootstrap commit (`a633360`) is preserved in a separate Git bundle; the GitHub import commit (`6f86213`) preserves the same tracked snapshot on top of the repository's preexisting initial README commit.
 
+## Live lab dashboard and current research
+
+- **[Open the protected live dashboard](https://ym-frontier-dashboard.vercel.app)** — one-screen proof status, two active project tracks, latest evidence and independent review.
+- [P1 — normalized connected response](lab/projects/selected-response/PROJECT.md), [P2 — Branches and fixed-tag Lean](lab/projects/branches-formalization/PROJECT.md).
+- [New bounded task registry](lab/projects/LIVE_TASKS.json); [dashboard refresh and handoff protocol](dashboard/README.md).
+- [Final completed prior sprint](https://github.com/bombadil-labs/ym-frontier-lab/blob/387d3ec1bb0514f02c11d66cea123ba06185e95f/lab/iterations/2026-11-14T1530Z-S/SYNTHESIS.md) remains archived. Its older recurring tasks were disabled; the registry at lab/TASKS.json is historical.
+
+The dashboard's GitHub Action writes **only** generated `dashboard/data.json` to main; research evidence stays on branches until reviewed. The site is protected by Vercel SSO, and timestamps expose staleness when refreshes are delayed.
+
 ## Scheduled research lab (November 14, 2026)
 
-Five independent, **bounded** scheduled tasks now conduct Yang–Mills-first research: joint-loop response (A), signed exact-cover normalization (B), physical reverse transport (C), adversarial review (D), and synthesis/steering (S). They write only to their own non-main branches and are configured for 12 six-hour cycles. They are not guaranteed parallel compute subagents; task model/effort is UI-controlled. No PRs or merges are automated.
+The initial five independent, **bounded** scheduled tasks conducted Yang–Mills-first research: joint-loop response (A), signed exact-cover normalization (B), physical reverse transport (C), adversarial review (D), and synthesis/steering (S). They wrote to non-main branches and were subsequently stopped by the synthesis coordinator; the 12-cycle proposal was superseded by the actual finite sprint. A new separate two-project sprint is recorded above. They are not guaranteed parallel compute subagents; task model/effort is UI-controlled. No PRs or merges are automated.
 
 - [Research operating protocol](lab/RESEARCH_LAB.md)
 - [Initial falsifiable queue](lab/QUEUE.md)

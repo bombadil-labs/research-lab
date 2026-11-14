@@ -1,0 +1,92 @@
+{
+  "run": "C3-2026-11-14T122842Z",
+  "lane": "C",
+  "status": "COMPLETE",
+  "verdict": "NARROW",
+  "route_decision": "STOP score-to-mixing route absent new noncircular selected-law connected response producer",
+  "queue": {
+    "branch": "research/synthesis",
+    "path": "lab/QUEUE.md",
+    "blob": "1bc2d0916a520bee816c2a3e5b518f80078f79a3",
+    "sprint": "lab/SPRINT_2026-11-14.md",
+    "source": "S2 active 2026-11-14 11:37 UTC"
+  },
+  "source": {
+    "upstream": "yang-mills-group/OpenAI-YM-20261028",
+    "pin": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+    "main_compare": "identical, 0 ahead / 0 behind",
+    "files": {
+      "YM/RG/Patch.lean": "1ba0ee683120d9355e9501b8139a31e8b8b752b8",
+      "YM/RG/Block.lean": "b5b53828c5fb3fe94e1a69a4b0a24625371290ad",
+      "YM/RG/History.lean": "33365810cb4e12dac569e2e3b8d5436268614c0f",
+      "YM/Gauge/MatrixGroup.lean": "9db6c958d7502f354bb0562cec862ac6b7fd2364",
+      "YM/Extra/MULTISOURCE_TRAJECTORIES/Signals.lean": "b74a5ab3dca8d4d3d81fad80bff1e3c3c04f4bf2",
+      "YM/Extra/MULTISOURCE_TRAJECTORIES/Block.lean": "7d84df86a4ee16bcd40762e36734fae64515b0a2",
+      "YM/Extra/MULTISOURCE_TRAJECTORIES/KernelReads.lean": "68ea1ca4b257dbb73ca53a754a759c2e1e52edf8",
+      "YM/Extra/MULTISOURCE_TRAJECTORIES/Service.lean": "1f68214a97e7138ab9b89f0ffeb0235819e397b7",
+      "YM/Next/UV_STRESS/Influence.lean": "3e3c59609751583eba977e38d2c92abe49896387",
+      "YM/Next/UV_STRESS/Insides.lean": "09262e4f30631cbd4815295f7a2212fcea20a4ff",
+      "YM/EveryPhase/Decay.lean": "777e82419b45d309700109dce01bc3cb790d29c8",
+      "YM/EveryPhase/Vacuum.lean": "389ffb8306de90675b05ce0632d27e8917722779"
+    },
+    "research": {
+      "repo": "rohanarun/yang-mills-mass-gap-auto-research",
+      "pin": "ff784a0ae4a886580dfb8e0c7aa4e9dac6ce94f6",
+      "main_compare": "identical",
+      "read": [
+        "auto-research/tracks/T03-infrared-estimates.md",
+        "auto-research/tracks/T04-limits-and-scales.md",
+        "auto-research/general/2026-11-11-T03-gauge-orbit-response/README.md",
+        "auto-research/general/2026-11-11-T03-spin-j-prediction-mean/README.md",
+        "auto-research/general/2026-11-11-T03-loop-noise-transfer/README.md"
+      ],
+      "open_prs": [
+        10,
+        11,
+        12,
+        13
+      ]
+    }
+  },
+  "question": "Does actual StepData + Patch.Branches suffice for fixed-tag gauge covariance of a physical four-link score, and is there a noncircular source-produced bound on both selected-law score-connected terms at nonzero physical separation?",
+  "exact_claim": "For all finite N,p, 0<=j<N and supplied H.Selected/Branches, a fixed fine gauge h and coarse restriction g, each fixed tag t satisfies likelihood(h.U,t)=likelihood(U,t), prediction(h.U,t)=g.prediction(U,t), noise(beta,prediction(h.U,t),g.V)=noise(beta,prediction(U,t),V); the selected normalized augmented reverse posterior is gauge-equivariant with unchanged tag labels. Written proof uses conjugation-invariant Patch.usesMin/eligible, uniqueness of anchored frame when chosen, minimizing predictor uniqueness only when used, endpoint cancellation of connectors, and price_conj. NOT Lean checked.",
+  "evidence": {
+    "classes": [
+      "source-matched written gauge lemma",
+      "existing source-proved branch hypotheses and marginal gauge theorem",
+      "exact Q8 toy arithmetic",
+      "unproved physical connected-response hypothesis"
+    ],
+    "python3": {
+      "path": "lab/iterations/2026-11-14T122842Z-C/check_tag_covariance.py",
+      "output": "lab/iterations/2026-11-14T122842Z-C/check_tag_covariance_result.json",
+      "cases": 288,
+      "status": "PASS",
+      "source_scope": "Q8 two-site two-route surrogate, NOT actual source Patch/Selected",
+      "script_sha256": "73c545198bab959eed3035a61870197a303464f00322dda8dbd98d83600a566b",
+      "result_sha256": "e026aeb64ac89119b6223b0a4fdab256b0eb0f8082f19995029f2a22bafe17de",
+      "script_git_blob": "d0f6806d32985dd685791da15c6bd1d16fec7019",
+      "result_git_blob": "2f81f2402a00b2ffc624e00e658c965fa17cf3b5",
+      "commands_executed": [
+        "python3 -m py_compile check_tag_covariance.py (exit 0)",
+        "python3 check_tag_covariance.py > check_tag_covariance_result.json (exit 0)",
+        "git hash-object check_tag_covariance.py; git hash-object check_tag_covariance_result.json (passed)",
+        "sha256sum on script and JSON (passed)",
+        "command -v lean; command -v lake (both unavailable)"
+      ]
+    }
+  },
+  "missing_source_producer": "No established bound for Cov_Pi(C_(j+1),S_cycle) AND Cum3_Pi(f_i,f_k,S_cycle) at full physical read separation under normalized generated selected measure. Source Service.Layers.holds requires unproved Expenses; Offers speculative; KernelReads.Probability empty; forward support not mixing. No stage-summable physical rate, interacting terminal covariance, all increments or T04 heat/spectral bridge.",
+  "limitations": [
+    "Requires supplied H.Selected and stage Branches, not independently constructed history",
+    "Tagwise lemma not formally replayed Lean",
+    "Toy finite Q8 not continuous SU2 kernel nor selected law",
+    "Only inspected named source declarations; absence is not repository-wide impossibility theorem",
+    "No actual source-derived physical clustering, continuum limit or mass gap"
+  ],
+  "stop_rule_met": true,
+  "physical_progress": "symmetry proof premise repaired, no dynamical spatial estimate",
+  "next_gate": "Coordinator close score-to-mixing route. Consider one narrowly scoped Lean proof of fixed-tag covariance only after novelty review or retarget C to a distinct actual physical T04 bridge; no repeated conditional score premise.",
+  "pr_recommendation": "NO/HOLD",
+  "writes_only_to": "research/physical-transport"
+}

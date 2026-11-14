@@ -18,6 +18,11 @@ function readBranch(branch,path){
  catch(e){if((e.stderr||"").toString().includes("does not exist"))return null; console.error("Missing/invalid branch handoff",branch,path);return null}
 }
 const changes=[];
+let review=null;
+try {
+  review=JSON.parse(execFileSync("git",["show","refs/remotes/origin/research/new-project-review:lab/reviews/LATEST.json"],{encoding:"utf8",timeout:15000,maxBuffer:1000000}));
+  if(review.schema!=="ym-project-review-v1") throw Error("Reviewer handoff schema mismatch");
+} catch(e) {console.warn("Reviewer handoff unavailable; mark unreviewed:",String(e.message).slice(0,100));review=null}
 const projects=(portfolio.projects||[]).map(p=>{
  let latest=null;
  const raw=readBranch(p.branch,"lab/projects/"+p.id+"/LATEST.json");
@@ -38,7 +43,14 @@ const projects=(portfolio.projects||[]).map(p=>{
   if(latest.updated_at && Number.isNaN(Date.parse(latest.updated_at)))throw Error("Bad handoff date for "+p.id);
   changes.push({id:p.id,updated_at:latest.updated_at});
  }
- return {...p,latest};
+ const a=review?.assessments?.[p.id];
+ let independent_review=null;
+ if(a){
+  const status=str(a.status,50).toLowerCase();
+  if(!["pending","approve-with-scope","narrow","fail","blocked","not-reviewed"].includes(status))throw Error("Invalid review status for "+p.id);
+  independent_review={status,updated_at:str(a.updated_at||review.updated_at,60),verdict:str(a.verdict,180),summary:str(a.summary,1000),target_commit:str(a.target_commit,50),url:validLink(a.url)};
+ }
+ return {...p,latest,independent_review};
 });
 const latestProjectFindings=projects.flatMap(p=>(p.latest?.findings||[]).map(f=>({
  id:p.id+":"+f.title,type:f.type||"written",title:f.title,label:f.label||(p.code+" · "+(p.latest?.evidence||"Research update")),
@@ -46,7 +58,7 @@ const latestProjectFindings=projects.flatMap(p=>(p.latest?.findings||[]).map(f=>
 })));
 const data={...portfolio,projects,
  recent_findings:[...latestProjectFindings,...(portfolio.historical_findings||[])].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))),
- evidence_updated_at:[portfolio.updated_at,...changes.map(c=>c.updated_at)].filter(Boolean).sort().at(-1),
+ evidence_updated_at:[portfolio.updated_at,...changes.map(c=>c.updated_at),review?.updated_at].filter(Boolean).sort().at(-1),
  pipeline:{kind:"git-branch-handoffs",mode:"GitHub Actions refresh on branch push, with periodic fallback",source:"lab/projects/PORTFOLIO.json + each project's LATEST.json"}};
 if(JSON.stringify(data)===JSON.stringify(parsedOld)){console.log("Dashboard unchanged; no data commit needed.");process.exit(0)}
 writeFileSync(target,JSON.stringify(data,null,2)+"\n");

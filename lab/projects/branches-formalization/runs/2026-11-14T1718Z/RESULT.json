@@ -1,0 +1,103 @@
+{
+  "schema": "ym-p2-unit-result-v1",
+  "project_id": "branches-formalization",
+  "unit_id": "2026-11-14T1718Z-sharp-SU2-predictor",
+  "utc_started": "2026-11-14T17:15:00Z",
+  "status": "NARROW",
+  "peer_review": "UNREVIEWED",
+  "lean_status": "UNCOMPILED",
+  "source_repository": "yang-mills-group/OpenAI-YM-20261028",
+  "source_pin": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+  "upstream_current_main_equals_pin": true,
+  "evidence_types": [
+    "existing source Lean theorems (not replayed)",
+    "source-aligned written SU2 deduction",
+    "source-compatible exact finite countermodel",
+    "exact finite diagnostic"
+  ],
+  "predeclared_claim": {
+    "scope": "G=Next.Foundations.SUtwo, all admissible RG.Patch, all RG.KernelChoices C with 0<C.predictor_cut<=1 and all P.Connector G Y, on P.usesBest C Y",
+    "claim": "exists unique u globally minimizing source P.bondCost Y u",
+    "sharpness": "for each C with predictor_cut>1 choose P=(L=3,J=4) and Y(x)=diag(omega^(x_0),omega^(-x_0)); active but nonunique optimum",
+    "falsifier": "an active C<=1 zero weighted mean or two optimizer SU2 elements for nonzero mean, or nonzero mean in explicit modulo-three roll witness"
+  },
+  "findings": [
+    {
+      "type": "source-aligned written argument",
+      "label": "UNCOMPILED",
+      "title": "Sharp SU2 predictor threshold 1",
+      "claim": "A=sum_x weight(x)q_x; bondCost=1-<A,u>; minimum 1-||A||; active uniqueness holds for 0<cut<=1",
+      "limitations": "Known quaternion/Cauchy-Schwarz geometry; not a new Lean theorem or novel physical mechanism"
+    },
+    {
+      "type": "source-compatible countermodel",
+      "label": "EXACT",
+      "title": "Unrestricted positive predictor cut fails",
+      "claim": "L=3 J=4, omega=e^(2pi i/3), Y(x)=diag(omega^(x_0),omega^(-x_0)); weighted mean A=0; all SU2 u minimize at cost 1; usesBest for cut>1",
+      "limitations": "Targets arbitrary positive cuts only; does not contradict existing source viable kernel choice"
+    },
+    {
+      "type": "existing Lean theorem",
+      "label": "UPSTREAM_NOT_REPLAYED",
+      "title": "All three Branches obligations already proved existentially",
+      "claim": "YM.RG.predictor_unique and YM.RG.frame_unique from YM/Branch/Uniform.lean, Axial.eligible and Axial.viable from YM/Branch/Pick.lean: for each Gauge G and positive penalty κ, exists C with C.penalty=κ and for every P, P.Branches C G",
+      "limitations": "No proof for every arbitrary positive C; no current independent local Lean compilation"
+    },
+    {
+      "type": "exact finite diagnostic",
+      "label": "PASS",
+      "title": "Mod-3 rolled SU2 mean witness",
+      "claim": "81 first-axis rolls yield residues 27 each, amplified to 3^15 per residue in 3^16 total Rolls; Q[omega] weighted matrix mean 0; optimizer samples cost 1",
+      "limitations": "Does not enumerate SU2 continuum; written linearity proves all optimizers"
+    }
+  ],
+  "separate_obligations": {
+    "frame_unique": "existing YM.RG.frame_unique under sufficiently small C.frame_cut; arbitrary positive cut not supplied",
+    "predictor_unique": "existing YM.RG.predictor_unique under some positive cutoff; written SU2 explicit sharp threshold=1",
+    "axial_exists": "existing Axial.eligible when 16<=C.axial_factor",
+    "complete_Branches": "existing Axial.viable, existential C uniform in P for every Gauge G and κ>0"
+  },
+  "verification": {
+    "script": "verify_predictor_witness.py",
+    "receipt": "DIAGNOSTIC.json",
+    "command": "python3 verify_predictor_witness.py > DIAGNOSTIC.json",
+    "command_exit_code": 0,
+    "syntax_command": "python3 -m py_compile verify_predictor_witness.py",
+    "syntax_exit_code": 0,
+    "python_version": "3.13.5",
+    "initial_harness_error": "Python negative floor-division grouping triggered sanity assertion, fixed and rerun; this is not a mathematical falsification",
+    "lean_binary_available": false,
+    "lake_binary_available": false,
+    "source_lean_toolchain": "leanprover/lean4:v4.32.0",
+    "external_actions_run": false
+  },
+  "prior_art_audit": {
+    "upstream": [
+      "YM/RG/Patch.lean",
+      "YM/Gauge/MatrixGroup.lean",
+      "YM/Next/FOUNDATIONS/SU2.lean",
+      "YM/Branch/Center.lean",
+      "YM/Branch/Uniform.lean",
+      "YM/Branch/Pick.lean",
+      "YM/Branch/Transport.lean",
+      "YM/Branch/Predict.lean"
+    ],
+    "rohanarun_open_prs_checked": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "conclusion": "No new generic Branches theorem to formalize; explicit SU2 sharp cutoff not in inspected upstream theorem statements; no global literature novelty certified."
+  },
+  "physical": {
+    "normalized_gauge_invariant_connected_physical_separation_rate": false,
+    "constructed_History_Selected": false,
+    "cutoff_volume_stage_uniform_rate": false,
+    "terminal_and_spectral_bridge": false,
+    "mass_gap": false
+  },
+  "next_gate": "Compare fixed-tag StepData complete likelihood/noise/posterior against preexisting source gauge theorems for genuine novelty, otherwise retire P2",
+  "no_pr_or_merge": true,
+  "no_source_or_other_branch_mutation": true
+}

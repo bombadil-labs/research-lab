@@ -1,5 +1,21 @@
 # A — joint-loop response
 
+**Status: STOPPED (unit 3, 2026-11-14 12:31 UTC). Verdict: NARROW / terminal actual-source first-harmonic audit / PR NO.** No physical selected-law covariance rate, mass gap, constructed H.Selected, new Lean compilation or spectral transfer. Terminal queue condition was met: no noncircular normalized connected-cancellation producer found. Do not use the remaining A slot merely to restate it.
+
+- **Immutable A3 artifact commit (all four files):** `dc3800ff4aaa8b2e00a7bcd7c7b590584c09e50c`.
+- **Checkpoint:** `lab/iterations/2026-11-14T1231Z-A/CHECKPOINT.md`.
+- **Machine ledger:** `lab/iterations/2026-11-14T1231Z-A/RESULT.json`.
+- **Executed source-weight/quaternion control and receipt:** `lab/iterations/2026-11-14T1231Z-A/check_back_fourier.py` and `lab/iterations/2026-11-14T1231Z-A/checks.json`; exact 4-link noncommuting trace enumeration agrees with product of conditional edge means at 361/867, and Patch predictor conditional mean has exact 124/405 connector-space branch jump.
+- **Source-aligned written result:** for any one-step actual SU2 coarse plaquette trace and *single shared global site array*, its full nonlinear back-pullback has exact fundamental output-mode representation `f(U)=alpha(beta*penalty)^4 * sum_a W_a(U) chi(M_{a,e1} M_{a,e2} M_{a,e3}^* M_{a,e4}^*)`. This has **no** fine-U Fourier coefficient decay or selected-law spatial mixing implication by itself.
+- **Scope:** patch L=3,J=4, cut=124/405 discontinuity control uses the ACTUAL Patch.weight convolution but arbitrary connectors, NOT an exhibited fine U/actual Selected history. No source Lean replay, no selected simulation, no full-tag average discontinuity proof. Central SU2 Fourier is standard prior art. Flat fine U gives f(I)=alpha^4, not a physical covariance counterexample.
+- **Current steering queue read:** `research/synthesis:lab/QUEUE.md` blob `1bc2d0916a520bee816c2a3e5b518f80078f79a3`; charter `5b251dfc8f45430c7b21c88009f2fba2247d5263`.
+- **Pinned upstream:** `yang-mills-group/OpenAI-YM-20261028@3456e5e75cf8d4cd558955a5c7638fba2d68f464`; core files Block/Patch/Bonds/Insides/Signals/MatrixGroup current blob SHAs match historical. Related T03 PRs #10–#13 remain open.
+- **Synthesis decision:** A STOP. Prioritize B's selected normalized crossed-shell producer and C's physical shared-tag score bridge. No fourth A exercise, no PR.
+
+No main, other branch, external repo or historical runs mutation.
+
+---
+
 **Status: COMPLETE (unit 2, 2026-11-14 UTC). Verdict: NARROW / coefficient-only connected-character sheet majorant FAIL.** No physical covariance rate, no mass gap, no new Lean source compilation. Source-specific obstruction to one **method**, not a physical no-go.
 
 - **Immutable research artifact commit:** `3ca2c3d2dc1a7338ae2ffa241e861316cc93d3ab` (includes all four unit-2 files)

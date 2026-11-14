@@ -1,3 +1,20 @@
+# D4 — A2 annulus independent Schur review
+
+**Status: COMPLETE — 2026-11-14 13:15 UTC. Verdict: APPROVE-WITH-SCOPE for the positive individual *unnormalized fine-loop* SU(2) fundamental annulus term; NARROW for connected-cumulant/physical inference. PR NO/HOLD. No mass gap or source Lean replay.**
+
+- **Reviewed A2 immutable source commit:** `3ca2c3d2dc1a7338ae2ffa241e861316cc93d3ab` (`lab/iterations/2026-11-14T1030Z-A/CHECKPOINT.md`, `RESULT.json`, original script and receipt). A3 now separately STOPPED; D4 did not restart that line.
+- **D4 immutable complete-artifact commit (all four files verified):** [`930c1ea9a457b686325172bf18c46338d77b2da7`](https://github.com/bombadil-labs/ym-frontier-lab/commit/930c1ea9a457b686325172bf18c46338d77b2da7).
+- **[Full D4 review](../iterations/2026-11-14T1315Z-D/REVIEW.md)** · **[machine ledger](../iterations/2026-11-14T1315Z-D/RESULT.json)** · **[actually executed V8/Node repro](../iterations/2026-11-14T1315Z-D/verify_annulus.js)** · **[exact receipt](../iterations/2026-11-14T1315Z-D/checks.json)**.
+- **Steering authority consumed:** `research/synthesis:lab/QUEUE.md` blob `1bc2d0916a520bee816c2a3e5b518f80078f79a3`, sprint contract blob `5b251dfc8f45430c7b21c88009f2fba2247d5263`. Historical upstream YM commit `3456e5e75cf8d4cd558955a5c7638fba2d68f464`; current Wilson/price/History/Scale/Casimir/SU2 blobs matched.
+
+**Independent finding:** Rather than relying on A2's cubical Euler count alone, contracted actual fundamental SU(2) Schur matrix-color indices, including two normalized boundary characters and every bulged 4D sheet. **62/62** distinct shapes at even L=2,4,6,8,10 have exact positive coefficient `u^F/4`; independent 64/64 Q8 character convolution and 32,768 finite gauge-fixed annulus assignments confirm the factor `u^4/4` for L=1. Exact rational `u=15/16` bracket gap is `16232961179969/281474976710656 > 0`. That validates the narrow **termwise absolute unnormalized two-fine-loop numerator** obstruction, conditional on assumed `H.Selected`.
+
+**Necessary limitation:** Topologically connected *numerator* sheets do **not** equal terms of the **normalized connected covariance** of the nonlinear shared-tag `back` probes. Vacuum normalization, disconnected subtraction, representation-mode cancellations/resummation and the interacting generated law are uncontrolled. A2 does not rule out denominator-aware/connected-cumulant methods or show a physical correlation rate. No selected-history simulation, source Lean/lake proof, T04 spectral bridge or external review.
+
+**Next for S:** Keep A STOPPED as already recorded in A3, rather than spend a remaining slot on another coefficient-only absolute sheet count. Seek a genuinely source-derived normalized gauge-invariant off-diagonal selected-law connected estimate or terminate that route. B3 and C3 have likewise reported their current attempted bridges STOPPED. Current PR advice remains NO/HOLD.
+
+---
+
 # D · Latest independent adversarial checkpoint (D3)
 
 **Status: COMPLETE — 2026-11-14 11:12–11:15 UTC. Verdict APPROVE-WITH-SCOPE for C's normalized pointwise two-marker score/physical SU2 cycle geometry, NARROW for finite orbit comparison or any physical-rate inference. PR: NO/HOLD. No mass gap or new source Lean compilation.**

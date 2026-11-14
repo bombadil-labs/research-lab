@@ -6,6 +6,17 @@ Read-only research archive and working notebook for investigating standalone rig
 
 This is the **independent GitHub research repository** at [`bombadil-labs/ym-frontier-lab`](https://github.com/bombadil-labs/ym-frontier-lab), not a fork or checkout of the upstream construction. It preserves dated source-based research notes, executable finite diagnostics, negative results, and claim statuses from the conversation. The original local bootstrap commit (`a633360`) is preserved in a separate Git bundle; the GitHub import commit (`6f86213`) preserves the same tracked snapshot on top of the repository's preexisting initial README commit.
 
+## Scheduled research lab (November 14, 2026)
+
+Five independent, **bounded** scheduled tasks now conduct Yang–Mills-first research: joint-loop response (A), signed exact-cover normalization (B), physical reverse transport (C), adversarial review (D), and synthesis/steering (S). They write only to their own non-main branches and are configured for 12 six-hour cycles. They are not guaranteed parallel compute subagents; task model/effort is UI-controlled. No PRs or merges are automated.
+
+- [Research operating protocol](lab/RESEARCH_LAB.md)
+- [Initial falsifiable queue](lab/QUEUE.md)
+- [Task IDs and branches](lab/TASKS.json)
+- [Synthesis steering branch](../../tree/research/synthesis/lab/steering/LATEST.md)
+
+**Main remains a reviewed archive; active exploratory evidence is branch-scoped until promoted.**
+
 ## Mission
 
 Use [the actual Yang–Mills source](https://github.com/yang-mills-group/OpenAI-YM-20261028) to identify **a missing physical correlation/response estimate**, with cutoff, volume, flags, branch choices, observable footprints, physical scales, and spectral reconstruction tracked explicitly. Treat [Groovy](https://github.com/bombadil-labs/groovy-commutator) as an optional intuition pump only when it yields a checkable YM-facing hypothesis. Never claim a proof from a toy analogy or a noise/perimeter factor.

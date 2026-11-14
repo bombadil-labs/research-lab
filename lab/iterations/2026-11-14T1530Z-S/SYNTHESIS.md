@@ -31,14 +31,15 @@ All A3/B3/C3/D5 recorded task-run IDs match their distinct latest Git branch han
 ## Missing dynamical gate, stated precisely
 
 For supplied admissible `H.Selected` and phase, cutoff N, volume p, stage 0≤j<N, two appropriately normalized gauge-invariant Wilson/product modes F_A,F_B, and **full expanded physical supports** separated by R_phys, we need a genuinely source-derived inequality with one `mu_phys>0`:
-[
-|mathrm{Cov}_{P_{j,N,p}}(F_A,F_B)|leq C_{mathrm{admissible}}e^{-mu_{mathrm{phys}}R_{mathrm{phys}}},
-]
+\[
+|\operatorname{Cov}_{P_{j,N,p}}(F_A,F_B)|
+\le C_{\mathrm{admissible}}e^{-\mu_{\mathrm{phys}}R_{\mathrm{phys}}},
+\]
 with **explicit constraints** preventing prefactors/summation from destroying that rate in thermodynamic, cutoff, RG and physical-time limits. This is a target, **not proved or assumed as input**. A first-stage reverse response test exposed BOTH
-[
-mathrm{Cov}_{Pi_V}(C_{j+1},S_{gamma}),quad
-mathrm{Cum}_{3,Pi_V}(f_i,f_k,S_{gamma}),
-]
+\[
+\operatorname{Cov}_{\Pi_V}(C_{j+1},S_\gamma),\qquad
+\operatorname{Cum}_{3,\Pi_V}(f_i,f_k,S_\gamma).
+\]
 requiring normalized *joint* posterior control along the entire physical cycle deformation with the complete `Rep.eval` density (`reference + regular + signed exact-cover gas`), shared tags and reads. No source producer establishes a separation rate for either. The interacting terminal covariance and scale increments remain uncontrolled. Source `Service.Offers` assumes speculative eventual expenses and `KernelReads.Probability` supplies no reverse-mixing theorem. EveryPhase inverse-square heat infrastructure does not constitute the exponential physical-time spectral transfer. This is a diagnosis of **inspected proof interfaces**, not a proof no such theorem can exist.
 
 ## Why the five lanes stop here

@@ -1,0 +1,43 @@
+{
+  "run": "C-2026-11-14T082806Z",
+  "track": "C",
+  "status": "NARROW",
+  "queue_ref": "research/synthesis",
+  "queue_blob": "6e0e65fbbb9c07a96f2754ad002c629df15c18de",
+  "source_upstream_commit": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+  "source_head_compare": "identical",
+  "related_research_main": "ff784a0ae4a886580dfb8e0c7aa4e9dac6ce94f6",
+  "research_head_compare": "identical",
+  "question": "Can the two-marker corrected Signals.cumulant be differentiated under one coarse output-link variation as a full shared-tag reverse-posterior connected score response, retaining the already fine-generated connected contribution?",
+  "claim": "d(c_j)/dt = Cov_Pi(c_(j+1),S_b) + Cum3_Pi(f_i,j+1,f_k,j+1,S_b), with c_j=Q_j(c_(j+1))+Cov_Q_j(f_i,j+1,f_k,j+1), S_b=kappa*(dV_b/dt · predicted_Q_b), kappa=penalty*beta_(j+1)",
+  "quantifiers": "For any supplied H.Selected, any finite N,p, 0<=j<N, two smooth gauge-invariant bounded insertion modes with source loads d_i,d_k, any coarse V and C1 single-link SU2 path, all stagewise posteriors positive and normalized. No uniform physical rate.",
+  "source_declarations": [
+    "RG.Block.StepData.{likelihood,prediction,chosen,noise,density}",
+    "RG.History.{Selected.steps,Conv.band,partition_eq}",
+    "Trajectories.Insertions.{total_step,ratios,cumulant,compound_eq,vac_eq,vac_pos,cumulant_gauge}",
+    "Overlay.Ride.bump",
+    "Schedule.a_step"
+  ],
+  "evidence_class": "source-specific written conditional-probability derivation; local exact-algebra numerical finite surrogate; no new Lean proof",
+  "uniformity": "Fixed-j one-output-coordinate Lipschitz |d c_j/dt| <= 3*kappa*B_i*B_k for bounded final modes; beta_(j+1)<=2*hatBeta_(j+1) independent N,p at fixed j, no spatial smallness or j-uniform bound",
+  "source_gaps": [
+    "No normalized score covariance or triple-cumulant physical-distance estimate under actual full selected law",
+    "No uniform-in-stage summable amplitude, retained terminal clustering or complete scale transfer",
+    "No source identification of reflected reconstruction with exponential heat rate"
+  ],
+  "script_sha256": "3772d9298c06de8579ed1cee3aa16bea06978c277f33b9a1e4b1e53e8feae0ad",
+  "result_sha256": "49e3e193506067ed7b31b5cc1496da13e57eecbffbab54e926e5ff0312a8e920",
+  "commands_executed": [
+    "python3 -m py_compile check_score_bridge.py (exit 0)",
+    "python3 check_score_bridge.py > check_score_bridge_result.json (exit 0)",
+    "command -v lean; command -v lake (neither installed)"
+  ],
+  "controls": {
+    "kappa_0_7_error": 6.83413603486116e-11,
+    "kappa_2_error": 4.3029804719374454e-10,
+    "selected_YM": false
+  },
+  "novelty": "Earlier T03 already has normalized reverse kernels, static pair cumulant and covariance telescoping; this is a source-instantiated one-link derivative hierarchy, standard probability mathematics, not established literature novelty.",
+  "pr": "NO/HOLD",
+  "next_gate": "Source-specific instantiation or falsifier for the required normalized third score cumulant and prior connected score covariance across physical separation, with all supports and stages; avoid conditional mixing as input."
+}

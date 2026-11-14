@@ -1,0 +1,92 @@
+{
+  "run": "D5-2026-11-14T1514Z",
+  "status": "COMPLETE",
+  "verdict": "APPROVE-WITH-SCOPE",
+  "physical_verdict": "NARROW",
+  "pr_recommendation": "NO/HOLD",
+  "reviewed_claim": {
+    "lane": "C",
+    "immutable_claim_commit": "95ee84e45f9c013b04478433c8a3a12d0e218ed5",
+    "path": "lab/iterations/2026-11-14T122842Z-C/CHECKPOINT.md",
+    "claim": "For the actual StepData with Patch.Branches, fixed site/bond tag labels are invariant under fine gauge and every individual prediction covariant under induced coarse gauge; fixed-label noise and score are invariant, and normalized augmented selected posterior is covariant under an unchanged tag label.",
+    "hypotheses": [
+      "source Patch.Branches.frame_unique when usesMin",
+      "source Patch.Branches.predictor_unique when usesBest",
+      "source Patch.Branches.axial_exists for tag-law normalization",
+      "H.Selected and fine density gauge invariance for posterior pushforward",
+      "coarse gauge fixed in differentiation"
+    ]
+  },
+  "review_queue": {
+    "branch": "research/synthesis",
+    "path": "lab/QUEUE.md",
+    "blob": "cbb8dab3cf5cb54fb1f8e17c2132e6d6a8a7edc0",
+    "status": "D active last bounded C3 audit; A stopped B/C paused; S4 final"
+  },
+  "source": {
+    "upstream_repo": "yang-mills-group/OpenAI-YM-20261028",
+    "upstream_pin": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+    "main_comparison": "identical ahead=0 behind=0",
+    "files": {
+      "YM/RG/Patch.lean": "1ba0ee683120d9355e9501b8139a31e8b8b752b8",
+      "YM/RG/Block.lean": "b5b53828c5fb3fe94e1a69a4b0a24625371290ad",
+      "YM/RG/Measurable.lean": "b39b7e077249f12e3da3725d5cb06123b48e1e5a",
+      "YM/RG/History.lean": "33365810cb4e12dac569e2e3b8d5436268614c0f",
+      "YM/Lattice/Path.lean": "291500b577e05471526c6ec9c517ebcab037e0f9",
+      "YM/Lattice/Subdivision.lean": "82aa05bb11a6d7f88e2aa16bf03cd03f655cbfc3",
+      "YM/Gauge/MatrixGroup.lean": "9db6c958d7502f354bb0562cec862ac6b7fd2364",
+      "YM/Extra/MULTISOURCE_TRAJECTORIES/Block.lean": "7d84df86a4ee16bcd40762e36734fae64515b0a2"
+    }
+  },
+  "research": {
+    "repo": "rohanarun/yang-mills-mass-gap-auto-research",
+    "pin": "ff784a0ae4a886580dfb8e0c7aa4e9dac6ce94f6",
+    "main_comparison": "identical",
+    "existing_summaries": [
+      "T03-gauge-orbit-response",
+      "T03-spin-j-prediction-mean",
+      "T03-loop-noise-transfer"
+    ],
+    "open_prs": [
+      10,
+      11,
+      12,
+      13
+    ]
+  },
+  "verification": {
+    "kind": "independent source-level written proof map + exact Q8 boundary diagnostic",
+    "script": "lab/iterations/2026-11-14T1514Z-D/verify_fixed_tag_boundaries.js",
+    "receipt": "lab/iterations/2026-11-14T1514Z-D/checks.json",
+    "execution": "independentCheck() executed in V8; 51/51 exact integer quaternion checks",
+    "script_blob": "095044cc0bd5ef9bc1748e8758957dd26db2f2d3",
+    "receipt_blob": "ae29a2cf749f39d0d9b466d17e8cbdc66e7d0bf1",
+    "matching_fetched_blobs": true,
+    "lean_compiled": false,
+    "selected_history_simulated": false
+  },
+  "new_scope_finding": "Source algebra requires only frame_unique and predictor_unique for tagwise prediction/likelihood covariance; axial_exists separately needed for normalized tag probability. Strict cutoff equality chooses fallback and is gauge-stable. Zero-mass tags remain algebraically equivariant but do not define positive conditioned posteriors.",
+  "falsifier_result": "No admissible C3 counterexample; Q8 zero-mean open-minimizer degeneracy violates Branches.predictor_unique and demonstrates that raw classical choice cannot be assumed covariant absent uniqueness, but is excluded by C3 premises.",
+  "physical_goal": "Source-derived normalized physical-distance off-diagonal response for full selected SU2 RG with cutoff/volume/scale/uniform rate, interacting terminal and all increments and spectral bridge remains unproved.",
+  "missing": [
+    "actual full posterior spatial estimates on Cov_Pi(Cnext,S_cycle) and Cum3_Pi(f_i,f_k,S_cycle)",
+    "common positive physical exponent and summability including endpoint and all increments",
+    "heat/spectral continuum limit and actual constructed H.Selected"
+  ],
+  "physical_progress": "narrow fixed-tag source symmetry audited only; no dynamical estimate",
+  "limitations": [
+    "Written source-specific argument not actual Lean proof",
+    "Q8/weighted toy not continuous SU2 source Patch or selected history",
+    "No genuine selected-law counterexample or clustering theorem",
+    "No mass gap",
+    "Not external peer review"
+  ],
+  "artifacts": {
+    "review": "lab/iterations/2026-11-14T1514Z-D/REVIEW.md",
+    "record": "lab/iterations/2026-11-14T1514Z-D/RESULT.json",
+    "script": "lab/iterations/2026-11-14T1514Z-D/verify_fixed_tag_boundaries.js",
+    "checks": "lab/iterations/2026-11-14T1514Z-D/checks.json"
+  },
+  "next_decision": "Coordinator S4 final should mark this lemma verified only in written source application and close sprint with PR NO/HOLD; no new scheduler rounds or PR without separately approved work.",
+  "branch_only": "research/adversarial-review"
+}

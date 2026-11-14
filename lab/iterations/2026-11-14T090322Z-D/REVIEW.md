@@ -72,12 +72,12 @@ All seven cases passed. This corroborates B's algebra but is not an actual selec
 
 ## Independent adversarial countercontrol: finite energy cannot create distance decay
 
-The normalized SU(2) output-noise kernel by itself admits an **abstract** shared-hidden-variable mixture with arbitrarily separated output links a,b: choose hidden H∈{+I,-I} with probabilities 1/2, and conditional on H draw V_a,V_b independently using `φκ(·,H)`. Then for the gauge-independent scalar local readout X_e=Re(V_e),
+The normalized SU(2) output-noise kernel by itself admits an **abstract** shared-hidden-variable mixture with arbitrarily separated output links a,b: choose hidden H∈{+I,-I} with probabilities 1/2, and conditional on H draw V_a,V_b independently using `φκ(·,H)`. Then for the explicitly **gauge-variant** single-open-link coordinate diagnostic X_e=Re(V_e),
 
     E[X_e|H=±I]=±a(κ),   a(κ)=I₂(κ)/I₁(κ),
     Cov(X_a,X_b)=a(κ)^2  > 0,
 
-independent of the declared distance between a and b. The canonical conditional means for V_b=±I differ by `2a(κ)tanhκ`. At κ=1, the covariance is approximately `0.05769302498658094`, and the conditional contrast `0.36586027279342614`. We executed an independent standard-library positive-Bessel-series control, `verify_noise_latent.py`, at κ=0.2,1,2; all are strictly positive, see `noise_latent_result.json`. This exact mixture calculation uses product positive central noise and a joint hidden state but **DOES NOT realize** the actual `StepData.prediction`, `Activities.Valid`, or `H.Selected`. It is **not** a counterexample to physical YM clustering, only to any proof using bounded, normalized product noise/conditional finite energy **alone**.
+independent of the declared distance between a and b. The canonical conditional means for V_b=±I differ by `2a(κ)tanhκ`. At κ=1, the covariance is approximately `0.05769302498658094`, and the conditional contrast `0.36586027279342614`. We executed an independent standard-library positive-Bessel-series control, `verify_noise_latent.py`, at κ=0.2,1,2; all are strictly positive, see `noise_latent_result.json`. Because X_e is an open-link coordinate rather than a gauge-invariant closed Wilson observable, the countercontrol has **no direct physical observable interpretation**. This exact mixture calculation uses product positive central noise and a joint hidden state but **DOES NOT realize** the actual `StepData.prediction`, `Activities.Valid`, or `H.Selected`. It is **not** a counterexample to physical YM clustering, only to any proof using bounded, normalized product noise/conditional finite energy **alone**.
 
 The countercontrol isolates the missing proof producer: a quantitative **normalized selected-law connected influence/remote-response estimate** on the fine hidden law after integrating the entire reference+regular+shape-compressed signed exact-cover gas, charged in physical units. No current source declaration in this audit provided it.
 

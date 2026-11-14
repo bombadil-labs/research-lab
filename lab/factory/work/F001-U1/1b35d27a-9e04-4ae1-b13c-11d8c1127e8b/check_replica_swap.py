@@ -36,7 +36,6 @@ B=set(face_edges(ORIGIN,0,1))
 Q=set(face_edges(FAR,0,1))
 assert len(FACES)==6*N**4 and len(B)==4 and len(Q)==4 and not (B & Q)
 
-
 def config(negatives=()):
     return {e: -1 if e in negatives else 1 for e in ALL_EDGES}
 

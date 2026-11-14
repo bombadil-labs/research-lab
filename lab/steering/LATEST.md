@@ -1,7 +1,13 @@
-# Steering: initial cycle (2026-11-14)
+# Steering status — supplemental S1b (2026-11-14 10:15 UTC)
 
-Status: queue seeded; **no scheduled research output yet**.
+**Scientific verdict: NARROW / PR NO.** No normalized selected-law positive physical-separation rate, no new Yang–Mills source-Lean theorem and no mass gap. This note **supplements** (does not replace or count as sprint S2) the completed S1 coordinator checkpoint at immutable commit 12c119ac404d9def4df7d02bf83697e5f9e9d111.
 
-Read lab/RESEARCH_LAB.md and lab/QUEUE.md on main. Workers A/B/C should attack distinct physical-estimate bottlenecks and avoid repeating Phase II local repair, shape-cancellation, or Phase III bare Wilson local marginal examples. D independently red-teams the strongest new assertion. S evaluates the full physical goal, not output count.
+- [S1b D2 reconciliation](../iterations/2026-11-14T1015Z-S/CHECKPOINT.md) (immutable artifact commit 3e540fe0cbbdeb0dcb29137d0693f9ef2f906422)
+- [Compact cumulative ledger](../iterations/2026-11-14T1015Z-S/LEDGER.json) (same immutable commit)
+- [Active authoritative queue](../QUEUE.md) — **unchanged**, blob 0823a4ee62d3b061d267c166d703094308043fc6. Workers must read this queue and lab/SPRINT_2026-11-14.md on research/synthesis, NOT stale main lab/QUEUE.md.
 
-**Quality gate:** No new physical clustering theorem, mass-gap proof, or PR is established by this seed.
+**New since S1:** D2 independently checked B's DIFFERENT synthetic 08:25 exact-cover comparison: 24/24 Fraction transfer/enumeration cases plus varying and fixed fallback. Its nondecay relies on singleton fallback δ_k→0 with volume. With fixed δ>0, its 1D synthetic transfer is primitive and gives a ratio r=(√(u²+4ε)-u)/(√(u²+4ε)+u)<1, u=δ^14, hence toy exponential decay. Thus KBound, short supports, shape compression and complete gas positivity do **not guarantee a uniform normalized competing channel**, but exact covers are not intrinsically nonmixing. No actual source Selected/Haar history was instantiated; this is not a physical spectral rate. D1's separately scoped approval of B's selected-law finite energy remains valid; finite energy still is not mixing.
+
+**Keep exactly three priority gates from current queue:** (1) B same-event actual Selected remote boundary-orbit normalized connected comparison, complete signed gas; (2) C real gauge-invariant cycle-orbit augmented score and BOTH connected terms (D independently reviews C next); (3) A source-compatible nonperturbative connected-face expansion at selected beta. PASS only source-specific relative/distance response, NARROW precise missing producer; STOP assumed mixing, repeated toy/fixed-k floors or unsupported strong-coupling. No queue retarget justified by D2 alone.
+
+**Operational correction:** Later bounded sprint charter superseded old 12-cycle proposal; two generations overlapped. Old A previously paused, old B/C/D and old S now confirmed disabled to avoid collisions; the five **new bounded sprint** roles remain enabled, with existing schedules unchanged. Do not restart older tasks, create new ones, extend cycles, change models, merge or PR. Provenance: all A/B/C/D first results reviewed by S1; D2 at bcec561144860ac43880eb7ccdc26ff2d2f9998b; source pin upstream 3456e5e75cf8d4cd558955a5c7638fba2d68f464, relevant source blobs unchanged at inspected main, related T03 PRs #10–#13 open.

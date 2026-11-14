@@ -1,0 +1,84 @@
+{
+  "run": "C2-2026-11-14T103259Z",
+  "lane": "C",
+  "status": "COMPLETE",
+  "verdict": "NARROW",
+  "queue": {
+    "ref": "research/synthesis",
+    "path": "lab/QUEUE.md",
+    "blob": "0823a4ee62d3b061d267c166d703094308043fc6",
+    "synthesis": "lab/iterations/2026-11-14T0936Z-S"
+  },
+  "source": {
+    "upstream": "yang-mills-group/OpenAI-YM-20261028",
+    "pin": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+    "same_blobs_on_main": true,
+    "blobs": {
+      "YM/RG/Block.lean": "b5b53828c5fb3fe94e1a69a4b0a24625371290ad",
+      "YM/RG/History.lean": "33365810cb4e12dac569e2e3b8d5436268614c0f",
+      "YM/Extra/MULTISOURCE_TRAJECTORIES/Signals.lean": "b74a5ab3dca8d4d3d81fad80bff1e3c3c04f4bf2",
+      "YM/Extra/MULTISOURCE_TRAJECTORIES/KernelReads.lean": "68ea1ca4b257dbb73ca53a754a759c2e1e52edf8",
+      "YM/Extra/MULTISOURCE_TRAJECTORIES/Service.lean": "1f68214a97e7138ab9b89f0ffeb0235819e397b7",
+      "YM/Gauge/MatrixGroup.lean": "9db6c958d7502f354bb0562cec862ac6b7fd2364",
+      "YM/AnalyticNext/CONNECTED_LOG_IDENTITY/Marginal.lean": "32ef9c834f089176d9a97a2fe3be781bc89b606d",
+      "YM/Next/UV_STRESS/Influence.lean": "3e3c59609751583eba977e38d2c92abe49896387",
+      "YM/Next/UV_STRESS/Insides.lean": "09262e4f30631cbd4815295f7a2212fcea20a4ff",
+      "YM/EveryPhase/Decay.lean": "777e82419b45d309700109dce01bc3cb790d29c8",
+      "YM/EveryPhase/Vacuum.lean": "389ffb8306de90675b05ce0632d27e8917722779"
+    }
+  },
+  "comparison": {
+    "repo": "rohanarun/yang-mills-mass-gap-auto-research",
+    "pin": "ff784a0ae4a886580dfb8e0c7aa4e9dac6ce94f6",
+    "inspected": [
+      "auto-research/tracks/T03-infrared-estimates.md",
+      "auto-research/tracks/T04-limits-and-scales.md",
+      "open PRs 10–13"
+    ]
+  },
+  "question": "Can a complete two-marker posterior score response be derived along an explicitly gauge-equivariant non-pure-gauge SU(2) simple cycle holonomy flow, and does source supply a physical off-diagonal estimate?",
+  "exact_scope": "Conditional on H.Selected; finite N,p,0<=j<N, smooth bounded Wilson trace fields with source loads 0; simple four-edge coarse plaquette with distinct bonds and traversal signs +,-,+,-; arbitrary fixed coarse V and latent shared-tag posterior with positive density.",
+  "new_claim": "Let H=prod_{r=0..3} w_r; X=(H-H^-1)/2; R_r=prod_{s>r}w_s; A_r=R_r X R_r^-1. For lambda_r=1/4, dot V_e=+lambda V_e A_r on forward edges and -lambda A_r V_e on backward edges. Then dot H=HX, chi'=-(1-chi^2), theta'=sin(theta), sum_e ||dot V_e||=sin(theta), and the finite orbit-family link length equals |delta theta|<=pi. Actual Block.noise score S_cycle=(kappa/2)sum_e ReTr(dot V_e Q_e^-1) with the SAME latent U/site/bond tags across e. d C_j=Cov_Pi(C_(j+1),S_cycle)+Cum3_Pi(f_i,f_k,S_cycle).",
+  "evidence_classes": [
+    "source-specific written exact non-Abelian SU2 geometric corollary",
+    "standard normalized conditional-score identity reusing C1",
+    "exact rational finite geometry verifier; no selected YM law",
+    "source interface audit; negative on available dynamical producer"
+  ],
+  "conditional_implication": "If actual selected-law Cov+Cum3 magnitude <= epsilon_Npj(R) * sum_e||dot V_e|| uniformly along this path while full expanded supports stay separated, then the path comparison <=pi epsilon_Npj(R). No such epsilon source-proved.",
+  "physical_bound_established": false,
+  "positive_mass_gap": false,
+  "selected_history_existence_proved": false,
+  "new_upstream_lean_compiled": false,
+  "scope_limitations": [
+    "No source-selected normalized spatial response rate",
+    "No arbitrary exterior boundary-orbit comparison; other orbit variables can change along path",
+    "No endpoint factorization or P0/increment uniformity",
+    "No T04 physical-time heat/spectral transfer",
+    "Single-cycle X(H) vanishes at H=+/-I; unit orbit angle comparison requires path integration and appropriate score-speed weighting",
+    "Load>0 may lose uniform bounded-mode constants"
+  ],
+  "commands_executed": [
+    "python3 -m py_compile check_cycle_score.py (exit 0)",
+    "python3 check_cycle_score.py > check_cycle_score_result.json (exit 0)",
+    "command -v lean; command -v lake (no binaries found)"
+  ],
+  "reproducer": {
+    "language": "Python 3 stdlib fractions.Fraction",
+    "num_cases": 8,
+    "all_pass": true,
+    "script_sha256": "e30aa329c99aba60665d35f881b6b69e2049b6c0023ed580d6dc95daec955654",
+    "result_sha256": "d74c132590d81c3b35dc31a7ee5e7629ad535bfc8c6072774debf7f67c9d924c",
+    "script_git_blob": "a61867a3e3391470c28cb66dfce3b96d59578339",
+    "result_git_blob": "f96930a9b43c8168771d99fb60337c5f0fcd9da2",
+    "notes": "Initial test failed because Python sum concatenated quaternion tuples; corrected componentwise vector addition, reran and passed. Synthetic predictor quaternions, NOT selected H."
+  },
+  "source_gap": "KernelReads.Probability is empty; Service.Offers is speculative and requires Expenses; Marginal.Keep.block assumes a measure-preserving product marginal. No inspected source theorem estimates both score-connected terms at physical separation for actual complete selected posterior.",
+  "next_gate": "Either B/source yields a noncircular normalized signed-shape relative conditional estimate bounding Cov_Pi(C_(j+1),S_cycle) and Cum3_Pi(f_i,f_k,S_cycle) per unit link-speed with physical R, or explicitly retire this score-transport-to-mixing route; retained terminal/increments/T04 remain separately open.",
+  "pr": "NO/HOLD",
+  "artifacts": {
+    "checkpoint": "lab/iterations/2026-11-14T103259Z-C/CHECKPOINT.md",
+    "script": "lab/iterations/2026-11-14T103259Z-C/check_cycle_score.py",
+    "script_results": "lab/iterations/2026-11-14T103259Z-C/check_cycle_score_result.json"
+  }
+}

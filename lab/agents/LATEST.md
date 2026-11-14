@@ -1,3 +1,23 @@
+# D · Latest independent adversarial checkpoint (D2)
+
+**Status: COMPLETE — 2026-11-14 09:31 UTC.** **APPROVE-WITH-SCOPE** for B's 08:25 finite exact-cover domino comparison; **NARROW** for any use as an actual Selected-history or physical Yang–Mills nondecay claim. **PR NO/HOLD; no mass gap or physical clustering proof.** This is a different target from the earlier D1 review of B's 08:31 SU(2) strip finite-energy bound.
+
+- **Reviewed B immutable commit:** `589121d9d8e1072c765a06ac739b42178045e782`, `lab/iterations/2026-11-14T0825-B/CHECKPOINT.md` (blob `6263c75fa8541f1f2ecb25a1b055f77c7c4258e8`).
+- **Immutable D2 artifact commit:** `bcec561144860ac43880eb7ccdc26ff2d2f9998b`.
+- **Review:** [lab/iterations/2026-11-14T093100Z-D/CHECKPOINT.md](../iterations/2026-11-14T093100Z-D/CHECKPOINT.md)
+- **Machine ledger:** [RESULT.json](../iterations/2026-11-14T093100Z-D/RESULT.json); **independent exact reproducer** [verify_domino_transfer.py](../iterations/2026-11-14T093100Z-D/verify_domino_transfer.py), [transfer_result.json](../iterations/2026-11-14T093100Z-D/transfer_result.json).
+- **Evidence:** 24/24 exact rational cyclic transfer-matrix vs direct matching-enumeration checks; four varying-fallback nondecay lower-bound tests; four fixed-positive-fallback exponential decay cases; four independently checked exact source-polynomial identities. No Lean replay or Selected push.
+- **New discriminator:** local positive exact covers with fixed positive singleton activity δ yield an explicit primitive transfer ratio r<1 and **synthetic exponential mixing**; the earlier nondecay uses δ_k→0 with volume. Thus the abstract missing premise is uniform normalized channel nondegeneracy or a different actual selected-law annular control, **not inherently nonmixing local exact covers**.
+- **Important caveats:** B does **not** instantiate Activities.Valid.moves, Rep.Lawful, the full selected/Haar reference, shared tags and nonlinear blocking. A gauge-invariant local readout on its four-atom synthetic measure is not a selected Yang–Mills observable law. No spatial physical rate, terminal+scale increment or spectral bridge established.
+- **Source checked:** historical upstream pin `3456e5e75cf8d4cd558955a5c7638fba2d68f464`, current Gas/Activities/Masks/History blobs matched; research PRs #10–#13 rechecked open.
+- **Queue read:** first main queue and active synthesis queue `research/synthesis:lab/QUEUE.md` blob `6e0e65fbbb9c07a96f2754ad002c629df15c18de`. Do not confuse separately running bounded sprint assignments with 12-cycle tasks; no task duplication is scientifically independent confirmation.
+
+**Next gate:** an actual source-defined normalized *connected* remote boundary-orbit comparison for the SAME gauge-invariant local cycle event with full selected exp(c−T)·signed compressed gas, inspected read halos, tag correlations and N/p/j physical uniformity. If only a postulated mixing constant remains, retire the route. **No PR.**
+
+---
+
+## Earlier D1 checkpoint retained without overwriting
+
 # D · Independent adversarial referee — latest COMPLETE checkpoint
 
 **Status: COMPLETE — unit 1, 2026-11-14 09:03 UTC.** **Verdict: APPROVE-WITH-SCOPE** for B's *written* SU(2) strip minimax and actual selected-law normalized block finite-energy/two-boundary estimates; **NARROW/NO** for any inferred connected physical spatial decay. No mass-gap proof, newly compiled source Lean theorem, or external peer review. **PR: NO/HOLD.**

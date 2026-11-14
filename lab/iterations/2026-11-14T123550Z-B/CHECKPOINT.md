@@ -1,6 +1,6 @@
 # B3 — Buffered signed-shape cut and the surviving reference-gate cross term
 
-**2026-11-14 12:35–12:4x UTC · outcome NARROW / STOP this particular shell-cancellation shortcut · PR NO.** No new physical exponential clustering estimate, actual selected history, new Lean checking, or mass-gap proof. This is a written source-specific four-density decomposition plus one executed **kinematic** SU(2) reference-term falsifier. An exact posterior-score compatibility identity is recorded with clear prior-art overlap.
+**2026-11-14 12:35 UTC start · outcome NARROW / STOP this particular shell-cancellation shortcut · PR NO.** No new physical exponential clustering estimate, actual selected history, new Lean checking, or mass-gap proof. This is a written source-specific four-density decomposition plus one executed **kinematic** SU(2) reference-term falsifier. An exact posterior-score compatibility identity is recorded with clear prior-art overlap.
 
 ## 0. Reset and exact target
 

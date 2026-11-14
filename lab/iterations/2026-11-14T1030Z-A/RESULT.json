@@ -1,0 +1,120 @@
+{
+  "track": "A",
+  "unit": 2,
+  "status": "COMPLETE",
+  "verdict": "NARROW_METHOD_RETIRED_NO_PHYSICAL_RATE",
+  "date_utc": "2026-11-14",
+  "sprint_sha": "5b251dfc8f45430c7b21c88009f2fba2247d5263",
+  "queue_ref": "research/synthesis",
+  "queue_sha": "0823a4ee62d3b061d267c166d703094308043fc6",
+  "source": {
+    "repository": "yang-mills-group/OpenAI-YM-20261028",
+    "historical_commit": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+    "current_file_blobs_checked": true,
+    "blobs": {
+      "YM/Wilson/Law.lean": "89ac2a90f9b29bb36145a84001277dd579af7993",
+      "YM/Gauge/MatrixGroup.lean": "9db6c958d7502f354bb0562cec862ac6b7fd2364",
+      "YM/RG/History.lean": "33365810cb4e12dac569e2e3b8d5436268614c0f",
+      "YM/Lattice/Scale.lean": "4efad799c5afc57f59cda001d6708a6f88de80df",
+      "YM/Examples/SU2.lean": "0340acbdf97ad763860a15cbd2c41f3263d2b796",
+      "YM/RG/Block.lean": "b5b53828c5fb3fe94e1a69a4b0a24625371290ad",
+      "YM/Next/UV_STRESS/Insides.lean": "09262e4f30631cbd4815295f7a2212fcea20a4ff",
+      "YM/RG/Activities.lean": "68d9b34b5ad48022c1717158da1978f67fffb7c8",
+      "YM/Extra/MULTISOURCE_TRAJECTORIES/Signals.lean": "b74a5ab3dca8d4d3d81fad80bff1e3c3c04f4bf2"
+    }
+  },
+  "related": {
+    "repo": "rohanarun/yang-mills-mass-gap-auto-research",
+    "open_pr_numbers_checked": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "keyword_search": "no results for 'character expansion' or 'spin foam'; not a novelty certification"
+  },
+  "exact_missing": "selected-law, normalized, gauge-invariant physical-separation covariance with common positive physical rate uniform in cutoff N, volume p, required stages, physical supports and terminal/increment/spectral obligations",
+  "question": "Can a connected SU2 fundamental character-sheet absolute majorant provide selected-beta volume-uniform covariance decay for the actual shared-tag pullbacks, without a nonperturbative resummation?",
+  "quantifiers": {
+    "source": "Conditional on H.Selected for defining SU(2) with simple positive G.slopeConstant; N>=1, p arbitrary and N sufficiently large for u(beta_N)>=15/16",
+    "source_selected_beta": "beta_N>= (bar + G.slopeConstant*Schedule.scale N)/2 -> infinity as N->infinity, uniformly in p for fixed H/calendar",
+    "actual_observables": "f=back S beta_N F_A, g=back S beta_N F_B; full shadow reads; finite beta Wilson covariance expansion exact but the annulus subfamily uses two fine test Wilson plaquettes W_A,W_B, not f,g",
+    "test_geometry": "two separated fine yz plaquette loops x=0 and x=L, L even >=2; cylinder area 4L; k=L/2 disjoint x-y-w cube bulges; side n>L+3 avoids wrap; p arbitrarily large",
+    "physical_scale": "fine lattice L; d=L*a_N. No actual mass bound, no rate for selected f,g or physical terminal/increments"
+  },
+  "findings": [
+    {
+      "id": "A2-1",
+      "evidence": "standard exact SU2 Weyl/Bessel character formula, written derivation, no Lean",
+      "claim": "w_beta=a0[1+sum_{j>=1/2}(2j+1)u_j chi_j], a0=e^-beta 2I1(beta)/beta, u_j=I_{2j+1}/I1; u_f=I2/I1 -> 1 as beta->infinity",
+      "limitation": "does not yield actual normalized connected covariance"
+    },
+    {
+      "id": "A2-2",
+      "evidence": "written Schur-orthogonality nonbranching annulus argument, supported by exact integer 4D geometry enumeration",
+      "claim": "for elementary fine plaquette boundary loops, a positive unnormalized fundamental-character annulus subfamily has absolute contribution (1/4)[u^8(1+u^4)]^(L/2)",
+      "limitation": "not an estimate on back-pullback covariance; normalizer, disconnected subtraction and nonfundamental assignments uncontrolled"
+    },
+    {
+      "id": "A2-3",
+      "evidence": "exact rational BigInt check plus rigorous SU2 coupling divergence argument",
+      "claim": "u>=15/16 => u^8(1+u^4)>1, and selected beta_N eventually enters this regime; coefficient-only positive sheet majorant fails uniform exponential decay",
+      "limitation": "rules out this majorant alone, not nonperturbative connected resummation or Yang–Mills clustering"
+    }
+  ],
+  "executed": [
+    {
+      "command": "functions.exec V8: runChecks() (same function definitions archived in check_character_annulus.js)",
+      "status": "success",
+      "geometry_L": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "enumerated": [
+        2,
+        4,
+        8,
+        16,
+        32
+      ],
+      "checks": "identical oriented boundary (two unit loops), Euler 0, one connected component, 8 boundary edges, manifold edge incidence, exact area 4L+4m, distinct surfaces"
+    },
+    {
+      "command": "functions.exec V8 BigInt rational factor check u=15/16",
+      "status": "success",
+      "numerator": "297707937890625",
+      "denominator": "281474976710656",
+      "positive_difference": "16232961179969"
+    },
+    {
+      "command": "functions.exec V8 besselI(n,beta) power series float",
+      "status": "success",
+      "beta20_u": 0.9259877485828845,
+      "beta24_u": 0.9381797688480591,
+      "beta24_factor": 1.0651680398087717,
+      "estimated_beta_critical": 21.830557498898834,
+      "accuracy": "floating only"
+    }
+  ],
+  "not_executed": [
+    "node replay from committed script",
+    "source Lean/Lake compilation",
+    "selected nonlinear kernel numerical simulation",
+    "SU2 lattice Monte Carlo",
+    "OS spectral/continuum proof"
+  ],
+  "scope_of_method_failure": "Absolute connected fundamental-character sheet bound based solely on positive face coefficient u_beta and surface counts without intertwiners/denominator resummation; not full selected-law correlation or all contour methods",
+  "progress_to_physical_rate": false,
+  "novelty": "classical strong-coupling limitation; source-normalization-specific explicit annulus diagnostic only",
+  "pr": "NO",
+  "next": "S should either assign a bounded source-specific test of full shared-tag back-pullback representation coefficients and a normalized cancellation mechanism, or PAUSE A; no more coefficient-only textbook strong-coupling tests",
+  "artifacts": [
+    "CHECKPOINT.md",
+    "RESULT.json",
+    "check_character_annulus.js",
+    "checks.json"
+  ]
+}

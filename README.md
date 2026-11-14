@@ -4,7 +4,7 @@ Read-only research archive and working notebook for investigating standalone rig
 
 **Status: research, no mass-gap proof, no verified physical exponential clustering estimate.**
 
-This repository is a **local bootstrap Git repository**, not a GitHub fork and not a checkout of the upstream construction. It preserves dated source-based research notes, executable finite diagnostics, negative results, and claim statuses from the conversation. Remote fork/push remains a separate user-controlled step.
+This is the **independent GitHub research repository** at [`bombadil-labs/ym-frontier-lab`](https://github.com/bombadil-labs/ym-frontier-lab), not a fork or checkout of the upstream construction. It preserves dated source-based research notes, executable finite diagnostics, negative results, and claim statuses from the conversation. The original local bootstrap commit (`a633360`) is preserved in a separate Git bundle; the GitHub import commit (`6f86213`) preserves the same tracked snapshot on top of the repository's preexisting initial README commit.
 
 ## Mission
 

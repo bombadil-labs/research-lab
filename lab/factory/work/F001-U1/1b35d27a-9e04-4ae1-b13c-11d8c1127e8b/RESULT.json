@@ -1,0 +1,122 @@
+{
+  "schema": "research-factory-result-v1",
+  "assignment_id": "F001-U1",
+  "question_id": "ym-replica-exchange",
+  "budget_family": "ym-connected-replica-method",
+  "run_id": "1b35d27a-9e04-4ae1-b13c-11d8c1127e8b",
+  "state_revision": 1,
+  "status": "complete",
+  "review_status": "unreviewed",
+  "outcome": "NARROW — exact obstruction to naive fixed-link partial two-copy swap (non-unit pair-weight and no independent replica-gauge equivariance)",
+  "original_words": "Follow the disagreement, not both entire worlds.",
+  "origin": "Assistant-generated IP-09 translation activated under Myk's narrative-led workshop authority, not a theorem Myk claimed",
+  "pump_ids": [
+    "IP-09",
+    "IP-04",
+    "IP-06",
+    "IP-10"
+  ],
+  "question": "Can a specified local exchange of two independent actual finite-cutoff SU2 field copies reverse a local loop contrast while preserving an exterior loop contrast, with a manageable exact source weight defect?",
+  "preserved_narrative": "Treat the surviving difference between two configurations as the protagonist; test what it costs to exchange that difference across an interface.",
+  "translation_losses": [
+    "The operation on matrix coordinates is not itself an identity-preserving equivalence on independent gauge orbits.",
+    "A finite link exchange is not a full account of possible physical continuations.",
+    "A bounded crossing-face *support* is not a dynamical suppression estimate."
+  ],
+  "source_pin": "yang-mills-group/OpenAI-YM-20261028@3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+  "source_manifest": "SOURCE_MANIFEST.json",
+  "assumptions": [
+    "Finite 4D periodic side n=4 with 1024 positively oriented edges and 1536 positively oriented plaquettes.",
+    "Fundamental SU2 Wilson law with strictly positive normalized density exp(-beta*sum_p price(faceValue U p)) relative to product Haar; exact diagnostic probes SU2 center-valued configurations only.",
+    "Two independent copies, bond set B consists of all four positive links of one plaquette; F and G are normalized real fundamental traces of disjoint plaquettes with complete edge reads inside B and outside B, respectively.",
+    "Partial coordinate swap is an involution preserving product Haar. Under a common gauge action it is equivariant, but not under the two-copy independent gauge group.",
+    "Full RG selected stage positivity only if a source History.Selected is supplied; not constructed here."
+  ],
+  "standard_algebra": {
+    "replica_identity": "Cov(F,G)=1/2 E[(F(U)-F(V))*(G(U)-G(V))]",
+    "partial_swap": "Q(T_B(U,V))=-Q(U,V); whole-copy swap Q(T_L(U,V))=Q(U,V)",
+    "reweighting": "Cov(F,G)=1/4 E[Q*(1-exp(-beta*delta_E_B))]",
+    "cross_faces": "delta_E_B=sum over p with 0<|face_edges(p) intersect B|<4 of [price(U*_p)+price(V*_p)-price(U_p)-price(V_p)]",
+    "novelty": "standard, not a new theorem"
+  },
+  "falsifier": "One source-valid finite SU2 configuration with delta_E_B≠0 disproves pair-law preservation for beta≠0; one independent-gauge equivalent pair with different swap defect disproves equivariance of this coordinate swap on the two-copy gauge quotient.",
+  "executed_checks": {
+    "command": "python3 check_replica_swap.py > checks.json && python3 -m py_compile check_replica_swap.py",
+    "script": "check_replica_swap.py",
+    "output": "checks.json",
+    "script_sha256": "070447067475530c2ded0c655096da23084776e9e1ca8786674daa23763aa418",
+    "output_sha256": "dacb51d254f79fa7eaef5db87a399bf5f015f5cd0f3491c695b34292c54be3a0",
+    "exact": "Only arithmetic on embedded SU2 center elements ±I, no floating point or Haar integration",
+    "results": {
+      "faces": 1536,
+      "edges": 1024,
+      "crossing_plaquettes": 20,
+      "changed_plaquettes": 1,
+      "local_contrast": [
+        2,
+        -2
+      ],
+      "external_contrast": [
+        2,
+        2
+      ],
+      "product_before_partial_after_full_after": [
+        4,
+        -4,
+        4
+      ],
+      "pair_energy_before_after_delta": [
+        32,
+        36,
+        4
+      ],
+      "pair_weight_ratio": "exp(-4*beta)",
+      "independent_gauge_pure_gauge_pair_energy_before_after": [
+        0,
+        40
+      ],
+      "common_gauge_commutation": true
+    },
+    "assertions": "passed",
+    "limitations": "Finite exact source configuration witness on a continuous-Haar-null set; falsifies universal swap identities, NOT a typical-event or physical correlation claim."
+  },
+  "generated_law_source_adapter": {
+    "description": "Rep.eval=exp(exponent)*gas; exponent=constant - inChannels - additive; gas is signed exact-cover sum, shape-compressed by WardBin. Positivity conditional on supplied History.Selected.",
+    "formal_ratio": "exp(delta_exponent)*gas(U*)gas(V*)/[gas(U)gas(V)] only where full selected density is positive",
+    "missing": [
+      "No uniform lower gas normalizer",
+      "No joint-tag posterior response estimate",
+      "Long path and regular-activity inspected supports",
+      "Exact-cover signed cancellation across flags",
+      "No independently gauge-equivariant swap or controlled physical separator estimate"
+    ]
+  },
+  "novelty": {
+    "verdict": "no new switching identity or mathematical novelty certified",
+    "literature": [
+      "https://ir.cwi.nl/pub/1472",
+      "https://arxiv.org/abs/2502.19942",
+      "https://arxiv.org/abs/2506.10765"
+    ],
+    "qualification": "Ising/Z2 and Potts-gauge graphical couplings exist in primary literature; no transfer to full continuous SU2 selected density established."
+  },
+  "scientific_implication": "A naive fixed-coordinate partial exchange gives a source-aligned crossing-energy defect but fails both exact pair-weight preservation and independent replica gauge covariance. Neither result excludes alternate couplings or physical clustering.",
+  "limitations": [
+    "No newly compiled Lean theorem",
+    "No continuous SU2 probability integration",
+    "No new physical rate",
+    "No normalization control for selected generated law",
+    "No selected-history existence",
+    "No remote covariance or mass gap"
+  ],
+  "recommendation": "Retire this naive implementation now. Require independent scientific plus narrative-fidelity review before any novel, gauge-aligned distinct proposal. Do not repeat the same swap under a new label.",
+  "pr_ready": false,
+  "next_gate": "Director should decide whether a genuinely gauge-compatible and source-derived interface coupling with controlled pair-law weight is possible; otherwise leave question paused or fallow. No automatic second unit until reviewer verdict.",
+  "files": [
+    "REPORT.md",
+    "RESULT.json",
+    "SOURCE_MANIFEST.json",
+    "check_replica_swap.py",
+    "checks.json"
+  ]
+}

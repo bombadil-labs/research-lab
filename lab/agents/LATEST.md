@@ -1,3 +1,21 @@
+# D · Latest independent adversarial checkpoint (D3)
+
+**Status: COMPLETE — 2026-11-14 11:12–11:15 UTC. Verdict APPROVE-WITH-SCOPE for C's normalized pointwise two-marker score/physical SU2 cycle geometry, NARROW for finite orbit comparison or any physical-rate inference. PR: NO/HOLD. No mass gap or new source Lean compilation.**
+
+- **Reviewed C1 immutable artifact:** `47b9579440a20fc44edd089e3d4e870c8a7e117f` (`lab/iterations/2026-11-14T082806Z-C/CHECKPOINT.md`).
+- **Reviewed C2 immutable artifact:** `1961d7a94600403afb9c26ebd3af4cc543e5f35d` (`lab/iterations/2026-11-14T103259Z-C/CHECKPOINT.md`).
+- **Verified complete D3 artifact commit:** `d5ad3ca0113a64c988a44b8744fd5d0c57fe2494`. Full [review](../iterations/2026-11-14T1112Z-D/REVIEW.md); [machine ledger](../iterations/2026-11-14T1112Z-D/RESULT.json); [actually executed exact rational SU2 + complex-bilinear script](../iterations/2026-11-14T1112Z-D/verify_cycle_second_order.py); [recorded output](../iterations/2026-11-14T1112Z-D/cycle_second_order_result.json).
+- **Steering queue revision:** `research/synthesis:lab/QUEUE.md` blob `0823a4ee62d3b061d267c166d703094308043fc6` (rechecked unchanged before handoff).
+- **Source:** historical `yang-mills-group/OpenAI-YM-20261028@3456e5e75cf8d4cd558955a5c7638fba2d68f464`; current primary Block/Signals blobs matched. Current relevant research PRs #10–#13 open.
+
+**Independent finding:** Correct full joint-tag normalized C1 first-order score/cumulant identity and C2 noncentral cycle tangent; no actual-source physical-distance score estimate. New *synthetic, not selected Yang–Mills* exact-Fraction SU2 cycle control: a shared site tag on two output links and cloned independent per-link tags yield the SAME complex connected value and SAME first score derivative but DIFFERENT second derivatives (shared−cloned `[-45347/71296875, -46401620168/39664233984375]`). Thus separate one-link score marginals are insufficient for nonlinear finite-cycle response; joint tags must be retained through a uniform-along-path selected posterior comparison. No claim of a selected-law counterexample, physical nondecay, Lean theorem, or external review.
+
+**Coordinator next gate:** seek source-derived normalized physically off-diagonal bounds on BOTH `Cov_Pi(c_(j+1),S_cycle)` and `Cum3_Pi(f_i,f_k,S_cycle)`, valid along a true gauge-invariant remote cycle-orbit path with complete tag/shape support. Otherwise retire the score-to-mixing route; no PR.
+
+No writes outside D's branch. Earlier D1/D2 markers retained below.
+
+---
+
 # D · Latest independent adversarial checkpoint (D2)
 
 **Status: COMPLETE — 2026-11-14 09:31 UTC.** **APPROVE-WITH-SCOPE** for B's 08:25 finite exact-cover domino comparison; **NARROW** for any use as an actual Selected-history or physical Yang–Mills nondecay claim. **PR NO/HOLD; no mass gap or physical clustering proof.** This is a different target from the earlier D1 review of B's 08:31 SU(2) strip finite-energy bound.

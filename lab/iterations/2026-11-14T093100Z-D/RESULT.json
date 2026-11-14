@@ -1,0 +1,58 @@
+{
+  "review_id": "2026-11-14T093100Z-D",
+  "lane": "D",
+  "status": "COMPLETE",
+  "target": {
+    "lane": "B",
+    "checkpoint": "lab/iterations/2026-11-14T0825-B/CHECKPOINT.md",
+    "commit": "589121d9d8e1072c765a06ac739b42178045e782",
+    "blob": "6263c75fa8541f1f2ecb25a1b055f77c7c4258e8"
+  },
+  "distinct_prior_review": "lab/iterations/2026-11-14T090322Z-D/REVIEW.md",
+  "verdict": {
+    "finite_model": "APPROVE-WITH-SCOPE",
+    "selected_su2_history": "NARROW / uninstantiated",
+    "physical_clustering": "NOT PROVED",
+    "mass_gap": "NOT PROVED",
+    "pr": "NO/HOLD"
+  },
+  "source": {
+    "upstream_pin": "yang-mills-group/OpenAI-YM-20261028@3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+    "current_matching_blobs": {
+      "Gas": "5664b687f1743ed11fd2ed51a21011aa4fa550b2",
+      "Activities": "68d9b34b5ad48022c1717158da1978f67fffb7c8",
+      "Masks": "67be3989459e1cba1f9840ab4187c817b6738a4a",
+      "History": "33365810cb4e12dac569e2e3b8d5436268614c0f"
+    },
+    "T03_T04_checked": true,
+    "open_related_PRs": [
+      10,
+      11,
+      12,
+      13
+    ]
+  },
+  "checks": {
+    "transfer_vs_enumeration_Fraction": 24,
+    "polynomial_exact_Fraction": 4,
+    "vanishing_fallback_Fraction_lower_bound": 4,
+    "fixed_fallback_Fraction": 4,
+    "source_Lean_compiled": false,
+    "selected_history_instantiated": false,
+    "commands_run": [
+      "python3 -m py_compile /mnt/data/ym_d_domino_transfer_audit.py",
+      "python3 /mnt/data/ym_d_domino_transfer_audit.py > /mnt/data/ym_d_domino_transfer_result.json",
+      "additional independent Fraction polynomial verification for k=4,6,8,12"
+    ]
+  },
+  "new_scope": "Volume-dependent delta_k -> 0 is essential to the nondecaying exact-cover toy, while fixed positive delta makes a primitive 2x2 transfer with subunit r and synthetic exponential covariance decay; the source KBound does not guarantee either a uniform lower channel or actual selected annular mixing.",
+  "artifact_files": [
+    "lab/iterations/2026-11-14T093100Z-D/CHECKPOINT.md",
+    "lab/iterations/2026-11-14T093100Z-D/verify_domino_transfer.py",
+    "lab/iterations/2026-11-14T093100Z-D/transfer_result.json",
+    "lab/iterations/2026-11-14T093100Z-D/RESULT.json"
+  ],
+  "missing": "A source-derived normalized selected-law gauge-invariant connected shell response uniformly in N,p,j/physical distance, retaining full exp(c-T)*signed shape-compressed gas, tags, endpoint, scale increments and spectral transfer",
+  "synthesis_next": "Inspect exact selected History.steps shell comparison; seek source-specific conditional irreducibility or rare-bad-shell suppression without assuming target mixing; else retire.",
+  "overlap_caveat": "Older 12-cycle D referee and newer 4-slot D sprint overlap; the prior D1 reviewed a different B strip result. Do not count repeated date-stamped runs as sequential confirmations."
+}

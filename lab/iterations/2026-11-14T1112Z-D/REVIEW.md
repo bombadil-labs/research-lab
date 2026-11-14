@@ -1,0 +1,70 @@
+# D3 — independent adversarial review of C's selected-kernel two-marker score bridge
+**Date:** 2026-11-14 11:12–11:14 UTC. **Verdict:** **APPROVE-WITH-SCOPE** for the pointwise normalized first-score identities; **NARROW** any conclusion about finite remote-orbit comparison, multiscale mixing or spectral mass. **PR: NO/HOLD**. This is distinct-execution model review, not human peer review, and no Lean source compilation.
+
+## 0. Reset and falsification contract
+
+The actual unsolved target is a normalized, gauge-invariant, physical-separation connected covariance/response inequality for the **selected four-dimensional SU(2)** RG history with cutoff `N`, period `p`, stage `0≤j<N`, the chosen phase, all physical supports and a common positive physical decay rate. Even success at a fixed step must be combined with interacting terminal covariance, every fluctuation increment, continuum/volume limits, reflected/adjointed dense states and an exponential physical-time spectral theorem. Neither such a rate nor a mass gap is proved.
+
+**Exact claim audited:** C1's source-shaped pointwise identities `c_j=Q_j c_(j+1)+Cov_Qj(f_i,f_k)` and `D_V c_j=Cov_Pi(c_(j+1),S_V)+Cum3_Pi(f_i,f_k,S_V)` at immutable C commit `47b9579440a20fc44edd089e3d4e870c8a7e117f`, `lab/iterations/2026-11-14T082806Z-C/CHECKPOINT.md` blob `455286822190f8a00f69bdfa41f944727c74f381`. Also source-tested C2's subsequent four-edge gauge-equivariant orbit variation at immutable commit `1961d7a94600403afb9c26ebd3af4cc543e5f35d` (`CHECKPOINT.md` blob `4be24e539772da7c748923ee74fa177959b8c2e8`). Both are COMPLETE, not merely scheduled.
+
+**One adversarial test:** Does the full-source conditional score calculus preserve the two-marker *complex-bilinear product mode* under a genuinely noncentral SU(2) four-edge physical-cycle variation, and would replacing correlated per-link tags by independent clones—while keeping identical one-link tag marginals and the same first connected-score derivative—incorrectly predict the next response needed for finite-boundary integration? **Stop** after exact verification/falsification; do not assume posterior mixing to manufacture a distance rate.
+
+**Steering authority:** `research/synthesis:lab/QUEUE.md` blob `0823a4ee62d3b061d267c166d703094308043fc6`, read after `lab/SPRINT_2026-11-14.md` and `lab/SPRINT_TASKS.json`. It specifically directs D to C1. Later completed C2 read as an independent extension; B2 and A2 also read, not newly reviewed here. D previous D1/D2 marker preserved. No PAUSE/RETIRE flag at start.
+
+## 1. Source audit: exact normalization and correct scope
+
+Historical upstream `yang-mills-group/OpenAI-YM-20261028@3456e5e75cf8d4cd558955a5c7638fba2d68f464` and current matching key blobs:
+
+- `YM/RG/Block.lean` blob `b5b53828c5fb3fe94e1a69a4b0a24625371290ad`: `StepData.Choices` pairs **one shared site-tag function** with conditional bond tags; `likelihood` is the complete joint tag probability. `noise` is a product of strictly positive *conditional output link* kernels at fixed `(U,tags)`, NOT an assertion of independent marginal predictions. `density` sums the tag products and `density_total` integrates output links to one.
+- `YM/RG/History.lean` blob `33365810cb4e12dac569e2e3b8d5436268614c0f`: `Rep.eval=exp(exponent)*activities.gas`; individual signed exact-cover gas activities are NOT positive probabilities. `Selected.steps` equates the complete push at consecutive levels; `Selected` is a supplied history hypothesis, not an existence theorem. `partition_eq` keeps the vacuum normalization.
+- `YM/Extra/MULTISOURCE_TRAJECTORIES/Signals.lean` blob `b74a5ab3dca8d4d3d81fad80bff1e3c3c04f4bf2`: `Insertions.source` takes the whole marker mode, `total_step` adds `Ride.bump(block)`, `vac_eq` matches `Rep.eval`, `vac_pos` makes the **full density** positive, `ratios` divide by the full same-level vacuum, `cumulant` extracts the connected two-marker mode, and `cumulant_gauge` proves gauge invariance under its stated `Symmetric` premise.
+- `YM/Extra/MULTISOURCE_TRAJECTORIES/Block.lean` blob `7d84df86a4ee16bcd40762e36734fae64515b0a2`: `extended_smooth` and `extended_push` justify output-variable smoothness with measurable, possibly discontinuous hidden `U` choices. The physical `U` branch selector does **not** get differentiated.
+- `YM/Lattice/Scale.lean` blob `4efad799c5afc57f59cda001d6708a6f88de80df` has `a_step(j): a_(j+1)=a_j/L_j`; `YM/Overlay/Engine.lean` blob `775ee053f3f5f76adef991ba760f552c0cef1b26` has `Ride.bump`. Hence `f_(s,j)=a_j^{-D_s} total_(s,j)/vacuum_j=Q_j f_(s,j+1)`. This must be established for product mode `{i,k}`, not only singletons.
+- `YM/Gauge/MatrixGroup.lean` blob `9db6c958d7502f354bb0562cec862ac6b7fd2364`: `price=1-ReTr/2` for SU2, `probHaar` probability Haar; the differentiable output score is `S_V=κ/2 Σ_e ReTr(dot V_e Q_e(U,t)^{-1})` with `κ=beta_(j+1)*kernel.penalty`.
+
+For fixed finite `N,p,j` conditional on `H.Selected`, define `w(U,t;V)=v_(j+1)(U) likelihood(U,t) noise(beta,prediction(U,t),V)`; `v_j(V)=∫Σ_t w,d prior_f>0`. Then `Pi_V=w/v_j(V)` is the correctly normalized **joint fine-field/tag posterior**, and `Q_j` is its `U` marginal. The full signed shape-compressed gas survives inside positive `v_(j+1)`; it is neither discarded nor differentiated as a separate positive gas. Finite tag set, compact finite gauge configuration, positive denominator, and bounded output-noise derivatives justify differentiation of this exact integral; no unproved countable labelwise sum interchange is needed.
+
+For any fixed fine observable `X(U)` and differentiable coarse output path, writing `S=(log noise)'` and `T=(log noise)''`, the standard **complex-bilinear** identities are
+`M'_X=Cov_Pi(X,S)`,
+`M''_X=Cov_Pi(X,S²+T)-2 E_Pi[S] Cov_Pi(X,S)`.
+For `F=f_(i,j+1)`, `G=f_(k,j+1)`, `H=c_(j+1)` with `f_(ik,j+1)=FG+H`, source product transport yields
+`c_j=E_Pi[H+FG]-E_Pi[F]E_Pi[G]=E_Pi[H]+Cov_Pi(F,G)`
+and hence
+`c'_j=Cov_Pi(H,S)+Cum3_Pi(F,G,S)`.
+No conjugate is silently inserted; a physical reflected/adjointed marker must be specified **before** the bilinear differentiation. These are exact fixed-stage calculus identities, not a positive-rate theorem and not a novel upstream Lean result.
+
+For the C2 **simple, distinct-edge** oriented four-link loop, its suffix-transported `X=(Hol-Hol^{-1})/2` with `λ_e=1/4` yields `dot Hol=Hol X`, `(ReTr Hol/2)'=-(1-χ²)`. It is genuinely non-pure-gauge for `0<θ<π`. The `Σ||dot V_e||=sin θ` and integrated `≤π` cost are in **unit-quaternion speed normalization**, not by themselves a YM probability estimate. The generator vanishes at central `Hol=±I`; comparisons to those orbits need limiting continuity plus a uniform derivative bound along the entire path. A single cycle-angle path can change other cycle observables and cannot compare arbitrary exteriors at fixed remaining orbit variables.
+
+**Tag-equivariance scope note:** C2's quaternion test hand-transforms all four predictors `Q_e` under gauge action and checks a pointwise score identity. The inspected source `Calendar.BlockControl.gauge` is a property of the **tag-summed density**. That statement alone does not certify that each fixed tag label's prediction transforms covariantly without possible tag relabeling. The gauge invariance of normalized **integrated** `c_j` follows from `Signals.cumulant_gauge` under its premises; using pointwise fixed-label score invariance as a new source theorem would require an extra proof. This is a scope gap, **not** a counterexample to source covariance or C's score calculus.
+
+## 2. Independent executed exact-rational adversary
+
+Artifact `verify_cycle_second_order.py` is Python 3 **standard library only**, 5,735 UTF-8 bytes, SHA256 `0c0861416ebc7f63875663a9a3482896065a41e7efcb42e3a4fac8d271b3594b`, Git blob `62415f5ebbeec65c9e865c74211c2f092bc3a3f3`. Its uploaded content blob was fetched and exactly matched the locally executed Git blob. Receipt `cycle_second_order_result.json` is 1,548 bytes, SHA256 `ef2172f1591d229c7279ad64e41d631dfc83a8a45c86ff37ef4c13cfda54f285`, Git blob `da817f4315fd6f454e30dbc65d4b559a0490eed7`, also verified against local.
+
+**Actually executed:** `python3 verify_cycle_second_order.py > cycle_second_order_result.json` (exit 0), `python3 -m py_compile verify_cycle_second_order.py` (exit 0), `git hash-object` and `sha256sum` on both explicit files. `command -v lean` and `command -v lake` yielded neither executable; **no Lean compilation or axiom report**. A wildcard `sha256sum` returned nonzero solely because it included the Python `__pycache__` directory; file-specific hashes succeeded; no mathematical test failed.
+
+**Construction:** A noncentral based four-link SU2 holonomy `H=(3/5,4/5 i)`, traversals `+,-,+,-`, exact quaternion products and differentiated words with `dot χ=-16/25`; `κ=1`, `λ=1/4`. Three fine latent states `U` with strictly positive rational priors and two tag outcomes with `P(tag=+|U)=(1/4,1/2,3/4)`. The *same* site tag controls both output edges 0 and 2; their (SU2) predictors have equal baseline cosine `3/5` but opposite tag-sensitive tangent scores. Edges 1 and 3 use fixed axes. At the baseline, `ReTr(V_e Q_e^{-1})/2=3/5` for **every** hidden state and edge, so the common exponential noise factor cancels exactly and all baseline posterior weights and score derivatives are **rational**. The complex-bilinear fine marker values and a nonzero finer connected mode `H(U)` stress both C1 terms.
+
+The **independent cloned-tag control** replaces the one shared tag for edges 0 and 2 with independent tags of the same per-edge conditional law. This clone is NOT an actual source kernel or selected YM law. It is a falsifier to the *inference from separate link score/marginals to a complete finite physical cycle response*, not to the C1 identity itself.
+
+**Results (exact fractions):** both models have the identical complex connected value and identical first derivative
+`c'_j=(-101009/11407500, -1748309479/453305531250)`.
+For shared tags, `E[S²]=64/625`; for cloned tags, `E[S²]=112/1875`, a difference of `16/375`. Their exact second derivatives differ:
+- shared `(-1527499/213890625, -1683536314/1133263828125)`;
+- cloned `(-1391458/213890625, -4174050274/13221411328125)`;
+- shared minus cloned `(-45347/71296875, -46401620168/39664233984375)`, **nonzero**.
+
+Why: with per-edge score `a t`, `a=4/25`, shared `S=a(t+t)=2at`; cloned `S=a(t_0+t_2)`. For `m(U)=E[t|U]`, the conditional score variance/second-moment difference is **`2a²(1-m(U)²)`**. The first derivative sees only `E[S|U]` and agrees, while the second sees `S²` and differs. The exact SU2 initial cycle tangent and complex two-marker first-score identity PASS in both models. This explains a specific *joint tag cross-moment* missing from any attempt to infer full physical orbit comparison using only independent per-link marginals.
+
+Scope: a synthetic finite conditional table with chosen rational quaternion predictors and chosen complex fine modes, not a proof that these labels/fields occur in `Patch`, `Activities.Valid`, `H.Selected` or a reflected physical mode. The group path changes real SU2 cycle holonomy, but the synthetic fine markers have not been embedded as actual gauge-invariant Wilson fields. It is **not** selected-law nondecay, a physical lower bound, a counterexample to actual Yang–Mills, or an upstream theorem.
+
+## 3. Physical obstruction, prior art, decision
+
+- **C1 first identity: APPROVE-WITH-SCOPE.** Algebra, complete normalization, marker scaling and full shared tags check out. It has the standard score-cumulant derivation already implicit in normalized conditional expectations, not a new physical estimate. The C1 five-atom surrogate used floats; this independent exact-fraction complex/SU2 cycle control is different.
+- **C2 physical-cycle geometry: APPROVE-WITH-SCOPE.** Noncentral orbit tangent is physical, correct signed orientation and group noise score. The finite `≤π` path price is *conditional* on a **selected-law** per-link-speed normalized score-cumulant estimate uniform along the full path. Central endpoints need limiting care and unrelated orbit coordinates may change. Fixed-label source tag covariance is not independently established by the cited tag-summed theorem.
+- **Finite remote-boundary comparison from isolated first-score data: NARROW/REJECT.** The exact shared-vs-cloned construction agrees at first order but disagrees at second; no independent-link reconstruction. The actual source demands one jointly normalized posterior all along the path.
+- **Physical decay: FAIL/OPEN.** None of the read `KernelReads.Probability` (empty), speculative `Service.Offers`, `Marginal.Keep.block` (requires product marginal), `Insides.back_product` (forward only), or existing `EveryPhase.Decay.inverse_square` supplies a positive selected-law physical separation rate for `Cov_Pi(H,S_cycle)` and `Cum3_Pi(F,G,S_cycle)`. All N/p/j/phase/physical units, terminal `P0`, fluctuation telescope and T04 heat bridge remain to be paid.
+
+Current prior-art comparison: `rohanarun/yang-mills-mass-gap-auto-research@ff784a0ae4a886580dfb8e0c7aa4e9dac6ce94f6`: T03 retains the normalized reverse kernel, connected source and endpoint; T04 states the limit gap. Current open related PRs #10–#13, all different scoped estimates. This exact synthetic joint-tag *second-order* countercontrol is an independent adversarial diagnostic, **not** a proposed PR theorem. Avoid the retracted 'missing branch producers' claim; existing upstream branch control was successfully replayed by the research project.
+
+**Next one discriminating gate for coordinator:** On the actual selected posterior, use one fixed pair of gauge-invariant closed Wilson modes and a remote genuine cycle-orbit path; source-prove a nontrivial, **uniform-along-path and complete-joint-tag** connected score estimate that decreases with the full physical separation, or identify the exact absent normalized signed-shape producer and retire the score-to-mixing route. Distinguish the analytic differentiation (verified) from the dynamical bound (missing). No new schedule, PR, merge, or external write.

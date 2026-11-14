@@ -1,0 +1,75 @@
+{
+  "schema": "ym-project-run-result-v1",
+  "project_id": "selected-response",
+  "utc": "2026-11-14T20:19:06Z",
+  "decision": "NARROW — retire worst-case terminal one-link beta-uniform Dobrushin producer",
+  "status": "unreviewed",
+  "source_upstream_pin": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+  "source_head_checked_matches": true,
+  "claim_type": "source-aligned written SU2 Wilson-law disintegration, source-compatible terminal high-beta coupling falsifier, exact finite geometry controls plus approximate continuous Haar quadrature; NOT newly compiled Lean",
+  "exact_claim": "For every n>=4 divisible by 4 and all beta>0, valid exterior assignments differing in exactly one link make the actual bare SU2 Wilson central-link conditional law Haar versus exp(-2 beta x) Haar/Z, x=ReTr(U)/2. TV<1 for finite beta and TV->1 as beta->infty. Hence no beta-independent q<1 uniformly bounds worst-case single-exterior-link conditional influence at the terminal; under supplied Selected and G.Simple the terminal beta grows with cutoff uniformly in p.",
+  "scope": "four-dimensional fundamental SU2 periodic bare Wilson UV terminal conditional at n multiple of four; two touching full-corner gauge-invariant plaquettes; arbitrary local exterior fields; conditional selected history only",
+  "predeclared_falsifier": "six staple ext links not distinct, affect extra faces containing central link, or source Wilson energy not 6-m*x, or continuous SU2 tilt not concentrating",
+  "actual_falsifier_outcome": "No predeclared falsifier triggered: exact rational torus faces at n=4 and 8, and analytic Haar cap proof.",
+  "upstream_existing_lean": [
+    "Wilson.energy",
+    "Wilson.bare",
+    "Wilson.law",
+    "Gauge.price",
+    "Gauge.probHaar",
+    "History.Selected.starts",
+    "History.Conv.band",
+    "Schedule.divergent",
+    "Gauge.slopeConstant_pos"
+  ],
+  "new_source_lean_compiled": false,
+  "selected_history_constructed": false,
+  "full_selected_gas_considered_in_derived_contraction": false,
+  "physical_R_rate_proved": false,
+  "selected_response_covariance_proved": false,
+  "mass_gap_proved": false,
+  "specific_producer_ruled_out": "worst-case single-exterior-bond TV contraction bounded by a q<1 common across beta and terminal UV cutoffs",
+  "not_ruled_out": [
+    "finite-beta local contraction with beta-dependent coefficient",
+    "typical/annealed boundary coupling",
+    "block level dynamical mixing",
+    "physical separated-loop covariance decay"
+  ],
+  "controls": {
+    "script": "verify_terminal_influence.py",
+    "receipt": "checks.json",
+    "predeclaration": "PREDECLARATION.json",
+    "command": "python3 verify_terminal_influence.py > checks.json && python3 -m py_compile verify_terminal_influence.py",
+    "python": "3.13.5",
+    "exit_code": 0,
+    "exact_torus_sizes": [
+      4,
+      8
+    ],
+    "exact_energy_differences": [
+      "0",
+      "128/65"
+    ],
+    "exact_Q8_tv": "15/136",
+    "continuous_beta50_tv": 0.9861678286,
+    "quadrature_panels": [
+      8000,
+      16000
+    ],
+    "finite_controls_only": true,
+    "sha256": {
+      "script": "2a95f4fa274650b2805b063e890f6390913ce1b780be548139375210c435c088",
+      "receipt": "320499a4b8b127c8bea0bba79301af597cec2a2c669cd4e14d1ac3dab11e6b1f",
+      "predeclaration": "24a42a86db834a269a6ae39ec18c159b37fc6f450a8f1d742cfb1a13cee72932"
+    }
+  },
+  "next_gate": "Pause/retire worst-case terminal one-bond Dobrushin route. Independent reviewer audit source SU2 law and conditional high-beta endpoint first. Any next P1 producer must derive actual normalized joint physical covariance with full shared tags and signed gas, or stop if only desired mixing is assumed.",
+  "limitations": [
+    "full selected reference + regular + signed shape-compressed exact-cover gas not treated here: only actual bare UV terminal",
+    "plaquettes share central edge and are not physically separated",
+    "high-beta selected endpoint implication conditional on unconstructed History.Selected / G.Simple",
+    "uncompiled source-aligned argument, not a new Lean theorem",
+    "no cutoff-uniform positive physical response or spectral bridge",
+    "not independent human-reviewed"
+  ]
+}

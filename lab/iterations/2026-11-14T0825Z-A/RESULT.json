@@ -1,0 +1,117 @@
+{
+  "track": "A",
+  "run_started_local": "2026-11-14T03:15:07-05:00",
+  "status": "COMPLETE",
+  "verdict": "NARROW_METHOD_FAIL_NO_PHYSICAL_DECAY",
+  "scientific_goal": "normalized gauge-invariant positive-rate physical-separation covariance for actual selected 4D SU(2) RG histories, including terminal, increments, and spectral bridge",
+  "selected_question": "Can full one-step forward conditional product factorization plus Wilson bare fine endpoint and global Taylor expansion yield a noncircular distance estimate for separated coarse plaquette traces?",
+  "queue_ref": "research/synthesis",
+  "queue_blob_sha": "6e0e65fbbb9c07a96f2754ad002c629df15c18de",
+  "sprint_blob_sha": "5b251dfc8f45430c7b21c88009f2fba2247d5263",
+  "upstream": {
+    "repo": "yang-mills-group/OpenAI-YM-20261028",
+    "commit": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+    "head_rechecked": true,
+    "blobs": {
+      "YM/RG/Block.lean": "b5b53828c5fb3fe94e1a69a4b0a24625371290ad",
+      "YM/RG/History.lean": "33365810cb4e12dac569e2e3b8d5436268614c0f",
+      "YM/RG/Patch.lean": "1ba0ee683120d9355e9501b8139a31e8b8b752b8",
+      "YM/RG/PathActions.lean": "da99ef6eb9a0467e319ea476f6893d64c7b140de",
+      "YM/RG/Activities.lean": "68d9b34b5ad48022c1717158da1978f67fffb7c8",
+      "YM/Next/UV_STRESS/Bonds.lean": "c8b6aa0b5c881cd36f909cf55958afb3aa455dc1",
+      "YM/Next/UV_STRESS/Insides.lean": "09262e4f30631cbd4815295f7a2212fcea20a4ff",
+      "YM/Next/UV_STRESS/Influence.lean": "3e3c59609751583eba977e38d2c92abe49896387",
+      "YM/Wilson/Law.lean": "89ac2a90f9b29bb36145a84001277dd579af7993",
+      "YM/Extra/MULTISOURCE_TRAJECTORIES/Signals.lean": "b74a5ab3dca8d4d3d81fad80bff1e3c3c04f4bf2",
+      "YM/Extra/MULTISOURCE_TRAJECTORIES/KernelReads.lean": "68ea1ca4b257dbb73ca53a754a759c2e1e52edf8",
+      "YM/Extra/MULTISOURCE_TRAJECTORIES/Service.lean": "1f68214a97e7138ab9b89f0ffeb0235819e397b7",
+      "YM/Extra/MULTISOURCE_TRAJECTORIES/Localization.lean": "7edb779ed2c0c3546401a9638c39a720cc34d82a",
+      "YM/AnalyticNext/CONNECTED_LOG_IDENTITY/Marginal.lean": "32ef9c834f089176d9a97a2fe3be781bc89b606d"
+    }
+  },
+  "related_repo": {
+    "repo": "rohanarun/yang-mills-mass-gap-auto-research",
+    "head": "ff784a0ae4a886580dfb8e0c7aa4e9dac6ce94f6",
+    "current_prs": [
+      10,
+      11,
+      12,
+      13
+    ]
+  },
+  "quantifiers": {
+    "gauge": "fundamental SU(2); 4D periodic lattice",
+    "history": "Any H satisfying H.Selected and Levels/Fits; no witness supplied",
+    "levels": "N >= 1, j=N-1, fine beta_N=H.beta N p N",
+    "volumes": "p large enough for separated disjoint site and shadow reads; no all-p estimate",
+    "observables": "Two real normalized gauge-invariant positive plaquette trace F_A,F_B on disjoint coarse site supports A,B, pullbacks f=back F_A, g=back F_B",
+    "separation": "ell >=1 minimum number of Wilson fine-face factors connecting read sets of f,g in the Haar-link dependency graph",
+    "physical_scale": "No positive physical m; ell in fine-face graph only",
+    "coupling": "beta_N >= hatBeta_N/2 > 1/2 from Conv.band and Fits.delayed"
+  },
+  "claims": [
+    {
+      "id": "A1",
+      "statement": "Cov_{P_{N-1}}(F_A,F_B)=Cov_{Wilson beta_N}(back F_A,back F_B) for disjoint coarse site supports",
+      "evidence": "written source application of existing Lean back_product and selected push",
+      "novelty": "not claimed",
+      "implication": "No one-step conditional noise covariance for that coarse separated pair",
+      "limitation": "Not reverse Q_j transport; no mixing rate"
+    },
+    {
+      "id": "A2",
+      "statement": "For f,g with disjoint fine read sets and graph face chain length ell>=1, d^k/dt^k Cov_{Wilson t}(f,g)|_{t=0}=0 for 0<=k<ell, holding f,g fixed",
+      "evidence": "written cumulant connectivity proof under product Haar",
+      "novelty": "standard analytic graph/cumulant argument specialized to source",
+      "implication": "separation-dependent Taylor order",
+      "limitation": "no actual cutoff-uniform exponential decay"
+    },
+    {
+      "id": "A3",
+      "statement": "|Cov_{Wilson beta_N}(f,g)| <= B_(ell+2)(2 beta_N M)^ell/ell! for |f|,|g|<=1, with M=6n^4; RHS >1 for every selected beta_N>1/2 and ell>=1",
+      "evidence": "written cumulant partition bound and exact selected coupling inequality",
+      "novelty": "method exclusion, not physical no-go",
+      "implication": "global absolute Taylor control is vacuous; must preserve connected-face cancellations",
+      "limitation": "does not rule out a cluster/contour expansion with local cancellation"
+    }
+  ],
+  "executed": [
+    {
+      "command": "python3 /mnt/data/ym_joint_response_laneA/check_face_chain.py > /mnt/data/ym_joint_response_laneA/face_chain_results.json",
+      "exit_code": 0,
+      "artifact": "check_face_chain.py",
+      "result": "face_chain_results.json",
+      "cases": 5,
+      "scope": "support graph only"
+    },
+    {
+      "command": "python3 -m py_compile /mnt/data/ym_joint_response_laneA/check_face_chain.py",
+      "exit_code": 0,
+      "scope": "syntax"
+    },
+    {
+      "command": "sha256sum /mnt/data/ym_joint_response_laneA/check_face_chain.py /mnt/data/ym_joint_response_laneA/face_chain_results.json",
+      "exit_code": 0,
+      "sha256_local": {
+        "check_face_chain.py": "99ee010c1f135361a38bfac7f594699c4cd22caec74c77bc7025adc0123032b8",
+        "face_chain_results.json": "ba9241fd2533ebb924c7dfc746b57a9daf9cf8f6f0744765658268e40e801d21"
+      }
+    }
+  ],
+  "not_executed": [
+    "Lean/Lake compilation",
+    "SU2 Monte Carlo",
+    "full selected-history simulation",
+    "continuum/spectral proof"
+  ],
+  "physical_progress": false,
+  "route_retired": "Global absolute Wilson-energy Taylor remainder at selected finest coupling",
+  "next_bounded_test": "Attempt an honest source-justified connected-face/contour bound for the actual full-shared-tag back-pullback pair in selected high-beta_N Wilson law, with constants independent of p,N and a physical scale; stop if only perturbatively-small beta_N estimates exist",
+  "pr": "NO",
+  "files": [
+    "CHECKPOINT.md",
+    "RESULT.json",
+    "check_face_chain.py",
+    "face_chain_results.json"
+  ]
+}

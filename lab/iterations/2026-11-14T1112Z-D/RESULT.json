@@ -1,0 +1,127 @@
+{
+  "run": "D3-2026-11-14T1112Z",
+  "lane": "D",
+  "status": "COMPLETE",
+  "verdict": "APPROVE-WITH-SCOPE on C1 first-order source application and C2 SU2 cycle geometry; NARROW on physical integration, joint tags, and any spatial inference",
+  "pr": "NO/HOLD",
+  "review_target": [
+    {
+      "lane": "C",
+      "artifact_commit": "47b9579440a20fc44edd089e3d4e870c8a7e117f",
+      "path": "lab/iterations/2026-11-14T082806Z-C/CHECKPOINT.md",
+      "blob": "455286822190f8a00f69bdfa41f944727c74f381",
+      "claim": "c_j=Q_j c_(j+1)+Cov_Qj(f_i,f_k); D c_j=Cov_Pi(c_(j+1),S)+Cum3_Pi(f_i,f_k,S)"
+    },
+    {
+      "lane": "C",
+      "artifact_commit": "1961d7a94600403afb9c26ebd3af4cc543e5f35d",
+      "path": "lab/iterations/2026-11-14T103259Z-C/CHECKPOINT.md",
+      "blob": "4be24e539772da7c748923ee74fa177959b8c2e8",
+      "claim": "gauge-equivariant noncentral SU2 four-link cycle path with exact posterior score and <=pi unit-quaternion link length"
+    }
+  ],
+  "authority": {
+    "repo": "bombadil-labs/ym-frontier-lab",
+    "branch": "research/synthesis",
+    "queue_blob": "0823a4ee62d3b061d267c166d703094308043fc6",
+    "charter_blob": "5b251dfc8f45430c7b21c88009f2fba2247d5263",
+    "sprint_task_blob": "a3d84031b714c5967d2e7d66839bf0a0ad38be00"
+  },
+  "source": {
+    "upstream": "yang-mills-group/OpenAI-YM-20261028",
+    "pin": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+    "matched_current_main": [
+      "YM/RG/Block.lean",
+      "YM/Extra/MULTISOURCE_TRAJECTORIES/Signals.lean"
+    ],
+    "blobs": {
+      "YM/RG/Block.lean": "b5b53828c5fb3fe94e1a69a4b0a24625371290ad",
+      "YM/RG/History.lean": "33365810cb4e12dac569e2e3b8d5436268614c0f",
+      "YM/RG/Patch.lean": "1ba0ee683120d9355e9501b8139a31e8b8b752b8",
+      "YM/Extra/MULTISOURCE_TRAJECTORIES/Signals.lean": "b74a5ab3dca8d4d3d81fad80bff1e3c3c04f4bf2",
+      "YM/Extra/MULTISOURCE_TRAJECTORIES/Block.lean": "7d84df86a4ee16bcd40762e36734fae64515b0a2",
+      "YM/Lattice/Scale.lean": "4efad799c5afc57f59cda001d6708a6f88de80df",
+      "YM/Overlay/Engine.lean": "775ee053f3f5f76adef991ba760f552c0cef1b26",
+      "YM/Gauge/MatrixGroup.lean": "9db6c958d7502f354bb0562cec862ac6b7fd2364",
+      "YM/Extra/MULTISOURCE_TRAJECTORIES/KernelReads.lean": "68ea1ca4b257dbb73ca53a754a759c2e1e52edf8",
+      "YM/Extra/MULTISOURCE_TRAJECTORIES/Service.lean": "1f68214a97e7138ab9b89f0ffeb0235819e397b7",
+      "YM/AnalyticNext/CONNECTED_LOG_IDENTITY/Marginal.lean": "32ef9c834f089176d9a97a2fe3be781bc89b606d",
+      "YM/Next/UV_STRESS/Insides.lean": "09262e4f30631cbd4815295f7a2212fcea20a4ff",
+      "YM/EveryPhase/Decay.lean": "777e82419b45d309700109dce01bc3cb790d29c8"
+    }
+  },
+  "comparison": {
+    "repo": "rohanarun/yang-mills-mass-gap-auto-research",
+    "pin": "ff784a0ae4a886580dfb8e0c7aa4e9dac6ce94f6",
+    "tracks": [
+      "auto-research/tracks/T03-infrared-estimates.md",
+      "auto-research/tracks/T04-limits-and-scales.md"
+    ],
+    "prs": [
+      "#10",
+      "#11",
+      "#12",
+      "#13"
+    ],
+    "overlap": "Existing normalized reverse kernel, static connected-source and terminal covariance telescope; no new PR novelty claimed"
+  },
+  "falsifier": "A physically noncentral SU2 four-edge cycle path under a strictly positive finite hidden-field+tag exponential-noise table; compare one shared tag touching links 0 and 2 versus independent per-link clones with identical conditional one-link marginals. Verify complex-bilinear two-marker first-score identity and whether next response is determined by first marginals.",
+  "outcome": {
+    "first_identity": "PASS exact algebra; fixed-stage conditional on H.Selected",
+    "cycle_geometry": "PASS exact noncommutative SU2 oriented-word derivative and source noise score",
+    "shared_vs_independent": "Same conditional connected mode and first derivative; second derivatives differ exactly due crossed shared-tag score moment",
+    "first_derivative": [
+      "-101009/11407500",
+      "-1748309479/453305531250"
+    ],
+    "shared_minus_cloned_second_derivative": [
+      "-45347/71296875",
+      "-46401620168/39664233984375"
+    ],
+    "score_second_moment_difference": "16/375",
+    "missing_crossed_term": "For a=4/25 and m(U)=E[t|U], shared-minus-cloned E[S^2|U]=2a^2(1-m(U)^2)",
+    "source_selected_counterexample": false,
+    "physical_decay_proved": false,
+    "mass_gap_proved": false
+  },
+  "evidence_classes": [
+    "source matched written normalized conditional probability calculus",
+    "exact independent rational noncommutative SU2/group and complex-bilinear algebra test",
+    "synthetic countercontrol distinguishing joint-tag from independent-tag second response",
+    "source-interface conditionality audit; no physical rate"
+  ],
+  "verification": {
+    "commands_executed": [
+      "python3 verify_cycle_second_order.py > cycle_second_order_result.json (exit 0)",
+      "python3 -m py_compile verify_cycle_second_order.py (exit 0)",
+      "git hash-object verify_cycle_second_order.py and cycle_second_order_result.json (success)",
+      "sha256sum on both explicit files (success)",
+      "command -v lean; command -v lake (neither found; no compile)"
+    ],
+    "script_bytes": 5735,
+    "script_sha256": "0c0861416ebc7f63875663a9a3482896065a41e7efcb42e3a4fac8d271b3594b",
+    "script_git_blob": "62415f5ebbeec65c9e865c74211c2f092bc3a3f3",
+    "receipt_bytes": 1548,
+    "receipt_sha256": "ef2172f1591d229c7279ad64e41d631dfc83a8a45c86ff37ef4c13cfda54f285",
+    "receipt_git_blob": "da817f4315fd6f454e30dbc65d4b559a0490eed7",
+    "both_remote_contents_checked_against_local_git_blobs": true,
+    "lean_compiled": false,
+    "selected_YM_simulated": false
+  },
+  "precise_limits": [
+    "H.Selected supplied, not constructed",
+    "No selected-law full signed-gas conditional score-cumulant physical-distance bound",
+    "Synthetic complex markers and hand-picked quaternion predictions not actual lattice insertions/patch outputs",
+    "No proof of fixed-tag labelwise gauge equivariance; source BlockControl.gauge is for tag-summed density",
+    "C2 path can change other orbit variables; central orbit comparison only as limit with uniform derivative estimate",
+    "No control of interacting terminal P0 and all RG increments or T04 time/spectral bridge",
+    "No physical-rate, mass gap or independent human review"
+  ],
+  "next_gate": "For a fixed actual-source gauge-invariant product of closed Wilson modes, derive or falsify a source-backed, complete-joint-tag, normalized cycle score covariance plus Cum3 estimate decaying with expanded physical separation uniformly along the entire gauge-equivariant orbit path and across required N,p,j. If only a postulated mixing hypothesis or per-link marginals remain, retire route.",
+  "artifacts": {
+    "review": "lab/iterations/2026-11-14T1112Z-D/REVIEW.md",
+    "script": "lab/iterations/2026-11-14T1112Z-D/verify_cycle_second_order.py",
+    "receipt": "lab/iterations/2026-11-14T1112Z-D/cycle_second_order_result.json",
+    "result": "lab/iterations/2026-11-14T1112Z-D/RESULT.json"
+  }
+}

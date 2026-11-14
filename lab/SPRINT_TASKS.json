@@ -1,0 +1,80 @@
+{
+  "sprint": "ym-2026-11-14",
+  "status": "scheduled",
+  "timezone": "America/New_York",
+  "repository": "bombadil-labs/ym-frontier-lab",
+  "setup_base_commit": "1d5a72b17ab15142a46d1a0132925cb33cb26d01",
+  "launch_contract_commit": "47274cdc3819fd6b5a3ffde6a610890db6a22b81",
+  "initial_queue_commit": "60d95f04f24c6fc228652fc8f243de16160e65c5",
+  "control_branch": "research/synthesis",
+  "queue_path": "lab/QUEUE.md",
+  "contract_path": "lab/SPRINT_2026-11-14.md",
+  "timing_mode": "flexible_schedule",
+  "recurrence": "FREQ=HOURLY;INTERVAL=2;COUNT=4",
+  "maximum_scheduled_executions": 20,
+  "no_automatic_extension": true,
+  "scheduled_not_running_at_creation": true,
+  "model_effort_configurable_via_tool": false,
+  "model_effort_verified": false,
+  "tasks": [
+    {
+      "role": "A",
+      "title": "YM A · Joint Response",
+      "automation_id": "6af8156f3db08191bd0d5fc60f6dcee6",
+      "branch": "research/joint-response",
+      "first_slot_local": "2026-11-14T03:20:00-05:00",
+      "last_slot_local": "2026-11-14T09:20:00-05:00",
+      "creation_confirmed": true
+    },
+    {
+      "role": "B",
+      "title": "YM B · Cavity Dynamics",
+      "automation_id": "Automation_96a103465b5c8191bb8c646290b92d6c",
+      "branch": "research/forced-normalization",
+      "first_slot_local": "2026-11-14T03:22:00-05:00",
+      "last_slot_local": "2026-11-14T09:22:00-05:00",
+      "creation_confirmed": true
+    },
+    {
+      "role": "C",
+      "title": "YM C · Physical Transport",
+      "automation_id": "6af815a392a081918e79f1fc82e81aed",
+      "branch": "research/physical-transport",
+      "first_slot_local": "2026-11-14T03:24:00-05:00",
+      "last_slot_local": "2026-11-14T09:24:00-05:00",
+      "creation_confirmed": true
+    },
+    {
+      "role": "D",
+      "title": "YM D · Adversarial Review",
+      "automation_id": "6af815c183508191b0f8206297b4c41c",
+      "branch": "research/adversarial-review",
+      "first_slot_local": "2026-11-14T04:00:00-05:00",
+      "last_slot_local": "2026-11-14T10:00:00-05:00",
+      "creation_confirmed": true
+    },
+    {
+      "role": "S",
+      "title": "YM S · Synthesis & Steering",
+      "automation_id": "Automation_0a9d293e62e08191ac81495acb3cff3a",
+      "branch": "research/synthesis",
+      "first_slot_local": "2026-11-14T04:30:00-05:00",
+      "last_slot_local": "2026-11-14T10:30:00-05:00",
+      "creation_confirmed": true
+    }
+  ],
+  "coordinator_permissions": {
+    "may_retarget_queue": true,
+    "may_disable_only_these_tasks": true,
+    "may_add_tasks_or_cycles": false,
+    "may_change_model_or_effort": false,
+    "may_edit_unrelated_automations": false,
+    "may_merge_or_publish_pr": false
+  },
+  "coordination": {
+    "worker_checkpoint_pointer": "lab/agents/LATEST.md on each explicitly named branch",
+    "handoff_rule": "Write artifacts first and COMPLETE/BLOCKED/STOPPED pointer last; pin immutable artifact commit.",
+    "dependency_rule": "Consume only available completed artifacts; clock offsets do not guarantee order or concurrency.",
+    "final_rule": "Fourth synthesis slot produces final handoff without adding runs; unfinished workers remain labelled unfinished."
+  }
+}

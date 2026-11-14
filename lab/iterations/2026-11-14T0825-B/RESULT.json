@@ -1,0 +1,88 @@
+{
+  "date_utc": "2026-11-14",
+  "track": "B",
+  "status": "NARROW",
+  "selected_law_estimate": false,
+  "actual_mass_gap_proof": false,
+  "lean_compiled": false,
+  "claim": "WardBin-shape-compressed finite forced exact covers with only local positive labels, arbitrary small upper K-mass and global gas positivity can have normalized separated comparison correlations bounded away from zero; NOT a selected SU2 RG history.",
+  "falsified_implication": "small upper shape activity budgets + absence of long labels + positive complete gas => spatial mixing",
+  "evidence": "Written finite exact-cover proof; SU2 center-link flag geometry; executed exact rational standard-library Python comparison control",
+  "source_pin": "yang-mills-group/OpenAI-YM-20261028@3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+  "upstream_blobs": {
+    "gas": "5664b687f1743ed11fd2ed51a21011aa4fa550b2",
+    "activities": "68d9b34b5ad48022c1717158da1978f67fffb7c8",
+    "masks": "67be3989459e1cba1f9840ab4187c817b6738a4a",
+    "history": "33365810cb4e12dac569e2e3b8d5436268614c0f"
+  },
+  "script": "lab/iterations/2026-11-14T0825-B/local_domino.py",
+  "commands_executed": [
+    "python3 /mnt/data/ym_b_local_domino_falsifier.py"
+  ],
+  "checks": [
+    "14 flagged vertices per center link",
+    "32-site local domino support",
+    "exact eligibility on sparse SU2-flux-star flags",
+    "only adjacent domino supports overlap",
+    "matching recurrence and rational normalization",
+    "uniform covariance lower bound"
+  ],
+  "uniform_comparison_bound": "Cov(X,Y) >= 63999/11102224 (>0.00576) for all k>=4 when delta_k=10^(-(k+3)), epsilon=0.001; this is NOT selected law",
+  "parameters": {
+    "k": [
+      4,
+      6,
+      8,
+      12
+    ],
+    "epsilon": "1/1000",
+    "delta": "10^(-(k+3))",
+    "reference": "uniform on 4 SU2 configurations (not Haar)",
+    "normalization": "positive local exact-cover gas"
+  },
+  "observed": [
+    {
+      "k": 4,
+      "side": 48,
+      "flag_sites": 112,
+      "separation_in_lattice_units": 24,
+      "cov": "0.00591715976331",
+      "max_relative_nonperfect_mass": "3e-192"
+    },
+    {
+      "k": 6,
+      "side": 72,
+      "flag_sites": 168,
+      "separation_in_lattice_units": 36,
+      "cov": "0.00591715976331",
+      "max_relative_nonperfect_mass": "7.2e-248"
+    },
+    {
+      "k": 8,
+      "side": 96,
+      "flag_sites": 224,
+      "separation_in_lattice_units": 48,
+      "cov": "0.00591715976331",
+      "max_relative_nonperfect_mass": "1.32e-303"
+    },
+    {
+      "k": 12,
+      "side": 144,
+      "flag_sites": 336,
+      "separation_in_lattice_units": 72,
+      "cov": "0.00591715976331",
+      "max_relative_nonperfect_mass": "3.06e-415"
+    }
+  ],
+  "not_established": [
+    "Activities.Valid moves receipt",
+    "Rep.Lawful reference action",
+    "History.Selected.steps",
+    "Haar selected measure comparison",
+    "physical decay rate uniform in N,p,j",
+    "RG fluctuation or terminal covariance bound",
+    "spectral/time transfer"
+  ],
+  "next_gate": "Try a source-defined normalized selected-shell two-boundary transfer/contraction using History.Selected.steps and full exp(c-T)*fest(f,vacuum); track tags, inspected supports, flags, conditioning, and m,N,p/physical units. Retire if only KBound or a postulated mixing estimate is available.",
+  "pr_recommendation": "NO"
+}

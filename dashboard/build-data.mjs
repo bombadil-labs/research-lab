@@ -18,6 +18,12 @@ function readBranch(branch,path){
  catch(e){if((e.stderr||"").toString().includes("does not exist"))return null; console.error("Missing/invalid branch handoff",branch,path);return null}
 }
 const changes=[];
+let coordination=null;
+try {
+  coordination=JSON.parse(execFileSync("git",["show","refs/remotes/origin/research/project-coordination:lab/projects/COORDINATION.json"],{encoding:"utf8",timeout:15000,maxBuffer:1000000}));
+  if(coordination.schema!=="ym-coordination-v1") throw Error("Coordination schema mismatch");
+  coordination={verdict:str(coordination.verdict,70),summary:str(coordination.summary,1500),next_priority:str(coordination.next_priority,700),updated_at:str(coordination.updated_at,60),synthesis_url:validLink(coordination.synthesis_url)};
+} catch(e){console.warn("Coordinator handoff unavailable:",String(e.message).slice(0,100));coordination=null}
 let review=null;
 try {
   review=JSON.parse(execFileSync("git",["show","refs/remotes/origin/research/new-project-review:lab/reviews/LATEST.json"],{encoding:"utf8",timeout:15000,maxBuffer:1000000}));
@@ -56,9 +62,9 @@ const latestProjectFindings=projects.flatMap(p=>(p.latest?.findings||[]).map(f=>
  id:p.id+":"+f.title,type:f.type||"written",title:f.title,label:f.label||(p.code+" · "+(p.latest?.evidence||"Research update")),
  detail:f.summary,impact:f.summary,url:f.url||p.latest?.checkpoint_url,date:f.date||p.latest?.updated_at
 })));
-const data={...portfolio,projects,
+const data={...portfolio,projects,coordination,
  recent_findings:[...latestProjectFindings,...(portfolio.historical_findings||[])].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))),
- evidence_updated_at:[portfolio.updated_at,...changes.map(c=>c.updated_at),review?.updated_at].filter(Boolean).sort().at(-1),
+ evidence_updated_at:[portfolio.updated_at,...changes.map(c=>c.updated_at),review?.updated_at,coordination?.updated_at].filter(Boolean).sort().at(-1),
  pipeline:{kind:"git-branch-handoffs",mode:"GitHub Actions refresh on branch push, with periodic fallback",source:"lab/projects/PORTFOLIO.json + each project's LATEST.json"}};
 if(JSON.stringify(data)===JSON.stringify(parsedOld)){console.log("Dashboard unchanged; no data commit needed.");process.exit(0)}
 writeFileSync(target,JSON.stringify(data,null,2)+"\n");

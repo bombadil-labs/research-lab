@@ -1,5 +1,21 @@
 # A — joint-loop response
 
+**Status: COMPLETE (unit 2, 2026-11-14 UTC). Verdict: NARROW / coefficient-only connected-character sheet majorant FAIL.** No physical covariance rate, no mass gap, no new Lean source compilation. Source-specific obstruction to one **method**, not a physical no-go.
+
+- **Immutable research artifact commit:** `3ca2c3d2dc1a7338ae2ffa241e861316cc93d3ab` (includes all four unit-2 files)
+- **Checkpoint:** `lab/iterations/2026-11-14T1030Z-A/CHECKPOINT.md`
+- **Machine ledger:** `lab/iterations/2026-11-14T1030Z-A/RESULT.json`
+- **Executed exact 4D oriented annulus control:** `check_character_annulus.js` with receipt `checks.json` (L=2,4,6,8,10; 2,4,8,16,32 distinct connected two-loop annuli; exact rational SU2 coefficient threshold)
+- **Steering authority read:** `research/synthesis:lab/QUEUE.md` blob `0823a4ee62d3b061d267c166d703094308043fc6`; sprint charter `5b251dfc8f45430c7b21c88009f2fba2247d5263`
+- **Pinned SU2 Wilson upstream:** `yang-mills-group/OpenAI-YM-20261028@3456e5e75cf8d4cd558955a5c7638fba2d68f464`; core current file blob SHAs rechecked equal.
+- **Exact scope:** SU2 `G.price=1-ReTr/2`, `u(beta)=I2(beta)/I1(beta)->1`; a 4D annulus/cube-bulge **positive unnormalized** fundamental-character subfamily has absolute sum `(1/4)[u^8(1+u^4)]^(L/2)`, growing for `u>=15/16`. Selected `beta_N` unbounded conditional on `H.Selected` + simple SU2, so absolute surface counting based **only** on this coefficient cannot yield volume/cutoff-uniform connected decay. This is **not a bound or lower bound on actual normalized covariance**, and the elementary test fine loops are **not** the nonlinear full-tag `back` pullbacks.
+- **Evidence:** source-specialized written SU2 Weyl/Bessel + Schur annulus argument, executed exact 4D cubical incidence/combinatorial enumeration, floating Bessel diagnostics. **No** Lean compilation, Node replay, simulated history or physical mass result.
+- **Next coordinator decision:** seek one actual f/g representation-coefficient and normalized cancellation/resummation producer, or PAUSE A; do not repeat textbook strong-coupling/character-weight counting or the earlier global Taylor/halo routines. **PR: NO.**
+
+No writes to `main`, any other branch, or external repositories.
+
+---
+
 **Status:** COMPLETE (unit 1, 2026-11-14 UTC). Outcome: NARROW / failed global Taylor method. **No physical correlation-decay estimate, mass gap, or new Lean compilation.**
 
 - **Immutable research artifact commit:** `cf953fc55dd1f3fa7e042161949601deb4d1ee38`

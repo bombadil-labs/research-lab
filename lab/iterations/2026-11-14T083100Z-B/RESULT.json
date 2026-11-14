@@ -1,0 +1,66 @@
+{
+  "run": "2026-11-14T083100Z-B",
+  "lane": "B",
+  "queue_revision": "6e0e65fbbb9c07a96f2754ad002c629df15c18de",
+  "status": "NARROW",
+  "claim": "Nonwrapping SU2 strip minimax and normalized source-selected conditional block floor; not physical correlation decay",
+  "proofs": [
+    {
+      "name": "non-Abelian strip minimax",
+      "class": "source-specific written SU2 argument",
+      "lean_checked": false
+    },
+    {
+      "name": "block conditional finite-energy and two-boundary bounds",
+      "class": "source-aligned written derivation from Block.noise and Selected.steps",
+      "lean_checked": false
+    },
+    {
+      "name": "protected exterior gas under J surgery",
+      "class": "existing written protected-cavity lemma specialized to strip; not novel",
+      "lean_checked": false
+    },
+    {
+      "name": "WardBin.Gas.value",
+      "class": "existing upstream Lean theorem; not new",
+      "lean_checked": true
+    }
+  ],
+  "assumptions": [
+    "Selected for stage m<N",
+    "SU2 defining representation; 0<t≤1",
+    "nonwrapping strip with L distinct plaquettes and L−1 internal links",
+    "source penalty>0 and beta positive",
+    "full signed exact cover included in positive prior"
+  ],
+  "exact_statements": [
+    "inf_v max_i chord(P_i)=2sin(theta(H)/(2L))",
+    "q_kappa^k<=gamma_J^eta(W)<=Z_kappa^-k for arbitrary exterior",
+    "TV(gamma_J^eta,gamma_J^zeta)<=min(1-q_kappa^k,tanh(kappa*k))",
+    "conditional strip face-good probability >= [q_kappa*b((t-s)/3)]^(L-1) if theta(H)<=L theta_s"
+  ],
+  "evidence": [
+    "python3 verify_strip_minimal.py (local executed)",
+    "python3 -m py_compile verify_strip_minimal.py (local executed)",
+    "350 deterministic floating-point quaternion tests; 4 center-boundary tests"
+  ],
+  "source_sha": {
+    "upstream_head": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+    "gas": "5664b687f1743ed11fd2ed51a21011aa4fa550b2",
+    "activities": "68d9b34b5ad48022c1717158da1978f67fffb7c8",
+    "history": "33365810cb4e12dac569e2e3b8d5436268614c0f",
+    "block": "b5b53828c5fb3fe94e1a69a4b0a24625371290ad",
+    "outside": "aa355a76fb6e2ad1022858fc6a8e9d641b216c3e",
+    "vacuum": "07eb50113576f85d33319a177b01171d08e8f7e8"
+  },
+  "novelty": "Written strip-L construction appears new relative to previous two-plaquette checkpoint; broader literature/Lean novelty unverified",
+  "physical_progress": "None yet: no R_phys-dependent bound, no cutoff/stage-uniform connected clustering, no spectral bridge",
+  "limitations": [
+    "all good only strip plaquettes, not all incident 4D plaquettes or site flags",
+    "conditional floor deteriorates with L and kappa",
+    "relative crossed signed gas and action normalizers uncontrolled",
+    "no Lean replay, no constructed selected history"
+  ],
+  "next_gate": "Check relative two-boundary connected comparison of complete compressed signed gas + reference action across the strip; stop if it requires desired mixing as hypothesis",
+  "PR": "HOLD"
+}

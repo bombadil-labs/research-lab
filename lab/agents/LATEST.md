@@ -15,3 +15,18 @@
 **Next coordinator decision:** evaluate a genuinely source-specific connected-face/contour estimate preserving full read footprints and the selected large-coupling regime, or retire this line if it merely demands small beta. Do not rederive the local Gram classifier or generic posterior covariance. **PR: NO.**
 
 No updates to main, other branches, or external repos.
+
+---
+
+## Concurrent A report retained — 2026-11-14T0818Z (separate earlier execution)
+
+**Status:** COMPLETE / NARROW / NO PR; no physical covariance rate or mass gap. This result is ADDITIONAL to the 08:25 report above; the 08:25 marker remains the primary latest checkpoint. Do not conflate the two independent runs or count their common `back_product` source theorem twice.
+
+- **Immutable artifact commit:** `89bc24541463f04632a8a783d1c8f8e4eb5bf6fa`
+- **Checkpoint:** `lab/iterations/2026-11-14T0818Z-A/CHECKPOINT.md`
+- **Machine-readable result:** `lab/iterations/2026-11-14T0818Z-A/RESULT.json`
+- **Executed exact rational schedule script:** `lab/iterations/2026-11-14T0818Z-A/verify_joint_cones.py` (3,072 admissible five-step checks; countercontrol deliberately violates `Fits.stepSlow`)
+- **Steering queue used:** `research/synthesis:lab/QUEUE.md` blob `6e0e65fbbb9c07a96f2754ad002c629df15c18de`
+- **Distinct contribution:** a written all-remaining-level extension of the *existing* `through`/`back_product` identities for truly site-separated gauge-invariant Wilson plaquette pairs, with source-derived physical read-cone radius `B_j = a_j * (54 J(j) + 247)/4`, independent of cutoff N and period p. For physical periodic separation `D > 2 B_j`, it identifies the exact normalized coarse covariance with covariance of **nonlinearly transported** observables under the full fine Wilson law. It provides **no estimate on the latter covariance**; it is not a new Lean compilation. Source geometry `Influence.squeezed_steps` is prior art.
+
+**Cross-report synthesis:** Both A runs independently confirm that finite-range conditional output factorization transfers rather than destroys connected covariance. The 08:25 run further shows the global Haar-energy absolute Taylor remainder is vacuous at selected couplings. The 08:18 report separately quantifies a universal physical read halo across arbitrarily many RG levels. The common next dynamical gate remains normalized connected estimates under the actual complete interacting law; **do not schedule another cone-only or global Taylor reprise**.

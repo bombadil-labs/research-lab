@@ -1,0 +1,139 @@
+{
+  "schema": "ym-frontier-synthesis-supplement-v1",
+  "created_utc": "2026-11-14T10:15:00Z",
+  "role": "S",
+  "scope": "Legacy S supplemental after sprint S1; not sprint cycle S2",
+  "verdict": "NARROW_NO_PHYSICAL_ESTIMATE",
+  "physical_positive_rate_proved": false,
+  "mass_gap_proved": false,
+  "source_lean_new_proofs": 0,
+  "selected_history_instantiated": false,
+  "pr_recommendation": "NO_HOLD",
+  "base_synthesis": {
+    "commit": "12c119ac404d9def4df7d02bf83697e5f9e9d111",
+    "checkpoint": "lab/iterations/2026-11-14T0936Z-S/SYNTHESIS.md",
+    "ledger": "lab/iterations/2026-11-14T0936Z-S/LEDGER.json"
+  },
+  "source": {
+    "upstream_pin": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+    "checked_main_matches_pin": {
+      "YM/Next/WARD_BIN/Gas.lean": "5664b687f1743ed11fd2ed51a21011aa4fa550b2",
+      "YM/RG/Activities.lean": "68d9b34b5ad48022c1717158da1978f67fffb7c8",
+      "YM/RG/Masks.lean": "67be3989459e1cba1f9840ab4187c817b6738a4a",
+      "YM/RG/History.lean": "33365810cb4e12dac569e2e3b8d5436268614c0f"
+    },
+    "research_pin": "ff784a0ae4a886580dfb8e0c7aa4e9dac6ce94f6",
+    "open_t03_prs": [
+      10,
+      11,
+      12,
+      13
+    ]
+  },
+  "tasks": [
+    {
+      "role": "A",
+      "last_status": "COMPLETE",
+      "latest_commit": "cf953fc55dd1f3fa7e042161949601deb4d1ee38",
+      "earlier_commit": "89bc24541463f04632a8a783d1c8f8e4eb5bf6fa",
+      "evidence": "existing Lean plus written corollary; finite schedule and toy arithmetic",
+      "claim": "exact covariance transport with finite halo, global Taylor remainder vacuous",
+      "physical_rate": false,
+      "confidence": "medium for written application; none for physical",
+      "overlap": "existing source product locality and T03",
+      "next": "connected nonperturbative face expansion"
+    },
+    {
+      "role": "B",
+      "last_status": "COMPLETE",
+      "latest_commit": "2bd80c78210bfb20b94b9c9372cb9e44d2d9ee79",
+      "earlier_commit": "589121d9d8e1072c765a06ac739b42178045e782",
+      "evidence": "source-aligned written SU2 strip/k-link finite energy; exact synthetic domino with Fraction",
+      "claim": "finite-energy floor no distance rate; positivity+KBound cannot guarantee uniform normalized mixing",
+      "physical_rate": false,
+      "confidence": "medium for finite-energy written source application; high for finite toy",
+      "overlap": "WardBin compression existing upstream; actual dynamical producer absent",
+      "next": "actual Selected same-event normalized remote shell comparison"
+    },
+    {
+      "role": "C",
+      "last_status": "COMPLETE",
+      "latest_commit": "47b9579440a20fc44edd089e3d4e870c8a7e117f",
+      "earlier_commit": "c93585e8cc505f7c153e89f77a772c8de275a156",
+      "evidence": "source-aligned written two-marker score and physical radius quantifier correction; finite surrogate checks",
+      "claim": "full posterior score derivative with covariance+third cumulant, both unbounded by physical R",
+      "physical_rate": false,
+      "confidence": "medium written; no source Lean recheck",
+      "overlap": "posterior tower/T03 preexisting",
+      "next": "multi-link gauge-invariant cycle orbit score; D to review"
+    },
+    {
+      "role": "D",
+      "last_status": "COMPLETE",
+      "latest_commit": "bcec561144860ac43880eb7ccdc26ff2d2f9998b",
+      "earlier_commit": "fee40c956c41886f2c0c42faebcbf41a3f18a0bf",
+      "evidence": "assistant independent finite Fraction transfer enumeration 24/24; D1 written-source strip audit",
+      "claim": "B toy nondecay requires vanishing fallback in volume; fixed positive fallback gives synthetic primitive transfer r<1",
+      "physical_rate": false,
+      "confidence": "high for finite toy only",
+      "overlap": "classic 1D monomer-dimer transfer identity; not YM-specific theorem",
+      "next": "independent C normalized score review; not a repeated B toy"
+    }
+  ],
+  "new_d2": {
+    "target_commit": "589121d9d8e1072c765a06ac739b42178045e782",
+    "review_commit": "bcec561144860ac43880eb7ccdc26ff2d2f9998b",
+    "review_path": "lab/iterations/2026-11-14T093100Z-D/CHECKPOINT.md",
+    "tested": {
+      "transfer_enumeration_fraction": 24,
+      "polynomial_fraction": 4,
+      "vanishing_fallback": 4,
+      "fixed_fallback": 4
+    },
+    "formula": "u=delta^14; r=(sqrt(u^2+4 epsilon)-u)/(sqrt(u^2+4epsilon)+u)=exp[-2asinh(u/(2sqrt epsilon))]",
+    "sample": {
+      "epsilon": 0.001,
+      "delta": 0.75,
+      "r": 0.5733529742959085,
+      "log_rate_per_toy_cluster": 0.5562537409366589
+    },
+    "countermodel_scope": "Synthetic non-Haar four-atom reference, not History.Selected, not Activities.Valid.moves",
+    "strongest_counterexample": "Positive short exact cover local gas with delta_k->0 and remote covariance >=63999/11102224 independent of k",
+    "source_required": "actual selected positive normalized same-event connected remote boundary comparison with full signed gas, reference+regular, shared tags and N/p/j physical rate",
+    "verdict": "APPROVE_WITH_SCOPE_TOY_ONLY"
+  },
+  "new_synthesis": "Uniform local positivity is neither sufficient nor logically necessary for physical clustering; source-derived normalized annular contraction and time/limit bridge remain missing. D2 does not fulfill the C score referee gate.",
+  "next_ranked": [
+    {
+      "rank": 1,
+      "role": "B",
+      "test": "actual same-event selected normalized remote boundary-orbit comparison",
+      "success": "source-derived relative physical-R term with honest quantifiers",
+      "stop": "only KBound/finite-energy/assumed mixing"
+    },
+    {
+      "rank": 2,
+      "role": "C",
+      "test": "gauge-invariant cycle-orbit source score controlling two connected terms",
+      "success": "noncircular source producer",
+      "stop": "one-link coordinate bound or assumed reverse mixing"
+    },
+    {
+      "rank": 3,
+      "role": "A",
+      "test": "nonperturbative connected-face expansion at selected beta",
+      "success": "distance-sensitive volume/cutoff-honest source estimate",
+      "stop": "small-beta/high-temperature/product-marginal assumption"
+    }
+  ],
+  "scheduler_control": {
+    "bounded_sprint_authority": "research/synthesis:lab/SPRINT_2026-11-14.md",
+    "active_queue_blob": "0823a4ee62d3b061d267c166d703094308043fc6",
+    "older_A_disabled_before_run": true,
+    "older_BCD_disabled_in_this_run": true,
+    "older_S_disable_pending_commit": true,
+    "new_sprint_task_schedules_changed": false,
+    "queue_changed": false
+  },
+  "artifact_checkpoint_commit": "bfe9e1541a15ebe383c9cb7eba85f07bc36d2804"
+}

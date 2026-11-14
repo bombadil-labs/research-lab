@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Dashboard projection: main's reviewed portfolio + immutable per-project branch handoffs.
-// No token, no external packages, no artificial "progress" if a task only writes scratch files.
+// Dashboard projection: reviewed portfolio, bounded workshop queue, immutable handoffs.
 import {execFileSync} from "node:child_process";
 import {readFileSync,writeFileSync} from "node:fs";
 import {resolve} from "node:path";
+import {workshopProjects} from "./factory-portfolio.mjs";
 const ROOT=process.cwd();
 const portfolio=JSON.parse(readFileSync(resolve(ROOT,"lab/projects/PORTFOLIO.json"),"utf8"));
 const target=resolve(ROOT,"dashboard/data.json");
@@ -29,7 +29,7 @@ try {
   review=JSON.parse(execFileSync("git",["show","refs/remotes/origin/research/new-project-review:lab/reviews/LATEST.json"],{encoding:"utf8",timeout:15000,maxBuffer:1000000}));
   if(review.schema!=="ym-project-review-v1") throw Error("Reviewer handoff schema mismatch");
 } catch(e) {console.warn("Reviewer handoff unavailable; mark unreviewed:",String(e.message).slice(0,100));review=null}
-const projects=(portfolio.projects||[]).map(p=>{
+const projects=workshopProjects(portfolio.projects||[]).map(p=>{
  let latest=null;
  const raw=readBranch(p.branch,"lab/projects/"+p.id+"/LATEST.json");
  if(raw){
@@ -54,7 +54,8 @@ const projects=(portfolio.projects||[]).map(p=>{
  if(a){
   const status=str(a.status,50).toLowerCase();
   if(!["pending","approve-with-scope","narrow","fail","blocked","not-reviewed"].includes(status))throw Error("Invalid review status for "+p.id);
-  independent_review={status,updated_at:str(a.updated_at||review.updated_at,60),verdict:str(a.verdict,180),summary:str(a.summary,1000),target_commit:str(a.target_commit,50),url:validLink(a.url)};
+  const matches=!!latest?.commit && a.target_commit===latest.commit;
+  independent_review={status:matches?status:"pending",updated_at:str(a.updated_at||review.updated_at,60),verdict:matches?str(a.verdict,180):"Prior review does not cover current artifact",summary:matches?str(a.summary,1000):"A review exists for a different commit; the current result remains unreviewed.",narrative_verdict:matches?str(a.narrative_verdict,80):"",target_commit:str(a.target_commit,50),url:validLink(a.url)};
  }
  return {...p,latest,independent_review};
 });
@@ -65,7 +66,7 @@ const latestProjectFindings=projects.flatMap(p=>(p.latest?.findings||[]).map(f=>
 const data={...portfolio,projects,coordination,
  recent_findings:[...latestProjectFindings,...(portfolio.historical_findings||[])].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))),
  evidence_updated_at:[portfolio.updated_at,...changes.map(c=>c.updated_at),review?.updated_at,coordination?.updated_at].filter(Boolean).sort().at(-1),
- pipeline:{kind:"git-branch-handoffs",mode:"GitHub Actions refresh on branch push, with periodic fallback",source:"lab/projects/PORTFOLIO.json + each project's LATEST.json"}};
+ pipeline:{kind:"git-branch-handoffs",mode:"GitHub Actions refresh on branch push, with periodic fallback",source:"Reviewed portfolio + bounded workshop queue + exact-commit project/review handoffs"}};
 if(JSON.stringify(data)===JSON.stringify(parsedOld)){console.log("Dashboard unchanged; no data commit needed.");process.exit(0)}
 writeFileSync(target,JSON.stringify(data,null,2)+"\n");
 console.log("Dashboard updated:",projects.length,"projects,",data.recent_findings.length,"findings. Latest:",data.evidence_updated_at);

@@ -6,6 +6,12 @@ Read-only research archive and working notebook for investigating standalone rig
 
 This is the **independent GitHub research repository** at [`bombadil-labs/ym-frontier-lab`](https://github.com/bombadil-labs/ym-frontier-lab), not a fork or checkout of the upstream construction. It preserves dated source-based research notes, executable finite diagnostics, negative results, and claim statuses from the conversation. The original local bootstrap commit (`a633360`) is preserved in a separate Git bundle; the GitHub import commit (`6f86213`) preserves the same tracked snapshot on top of the repository's preexisting initial README commit.
 
+## How we generate questions
+
+**[Intuition Pumps — narrative gauges and relational stories](INTUITION_PUMPS.md)** preserves the Turtle Beam, Wet Math, holonic-coherence, and associative reasoning that inform this lab. It includes twelve narrative pumps, mathematical neighbors, unfinished questions, and a translation-record template. Myk's originating frame remains distinct from assistant interpretations and testable mathematical claims.
+
+The intuition atlas records **why we thought to ask a question**; the [research contract](RESEARCH_CONTRACT.md) specifies **what an answer must establish**. Neither replaces the other. Preserve the strange image, test the precise translation, and keep failures and corrections visible.
+
 ## Live lab dashboard and current research
 
 - **[Open the protected live dashboard](https://ym-frontier-dashboard.vercel.app)** — one-screen proof status, two active project tracks, latest evidence and independent review.
@@ -28,7 +34,7 @@ The initial five independent, **bounded** scheduled tasks conducted Yang–Mills
 
 ## Mission
 
-Use [the actual Yang–Mills source](https://github.com/yang-mills-group/OpenAI-YM-20261028) to identify **a missing physical correlation/response estimate**, with cutoff, volume, flags, branch choices, observable footprints, physical scales, and spectral reconstruction tracked explicitly. Treat [Groovy](https://github.com/bombadil-labs/groovy-commutator) as an optional intuition pump only when it yields a checkable YM-facing hypothesis. Never claim a proof from a toy analogy or a noise/perimeter factor.
+Use [the actual Yang–Mills source](https://github.com/yang-mills-group/OpenAI-YM-20261028) to identify **a missing physical correlation/response estimate**, with cutoff, volume, flags, branch choices, observable footprints, physical scales, and spectral reconstruction tracked explicitly. Use [Groovy](https://github.com/bombadil-labs/groovy-commutator), Turtle Beam, and holonic coherence to generate questions and alternative representations; preserve raw associations in the [intuition atlas](INTUITION_PUMPS.md). Before a substantive mathematical experiment, select a source-matched, falsifiable question. Never claim a proof from a toy analogy or a noise/perimeter factor.
 
 ## Repositories and provenance
 
@@ -38,6 +44,7 @@ Use [the actual Yang–Mills source](https://github.com/yang-mills-group/OpenAI-
 
 ## Fast navigation
 
+- [Intuition pumps](INTUITION_PUMPS.md): originating stories, relational frames, associative leads, and translation records
 - [Research contract](RESEARCH_CONTRACT.md): the real target, proof gates, and epistemic hygiene
 - [Claim registry](CLAIMS.json): evidence classes, duplication risks, next steps
 - [Run index](RUN_INDEX.md): all recovered report/script directories
@@ -46,7 +53,7 @@ Use [the actual Yang–Mills source](https://github.com/yang-mills-group/OpenAI-
 
 ## Working practice
 
-1. Begin each session with exact missing YM obligation; read latest cumulative ledger; pin source commits.
+1. Begin each session with exact missing YM obligation; read latest cumulative ledger; pin source commits. When selecting a new route, consult the intuition atlas and preserve the original question separately from its mathematical translation.
 2. Prefer one bounded source-backed question and a falsifying test to unbounded CA excursions.
 3. Keep proofs, written derivations, exact finite checks, toy models, conjectures, and physical estimates **separately classified**.
 4. Track negative outcomes with reproducer, not just positive claims.

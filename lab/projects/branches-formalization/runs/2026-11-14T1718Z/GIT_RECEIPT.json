@@ -1,0 +1,48 @@
+{
+  "schema": "ym-project-git-receipt-v1",
+  "project_id": "branches-formalization",
+  "branch": "research/branches-formalization",
+  "immutable_run_dir": "lab/projects/branches-formalization/runs/2026-11-14T1718Z",
+  "source_pin": "yang-mills-group/OpenAI-YM-20261028@3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+  "files_verified_via_github_fetch_file": [
+    {
+      "path": "lab/projects/branches-formalization/runs/2026-11-14T1718Z/CHECKPOINT.md",
+      "blob_sha": "b0d8657a2700b177335b709c3dc92ff79fcff97a",
+      "creation_commit": "8776132d979ce34dcf3d0b30fe3da1964a79a748"
+    },
+    {
+      "path": "lab/projects/branches-formalization/runs/2026-11-14T1718Z/verify_predictor_witness.py",
+      "blob_sha": "1506af871b742673342735adcf4ee85a682dd5d2",
+      "creation_commit": "5f1c0ca1e55f9bf7594f02c0638ceeb40dfe3587"
+    },
+    {
+      "path": "lab/projects/branches-formalization/runs/2026-11-14T1718Z/DIAGNOSTIC.json",
+      "blob_sha": "067f44171426160ad5d300d808953937c3dc29cb",
+      "creation_commit": "143a1145c99a9712857fe253fb2843767d2cf162"
+    },
+    {
+      "path": "lab/projects/branches-formalization/runs/2026-11-14T1718Z/RESULT.json",
+      "blob_sha": "a6ee383ac42e0638daa692a115673b3ac61ba527",
+      "creation_commit": "d68f044d06d2828bc663890fe3fd9a02d671df07"
+    }
+  ],
+  "unverified_until_readback": [
+    "lab/projects/branches-formalization/runs/2026-11-14T1718Z/MATH_NOTATION.md"
+  ],
+  "verification": "READBACK verified via GitHub connector before writing this receipt; MATH_NOTATION.md will be separately read back after receipt",
+  "script_commands": {
+    "run": "python3 verify_predictor_witness.py > DIAGNOSTIC.json",
+    "run_exit_code": 0,
+    "syntax": "python3 -m py_compile verify_predictor_witness.py",
+    "syntax_exit_code": 0,
+    "lean": "NOT AVAILABLE; no Lean compilation claimed"
+  },
+  "safety": {
+    "writes_only_allowed_branch": true,
+    "new_immutable_run_directory": true,
+    "no_main_or_remote_source_mutation": true,
+    "no_PR_or_merge": true,
+    "no_paid_model_or_GitHub_Action": true
+  },
+  "note": "The first CHECKPOINT's inline math delimiters were not rendered correctly. The separate MATH_NOTATION.md preserves corrected rendering without rewriting historical evidence."
+}

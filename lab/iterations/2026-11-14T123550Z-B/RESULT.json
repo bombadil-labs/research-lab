@@ -1,0 +1,94 @@
+{
+  "track": "B",
+  "unit": 3,
+  "run_utc": "2026-11-14T123550Z",
+  "status": "NARROW",
+  "lane_recommendation": "STOP current crossed-annulus shape-factorization shortcut",
+  "pr": "NO",
+  "queue_authority": "research/synthesis:lab/QUEUE.md",
+  "queue_blob_sha": "1bc2d0916a520bee816c2a3e5b518f80078f79a3",
+  "physical_target": "Actual Selected SU2 normalized gauge-invariant covariance at rate exp(-mu R_phys), mu>0, uniformly in relevant cutoff N, volume p, RG stage j, phase and physical mode footprints; retained P0 plus increments and physical-time spectral transfer remain missing.",
+  "selected_history_constructed": false,
+  "physical_decay_established": false,
+  "mass_gap_established": false,
+  "new_lean_compilation": false,
+  "question": "Does inspected-halo-safe WardBin shape cut cancel all uncrossed four-density terms and give a source-controlled relative annular remainder, or does a precise source action term defeat that inference?",
+  "findings": [
+    {
+      "name": "BUFFERED CUT",
+      "evidence": "written exact finite combinatorial source-unpacking",
+      "statement": "G(V)=G_P(V)G_Q(V)+H_cross(V), with safe shapes requiring wall and Masks.inspected(wall) inside one partition, and H_cross covers containing an unsafe shape",
+      "limitations": "signed factors can vanish; no relative, volume-uniform or spatial rate"
+    },
+    {
+      "name": "FOUR-FIELD CUT",
+      "evidence": "written source-specific algebra under explicit invariant mask and safe-read buffer assumptions",
+      "statement": "G_ab=A_a B_b+H_ab, Xi=exp(-Delta_square T)(A1 B1+H11)(A0 B0+H00)/[(A1 B0+H10)(A0 B1+H01)]",
+      "limitations": "positive total D_ab does not imply nonzero A or B"
+    },
+    {
+      "name": "ABSOLUTE SHAPE-TAIL LIMITATION",
+      "evidence": "written inequality from existing WardBin/Holds/KBound",
+      "statement": "|H_cross| <= B_unsafe exp(B_all) and B_all <= w_j * number_of_sites; short unsafe shapes at cut lack probe-distance suppression",
+      "limitations": "volume-extensive absolute envelope, not normalized connected estimate"
+    },
+    {
+      "name": "SURVIVING PATH GATE",
+      "evidence": "source-matched PathActions.kept/baseTerm plus executed finite 4D sparse SU2 link diagnostic",
+      "statement": "At t=.5, relaxation=120, direct=.5 and links distance100, mixed one-channel principal action = -0.014950066619068787 while mixed clipped term ~0",
+      "limitations": "not an actual Selected history/full Rep; no signed-channel average, regular sector or forced gas; no proof selected Xi nonzero"
+    },
+    {
+      "name": "POSTERIOR COMPATIBILITY",
+      "evidence": "written standard mixture-score identity applied to actual Block push; overlaps rohanarun PR #11 and C/D",
+      "statement": "Delta_square log G - Delta_square T = integral_{[0,1]^2} Cov_{full joint latent posterior}(S_I,S_E) ds dt, on smooth two-link-set field paths",
+      "limitations": "no off-diagonal posterior covariance bound, no source Lean proof, not claimed independent novelty"
+    }
+  ],
+  "code": {
+    "script": "repro.py",
+    "receipt": "checks.json",
+    "tests": "4D 501^4 sparse SU2 oriented plaquette holonomies; six local vs six remote faces and 12 joint; actual quaternion multiplication and kept gate with torus L-infinity separation",
+    "commands_run": [
+      "python3 /mnt/data/ym_b_cycle3/repro.py",
+      "python3 -m py_compile /mnt/data/ym_b_cycle3/repro.py"
+    ],
+    "exit_status": [
+      0,
+      0
+    ],
+    "mixed_gate": -0.014950066619068779,
+    "mixed_clipped": -6.938893903907228e-18,
+    "mixed_reference": -0.014950066619068787
+  },
+  "source": {
+    "upstream": "yang-mills-group/OpenAI-YM-20261028",
+    "historical_pin": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+    "default_ref_file_match": [
+      "YM/Next/WARD_BIN/Gas.lean",
+      "YM/RG/PathActions.lean",
+      "YM/RG/History.lean",
+      "YM/Planned/ATOM_FORCED_ESTIMATE/Outside.lean"
+    ],
+    "blobs": {
+      "YM/Next/WARD_BIN/Gas.lean": "5664b687f1743ed11fd2ed51a21011aa4fa550b2",
+      "YM/RG/Activities.lean": "68d9b34b5ad48022c1717158da1978f67fffb7c8",
+      "YM/RG/Masks.lean": "67be3989459e1cba1f9840ab4187c817b6738a4a",
+      "YM/RG/PathActions.lean": "da99ef6eb9a0467e319ea476f6893d64c7b140de",
+      "YM/RG/ActivityBounds.lean": "5ae8ed3e4305e728a92c7868354af82e6ef37ce5",
+      "YM/RG/History.lean": "33365810cb4e12dac569e2e3b8d5436268614c0f",
+      "YM/RG/Block.lean": "b5b53828c5fb3fe94e1a69a4b0a24625371290ad",
+      "YM/Planned/ATOM_FORCED_ESTIMATE/Outside.lean": "aa355a76fb6e2ad1022858fc6a8e9d641b216c3e",
+      "YM/Planned/ATOM_FORCED_ESTIMATE/Vacuum.lean": "07eb50113576f85d33319a177b01171d08e8f7e8"
+    }
+  },
+  "prior_art": [
+    "locality audit already established finite PathActions.kept radius",
+    "rohanarun/yang-mills-mass-gap-auto-research PR #11 posterior Hessian (open)",
+    "PR #13 regular-sector spatial tail only (open)",
+    "B2 selected orbit-ratio and formal bucket interpolant obstruction"
+  ],
+  "stop_condition_met": true,
+  "exact_missing_producer": "uniform actual-selected-law, gauge-invariant, normalized connected estimate on full signed-shape crossed-annulus relative factors OR equivalent full joint fine-field+shared tag posterior cross-score covariance along physical paths, with scale/volume/physical-distance scope",
+  "next_decision": "Coordinator S3 should PAUSE/RETIRE B's current route; restart only with independently sourced new normalized dynamical producer, not another conditional bound or synthetic countermodel"
+}

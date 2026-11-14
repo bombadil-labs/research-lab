@@ -1,3 +1,14 @@
+# S · Supplemental COMPLETE (legacy S1b; NOT sprint S2)
+
+**Status:** COMPLETE, 2026-11-14 about 10:15 UTC. **Verdict: NARROW / PR NO.** New D2 toy referee correction reconciled with S1; no source-selected physical correlation rate or mass gap. **Legacy overlapping S schedule disabled after this checkpoint; the new bounded sprint S continues.**
+
+- **Immutable supplemental artifact commit:** `3e540fe0cbbdeb0dcb29137d0693f9ef2f906422`.
+- [S1b checkpoint](../iterations/2026-11-14T1015Z-S/CHECKPOINT.md) and [cumulative decision ledger](../iterations/2026-11-14T1015Z-S/LEDGER.json).
+- **New result since S1:** D2 immutable report `bcec561144860ac43880eb7ccdc26ff2d2f9998b` independently showed fixed-positive fallback restores synthetic 1D exact-cover exponential mixing; B1's nondecay uses fallback vanishing with volume. Neither is actual selected Haar law or physical rate.
+- **Active authority:** `research/synthesis:lab/QUEUE.md` blob `0823a4ee62d3b061d267c166d703094308043fc6` unchanged. Next priorities B actual normalized connected boundary comparison, C gauge-invariant score with D review, A nonperturbative connected-face; no task duplication. Original 12-cycle B/C/D/S tasks now paused, bounded-sprint tasks remain active. Historical S1 below remains the actual **coordinator cycle 1 of 4**.
+
+---
+
 # S · Synthesis & steering — latest COMPLETE
 
 **Status: COMPLETE — coordinator cycle 1 of 4, 2026-11-14 09:36 UTC (04:36 Eastern).** **Verdict: NARROW / NO PR. No normalized selected-law positive physical-separation covariance estimate, no physical spectral gap, and no new source-Lean compilation.**

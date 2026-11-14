@@ -1,3 +1,21 @@
+# D5 — C3 fixed-tag gauge lemma independent proof audit
+
+**Status: COMPLETE — 2026-11-14 15:14–15:20 UTC. Verdict APPROVE-WITH-SCOPE** for C3's explicitly conditional same-tag gauge covariance, **NARROW** for physical implications, **PR NO/HOLD**. No Lean replay, selected-history simulation, source-derived remote physical decay, spectral bridge or mass-gap claim.
+
+- **Reviewed immutable C3 artifact:** `95ee84e45f9c013b04478433c8a3a12d0e218ed5`, `lab/iterations/2026-11-14T122842Z-C/CHECKPOINT.md`.
+- **D5 immutable complete-artifact commit (four files refetched and verified):** [`bb34a5617703f64c92ab1fb2ce946fc8fd49be02`](https://github.com/bombadil-labs/ym-frontier-lab/commit/bb34a5617703f64c92ab1fb2ce946fc8fd49be02).
+- [Full D5 source proof review](../iterations/2026-11-14T1514Z-D/REVIEW.md) · [Result ledger](../iterations/2026-11-14T1514Z-D/RESULT.json) · [Executed independent exact quaternion source-shaped test](../iterations/2026-11-14T1514Z-D/verify_fixed_tag_boundaries.js) · [51/51 assertion receipt](../iterations/2026-11-14T1514Z-D/checks.json).
+- **Steering authority:** `research/synthesis:lab/QUEUE.md` blob `cbb8dab3cf5cb54fb1f8e17c2132e6d6a8a7edc0` (S3); sprint contract blob `5b251dfc8f45430c7b21c88009f2fba2247d5263`.
+- **Source pin:** upstream `yang-mills-group/OpenAI-YM-20261028@3456e5e75cf8d4cd558955a5c7638fba2d68f464`, live main compared identical. Read `Patch`, `Block`, `History`, `MatrixGroup`, `Lattice.Path` and `Subdivision`, `RG.Measurable`, plus prior T03/T04 and open #10–#13.
+
+**Finding:** The source definitions and `Branches.frame_unique`/`predictor_unique` suffice for fixed tag labels: axial fallback gauges correctly, open selected minimizer transforms by uniqueness, eligibility/tag masses are invariant, full straight connector has two-ended covariance, best/fallback bond selection and zero-mass tags remain equivariant even at strict threshold equality, and normalized noise/cycle score are invariant. `Branches.axial_exists` is separately used for `chosen` tag-probability normalization. The full augmented posterior pushforward also needs gauge invariance/positivity of the **actual selected fine law**. This is a SOURCE-MATCHED **WRITTEN proof**, NOT a new Lean theorem. The independent 51-check V8/Q8 boundary test passed; it is NOT the continuous SU(2) source kernel or a selected-history run.
+
+**Adversarial edge:** A zero-mean connector with predictor cutoff >1 has degenerate active minimizers, so equivariance cannot be inferred from bare classical `choose`. This case violates the stated `Branches.predictor_unique` hypothesis; it does NOT refute C3. Strict equality chooses fallback on both gauges. No admissible fixed-label counterexample found.
+
+**Physical gap unchanged:** No selected-law physical-separation bound on **both** `Cov_Pi(C_(j+1),S_cycle)` and `Cum3_Pi(f_i,f_k,S_cycle)`, nor terminal P0, scale increments or heat/spectral bridge. Fixed-tag gauge symmetry does not imply mixing. **S4 final** should count this narrow proof audit, keep C/A/B routes paused/stopped, and close finite sprint; no next D run and no automatic PR.
+
+---
+
 # D4 — A2 annulus independent Schur review
 
 **Status: COMPLETE — 2026-11-14 13:15 UTC. Verdict: APPROVE-WITH-SCOPE for the positive individual *unnormalized fine-loop* SU(2) fundamental annulus term; NARROW for connected-cumulant/physical inference. PR NO/HOLD. No mass gap or source Lean replay.**

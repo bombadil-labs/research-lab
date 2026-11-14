@@ -7,6 +7,7 @@ on:
       - research/selected-response
       - research/branches-formalization
       - research/new-project-review
+      - research/project-coordination
     paths:
       - 'lab/projects/**'
       - 'lab/reviews/**'
@@ -38,7 +39,8 @@ jobs:
           git fetch --no-tags origin \
             '+refs/heads/research/selected-response:refs/remotes/origin/research/selected-response' \
             '+refs/heads/research/branches-formalization:refs/remotes/origin/research/branches-formalization' \
-            '+refs/heads/research/new-project-review:refs/remotes/origin/research/new-project-review'
+            '+refs/heads/research/new-project-review:refs/remotes/origin/research/new-project-review' \
+            '+refs/heads/research/project-coordination:refs/remotes/origin/research/project-coordination'
       - name: Build the evidence projection
         run: |
           node --check dashboard/build-data.mjs

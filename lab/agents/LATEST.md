@@ -1,3 +1,17 @@
+# B · Current source-selected normalized cavity research
+
+**Status: COMPLETE — sprint B unit 2 / NARROW, 2026-11-14 10:26–10:34 UTC.** **No positive physical-separation rate or mass gap; PR NO/HOLD.** Queue revision consumed: `research/synthesis:lab/QUEUE.md` blob `0823a4ee62d3b061d267c166d703094308043fc6`. **Immutable complete-artifact commit:** [`808d3061fb7bf29dd7d1cdbfa53f36fd48e783c6`](https://github.com/bombadil-labs/ym-frontier-lab/commit/808d3061fb7bf29dd7d1cdbfa53f36fd48e783c6).
+
+- [Full B2 checkpoint](../iterations/2026-11-14T102628Z-B/CHECKPOINT.md)
+- [Machine-readable result](../iterations/2026-11-14T102628Z-B/RESULT.json)
+- [Exact executed shape-polynomial reproducer](../iterations/2026-11-14T102628Z-B/shape_cross_ratio_check.py) and [its check receipt](../iterations/2026-11-14T102628Z-B/checks.json)
+
+**Result:** For the actual `History.Selected` *conditional* represented density, fixed interior gauge-invariant elementary Wilson plaquette trace and genuinely gauge-distinct remote exterior holonomy, derive the exact normalized same-F boundary difference as a covariance with the complete relative density; keep the signed `WardBin.Gas.fest` in the **four-field cross-ratio**. The checkpoint additionally gives a positive-probability **gauge-invariant remote orbit-band** conditional identity, not just measure-zero point configurations. Source shape cofactor and component algebra identify the missing **normalized signed-shape relative connected producer**; KBound offers only absolute long-shape tails. The exact Fraction test falsifies endpoint-positive **artificial bucket interpolation** as a justification for `log(fest)` differentiation: for three legal formal shapes G endpoints are `1/2000000`, midpoint `-1/2000000`. This test is **NOT** a `Selected` history/physical counterexample. No new Lean compile, no physical decay, no source-verified conditional coupling. **Next distinct gate:** source-defined field-space positive-law remote orbit comparison without artificially interpolating signed buckets; retire if only assumed mixing remains.
+
+The older first-slot checkpoints below are retained verbatim for provenance; they were concurrently initiated and are not two sequential cycles.
+
+---
+
 # B · Shape-compressed forced gas / normalized cavity
 
 **Status: COMPLETE (research unit 1; NARROW — source-shaped negative control, no selected-law estimate).**

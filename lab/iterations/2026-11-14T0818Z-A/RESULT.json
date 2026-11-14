@@ -1,0 +1,40 @@
+{
+  "date_utc": "2026-11-14T08:18:00Z",
+  "track": "A",
+  "status": "NARROW",
+  "pr_recommendation": "NO",
+  "question": "Does actual selected-kernel back_product plus full shadow supports permit an explicit fine-cutoff- and volume-independent physical cone and exact separated two-source transport, and does it yield a spatial rate?",
+  "result": "For a selected 4D SU(2) history and j<=N, source-defined bounded plaquette traces with physical periodic anchor distance >2 B_j have an exact normalized all-scale covariance identity Cov_mu_j(F,G)=Cov_mu_N(B_j_to_N F,B_j_to_N G). Physical cone radius B_j=a_j*(54*J(j)+247)/4 independent of N,p; no spatial smallness follows.",
+  "evidence_classes": [
+    "existing upstream Lean declarations read, no fresh compile",
+    "source-aligned written arithmetic/induction corollary, not Lean verified",
+    "3072 exact rational finite schedule controls and one invalid-stepSlow negative control"
+  ],
+  "source_pin": "yang-mills-group/OpenAI-YM-20261028@3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+  "source_blobs": {
+    "YM/RG/Block.lean": "b5b53828c5fb3fe94e1a69a4b0a24625371290ad",
+    "YM/RG/History.lean": "33365810cb4e12dac569e2e3b8d5436268614c0f",
+    "YM/Lattice/Scale.lean": "4efad799c5afc57f59cda001d6708a6f88de80df",
+    "YM/Next/UV_STRESS/Insides.lean": "09262e4f30631cbd4815295f7a2212fcea20a4ff",
+    "YM/Next/UV_STRESS/Influence.lean": "3e3c59609751583eba977e38d2c92abe49896387",
+    "YM/Extra/MULTISOURCE_TRAJECTORIES/Signals.lean": "b74a5ab3dca8d4d3d81fad80bff1e3c3c04f4bf2"
+  },
+  "provenance": "Looked up four open rohanarun T03 PRs #10-#13 and merged noise PR #2; known one-step factorization and noise are prior art",
+  "actually_executed": [
+    "python3 verify_joint_cones.py: PASS 3072 5-step rational admissible schedules",
+    "python3 -m py_compile verify_joint_cones.py: PASS",
+    "one accelerating J(t)=4+3^t countercontrol violated source stepSlow and bound"
+  ],
+  "failures_and_limits": [
+    "Neither RHS normalized fine covariance nor any physical separation dependence bounded",
+    "Not a new Lean-checked theorem; support localization translated/instantiated in writing",
+    "Condition distance>2B_j may be vacuous at small physical period",
+    "No terminal/increment or time-spectral result",
+    "No sampled selected SU(2) probability law"
+  ],
+  "next_gate": "Source-derived normalized connected covariance estimate on actual transported joint insertions, or source-specific counterexample to a proposed noncircular comparison; stop if only assumed mixing survives",
+  "source_links": [
+    "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/Next/UV_STRESS/Insides.lean",
+    "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/Next/UV_STRESS/Influence.lean"
+  ]
+}

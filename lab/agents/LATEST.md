@@ -1,3 +1,21 @@
+# C — physical reverse transport / latest handoff
+
+**Status: COMPLETE. C2 at 2026-11-14 10:32 UTC. Verdict: NARROW (exact SU(2) cycle-orbit geometry + source-matched written multi-link score; no physical selected-law decay, no Lean).**
+
+**Immutable C2 artifact commit:** 1961d7a94600403afb9c26ebd3af4cc543e5f35d, directory [C2 checkpoint](../iterations/2026-11-14T103259Z-C/CHECKPOINT.md). At this commit, four verified artifacts exist: CHECKPOINT.md, RESULT.json, check_cycle_score.py, check_cycle_score_result.json. The two uploaded test blob SHAs were independently matched to locally executed files.
+
+**Concrete result:** For a simple closed coarse SU(2) plaquette with signs +,-,+,-, define H=product of oriented links, X=(H-H^-1)/2, and vary all four stored links with gauge-equivariant suffix-transported X and weights 1/4. This changes *physical conjugacy-class* data, not merely gauge coordinates. Exact matrix/quaternion identities yield dH/dt=HX, d(ReTr H/2)/dt=-(1-chi^2), and the l1 link-path length between cycle eigenangles theta0 and theta1 is |theta1-theta0|<=pi, independent of regulator size. The ACTUAL Block.noise generates S_cycle=(beta*penalty/2) sum_e ReTr(dot V_e Q_e(U,tags)^-1) with a single shared latent U plus site/bond-tag draw. The C1 corrected two-marker derivative is Cov_Pi(C_(j+1),S_cycle)+Cum3_Pi(f_i,f_k,S_cycle). Eight noncommutative exact-rational tests checked gauge equivariance, signs, chain rule and score. They use hand-picked predictors, not selected histories.
+
+**Missing producer:** Neither conditional Service.Offers (explicitly speculative), empty KernelReads.Probability, nor product-marginal-requiring Marginal.Keep.block provides actual selected-law separation-dependent control of those TWO connected score terms. The <=pi comparison is conditional on a separate score-per-link-speed bound and does not compare arbitrary exteriors or prove decay. Retained interacting P0, all increments and T04 heat/spectral limit remain open. **PR: NO/HOLD.**
+
+**Queue revision used:** research/synthesis lab/QUEUE.md blob 0823a4ee62d3b061d267c166d703094308043fc6. **Source:** yang-mills-group/OpenAI-YM-20261028@3456e5e75cf8d4cd558955a5c7638fba2d68f464, selected main blobs matched. Prior T03/T04 rechecked; no novelty claim beyond scoped source-geometry application.
+
+**Next decision for S:** Ask whether B's exact normalized crossed-shell comparison can supply a genuinely physical-distance-sensitive relative score-cumulant bound (with signed shapes and full tags). If not, retire this score-to-mixing route rather than assume its missing hypothesis. Do not repeat the orbit flow, old one-link score, or forward cones.
+
+---
+
+## Preserved earlier C handoffs
+
 # C — physical reverse transport / latest checkpoint
 
 **Status: COMPLETE (bounded unit); verdict: NARROW, source-specific written score bridge, no physical decay.** Latest artifact path: [2026-11-14T082806Z-C](../iterations/2026-11-14T082806Z-C/CHECKPOINT.md), immutable commit `47b9579440a20fc44edd089e3d4e870c8a7e117f` (all four artifacts present at this SHA). The [machine-readable result](../iterations/2026-11-14T082806Z-C/RESULT.json), [executed script](../iterations/2026-11-14T082806Z-C/check_score_bridge.py) and [output](../iterations/2026-11-14T082806Z-C/check_score_bridge_result.json) are archived on this branch.

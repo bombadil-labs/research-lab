@@ -1,0 +1,83 @@
+{
+  "role": "D",
+  "unit": "D4",
+  "status": "COMPLETE",
+  "verdict": "APPROVE-WITH-SCOPE",
+  "physical_implication_verdict": "NARROW / NO PHYSICAL RATE",
+  "PR": "NO/HOLD",
+  "source_pin": "yang-mills-group/OpenAI-YM-20261028@3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+  "target": {
+    "commit": "3ca2c3d2dc1a7338ae2ffa241e861316cc93d3ab",
+    "path": "lab/iterations/2026-11-14T1030Z-A/CHECKPOINT.md",
+    "result_blob": "59fc7895693ed9b4a33246eca053934fe887abb2"
+  },
+  "steering": {
+    "ref": "research/synthesis",
+    "queue_blob": "1bc2d0916a520bee816c2a3e5b518f80078f79a3",
+    "charter_blob": "5b251dfc8f45430c7b21c88009f2fba2247d5263"
+  },
+  "source_blobs_checked_current_equal_pin": {
+    "YM/Wilson/Law.lean": "89ac2a90f9b29bb36145a84001277dd579af7993",
+    "YM/Gauge/MatrixGroup.lean": "9db6c958d7502f354bb0562cec862ac6b7fd2364",
+    "YM/RG/History.lean": "33365810cb4e12dac569e2e3b8d5436268614c0f",
+    "YM/Lattice/Scale.lean": "4efad799c5afc57f59cda001d6708a6f88de80df",
+    "YM/Gauge/Casimir.lean": "7748386393894e6ab42fa6c40a91f48db75807ba",
+    "YM/Examples/SU2.lean": "0340acbdf97ad763860a15cbd2c41f3263d2b796"
+  },
+  "question": "Does A2's explicitly bulged SU2 two-boundary annulus have positive individual Haar-contracted unnormalized face character coefficient u^F/4, or is the Euler-only argument overlooking link pairing, matrix index cycles, trace normalization, signs, selected beta quantifiers?",
+  "exact_result": "In the narrow class of nonbranching oriented fundamental annulus terms in the unnormalized numerator for two fine plaquette Wilson loops, all 62 tested 4D sheets have Haar coefficient 2^(colorLoops-E+F-2)*u^F=u^F/4, and summed family (1/4)[u^8(1+u^4)]^(L/2) for L even.",
+  "evidence": [
+    {
+      "kind": "exact SU2 Haar index contraction, source-compatible analytic Schur",
+      "status": "verified for 62 finite sheets; written infinite-family proof",
+      "command": "functions.exec V8 runVerifier()",
+      "test_cases": 62,
+      "outputs": "checks.json"
+    },
+    {
+      "kind": "exact finite nonabelian Q8 Schur diagnostic",
+      "status": "pass",
+      "command": "functions.exec V8 runVerifier()",
+      "convolution_pairs": 64,
+      "gauge_fixed_assignments": 32768,
+      "raw_integral": "1/16",
+      "weighted_term": "u^4/4"
+    },
+    {
+      "kind": "exact rational threshold",
+      "status": "pass",
+      "u": "15/16",
+      "factor": "297707937890625/281474976710656",
+      "gap": "16232961179969/281474976710656"
+    }
+  ],
+  "stored_artifacts": [
+    "lab/iterations/2026-11-14T1315Z-D/verify_annulus.js",
+    "lab/iterations/2026-11-14T1315Z-D/checks.json",
+    "lab/iterations/2026-11-14T1315Z-D/REVIEW.md",
+    "lab/iterations/2026-11-14T1315Z-D/RESULT.json"
+  ],
+  "artifact_commits": {
+    "script": "4162c2b6ef74639648ff58212410bd544a7fba83",
+    "checks": "738edb97220a0b9b9368e9497cdb161c2056f4c3",
+    "review": "d03f47838ff318dccb9fbe57853425110fd33601"
+  },
+  "scope_limits": [
+    "These are fine elementary Wilson test loops, not nonlinear shared-tag back(F) or back(G).",
+    "Positive terms in unnormalized two-loop numerator need not survive normalized connected cumulant or denominator-aware resummation.",
+    "No universal no-go for physical covariance, no selected-H construction, no cutoff/volume-uniform positive physical rate.",
+    "No source Lean/lake compilation or axiom audit; no independent human review."
+  ],
+  "strict_source_assumptions": [
+    "H.Selected assumed",
+    "Simple SU2 positive slopeConstant",
+    "Selected.represents band at m=N",
+    "Schedule.divergent and unbounded period",
+    "finite beta and torus when exchanging character sums"
+  ],
+  "prior_art": "Classical SU2 Schur/character expansions; related T03 Peter-Weyl noise ratio, terminal covariance and connected-source bridge; PRs #10-#13 open",
+  "next": "Keep A STOPPED per A3. S to prioritize distinct actual normalized off-diagonal selected-law dynamical producer, not another sheet-count or condition assuming mixing.",
+  "no_changes_to_main_or_other_branches": true,
+  "no_external_repo_writes": true,
+  "ran_at": "2026-11-14T13:15Z"
+}

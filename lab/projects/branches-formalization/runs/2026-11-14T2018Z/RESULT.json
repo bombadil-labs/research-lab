@@ -1,0 +1,61 @@
+{
+  "schema": "ym-project-run-v1",
+  "project_id": "branches-formalization",
+  "run_id": "2026-11-14T2018Z",
+  "source_repo": "yang-mills-group/OpenAI-YM-20261028",
+  "source_pin": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+  "pinned_main_verified": true,
+  "verdict": "RETIRE",
+  "status": "stopped",
+  "review": "UNREVIEWED",
+  "compiler": "UNCOMPILED: lean/lake not on PATH; no Lean file attempted as substantive theorem duplicates upstream",
+  "exact_claim": "For every source G,c,f,S,h:Branches,beta,k,g,V,F>=0 integrable gauge invariant, bounded measurable phi, Z_k(gauge g_c V)=Z_k(V), I_k(gauge g_c V,phi)=I_k(V,phi∘gauge g); if Z_k(V)>0 the normalized fixed-k posterior pushes forward under gauge g. Also Z_k(V)>0 iff prior-measure{U:F(U)>0 and likelihood(U,k)>0}>0, independent of V.",
+  "falsifiers": [
+    "Actual h:Branches, F>=0 integrable gauge invariant, beta,k,g,V,phi with positive normalizer but failed tagged change-of-variables identity",
+    "Nonnegative integrable tagged numerator with positive integral and prior-null positivity set (or converse)",
+    "For the stronger unsupported all-k claim: a joint tag with prior-null positive-likelihood support"
+  ],
+  "classes": [
+    {
+      "kind": "existing Lean theorem",
+      "file": "YM/Push/SECTOR_MEASURE/Gauges.lean",
+      "declaration": "SectorMeasure.choice_gauge",
+      "role": "fixed-tag likelihood and prediction covariance"
+    },
+    {
+      "kind": "existing Lean theorem",
+      "file": "YM/Branch/Covariant.lean",
+      "declaration": "StepData.covary",
+      "role": "each fixed-tag noise summand gauge invariant"
+    },
+    {
+      "kind": "existing Lean theorem",
+      "file": "YM/Wilson/Symmetry.lean",
+      "declaration": "prior_gauge",
+      "role": "fine probability Haar gauge measure preservation"
+    },
+    {
+      "kind": "existing Lean theorem",
+      "file": "YM/Next/MULTISOURCE/GradeHelp.lean",
+      "declaration": "Multi.Step.path_gauge",
+      "role": "Selected-supplied representation gauge invariance"
+    },
+    {
+      "kind": "existing Lean theorem",
+      "file": "YM/Next/MULTISOURCE/Determined.lean",
+      "declaration": "AxisShift.chosen_positive",
+      "role": "Selected-supplied representation strictly positive"
+    },
+    {
+      "kind": "source-aligned written argument",
+      "label": "UNREVIEWED_UNCOMPILED",
+      "role": "tagged posterior pushforward and normalizer support iff"
+    }
+  ],
+  "novelty": "The fixed-tag transport core is already source Lean, so no nonduplicative Lean attempt warranted; fraction identity standard. Every-k positive support would need a further source support theorem, not established.",
+  "boundary": "Selected itself not constructed; fixed-tag positivity not proved for every k; no conditional spatial-mixing bound, cutoff-volume-stage uniform physical rate, or Yang-Mills mass gap",
+  "no_pr": true,
+  "no_new_jobs": true,
+  "writable_branch": "research/branches-formalization",
+  "immutable_dir": "lab/projects/branches-formalization/runs/2026-11-14T2018Z"
+}

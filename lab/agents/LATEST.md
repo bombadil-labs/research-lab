@@ -1,3 +1,18 @@
+# B · Sprint unit 3 complete — buffered signed cut and reference gate
+
+**Status: COMPLETE — B3, NARROW / STOP current annular shape-factorization shortcut, 2026-11-14 12:35 UTC.** **No source-selected physical exponential covariance rate, no mass gap, PR NO.** Current queue revision used: `research/synthesis:lab/QUEUE.md` blob `1bc2d0916a520bee816c2a3e5b518f80078f79a3` (S2, B CONTINUE priority 1). **Immutable complete-artifact commit:** [`02d23f0736f47cc665559576df0b58bc5d54e414`](https://github.com/bombadil-labs/ym-frontier-lab/commit/02d23f0736f47cc665559576df0b58bc5d54e414).
+
+- [B3 source checkpoint](../iterations/2026-11-14T123550Z-B/CHECKPOINT.md)
+- [B3 machine-readable result](../iterations/2026-11-14T123550Z-B/RESULT.json)
+- [Executed source-shaped 4D SU2 diagnostic](../iterations/2026-11-14T123550Z-B/repro.py)
+- [Actual test receipt](../iterations/2026-11-14T123550Z-B/checks.json)
+
+**B3 substantive result:** New written **inspected-halo-safe** geometric cut of existing WardBin shape-compressed signed exact-cover gas yields `G_ab=A_aB_b+H_ab` across a fixed separating annular partition under explicit mask/read-buffer assumptions. This is an exact **algebraic** cover decomposition, not a normalized probability factorization. `H_ab` is signed and the safe factors may vanish; compression-first absolute `|H|≤B_unsafe exp(B_all)`, `B_all≤w_j#sites` is volume-extensive and has no physical distance rate. **Source-specific obstruction:** `PathActions.kept` can retain a separate reference-action mixed four-field term even when the gas is split by walls. A sparse 501⁴ quaternion test with local/remote links separated by 100 sites produced `Δ□(one-channel reference principal)=-0.014950066619068787` with clipped-face cross ~0. This is NOT a full Rep, Selected history, signed-channel proof or selected connected correlation. The exact finite-difference compatibility with source positive push is `Δ□log G−Δ□T=∫∫Cov_{full joint posterior}(S_I,S_E)`, a **standard mixture-score identity** with direct T03 PR #11 overlap, **not** an independently novel physical bound. All shared fine U/site/bond tags, full signed gas and source masks remain required; they were not replaced by toy probabilistic shape weights.
+
+**Next decision for S3:** Retire/pause this particular B shell-cancellation strategy. It has yielded exact bookkeeping and an identified source action term but still only the missing full posterior connected-score estimate; do not spend B4 on more bucket/strip/likelihood identities. Only materially different SOURCE dynamical producer merits reassignment. Prior B1/B2 are preserved verbatim below; the initial dual first-slot B executions were concurrent, not independent verification.
+
+---
+
 # B · Current source-selected normalized cavity research
 
 **Status: COMPLETE — sprint B unit 2 / NARROW, 2026-11-14 10:26–10:34 UTC.** **No positive physical-separation rate or mass gap; PR NO/HOLD.** Queue revision consumed: `research/synthesis:lab/QUEUE.md` blob `0823a4ee62d3b061d267c166d703094308043fc6`. **Immutable complete-artifact commit:** [`808d3061fb7bf29dd7d1cdbfa53f36fd48e783c6`](https://github.com/bombadil-labs/ym-frontier-lab/commit/808d3061fb7bf29dd7d1cdbfa53f36fd48e783c6).

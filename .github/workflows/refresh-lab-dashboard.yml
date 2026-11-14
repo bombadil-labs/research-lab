@@ -8,10 +8,12 @@ on:
       - research/branches-formalization
       - research/new-project-review
       - research/project-coordination
+      - research/factory-work
     paths:
       - 'lab/projects/**'
       - 'lab/reviews/**'
-      - 'dashboard/build-data.mjs'
+      - 'lab/factory/**'
+      - 'dashboard/*.mjs'
       - '.github/workflows/refresh-lab-dashboard.yml'
   schedule:
     - cron: '17,47 * * * *'
@@ -40,10 +42,12 @@ jobs:
             '+refs/heads/research/selected-response:refs/remotes/origin/research/selected-response' \
             '+refs/heads/research/branches-formalization:refs/remotes/origin/research/branches-formalization' \
             '+refs/heads/research/new-project-review:refs/remotes/origin/research/new-project-review' \
-            '+refs/heads/research/project-coordination:refs/remotes/origin/research/project-coordination'
+            '+refs/heads/research/project-coordination:refs/remotes/origin/research/project-coordination' \
+            '+refs/heads/research/factory-work:refs/remotes/origin/research/factory-work'
       - name: Build the evidence projection
         run: |
           node --check dashboard/build-data.mjs
+          node --check dashboard/factory-portfolio.mjs
           node dashboard/build-data.mjs
       - name: Commit only changed projected data
         run: |

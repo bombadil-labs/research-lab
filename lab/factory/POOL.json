@@ -1,10 +1,10 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 8,
-  "updated_at": "2026-11-15T03:48:15.562Z",
-  "last_writer": "W3-claim",
+  "revision": 9,
+  "updated_at": "2026-11-15T03:59:23.793Z",
+  "last_writer": "W3-review-completion",
   "status": "ready",
-  "summary": "F001-U2 completed unreviewed: exact source-aligned flat-pair rejection bound O(beta^-9/2); independent review queued; no physical Yang-Mills rate.",
+  "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
   "workers": {
     "W1": {
@@ -17,7 +17,7 @@
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
-      "current_task": "F001-U2-R-0b122363"
+      "current_task": null
     },
     "HEALTH": {
       "automation_id": "Automation_6671aff3269081919b1815c32a757238",
@@ -33,19 +33,19 @@
       "id": "ym-replica-exchange",
       "budget_family": "ym-connected-replica-method",
       "domain": "Yang-Mills",
-      "status": "review_pending",
+      "status": "decision_ready",
       "original_seed": "main:lab/factory/INBOX.json#ym-replica-exchange",
       "round": 1,
       "research_units_consumed": 2,
       "round_limit": 6,
       "consecutive_no_leverage": 0,
       "latest_result_commit": "0b1223639f01405a3961a289e7d3810e24d7600b",
-      "latest_review_commit": "59053b4f032b416dc1fd5808f0962ea77d126c8b",
-      "scientific_verdict": "narrow",
+      "latest_review_commit": "c138777918f29aaef8874ec2da1dfcb8e1c20c66",
+      "scientific_verdict": "correct-with-scope",
       "narrative_verdict": "faithful",
-      "note": "F001-U2: unreviewed source-aligned flat-pair bound E_gamma acceptance <= K(10 beta)^3 = O(beta^-9/2), reversible quotient kernel yet uniform acceptance collapses; await independent review, no U3.",
+      "note": "F001-U2 reviewer independently verifies exact flat-pair degeneracy and strong beta^-9/2 collapse, with source scope. No U3 until synthesis.",
       "last_synthesis_commit": "eaab4971b59888766ea99415000ccda227522b73",
-      "next_task": null
+      "next_task": "F001-S2"
     },
     {
       "id": "boundary-continuation",
@@ -288,7 +288,7 @@
       "id": "F001-U2-R-0b122363",
       "kind": "review",
       "question_id": "ym-replica-exchange",
-      "status": "running",
+      "status": "completed",
       "priority": 20,
       "origin": "continuation",
       "approval_required": false,
@@ -314,20 +314,82 @@
       ],
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W3",
-        "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
-        "run_id": "W3-20261115T03481529-12cjg2cjytw",
-        "token": "W3-20261115T03481529-12cjg2cjytw-lhd2wgv378",
-        "generation": 1,
-        "claimed_at": "2026-11-15T03:48:15.562Z",
-        "heartbeat_at": "2026-11-15T03:48:15.562Z",
-        "lease_expires_at": "2026-11-15T05:18:15.562Z"
-      },
-      "authored_by": [],
+      "owner": null,
+      "authored_by": [
+        "W3"
+      ],
       "task": "Independently reconstruct exact source positive-face 4-corner energy ΔE=10 Σ_cycle(1-q·q), 20 crossed faces, Haar-independent relative frames, three-spanning-tree Bessel upper bound O(beta^-9/2), positive-law Barker detailed balance, independent gauge equivariance in distribution, importance sampler Haar/normalization and rare-event precision. Evaluate physical/narrative scope and prior art. W2 may not review.",
       "success": "Exact target-commit scientific and narrative verdict, independently executed decisive check, corrections and no false selected-law physical claims.",
-      "stop": "Source mismatch, incorrect energy factor, invalid Haar independence/Jacobian, or overclaim; mark narrow/fail with exact reasons."
+      "stop": "Source mismatch, incorrect energy factor, invalid Haar independence/Jacobian, or overclaim; mark narrow/fail with exact reasons.",
+      "completed_at": "2026-11-15T03:59:23.793Z",
+      "result": {
+        "branch": "research/new-project-review",
+        "commit": "c138777918f29aaef8874ec2da1dfcb8e1c20c66",
+        "report_path": "lab/factory/reviews/F001-U2-R-0b122363/W3-20261115T03481529-12cjg2cjytw/REVIEW.md",
+        "result_path": "lab/factory/reviews/F001-U2-R-0b122363/W3-20261115T03481529-12cjg2cjytw/RESULT.json",
+        "source_manifest_path": "lab/factory/reviews/F001-U2-R-0b122363/W3-20261115T03481529-12cjg2cjytw/SOURCE_MANIFEST.json",
+        "reproducer_path": "lab/factory/reviews/F001-U2-R-0b122363/W3-20261115T03481529-12cjg2cjytw/independent_transfer.py",
+        "checks_path": "lab/factory/reviews/F001-U2-R-0b122363/W3-20261115T03481529-12cjg2cjytw/independent_checks.json",
+        "target_commit": "0b1223639f01405a3961a289e7d3810e24d7600b",
+        "scientific_verdict": "correct-with-scope",
+        "narrative_verdict": "faithful",
+        "novelty": "overlap/uncertain",
+        "evidence_class": "Independent executed 4D SU2 matrix geometry and numerical S3 transfer spectrum; written, unformalized exact law and asymptotic",
+        "summary": "Independently confirms 20 crossed faces, ΔE=10Σ(1-qx·qy), Barker gauge-in-distribution, and flat-orbit acceptance ~1.93051e-6 β^-9/2, vanishing high-beta; no selected-law physical clustering."
+      },
+      "attempt_history": [
+        {
+          "worker_id": "W3",
+          "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
+          "run_id": "W3-20261115T03481529-12cjg2cjytw",
+          "token": "W3-20261115T03481529-12cjg2cjytw-lhd2wgv378",
+          "generation": 1,
+          "claimed_at": "2026-11-15T03:48:15.562Z",
+          "heartbeat_at": "2026-11-15T03:48:15.562Z",
+          "lease_expires_at": "2026-11-15T05:18:15.562Z"
+        }
+      ]
+    },
+    {
+      "id": "F001-S2",
+      "kind": "synthesis",
+      "question_id": "ym-replica-exchange",
+      "status": "ready",
+      "priority": 30,
+      "created_at": "2026-11-15T03:59:23.793Z",
+      "origin": "continuation",
+      "approval_required": false,
+      "depends_on": [
+        "F001-U2",
+        "F001-U2-R-0b122363"
+      ],
+      "parent_task_ids": [
+        "F001-U2",
+        "F001-U2-R-0b122363"
+      ],
+      "parent_result_commits": [
+        "0b1223639f01405a3961a289e7d3810e24d7600b",
+        "c138777918f29aaef8874ec2da1dfcb8e1c20c66"
+      ],
+      "lineage_reason": "Completed F001-U2 and exact-commit independent W3 dual review require a scientific/narrative next-gate decision within originally authorized question.",
+      "dedupe_key": "synthesis:c138777918f29aaef8874ec2da1dfcb8e1c20c66",
+      "resource_keys": [
+        "publication",
+        "plan:ym-replica-exchange"
+      ],
+      "attempt": 0,
+      "generation": 0,
+      "owner": null,
+      "authored_by": [],
+      "task": "Consume F001-U2 source-bound negative kernel and independent correct-with-scope/faithful review at exact immutable commits. Preserve distinction between bare-law uniform flat-pair acceptance collapse and any selected-history physical mixing. Assess materially distinct gauge-aligned/coupled-source directions only if source-grounded with falsifier; otherwise pause. Do not repeat naive free swap or unaligned Barker, revive P1/P2, or authorize a physical-rate claim.",
+      "success": "One source-grounded materially distinct bounded continuation packet with explicit quantifiers/falsifier, OR reviewed pause/fallow decision. Evidence and dashboard pointers via claimed publication lease.",
+      "stop": "Only rebranded random frames, source-missing mixing assumption, physical selected-law extrapolation, duplicate prior art, or two consecutive no-leverage units.",
+      "packet_ref": {
+        "branch": "research/new-project-review",
+        "commit": "c138777918f29aaef8874ec2da1dfcb8e1c20c66",
+        "path": "lab/factory/reviews/F001-U2-R-0b122363/W3-20261115T03481529-12cjg2cjytw/RESULT.json"
+      },
+      "result": null
     }
   ],
   "processed_intake_ids": [
@@ -369,6 +431,17 @@
       "worker": "W2",
       "review_task": "F001-U2-R-0b122363",
       "detail": "Unaligned independent Haar-frame Barker proposal is reversible but lacks uniform high-beta acceptance even on identical flat pair; exact 3-tree bound, unreviewed."
+    },
+    {
+      "at": "2026-11-15T03:59:23.793Z",
+      "type": "independent_review_complete",
+      "task_id": "F001-U2-R-0b122363",
+      "work_commit": "0b1223639f01405a3961a289e7d3810e24d7600b",
+      "review_commit": "c138777918f29aaef8874ec2da1dfcb8e1c20c66",
+      "scientific_verdict": "correct-with-scope",
+      "narrative_verdict": "faithful",
+      "queued": "F001-S2",
+      "detail": "Independent S3 transfer and matrix energy reconstruction corroborate bare Wilson negative uniform acceptance. No selected-law physical rate or automatic U3."
     }
   ],
   "last_daily_scan": null,

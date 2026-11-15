@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 23,
-  "updated_at": "2026-11-15T18:14:28.094392Z",
+  "revision": 24,
+  "updated_at": "2026-11-15T18:18:53.539015Z",
   "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
@@ -9,7 +9,7 @@
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": "F001-U3-R-ac06ff8b"
+      "current_task": null
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -38,7 +38,7 @@
       "round": 1,
       "research_units_consumed": 3,
       "round_limit": 6,
-      "consecutive_no_leverage": 0,
+      "consecutive_no_leverage": 1,
       "latest_result_commit": "0b1223639f01405a3961a289e7d3810e24d7600b",
       "latest_review_commit": "c138777918f29aaef8874ec2da1dfcb8e1c20c66",
       "scientific_verdict": "correct-with-scope",
@@ -497,7 +497,7 @@
         "evidence_class": "source-reading + written unformalized algebra + executed n=4 finite full-positive-face tests + conditional Haar Monte Carlo + targeted literature synthesis",
         "scientific_verdict": "correct-with-scope for finite endpoint construction; no new scientific leverage",
         "no_continuation": false,
-        "review_status": "pending"
+        "review_status": "correct-with-scope"
       },
       "completed_at": "2026-11-15T05:57:06.464920Z"
     },
@@ -505,7 +505,7 @@
       "id": "F001-U3-R-ac06ff8b",
       "kind": "review",
       "question_id": "ym-replica-exchange",
-      "status": "running",
+      "status": "completed",
       "priority": 20,
       "depends_on": [
         "F001-U3"
@@ -521,16 +521,10 @@
       ],
       "attempt": 2,
       "generation": 2,
-      "owner": {
-        "worker_id": "W1",
-        "run_id": "W1-v4-U3R-20261115T1807Z-r21",
-        "token": "125dc0fb1ee22a5ab9567b3a4a26878db49721ba",
-        "generation": 2,
-        "claimed_at": "2026-11-15T18:09:11.768072Z",
-        "heartbeat_at": "2026-11-15T18:09:11.768072Z",
-        "lease_expires_at": "2026-11-15T19:39:11.768072Z"
-      },
-      "authored_by": [],
+      "owner": null,
+      "authored_by": [
+        "W1"
+      ],
       "attempts_v4": [
         {
           "id": "legacy-0bc4bb33eb5bbcac7dc2",
@@ -555,7 +549,7 @@
           "run_id": "W1-v4-U3R-20261115T1807Z-r21",
           "token": "125dc0fb1ee22a5ab9567b3a4a26878db49721ba",
           "generation": 2,
-          "state": "running",
+          "state": "completed",
           "started_at": "2026-11-15T18:09:11.768072Z",
           "progress_at": "2026-11-15T18:14:28.094392Z",
           "heartbeat_at": "2026-11-15T18:14:28.094392Z",
@@ -592,10 +586,67 @@
           ],
           "adopted_checkpoints": [],
           "speculative": true,
-          "replaced_attempt_ids": []
+          "replaced_attempt_ids": [],
+          "completed_at": "2026-11-15T18:18:53.539015Z",
+          "result": {
+            "branch": "research/new-project-review",
+            "commit": "224a29aec95afe0780afd7f462787b0193d5301c",
+            "report_path": "lab/factory/reviews/F001-U3-R-ac06ff8b/W1-v4-U3R-20261115T1807Z-r21/REVIEW.md",
+            "result_path": "lab/factory/reviews/F001-U3-R-ac06ff8b/W1-v4-U3R-20261115T1807Z-r21/RESULT.json",
+            "task_id": "F001-U3-R-ac06ff8b",
+            "attempt_id": "W1-v4-spec-U3R-20261115T1807Z-r21",
+            "host_verified": true
+          }
         }
       ],
-      "winning_attempt_id": null
+      "winning_attempt_id": "W1-v4-spec-U3R-20261115T1807Z-r21",
+      "attempt_history": [
+        {
+          "worker_id": "W1",
+          "run_id": "W1-v4-U3R-20261115T1807Z-r21",
+          "token": "125dc0fb1ee22a5ab9567b3a4a26878db49721ba",
+          "generation": 2,
+          "claimed_at": "2026-11-15T18:09:11.768072Z",
+          "heartbeat_at": "2026-11-15T18:14:28.094392Z",
+          "lease_expires_at": "2026-11-15T18:18:53.539015Z"
+        }
+      ],
+      "result": {
+        "branch": "research/new-project-review",
+        "commit": "224a29aec95afe0780afd7f462787b0193d5301c",
+        "report_path": "lab/factory/reviews/F001-U3-R-ac06ff8b/W1-v4-U3R-20261115T1807Z-r21/REVIEW.md",
+        "result_path": "lab/factory/reviews/F001-U3-R-ac06ff8b/W1-v4-U3R-20261115T1807Z-r21/RESULT.json",
+        "evidence_class": "Independent executed five-trial SU2 2x2 complex-matrix full-positive-face checks; written exact Haar/Barker argument; pinned primary Lean source and targeted primary publisher abstracts; no formal compilation",
+        "scientific_verdict": "correct-with-scope",
+        "no_continuation": false,
+        "review_status": "not-applicable",
+        "contributors": [
+          "W1"
+        ],
+        "target_commit": "ac06ff8ba06d75344dc288dc4aae7d6b65374ac6",
+        "narrative_verdict": "faithful",
+        "decision_leverage": "none"
+      },
+      "completed_at": "2026-11-15T18:18:53.539015Z"
+    },
+    {
+      "id": "F001-U3-R-ac06ff8b-S",
+      "kind": "synthesis",
+      "question_id": "ym-replica-exchange",
+      "status": "ready",
+      "priority": 30,
+      "depends_on": [
+        "F001-U3-R-ac06ff8b"
+      ],
+      "dedupe_key": "synthesis:224a29aec95afe0780afd7f462787b0193d5301c",
+      "resource_keys": [
+        "publication"
+      ],
+      "attempt": 0,
+      "generation": 0,
+      "owner": null,
+      "authored_by": [],
+      "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop."
     }
   ],
   "processed_intake_ids": [
@@ -1447,6 +1498,77 @@
         "payload_hash": "8563df592b268b012bb62d518b48433954cc28ff1914909601461db2d98700c0",
         "previous_hash": "8fd487d3eaeaf6dc34dc35a879479c27ec202269cc436ec6c2b7ba9a5e8c0f69",
         "hash": "5003f35a6d7fbc46b3f76fd3f6014a4457b31398a592f789336062089aac1e93"
+      },
+      {
+        "id": "W1-v4-U3R-complete-20261115T1828Z",
+        "type": "complete",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "d807dd7c81e49ffa6fb7e53f5ea472fe2a87b7d9:lab/factory/commands/2026-11-15/W1-v4-U3R-complete-20261115T1828Z.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-v4-U3R-complete-20261115T1828Z",
+          "type": "complete",
+          "expected_revision": 23,
+          "task_id": "F001-U3-R-ac06ff8b",
+          "attempt_id": "W1-v4-spec-U3R-20261115T1807Z-r21",
+          "lease_token": "125dc0fb1ee22a5ab9567b3a4a26878db49721ba",
+          "generation": 2,
+          "data": {
+            "artifact": {
+              "branch": "research/new-project-review",
+              "commit": "224a29aec95afe0780afd7f462787b0193d5301c",
+              "report_path": "lab/factory/reviews/F001-U3-R-ac06ff8b/W1-v4-U3R-20261115T1807Z-r21/REVIEW.md",
+              "result_path": "lab/factory/reviews/F001-U3-R-ac06ff8b/W1-v4-U3R-20261115T1807Z-r21/RESULT.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-15T18:18:53.539015Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/new-project-review",
+              "commit": "224a29aec95afe0780afd7f462787b0193d5301c",
+              "report_path": "lab/factory/reviews/F001-U3-R-ac06ff8b/W1-v4-U3R-20261115T1807Z-r21/REVIEW.md",
+              "result_path": "lab/factory/reviews/F001-U3-R-ac06ff8b/W1-v4-U3R-20261115T1807Z-r21/RESULT.json"
+            },
+            "attempt_id": "W1-v4-spec-U3R-20261115T1807Z-r21",
+            "task_id": "F001-U3-R-ac06ff8b",
+            "evidence_class": "Independent executed five-trial SU2 2x2 complex-matrix full-positive-face checks; written exact Haar/Barker argument; pinned primary Lean source and targeted primary publisher abstracts; no formal compilation",
+            "scientific_verdict": "correct-with-scope",
+            "narrative_verdict": "faithful",
+            "target_commit": "ac06ff8ba06d75344dc288dc4aae7d6b65374ac6",
+            "no_continuation": false,
+            "decision_leverage": "none"
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "3172b7ccf5c4bdeb5e7e25b9c8d93c4c27723da9",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "d807dd7c81e49ffa6fb7e53f5ea472fe2a87b7d9",
+            "path": "lab/factory/commands/2026-11-15/W1-v4-U3R-complete-20261115T1828Z.json",
+            "blob_sha": "6f6fc63cc7479c57e24efd0f7fea1e85af758a78",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "d807dd7c81e49ffa6fb7e53f5ea472fe2a87b7d9",
+          "path": "lab/factory/commands/2026-11-15/W1-v4-U3R-complete-20261115T1828Z.json",
+          "blob_sha": "6f6fc63cc7479c57e24efd0f7fea1e85af758a78",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 24,
+        "recorded_at": "2026-11-15T18:18:53.539015Z",
+        "payload_hash": "10f8f67bce2ee52f1d3837e399143bb6ebd7321675c4027efdd9359f64dd876d",
+        "previous_hash": "5003f35a6d7fbc46b3f76fd3f6014a4457b31398a592f789336062089aac1e93",
+        "hash": "526be3693fa653c982a2fb47f9b6f098b6364c5f5f5e4f29f68cf776d2bcb7b6"
       }
     ],
     "receipts": {
@@ -1721,6 +1843,36 @@
           "stage": 1,
           "progress_at": "2026-11-15T18:14:28.094392Z"
         }
+      },
+      "W1-v4-U3R-complete-20261115T1828Z": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-v4-U3R-complete-20261115T1828Z",
+        "fingerprint": "7d6cc25482c87d27810ff6299af6eb05a7e3114b58ac1bd4f84b395be0202647",
+        "status": "accepted",
+        "type": "complete",
+        "worker_id": "W1",
+        "revision": 24,
+        "recorded_at": "2026-11-15T18:18:53.539015Z",
+        "response": {
+          "status": "completed",
+          "artifact": {
+            "branch": "research/new-project-review",
+            "commit": "224a29aec95afe0780afd7f462787b0193d5301c",
+            "report_path": "lab/factory/reviews/F001-U3-R-ac06ff8b/W1-v4-U3R-20261115T1807Z-r21/REVIEW.md",
+            "result_path": "lab/factory/reviews/F001-U3-R-ac06ff8b/W1-v4-U3R-20261115T1807Z-r21/RESULT.json",
+            "evidence_class": "Independent executed five-trial SU2 2x2 complex-matrix full-positive-face checks; written exact Haar/Barker argument; pinned primary Lean source and targeted primary publisher abstracts; no formal compilation",
+            "scientific_verdict": "correct-with-scope",
+            "no_continuation": false,
+            "review_status": "not-applicable",
+            "contributors": [
+              "W1"
+            ],
+            "target_commit": "ac06ff8ba06d75344dc288dc4aae7d6b65374ac6",
+            "narrative_verdict": "faithful",
+            "decision_leverage": "none"
+          },
+          "recovered": false
+        }
       }
     },
     "outbox": [
@@ -1737,6 +1889,31 @@
           },
           "task_id": "F001-U3",
           "worker_id": "W3"
+        },
+        "status": "pending"
+      },
+      {
+        "id": "W1-v4-U3R-complete-20261115T1828Z:0",
+        "kind": "ProjectReview",
+        "payload": {
+          "artifact": {
+            "branch": "research/new-project-review",
+            "commit": "224a29aec95afe0780afd7f462787b0193d5301c",
+            "report_path": "lab/factory/reviews/F001-U3-R-ac06ff8b/W1-v4-U3R-20261115T1807Z-r21/REVIEW.md",
+            "result_path": "lab/factory/reviews/F001-U3-R-ac06ff8b/W1-v4-U3R-20261115T1807Z-r21/RESULT.json"
+          },
+          "target_ref": {
+            "branch": "research/factory-work",
+            "commit": "ac06ff8ba06d75344dc288dc4aae7d6b65374ac6",
+            "report_path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/REPORT.md",
+            "result_path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/RESULT.json",
+            "bundle_path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/BUNDLE.json",
+            "evidence_class": "source-reading + written unformalized algebra + executed n=4 finite full-positive-face tests + conditional Haar Monte Carlo + targeted literature synthesis",
+            "scientific_verdict": "correct-with-scope for finite endpoint construction; no new scientific leverage",
+            "no_continuation": false,
+            "review_status": "correct-with-scope"
+          },
+          "worker_id": "W1"
         },
         "status": "pending"
       }

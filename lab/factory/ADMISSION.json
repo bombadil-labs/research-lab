@@ -2,17 +2,29 @@
   "schema": "lab-admission-config-v3",
   "enabled": true,
   "migration_authorized": true,
-  "allowed_github_actors": ["mbilokonsky"],
+  "allowed_github_actors": [
+    "mbilokonsky"
+  ],
   "runtime": "GitHub Actions; trusted code checked out from main",
   "queue": "research/project-coordination:lab/factory/POOL.json",
   "protocol": "main:lab/factory/engine/PROTOCOL.md",
   "source_trust": "Authenticated repository account and branch lanes; not separately credentialed worker identities",
   "human_control": "manual workflow_dispatch only; worker inbox cannot impersonate front desk",
-  "status": "core admission enabled after worker schedules paused and in-flight review completed; end-to-end smoke verification in progress",
+  "status": "gateway tests and front-desk control integration deployed; worker command prompts updated and existing hourly schedules resumed; awaiting first post-cutover research handoff",
   "staged_not_live": [
-    "frontdesk.py main-branch authorization adapter is not yet called by the deployed runner",
-    "decision transition artifact binding and review decision_leverage extraction need the blocked runner update",
-    "Do not submit decision commands or assume automatic round renewal until host adapter is landed"
+    "No user-approval event has occurred in production; the authorization path is tested with controlled fake API, not a real approval replay",
+    "New hourly worker command→claim→research→complete cycle awaits a real scheduled execution; production has accepted an inspect and a smoke-claim completion",
+    "Review decision-leverage and question decision artifact adapters pass candidate and production tests but lack a full newly completed live review/decision after deployment",
+    "Workers share GitHub account permissions; stable worker lanes are cooperative, not separately credentialed"
   ],
-  "tooling_note": "Final runner.py update was blocked by tool safety checks. Existing tested host is retained; no attempt was made to bypass that block. Core claim/heartbeat/complete/review/lineage/gate/graph path is independently exercised."
+  "tooling_note": "Final runner.py update was blocked by tool safety checks. Existing tested host is retained; no attempt was made to bypass that block. Core claim/heartbeat/complete/review/lineage/gate/graph path is independently exercised.",
+  "verification": {
+    "main_commit": "e3fe392359fbb3f7dd99c462cfff374ef0547fe7",
+    "production_ci_run": "https://github.com/bombadil-labs/ym-frontier-lab/actions/runs/43679687426",
+    "tests": 80,
+    "inspect_receipt": "research/project-coordination:lab/factory/receipts/W2/W2-last-mile-post-cutover-inspect-v1.json",
+    "stale_smoke_receipt": "research/project-coordination:lab/factory/receipts/W1/W1-frontdesk-migration-complete-F001-P1-v1.json",
+    "worker_schedules": "enabled after prompts were changed to gateway command protocol",
+    "dashboard": "source data remains a projection; may lag newest POOL task transitions"
+  }
 }

@@ -125,8 +125,16 @@ def verified_checkpoint(api, ref, task, attempt):
     require(isinstance(summary,str) and len(summary.strip())>=20 and
             isinstance(remaining,str) and len(remaining.strip())>=10,
             'Checkpoint needs an informative progress/remaining-work manifest')
-    require(isinstance(data.get('evidence',[]),list) and len(data.get('evidence',[]))<=20,
+    evidence=data.get('evidence',[])
+    require(isinstance(evidence,list) and len(evidence)<=20,
             'Checkpoint evidence list invalid')
+    for item in evidence:
+        require(isinstance(item,dict) and SHA.fullmatch(item.get('commit','')) and
+                isinstance(item.get('path'),str) and item['path'] and
+                '..' not in Path(item['path']).parts and '\\\\' not in item['path'],
+                'Malformed pinned checkpoint evidence')
+        content,_=api.read(item['commit'],item['path'])
+        require(content is not None,'Pinned checkpoint evidence does not exist')
     # Preserve trusted transitive provenance when source itself reused a prior
     # checkpoint. Do not trust a worker-supplied contributors list.
     contributors={attempt['worker_id']}
@@ -226,9 +234,32 @@ def host_facts(api,command,state,control,source):
     f=Facts(now=now(),control=control,intake=tuple((seeds or {}).get('seeds',[])),
             lease_token=secrets.token_hex(20),command_ref=source)
     kind=command.get('type');data=command.get('data',{})
-    if kind in {'complete','fail','decision','late_evidence'}:
+    if kind in {'complete','fail','decision','late_evidence','recover_complete'}:
         t=next((x for x in state['tasks'] if x['id']==command.get('task_id')),None)
-        require(t,'Task missing');f=replace(f,artifact=verified_artifact(api,data.get('artifact'),t))
+        require(t,'Task missing')
+        verified=verified_artifact(api,data.get('artifact'),t)
+        # For v4, every new attempt's result resides in that exact run's
+        # namespace. Legacy migrated v3 results retain v3 compatibility.
+        if state.get('_engine',{}).get('attempt_mode')=='v4' and t.get('kind') in {'research','discovery','review'}:
+            source_id=data.get('source_attempt_id') if kind=='recover_complete' else command.get('attempt_id')
+            if not source_id:
+                source_id=next((a['id'] for a in t.get('attempts_v4',[])
+                    if a['token']==command.get('lease_token') and
+                    a['generation']==command.get('generation')),None)
+            source_attempt=next((a for a in t.get('attempts_v4',[])
+                                 if a['id']==source_id),None)
+            require(source_attempt,'Unknown source attempt for result')
+            expected_prefix=('lab/factory/reviews/' if t['kind']=='review' else 'lab/factory/work/')+t['id']+'/'+source_attempt['run_id']+'/'
+            is_legacy=source_attempt.get('migrated_from_v3') is True and not command.get('attempt_id')
+            if not is_legacy:
+                ref=data.get('artifact',{})
+                require(ref.get('result_path','').startswith(expected_prefix) and
+                        ref.get('report_path','').startswith(expected_prefix),
+                        'Result escapes original attempt namespace')
+            require(verified.get('attempt_id')==source_id or
+                    (is_legacy and verified.get('attempt_id') is None),
+                    'RESULT attempt_id does not match its source')
+        f=replace(f,artifact=verified)
     elif kind in {'checkpoint','adopt_checkpoint'}:
         t=next((x for x in state['tasks'] if x['id']==command.get('task_id')),None)
         require(t and t.get('kind') in {'research','discovery','review'},

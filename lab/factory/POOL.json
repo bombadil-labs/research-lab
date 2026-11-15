@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 5,
-  "updated_at": "2026-11-15T03:11:32.859Z",
-  "last_writer": "W1-handoff",
+  "revision": 6,
+  "updated_at": "2026-11-15T03:25:11.020Z",
+  "last_writer": "W2-claim",
   "status": "ready",
   "summary": "F001-S1 completed: one distinct source-falsifiable F001-U2 ready after verified independent review. No physical Yang-Mills gap result.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -13,7 +13,7 @@
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
-      "current_task": null
+      "current_task": "F001-U2"
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
@@ -178,7 +178,7 @@
       "id": "F001-U2",
       "kind": "research",
       "question_id": "ym-replica-exchange",
-      "status": "ready",
+      "status": "running",
       "priority": 40,
       "created_at": "2026-11-15T03:10:38.821Z",
       "origin": "continuation",
@@ -204,9 +204,18 @@
       "resource_keys": [
         "research:ym-replica-exchange"
       ],
-      "attempt": 0,
-      "generation": 0,
-      "owner": null,
+      "attempt": 1,
+      "generation": 1,
+      "owner": {
+        "worker_id": "W2",
+        "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
+        "run_id": "W2-20261115032511020-w4q1b1gjeg",
+        "token": "W2-20261115032511020-w4q1b1gjeg",
+        "generation": 1,
+        "claimed_at": "2026-11-15T03:25:11.020Z",
+        "heartbeat_at": "2026-11-15T03:25:11.020Z",
+        "lease_expires_at": "2026-11-15T04:55:11.020Z"
+      },
       "authored_by": [],
       "task": "At finite SU2 Wilson endpoint, test exact detailed balance and gauge-equivariance-in-distribution for an independently gauge-randomized Barker-balanced two-copy partial exchange; test high-beta acceptance of flat gauge-equivalent pair. Do NOT claim physical YM mixing.",
       "success": "Source-matched quotient-compatible reversible proposal plus nontrivial quantitative source diagnostic, or decisive negative result about unaligned acceptance; standard Barker identity alone is not sufficient.",

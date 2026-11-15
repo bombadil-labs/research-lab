@@ -1,0 +1,157 @@
+{
+  "schema": "independent-f001-u2-checks-v1",
+  "method": "Executed independent 2x2 SU2 full positive-face energy + S3 transfer operator",
+  "source_pin": "yang-mills-group/OpenAI-YM-20261028@3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+  "execution": {
+    "command": "python3 independent_transfer.py",
+    "python": "CPython 3.13; numpy/scipy installed",
+    "seed": 2026111503,
+    "script_sha256": "7b8d91557aa1d0446f5f360861f29ab81d2e3b77d51717009ccf1e93da4c8695",
+    "note": "Numerical observations copied from executed local script; post-hoc worker comparison added separately"
+  },
+  "matrix_geometry": {
+    "sites": 256,
+    "positive_links": 1024,
+    "positive_faces": 1536,
+    "crossed_faces": 20,
+    "faces_incident_each_B_edge": [
+      6,
+      6,
+      6,
+      6
+    ],
+    "matrix_energy_cases": [
+      {
+        "full_pair_energy": 65.55425033679487,
+        "corner_formula": 65.55425033679485,
+        "error": 1.4210854715202004e-14
+      },
+      {
+        "full_pair_energy": 38.3424764611337,
+        "corner_formula": 38.34247646113371,
+        "error": -7.105427357601002e-15
+      },
+      {
+        "full_pair_energy": 50.636293847506096,
+        "corner_formula": 50.63629384750612,
+        "error": -2.1316282072803006e-14
+      },
+      {
+        "full_pair_energy": 43.853436048878024,
+        "corner_formula": 43.853436048878045,
+        "error": -2.1316282072803006e-14
+      },
+      {
+        "full_pair_energy": 39.5583107107433,
+        "corner_formula": 39.5583107107433,
+        "error": 0
+      }
+    ],
+    "center_pair_delta": 40
+  },
+  "integral_identity": "Zcycle(t)=sum_{l>=0} (l+1)^2 [2 exp(-t) I_(l+1)(t)/t]^4",
+  "barker_series": "A(beta)=sum_{m>=1}(-1)^(m+1)Zcycle(10 m beta)",
+  "alternating_bounds": "Even partial sum <= exact A <= next odd partial sum, excluding finite precision Bessel error",
+  "estimates": [
+    {
+      "beta": 0.5,
+      "alternating_even_lower": 0.00004261059993371728,
+      "alternating_odd_upper": 0.000042610600249311736,
+      "numerical_bracket_width": 3.1559445252007547e-13,
+      "exponential_integral": 0.000044341215995932885,
+      "three_tree_upper": 0.00028215722583091896,
+      "asymptotic_prediction": 0.00004368245964989787,
+      "worker_importance_mean": 0.00004238192474876238,
+      "worker_MC_standard_error": 2.4391417174386265e-7,
+      "difference_in_worker_MC_standard_errors": -0.9375238064980741
+    },
+    {
+      "beta": 1,
+      "alternating_even_lower": 0.0000019098030561305265,
+      "alternating_odd_upper": 0.0000019098030700799847,
+      "numerical_bracket_width": 1.394945837650646e-14,
+      "exponential_integral": 0.0000019867372258519743,
+      "three_tree_upper": 0.000014264990560983101,
+      "asymptotic_prediction": 0.000001930510214834408,
+      "worker_importance_mean": 0.000001898582261628469,
+      "worker_MC_standard_error": 1.2167155904229446e-8,
+      "difference_in_worker_MC_standard_errors": -0.9222205719321679
+    },
+    {
+      "beta": 2,
+      "alternating_even_lower": 8.488623099262142e-8,
+      "alternating_odd_upper": 8.488623160915079e-8,
+      "numerical_bracket_width": 6.1652936354889835e-16,
+      "exponential_integral": 8.829538027108674e-8,
+      "three_tree_upper": 6.700648009354878e-7,
+      "asymptotic_prediction": 8.531730400370677e-8,
+      "worker_importance_mean": 8.476640478312929e-8,
+      "worker_MC_standard_error": 5.722119169620714e-10,
+      "difference_in_worker_MC_standard_errors": -0.20940933630495132
+    },
+    {
+      "beta": 4,
+      "alternating_even_lower": 3.761269241955989e-9,
+      "alternating_odd_upper": 3.7612692692039785e-9,
+      "numerical_bracket_width": 2.7247989618905824e-17,
+      "exponential_integral": 3.9121265080977304e-9,
+      "three_tree_upper": 3.049155389676154e-8,
+      "asymptotic_prediction": 3.770527763348453e-9,
+      "worker_importance_mean": 3.759150659354041e-9,
+      "worker_MC_standard_error": 2.6367894630486706e-11,
+      "difference_in_worker_MC_standard_errors": -0.08034756872446577
+    },
+    {
+      "beta": 8,
+      "alternating_even_lower": 1.6643359695178084e-10,
+      "alternating_odd_upper": 1.6643359815600495e-10,
+      "numerical_bracket_width": 1.2042241142504458e-18,
+      "exponential_integral": 1.731047786230477e-10,
+      "three_tree_upper": 1.3670027305990844e-9,
+      "asymptotic_prediction": 1.666353593822398e-10,
+      "worker_importance_mean": 1.6536948093341338e-10,
+      "worker_MC_standard_error": 1.158565893455052e-12,
+      "difference_in_worker_MC_standard_errors": -0.9184774266970093
+    },
+    {
+      "beta": 16,
+      "alternating_even_lower": 7.359884215210312e-12,
+      "alternating_odd_upper": 7.359884268430483e-12,
+      "numerical_bracket_width": 5.3220169731118403e-20,
+      "exponential_integral": 7.654802746959133e-12,
+      "three_tree_upper": 6.084389864597117e-11,
+      "asymptotic_prediction": 7.364312037789947e-12,
+      "worker_importance_mean": 7.412714912417479e-12,
+      "worker_MC_standard_error": 5.459389307375356e-14,
+      "difference_in_worker_MC_standard_errors": 0.967702935669195
+    }
+  ],
+  "bessel_cutoff_control": [
+    {
+      "t": 5,
+      "abs_difference": 0
+    },
+    {
+      "t": 160,
+      "abs_difference": 0
+    },
+    {
+      "t": 1000,
+      "abs_difference": 0
+    }
+  ],
+  "asymptotic": {
+    "power": -4.5,
+    "reduced_cycle_laplacian_det": 4,
+    "eta_9_over_2": 0.9614836566329781,
+    "exp_constant": 0.0000020078450647771447,
+    "barker_constant": 0.000001930510214834408,
+    "derivation": "Laplace near global alignment with 9 Gaussian coordinates; Cexp=1/(64 pi^(3/2) 5^(9/2)), then multiply by Dirichlet eta(9/2)"
+  },
+  "limitations": [
+    "Not formal interval-certified arithmetic",
+    "No new Lean compile",
+    "Bare SU2 Wilson flat-pair only, not typical physical configuration or selected RG history",
+    "Only limited prior-art survey"
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "schema": "research-knowledge-example-v1",
+  "status": "illustrative extraction; not ingested; no new verification or authority",
+  "created_by": "front-desk architecture example",
+  "recorded_at": "2026-11-15T03:31:26Z",
+  "source_refs": [
+    {
+      "repository": "bombadil-labs/ym-frontier-lab",
+      "commit": "59053b4f032b416dc1fd5808f0962ea77d126c8b",
+      "path": "lab/factory/reviews/F001-U1/2026-11-15T0130Z/RESULT.json"
+    },
+    {
+      "repository": "bombadil-labs/ym-frontier-lab",
+      "commit": "6dc8f358a967c38c72f9152e07b3a0ae94a35d09",
+      "path": "lab/factory/work/F001-U1/1b35d27a-9e04-4ae1-b13c-11d8c1127e8b/RESULT.json"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "intuition:IP-09",
+      "kind": "Intuition",
+      "text": "Follow the disagreement, not both entire worlds.",
+      "origin": "Assistant formulation in the Myk narrative-led research program; not a theorem."
+    },
+    {
+      "id": "question:ym-replica-exchange",
+      "kind": "Question",
+      "text": "Can a local two-copy exchange isolate a physical contrast under the actual law?"
+    },
+    {
+      "id": "artifact:F001-U1",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "6dc8f358a967c38c72f9152e07b3a0ae94a35d09",
+        "path": "lab/factory/work/F001-U1/1b35d27a-9e04-4ae1-b13c-11d8c1127e8b/RESULT.json"
+      }
+    },
+    {
+      "id": "artifact:F001-R1",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "59053b4f032b416dc1fd5808f0962ea77d126c8b",
+        "path": "lab/factory/reviews/F001-U1/2026-11-15T0130Z/RESULT.json"
+      }
+    },
+    {
+      "id": "claim:F001-U1:finite-witness:v1",
+      "kind": "ClaimRevision",
+      "statement": "For the specified four-dimensional SU(2)-center Wilson witness, the proposed partial raw-link exchange changes total pair energy from 32 to 36; the pair-weight ratio is exp(-4 beta).",
+      "scope": {
+        "model": "source bare Wilson endpoint",
+        "configuration_domain": "finite embedded SU(2) center-valued examples",
+        "evidence": "reported written algebra and independently reconstructed finite diagnostic",
+        "not_established": [
+          "selected generated-law mixing",
+          "positive physical exponential rate",
+          "mass gap",
+          "new source Lean theorem"
+        ]
+      }
+    },
+    {
+      "id": "claim:F001-R1:qualification:v1",
+      "kind": "ClaimRevision",
+      "statement": "Independent gauge equivariance is not required for the weighted change-of-variables identity; the raw-swap counterexample does not exclude that entire method family.",
+      "scope": {
+        "type": "written reviewer qualification",
+        "limits": [
+          "No bound on the weighted exchange defect or physical separation is supplied."
+        ]
+      }
+    },
+    {
+      "id": "review:F001-R1",
+      "kind": "Review",
+      "scientific_verdict": "narrow",
+      "narrative_verdict": "faithful",
+      "novelty": "overlap/uncertain",
+      "reviewer": "W3, independent assistant execution; not human peer review",
+      "target_artifact": "artifact:F001-U1",
+      "source": "artifact:F001-R1"
+    }
+  ],
+  "relationship_assertions": [
+    {
+      "id": "rel:motivation",
+      "predicate": "motivated_by",
+      "roles": {
+        "question": ["question:ym-replica-exchange"],
+        "intuition": ["intuition:IP-09"]
+      },
+      "asserted_by": "front-desk importer",
+      "recorded_at": "2026-11-15T03:31:26Z",
+      "source_refs": ["artifact:F001-R1"],
+      "scope": "reported narrative provenance, not mathematical support"
+    },
+    {
+      "id": "rel:evidence",
+      "predicate": "reported_support_within_scope",
+      "roles": {
+        "claim": ["claim:F001-U1:finite-witness:v1"],
+        "evidence": ["artifact:F001-U1", "artifact:F001-R1"],
+        "assessment": ["review:F001-R1"]
+      },
+      "asserted_by": "front-desk importer of reviewer record",
+      "recorded_at": "2026-11-15T03:31:26Z",
+      "source_refs": ["artifact:F001-R1"],
+      "scope": "only the exact finite witness and stated analytic interpretation; review does not imply external peer review"
+    },
+    {
+      "id": "rel:qualification",
+      "predicate": "narrows_interpretation",
+      "roles": {
+        "review": ["review:F001-R1"],
+        "target": ["claim:F001-U1:finite-witness:v1"],
+        "qualification": ["claim:F001-R1:qualification:v1"]
+      },
+      "asserted_by": "front-desk importer of reviewer record",
+      "recorded_at": "2026-11-15T03:31:26Z",
+      "source_refs": ["artifact:F001-R1"],
+      "scope": "Do not replace a local method obstruction with a no-go for all replica methods."
+    }
+  ],
+  "operational_authority": "none: these records cannot authorize tasks, approve proposals or restart workers"
+}

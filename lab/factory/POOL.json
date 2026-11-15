@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 12,
-  "updated_at": "2026-11-15T05:06:38.101368Z",
-  "last_writer": "gateway:W1",
+  "revision": 13,
+  "updated_at": "2026-11-15T05:09:50.792218Z",
+  "last_writer": "gateway:W2",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -635,6 +635,51 @@
         "payload_hash": "21d228d0857be36f5459cd2a8896045d0477caf0fe1535f766834ee7c51806ea",
         "previous_hash": "6a83ae682e754d1af54d2f7e33f36f2f9209e9b982577c26a991bbadebd5e5f1",
         "hash": "0a3c08a2a54dba22901432f8cf58fd6acf2df5f652f5dc6e2f0204287da15e56"
+      },
+      {
+        "id": "W2-last-mile-post-cutover-inspect-v1",
+        "type": "inspect",
+        "actor": "W2",
+        "role": "worker",
+        "authority_ref": "bed2032e5cbb875653cf900bad566a3f22a73b12:lab/factory/commands/2026-11-15/W2-last-mile-post-cutover-inspect-v1.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W2-last-mile-post-cutover-inspect-v1",
+          "type": "inspect",
+          "expected_revision": 12,
+          "task_id": null,
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-15T05:09:50.792218Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "d497deb169e588a465402720ce700993dc42bfdd",
+          "command_ref": {
+            "branch": "research/commands-w2",
+            "commit": "bed2032e5cbb875653cf900bad566a3f22a73b12",
+            "path": "lab/factory/commands/2026-11-15/W2-last-mile-post-cutover-inspect-v1.json",
+            "blob_sha": "91890bd85df0d8fa14160bfa36a8da8fa5a6b244",
+            "github_actor": "mbilokonsky"
+          }
+        },
+        "command_ref": {
+          "branch": "research/commands-w2",
+          "commit": "bed2032e5cbb875653cf900bad566a3f22a73b12",
+          "path": "lab/factory/commands/2026-11-15/W2-last-mile-post-cutover-inspect-v1.json",
+          "blob_sha": "91890bd85df0d8fa14160bfa36a8da8fa5a6b244",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 13,
+        "recorded_at": "2026-11-15T05:09:50.792218Z",
+        "payload_hash": "128eb99f050558e788a1eaa89730f3322e45ccfe7632c4c751f994269427fd8e",
+        "previous_hash": "0a3c08a2a54dba22901432f8cf58fd6acf2df5f652f5dc6e2f0204287da15e56",
+        "hash": "9b933d0a1fe08995f3ac8d33d49c2779c593a4bd554e88a238ffbbe795647132"
       }
     ],
     "receipts": {
@@ -696,6 +741,21 @@
             "no_continuation": false,
             "review_status": "not-applicable"
           }
+        }
+      },
+      "W2-last-mile-post-cutover-inspect-v1": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W2-last-mile-post-cutover-inspect-v1",
+        "fingerprint": "ac7ccf9f8eac2ab4dd8e1badf5181aed62f4809937a8eeda48223a886bf0d3ae",
+        "status": "accepted",
+        "type": "inspect",
+        "worker_id": "W2",
+        "revision": 13,
+        "recorded_at": "2026-11-15T05:09:50.792218Z",
+        "response": {
+          "mode": "running",
+          "revision_before": 12,
+          "task_count": 7
         }
       }
     },

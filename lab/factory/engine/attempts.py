@@ -230,7 +230,8 @@ def adopt_checkpoint(task, *, attempt_id, token, source_attempt_id, artifact):
     record["contributors"] = sorted(set(artifact.get("contributors", [])) | {source["worker_id"]})
     recipient["adopted_checkpoints"].append(record)
     # Record evidence even if the original attempt ended before issuing a command.
-    if not any((c["commit"], c["path"]) == key for c in source["checkpoints"]):
+    if not any((c["commit"], c["path"]) == key for c in
+               source["checkpoints"] + source.get("orphan_checkpoints", [])):
         source.setdefault("orphan_checkpoints", []).append(deepcopy(artifact))
     return deepcopy(recipient)
 
@@ -270,6 +271,41 @@ def report_interruption(task, *, attempt_id, token, now, evidence_ref):
     mark_decomposition(task)
     return deepcopy(a)
 
+
+
+def recover_complete(task, *, attempt_id, now, artifact, recovered_by):
+    """Adopt a valid orphaned result without trusting old execution liveness.
+
+    A fenced worker does not regain its completion token. A separate admitted
+    worker/health recovery command must supply host-read immutable evidence.
+    """
+    check(not task.get("winning_attempt_id") and task.get("kind") in ELIGIBLE_KINDS,
+          "Task already won or recovery not supported")
+    record=next((a for a in attempts(task) if a["id"]==attempt_id),None)
+    check(record is not None and record["state"] in {"fenced","interrupted"},
+          "Only interrupted/fenced work is recoverable")
+    check(isinstance(artifact,dict) and artifact.get("host_verified") is True and
+          artifact.get("task_id")==task["id"] and
+          artifact.get("attempt_id")==attempt_id and
+          SHA.fullmatch(artifact.get("commit","")) is not None,
+          "Recovery requires host-verified original result")
+    record["state"]="recovered"
+    record["recovered_at"]=now
+    record["recovered_by"]=recovered_by
+    record["result"]=deepcopy(artifact)
+    contributors={record["worker_id"]}
+    for used in record.get("adopted_checkpoints",[]):
+        contributors.update(used.get("contributors",[]))
+    task["authored_by"]=sorted(set(task.get("authored_by",[]))|contributors)
+    task["winning_attempt_id"]=attempt_id
+    task["status"]="completed"
+    task.pop("decomposition_requested",None)
+    if task.get("failure_kind")=="decomposition-needed":
+        task.pop("failure_kind",None)
+    for other in active(task):
+        other["state"]="superseded"
+        other["superseded_at"]=now
+    return deepcopy(record)
 
 def late_evidence(task, *, attempt_id, token, now, artifact):
     """Preserve valid, contradictory late findings without changing the winner."""

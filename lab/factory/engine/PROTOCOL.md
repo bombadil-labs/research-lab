@@ -1,5 +1,17 @@
 # Admission v3 — operational protocol
 
+**Staged v4 addition (not automatically live):** see
+[SPECULATIVE_V4.md](SPECULATIVE_V4.md) and
+[V4_WORKER_WAKE.md](V4_WORKER_WAKE.md).
+The deterministic gateway now supports attempt-level `checkpoint`,
+`adopt_checkpoint`, `speculate`, `fence_stalled`, `recover_complete`,
+`interrupt` and `late_evidence` **only if** a separately authorized
+front-desk `migrate_v4` transition has set
+`POOL._engine.attempt_mode == "v4"`. Until then this v3 protocol remains
+authoritative; no worker command lane may approve its own migration.
+The existing canonical POOL and v3 claims must never be edited manually.
+
+
 The state machine is code in machine.py; runner.py is its GitHub Actions host; knowledge.py validates finding bundles and rebuilds attributed graph/SQLite views. No new hosted service or paid model is required. This protocol supersedes direct handwritten POOL transitions when ADMISSION.enabled is true.
 
 ## Worker cycle

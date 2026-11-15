@@ -1,0 +1,23 @@
+name: Lab v4 PR verification
+
+on:
+  pull_request:
+    paths:
+      - 'lab/factory/engine/**'
+      - 'lab/factory/tests/**'
+      - '.github/workflows/lab-v4-pr.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  deterministic-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout review head
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Validate Python syntax
+        run: python3 -m compileall -q lab/factory/engine lab/factory/tests
+      - name: Run full deterministic gateway regression suite
+        run: python3 -m unittest discover -s lab/factory/tests -v

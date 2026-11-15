@@ -1,15 +1,15 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 3,
-  "updated_at": "2026-11-15T03:02:05.643Z",
+  "revision": 4,
+  "updated_at": "2026-11-15T03:10:38.821Z",
   "last_writer": "W1",
-  "status": "working",
-  "summary": "F001-U1 and its review are complete; consume them once and decide a distinct next step. Three hourly interchangeable workers replace six-hour fixed roles.",
+  "status": "ready",
+  "summary": "F001-S1 completed: one distinct source-falsifiable F001-U2 ready after verified independent review. No physical Yang-Mills gap result.",
   "policy_ref": "main:lab/factory/CONTROL.json",
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": "F001-S1"
+      "current_task": null
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -33,7 +33,7 @@
       "id": "ym-replica-exchange",
       "budget_family": "ym-connected-replica-method",
       "domain": "Yang-Mills",
-      "status": "decision_ready",
+      "status": "ready",
       "original_seed": "main:lab/factory/INBOX.json#ym-replica-exchange",
       "round": 1,
       "research_units_consumed": 1,
@@ -43,7 +43,9 @@
       "latest_review_commit": "59053b4f032b416dc1fd5808f0962ea77d126c8b",
       "scientific_verdict": "narrow",
       "narrative_verdict": "faithful",
-      "note": "Retire free raw coordinate swap only. Reviewer retained reweighted change-of-variables possibility; no physical-rate result. Synthesis decides whether a new quantitative mechanism merits a packet."
+      "note": "Free raw-coordinate switch retired; reviewed result authorizes one distinct Barker-balanced gauge-randomized proposal feasibility unit. No physical estimate.",
+      "last_synthesis_commit": "eaab4971b59888766ea99415000ccda227522b73",
+      "next_task": "F001-U2"
     },
     {
       "id": "boundary-continuation",
@@ -120,7 +122,7 @@
       "id": "F001-S1",
       "kind": "synthesis",
       "question_id": "ym-replica-exchange",
-      "status": "running",
+      "status": "completed",
       "priority": 30,
       "created_at": "2026-11-15T02:37:00Z",
       "depends_on": [
@@ -134,17 +136,10 @@
       ],
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W1",
-        "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-        "run_id": "W1-20261115030205005-755dupvf327",
-        "token": "W1-20261115030205005-755dupvf327",
-        "generation": 1,
-        "claimed_at": "2026-11-15T03:02:05.643Z",
-        "heartbeat_at": "2026-11-15T03:02:05.643Z",
-        "lease_expires_at": "2026-11-15T04:32:05.643Z"
-      },
-      "authored_by": [],
+      "owner": null,
+      "authored_by": [
+        "W1"
+      ],
       "task": "Reopen immutable F001 result and independent review. Consume the faithful/narrow result once, preserving review qualification that gauge equivariance is not required for the weighted change-of-variables identity. Compare at least two materially different continuations such as source-controlled gauge-averaged exchange defect versus a source-supported coupled block construction; do not invent estimates or rerun the naive swap. Reopen relevant primary sources to reject duplicates. Freeze at most two nonoverlapping bounded packets within this authorized question ONLY if each has an explicit new scientific decision; otherwise pause/fallow with a concrete reason. Produce one readable synthesis and update STATE/COORDINATION/current project pointers under publication resource. Do not activate the fallow boundary question or claim physical decay.",
       "success": "A justified distinct ready task with exact source boundary and falsifier, or a defensible stop; no mandatory experiment to consume capacity.",
       "stop": "Only renamed desired mixing, another raw-swap example, duplicate source theorem, or no new physical leverage.",
@@ -152,6 +147,74 @@
         "branch": "main",
         "path": "lab/factory/questions/ym-replica-exchange.md",
         "commit": "b2a57d5064f1130ffc9c134f67af20cb0979a695"
+      },
+      "result": {
+        "branch": "research/project-coordination",
+        "commit": "eaab4971b59888766ea99415000ccda227522b73",
+        "report_path": "lab/factory/decisions/F001-S1/2026-11-15T0302Z-W1/REPORT.md",
+        "result_path": "lab/factory/decisions/F001-S1/2026-11-15T0302Z-W1/RESULT.json",
+        "packet_path": "lab/factory/decisions/F001-S1/2026-11-15T0302Z-W1/PACKET-F001-U2.md",
+        "scientific_verdict": "bounded continuation selected",
+        "narrative_verdict": "faithful-to-original-question",
+        "review_status": "not-applicable-to-synthesis",
+        "evidence_class": "source-aligned synthesis; known Barker algebra; synthetic rational control",
+        "pr_ready": false
+      },
+      "completed_at": "2026-11-15T03:10:38.821Z",
+      "attempt_history": [
+        {
+          "worker_id": "W1",
+          "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
+          "run_id": "W1-20261115030205005-755dupvf327",
+          "token": "W1-20261115030205005-755dupvf327",
+          "generation": 1,
+          "claimed_at": "2026-11-15T03:02:05.643Z",
+          "heartbeat_at": "2026-11-15T03:02:05.643Z",
+          "lease_expires_at": "2026-11-15T04:32:05.643Z"
+        }
+      ]
+    },
+    {
+      "id": "F001-U2",
+      "kind": "research",
+      "question_id": "ym-replica-exchange",
+      "status": "ready",
+      "priority": 40,
+      "created_at": "2026-11-15T03:10:38.821Z",
+      "origin": "continuation",
+      "approval_required": false,
+      "budget_family": "ym-connected-replica-method",
+      "round": 1,
+      "unit_number": 2,
+      "parent_task_ids": [
+        "F001-U1",
+        "F001-R1",
+        "F001-S1"
+      ],
+      "parent_result_commits": [
+        "6dc8f358a967c38c72f9152e07b3a0ae94a35d09",
+        "59053b4f032b416dc1fd5808f0962ea77d126c8b",
+        "eaab4971b59888766ea99415000ccda227522b73"
+      ],
+      "lineage_reason": "Reviewed F001-U1 disproved free raw-coordinate switching; its review explicitly retained weighted change-of-variables. Test Barker-balanced gauge-randomized proposal on the actual bare Wilson pair law as a distinct, source-falsifiable within-question continuation.",
+      "depends_on": [
+        "F001-S1"
+      ],
+      "dedupe_key": "continuation:F001-U1:59053b4f032b416dc1fd5808f0962ea77d126c8b:Barker",
+      "resource_keys": [
+        "research:ym-replica-exchange"
+      ],
+      "attempt": 0,
+      "generation": 0,
+      "owner": null,
+      "authored_by": [],
+      "task": "At finite SU2 Wilson endpoint, test exact detailed balance and gauge-equivariance-in-distribution for an independently gauge-randomized Barker-balanced two-copy partial exchange; test high-beta acceptance of flat gauge-equivalent pair. Do NOT claim physical YM mixing.",
+      "success": "Source-matched quotient-compatible reversible proposal plus nontrivial quantitative source diagnostic, or decisive negative result about unaligned acceptance; standard Barker identity alone is not sufficient.",
+      "stop": "If exact balance/covariance fails or acceptance collapses as beta rises, retire this unaligned implementation. No selected-law rate, PR or automatic third research packet without independent review.",
+      "packet_ref": {
+        "branch": "research/project-coordination",
+        "path": "lab/factory/decisions/F001-S1/2026-11-15T0302Z-W1/PACKET-F001-U2.md",
+        "commit": "eaab4971b59888766ea99415000ccda227522b73"
       },
       "result": null
     }
@@ -170,6 +233,15 @@
       "at": "2026-11-15T02:44:00Z",
       "type": "registration",
       "detail": "HEALTH is a daily maintenance-only reconciler, not a fourth hourly research slot. Total claim capacity remains three."
+    },
+    {
+      "at": "2026-11-15T03:10:38.821Z",
+      "type": "synthesis_decision",
+      "task_id": "F001-S1",
+      "result_commit": "eaab4971b59888766ea99415000ccda227522b73",
+      "queued": "F001-U2",
+      "origin": "continuation",
+      "detail": "Reviewed narrow/faithful U1. Retire free raw swap only. Enqueue one source-falsifiable gauge-randomized balanced follow-up. No ideation gate or human approval required."
     }
   ],
   "last_daily_scan": null,

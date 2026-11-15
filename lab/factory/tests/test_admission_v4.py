@@ -216,6 +216,36 @@ class AdmissionV4(unittest.TestCase):
         self.assertEqual(sum(x["kind"]=="review" for x in s["tasks"]),1)
         self.assertEqual(sum(x["kind"]=="ReviewLateEvidence" for x in s["_engine"]["outbox"]),1)
 
+    def test_pre_v4_orphan_result_without_attempt_id_recoverable(self):
+        s=initial()
+        c=cmd(s,"claim","old-v3-claim",run_id="old-W1")
+        s,receipt=apply(s,c,principal("W1"),facts(T0,token="legacy-token"))
+        s=migrate(s,T3)
+        aid=s["tasks"][0]["attempts_v4"][0]["id"]
+        c=cmd(s,"fence_stalled","old-v3-fence",worker="W2",
+              data={"attempt_id":aid})
+        s,_=apply(s,c,principal("W2"),facts(T3))
+        original=artifact("A");original["attempt_id"]=None
+        c=cmd(s,"recover_complete","old-v3-adopt",worker="W2",
+              data={"source_attempt_id":aid,"artifact":result("A")})
+        s,r=apply(s,c,principal("W2"),facts(T3,artifact=original))
+        self.assertEqual(s["tasks"][0]["winning_attempt_id"],aid)
+        self.assertEqual(s["tasks"][0]["authored_by"],["W1"])
+
+    def test_unresolved_late_evidence_blocks_ideation(self):
+        from machine import exhaustible
+        s=migrate(initial())
+        s["tasks"][0].update(status="completed",completed_at=T3,
+                             result={"commit":SHA})
+        s["tasks"].append({"id":"S1","kind":"synthesis","status":"completed",
+            "completed_at":T6,"result":{"no_continuation":True}})
+        s["_engine"]["health"]="healthy"
+        s["processed_intake_ids"]=["Q1"]
+        s["_engine"]["outbox"].append({"kind":"ReviewLateEvidence","status":"pending",
+                                        "payload":{"task_id":"R1"}})
+        with self.assertRaisesRegex(Rejected,"Unresolved late scientific"):
+            exhaustible(s,facts(T6))
+
     def test_replay_is_deterministic(self):
         anchor=initial()
         s=migrate(anchor);s,_=claim(s);s,_=claim(s,"W2","B",T3,"speculate")

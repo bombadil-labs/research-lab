@@ -10,7 +10,8 @@ class AdminAPI(FakeAPI):
         super().__init__();self.auth=auth;self.path=PREFIX+auth['id']+'.json'
     def request(self,method,path,body=None):
         if path=='git/ref/heads/main':return {'object':{'sha':'f'*40}}
-        if path=='git/trees/'+'f'*40+'?recursive=1':return {'truncated':False,'tree':[{'path':self.path,'type':'blob','mode':'100644','sha':'e'*40}]}
+        if path=='git/commits/'+'f'*40:return {'tree':{'sha':'d'*40}}
+        if path=='git/trees/'+'d'*40+'?recursive=1':return {'truncated':False,'tree':[{'path':self.path,'type':'blob','mode':'100644','sha':'e'*40}]}
         raise RuntimeError('Unexpected request: '+path)
     def json(self,ref,path):
         if ref=='f'*40 and path==self.path:return copy.deepcopy(self.auth),'e'*40

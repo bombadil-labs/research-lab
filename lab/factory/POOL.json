@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 16,
-  "updated_at": "2026-11-15T05:29:23.886808Z",
-  "last_writer": "gateway:W2",
+  "revision": 17,
+  "updated_at": "2026-11-15T05:47:29.017607Z",
+  "last_writer": "gateway:W3",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -17,7 +17,7 @@
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
-      "current_task": null
+      "current_task": "F001-U3"
     },
     "HEALTH": {
       "automation_id": "Automation_6671aff3269081919b1815c32a757238",
@@ -468,10 +468,18 @@
         "commit": "c7a5b1caae959ebcb1acca22f22ac0a12cf12dcf",
         "path": "lab/factory/decisions/F001-S2/W2-20261115T052142367Z-uruivdkv-s2/PACKET-F001-U3.md"
       },
-      "status": "ready",
-      "attempt": 0,
-      "generation": 0,
-      "owner": null,
+      "status": "running",
+      "attempt": 1,
+      "generation": 1,
+      "owner": {
+        "worker_id": "W3",
+        "run_id": "W3-20261115T054715231Z-o8y4fncmois5-u3",
+        "token": "a2f8eb81590653898ba38135f83b131a4609ad93",
+        "generation": 1,
+        "claimed_at": "2026-11-15T05:47:29.017607Z",
+        "heartbeat_at": "2026-11-15T05:47:29.017607Z",
+        "lease_expires_at": "2026-11-15T07:17:29.017607Z"
+      },
       "authored_by": [],
       "approval_required": false,
       "created_at": "2026-11-15T05:28:57.738643Z"
@@ -938,6 +946,52 @@
         "payload_hash": "169476e75c57bc377ad815ec1fc39982faabb65fb2fbbf30b3d4672a26c1b034",
         "previous_hash": "c220b7291e4ce1434e1227f0aabb30ef9e05b6136ea4aa11b9cec467167a7150",
         "hash": "7cda8334e0b4eff7737ca4ff6ff20ff0d1ed78e5ec60c11a9a6d5d215070aa42"
+      },
+      {
+        "id": "W3-20261115T054715231Z-o8y4fncmois5",
+        "type": "claim",
+        "actor": "W3",
+        "role": "worker",
+        "authority_ref": "d62370d5f98474954a1dd73c86920745dcca9eca:lab/factory/commands/2026-11-15/W3-20261115T054715231Z-o8y4fncmois5.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W3-20261115T054715231Z-o8y4fncmois5",
+          "type": "claim",
+          "expected_revision": 16,
+          "task_id": "F001-U3",
+          "run_id": "W3-20261115T054715231Z-o8y4fncmois5-u3",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-15T05:47:29.017607Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "a2f8eb81590653898ba38135f83b131a4609ad93",
+          "command_ref": {
+            "branch": "research/commands-w3",
+            "commit": "d62370d5f98474954a1dd73c86920745dcca9eca",
+            "path": "lab/factory/commands/2026-11-15/W3-20261115T054715231Z-o8y4fncmois5.json",
+            "blob_sha": "a1ab4538904f654da5b42b8d548d3f8986375bf5",
+            "github_actor": "mbilokonsky"
+          }
+        },
+        "command_ref": {
+          "branch": "research/commands-w3",
+          "commit": "d62370d5f98474954a1dd73c86920745dcca9eca",
+          "path": "lab/factory/commands/2026-11-15/W3-20261115T054715231Z-o8y4fncmois5.json",
+          "blob_sha": "a1ab4538904f654da5b42b8d548d3f8986375bf5",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 17,
+        "recorded_at": "2026-11-15T05:47:29.017607Z",
+        "payload_hash": "011b072ffb889261f309577fa87d56511fa840efb73fa9b55d047c25e22f560c",
+        "previous_hash": "7cda8334e0b4eff7737ca4ff6ff20ff0d1ed78e5ec60c11a9a6d5d215070aa42",
+        "hash": "fb815730b81c3ee9f0912c8626fb900b0f58e13e6f6b0d3afe5deca68e3d0e7a"
       }
     ],
     "receipts": {
@@ -1069,6 +1123,28 @@
             "scientific_verdict": "independent F001-U2 negative accepted with scope; one materially different narrow discovery packet recommended",
             "no_continuation": false,
             "review_status": "not-applicable"
+          }
+        }
+      },
+      "W3-20261115T054715231Z-o8y4fncmois5": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W3-20261115T054715231Z-o8y4fncmois5",
+        "fingerprint": "ed08bf42c70d6355c0067618223cfb00978840d5bb2aacce7c72b4c1aa760a5d",
+        "status": "accepted",
+        "type": "claim",
+        "worker_id": "W3",
+        "revision": 17,
+        "recorded_at": "2026-11-15T05:47:29.017607Z",
+        "response": {
+          "task_id": "F001-U3",
+          "owner": {
+            "worker_id": "W3",
+            "run_id": "W3-20261115T054715231Z-o8y4fncmois5-u3",
+            "token": "a2f8eb81590653898ba38135f83b131a4609ad93",
+            "generation": 1,
+            "claimed_at": "2026-11-15T05:47:29.017607Z",
+            "heartbeat_at": "2026-11-15T05:47:29.017607Z",
+            "lease_expires_at": "2026-11-15T07:17:29.017607Z"
           }
         }
       }

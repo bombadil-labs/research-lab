@@ -1,56 +1,58 @@
 # Yang–Mills Frontier Lab / Research Workshop
 
-A private research notebook and semi-autonomous workshop, with Yang–Mills as its first program. Myk's chat is the primary interface. New unrelated questions can enter the same intake with their own purpose and evidence standard; they do not have to be about physics.
+A private research notebook and semi-autonomous workshop, with Yang–Mills as its first program. Myk's chat is the primary interface. Unrelated questions enter with their own purpose, evidence standard and research/fallow/hold intent.
 
-**Scientific status: no mass-gap proof, no verified physical exponential clustering estimate.** The standing service is operational infrastructure, not new mathematical evidence.
+**Scientific status: no mass-gap proof, no verified physical exponential clustering estimate.** Research infrastructure is not mathematical progress.
 
 ## Start here
 
-- **[Live protected dashboard](https://ym-frontier-dashboard.vercel.app)** — current and historical question cards, evidence, review verdicts and timestamps.
-- **[Research workshop protocol](lab/factory/README.md)** — curator, investigator, independent reviewer; ongoing schedules with bounded questions.
-- **[Question inbox](lab/factory/INBOX.json)** — original wording, sources, intent and authorization. Submit questions naturally in chat; no special syntax required.
-- **[Current workshop state](https://github.com/bombadil-labs/ym-frontier-lab/blob/research/project-coordination/lab/factory/STATE.json)** — authoritative assignments, budgets and decisions.
-- [Pause and authority controls](lab/factory/CONTROL.json) · [Standing task registry](lab/factory/TASKS.json).
+- **[Live protected dashboard](https://ym-frontier-dashboard.vercel.app)** — project evidence, review verdicts and timestamps.
+- **[Hourly worker-pool protocol](lab/factory/WORKER_POOL.md)** — state-driven workers, immediate Git claims, independent review, daily reconciliation.
+- **[Live queue / who is working on what](https://github.com/bombadil-labs/ym-frontier-lab/blob/research/project-coordination/lab/factory/POOL.json)** — authoritative task state, leases, dependencies and immutable result references.
+- [Question inbox](lab/factory/INBOX.json) · [Control / pause](lab/factory/CONTROL.json) · [Current schedule registry](lab/factory/POOL_TASKS.json).
+- [Intuition Pumps](INTUITION_PUMPS.md) · [Research contract](RESEARCH_CONTRACT.md) · [Claim archive](CLAIMS.json).
 
-## Current program: follow the disagreement
+## Ongoing service, evidence-driven work
 
-**[F001 — Two-copy local-exchange feasibility](lab/factory/questions/ym-replica-exchange.md)** asks whether a source-valid local exchange can isolate the connected physical contrast between two fields. Its first packet checks exact signs, normalized pair weights, gauge compatibility, complete separator reads and prior art. It does not assume a switching theorem or a physical decay estimate.
+Three existing jobs now wake **hourly** as interchangeable workers, rather than six-hour fixed curator/investigator/reviewer roles. Each reads the queue, claims a ready task in Git BEFORE working, and records completion with immutable evidence. Research, review, synthesis and repair are task types. A worker cannot approve its own result.
 
-The program draws on IP-09, IP-04, IP-06 and IP-10. The boundary-continuation alternative remains a fallow seed, not another active job. Initial state: ready, no new workshop result yet; consult the live state and handoff for subsequent changes.
+Up to three tasks run at once, at most two investigations and one shared publication/planning operation. The old four-investigations/day cap is removed. Six-unit question rounds can renew after independent review and a reasoned within-scope decision; two consecutive no-leverage units still pause the method. Idle capacity is not an obligation to manufacture experiments.
 
-**Previous routes stay closed:** P1's worst-case single-link contraction is paused, and P2's generic fixed-tag symmetry formalization was retired after finding the exact result already upstream. Their branch evidence and reviews remain intact. The previous three still-enabled task schedules were disabled when the workshop was installed; older disabled tasks and the unrelated prediction watch were not restarted.
+A daily pass around **8 a.m. Eastern** checks failed/stale leases, blocked dependencies, orphan results, stale reviews, repo/dashboard drift and registered schedules. It recovers evidence before retrying and never steals work merely because a lease expired. Serious blockers are surfaced immediately; routine worker updates stay in Git and the dashboard. Weekly portfolio review is folded into the daily pass.
+
+These are scheduled execution opportunities, not guaranteed simultaneous runs, freshly isolated chats, hard spend limits or exactly-once execution. Model/effort selections were not changed. Only user/front desk may change control, budgets, scope or schedules. No automatic external PRs, merges, paid compute, publication or new worker swarm.
+
+## Current scientific handoff
+
+**[F001 — Follow the disagreement](lab/factory/questions/ym-replica-exchange.md)** tested a two-copy local exchange against the actual Wilson law. Its first unit completed and was independently assistant-reviewed narrow/faithful. A naive free raw-coordinate swap failed; the reviewer preserved the distinction from valid weighted changes of variables. Pool migration queues synthesis of that result and a decision on a materially different continuation—not a replay.
+
+Prior P1 worst-case single-link contraction stays paused; P2 generic fixed-tag symmetry formalization stays retired as an upstream duplicate. Boundary-continuation remains fallow, not automatically activated by higher throughput. Current statuses belong to the live queue; this paragraph is a migration snapshot.
 
 ## How we generate questions
 
-**[Intuition Pumps](INTUITION_PUMPS.md)** preserves Turtle Beam, Wet Math, holonic coherence, narrative gauges, twelve associative pumps and unfinished ideas. Myk's originating frame stays distinct from assistant interpretations and mathematical translations.
+The intuition atlas preserves Turtle Beam, Wet Math, holonic coherence, narrative gauges and unfinished associations. Myk's originating words remain separate from assistant interpretations and tested formalizations.
 
-The atlas records **why we asked**. A question's evidence contract specifies **what an answer must establish**. Both matter. Scientific review checks validity, source match and novelty; narrative review asks whether the formalization still answers the original question. A failed translation is preserved without rewriting its originating image into a prediction.
+Scientific review asks whether the argument and evidence are sound. Narrative review asks whether we still answered the original question, or replaced it with an easier one. Neither substitutes for the other. Negative tests and corrections stay visible; failed translations do not erase their originating images.
 
-## Ongoing service, bounded work
+## Provenance and source discipline
 
-Three roles check in approximately every six hours, using immutable Git handoffs rather than assuming synchronized completion. At most two active questions, one investigator assignment, four investigator units per rolling day, and three units per question before user renewal. Two no-leverage repetitions trigger a pause. Budgets are agent instructions and Git accounting, not hard platform spend controls.
+The [YM contract](RESEARCH_CONTRACT.md) targets an actual-source normalized gauge-invariant connected physical-distance estimate, including full footprints, cutoff/volume/stage, terminal covariance, scale increments and later spectral reconstruction. Non-YM questions keep their own contract.
 
-No useful work ready means idle, not invented research. The curator reports meaningful reviewed outcomes, decisions and a weekly portfolio review. The user can pause the lab or a question in chat. No automatic external PRs, merges, public publication, paid external compute or expanding agent swarm.
+- Construction: `yang-mills-group/OpenAI-YM-20261028`, historical pin `3456e5e75cf8d4cd558955a5c7638fba2d68f464`; reopen actual current declarations for new work.
+- Related research: `rohanarun/yang-mills-mass-gap-auto-research`, historical pin `ff784a0ae4a886580dfb8e0c7aa4e9dac6ce94f6`; check primary dependency modules and relevant PRs before novelty claims.
+- [Run index](RUN_INDEX.md) and historical `runs/` preserve original artifacts/hashes. Later immutable reviews may supersede earlier claims.
+- [Workshop overview](lab/factory/README.md), [dashboard protocol](dashboard/README.md), [local queue tests](lab/factory/test_pool_rules.py).
 
-Research workers write only their assigned private branches. The narrowly scoped dashboard workflow projects report data to `main`; it does not endorse claims. Source evidence, narrative provenance, experiment results and review commits remain separate.
+Research artifacts stay on private role-by-task branches; shared publication pointers require a queue lease. The existing lightweight dashboard workflow alone may write generated data to main. Historical STATE/CLAIM/HANDOFF pointers and older task registries do not control the v2 pool. Disabled legacy tasks and the unrelated prediction watch are unchanged.
 
-## Yang–Mills objective and provenance
+This is an independent research repo, not an upstream Lean fork. Local bootstrap `a633360` remains in the original bundle; remote import `6f86213` preserved that snapshot. No assistant review is independent human peer review.
 
-The [YM research contract](RESEARCH_CONTRACT.md) targets an actual-source normalized gauge-invariant connected physical-distance bound, with cutoff, volume, scale, selected phase, full footprints, terminal covariance and spectral reconstruction accounted for. It applies to YM questions, not unrelated intake.
-
-- Construction: `yang-mills-group/OpenAI-YM-20261028`, historical pin `3456e5e75cf8d4cd558955a5c7638fba2d68f464`; reopen exact current definitions for new work.
-- Related research: `rohanarun/yang-mills-mass-gap-auto-research`, historical pin `ff784a0ae4a886580dfb8e0c7aa4e9dac6ce94f6`; check live relevant PRs and declaration dependencies before claiming novelty.
-- [Claim registry](CLAIMS.json) and [run index](RUN_INDEX.md) preserve the initial archive. Current branch handoffs may supersede early novelty assessments; preserve both the original and correction.
-- [Earlier sprint final synthesis](https://github.com/bombadil-labs/ym-frontier-lab/blob/387d3ec1bb0514f02c11d66cea123ba06185e95f/lab/iterations/2026-11-14T1530Z-S/SYNTHESIS.md) and subsequent project/reviewer records are archived, not automatically restarted assignments.
-- [Dashboard update protocol](dashboard/README.md). Dynamic workshop cards come from the curator's STATE.json and reports from `research/factory-work`. Review badges are bound to exact artifact commits.
-
-This is an independent research repository, not a fork or checkout of the upstream Lean construction. The local bootstrap commit `a633360` is preserved in a separate bundle; GitHub import `6f86213` preserved the snapshot on top of the initial remote README. Historical `runs/` and their recorded hashes remain unchanged.
-
-## Archive integrity checks
+## Local checks
 
 ```sh
 python3 scripts/check_catalog.py
 python3 -m compileall -q runs
+(cd lab/factory && python3 -m unittest -v test_pool_rules.py)
 ```
 
-These check integrity/syntax, not mathematical truth or a replay of every experiment. Existing upstream work remains independently credited. Assistant-generated proof candidates and reviews are not external peer review.
+Integrity, syntax and local transition checks are not mathematical proof verification or a distributed-scheduler guarantee.

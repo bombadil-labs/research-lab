@@ -471,7 +471,7 @@ def apply(old,c,p,f):
                             q['status']='paused'
                 if t['kind'] in SCIENCE:
                     require(a.get('bundle_validated') is True,'Typed findings bundle required')
-                    emit('ProjectFindingBundle',artifact=deepcopy(a['ref']),task_id=t['id'],worker_id=p.worker,
+                    emit('ProjectFindingBundle',artifact=deepcopy(a['ref']),task_id=t['id'],worker_id=original_worker,
                          contributors=t.get('authored_by',[original_worker]))
                 done(t,result,credit_current_worker=(typ!='recover_complete'))
                 if v4:

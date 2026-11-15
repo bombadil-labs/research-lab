@@ -3,6 +3,15 @@
   "projector_version": "1.0.0",
   "nodes": [
     {
+      "id": "artifact:4a9a98d1dd957ac4599b61b46fd29cf256c14fea895c66068bc698e9584c4c44",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ac06ff8ba06d75344dc288dc4aae7d6b65374ac6",
+        "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:8efc58bb4ef4b5d39857a12b17966dd787a029991c5adebecd94764f68fdadc2",
       "kind": "ArtifactRevision",
       "ref": {
@@ -19,6 +28,155 @@
         "commit": "59053b4f032b416dc1fd5808f0962ea77d126c8b",
         "path": "lab/factory/reviews/F001-U1/2026-11-15T0130Z/RESULT.json"
       }
+    },
+    {
+      "id": "claim:000a9311ea8b8ff6d9419fade05c9c8076dd26117361fa7ec96fe95d2b389f03",
+      "kind": "ClaimRevision",
+      "logical_id": "F001-U3:nearflat-contrast:v1",
+      "statement": "For an explicitly constructed noncommuting O(beta^-1/2) link-rotation family, the nonzero local times distant contrast Q has written asymptotic 0.0294735675 beta^-2, while measured root-frame Barker acceptance remains roughly 0.53 over beta=1,...,256.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "model": "deterministic bare-Wilson input pair; Haar samples only over one relative root",
+        "beta_sampled": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          64,
+          256
+        ],
+        "draws_per_beta": 1200
+      },
+      "assumptions": [
+        "Local B and exterior C trace contrast as specified in diagnostic.py.",
+        "Inputs deliberately tuned as beta changes, not sampled from the Wilson law."
+      ],
+      "limitations": [
+        "The beta^-2 contrast asymptotic follows elementary cosine expansion; sampling uncertainties only govern Haar-frame acceptance.",
+        "Nonvanishing acceptance does not imply a normalized physical connected response.",
+        "No statistical sampling of the selected or Wilson equilibrium law."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7d1314d06ac13b5cb9685711cc9ced4e9e3ca883",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostics.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "01aba048d5f2a8410b7dc10ccf092f8be0fb9eac",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "5d49ff958a5c0fbb6a59bfac73c6af5fed93542a",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostic.py"
+        }
+      ]
+    },
+    {
+      "id": "claim:136503a1fff9bed2e164ff7266d951bbc92d07dec22347f950c73bd2ead83d08",
+      "kind": "ClaimRevision",
+      "logical_id": "F001-U3:root-involution:v1",
+      "statement": "The proposed one-relative-Haar-root swap of the B plaquette holonomies is product-reference-Haar preserving and involutive at fixed relative frame; under independent site gauges it is equivariant after transforming the relative root, yielding equivariance in distribution.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "model": "finite positive bare SU(2) Wilson endpoint",
+        "dimension": 4,
+        "side": 4,
+        "claim_type": "algebraic map feasibility, not physical mixing"
+      },
+      "assumptions": [
+        "Rooted holonomy H=W L^-1 with stored positive closing link L; conditional reference Haar on each L.",
+        "Relative frame r is distributed by one independent normalized SU2 Haar.",
+        "Two-copy swap is composed at fixed r then Barker-reweighted."
+      ],
+      "limitations": [
+        "This is standard tree/Haar algebra; not a new formal compilation.",
+        "Not an estimate under the selected RG law."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "01aba048d5f2a8410b7dc10ccf092f8be0fb9eac",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "5d49ff958a5c0fbb6a59bfac73c6af5fed93542a",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostic.py"
+        }
+      ]
+    },
+    {
+      "id": "claim:14533e92c738925c577e331a56ce498f1f75f6cf3bc82055c9283d5529b822ab",
+      "kind": "ClaimRevision",
+      "logical_id": "F001-U3:full-halo:v1",
+      "statement": "On the n=4 four-dimensional torus, the changed stored closing link belongs to exactly six positive oriented faces per copy, of which B cancels in the pair energy; the remaining defect is charged to five neighboring faces per copy.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "model": "source bare Wilson energy, all 1536 positive faces",
+        "dimension": 4,
+        "side": 4
+      },
+      "assumptions": [
+        "First positive (0,1) B face and closing negative last edge; stored link x,1."
+      ],
+      "limitations": [
+        "Exact face count is finite combinatorics; full SU2 energy matching was floating-point tested.",
+        "No spatial decay or conditional mixing consequence."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7d1314d06ac13b5cb9685711cc9ced4e9e3ca883",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostics.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "01aba048d5f2a8410b7dc10ccf092f8be0fb9eac",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "5d49ff958a5c0fbb6a59bfac73c6af5fed93542a",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostic.py"
+        }
+      ]
+    },
+    {
+      "id": "claim:71d8aafe9b76677bd40a8f89cf835392c4790a87f74dc158bcc0380b6b34b147",
+      "kind": "ClaimRevision",
+      "logical_id": "F001-U3:stop:v1",
+      "statement": "The finite construction avoids the previous U2 artificial flat-pair frame collapse, but demonstrates only standard tree/Barker feasibility and contrived nonzero contrasts, with no source-selected physical mixing or decay leverage. No autonomous U4 is recommended before independent review and synthesis.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "question_id": "ym-replica-exchange",
+        "decision_leverage": "none",
+        "novelty": "overlap/uncertain",
+        "review_status": "unreviewed"
+      },
+      "assumptions": [
+        "The user authorized three investigation units for this F001 seed.",
+        "A scientific continuation requires novelty and a source-specific nontrivial falsifier, not acceptance alone."
+      ],
+      "limitations": [
+        "A stop recommendation is a worker judgment, not a universal no-go result.",
+        "Other properly aligned or source-controlled couplings are not ruled out."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "01aba048d5f2a8410b7dc10ccf092f8be0fb9eac",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7d1314d06ac13b5cb9685711cc9ced4e9e3ca883",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostics.json"
+        }
+      ]
     },
     {
       "id": "claim:764814d8162666d0e723e77c0be13811a9b072fa1bf9350ff0516f9ffd412fe6",
@@ -67,6 +225,37 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "59053b4f032b416dc1fd5808f0962ea77d126c8b",
           "path": "lab/factory/reviews/F001-U1/2026-11-15T0130Z/RESULT.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:e9385b2ece742db2684a9d99c4e1580aff51948b5a1dbfd5b19f376980e576ba",
+      "kind": "ClaimRevision",
+      "logical_id": "F001-U3:balance-numeric:v1",
+      "statement": "In 24 finite random controls, source-compatible full-energy versus halo \u0394E, two independent gauge transforms, local F sign, exterior G preservation, and Barker log detailed balance all passed numerical tolerance 1e-8, with maximum full-energy residual 2.29e-14.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "model": "n=4 SU2, fixed synthetic fields",
+        "precision": "float64 NumPy",
+        "draws": 24
+      },
+      "assumptions": [
+        "The executed quaternion code reproduces SU2 defining-representation trace price."
+      ],
+      "limitations": [
+        "Finite sample and numerical test; not a Lean proof.",
+        "Not an equilibrium dynamical coupling or human-reviewed evidence."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7d1314d06ac13b5cb9685711cc9ced4e9e3ca883",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostics.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "5d49ff958a5c0fbb6a59bfac73c6af5fed93542a",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostic.py"
         }
       ]
     },
@@ -127,6 +316,186 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:100fac7dd02c621d432b646a5b814bc20490f849bc09470ed33aa76a5aeb3ec4",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:136503a1fff9bed2e164ff7266d951bbc92d07dec22347f950c73bd2ead83d08"
+        ],
+        "artifact": [
+          "artifact:4a9a98d1dd957ac4599b61b46fd29cf256c14fea895c66068bc698e9584c4c44"
+        ],
+        "question": [
+          "question:ym-replica-exchange"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ac06ff8ba06d75344dc288dc4aae7d6b65374ac6",
+        "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-15T05:57:06.464920Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:35feed985c1e8330e1bc36b5da6004537ad208ba2430aec6a666a6f9ed269584",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:71d8aafe9b76677bd40a8f89cf835392c4790a87f74dc158bcc0380b6b34b147"
+        ],
+        "artifact": [
+          "artifact:4a9a98d1dd957ac4599b61b46fd29cf256c14fea895c66068bc698e9584c4c44"
+        ],
+        "question": [
+          "question:ym-replica-exchange"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ac06ff8ba06d75344dc288dc4aae7d6b65374ac6",
+        "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-15T05:57:06.464920Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:657fd9d51478864d0470bb63c9d8db43a197392134fe872616485da80f7a29b7",
+      "predicate": "reported_support_within_scope",
+      "roles": {
+        "finite_face_geometry": [
+          "claim:14533e92c738925c577e331a56ce498f1f75f6cf3bc82055c9283d5529b822ab"
+        ],
+        "balance_control": [
+          "claim:e9385b2ece742db2684a9d99c4e1580aff51948b5a1dbfd5b19f376980e576ba"
+        ]
+      },
+      "scope": "Both hold only at the finite bare Wilson endpoint and should not be promoted to the selected history.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7d1314d06ac13b5cb9685711cc9ced4e9e3ca883",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostics.json"
+        }
+      ],
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ac06ff8ba06d75344dc288dc4aae7d6b65374ac6",
+        "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-15T05:57:06.464920Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:6f29d5c4a584a82ae42b95ab5da1e431c72e812f0b4a52c819136909d946bfb2",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:14533e92c738925c577e331a56ce498f1f75f6cf3bc82055c9283d5529b822ab"
+        ],
+        "artifact": [
+          "artifact:4a9a98d1dd957ac4599b61b46fd29cf256c14fea895c66068bc698e9584c4c44"
+        ],
+        "question": [
+          "question:ym-replica-exchange"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ac06ff8ba06d75344dc288dc4aae7d6b65374ac6",
+        "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-15T05:57:06.464920Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:8c3a0e694b0da4df7b4b122835a315b1879730933762844fc966b0916656eb49",
+      "predicate": "tested_by",
+      "roles": {
+        "algebraic_claim": [
+          "claim:136503a1fff9bed2e164ff7266d951bbc92d07dec22347f950c73bd2ead83d08"
+        ],
+        "numeric_check": [
+          "claim:e9385b2ece742db2684a9d99c4e1580aff51948b5a1dbfd5b19f376980e576ba"
+        ]
+      },
+      "scope": "Finite numerical controls corroborate but do not formally prove the algebra.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7d1314d06ac13b5cb9685711cc9ced4e9e3ca883",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostics.json"
+        }
+      ],
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ac06ff8ba06d75344dc288dc4aae7d6b65374ac6",
+        "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-15T05:57:06.464920Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:9effec5d2d8cbfbb50dcd091d9934872d9460ce3b118ac2c8c439eab0a0f4768",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:000a9311ea8b8ff6d9419fade05c9c8076dd26117361fa7ec96fe95d2b389f03"
+        ],
+        "artifact": [
+          "artifact:4a9a98d1dd957ac4599b61b46fd29cf256c14fea895c66068bc698e9584c4c44"
+        ],
+        "question": [
+          "question:ym-replica-exchange"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ac06ff8ba06d75344dc288dc4aae7d6b65374ac6",
+        "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-15T05:57:06.464920Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:a07d001a99713057becbe761c1f4cbd19e51b870a445319891976fbb27fb34b5",
+      "predicate": "narrows",
+      "roles": {
+        "negative_decision": [
+          "claim:71d8aafe9b76677bd40a8f89cf835392c4790a87f74dc158bcc0380b6b34b147"
+        ],
+        "accepted_nonzero_example": [
+          "claim:000a9311ea8b8ff6d9419fade05c9c8076dd26117361fa7ec96fe95d2b389f03"
+        ]
+      },
+      "scope": "Acceptance at selected fixed nearflat inputs does not supply source-selected covariance control; Q itself shrinks.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "01aba048d5f2a8410b7dc10ccf092f8be0fb9eac",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/REPORT.md"
+        }
+      ],
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ac06ff8ba06d75344dc288dc4aae7d6b65374ac6",
+        "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-15T05:57:06.464920Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:af3c60ed92ad1c549fd8ebaedec3d72a6d3354210427c791cf1bdaeb1ee2e0ff",
       "predicate": "narrows",
       "roles": {
@@ -152,6 +521,30 @@
       },
       "asserted_by": "front-desk importer of the pinned W3 review; not a new verification",
       "recorded_at": "2026-11-15T04:00:00Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:bae34375664d895b2a9da621b8516b6e215ee7461daa4960eb3e9e9ebde4a899",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:e9385b2ece742db2684a9d99c4e1580aff51948b5a1dbfd5b19f376980e576ba"
+        ],
+        "artifact": [
+          "artifact:4a9a98d1dd957ac4599b61b46fd29cf256c14fea895c66068bc698e9584c4c44"
+        ],
+        "question": [
+          "question:ym-replica-exchange"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ac06ff8ba06d75344dc288dc4aae7d6b65374ac6",
+        "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-15T05:57:06.464920Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -210,5 +603,5 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "content_sha256": "ea4ae5dc260afa120f2c056718331c9ab1c2dcda1343d0bc5a1502322d2cdc65"
+  "content_sha256": "792f67b8ea3fcf7c7f48d3deac30884a2a6591e2d044418ee72395089f6e5734"
 }

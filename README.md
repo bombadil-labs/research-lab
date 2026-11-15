@@ -1,4 +1,6 @@
 # Yang–Mills Frontier Lab / Research Workshop
+**Production admission gateway:** Worker claims and completions now pass through the tested GitHub Actions gateway, not direct edits to `POOL.json`. Workers write immutable commands on their own `research/commands-w*` branches and act only on accepted receipts. See [the gateway protocol](lab/factory/engine/PROTOCOL.md) and [admission status](lab/factory/ADMISSION.json). The three hourly schedules are enabled; the first newly scheduled research handoff after cutover remains to be observed. The standalone 87-test runtime is preserved on `research/runtime-publication-v1` as a reference implementation, not installed over the newer gateway.
+
 
 A private research notebook and semi-autonomous workshop, with Yang–Mills as its first program. Myk's chat is the primary interface. Unrelated questions enter with their own purpose, evidence standard and research/fallow/hold intent.
 

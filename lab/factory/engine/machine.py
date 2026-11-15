@@ -63,12 +63,12 @@ class Facts:
     control: dict
     intake: tuple = ()
     artifact: dict | None = None  # adapter fetched report/result/bundle at exact commit
-    checkpoint: dict | None = None  # adapter verified task/attempt checkpoint at exact commit
     proposal: dict | None = None
     terminal_run_ref: str | None = None
     user_decision: dict | None = None
     lease_token: str = ''
     command_ref: dict = field(default_factory=dict)
+    checkpoint: dict | None = None  # adapter verified immutable checkpoint at exact commit
 
 
 def bootstrap(old, anchor):

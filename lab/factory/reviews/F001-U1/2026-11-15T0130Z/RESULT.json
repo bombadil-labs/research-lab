@@ -1,0 +1,81 @@
+{
+  "schema": "research-factory-dual-review-v1",
+  "review_execution_utc": "2026-11-15T01:23:00Z",
+  "assignment_id": "F001-U1",
+  "question_id": "ym-replica-exchange",
+  "target_commit": "6dc8f358a967c38c72f9152e07b3a0ae94a35d09",
+  "original_question": "Follow the disagreement, not both entire worlds.",
+  "scientific_verdict": "narrow",
+  "narrative_verdict": "faithful",
+  "scientific_summary": "Independently reconstructed exact finite 4D SU2-center Wilson obstruction: 20 crossed positive plaquettes, pair energy 32->36, r=e^{-4beta}, pure-gauge equivalent pair 0->40 after naive swap. Replica reweighting identity is correct standard algebra; raw coordinate switch fails weighted-law preservation and independent replica-gauge quotient compatibility for beta!=0. No selected-law connected rate.",
+  "narrative_summary": "The worker tracked a contrast rather than either whole field and preserved the original image; raw link coordinates are not gauge-invariant relational differences, and this lost context was identified rather than hidden.",
+  "important_qualification": "Independent gauge equivariance is NOT required for the weighted change-of-variables covariance identity. The noncovariant r can be averaged over independent gauge groups inside the invariant expectation, though this supplies no smallness or locality. Only retire the free, weight-preserving, quotient-compatible raw swap.",
+  "novelty": {
+    "status": "overlap/uncertain",
+    "notes": "General double-current/coupling/switching architecture exists in Ising/Z2 and Potts gauge. Source-specific diagnostic not certified novel; no continuous SU2 selected-law switching theorem found in limited literature audit.",
+    "primary_refs": [
+      "https://arxiv.org/abs/2502.19942",
+      "https://arxiv.org/abs/2506.10765",
+      "https://ir.cwi.nl/pub/1472"
+    ]
+  },
+  "source": {
+    "repository": "yang-mills-group/OpenAI-YM-20261028",
+    "ref": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+    "files_read": [
+      "YM/Wilson/Law.lean",
+      "YM/Gauge/MatrixGroup.lean",
+      "YM/RG/History.lean",
+      "YM/RG/Activities.lean",
+      "YM/RG/Block.lean",
+      "YM/RG/Masks.lean",
+      "YM/RG/PathActions.lean",
+      "YM/Next/WARD_BIN/Gas.lean"
+    ],
+    "match_worker_manifest": true,
+    "lean_replayed": false
+  },
+  "independent_diagnostic": {
+    "method": "mod-2 bitset 1-cochain and face incidence, independent of worker's dict-based product signs",
+    "command": "python3 /mnt/data/research_review/replica_parity_independent.py",
+    "local_script_sha256": "94e2038573f37338e92b8593211353ac7f500c7336d5f23dba675a5afdad185a",
+    "local_output_sha256": "aee2624a63b51e8feb3008d6cd041123c202ef137d23165d7f08e4335bfb4121",
+    "archive_script": "lab/factory/reviews/F001-U1/2026-11-15T0130Z/independent_bitset.py",
+    "archive_output": "lab/factory/reviews/F001-U1/2026-11-15T0130Z/independent_checks.json",
+    "results": {
+      "links": 1024,
+      "positive_plaquettes": 1536,
+      "swapped_positive_links": 4,
+      "crossing_positive_faces": 20,
+      "pair_energy_before": 32,
+      "pair_energy_after": 36,
+      "delta_energy": 4,
+      "relative_weight": "exp(-4*beta)",
+      "contrast_product_before": 4,
+      "contrast_product_partial_after": -4,
+      "contrast_product_whole_after": 4,
+      "independently_gauge_equivalent_pair_energy_before": 0,
+      "independently_gauge_equivalent_pair_energy_after": 40,
+      "random_center_shell_checks": 101
+    },
+    "assertions": "pass",
+    "limitations": "Finite embedded ±I only, continuous Haar almost-everywhere deduction by continuity but no Haar numerical integration, no generated law sample or physical decay"
+  },
+  "evidence_levels": [
+    "existing pinned Lean declarations read but not replayed",
+    "source-aligned written exact algebra",
+    "executed exact finite SU2 center diagnostic",
+    "limited primary-literature novelty check"
+  ],
+  "limitations": [
+    "No new source Lean compile",
+    "No full selected-law exchange or signed-gas bound",
+    "No physical-distance clustering",
+    "No selected H.Selected construction",
+    "No OS/time/spectral bridge or mass gap",
+    "Distinct assistant reviewer is not external human peer review"
+  ],
+  "recommendation": "Retire naive fixed-coordinate weight-preserving or gauge-quotient switching only; no U2 absent distinct source-grounded coupling or exactly controlled defect. Preserve the original IP-09 intuition as fallow if needed. No PR.",
+  "review_file": "lab/factory/reviews/F001-U1/2026-11-15T0130Z/REVIEW.md",
+  "review_status": "complete"
+}

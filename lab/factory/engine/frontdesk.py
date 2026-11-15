@@ -18,7 +18,10 @@ def run(api):
     head=api.request('GET','git/ref/heads/main')
     require(head,'Main unavailable')
     commit=head['object']['sha']
-    tree=api.request('GET','git/trees/'+commit+'?recursive=1')
+    commit_object=api.request('GET','git/commits/'+commit)
+    require(commit_object and commit_object.get('tree',{}).get('sha'),'Main commit tree unavailable')
+    tree_sha=commit_object['tree']['sha']
+    tree=api.request('GET','git/trees/'+tree_sha+'?recursive=1')
     require(tree and not tree.get('truncated'),'Admin tree truncated')
     receipts=[]
     for item in sorted(tree['tree'],key=lambda x:x['path']):

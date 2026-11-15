@@ -254,6 +254,17 @@ class AdmissionV4(unittest.TestCase):
         replayed=replay(anchor,journal,contexts)
         self.assertEqual(replayed,s)
 
+    def test_scientific_negative_cannot_be_relabelled_execution_failure(self):
+        s=migrate(initial());s,_=claim(s)
+        c=cmd(s,"fail","fail-negative",attempt_id="A",generation=1,
+              lease_token="secret-A",data={"artifact":result("A")})
+        with self.assertRaisesRegex(Rejected,"Scientific negative/falsified"):
+            apply(s,c,principal("W1"),facts(T3,artifact=artifact("A")))
+        self.assertEqual(s["tasks"][0]["status"],"running")
+        s,_=finish(s,"W1","A",T3)
+        self.assertEqual(s["tasks"][0]["status"],"completed")
+        self.assertEqual(s["tasks"][0]["result"]["scientific_verdict"],"negative-result")
+
     def test_stale_revision_fails_without_duplicate_side_effects(self):
         s=migrate(initial());s,_=claim(s);s,_=claim(s,"W2","B",T3,"speculate")
         original=deepcopy(s)

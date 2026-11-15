@@ -1,0 +1,70 @@
+# Admission v3 — operational protocol
+
+The state machine is code in machine.py; runner.py is its GitHub Actions host; knowledge.py validates finding bundles and rebuilds attributed graph/SQLite views. No new hosted service or paid model is required. This protocol supersedes direct handwritten POOL transitions when ADMISSION.enabled is true.
+
+## Worker cycle
+
+Read main CONTROL, ADMISSION, this protocol and current research/project-coordination:lab/factory/POOL.json. Preserve the original scientific packet and intuition, not just execution state.
+
+Append one immutable command to your own lane:
+
+| Worker | Branch |
+|---|---|
+| W1 | research/commands-w1 |
+| W2 | research/commands-w2 |
+| W3 | research/commands-w3 |
+| HEALTH | research/commands-health |
+
+Path: lab/factory/commands/<unique-command-id>.json. Date subdirectories are allowed. The filename stem must equal id. Never change or delete a submitted command; a revised request has a new ID. The Actions job derives the worker lane from the branch, reads trusted configuration and current state, validates artifacts at exact commits, and calls the deterministic reducer.
+
+Read the result at research/project-coordination:lab/factory/receipts/<worker>/<id>.json. File upload does NOT mean the task was claimed. Do not research until status=accepted and response.owner contains the token/generation/expiry. Missing receipt means pending; make at most three bounded status checks, then retain the pending command for the next wake. Do not busy-wait or submit duplicate claims.
+
+```json
+{"schema":"lab-command-v1","id":"W1-unique-request","type":"claim","expected_revision":12,"task_id":"ACTUAL_READY_TASK","run_id":"fresh-run-uuid","data":{}}
+```
+
+Use the actual current revision and task. Heartbeat uses type=heartbeat with task_id, lease_token and generation from the claim, and a freshly read expected_revision. Completion has those same fields, type=complete and data.artifact containing branch, immutable 40-character commit, report_path, result_path, and bundle_path for research/discovery. Evidence goes under the existing assigned work/review/decision branch, append-only. The gateway fetches it before accepting completion; it never executes research code from those files.
+
+RESULT.json must identify task_id (or assignment_id), question_id, evidence_class and scientific_verdict. Review RESULT additionally has target_commit and narrative_verdict. Allowed scientific review verdicts: correct-with-scope, approve-with-scope, narrow, fail, blocked. Narrative: faithful, changed-question, unclear. Execution completion is not truth assessment.
+
+## Typed findings
+
+BUNDLE.json uses research-finding-bundle-v1, question_id, claims[] and relations[]. Claims have id, statement, evidence_level, scope object, assumptions[], limitations[], evidence[] of {repository,commit,path}. Evidence levels: existing-source-proof, verified-formal-proof, written-argument, exact-finite-test, numeric-diagnostic, literature-synthesis, hypothesis, operational. A verified-formal-proof record requires an immutable verification_receipt reference, but schema validation is not proof checking.
+
+Relationships have predicate, role-labelled endpoint arrays, scope and immutable evidence. Motivation and analogy are not support. Missing endpoints remain explicit unresolved references; conflicting versions are retained rather than silently overwritten. See lab/factory/knowledge/seed-records.json for an attributed extraction of actual pinned research. That import is not new scientific verification.
+
+After admitted research completion, the machine queues a different-worker exact-commit review and records a graph-projection intent. After review, it queues synthesis and records the assessment separately. The graph is rebuilt at research/project-coordination:lab/factory/knowledge/GRAPH.json. SQLite is an optional disposable local query index; Git artifacts remain canonical. Graph records have no operational authority.
+
+## Follow-up and approval transitions
+
+An owned synthesis/plan task can send enqueue, with data.tasks of bounded descendants. Each stays within its authorized question, identifies completed parent tasks and immutable result commits, origin=continuation, lineage_reason, task, success, stop, dedupe_key and resource_keys. A new task or method within existing work does not require another user approval. Semantic adequacy of the lineage remains a review judgment; the code validates structural lineage and scope.
+
+intake activates only an actual user/front-desk INBOX entry marked intent=research, not fallow/hold. It creates a bounded planning task.
+
+ideate is permitted only after pool-wide exhaustion and a completed synthesis explicitly recording no_continuation=true. It obtains the singleton ideation lease. propose uses that lease and exact read-back PROPOSALS.md and PROPOSALS.json under lab/factory/proposals/. JSON has options[] with id, question_id, question, first_test, stop and domain. It enters awaiting_approval and persists notification/suspension intents. No scientific task is admitted during the hold. The responsible chat worker surfaces the proposal and applies only the preauthorized suspension of the three worker schedules. External actions are not claimed delivered merely because an intent exists.
+
+Human control is the manual GitHub Actions workflow_dispatch channel, not worker inbox JSON: approve, pause or resume plus a current-revision command. Approval binds proposal_commit and selected option_ids. Generic resume preserves an underlying approval hold. A real user decision is still required before front-desk manual control; a workflow event authenticates the account, not a human's physical click. Worker commands cannot select front_desk authority.
+
+## Durability, liveness and boundaries
+
+Accepted command, event journal, verified inputs, receipt and side-effect intents share one expected-SHA POOL write. A crash before the separate receipt file is recovered by retrying the identical command; no second claim. Changed content under the same ID is rejected. A stale expected revision requires a new request ID after rereading state. Journal replay performs no side effects.
+
+The workflow scans durable lane inboxes, so coalesced workflow triggers do not discard command files. Hourly workers trigger processing; there is no new high-frequency scheduler. Daily health checks delayed receipts, failures and projection drift. A late or expired owner cannot publish canonical completion. Unknown liveness is not failure and does not authorize automatic theft.
+
+Health observations cannot clear user approval. The retry reducer requires a verified terminal scheduler fact. This GitHub-only host cannot independently query ChatGPT automation history, so ambiguous lease recovery is deliberately escalated to the front desk rather than accepting a model-supplied terminal flag.
+
+The graph and display pointers are repairable projections. A projection failure does not erase accepted scientific work. No agent may edit POOL or its event journal as a fallback when admission rejects a request.
+
+## Trust boundary
+
+GitHub authenticates the repository account and workflow host. W1/W2/W3 are logical lanes under that account, not separately credentialed users. The connected assistants retain shared repository write access. No branch protection or credential separation has been installed that would make bypass impossible to a malicious authorized writer. Code enforces valid transitions on the supported path; it is not an adversarial multi-tenant security sandbox.
+
+Main code, workflow definitions, CONTROL, INBOX and manual control are administrator surfaces. A stricter deployment would separate credentials, deny workers canonical-state writes and protect human approval independently. No exactly-once scheduler, guaranteed notification delivery, production security audit or mathematical proof is claimed.
+
+## Verification and graph backend
+
+Run python3 -m unittest discover -s lab/factory/tests -v. The initial suite contains 65 local checks for mode/lease/dependency/capacity/approval/idempotency/replay, typed records, graph ordering/conflicts and an adapter crash after queue commit. CI repeats those checks before admission.
+
+Pilot: python3 lab/factory/engine/knowledge.py lab/factory/knowledge/seed-records.json --output /tmp/graph.json --sqlite /tmp/graph.sqlite --related intuition:IP-09
+
+Loam remains a candidate, not a live dependency. Its actual README/package were inspected; the local registry probe failed with EAI_AGAIN for registry.npmjs.org. No Loam installation or compatibility test is claimed. This portable graph keeps the eventual adapter choice open and avoids making infrastructure a prerequisite for further science.

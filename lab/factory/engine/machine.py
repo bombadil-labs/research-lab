@@ -9,6 +9,19 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import re
+from attempts import (AttemptRejected, ELIGIBLE_KINDS, migrate_v3_task,
+    begin as begin_attempt, eligible as attempt_eligible, active as active_attempts,
+    fence as fence_attempt, locate as locate_attempt, owner_id as attempt_owner_id,
+    heartbeat as beat_attempt, checkpoint as record_checkpoint,
+    adopt_checkpoint as reuse_checkpoint, complete as win_attempt,
+    report_interruption as interrupt_attempt, late_evidence as record_late_evidence,
+    diagnose as attempt_diagnose)
+
+def checked_attempt(fn, *args, **kwargs):
+    try:
+        return fn(*args, **kwargs)
+    except AttemptRejected as e:
+        raise Rejected(str(e)) from e
 
 class Rejected(ValueError):
     pass
@@ -50,6 +63,7 @@ class Facts:
     control: dict
     intake: tuple = ()
     artifact: dict | None = None  # adapter fetched report/result/bundle at exact commit
+    checkpoint: dict | None = None  # adapter verified task/attempt checkpoint at exact commit
     proposal: dict | None = None
     terminal_run_ref: str | None = None
     user_decision: dict | None = None
@@ -93,14 +107,61 @@ def admitted_question(s,qid,f):
     return q
 
 
+def attempt_mode(s):
+    return s.get('_engine', {}).get('attempt_mode') == 'v4'
+
+
+def v4_task(s,t):
+    return attempt_mode(s) and t.get('kind') in ELIGIBLE_KINDS
+
+
+def attempt_identity(t,c,p):
+    aid=checked_attempt(attempt_owner_id,t,p.worker,
+                        c.get('lease_token'),c.get('generation'),
+                        c.get('attempt_id'))
+    a=checked_attempt(locate_attempt,t,aid,c.get('lease_token'))
+    require(a['worker_id']==p.worker and a['generation']==c.get('generation'),
+            'Lost attempt generation or owner')
+    return a
+
+
+def live_owners(s):
+    """Worker occupancy and global capacity count executions, not task rows."""
+    out=[]
+    for t in s['tasks']:
+        if t.get('status')!='running':continue
+        if v4_task(s,t) and 'attempts_v4' in t:
+            out.extend((t,a) for a in active_attempts(t))
+        elif t.get('owner'):
+            out.append((t,t['owner']))
+    return out
+
+
 def owned(s,c,p,f):
-    t=task(s,c.get('task_id')); o=t.get('owner') or {}
+    t=task(s,c.get('task_id'))
+    if v4_task(s,t) and 'attempts_v4' in t:
+        require(t['status']=='running','Not a running task')
+        attempt_identity(t,c,p)
+        return t
+    o=t.get('owner') or {}
     require(t['status']=='running' and o.get('worker_id')==p.worker,
             'Not the running owner')
     require(c.get('lease_token')==o.get('token') and c.get('generation')==o.get('generation'),
             'Lost fencing token/generation')
     require(dt(o['lease_expires_at'])>dt(f.now), 'Lease expired: reconciliation required')
     return t
+
+
+def enable_v4(s):
+    """Authorized, journalled gateway migration; idempotent and safe with v3 owners."""
+    require(s['_engine'].get('schema')=='research-admission-v3','Unknown source schema')
+    if attempt_mode(s):
+        return False
+    for t in s['tasks']:
+        if t.get('status')=='running' and t.get('kind') in ELIGIBLE_KINDS:
+            checked_attempt(migrate_v3_task,t)
+    s['_engine']['attempt_mode']='v4'
+    return True
 
 
 def resources(t):

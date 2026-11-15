@@ -1,0 +1,36 @@
+{
+  "schema": "lab-runtime-publication-v1",
+  "purpose": "Correct the unsupported read-only GitHub claim and publish the prepared runnable implementation on an isolated branch.",
+  "base_commit": "c6cb8ec093091490a0e7413d0ca3d697b1836ed1",
+  "base_tree": "b704661d7a40a050c421d892c28fd49674b30d6a",
+  "connector": "DEFAULT GitHub",
+  "permissions_verified": {"push": true},
+  "correction": "File/blob/tree/commit/branch write actions are available. The prior claim that this connector exposed only reads was incorrect; no new credentials were required.",
+  "source_archive": "ym_lab_runtime_v1.zip",
+  "original_archive_manifest_entries_verified": 32,
+  "preserved": "Original Python runtime modules, tests, pyproject.toml, gitignore, graph fixtures and source manifest. JSON schema is whitespace-minified only; documentation and publication receipt updated.",
+  "retest": {
+    "command": "PYTHONPATH=.:tests python3 -m unittest discover -s tests -v",
+    "python": "3.13.5",
+    "count": 87,
+    "passed": 87,
+    "skipped": 0,
+    "exit_code": 0,
+    "elapsed_seconds": 2.469,
+    "local_full_log": "/mnt/data/runtime_publish_retest.log",
+    "full_log_sha256": "9c5d3ef4d9c0e298d8126b220bf7ceb0dab1869ec8c90347a4aa51275a7b8b84"
+  },
+  "pilot_rerun": {
+    "command": "python3 -m lab_runtime pilot --output /mnt/data/runtime_publish_pilot",
+    "exit_code": 0,
+    "records": 12,
+    "duplicate_ingest": "duplicate",
+    "rebuild_equal": true,
+    "cursor": "cb762da6e1cc24ec21d2111dec26174886f6e461b9297c2198edcd8828ab1cfd",
+    "bundle_hash": "0f8d6f5dbf1bc3a74700de1a706606366601c789b4d0224214263582c6c20121",
+    "scope": "Replay of provenance-import software, not a rerun or promotion of a physical theorem."
+  },
+  "live_changes": "None. Main, existing engine/admission workflow, queue, worker schedules, credentials, upstream repositories and Loam are untouched.",
+  "deployment": "NOT DEPLOYED. A separate current main-branch admission implementation exists and must be reconciled before integration.",
+  "limitations": ["Local tests, not a production security audit", "No live Git race test", "No external scheduler/notification dispatcher connected", "No PR or merge", "Original historical build/regression logs remain in the downloadable source archive"]
+}

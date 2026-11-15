@@ -1,18 +1,25 @@
 {
   "schema": "research-factory-control-v2",
-  "enabled": false,
+  "enabled": true,
   "mode": "hourly-worker-pool",
-  "migration_status": "installing; front desk will enable after queue and schedules are verified",
+  "migration_status": "complete; pool, protocols, local tests and schedules installed",
   "authorization_date": "2026-11-14",
   "front_desk": "Myk's current chat; private Git records canonical across sessions",
   "repository": "bombadil-labs/ym-frontier-lab",
   "connector": "DEFAULT GitHub",
   "protocol": "main:lab/factory/WORKER_POOL.md",
   "queue": "research/project-coordination:lab/factory/POOL.json",
+  "schedule_registry": "main:lab/factory/POOL_TASKS.json",
   "workers": {
     "W1": "Automation_594defb8a7dc81919677dc3ca4429a1b",
     "W2": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
     "W3": "Automation_5013205b8ee48191a48e3f4b9f44220c"
+  },
+  "reconciler": {
+    "worker_id":"HEALTH",
+    "automation_id":"Automation_6671aff3269081919b1815c32a757238",
+    "allowed_kinds":["reconcile"],
+    "daily_approximate_time":"08:00 America/New_York"
   },
   "budgets": {
     "worker_slots": 3,

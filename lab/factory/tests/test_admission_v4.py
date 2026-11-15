@@ -14,7 +14,7 @@ SHA="a"*40
 
 
 def control():
-    return {"enabled":True, "budgets":{
+    return {"enabled":True, "workers":{w:"automation-"+w for w in ["W1","W2","W3"]}, "budgets":{
         "max_running_tasks":3, "max_concurrent_research_tasks":2,
         "lease_minutes":90,"max_execution_retries":2,
         "pause_after_consecutive_no_leverage_units":2,

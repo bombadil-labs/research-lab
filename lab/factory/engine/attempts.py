@@ -321,8 +321,12 @@ def late_evidence(task, *, attempt_id, token, now, artifact):
     prior = task.setdefault("late_evidence", [])
     check(not any((e["commit"], e.get("result_path")) == key for e in prior),
           "Duplicate late evidence")
+    contributors={a["worker_id"]}
+    for used in a.get("adopted_checkpoints",[]):
+        contributors.update(used.get("contributors",[]))
     entry = {**deepcopy(artifact), "worker_id": a["worker_id"],
-             "reported_at": now, "canonical": False}
+             "contributors":sorted(contributors), "reported_at": now,
+             "canonical": False}
     prior.append(entry)
     return deepcopy(entry)
 

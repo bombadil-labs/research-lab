@@ -15,7 +15,7 @@ from attempts import (AttemptRejected, ELIGIBLE_KINDS, migrate_v3_task,
     heartbeat as beat_attempt, checkpoint as record_checkpoint,
     adopt_checkpoint as reuse_checkpoint, complete as win_attempt,
     report_interruption as interrupt_attempt, late_evidence as record_late_evidence,
-    diagnose as attempt_diagnose)
+    diagnose as attempt_diagnose, recover_complete as recover_attempt)
 
 def checked_attempt(fn, *args, **kwargs):
     try:
@@ -212,11 +212,12 @@ def apply(old,c,p,f):
     def human():
         require(p.role=='front_desk' and p.authority_ref and f.user_decision,
                 'Explicit authenticated front-desk approval required')
-    def done(t,result):
+    def done(t,result,credit_current_worker=True):
         owner=t.get('owner')
         t.setdefault('attempt_history',[]).append(deepcopy(owner))
         t.update(status='completed',owner=None,result=result,completed_at=f.now)
-        t['authored_by']=sorted(set(t.get('authored_by',[]))|{p.worker})
+        t['authored_by']=sorted(set(t.get('authored_by',[]))|
+                              ({p.worker} if credit_current_worker else set()))
         if p.worker in s['workers']: s['workers'][p.worker]['current_task']=None
     def add(t):
         require(ID.fullmatch(t.get('id','')) is not None and t.get('kind') in KINDS,'Invalid new task')
@@ -389,24 +390,51 @@ def apply(old,c,p,f):
         emit('ReviewLateEvidence',task_id=t['id'],attempt_id=aid,artifact=deepcopy(f.artifact['ref']),
              canonical_winner=t.get('winning_attempt_id'))
         response={'recorded':True,'canonical':False,'artifact':evidence}
-    elif typ in {'complete','fail'}:
-        t=owned(s,c,p,f)
+    elif typ in {'complete','fail','recover_complete'}:
+        t=task(s,c.get('task_id')) if typ=='recover_complete' else owned(s,c,p,f)
         require(m['mode']=='running' or (t['kind']=='reconcile' and m['mode']=='awaiting_approval'), 'Mode blocks completion')
         require(t['kind']!='ideate','Use proposal transition for ideation')
+        if typ=='recover_complete':
+            require(v4_task(s,t) and p.role in {'worker','health'},
+                    'Orphan recovery requires a registered v4 worker')
+            require(t.get('winning_attempt_id') is None,
+                    'A canonical winner already exists')
         require(f.artifact and f.artifact.get('ref')==data.get('artifact'), 'Verified immutable artifact required')
         a=f.artifact; result=dict(a['ref']);result.update(evidence_class=a.get('evidence_class','reported'),
                      scientific_verdict=a.get('scientific_verdict','unreviewed'),no_continuation=a.get('no_continuation',False),review_status='pending' if t['kind'] in SCIENCE else 'not-applicable')
         v4=v4_task(s,t)
         winner=None
+        original_worker=p.worker
         if v4:
-            record=attempt_identity(t,c,p)
+            if typ=='recover_complete':
+                source_id=data.get('source_attempt_id')
+                record=next((x for x in t.get('attempts_v4',[])
+                             if x['id']==source_id),None)
+                require(record is not None,'Unknown original attempt')
+                require(a.get('attempt_id')==source_id,
+                        'Recovery artifact belongs to another attempt')
+                winner=checked_attempt(recover_attempt,t,attempt_id=source_id,
+                       now=f.now,recovered_by=p.worker,
+                       artifact={**a['ref'],'task_id':t['id'],
+                                 'attempt_id':source_id,'host_verified':True})
+                original_worker=record['worker_id']
+                result['contributors']=deepcopy(t['authored_by'])
+                t['owner']={'worker_id':original_worker,'run_id':record['run_id'],
+                    'token':record['token'],'generation':record['generation'],
+                    'claimed_at':record['started_at'],'heartbeat_at':record['heartbeat_at'],
+                    'lease_expires_at':f.now}
+            else:
+                record=attempt_identity(t,c,p)
             # Older v3 runs had no attempt_id in RESULT; imported live owners
             # retain compatibility, but newly admitted v4 runs must identify it.
-            require(a.get('attempt_id')==record['id'] or
-                    (record.get('migrated_from_v3') and not c.get('attempt_id') and
-                     a.get('attempt_id') in {None,record['id']}),
-                    'Verified RESULT has wrong or missing attempt_id')
-            if typ=='fail':
+            if typ!='recover_complete':
+                require(a.get('attempt_id')==record['id'] or
+                        (record.get('migrated_from_v3') and not c.get('attempt_id') and
+                         a.get('attempt_id') in {None,record['id']}),
+                        'Verified RESULT has wrong or missing attempt_id')
+            if typ=='recover_complete':
+                pass  # Verified original result was admitted above.
+            elif typ=='fail':
                 out=checked_attempt(interrupt_attempt,t,attempt_id=record['id'],
                         token=record['token'],now=f.now,evidence_ref=a['ref'])
                 out['failure_kind']='execution'
@@ -417,7 +445,7 @@ def apply(old,c,p,f):
                     emit('DecompositionNeeded',task_id=t['id'],attempts=len(t['attempts_v4']),
                          reason='Repeated nonterminal attempts require bounded operational assessment')
                 response={'status':t['status'],'failure_kind':'execution','attempt_id':record['id']}
-            else:
+            elif typ=='complete':
                 winner=checked_attempt(win_attempt,t,attempt_id=record['id'],
                     token=record['token'],now=f.now,artifact={**a['ref'],'task_id':t['id'],
                         'attempt_id':record['id'],'host_verified':True})
@@ -444,8 +472,8 @@ def apply(old,c,p,f):
                 if t['kind'] in SCIENCE:
                     require(a.get('bundle_validated') is True,'Typed findings bundle required')
                     emit('ProjectFindingBundle',artifact=deepcopy(a['ref']),task_id=t['id'],worker_id=p.worker,
-                         contributors=t.get('authored_by',[p.worker]))
-                done(t,result)
+                         contributors=t.get('authored_by',[original_worker]))
+                done(t,result,credit_current_worker=(typ!='recover_complete'))
                 if v4:
                     # All competing attempts lost their admission privileges; clear
                     # logical worker slots. Physical sessions must observe fencing.
@@ -465,8 +493,8 @@ def apply(old,c,p,f):
                          'status':'ready','priority':30,'depends_on':[t['id']],'dedupe_key':'synthesis:'+result['commit'],
                          'resource_keys':['publication'],'attempt':0,'generation':0,'owner':None,'authored_by':[],
                          'task':'Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.'})
-                    emit('ProjectReview',artifact=deepcopy(a['ref']),target_ref=deepcopy(source['result']),worker_id=p.worker)
-                response={'status':'completed','artifact':result}
+                    emit('ProjectReview',artifact=deepcopy(a['ref']),target_ref=deepcopy(source['result']),worker_id=original_worker)
+                response={'status':'completed','artifact':result,'recovered':typ=='recover_complete'}
     elif typ=='enqueue':
         parent=owned(s,c,p,f)
         require(m['mode']=='running' and parent['kind'] in {'synthesis','plan'},'Only running planner may enqueue')

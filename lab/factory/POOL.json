@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 14,
-  "updated_at": "2026-11-15T05:21:56.313105Z",
+  "revision": 15,
+  "updated_at": "2026-11-15T05:28:57.738643Z",
   "last_writer": "gateway:W2",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
@@ -33,7 +33,7 @@
       "id": "ym-replica-exchange",
       "budget_family": "ym-connected-replica-method",
       "domain": "Yang-Mills",
-      "status": "decision_ready",
+      "status": "ready",
       "original_seed": "main:lab/factory/INBOX.json#ym-replica-exchange",
       "round": 1,
       "research_units_consumed": 2,
@@ -421,6 +421,45 @@
         "path": "lab/factory/reviews/F001-U2-R-0b122363/W3-20261115T03481529-12cjg2cjytw/RESULT.json"
       },
       "result": null
+    },
+    {
+      "id": "F001-U3",
+      "kind": "discovery",
+      "question_id": "ym-replica-exchange",
+      "priority": 40,
+      "origin": "continuation",
+      "budget_family": "ym-connected-replica-method",
+      "unit_number": 3,
+      "round": 1,
+      "parent_task_ids": [
+        "F001-U2-R-0b122363"
+      ],
+      "parent_result_commits": [
+        "c138777918f29aaef8874ec2da1dfcb8e1c20c66"
+      ],
+      "lineage_reason": "The parent is the completed W3 independent review at c138777... of F001-U2 at 0b122363..., verified as correct-with-scope and faithful. Earlier U2 research result.review_status is a stale pre-gateway projection, but its completed separate independent review binds the exact target commit. F001-S2 source synthesis selects a one-root gauge-transported holonomy exchange, different from the four-frame Haar proposal, within the exact original authorized IP-09 question; source U2 commit is still recorded by the review target and packet.",
+      "depends_on": [
+        "F001-S2"
+      ],
+      "dedupe_key": "continuation:F001-U2:c138777918f29aaef8874ec2da1dfcb8e1c20c66:root-holonomy-swap",
+      "resource_keys": [
+        "research:ym-replica-exchange"
+      ],
+      "task": "Test a root-transported SU2 plaquette-holonomy two-copy exchange under source finite 4D bare Wilson pair law, one relative root Haar frame, exact full positive density, independent gauge covariance, a genuine nonzero disjoint contrast and quantified acceptance. No P1 one-link Dobrushin, U1 raw swap or U2 four-corner Haar restart.",
+      "success": "New source-specific exact constrained exchange defect or quantitative nonzero-contrast result beyond standard tree and Barker algebra, OR documented decisive negative; independent different-worker review.",
+      "stop": "Gauge/Haar/involution/sign/halo failure, only trivial flat p=1/2 or standard tree algebra, no weighted nonzero contrast leverage, selected-law mixing assumption needed, or P1/P2 replay; no F001-U4 from this.",
+      "packet_ref": {
+        "branch": "research/project-coordination",
+        "commit": "c7a5b1caae959ebcb1acca22f22ac0a12cf12dcf",
+        "path": "lab/factory/decisions/F001-S2/W2-20261115T052142367Z-uruivdkv-s2/PACKET-F001-U3.md"
+      },
+      "status": "ready",
+      "attempt": 0,
+      "generation": 0,
+      "owner": null,
+      "authored_by": [],
+      "approval_required": false,
+      "created_at": "2026-11-15T05:28:57.738643Z"
     }
   ],
   "processed_intake_ids": [
@@ -734,6 +773,89 @@
         "payload_hash": "0a8b63a7a33855069b5f0b1fb530953405b2a5531decb1b8bea7b4b1af8614bc",
         "previous_hash": "9b933d0a1fe08995f3ac8d33d49c2779c593a4bd554e88a238ffbbe795647132",
         "hash": "5833960fb37b2e73b6b0cc03ac5e00409b24ff3de20f885fe0ec63f59a88ce86"
+      },
+      {
+        "id": "W2-20261115T052844487Z-x8hlamob",
+        "type": "enqueue",
+        "actor": "W2",
+        "role": "worker",
+        "authority_ref": "9435e14c4c04315c9f4efc599c2ed3dfb8e0d0bb:lab/factory/commands/2026-11-15/W2-20261115T052844487Z-x8hlamob.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W2-20261115T052844487Z-x8hlamob",
+          "type": "enqueue",
+          "expected_revision": 14,
+          "task_id": "F001-S2",
+          "run_id": "W2-20261115T052142367Z-uruivdkv-s2",
+          "lease_token": "7ca0190435bbd7dd99e6d38908404e1cb110344e",
+          "generation": 1,
+          "data": {
+            "tasks": [
+              {
+                "id": "F001-U3",
+                "kind": "discovery",
+                "question_id": "ym-replica-exchange",
+                "priority": 40,
+                "origin": "continuation",
+                "budget_family": "ym-connected-replica-method",
+                "unit_number": 3,
+                "round": 1,
+                "parent_task_ids": [
+                  "F001-U2-R-0b122363"
+                ],
+                "parent_result_commits": [
+                  "c138777918f29aaef8874ec2da1dfcb8e1c20c66"
+                ],
+                "lineage_reason": "The parent is the completed W3 independent review at c138777... of F001-U2 at 0b122363..., verified as correct-with-scope and faithful. Earlier U2 research result.review_status is a stale pre-gateway projection, but its completed separate independent review binds the exact target commit. F001-S2 source synthesis selects a one-root gauge-transported holonomy exchange, different from the four-frame Haar proposal, within the exact original authorized IP-09 question; source U2 commit is still recorded by the review target and packet.",
+                "depends_on": [
+                  "F001-S2"
+                ],
+                "dedupe_key": "continuation:F001-U2:c138777918f29aaef8874ec2da1dfcb8e1c20c66:root-holonomy-swap",
+                "resource_keys": [
+                  "research:ym-replica-exchange"
+                ],
+                "task": "Test a root-transported SU2 plaquette-holonomy two-copy exchange under source finite 4D bare Wilson pair law, one relative root Haar frame, exact full positive density, independent gauge covariance, a genuine nonzero disjoint contrast and quantified acceptance. No P1 one-link Dobrushin, U1 raw swap or U2 four-corner Haar restart.",
+                "success": "New source-specific exact constrained exchange defect or quantitative nonzero-contrast result beyond standard tree and Barker algebra, OR documented decisive negative; independent different-worker review.",
+                "stop": "Gauge/Haar/involution/sign/halo failure, only trivial flat p=1/2 or standard tree algebra, no weighted nonzero contrast leverage, selected-law mixing assumption needed, or P1/P2 replay; no F001-U4 from this.",
+                "packet_ref": {
+                  "branch": "research/project-coordination",
+                  "commit": "c7a5b1caae959ebcb1acca22f22ac0a12cf12dcf",
+                  "path": "lab/factory/decisions/F001-S2/W2-20261115T052142367Z-uruivdkv-s2/PACKET-F001-U3.md"
+                }
+              }
+            ]
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-15T05:28:57.738643Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "eca23bea708ee3e336cf28f976f9ba5a0a693bfe",
+          "command_ref": {
+            "branch": "research/commands-w2",
+            "commit": "9435e14c4c04315c9f4efc599c2ed3dfb8e0d0bb",
+            "path": "lab/factory/commands/2026-11-15/W2-20261115T052844487Z-x8hlamob.json",
+            "blob_sha": "3d27fb0ad026f184f58053945d55cc99c58beaff",
+            "github_actor": "mbilokonsky"
+          }
+        },
+        "command_ref": {
+          "branch": "research/commands-w2",
+          "commit": "9435e14c4c04315c9f4efc599c2ed3dfb8e0d0bb",
+          "path": "lab/factory/commands/2026-11-15/W2-20261115T052844487Z-x8hlamob.json",
+          "blob_sha": "3d27fb0ad026f184f58053945d55cc99c58beaff",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 15,
+        "recorded_at": "2026-11-15T05:28:57.738643Z",
+        "payload_hash": "34574098a8231ee5e959260d2f8ae53902ae272738838e5cb555b872275e9a31",
+        "previous_hash": "5833960fb37b2e73b6b0cc03ac5e00409b24ff3de20f885fe0ec63f59a88ce86",
+        "hash": "c220b7291e4ce1434e1227f0aabb30ef9e05b6136ea4aa11b9cec467167a7150"
       }
     ],
     "receipts": {
@@ -833,6 +955,17 @@
             "lease_expires_at": "2026-11-15T06:51:56.313105Z"
           }
         }
+      },
+      "W2-20261115T052844487Z-x8hlamob": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W2-20261115T052844487Z-x8hlamob",
+        "fingerprint": "f484a4809a57774cc2991a271a3a52598731f4da4b4760c8f0e6ed39a71910e4",
+        "status": "accepted",
+        "type": "enqueue",
+        "worker_id": "W2",
+        "revision": 15,
+        "recorded_at": "2026-11-15T05:28:57.738643Z",
+        "response": {}
       }
     },
     "outbox": [],

@@ -178,6 +178,9 @@ def exhaustible(s,f,exclude=None):
     require(not any(x.get('intent')=='research' and x['id'] not in seen for x in f.intake),
             'Unprocessed research intake remains')
     require(s['_engine']['health']!='needs_attention','Unresolved operational uncertainty')
+    require(not any(x.get('kind') in {'ReviewLateEvidence','DecompositionNeeded'} and
+                    not x.get('resolution_ref') for x in s['_engine'].get('outbox',[])),
+            'Unresolved late scientific evidence or decomposition blocks ideation')
     candidates=[t for t in s['tasks'] if t['status']=='completed' and t['kind'] in {'synthesis','plan'}]
     require(candidates, 'Need a completed synthesis before exhaustion')
     last=max(candidates,key=lambda t:t.get('completed_at',''))
@@ -229,6 +232,7 @@ def apply(old,c,p,f):
         response={'mode':m['mode'],'revision_before':s['revision'],'task_count':len(s['tasks'])}
     elif typ=='migrate_v4':
         human()
+        require(f.control.get('enabled') is True,'Disabled lab must remain untouched')
         response={'migrated':enable_v4(s),'attempt_mode':s['_engine'].get('attempt_mode')}
     elif typ=='claim':
         t=task(s,c.get('task_id'))

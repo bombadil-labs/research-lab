@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 1,
-  "updated_at": "2026-11-15T02:37:00Z",
+  "revision": 2,
+  "updated_at": "2026-11-15T02:44:00Z",
   "last_writer": "front-desk-migration",
   "status": "ready",
   "summary": "F001-U1 and its review are complete; consume them once and decide a distinct next step. Three hourly interchangeable workers replace six-hour fixed roles.",
@@ -9,7 +9,8 @@
   "workers": {
     "W1": {"automation_id":"Automation_594defb8a7dc81919677dc3ca4429a1b","current_task":null},
     "W2": {"automation_id":"Automation_4ff2a1d5a758819192619cf9e9ec9585","current_task":null},
-    "W3": {"automation_id":"Automation_5013205b8ee48191a48e3f4b9f44220c","current_task":null}
+    "W3": {"automation_id":"Automation_5013205b8ee48191a48e3f4b9f44220c","current_task":null},
+    "HEALTH": {"automation_id":"Automation_6671aff3269081919b1815c32a757238","current_task":null,"allowed_kinds":["reconcile"],"maintenance_only":true}
   },
   "questions": [
     {
@@ -67,6 +68,7 @@
       "generation": 1,
       "owner": null,
       "authored_by": ["W3"],
+      "target_task": "F001-U1",
       "target_authors": ["W2"],
       "target_commit": "6dc8f358a967c38c72f9152e07b3a0ae94a35d09",
       "completed_at": "2026-11-15T01:26:00Z",
@@ -102,7 +104,8 @@
   ],
   "processed_intake_ids": ["ym-replica-exchange", "boundary-continuation"],
   "events": [
-    {"at":"2026-11-15T02:37:00Z","type":"migration","detail":"Recovered completed F001-U1 and matched independent review from immutable handoffs; old STATE ready flag was stale. No research replay or mathematical upgrade."}
+    {"at":"2026-11-15T02:37:00Z","type":"migration","detail":"Recovered completed F001-U1 and matched independent review from immutable handoffs; old STATE ready flag was stale. No research replay or mathematical upgrade."},
+    {"at":"2026-11-15T02:44:00Z","type":"registration","detail":"HEALTH is a daily maintenance-only reconciler, not a fourth hourly research slot. Total claim capacity remains three."}
   ],
   "last_daily_scan": null,
   "weekly_review_due_at": "2026-11-21T22:50:00Z",

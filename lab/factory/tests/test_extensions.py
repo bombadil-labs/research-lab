@@ -13,7 +13,8 @@ class ExtensionTests(unittest.TestCase):
                 'success':'Discriminating evidence','stop':'No justified test','dedupe_key':'next:q'}
     def test_first_intake_plan_can_make_real_work(self):
         s=self.planned();s,_=apply(s,cmd(s,'enqueue','s',{'tasks':[self.child()]}),W1,FACT)
-        self.assertEqual(s['tasks'][-1]['depends_on'],['s'])n        with self.assertRaises(Rejected):claim(s,'next',W2)
+        self.assertEqual(s['tasks'][-1]['depends_on'],['s'])
+        with self.assertRaises(Rejected):claim(s,'next',W2)
     def test_round_cannot_be_forged(self):
         s=self.planned();child=self.child();child['round']=999
         with self.assertRaises(Rejected):apply(s,cmd(s,'enqueue','s',{'tasks':[child]}),W1,FACT)

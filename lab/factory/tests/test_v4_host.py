@@ -18,7 +18,7 @@ class FakeGithub:
             "remaining_work":"Run the independent source comparison",
             "contributors":["W3"],"evidence":[]}
     def request(self,method,path,body=None):
-        if method=="GET" and path=="compare/"+SHA+"...research/factory-work":
+        if method=="GET" and path=="compare/"+SHA+"...research%2Ffactory-work":
             return {"status":"ahead"}
         raise AssertionError("Unexpected request: "+path)
     def json(self,ref,path):

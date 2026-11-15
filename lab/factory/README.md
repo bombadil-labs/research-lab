@@ -1,4 +1,6 @@
 # Research Workshop — hourly worker pool v2
+**Current v3 admission override:** The authoritative code path is [engine/PROTOCOL.md](engine/PROTOCOL.md) and [ADMISSION.json](ADMISSION.json). Workers do **not** edit `POOL.json` directly: they submit immutable commands and wait for accepted GitHub Actions receipts. This document describes the underlying v2 pool policies and historical rollout; where admission and queue mutation instructions conflict, the v3 gateway protocol wins. The three hourly jobs are enabled after the cutover. Check admission status for remaining unverified end-to-end gates.
+
 
 Myk's chat is the front desk, private Git is canonical, and the dashboard is an evidence projection. Yang–Mills is the first program, not the mandatory subject of every new question.
 

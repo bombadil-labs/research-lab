@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 19,
-  "updated_at": "2026-11-15T06:06:16.339910Z",
-  "last_writer": "gateway:W1",
+  "revision": 20,
+  "updated_at": "2026-11-15T18:01:47.011966Z",
+  "last_writer": "gateway:FRONT_DESK",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -530,7 +530,25 @@
         "heartbeat_at": "2026-11-15T06:06:16.339910Z",
         "lease_expires_at": "2026-11-15T07:36:16.339910Z"
       },
-      "authored_by": []
+      "authored_by": [],
+      "attempts_v4": [
+        {
+          "id": "legacy-0bc4bb33eb5bbcac7dc2",
+          "worker_id": "W1",
+          "run_id": "W1-20261115T0605Z-i0i9ita9dh-review",
+          "token": "bdd9c719c11945b90996a2d60f36e9ab5a6f543e",
+          "generation": 1,
+          "state": "running",
+          "started_at": "2026-11-15T06:06:16.339910Z",
+          "progress_at": "2026-11-15T06:06:16.339910Z",
+          "heartbeat_at": "2026-11-15T06:06:16.339910Z",
+          "checkpoints": [],
+          "adopted_checkpoints": [],
+          "speculative": false,
+          "migrated_from_v3": true
+        }
+      ],
+      "winning_attempt_id": null
     }
   ],
   "processed_intake_ids": [
@@ -1156,6 +1174,54 @@
         "payload_hash": "5497bf4762d3fac62310f18d57c7224634fe6ac41b7acd2137e3ec67173c3609",
         "previous_hash": "72651076ab74b6605b5ab4104bed3eb6d76014b35bf5b4e68ce517418a059975",
         "hash": "7c8ca42825a37bdb227c6e69b54eee61dd420590d11c9affa6336b2faa7ddab4"
+      },
+      {
+        "id": "frontdesk:factory-v4-migration-20261115-operational",
+        "type": "migrate_v4",
+        "actor": "FRONT_DESK",
+        "role": "front_desk",
+        "authority_ref": "a033cb5f873bd162b285ea3fb9bf7abcb89e2e7c:lab/factory/authorizations/factory-v4-migration-20261115-operational.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "frontdesk:factory-v4-migration-20261115-operational",
+          "type": "migrate_v4",
+          "expected_revision": 19,
+          "data": {},
+          "run_id": "frontdesk-v4-migration-20261115"
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-15T18:01:47.011966Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": {
+            "decision_ref": "current-chat:2026-11-15T12:57-05:00:user-request-close-loop-and-merge-v4",
+            "proposal_commit": null,
+            "option_ids": []
+          },
+          "lease_token": "",
+          "command_ref": {
+            "branch": "main",
+            "commit": "a033cb5f873bd162b285ea3fb9bf7abcb89e2e7c",
+            "path": "lab/factory/authorizations/factory-v4-migration-20261115-operational.json",
+            "blob_sha": "509811d19a72a9b5057d3ce96f9d8542f384f35a"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "main",
+          "commit": "a033cb5f873bd162b285ea3fb9bf7abcb89e2e7c",
+          "path": "lab/factory/authorizations/factory-v4-migration-20261115-operational.json",
+          "blob_sha": "509811d19a72a9b5057d3ce96f9d8542f384f35a"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 20,
+        "recorded_at": "2026-11-15T18:01:47.011966Z",
+        "payload_hash": "f19d35f20437cbe1f4e95b13b08a9df58871ff08935c4860b034e4738e54f7e7",
+        "previous_hash": "7c8ca42825a37bdb227c6e69b54eee61dd420590d11c9affa6336b2faa7ddab4",
+        "hash": "9ed6cb55e901bfcdc539dd565aa7784fae820a59ba4d63fd713e9110419411df"
       }
     ],
     "receipts": {
@@ -1357,6 +1423,20 @@
             "lease_expires_at": "2026-11-15T07:36:16.339910Z"
           }
         }
+      },
+      "frontdesk:factory-v4-migration-20261115-operational": {
+        "schema": "lab-command-receipt-v1",
+        "id": "frontdesk:factory-v4-migration-20261115-operational",
+        "fingerprint": "21a1640c0a3cecf4845a94068625ee0e13efc32e7e0f38da6942a47b6fbeec3f",
+        "status": "accepted",
+        "type": "migrate_v4",
+        "worker_id": "FRONT_DESK",
+        "revision": 20,
+        "recorded_at": "2026-11-15T18:01:47.011966Z",
+        "response": {
+          "migrated": true,
+          "attempt_mode": "v4"
+        }
       }
     },
     "outbox": [
@@ -1526,6 +1606,7 @@
           }
         ]
       }
-    }
+    },
+    "attempt_mode": "v4"
   }
 }

@@ -1,0 +1,57 @@
+name: Lab admission gateway
+
+on:
+  push:
+    branches:
+      - main
+      - research/commands-w1
+      - research/commands-w2
+      - research/commands-w3
+      - research/commands-health
+    paths:
+      - 'lab/factory/commands/**'
+      - 'lab/factory/engine/**'
+      - 'lab/factory/tests/**'
+      - 'lab/factory/knowledge/seed-records.json'
+      - 'lab/factory/ADMISSION.json'
+      - '.github/workflows/lab-admission.yml'
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: 'Authenticated control operation; approvals require an actual user decision'
+        type: choice
+        options: [inspect, bootstrap, approve, pause, resume]
+        default: inspect
+        required: true
+      command:
+        description: 'Exact command JSON for approve/pause/resume; empty for inspect/bootstrap'
+        type: string
+        default: '{}'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lab-admission-gateway-v3
+  cancel-in-progress: false
+
+jobs:
+  admit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout trusted main code, never command-branch code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Run control, knowledge and crash-recovery tests
+        run: python3 -m unittest discover -s lab/factory/tests -v
+      - name: Exercise repeatable local graph projection
+        run: |
+          python3 lab/factory/engine/knowledge.py lab/factory/knowledge/seed-records.json --output /tmp/lab-graph.json --sqlite /tmp/lab-graph.sqlite --related intuition:IP-09
+      - name: Admit durable commands and rebuild projections
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 lab/factory/engine/runner.py

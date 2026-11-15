@@ -1,4 +1,6 @@
 # Research Workshop v2 — hourly worker pool
+**v3 implementation note:** The underlying lifecycle and evidence standards below remain in force, but direct worker `GitHub.update_file` operations against `POOL.json` are superseded by the [trusted admission gateway](engine/PROTOCOL.md) while `ADMISSION.enabled=true`. Each worker submits a command on its own lane and waits for the gateway's accepted receipt. Manual proposal approval requires a recorded front-desk authorization, not a workflow-dispatch payload. The reducer and Actions host own the canonical queue; standalone `pool_rules.py` remains a historical test helper.
+
 
 **Authorized:** Myk's November 14, 2026 request for aggressive hourly, repo-driven sessions and a daily failed/out-of-sync scan. This supersedes the six-hour fixed-role protocol and its throughput limits. The original intuition/evidence standards, private-repository boundaries and retired research routes remain in force.
 

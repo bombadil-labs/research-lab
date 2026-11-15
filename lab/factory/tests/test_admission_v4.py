@@ -187,6 +187,35 @@ class AdmissionV4(unittest.TestCase):
         s,_=apply(s,c,principal("W3"),facts(T3,token="third"))
         self.assertEqual(s["workers"]["W3"]["current_task"],review["id"])
 
+    def test_recover_orphaned_result_prevents_reexecution(self):
+        s=migrate(initial());s,_=claim(s)
+        c=cmd(s,"fence_stalled","fence-orphan",worker="W2",
+              data={"attempt_id":"A"})
+        s,_=apply(s,c,principal("W2"),facts(T3))
+        self.assertEqual(s["tasks"][0]["status"],"needs_recovery")
+        c=cmd(s,"recover_complete","adopt-original",worker="W2",
+              data={"source_attempt_id":"A","artifact":result("A")})
+        s,r=apply(s,c,principal("W2"),facts(T3,artifact=artifact("A")))
+        self.assertTrue(r["response"]["recovered"])
+        self.assertEqual(s["tasks"][0]["winning_attempt_id"],"A")
+        self.assertEqual(s["tasks"][0]["authored_by"],["W1"])
+        self.assertEqual(s["tasks"][0]["attempts_v4"][0]["state"],"recovered")
+        self.assertEqual(sum(x["kind"]=="review" for x in s["tasks"]),1)
+        self.assertEqual(next(x for x in s["_engine"]["outbox"]
+                       if x["kind"]=="ProjectFindingBundle")["payload"]["worker_id"],"W1")
+
+    def test_losing_attempt_late_science_is_preserved_without_second_review(self):
+        s=migrate(initial());s,_=claim(s);s,_=claim(s,"W2","B",T3,"speculate")
+        s,_=finish(s,"W2","B",T3)
+        c=cmd(s,"late_evidence","late-A",worker="W1",attempt_id="A",
+              generation=1,lease_token="secret-A",data={"artifact":result("A")})
+        s,r=apply(s,c,principal("W1"),facts(T6,artifact=artifact("A")))
+        self.assertFalse(r["response"]["canonical"])
+        self.assertEqual(s["tasks"][0]["winning_attempt_id"],"B")
+        self.assertEqual(s["tasks"][0]["late_evidence"][0]["worker_id"],"W1")
+        self.assertEqual(sum(x["kind"]=="review" for x in s["tasks"]),1)
+        self.assertEqual(sum(x["kind"]=="ReviewLateEvidence" for x in s["_engine"]["outbox"]),1)
+
     def test_replay_is_deterministic(self):
         anchor=initial()
         s=migrate(anchor);s,_=claim(s);s,_=claim(s,"W2","B",T3,"speculate")

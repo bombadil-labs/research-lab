@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 15,
-  "updated_at": "2026-11-15T05:28:57.738643Z",
+  "revision": 16,
+  "updated_at": "2026-11-15T05:29:23.886808Z",
   "last_writer": "gateway:W2",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
@@ -13,7 +13,7 @@
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
-      "current_task": "F001-S2"
+      "current_task": null
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
@@ -377,7 +377,7 @@
       "id": "F001-S2",
       "kind": "synthesis",
       "question_id": "ym-replica-exchange",
-      "status": "running",
+      "status": "completed",
       "priority": 30,
       "created_at": "2026-11-15T03:59:23.793Z",
       "origin": "continuation",
@@ -402,16 +402,10 @@
       ],
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W2",
-        "run_id": "W2-20261115T052142367Z-uruivdkv-s2",
-        "token": "7ca0190435bbd7dd99e6d38908404e1cb110344e",
-        "generation": 1,
-        "claimed_at": "2026-11-15T05:21:56.313105Z",
-        "heartbeat_at": "2026-11-15T05:21:56.313105Z",
-        "lease_expires_at": "2026-11-15T06:51:56.313105Z"
-      },
-      "authored_by": [],
+      "owner": null,
+      "authored_by": [
+        "W2"
+      ],
       "task": "Consume F001-U2 source-bound negative kernel and independent correct-with-scope/faithful review at exact immutable commits. Preserve distinction between bare-law uniform flat-pair acceptance collapse and any selected-history physical mixing. Assess materially distinct gauge-aligned/coupled-source directions only if source-grounded with falsifier; otherwise pause. Do not repeat naive free swap or unaligned Barker, revive P1/P2, or authorize a physical-rate claim.",
       "success": "One source-grounded materially distinct bounded continuation packet with explicit quantifiers/falsifier, OR reviewed pause/fallow decision. Evidence and dashboard pointers via claimed publication lease.",
       "stop": "Only rebranded random frames, source-missing mixing assumption, physical selected-law extrapolation, duplicate prior art, or two consecutive no-leverage units.",
@@ -420,7 +414,28 @@
         "commit": "c138777918f29aaef8874ec2da1dfcb8e1c20c66",
         "path": "lab/factory/reviews/F001-U2-R-0b122363/W3-20261115T03481529-12cjg2cjytw/RESULT.json"
       },
-      "result": null
+      "result": {
+        "branch": "research/project-coordination",
+        "commit": "c7a5b1caae959ebcb1acca22f22ac0a12cf12dcf",
+        "report_path": "lab/factory/decisions/F001-S2/W2-20261115T052142367Z-uruivdkv-s2/REPORT.md",
+        "result_path": "lab/factory/decisions/F001-S2/W2-20261115T052142367Z-uruivdkv-s2/RESULT.json",
+        "evidence_class": "source-inspected synthesis, primary-source check, limited prior-art assessment, proposed unexecuted bounded test",
+        "scientific_verdict": "independent F001-U2 negative accepted with scope; one materially different narrow discovery packet recommended",
+        "no_continuation": false,
+        "review_status": "not-applicable"
+      },
+      "attempt_history": [
+        {
+          "worker_id": "W2",
+          "run_id": "W2-20261115T052142367Z-uruivdkv-s2",
+          "token": "7ca0190435bbd7dd99e6d38908404e1cb110344e",
+          "generation": 1,
+          "claimed_at": "2026-11-15T05:21:56.313105Z",
+          "heartbeat_at": "2026-11-15T05:21:56.313105Z",
+          "lease_expires_at": "2026-11-15T06:51:56.313105Z"
+        }
+      ],
+      "completed_at": "2026-11-15T05:29:23.886808Z"
     },
     {
       "id": "F001-U3",
@@ -856,6 +871,73 @@
         "payload_hash": "34574098a8231ee5e959260d2f8ae53902ae272738838e5cb555b872275e9a31",
         "previous_hash": "5833960fb37b2e73b6b0cc03ac5e00409b24ff3de20f885fe0ec63f59a88ce86",
         "hash": "c220b7291e4ce1434e1227f0aabb30ef9e05b6136ea4aa11b9cec467167a7150"
+      },
+      {
+        "id": "W2-20261115T052912819Z-y6cokupi",
+        "type": "complete",
+        "actor": "W2",
+        "role": "worker",
+        "authority_ref": "12e8fe2016a9e3bfd9edd1556f97fc2f7c7c0f0d:lab/factory/commands/2026-11-15/W2-20261115T052912819Z-y6cokupi.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W2-20261115T052912819Z-y6cokupi",
+          "type": "complete",
+          "expected_revision": 15,
+          "task_id": "F001-S2",
+          "run_id": "W2-20261115T052142367Z-uruivdkv-s2",
+          "lease_token": "7ca0190435bbd7dd99e6d38908404e1cb110344e",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/project-coordination",
+              "commit": "c7a5b1caae959ebcb1acca22f22ac0a12cf12dcf",
+              "report_path": "lab/factory/decisions/F001-S2/W2-20261115T052142367Z-uruivdkv-s2/REPORT.md",
+              "result_path": "lab/factory/decisions/F001-S2/W2-20261115T052142367Z-uruivdkv-s2/RESULT.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-15T05:29:23.886808Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/project-coordination",
+              "commit": "c7a5b1caae959ebcb1acca22f22ac0a12cf12dcf",
+              "report_path": "lab/factory/decisions/F001-S2/W2-20261115T052142367Z-uruivdkv-s2/REPORT.md",
+              "result_path": "lab/factory/decisions/F001-S2/W2-20261115T052142367Z-uruivdkv-s2/RESULT.json"
+            },
+            "evidence_class": "source-inspected synthesis, primary-source check, limited prior-art assessment, proposed unexecuted bounded test",
+            "scientific_verdict": "independent F001-U2 negative accepted with scope; one materially different narrow discovery packet recommended",
+            "narrative_verdict": "faithful; root-transported contrast retains IP-09 while tree/basepoint and bare-Wilson limitation are explicit",
+            "target_commit": null,
+            "no_continuation": false
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "2d68b392fda50210ef4852782adfbc2b22e7fbfd",
+          "command_ref": {
+            "branch": "research/commands-w2",
+            "commit": "12e8fe2016a9e3bfd9edd1556f97fc2f7c7c0f0d",
+            "path": "lab/factory/commands/2026-11-15/W2-20261115T052912819Z-y6cokupi.json",
+            "blob_sha": "6cfcaac7e51de2581d55f7c64af1d1825353b20d",
+            "github_actor": "mbilokonsky"
+          }
+        },
+        "command_ref": {
+          "branch": "research/commands-w2",
+          "commit": "12e8fe2016a9e3bfd9edd1556f97fc2f7c7c0f0d",
+          "path": "lab/factory/commands/2026-11-15/W2-20261115T052912819Z-y6cokupi.json",
+          "blob_sha": "6cfcaac7e51de2581d55f7c64af1d1825353b20d",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 16,
+        "recorded_at": "2026-11-15T05:29:23.886808Z",
+        "payload_hash": "169476e75c57bc377ad815ec1fc39982faabb65fb2fbbf30b3d4672a26c1b034",
+        "previous_hash": "c220b7291e4ce1434e1227f0aabb30ef9e05b6136ea4aa11b9cec467167a7150",
+        "hash": "7cda8334e0b4eff7737ca4ff6ff20ff0d1ed78e5ec60c11a9a6d5d215070aa42"
       }
     ],
     "receipts": {
@@ -966,6 +1048,29 @@
         "revision": 15,
         "recorded_at": "2026-11-15T05:28:57.738643Z",
         "response": {}
+      },
+      "W2-20261115T052912819Z-y6cokupi": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W2-20261115T052912819Z-y6cokupi",
+        "fingerprint": "ec1634338dea6209cc0680c81df1da18f0ca88794852ec6e7d709c2a4f2c1a27",
+        "status": "accepted",
+        "type": "complete",
+        "worker_id": "W2",
+        "revision": 16,
+        "recorded_at": "2026-11-15T05:29:23.886808Z",
+        "response": {
+          "status": "completed",
+          "artifact": {
+            "branch": "research/project-coordination",
+            "commit": "c7a5b1caae959ebcb1acca22f22ac0a12cf12dcf",
+            "report_path": "lab/factory/decisions/F001-S2/W2-20261115T052142367Z-uruivdkv-s2/REPORT.md",
+            "result_path": "lab/factory/decisions/F001-S2/W2-20261115T052142367Z-uruivdkv-s2/RESULT.json",
+            "evidence_class": "source-inspected synthesis, primary-source check, limited prior-art assessment, proposed unexecuted bounded test",
+            "scientific_verdict": "independent F001-U2 negative accepted with scope; one materially different narrow discovery packet recommended",
+            "no_continuation": false,
+            "review_status": "not-applicable"
+          }
+        }
       }
     },
     "outbox": [],

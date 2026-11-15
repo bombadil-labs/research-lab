@@ -16,7 +16,7 @@ from urllib.request import Request,urlopen
 from urllib.error import HTTPError
 from urllib.parse import quote
 from datetime import datetime,timezone
-from machine import Principal,Facts,Rejected,bootstrap,apply,require,digest,canonical,SHA
+from machine import Principal,Facts,Rejected,bootstrap,apply,require,digest,canonical,SHA,ID
 from knowledge import validate_bundle,project
 
 REPO='bombadil-labs/ym-frontier-lab'
@@ -71,7 +71,8 @@ def verified_artifact(api,ref,task):
     require(report and isinstance(result,dict),'Missing report/result')
     rid=result.get('task_id',result.get('assignment_id'))
     require(rid==task['id'],'Result belongs to another task')
-    out={'ref':ref,'evidence_class':result.get('evidence_class',result.get('proof_status','reported')),
+    out={'ref':ref,'attempt_id':result.get('attempt_id'),'task_id':rid,
+         'evidence_class':result.get('evidence_class',result.get('proof_status','reported')),
          'scientific_verdict':result.get('scientific_verdict','unreviewed'),
          'narrative_verdict':result.get('narrative_verdict','unclear'),
          'target_commit':result.get('target_commit'),'no_continuation':result.get('no_continuation') is True}
@@ -88,6 +89,54 @@ def verified_artifact(api,ref,task):
             for ev in claim['evidence']:
                 text,_=api.read(ev['commit'],ev['path']);require(text is not None,'Missing pinned evidence')
         out['bundle_validated']=True
+    return out
+
+
+def verified_checkpoint(api, ref, task, attempt):
+    """Trusted host verification for both new and orphaned immutable checkpoints.
+
+    All provenance fields returned here are derived from pool owner and readback,
+    not supplied as authenticated facts by the command author.
+    """
+    require(isinstance(ref,dict) and SHA.fullmatch(ref.get('commit','')),
+            'Exact checkpoint commit required')
+    expected={'review':'research/new-project-review'}.get(task['kind'],'research/factory-work')
+    require(ref.get('branch')==expected,'Checkpoint wrong branch')
+    dirname='reviews' if task['kind']=='review' else 'work'
+    run_id=attempt['run_id']
+    require(isinstance(run_id,str) and ID.fullmatch(run_id),'Unsafe source run ID')
+    prefix=f'lab/factory/{dirname}/{task["id"]}/{run_id}/checkpoints/'
+    path=ref.get('path','')
+    require(isinstance(path,str) and path.startswith(prefix) and
+            path.endswith('.json') and '..' not in Path(path).parts and
+            '\\' not in path, 'Checkpoint outside attempt namespace')
+    # The immutable commit must be an ancestor of the correct evidence branch.
+    comparison=api.request('GET','compare/'+ref['commit']+'...'+quote(expected,safe=''))
+    require(comparison and comparison.get('status') in {'ahead','identical'},
+            'Checkpoint commit not on expected artifact branch')
+    data,_=api.json(ref['commit'],path)
+    require(isinstance(data,dict) and data.get('schema')=='lab-checkpoint-v1',
+            'Unrecognized checkpoint schema')
+    require(data.get('task_id')==task['id'] and
+            data.get('attempt_id')==attempt['id'], 'Checkpoint attribution mismatch')
+    stage=data.get('stage')
+    require(type(stage) is int and 1<=stage<=8,'Checkpoint milestone budget')
+    summary=data.get('progress_summary');remaining=data.get('remaining_work')
+    require(isinstance(summary,str) and len(summary.strip())>=20 and
+            isinstance(remaining,str) and len(remaining.strip())>=10,
+            'Checkpoint needs an informative progress/remaining-work manifest')
+    require(isinstance(data.get('evidence',[]),list) and len(data.get('evidence',[]))<=20,
+            'Checkpoint evidence list invalid')
+    # Preserve trusted transitive provenance when source itself reused a prior
+    # checkpoint. Do not trust a worker-supplied contributors list.
+    contributors={attempt['worker_id']}
+    for used in attempt.get('adopted_checkpoints',[]):
+        contributors.update(used.get('contributors',[]))
+    out={'ref':ref,'branch':expected,'path':path,'commit':ref['commit'],
+         'task_id':task['id'],'attempt_id':attempt['id'],'stage':stage,
+         'progress_summary':summary,'remaining_work':remaining,
+         'contributors':sorted(contributors),
+         'evidence':data.get('evidence',[])}
     return out
 
 
@@ -177,9 +226,23 @@ def host_facts(api,command,state,control,source):
     f=Facts(now=now(),control=control,intake=tuple((seeds or {}).get('seeds',[])),
             lease_token=secrets.token_hex(20),command_ref=source)
     kind=command.get('type');data=command.get('data',{})
-    if kind in {'complete','fail','decision'}:
+    if kind in {'complete','fail','decision','late_evidence'}:
         t=next((x for x in state['tasks'] if x['id']==command.get('task_id')),None)
         require(t,'Task missing');f=replace(f,artifact=verified_artifact(api,data.get('artifact'),t))
+    elif kind in {'checkpoint','adopt_checkpoint'}:
+        t=next((x for x in state['tasks'] if x['id']==command.get('task_id')),None)
+        require(t and t.get('kind') in {'research','discovery','review'},
+                'Checkpoint task missing or unsupported')
+        aid=command.get('attempt_id') if kind=='checkpoint' else data.get('source_attempt_id')
+        # A legacy v3 claimant may omit the new attempt ID; match its existing
+        # token to the migrated owner instead.
+        if not aid and kind=='checkpoint':
+            aid=next((a['id'] for a in t.get('attempts_v4',[])
+                      if a['worker_id']==source.get('worker') and
+                      a['token']==command.get('lease_token')),None)
+        matching=[a for a in t.get('attempts_v4',[]) if a['id']==aid]
+        require(len(matching)==1,'Unknown checkpoint source attempt')
+        f=replace(f,checkpoint=verified_checkpoint(api,data.get('artifact'),t,matching[0]))
     elif kind=='propose':
         ref=data.get('artifact');require(isinstance(ref,dict) and ref.get('branch')==COORD and SHA.fullmatch(ref.get('commit','')),'Invalid proposal ref')
         for key in ('report_path','result_path'):

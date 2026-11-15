@@ -1,0 +1,24 @@
+{
+  "schema": "research-pool-schedules-v2",
+  "updated_at": "2026-11-15T02:42:00Z",
+  "receipt_not_live_status": true,
+  "timezone": "America/New_York",
+  "queue": "research/project-coordination:lab/factory/POOL.json",
+  "workers": [
+    {"worker_id":"W1","title":"Research Pool · Worker 1","automation_id":"Automation_594defb8a7dc81919677dc3ca4429a1b","recurrence":"FREQ=HOURLY","first_slot":"2026-11-14T22:05:00-05:00","replaces":"Research Workshop · Curator"},
+    {"worker_id":"W2","title":"Research Pool · Worker 2","automation_id":"Automation_4ff2a1d5a758819192619cf9e9ec9585","recurrence":"FREQ=HOURLY","first_slot":"2026-11-14T22:25:00-05:00","replaces":"Research Workshop · Investigator"},
+    {"worker_id":"W3","title":"Research Pool · Worker 3","automation_id":"Automation_5013205b8ee48191a48e3f4b9f44220c","recurrence":"FREQ=HOURLY","first_slot":"2026-11-14T22:45:00-05:00","replaces":"Research Workshop · Reviewer"}
+  ],
+  "daily_reconciler": {
+    "worker_id":"HEALTH",
+    "title":"Research Pool · Daily Health",
+    "automation_id":"Automation_6671aff3269081919b1815c32a757238",
+    "recurrence":"FREQ=DAILY;BYHOUR=8;BYMINUTE=0;BYSECOND=0",
+    "timing_mode":"flexible_schedule",
+    "first_slot":"2026-11-15T08:00:00-05:00"
+  },
+  "model_effort_fields_changed": false,
+  "scope":"Existing jobs rescheduled/reassigned, not duplicated. Unrelated prediction watch and disabled legacy research jobs unchanged.",
+  "capacity":"Up to 72 hourly task opportunities/day plus one daily scan. No guaranteed parallelism, fresh chat, exactly-once execution or minimum output count.",
+  "pause":"Front desk disables these four registered jobs and sets CONTROL enabled=false. Workers may not resume or reschedule themselves."
+}

@@ -1,36 +1,72 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 2,
-  "updated_at": "2026-11-15T02:37:00Z",
-  "status": "decision_ready",
-  "authority": "v2 compatibility/portfolio projection only. Authoritative task claims live in research/project-coordination:lab/factory/POOL.json. Only a claimed publication/synthesis/reconcile task may update this projection.",
+  "revision": 9,
+  "updated_at": "2026-11-15T03:59:23.793Z",
+  "status": "running",
+  "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
   "summary": "F001-U1 finished and its exact artifact was independently reviewed narrow/faithful. The stale ready assignment is cleared. Hourly pool next consumes the result and decides a distinct follow-up, not another raw-swap test.",
   "active_assignment": null,
   "questions": [
-    {"id":"ym-replica-exchange","budget_family":"ym-connected-replica-method","domain":"Yang-Mills","status":"decision_ready","priority":"primary","round":1,"max_units":6,"units_consumed":1,"consecutive_no_leverage":0,"pump_ids":["IP-09","IP-04","IP-06","IP-10"]},
-    {"id":"boundary-continuation","domain":"relational summaries / gluing","status":"fallow","priority":"fallow","max_units":0,"units_consumed":0,"pump_ids":["IP-01","IP-04"]}
+    {
+      "id": "ym-replica-exchange",
+      "budget_family": "ym-connected-replica-method",
+      "domain": "Yang-Mills",
+      "status": "decision_ready",
+      "original_seed": "main:lab/factory/INBOX.json#ym-replica-exchange",
+      "round": 1,
+      "research_units_consumed": 2,
+      "round_limit": 6,
+      "consecutive_no_leverage": 0,
+      "latest_result_commit": "0b1223639f01405a3961a289e7d3810e24d7600b",
+      "latest_review_commit": "c138777918f29aaef8874ec2da1dfcb8e1c20c66",
+      "scientific_verdict": "correct-with-scope",
+      "narrative_verdict": "faithful",
+      "note": "F001-U2 reviewer independently verifies exact flat-pair degeneracy and strong beta^-9/2 collapse, with source scope. No U3 until synthesis.",
+      "last_synthesis_commit": "eaab4971b59888766ea99415000ccda227522b73",
+      "next_task": "F001-S2"
+    },
+    {
+      "id": "boundary-continuation",
+      "domain": "relational summaries / gluing",
+      "status": "fallow",
+      "research_units_consumed": 0,
+      "round_limit": 0,
+      "note": "Not activated by increased throughput."
+    }
   ],
   "dashboard_projects": [
     {
-      "id":"ym-replica-exchange",
-      "code":"F001",
-      "title":"Follow the disagreement",
-      "kind":"Narrative-led YM research",
-      "priority":1,
-      "status":"reviewed",
-      "branch":"research/factory-work",
-      "brief":"lab/factory/questions/ym-replica-exchange.md",
-      "question":"Can a weighted or gauge-compatible exchange of two copies isolate a connected physical contrast? The naive free raw swap failed.",
-      "gate":"Consume the narrow/faithful review and select a materially different source-quantitative continuation, or pause. No physical rate established."
+      "id": "ym-replica-exchange",
+      "code": "F001",
+      "title": "Follow the disagreement",
+      "kind": "Narrative-led YM research",
+      "priority": 1,
+      "status": "reviewed",
+      "branch": "research/factory-work",
+      "brief": "lab/factory/questions/ym-replica-exchange.md",
+      "question": "Can a weighted or gauge-compatible exchange of two copies isolate a connected physical contrast? The naive free raw swap failed.",
+      "gate": "Consume the narrow/faithful review and select a materially different source-quantitative continuation, or pause. No physical rate established."
     }
   ],
-  "processed_intake_ids":["ym-replica-exchange","boundary-continuation"],
-  "assignment_history":[
-    {"id":"F001-U1","status":"complete","commit":"6dc8f358a967c38c72f9152e07b3a0ae94a35d09","review_commit":"59053b4f032b416dc1fd5808f0962ea77d126c8b","scientific_verdict":"narrow","narrative_verdict":"faithful","consumed_by":"front-desk-pool-migration","next_task":"F001-S1"}
+  "processed_intake_ids": [
+    "ym-replica-exchange",
+    "boundary-continuation"
   ],
-  "last_review_consumed":"59053b4f032b416dc1fd5808f0962ea77d126c8b",
-  "weekly_review_due_at":"2026-11-21T22:50:00Z",
-  "notification_policy":"Meaningful reviewed progress/urgent blockers plus daily health digest; no idle filler",
-  "scientific_status":"Source-aligned exact local swap obstruction, independently assistant-reviewed; no new source Lean, selected-law spatial rate or mass gap."
+  "assignment_history": [
+    {
+      "id": "F001-U1",
+      "status": "complete",
+      "commit": "6dc8f358a967c38c72f9152e07b3a0ae94a35d09",
+      "review_commit": "59053b4f032b416dc1fd5808f0962ea77d126c8b",
+      "scientific_verdict": "narrow",
+      "narrative_verdict": "faithful",
+      "consumed_by": "front-desk-pool-migration",
+      "next_task": "F001-S1"
+    }
+  ],
+  "last_review_consumed": "59053b4f032b416dc1fd5808f0962ea77d126c8b",
+  "weekly_review_due_at": "2026-11-21T22:50:00Z",
+  "notification_policy": "Meaningful reviewed progress/urgent blockers plus daily health digest; no idle filler",
+  "scientific_status": "Source-aligned exact local swap obstruction, independently assistant-reviewed; no new source Lean, selected-law spatial rate or mass gap."
 }

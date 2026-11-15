@@ -1,16 +1,32 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 2,
-  "updated_at": "2026-11-15T02:44:00Z",
-  "last_writer": "front-desk-migration",
-  "status": "ready",
+  "revision": 3,
+  "updated_at": "2026-11-15T03:02:05.643Z",
+  "last_writer": "W1",
+  "status": "working",
   "summary": "F001-U1 and its review are complete; consume them once and decide a distinct next step. Three hourly interchangeable workers replace six-hour fixed roles.",
   "policy_ref": "main:lab/factory/CONTROL.json",
   "workers": {
-    "W1": {"automation_id":"Automation_594defb8a7dc81919677dc3ca4429a1b","current_task":null},
-    "W2": {"automation_id":"Automation_4ff2a1d5a758819192619cf9e9ec9585","current_task":null},
-    "W3": {"automation_id":"Automation_5013205b8ee48191a48e3f4b9f44220c","current_task":null},
-    "HEALTH": {"automation_id":"Automation_6671aff3269081919b1815c32a757238","current_task":null,"allowed_kinds":["reconcile"],"maintenance_only":true}
+    "W1": {
+      "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
+      "current_task": "F001-S1"
+    },
+    "W2": {
+      "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
+      "current_task": null
+    },
+    "W3": {
+      "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
+      "current_task": null
+    },
+    "HEALTH": {
+      "automation_id": "Automation_6671aff3269081919b1815c32a757238",
+      "current_task": null,
+      "allowed_kinds": [
+        "reconcile"
+      ],
+      "maintenance_only": true
+    }
   },
   "questions": [
     {
@@ -29,7 +45,14 @@
       "narrative_verdict": "faithful",
       "note": "Retire free raw coordinate swap only. Reviewer retained reweighted change-of-variables possibility; no physical-rate result. Synthesis decides whether a new quantitative mechanism merits a packet."
     },
-    {"id":"boundary-continuation","domain":"relational summaries / gluing","status":"fallow","research_units_consumed":0,"round_limit":0,"note":"Not activated by increased throughput."}
+    {
+      "id": "boundary-continuation",
+      "domain": "relational summaries / gluing",
+      "status": "fallow",
+      "research_units_consumed": 0,
+      "round_limit": 0,
+      "note": "Not activated by increased throughput."
+    }
   ],
   "tasks": [
     {
@@ -40,11 +63,15 @@
       "priority": 10,
       "depends_on": [],
       "dedupe_key": "F001-U1",
-      "resource_keys": ["research:ym-replica-exchange"],
+      "resource_keys": [
+        "research:ym-replica-exchange"
+      ],
       "attempt": 1,
       "generation": 1,
       "owner": null,
-      "authored_by": ["W2"],
+      "authored_by": [
+        "W2"
+      ],
       "completed_at": "2026-11-14T23:56:33Z",
       "result": {
         "branch": "research/factory-work",
@@ -61,15 +88,23 @@
       "question_id": "ym-replica-exchange",
       "status": "completed",
       "priority": 20,
-      "depends_on": ["F001-U1"],
+      "depends_on": [
+        "F001-U1"
+      ],
       "dedupe_key": "review:6dc8f358a967c38c72f9152e07b3a0ae94a35d09",
-      "resource_keys": ["review:F001-U1"],
+      "resource_keys": [
+        "review:F001-U1"
+      ],
       "attempt": 1,
       "generation": 1,
       "owner": null,
-      "authored_by": ["W3"],
+      "authored_by": [
+        "W3"
+      ],
       "target_task": "F001-U1",
-      "target_authors": ["W2"],
+      "target_authors": [
+        "W2"
+      ],
       "target_commit": "6dc8f358a967c38c72f9152e07b3a0ae94a35d09",
       "completed_at": "2026-11-15T01:26:00Z",
       "result": {
@@ -85,27 +120,57 @@
       "id": "F001-S1",
       "kind": "synthesis",
       "question_id": "ym-replica-exchange",
-      "status": "ready",
+      "status": "running",
       "priority": 30,
       "created_at": "2026-11-15T02:37:00Z",
-      "depends_on": ["F001-U1", "F001-R1"],
+      "depends_on": [
+        "F001-U1",
+        "F001-R1"
+      ],
       "dedupe_key": "synthesis:59053b4f032b416dc1fd5808f0962ea77d126c8b",
-      "resource_keys": ["publication", "plan:ym-replica-exchange"],
-      "attempt": 0,
-      "generation": 0,
-      "owner": null,
+      "resource_keys": [
+        "publication",
+        "plan:ym-replica-exchange"
+      ],
+      "attempt": 1,
+      "generation": 1,
+      "owner": {
+        "worker_id": "W1",
+        "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
+        "run_id": "W1-20261115030205005-755dupvf327",
+        "token": "W1-20261115030205005-755dupvf327",
+        "generation": 1,
+        "claimed_at": "2026-11-15T03:02:05.643Z",
+        "heartbeat_at": "2026-11-15T03:02:05.643Z",
+        "lease_expires_at": "2026-11-15T04:32:05.643Z"
+      },
       "authored_by": [],
       "task": "Reopen immutable F001 result and independent review. Consume the faithful/narrow result once, preserving review qualification that gauge equivariance is not required for the weighted change-of-variables identity. Compare at least two materially different continuations such as source-controlled gauge-averaged exchange defect versus a source-supported coupled block construction; do not invent estimates or rerun the naive swap. Reopen relevant primary sources to reject duplicates. Freeze at most two nonoverlapping bounded packets within this authorized question ONLY if each has an explicit new scientific decision; otherwise pause/fallow with a concrete reason. Produce one readable synthesis and update STATE/COORDINATION/current project pointers under publication resource. Do not activate the fallow boundary question or claim physical decay.",
       "success": "A justified distinct ready task with exact source boundary and falsifier, or a defensible stop; no mandatory experiment to consume capacity.",
       "stop": "Only renamed desired mixing, another raw-swap example, duplicate source theorem, or no new physical leverage.",
-      "packet_ref": {"branch":"main","path":"lab/factory/questions/ym-replica-exchange.md","commit":"b2a57d5064f1130ffc9c134f67af20cb0979a695"},
+      "packet_ref": {
+        "branch": "main",
+        "path": "lab/factory/questions/ym-replica-exchange.md",
+        "commit": "b2a57d5064f1130ffc9c134f67af20cb0979a695"
+      },
       "result": null
     }
   ],
-  "processed_intake_ids": ["ym-replica-exchange", "boundary-continuation"],
+  "processed_intake_ids": [
+    "ym-replica-exchange",
+    "boundary-continuation"
+  ],
   "events": [
-    {"at":"2026-11-15T02:37:00Z","type":"migration","detail":"Recovered completed F001-U1 and matched independent review from immutable handoffs; old STATE ready flag was stale. No research replay or mathematical upgrade."},
-    {"at":"2026-11-15T02:44:00Z","type":"registration","detail":"HEALTH is a daily maintenance-only reconciler, not a fourth hourly research slot. Total claim capacity remains three."}
+    {
+      "at": "2026-11-15T02:37:00Z",
+      "type": "migration",
+      "detail": "Recovered completed F001-U1 and matched independent review from immutable handoffs; old STATE ready flag was stale. No research replay or mathematical upgrade."
+    },
+    {
+      "at": "2026-11-15T02:44:00Z",
+      "type": "registration",
+      "detail": "HEALTH is a daily maintenance-only reconciler, not a fourth hourly research slot. Total claim capacity remains three."
+    }
   ],
   "last_daily_scan": null,
   "weekly_review_due_at": "2026-11-21T22:50:00Z",

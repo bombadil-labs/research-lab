@@ -2,12 +2,13 @@
   "schema": "research-factory-control-v2",
   "enabled": true,
   "mode": "hourly-worker-pool",
-  "migration_status": "complete; pool, protocols, local tests and schedules installed",
+  "migration_status": "complete; pool plus final ideation/approval gate configured",
   "authorization_date": "2026-11-14",
   "front_desk": "Myk's current chat; private Git records canonical across sessions",
   "repository": "bombadil-labs/ym-frontier-lab",
   "connector": "DEFAULT GitHub",
   "protocol": "main:lab/factory/WORKER_POOL.md",
+  "approval_protocol": "main:lab/factory/IDEATION_GATE.md",
   "queue": "research/project-coordination:lab/factory/POOL.json",
   "schedule_registry": "main:lab/factory/POOL_TASKS.json",
   "workers": {
@@ -50,16 +51,36 @@
     "auto_activate_user_research_intake": true,
     "auto_activate_fallow_or_unrelated_self_generated_ideas": false,
     "auto_related_continuation_after_review": true,
+    "human_approval_for_evidence_derived_followups": false,
     "auto_create_agents_or_schedules": false,
     "auto_change_model_or_budget": false,
     "write_main": false,
     "merge_or_publish_pr": false,
     "external_repository_mutations": false,
-    "public_publication_or_contact": false
+    "public_publication_or_contact": false,
+    "pause_registered_research_workers_after_proposal_gate": true,
+    "autonomous_resume_after_approval_gate": false
+  },
+  "on_exhaustion": {
+    "role": "ideator",
+    "task_kind": "ideate",
+    "assignment": "Any existing pool worker; exclusive one-shot task, no additional schedule",
+    "trigger": "No executable authorized work across pool, no running work, unfinished review/synthesis, unprocessed research intake or unresolved operational dependency; reviewed continuations exhausted",
+    "deduplicate": "One slate per exhaustion epoch, claimed in POOL before ideating",
+    "resource_keys": ["publication", "ideation"],
+    "usual_proposal_count": "2-4; fewer when justified",
+    "output": "Immutable proposal slate, explicit recommendation, first bounded tests, prior-art uncertainty, effort and stop gates",
+    "completion_state": "awaiting_approval",
+    "notify": "User-facing task result plus notify_parent if available; dedupe by proposal ID; tool acknowledgement is not proof of user delivery",
+    "suspend_after_verified_gate": "Disable only the three registered hourly worker jobs; record snapshot and successes; no schedule/model changes",
+    "daily_health_remains_enabled": true,
+    "notification_recovery_attempts": 1,
+    "resume_authority": "User/front desk only, after explicit approval of specific proposal IDs or a new explicit research request",
+    "no_automatic_reideation_while_waiting": true
   },
   "notifications": {
-    "workers": "Meaningful reviewed findings and urgent blockers only; routine claims and idle wakes stay in Git/dashboard",
-    "daily_reconciler": "Daily compact health/research digest; repair audit; immediate serious failure escalation",
+    "workers": "Meaningful reviewed findings, urgent blockers and one approval-request slate at exhaustion; routine claims/idle wakes stay in Git/dashboard",
+    "daily_reconciler": "Daily compact health/research digest; recognize intentional approval pause, recover missing proposal notification once, never resume research",
     "weekly": "Portfolio review included in daily pass once per week"
   },
   "scientific_status": "No selected-law physical exponential clustering or mass-gap proof established.",
@@ -69,5 +90,5 @@
     "p2_generic_symmetry_formalization": "retired upstream duplicate",
     "prediction_watch": "untouched"
   },
-  "enforcement_note": "Cooperative optimistic Git concurrency and recorded budgets; not a hard scheduler/token/spend quota or guaranteed fresh conversation per wake. User/front desk alone changes this file."
+  "enforcement_note": "Cooperative optimistic Git concurrency and recorded budgets; not a hard scheduler/token/spend quota or guaranteed fresh conversation per wake. User/front desk alone changes this file. Final ideation exception permits only suspension of registered worker jobs after verified awaiting_approval, never autonomous restart."
 }

@@ -1,15 +1,15 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 20,
-  "updated_at": "2026-11-15T18:01:47.011966Z",
-  "last_writer": "gateway:FRONT_DESK",
+  "revision": 21,
+  "updated_at": "2026-11-15T18:02:49.515154Z",
+  "last_writer": "gateway:HEALTH",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": "F001-U3-R-ac06ff8b"
+      "current_task": null
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -505,7 +505,7 @@
       "id": "F001-U3-R-ac06ff8b",
       "kind": "review",
       "question_id": "ym-replica-exchange",
-      "status": "running",
+      "status": "needs_recovery",
       "priority": 20,
       "depends_on": [
         "F001-U3"
@@ -521,15 +521,7 @@
       ],
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W1",
-        "run_id": "W1-20261115T0605Z-i0i9ita9dh-review",
-        "token": "bdd9c719c11945b90996a2d60f36e9ab5a6f543e",
-        "generation": 1,
-        "claimed_at": "2026-11-15T06:06:16.339910Z",
-        "heartbeat_at": "2026-11-15T06:06:16.339910Z",
-        "lease_expires_at": "2026-11-15T07:36:16.339910Z"
-      },
+      "owner": null,
       "authored_by": [],
       "attempts_v4": [
         {
@@ -538,14 +530,16 @@
           "run_id": "W1-20261115T0605Z-i0i9ita9dh-review",
           "token": "bdd9c719c11945b90996a2d60f36e9ab5a6f543e",
           "generation": 1,
-          "state": "running",
+          "state": "fenced",
           "started_at": "2026-11-15T06:06:16.339910Z",
           "progress_at": "2026-11-15T06:06:16.339910Z",
           "heartbeat_at": "2026-11-15T06:06:16.339910Z",
           "checkpoints": [],
           "adopted_checkpoints": [],
           "speculative": false,
-          "migrated_from_v3": true
+          "migrated_from_v3": true,
+          "fenced_at": "2026-11-15T18:02:49.515154Z",
+          "fence_reason": "no-verified-progress"
         }
       ],
       "winning_attempt_id": null
@@ -1222,6 +1216,55 @@
         "payload_hash": "f19d35f20437cbe1f4e95b13b08a9df58871ff08935c4860b034e4738e54f7e7",
         "previous_hash": "7c8ca42825a37bdb227c6e69b54eee61dd420590d11c9affa6336b2faa7ddab4",
         "hash": "9ed6cb55e901bfcdc539dd565aa7784fae820a59ba4d63fd713e9110419411df"
+      },
+      {
+        "id": "HEALTH-v4-fence-U3-review-20261115T1302",
+        "type": "fence_stalled",
+        "actor": "HEALTH",
+        "role": "health",
+        "authority_ref": "5e29eddf06ce9316eb858b89c391ebc6373bd3a7:lab/factory/commands/2026-11-15/HEALTH-v4-fence-U3-review-20261115T1302.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "HEALTH-v4-fence-U3-review-20261115T1302",
+          "type": "fence_stalled",
+          "expected_revision": 20,
+          "task_id": "F001-U3-R-ac06ff8b",
+          "run_id": "HEALTH-v4-recovery-20261115",
+          "data": {
+            "attempt_id": "legacy-0bc4bb33eb5bbcac7dc2"
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-15T18:02:49.515154Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "182fbeb43417417ad9b0317390c0274302d0465b",
+          "command_ref": {
+            "branch": "research/commands-health",
+            "commit": "5e29eddf06ce9316eb858b89c391ebc6373bd3a7",
+            "path": "lab/factory/commands/2026-11-15/HEALTH-v4-fence-U3-review-20261115T1302.json",
+            "blob_sha": "4b8acc77d7c3b3000521ecbb4d63a24da9e649fc",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-health",
+          "commit": "5e29eddf06ce9316eb858b89c391ebc6373bd3a7",
+          "path": "lab/factory/commands/2026-11-15/HEALTH-v4-fence-U3-review-20261115T1302.json",
+          "blob_sha": "4b8acc77d7c3b3000521ecbb4d63a24da9e649fc",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 21,
+        "recorded_at": "2026-11-15T18:02:49.515154Z",
+        "payload_hash": "aa2613ea31a38c7d0449f94e49ac3cefea3965cf8aa1b07b4ce6354569587c72",
+        "previous_hash": "9ed6cb55e901bfcdc539dd565aa7784fae820a59ba4d63fd713e9110419411df",
+        "hash": "4e5641a32d7db496dde1b98cc5e4cd66a90196026d3cf14f1b78259e44eb3811"
       }
     ],
     "receipts": {
@@ -1436,6 +1479,26 @@
         "response": {
           "migrated": true,
           "attempt_mode": "v4"
+        }
+      },
+      "HEALTH-v4-fence-U3-review-20261115T1302": {
+        "schema": "lab-command-receipt-v1",
+        "id": "HEALTH-v4-fence-U3-review-20261115T1302",
+        "fingerprint": "355f894a03f36712e1291d85c4bf4b0c081836cab052b1c748c474d3fb589465",
+        "status": "accepted",
+        "type": "fence_stalled",
+        "worker_id": "HEALTH",
+        "revision": 21,
+        "recorded_at": "2026-11-15T18:02:49.515154Z",
+        "response": {
+          "fenced_attempt_id": "legacy-0bc4bb33eb5bbcac7dc2",
+          "task_status": "needs_recovery",
+          "diagnostic": {
+            "nonterminal_attempts": 1,
+            "needs_decomposition": false,
+            "checkpoint_count": 0,
+            "running_attempts": 0
+          }
         }
       }
     },

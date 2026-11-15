@@ -171,7 +171,7 @@ def apply(old,c,p,f):
         require(p.role!='front_desk','Front desk does not masquerade as worker')
         require(p.role!='health' or t['kind']=='reconcile','Health cannot run science')
         require(t['status']=='ready','Task is not ready')
-        if t['kind'] not in {'reconcile','review','publish'}: admitted_question(s,t['question_id'],f)
+        if t['kind'] not in {'reconcile','review','publish','synthesis'}: admitted_question(s,t['question_id'],f)
         running=[x for x in s['tasks'] if x['status']=='running']
         budget=f.control['budgets']
         require(len(running)<budget['max_running_tasks'],'Pool capacity')
@@ -180,6 +180,7 @@ def apply(old,c,p,f):
         if t['kind'] in SCIENCE:
             require(sum(x['kind'] in SCIENCE for x in running)<budget['max_concurrent_research_tasks'],'Research capacity')
             q=question(s,t['question_id'])
+            require(t.get('round',1)==q.get('round',1),'Task round is not the admitted question round')
             require(q.get('consecutive_no_leverage',0)<budget['pause_after_consecutive_no_leverage_units'],'No-leverage pause required')
             n=sum(x['kind'] in SCIENCE and x.get('question_id')==t['question_id'] and x.get('round',1)==t.get('round',1) and x['status'] in {'running','completed'} for x in s['tasks'])
             require(n<budget['research_units_per_checkpoint_round'],'Question round needs reviewed renewal')
@@ -219,6 +220,12 @@ def apply(old,c,p,f):
                 require(a.get('narrative_verdict') in {'faithful','changed-question','unclear'},'Narrative review required')
                 result.update(target_commit=t['target_commit'],narrative_verdict=a['narrative_verdict'])
                 source=task(s,t['target_task']);source['result']['review_status']=a['scientific_verdict']
+                if a.get('decision_leverage') in {'meaningful','none'}:
+                    result['decision_leverage']=a['decision_leverage']
+                    q=question(s,t['question_id'])
+                    q['consecutive_no_leverage']=0 if a['decision_leverage']=='meaningful' else q.get('consecutive_no_leverage',0)+1
+                    if q['consecutive_no_leverage']>=f.control['budgets']['pause_after_consecutive_no_leverage_units']:
+                        q['status']='paused'
             if t['kind'] in SCIENCE:
                 require(a.get('bundle_validated') is True,'Typed findings bundle required')
                 emit('ProjectFindingBundle',artifact=deepcopy(a['ref']),task_id=t['id'],worker_id=p.worker)
@@ -228,7 +235,8 @@ def apply(old,c,p,f):
                      'status':'ready','priority':20,'depends_on':[t['id']],'dedupe_key':'review:'+result['commit'],
                      'target_task':t['id'],'target_commit':result['commit'],'target_authors':t['authored_by'],
                      'resource_keys':['review:'+t['id']],'attempt':0,'generation':0,'owner':None,'authored_by':[]})
-                question(s,t['question_id'])['status']='review_pending'
+                q=question(s,t['question_id']);q['status']='review_pending'
+                q['research_units_consumed']=q.get('research_units_consumed',0)+1
             elif t['kind']=='review':
                 add({'id':t['id']+'-S','kind':'synthesis','question_id':t['question_id'],
                      'status':'ready','priority':30,'depends_on':[t['id']],'dedupe_key':'synthesis:'+result['commit'],
@@ -244,14 +252,60 @@ def apply(old,c,p,f):
             require(raw.get('question_id')==parent['question_id'],'New agenda needs user authority')
             admitted_question(s,raw['question_id'],f)
             require(raw.get('origin')=='continuation' and raw.get('lineage_reason'),'Continuation provenance required')
-            require(raw.get('parent_task_ids') and raw.get('parent_result_commits'),'Immutable parent refs required')
-            for pid in raw['parent_task_ids']:
-                pt=task(s,pid); require(pt['status']=='completed' and pt.get('result',{}).get('commit') in raw['parent_result_commits'],'Unverified parent')
+            first_plan=parent['kind']=='plan' and (parent.get('dedupe_key','').startswith('intake:') or parent.get('origin')=='user-approved-proposal')
+            if not first_plan:
+                require(raw.get('parent_task_ids') and raw.get('parent_result_commits'),'Immutable parent refs required')
+                for pid in raw['parent_task_ids']:
+                    pt=task(s,pid)
+                    require(pt.get('question_id')==parent['question_id'] and pt['status']=='completed' and pt.get('result',{}).get('commit') in raw['parent_result_commits'],'Unverified/cross-question parent')
+                    if pt['kind'] in SCIENCE:
+                        require(pt.get('result',{}).get('review_status') in {'narrow','approve-with-scope','correct-with-scope','fail'},'Research parent still needs independent review')
+            q=question(s,parent['question_id'])
+            require(raw.get('round',q.get('round',1))==q.get('round',1),'Cannot bypass round budget by relabelling')
+            require(isinstance(raw.get('dedupe_key'),str) and raw['dedupe_key'],'Dedupe key required')
             require(raw.get('kind') in SCIENCE|{'plan','publish'},'Cannot forge review/control tasks')
             require(isinstance(raw.get('task'),str) and raw.get('success') and raw.get('stop'),'Frozen bounded test required')
-            new=deepcopy(raw);new.update(status='ready',attempt=0,generation=0,owner=None,authored_by=[],approval_required=False,created_at=f.now)
+            new=deepcopy(raw);new.update(status='ready',attempt=0,generation=0,owner=None,authored_by=[],approval_required=False,created_at=f.now,round=q.get('round',1))
+            new['depends_on']=sorted(set(new.get('depends_on',[]))|{parent['id']})
+            if first_plan:
+                new['parent_task_ids']=[parent['id']]
+                new['intake_authorization_ref']=f.command_ref
             new['resource_keys']=sorted(resources(new));add(new)
         question(s,parent['question_id'])['status']='ready'
+    elif typ=='decision':
+        parent=owned(s,c,p,f)
+        require(m['mode']=='running' and parent['kind'] in {'synthesis','plan'},'Owned planner required')
+        require(f.artifact and f.artifact.get('ref')==data.get('artifact'),'Read-back decision artifact required')
+        action=data.get('action');q=question(s,parent['question_id'])
+        require(action in {'pause','stop','renew'},'Unknown question decision')
+        if action=='renew':
+            require(q.get('consecutive_no_leverage',0)<f.control['budgets']['pause_after_consecutive_no_leverage_units'],'Cannot renew stalled method')
+            reviews=[x for x in s['tasks'] if x.get('question_id')==q['id'] and x['kind']=='review' and x['status']=='completed' and x.get('result',{}).get('decision_leverage')=='meaningful']
+            require(reviews,'Renewal needs independent reviewed meaningful progress')
+            latest=max(reviews,key=lambda x:x.get('completed_at',''))
+            require(data.get('review_task_id')==latest['id'] and q.get('renewed_from_review')!=latest['id'],'Review already spent or not latest')
+            require(not any(x['status']=='running' and x['id']!=parent['id'] and x.get('question_id')==q['id'] for x in s['tasks']),'Do not renew over active work')
+            q['round']=q.get('round',1)+1;q['renewed_from_review']=latest['id'];q['status']='ready'
+        else:
+            require(not any(x['status']=='running' and x['id']!=parent['id'] and x.get('question_id')==q['id'] for x in s['tasks']),'Do not cancel live work indirectly')
+            q['status']='paused' if action=='pause' else 'stopped'
+            for child in s['tasks']:
+                if child.get('question_id')==q['id'] and child['id']!=parent['id'] and child['status'] in {'ready','blocked'} and child['kind'] in SCIENCE|{'plan','synthesis'}:
+                    child['status']='cancelled';child['cancelled_by_decision']=deepcopy(f.artifact['ref'])
+        q.setdefault('decisions',[]).append({'action':action,'artifact':deepcopy(f.artifact['ref']),'at':f.now})
+    elif typ=='effect_receipt':
+        effect=next((x for x in m['outbox'] if x['id']==data.get('effect_id')),None)
+        require(effect and p.role in {'worker','health','front_desk'},'Known effect required')
+        require(data.get('status') in {'requested','queued','reported-success','failed'},'Effect status is an observation, not scientific evidence')
+        require(isinstance(data.get('receipt_ref'),str) and data['receipt_ref'],'External tool receipt locator required')
+        observation={'worker':p.worker,'status':data['status'],'receipt_ref':data['receipt_ref'],'at':f.now,'trust':'reported by chat adapter; not verified by GitHub host'}
+        effect.setdefault('observations',[]).append(observation)
+        if effect['kind']=='SuspendRegisteredWorkers' and data['status']=='reported-success':
+            workers=data.get('worker_ids',[])
+            require(set(workers)<=set(effect['payload']['worker_ids']),'Cannot alter unrelated schedules')
+            gate=s.get('approval_gate') or {}
+            if m['mode']=='awaiting_approval':gate['suspended_worker_ids']=sorted(set(gate.get('suspended_worker_ids',[]))|set(workers))
+        # Effects are not automatically replayed. Actual scheduling/notification remains a chat adapter action.
     elif typ=='intake':
         require(m['mode']=='running' and p.role=='worker','Intake requires running worker')
         require(not any(t['status']=='running' and 'publication' in resources(t) for t in s['tasks']),'Publisher busy')

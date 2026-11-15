@@ -14,17 +14,18 @@ on:
       - 'lab/factory/tests/**'
       - 'lab/factory/knowledge/seed-records.json'
       - 'lab/factory/ADMISSION.json'
+      - 'lab/factory/authorizations/**'
       - '.github/workflows/lab-admission.yml'
   workflow_dispatch:
     inputs:
       operation:
-        description: 'Authenticated control operation; approvals require an actual user decision'
+        description: 'Inspection or bootstrap only; user decisions are committed under authorizations/'
         type: choice
-        options: [inspect, bootstrap, approve, pause, resume]
+        options: [inspect, bootstrap]
         default: inspect
         required: true
       command:
-        description: 'Exact command JSON for approve/pause/resume; empty for inspect/bootstrap'
+        description: 'Reserved; privileged controls require an immutable main-branch front-desk record'
         type: string
         default: '{}'
         required: false

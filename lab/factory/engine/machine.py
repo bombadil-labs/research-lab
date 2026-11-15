@@ -30,7 +30,7 @@ ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.:-]{0,150}$')
 SHA = re.compile(r'^[0-9a-f]{40}$')
 KINDS = {'research','discovery','review','synthesis','plan','publish','reconcile','ideate'}
 SCIENCE = {'research','discovery'}
-ACTIVE = {'ready','running','blocked'}
+ACTIVE = {'ready','running','blocked','needs_recovery'}
 
 def canonical(x):
     return json.dumps(x, sort_keys=True, separators=(',', ':'), ensure_ascii=False, allow_nan=False)

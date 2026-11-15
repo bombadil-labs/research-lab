@@ -232,6 +232,17 @@ class AdmissionV4(unittest.TestCase):
         self.assertEqual(s["tasks"][0]["winning_attempt_id"],aid)
         self.assertEqual(s["tasks"][0]["authored_by"],["W1"])
 
+    def test_needs_recovery_is_not_exhaustion(self):
+        from machine import exhaustible
+        s=migrate(initial())
+        s["tasks"][0].update(status="needs_recovery",owner=None)
+        s["tasks"].append({"id":"S1","kind":"synthesis","status":"completed",
+                           "completed_at":T6,"result":{"no_continuation":True}})
+        s["processed_intake_ids"]=["Q1"]
+        s["_engine"]["health"]="healthy"
+        with self.assertRaisesRegex(Rejected,"Pending, running or blocked"):
+            exhaustible(s,facts(T6))
+
     def test_unresolved_late_evidence_blocks_ideation(self):
         from machine import exhaustible
         s=migrate(initial())

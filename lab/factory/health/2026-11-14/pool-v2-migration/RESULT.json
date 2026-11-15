@@ -1,0 +1,31 @@
+{
+  "schema": "research-pool-migration-receipt-v2",
+  "recorded_at": "2026-11-15T02:42:00Z",
+  "scope": "Operational migration; not new mathematical work",
+  "recovered": {
+    "task":"F001-U1",
+    "work_commit":"6dc8f358a967c38c72f9152e07b3a0ae94a35d09",
+    "review_commit":"59053b4f032b416dc1fd5808f0962ea77d126c8b",
+    "review_target_matches":true,
+    "scientific_verdict":"narrow",
+    "narrative_verdict":"faithful",
+    "repair":"Old STATE said ready despite completed work/review. New POOL marks both completed and queues synthesis F001-S1. No rerun authorized."
+  },
+  "queue_commit":"07fbee6be1b7e84991d970fa821e9d2986373736",
+  "compatibility_state_commit":"88e3227076232cb3b8fd2092fe4d601f6bbffb68",
+  "protocol_commit":"c602aecff34d262c5bf8f7aa0d1c2a5c80378dc6",
+  "tests": {
+    "command":"cd /mnt/data/research_pool_v2 && python3 -m unittest -v test_pool_rules.py",
+    "result":"Ran 12 tests; OK",
+    "test_count":12,
+    "local_rules_git_blob":"76648c8d90e7fb7314e86f29de58568e59333dde",
+    "local_tests_git_blob":"7b22ee45778f18eb24929e4e15cd1561a60f48ab",
+    "remote_blobs_verified_equal":true,
+    "rules_sha256":"948f6b7b8d1f46536064c95cb1c9a8d065c5c4459d44d0681e0b0345d31c65bc",
+    "tests_sha256":"34435f7f11dd306b4a25c983956d79477b89d0c30027a6fb134dd1e985dc8f17",
+    "scope":"Pure local state-transition tests: competing/stale claims, busy worker, capacity, publication resource, dependencies, self-review, stale review target, heartbeat, expired/fenced completion, duplicate finish.",
+    "not_tested":"Live distributed scheduler stress, actual racing Git API requests, end-to-end autonomous executions, model isolation, API exactly-once semantics. Git CAS and cooperative ownership checks remain required."
+  },
+  "schedules":"Three existing six-hour jobs changed to hourly dynamic workers; one new daily health scan. Inherited model/effort fields unchanged.",
+  "scientific_status":"No physical correlation bound, mass gap or new source Lean proof from this migration."
+}

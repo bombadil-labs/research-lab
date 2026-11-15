@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 27,
-  "updated_at": "2026-11-15T18:30:34.795606Z",
-  "last_writer": "gateway:W2",
+  "revision": 28,
+  "updated_at": "2026-11-15T18:50:10.587842Z",
+  "last_writer": "gateway:W3",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -17,7 +17,7 @@
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
-      "current_task": null
+      "current_task": "ideate:W3-v4-ideate-20261115T1852Z-e9x2d7x7"
     },
     "HEALTH": {
       "automation_id": "Automation_6671aff3269081919b1815c32a757238",
@@ -683,6 +683,29 @@
         "review_status": "not-applicable"
       },
       "completed_at": "2026-11-15T18:30:34.795606Z"
+    },
+    {
+      "id": "ideate:W3-v4-ideate-20261115T1852Z-e9x2d7x7",
+      "kind": "ideate",
+      "question_id": null,
+      "status": "running",
+      "dedupe_key": "ideate:W3-v4-ideate-20261115T1852Z-e9x2d7x7",
+      "resource_keys": [
+        "publication",
+        "ideation"
+      ],
+      "attempt": 1,
+      "generation": 1,
+      "authored_by": [],
+      "owner": {
+        "worker_id": "W3",
+        "run_id": "W3-v4-ideate-20261115T1852Z-e9x2d7x7-run",
+        "token": "ada541b5fba9af927f47b6deb9b0ae5a93d23373",
+        "generation": 1,
+        "claimed_at": "2026-11-15T18:50:10.587842Z",
+        "heartbeat_at": "2026-11-15T18:50:10.587842Z",
+        "lease_expires_at": "2026-11-15T20:20:10.587842Z"
+      }
     }
   ],
   "processed_intake_ids": [
@@ -742,7 +765,7 @@
   "scientific_status": "No new source Lean proof, selected-law physical exponential rate, or mass-gap result.",
   "_engine": {
     "schema": "research-admission-v3",
-    "mode": "running",
+    "mode": "ideating",
     "paused_from": null,
     "anchor": {
       "branch": "research/project-coordination",
@@ -1791,6 +1814,52 @@
         "payload_hash": "90431ddbb0e12e62866ebbd61d582186760830e6b9ac8845edf0a969f5710590",
         "previous_hash": "8988d3df32cef6b329e8e87b000bed9ff3bb8928a844f6a7bf34e3c12c50f10c",
         "hash": "9a95e2469fb01f9c953f6f068a00e151b1e5e9147d1fb144680c9731b708a474"
+      },
+      {
+        "id": "W3-v4-ideate-20261115T1852Z-e9x2d7x7",
+        "type": "ideate",
+        "actor": "W3",
+        "role": "worker",
+        "authority_ref": "7580263f57c1b71c3586463e252ae8fc02a0034e:lab/factory/commands/2026-11-15/W3-v4-ideate-20261115T1852Z-e9x2d7x7.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W3-v4-ideate-20261115T1852Z-e9x2d7x7",
+          "type": "ideate",
+          "expected_revision": 27,
+          "run_id": "W3-v4-ideate-20261115T1852Z-e9x2d7x7-run",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-15T18:50:10.587842Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "ada541b5fba9af927f47b6deb9b0ae5a93d23373",
+          "command_ref": {
+            "branch": "research/commands-w3",
+            "commit": "7580263f57c1b71c3586463e252ae8fc02a0034e",
+            "path": "lab/factory/commands/2026-11-15/W3-v4-ideate-20261115T1852Z-e9x2d7x7.json",
+            "blob_sha": "0cc200f2b550568d45cf25b05fcf7c323dc1d8ac",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w3",
+          "commit": "7580263f57c1b71c3586463e252ae8fc02a0034e",
+          "path": "lab/factory/commands/2026-11-15/W3-v4-ideate-20261115T1852Z-e9x2d7x7.json",
+          "blob_sha": "0cc200f2b550568d45cf25b05fcf7c323dc1d8ac",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "ideating",
+        "revision": 28,
+        "recorded_at": "2026-11-15T18:50:10.587842Z",
+        "payload_hash": "3d3870e9a90c9830f22d4af079781ca254c1f44558f40d92870902449d9bd8f1",
+        "previous_hash": "9a95e2469fb01f9c953f6f068a00e151b1e5e9147d1fb144680c9731b708a474",
+        "hash": "86fe6ef848679c8efca696c2f4614095bcca2fcdc6b2b79e3dfa33f370290125"
       }
     ],
     "receipts": {
@@ -2152,6 +2221,28 @@
           },
           "recovered": false
         }
+      },
+      "W3-v4-ideate-20261115T1852Z-e9x2d7x7": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W3-v4-ideate-20261115T1852Z-e9x2d7x7",
+        "fingerprint": "404bc3b314b255a86143c6703e6d8f9713401ea09e20d8113e03351beb733f5c",
+        "status": "accepted",
+        "type": "ideate",
+        "worker_id": "W3",
+        "revision": 28,
+        "recorded_at": "2026-11-15T18:50:10.587842Z",
+        "response": {
+          "task_id": "ideate:W3-v4-ideate-20261115T1852Z-e9x2d7x7",
+          "owner": {
+            "worker_id": "W3",
+            "run_id": "W3-v4-ideate-20261115T1852Z-e9x2d7x7-run",
+            "token": "ada541b5fba9af927f47b6deb9b0ae5a93d23373",
+            "generation": 1,
+            "claimed_at": "2026-11-15T18:50:10.587842Z",
+            "heartbeat_at": "2026-11-15T18:50:10.587842Z",
+            "lease_expires_at": "2026-11-15T20:20:10.587842Z"
+          }
+        }
       }
     },
     "outbox": [
@@ -2348,5 +2439,9 @@
       }
     },
     "attempt_mode": "v4"
+  },
+  "approval_gate": {
+    "status": "ideating",
+    "task_id": "ideate:W3-v4-ideate-20261115T1852Z-e9x2d7x7"
   }
 }

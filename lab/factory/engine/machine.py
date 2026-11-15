@@ -308,6 +308,11 @@ def apply(old,c,p,f):
             if not any(a['worker_id']==former for a in active_attempts(t)) and s['workers'][former].get('current_task')==t['id']:
                 s['workers'][former]['current_task']=None
         t['generation']=record['generation'];t['attempt']=len(t['attempts_v4'])
+        t['owner']={
+            'worker_id':p.worker,'run_id':record['run_id'],'token':record['token'],
+            'generation':record['generation'],'claimed_at':record['started_at'],
+            'heartbeat_at':record['heartbeat_at'],
+            'lease_expires_at':iso(now+timedelta(minutes=budget['lease_minutes']))}
         s['workers'][p.worker]['current_task']=t['id']
         response={'task_id':t['id'],'attempt_id':record['id'],
                   'owner':{'worker_id':p.worker,'run_id':c['run_id'],'token':f.lease_token,
@@ -323,6 +328,14 @@ def apply(old,c,p,f):
         require(former is not None,'Attempt is not active')
         result=checked_attempt(fence_attempt,t,attempt_id=fid,now=f.now)
         w=former['worker_id']
+        if t.get('owner',{}).get('worker_id')==w:
+            remaining=active_attempts(t)
+            t['owner']=None if not remaining else {
+                'worker_id':remaining[-1]['worker_id'],'run_id':remaining[-1]['run_id'],
+                'token':remaining[-1]['token'],'generation':remaining[-1]['generation'],
+                'claimed_at':remaining[-1]['started_at'],
+                'heartbeat_at':remaining[-1]['heartbeat_at'],
+                'lease_expires_at':iso(now+timedelta(minutes=f.control['budgets']['lease_minutes']))}
         if not any(a['worker_id']==w for a in active_attempts(t)) and s['workers'][w].get('current_task')==t['id']:
             s['workers'][w]['current_task']=None
         if t.get('decomposition_requested'):
@@ -448,6 +461,8 @@ def apply(old,c,p,f):
             if typ=='recover_complete':
                 pass  # Verified original result was admitted above.
             elif typ=='fail':
+                require(a.get('scientific_verdict') in {'not-applicable','unreviewed','incomplete'},
+                        'Scientific negative/falsified result must complete, not retry execution')
                 out=checked_attempt(interrupt_attempt,t,attempt_id=record['id'],
                         token=record['token'],now=f.now,evidence_ref=a['ref'])
                 out['failure_kind']='execution'

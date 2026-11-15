@@ -131,7 +131,7 @@ def verified_checkpoint(api, ref, task, attempt):
     for item in evidence:
         require(isinstance(item,dict) and SHA.fullmatch(item.get('commit','')) and
                 isinstance(item.get('path'),str) and item['path'] and
-                '..' not in Path(item['path']).parts and '\\\\' not in item['path'],
+                '..' not in Path(item['path']).parts and '\\' not in item['path'],
                 'Malformed pinned checkpoint evidence')
         content,_=api.read(item['commit'],item['path'])
         require(content is not None,'Pinned checkpoint evidence does not exist')

@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 11,
-  "updated_at": "2026-11-15T04:12:23.299049Z",
+  "revision": 12,
+  "updated_at": "2026-11-15T05:06:38.101368Z",
   "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
@@ -9,7 +9,7 @@
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": "F001-P1"
+      "current_task": null
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -251,7 +251,7 @@
     {
       "id": "F001-P1",
       "kind": "publish",
-      "status": "running",
+      "status": "completed",
       "question_id": "ym-replica-exchange",
       "priority": 70,
       "origin": "continuation",
@@ -272,16 +272,10 @@
       ],
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W1",
-        "run_id": "frontdesk-migration-live-smoke-W1-not-scheduled",
-        "token": "d6fbdc03dc24f69a70355a8be737263952c8dd14",
-        "generation": 1,
-        "claimed_at": "2026-11-15T04:12:23.299049Z",
-        "heartbeat_at": "2026-11-15T04:12:23.299049Z",
-        "lease_expires_at": "2026-11-15T05:42:23.299049Z"
-      },
-      "authored_by": [],
+      "owner": null,
+      "authored_by": [
+        "W1"
+      ],
       "task": "Sync compatibility pointers from verified authoritative POOL state: research/project-coordination:lab/factory/STATE.json and lab/projects/COORDINATION.json; research/factory-work:lab/projects/ym-replica-exchange/LATEST.json; preserve reviewed F001-U1, next ready F001-U2, status not physical proof. Do not update any scientific evidence, change queue assignments or restart retired tasks.",
       "success": "Pointers accurately reflect F001-S1 verified artifact and F001-U2 ready; exact Git blob readback with status and source links.",
       "stop": "If another publisher holds resource, blocked permissions or newer evidence supersedes state, preserve current pointers and report drift; no stale overwrite.",
@@ -290,7 +284,28 @@
         "path": "lab/factory/decisions/F001-S1/2026-11-15T0302Z-W1/RESULT.json",
         "commit": "eaab4971b59888766ea99415000ccda227522b73"
       },
-      "result": null
+      "result": {
+        "branch": "research/project-coordination",
+        "commit": "d19cf8118c8cb6906075c68f9239fdd027e5fdfe",
+        "report_path": "lab/factory/decisions/F001-P1/2026-11-15T0510Z-frontdesk/REPORT.md",
+        "result_path": "lab/factory/decisions/F001-P1/2026-11-15T0510Z-frontdesk/RESULT.json",
+        "evidence_class": "operational",
+        "scientific_verdict": "not-applicable",
+        "no_continuation": false,
+        "review_status": "not-applicable"
+      },
+      "attempt_history": [
+        {
+          "worker_id": "W1",
+          "run_id": "frontdesk-migration-live-smoke-W1-not-scheduled",
+          "token": "d6fbdc03dc24f69a70355a8be737263952c8dd14",
+          "generation": 1,
+          "claimed_at": "2026-11-15T04:12:23.299049Z",
+          "heartbeat_at": "2026-11-15T04:12:23.299049Z",
+          "lease_expires_at": "2026-11-15T05:42:23.299049Z"
+        }
+      ],
+      "completed_at": "2026-11-15T05:06:38.101368Z"
     },
     {
       "id": "F001-U2-R-0b122363",
@@ -554,6 +569,72 @@
         "payload_hash": "8d12a0d184c6ec04340c405e58bfb3bf0db453ff3c9781620aa4aed9608d0647",
         "previous_hash": "68188c9a61d9e363ef430e86f37c274ed0c5af71fe430c6b1372811f04d36a97",
         "hash": "6a83ae682e754d1af54d2f7e33f36f2f9209e9b982577c26a991bbadebd5e5f1"
+      },
+      {
+        "id": "W1-frontdesk-migration-complete-F001-P1-v1",
+        "type": "complete",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "5fc23712ca3e007842f4a0bfa7c3cc5e7276da08:lab/factory/commands/2026-11-15/W1-frontdesk-migration-complete-F001-P1-v1.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-frontdesk-migration-complete-F001-P1-v1",
+          "type": "complete",
+          "expected_revision": 11,
+          "task_id": "F001-P1",
+          "lease_token": "d6fbdc03dc24f69a70355a8be737263952c8dd14",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/project-coordination",
+              "commit": "d19cf8118c8cb6906075c68f9239fdd027e5fdfe",
+              "report_path": "lab/factory/decisions/F001-P1/2026-11-15T0510Z-frontdesk/REPORT.md",
+              "result_path": "lab/factory/decisions/F001-P1/2026-11-15T0510Z-frontdesk/RESULT.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-15T05:06:38.101368Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/project-coordination",
+              "commit": "d19cf8118c8cb6906075c68f9239fdd027e5fdfe",
+              "report_path": "lab/factory/decisions/F001-P1/2026-11-15T0510Z-frontdesk/REPORT.md",
+              "result_path": "lab/factory/decisions/F001-P1/2026-11-15T0510Z-frontdesk/RESULT.json"
+            },
+            "evidence_class": "operational",
+            "scientific_verdict": "not-applicable",
+            "narrative_verdict": "not-applicable",
+            "target_commit": null,
+            "no_continuation": false
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "81ca168a1a7116f1e556ca7782aeb823d1bb47a9",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "5fc23712ca3e007842f4a0bfa7c3cc5e7276da08",
+            "path": "lab/factory/commands/2026-11-15/W1-frontdesk-migration-complete-F001-P1-v1.json",
+            "blob_sha": "ca9fba603e245a3217019d180cfe20f8a646b8f5",
+            "github_actor": "mbilokonsky"
+          }
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "5fc23712ca3e007842f4a0bfa7c3cc5e7276da08",
+          "path": "lab/factory/commands/2026-11-15/W1-frontdesk-migration-complete-F001-P1-v1.json",
+          "blob_sha": "ca9fba603e245a3217019d180cfe20f8a646b8f5",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 12,
+        "recorded_at": "2026-11-15T05:06:38.101368Z",
+        "payload_hash": "21d228d0857be36f5459cd2a8896045d0477caf0fe1535f766834ee7c51806ea",
+        "previous_hash": "6a83ae682e754d1af54d2f7e33f36f2f9209e9b982577c26a991bbadebd5e5f1",
+        "hash": "0a3c08a2a54dba22901432f8cf58fd6acf2df5f652f5dc6e2f0204287da15e56"
       }
     ],
     "receipts": {
@@ -591,6 +672,29 @@
             "claimed_at": "2026-11-15T04:12:23.299049Z",
             "heartbeat_at": "2026-11-15T04:12:23.299049Z",
             "lease_expires_at": "2026-11-15T05:42:23.299049Z"
+          }
+        }
+      },
+      "W1-frontdesk-migration-complete-F001-P1-v1": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-frontdesk-migration-complete-F001-P1-v1",
+        "fingerprint": "17825ba6271b2885999581aece0529a03a4b267ba7ac153ea32608cef519a51f",
+        "status": "accepted",
+        "type": "complete",
+        "worker_id": "W1",
+        "revision": 12,
+        "recorded_at": "2026-11-15T05:06:38.101368Z",
+        "response": {
+          "status": "completed",
+          "artifact": {
+            "branch": "research/project-coordination",
+            "commit": "d19cf8118c8cb6906075c68f9239fdd027e5fdfe",
+            "report_path": "lab/factory/decisions/F001-P1/2026-11-15T0510Z-frontdesk/REPORT.md",
+            "result_path": "lab/factory/decisions/F001-P1/2026-11-15T0510Z-frontdesk/RESULT.json",
+            "evidence_class": "operational",
+            "scientific_verdict": "not-applicable",
+            "no_continuation": false,
+            "review_status": "not-applicable"
           }
         }
       }

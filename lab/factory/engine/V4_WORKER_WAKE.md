@@ -1,0 +1,55 @@
+# Dual-mode wake policy for hourly W1/W2/W3 (staging text, not installed)
+
+This file is a proposed worker prompt supplement for **after v4 code has been
+merged**. The live worker automations are unchanged. Do not blindly enable
+v4 behavior before the canonical `POOL._engine.attempt_mode == "v4"`.
+
+1. FIRST read main CONTROL, ADMISSION, engine/PROTOCOL, current POOL and the
+   current command lane's accepted receipts. If CONTROL disabled, read-only.
+   If the pool's attempt_mode is absent/not v4, use the existing v3 workflow.
+2. Never edit POOL directly. Every transition is a fresh unique
+   `lab-command-v1` on the stable command lane, current expected_revision,
+   accepted gateway receipt checked before work. A pending command is not
+   a claim. Recover a lost receipt by re-reading/replaying the identical ID.
+3. For v4, inspect all attempts and available immutable checkpoints/results.
+   **Prefer adopting a host-verifiable completed orphan** before duplicating
+   its computation. For source checkpoint orphan, use `adopt_checkpoint`
+   only after your replacement attempt is admitted; preserve original authors.
+4. If a worker's previous attempt is still running but has no gateway-accepted
+   progress for 180 minutes, submit `fence_stalled` as an operational
+   observation (no assertion that its scheduler run died). Wait for accepted
+   receipt. This may reclaim even your own stale worker slot.
+5. If a task has no verified progress for >=180 minutes and an eligible slot
+   and budget remain, submit `speculate` on the **same task**. The first
+   valid admitted completion wins. Do not speculate publisher, planner,
+   ideator, reconciler or mutable side-effect tasks.
+6. After claim/speculate, keep the exact assigned task_id, attempt_id,
+   worker_id, run_id, token and generation. Commit unique append-only
+   checkpoint JSON under the assigned run's checkpoints/ namespace at
+   substantive milestones. Follow `SPECULATIVE_V4.md` schema; verify each
+   gateway checkpoint receipt. Heartbeats never substitute for milestones.
+7. Before completion, verify original question, stop/falsifier, and claim
+   scope. The result must include task_id, question_id, attempt_id,
+   evidence_class, scientific_verdict, and review target_commit where needed.
+   Commit REPORT/RESULT and typed BUNDLE if science, read back exact commit,
+   submit `complete`, and only claim success after accepted receipt.
+8. If fenced or superseded, do not submit `complete` or create new tasks.
+   A late fully verifiable finding may use `late_evidence` (noncanonical).
+   Report conflicting scientific conclusions for independent audit.
+9. Preserve stable reviewer separation including all checkpoint contributors.
+   Review is not independent if its worker authored the source result or any
+   adopted component of the evidence under review.
+10. If `decomposition_requested` is set, don't keep reissuing speculation.
+    Emit an operational blocker for a bounded decomposition assessment.
+    Do not repackage the same scientifically failed hypothesis as new work.
+11. Before ideation check **pool-wide** pending reviews, running/silent
+    attempts, orphan artifacts, late evidence and outstanding recovery.
+    Any unresolved liveness means operational blockage, not exhaustion.
+12. Do not change schedules, enable workers, approve an ideation slate,
+    publish externally, execute costly Actions, or write any other repo.
+
+Daily HEALTH reads all attempts, emitted `ReviewLateEvidence` and
+`DecompositionNeeded` intents, and accepted receipts; it can issue admitted
+`fence_stalled` and `recover_complete` while in running mode. Health
+does not fabricate scheduler terminal facts and does not resume an approval
+hold. Routine steady-state reports remain compact.

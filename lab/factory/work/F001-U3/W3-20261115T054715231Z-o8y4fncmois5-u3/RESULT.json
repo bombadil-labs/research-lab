@@ -1,0 +1,85 @@
+{
+  "schema": "research-factory-work-result-v2",
+  "task_id": "F001-U3",
+  "assignment_id": "F001-U3",
+  "run_id": "W3-20261115T054715231Z-o8y4fncmois5-u3",
+  "worker_id": "W3",
+  "task_kind": "discovery",
+  "question_id": "ym-replica-exchange",
+  "origin": "continuation",
+  "approval_required": false,
+  "parent_task_ids": [
+    "F001-U2-R-0b122363",
+    "F001-S2"
+  ],
+  "parent_result_commits": [
+    "c138777918f29aaef8874ec2da1dfcb8e1c20c66",
+    "c7a5b1caae959ebcb1acca22f22ac0a12cf12dcf"
+  ],
+  "original_words": "Follow the disagreement, not both entire worlds.",
+  "status": "complete_unreviewed",
+  "scientific_verdict": "correct-with-scope for finite endpoint construction; no new scientific leverage",
+  "narrative_verdict": "faithful feasibility translation; original physical response question remains open",
+  "evidence_class": "source-reading + written unformalized algebra + executed n=4 finite full-positive-face tests + conditional Haar Monte Carlo + targeted literature synthesis",
+  "evidence_levels": [
+    "written-argument",
+    "exact-finite-test",
+    "numeric-diagnostic",
+    "literature-synthesis"
+  ],
+  "decision_leverage": "none",
+  "novelty": "overlap/uncertain",
+  "new_lean_compilation": false,
+  "physical_rate": false,
+  "mass_gap": false,
+  "source_pin": "yang-mills-group/OpenAI-YM-20261028@3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+  "frozen_packet_commit": "c7a5b1caae959ebcb1acca22f22ac0a12cf12dcf",
+  "setup": {
+    "dimension": 4,
+    "side": 4,
+    "vertices": 256,
+    "links": 1024,
+    "positive_faces": 1536,
+    "changed_stored_link": "((0,0,0,0),1)",
+    "halo_faces_per_copy": 6,
+    "crossed_other_faces_per_copy": 5,
+    "rooted_holonomy": "H=W*inverse(L) with closing stored positive link L",
+    "full_read_sets_disjoint": true
+  },
+  "exact_written_claims": [
+    "Single relative root r gives an involutive, product-Haar preserving rooted-holonomy pair swap; r transforms as g0*r*h0^-1 under independent gauge roots.",
+    "Pair B price contribution cancels on swap; full source Wilson defect equals the five neighboring positive faces of each copy.",
+    "At fixed r, symmetric Barker p=1/(1+exp(beta*deltaE)) balances the positive bare Wilson pair law.",
+    "For the explicitly chosen nearflat signal family, Q is asymptotic to 0.0294735675/beta^2 while acceptance stays O(1) numerically over the sampled beta range."
+  ],
+  "executed_controls": {
+    "command": "python3 diagnostic.py > diagnostics.json",
+    "seed": 20261115,
+    "independent_check_categories": 8,
+    "trials_per_category": 24,
+    "all_passed": true,
+    "max_full_energy_residual": 2.2870594307278225e-14,
+    "max_gauge_covariance_error": 9.992007221626409e-16,
+    "max_barker_log_balance_error": 1.1368683772161603e-13,
+    "haar_draws_nearflat": 8400,
+    "haar_draws_generic": 6000
+  },
+  "key_numeric_findings": {
+    "flat_pair_acceptance_beta40": 0.5,
+    "nonzero_isolated_Q": 0.006261674578429373,
+    "nonzero_isolated_defect": 0,
+    "nearflat_acceptance_beta1": 0.5280756004564082,
+    "nearflat_acceptance_beta256": 0.53195334259878,
+    "nearflat_Q_beta256": 4.4959385178713415e-7,
+    "generic_acceptance_beta16": 0.30740182615015027
+  },
+  "limitations": [
+    "Haar-frame-only Monte Carlo conditioned on handcrafted configurations; not Wilson equilibrium or any selected RG history",
+    "No spatial correlation bound, physical units, continuum, OS or spectral control",
+    "Elementary spanning-tree and Barker construction overlaps prior art",
+    "No independent stable-worker review yet",
+    "Numerical stability depends on finite floating-point precision"
+  ],
+  "stop_reason": "No source-specific nonzero-contrast dynamical leverage beyond one-link/tree algebra; acceptance remains positive for constructed nearflat pairs but raw contrast vanishes beta^-2. Do not enqueue F001-U4.",
+  "next_gate": "Different stable worker exact-commit scientific and narrative-fidelity review, followed by synthesis/pause decision; no autonomous new YM unit."
+}

@@ -411,7 +411,8 @@ def apply(old,c,p,f):
                 record=next((x for x in t.get('attempts_v4',[])
                              if x['id']==source_id),None)
                 require(record is not None,'Unknown original attempt')
-                require(a.get('attempt_id')==source_id,
+                require(a.get('attempt_id')==source_id or
+                        (record.get('migrated_from_v3') and a.get('attempt_id') is None),
                         'Recovery artifact belongs to another attempt')
                 winner=checked_attempt(recover_attempt,t,attempt_id=source_id,
                        now=f.now,recovered_by=p.worker,

@@ -1,0 +1,138 @@
+{
+  "schema": "research-factory-synthesis-v1",
+  "task_id": "F001-S1",
+  "kind": "synthesis",
+  "question_id": "ym-replica-exchange",
+  "worker_id": "W1",
+  "started_at": "2026-11-15T03:02:05.643Z",
+  "status": "complete",
+  "origin": "continuation",
+  "consumed_result": {
+    "task_id": "F001-U1",
+    "commit": "6dc8f358a967c38c72f9152e07b3a0ae94a35d09",
+    "scientific_verdict": "narrow"
+  },
+  "consumed_review": {
+    "task_id": "F001-R1",
+    "commit": "59053b4f032b416dc1fd5808f0962ea77d126c8b",
+    "target_commit": "6dc8f358a967c38c72f9152e07b3a0ae94a35d09",
+    "scientific_verdict": "narrow",
+    "narrative_verdict": "faithful"
+  },
+  "decision": "Retire only free/weight-preserving raw-coordinate partial swap. Queue exactly one distinct weighted gauge-randomized Barker proposal feasibility unit; leave gauge-aligned boundary conditional gluing parked and the separate boundary-continuation seed fallow.",
+  "selected_continuation": {
+    "id": "F001-U2",
+    "kind": "research",
+    "question_id": "ym-replica-exchange",
+    "origin": "continuation",
+    "parent_task_ids": [
+      "F001-U1",
+      "F001-R1",
+      "F001-S1"
+    ],
+    "parent_result_commits": [
+      "6dc8f358a967c38c72f9152e07b3a0ae94a35d09",
+      "59053b4f032b416dc1fd5808f0962ea77d126c8b"
+    ],
+    "reason": "A weighted Barker-balanced exchange remains mathematically valid despite the failed free raw swap; gauge randomization is a different source-specific proposal. Test reversibility and acceptance at high beta before considering full selected laws.",
+    "packet_path": "lab/factory/decisions/F001-S1/2026-11-15T0302Z-W1/PACKET-F001-U2.md",
+    "first_falsifier": "Gauge equivariance/detailed balance of averaged kernel fails, or pure-gauge high-beta acceptance collapses, ruling out uniform unaligned accepted swapping.",
+    "stop": "Do not elevate known Barker identities, toy controls or bare Wilson acceptance into physical correlation decay; one unit then independent review."
+  },
+  "alternatives": [
+    {
+      "id": "candidate-relative-boundary-frames",
+      "status": "not_activated",
+      "rationale": "Gauge-aligned conditional block/edge-mode gluing could distinguish relational differences from gauge-coordinate mismatches; existing boundary-mode literature and unknown source normalization/footprint make it premature."
+    }
+  ],
+  "written_algebra": {
+    "label": "standard Barker detailed-balance identity, source-adjacent; NOT a new YM result",
+    "statement": "For positive rho and m-preserving involution T with antisymmetric Q, E_rho[Q]=E_rho[Q (1-r)/(1+r)] where r=rho(Tx)/rho(x). For two-copy contrast, Cov=1/2 times that expectation.",
+    "bare_wilson_specialization": "r=exp(-beta deltaE), bounded factor=tanh(beta deltaE/2)",
+    "limitations": "Bounded by one, not decaying with physical separation; no full selected law or spectral implications."
+  },
+  "tests": [
+    {
+      "type": "synthetic exact rational",
+      "command": "python3 /mnt/data/ym_f001_synthesis/check_balanced_switch.py",
+      "result": "PASS; expectation=bounded/unbounded=1/13; Barker detailed balance checked",
+      "script_sha256": "29128322b67feb93bfe986dd833be85bebd622e1520e54d79c6bf611354ae47e",
+      "scope": "Finite 4-state algebra only; not SU(2), no new physics"
+    }
+  ],
+  "source_checks": [
+    {
+      "repo": "yang-mills-group/OpenAI-YM-20261028",
+      "commit": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+      "path": "YM/Wilson/Law.lean",
+      "blob_sha": "89ac2a90f9b29bb36145a84001277dd579af7993"
+    },
+    {
+      "repo": "yang-mills-group/OpenAI-YM-20261028",
+      "commit": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+      "path": "YM/RG/History.lean",
+      "blob_sha": "33365810cb4e12dac569e2e3b8d5436268614c0f"
+    },
+    {
+      "repo": "yang-mills-group/OpenAI-YM-20261028",
+      "commit": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+      "path": "YM/RG/Block.lean",
+      "blob_sha": "b5b53828c5fb3fe94e1a69a4b0a24625371290ad"
+    },
+    {
+      "repo": "yang-mills-group/OpenAI-YM-20261028",
+      "commit": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+      "path": "YM/RG/Activities.lean",
+      "blob_sha": "68d9b34b5ad48022c1717158da1978f67fffb7c8"
+    },
+    {
+      "repo": "yang-mills-group/OpenAI-YM-20261028",
+      "commit": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+      "path": "YM/RG/PathActions.lean",
+      "blob_sha": "da99ef6eb9a0467e319ea476f6893d64c7b140de"
+    },
+    {
+      "repo": "yang-mills-group/OpenAI-YM-20261028",
+      "commit": "3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+      "path": "YM/Next/WARD_BIN/Gas.lean",
+      "blob_sha": "5664b687f1743ed11fd2ed51a21011aa4fa550b2"
+    }
+  ],
+  "targeted_prior_art": [
+    {
+      "title": "Current expansion and couplings for Ising lattice gauge theory",
+      "uri": "https://arxiv.org/abs/2502.19942",
+      "scope": "Z2, not SU2 selected"
+    },
+    {
+      "title": "A General Coupling for Ising Models and Beyond",
+      "uri": "https://arxiv.org/abs/2506.10765",
+      "scope": "Potts lattice gauge coupling, not selected continuous SU2"
+    },
+    {
+      "title": "Local subsystems in gauge theory and gravity",
+      "uri": "https://arxiv.org/abs/1601.04744",
+      "scope": "Known gauge-boundary degrees, not new here"
+    },
+    {
+      "title": "Peskun Barker acceptance comparison",
+      "uri": "https://doi.org/10.1093/biomet/60.3.607",
+      "scope": "Known balanced Markov acceptance rule"
+    }
+  ],
+  "evidence_class": "source-aligned synthesis and known algebra; synthetic rational control; no new source proof",
+  "novelty": "No new theorem/paper novelty established; related constructions exist",
+  "scientific_status": "No selected H.Selected construction, full selected-law normalized response, uniform physical-distance exponential decay, new Lean compile or mass gap.",
+  "pr_ready": false,
+  "awaiting_user_approval": false,
+  "new_agenda_created": false,
+  "ideation_gate_triggered": false,
+  "report_path": "lab/factory/decisions/F001-S1/2026-11-15T0302Z-W1/REPORT.md",
+  "packet_path": "lab/factory/decisions/F001-S1/2026-11-15T0302Z-W1/PACKET-F001-U2.md",
+  "checks": [
+    "check_balanced_switch.py",
+    "CHECKS.txt"
+  ],
+  "narrative_fidelity": "Original IP-09 question preserved; new bounded mathematical proposal explicitly acknowledges gauge-coordinate and long-support translation losses."
+}

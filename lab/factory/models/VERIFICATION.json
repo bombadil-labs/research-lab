@@ -1,0 +1,63 @@
+{
+  "schema": "research-control-reference-verification-v1",
+  "recorded_at": "2026-11-15T03:31:26Z",
+  "scope": "Executable local CONTROL reference and architecture; not a live migration",
+  "artifact_ref": "4be8ae75666a494fc3a67a8e039402969b25f80f",
+  "files": {
+    "control_state.py": {
+      "sha256": "84d822a8a7dad8a5f2c30017ebc4ac6216bf93d5944155668743db1dc355570b",
+      "git_blob": "e5f2b0a51965f0329b0ef03f99c49909bd2e7c6a",
+      "remote_blob_matches_tested_local_bytes": true
+    },
+    "test_control_state.py": {
+      "sha256": "92bae5e0cf9af97682a546cf488ef288857e59975063c5ac8424f04bb20638e6",
+      "git_blob": "e9b2082d93694ade13c9ca644da176581f162d0c",
+      "remote_blob_matches_tested_local_bytes": true
+    }
+  },
+  "execution": {
+    "runtime": "CPython 3.13.5",
+    "local_working_directory": "/mnt/data/research_architecture_v1",
+    "command": "python -m unittest -v test_control_state.py",
+    "exit_code": 0,
+    "result": "Ran 25 tests; OK",
+    "repo_replay": "cd lab/factory/models && python3 -m unittest -v test_control_state.py",
+    "checked": [
+      "Pool-wide exhaustion rather than caller-local idleness",
+      "Existing review/synthesis/intake/operations prevent premature ideation",
+      "Verified exclusive ideation lease required",
+      "Original state not mutated by the pure reducer",
+      "Stale revision rejected",
+      "Identical event retry is idempotent; changed payload or actor rejected",
+      "Proposal requires exact immutable artifact readback",
+      "Authorized within-scope continuation aborts ideation without another user approval",
+      "Approval hold blocks scientific dispatch",
+      "Health observations do not resume research",
+      "Worker payload cannot impersonate an authenticated front-desk decision",
+      "User approval binds exact proposal commit and selected option IDs",
+      "Resume only gate-suspended workers, not all registered jobs",
+      "Generic pause/resume preserves an underlying approval hold",
+      "New user request does not approve an unrelated pending slate",
+      "Unknown event rejected",
+      "Journal and effect intents recorded without claiming actual delivery",
+      "Deterministic replay of the same events, authenticated principals and verified fact inputs"
+    ]
+  },
+  "limitations": [
+    "Not connected to live POOL, workers or schedules",
+    "Not a mandatory authenticated admission service",
+    "Task/lease/resource/dependency checks still require composition with pool_rules.py and trusted adapter",
+    "No distributed concurrency/crash/side-effect delivery tests or exhaustive model checking",
+    "Reducer journals are not a complete durable standalone replay service; test reuses trusted fact inputs",
+    "No graph backend installed, no Loam adapter replay, no research records ingested into a live graph",
+    "Knowledge example is an attributed extraction, not new scientific verification"
+  ],
+  "unchanged": ["Live queue contents", "Worker prompts", "Automation schedules", "Approval authority", "Scientific claims"],
+  "sources": {
+    "loam_readme_blob": "e34113af3e936746df5712ff870a8a819c53c936",
+    "prior_pool_rules_blob": "76648c8d90e7fb7314e86f29de58568e59333dde",
+    "prior_control_blob": "39cdd2eb26a5be3e862bc404845e9d102751b0bc",
+    "prior_ideation_gate_blob": "e2fe208671ee8b386ca181f06fe27350bb3a22ec",
+    "pinned_review_commit": "59053b4f032b416dc1fd5808f0962ea77d126c8b"
+  }
+}

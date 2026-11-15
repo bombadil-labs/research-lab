@@ -1,67 +1,36 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 1,
-  "updated_at": "2026-11-14T22:50:00Z",
-  "status": "ready",
-  "authority": "Director sole writer; consult main CONTROL and INBOX before decisions",
-  "summary": "Research workshop initialized. One narrative-led Yang-Mills replica-exchange feasibility packet is ready; no result yet. P1 remains paused and P2 retired.",
-  "active_assignment": {
-    "assignment_id": "F001-U1",
-    "question_id": "ym-replica-exchange",
-    "budget_family": "ym-connected-replica-method",
-    "unit_number": 1,
-    "status": "ready",
-    "kind": "source-and-prior-art-feasibility",
-    "packet": {
-      "ref": "b2a57d5064f1130ffc9c134f67af20cb0979a695",
-      "path": "lab/factory/questions/ym-replica-exchange.md"
-    },
-    "task": "Audit a partial two-copy exchange for actual finite SU2 source density: exact contrast signs, normalized pair-weight defect, full boundary reads, common versus independent gauge actions, and one exact falsifier. Do not assume a switching lemma or physical decay.",
-    "success": "Source-specific exchange-defect/support result revealing a distinct connected mechanism, or an exact source-matched obstruction; not merely the standard replica covariance identity.",
-    "stop": "Duplicate prior art, invalid sign/weight/gauge claim, or target mixing merely renamed. No unbounded follow-up.",
-    "assigned_branch": "research/factory-work",
-    "review_required_before_same_question_continues": true
-  },
+  "revision": 2,
+  "updated_at": "2026-11-15T02:37:00Z",
+  "status": "decision_ready",
+  "authority": "v2 compatibility/portfolio projection only. Authoritative task claims live in research/project-coordination:lab/factory/POOL.json. Only a claimed publication/synthesis/reconcile task may update this projection.",
+  "pool_ref": "research/project-coordination:lab/factory/POOL.json",
+  "summary": "F001-U1 finished and its exact artifact was independently reviewed narrow/faithful. The stale ready assignment is cleared. Hourly pool next consumes the result and decides a distinct follow-up, not another raw-swap test.",
+  "active_assignment": null,
   "questions": [
-    {
-      "id": "ym-replica-exchange",
-      "budget_family": "ym-connected-replica-method",
-      "domain": "Yang-Mills",
-      "status": "ready",
-      "priority": "primary",
-      "max_units": 3,
-      "units_consumed": 0,
-      "consecutive_no_leverage": 0,
-      "pump_ids": ["IP-09", "IP-04", "IP-06", "IP-10"]
-    },
-    {
-      "id": "boundary-continuation",
-      "domain": "relational summaries / gluing",
-      "status": "fallow",
-      "priority": "fallow",
-      "max_units": 0,
-      "units_consumed": 0,
-      "pump_ids": ["IP-01", "IP-04"]
-    }
+    {"id":"ym-replica-exchange","budget_family":"ym-connected-replica-method","domain":"Yang-Mills","status":"decision_ready","priority":"primary","round":1,"max_units":6,"units_consumed":1,"consecutive_no_leverage":0,"pump_ids":["IP-09","IP-04","IP-06","IP-10"]},
+    {"id":"boundary-continuation","domain":"relational summaries / gluing","status":"fallow","priority":"fallow","max_units":0,"units_consumed":0,"pump_ids":["IP-01","IP-04"]}
   ],
   "dashboard_projects": [
     {
-      "id": "ym-replica-exchange",
-      "code": "F001",
-      "title": "Follow the disagreement",
-      "kind": "Narrative-led YM research",
-      "priority": 1,
-      "status": "ready",
-      "branch": "research/factory-work",
-      "brief": "lab/factory/questions/ym-replica-exchange.md",
-      "question": "Can a local exchange of two copies of the actual law isolate the physical contrast instead of estimating every field component?",
-      "gate": "An exact source-matched exchange defect with honest support and gauge handling, followed only if justified by a new dynamical estimate."
+      "id":"ym-replica-exchange",
+      "code":"F001",
+      "title":"Follow the disagreement",
+      "kind":"Narrative-led YM research",
+      "priority":1,
+      "status":"reviewed",
+      "branch":"research/factory-work",
+      "brief":"lab/factory/questions/ym-replica-exchange.md",
+      "question":"Can a weighted or gauge-compatible exchange of two copies isolate a connected physical contrast? The naive free raw swap failed.",
+      "gate":"Consume the narrow/faithful review and select a materially different source-quantitative continuation, or pause. No physical rate established."
     }
   ],
-  "processed_intake_ids": ["ym-replica-exchange", "boundary-continuation"],
-  "assignment_history": [],
-  "last_review_consumed": null,
-  "weekly_review_due_at": "2026-11-21T22:50:00Z",
-  "notification_policy": "Meaningful reviewed results, decisions needed, and weekly synthesis; no idle filler",
-  "scientific_status": "No new physical rate, new Lean proof, or mass gap; setup is not research evidence."
+  "processed_intake_ids":["ym-replica-exchange","boundary-continuation"],
+  "assignment_history":[
+    {"id":"F001-U1","status":"complete","commit":"6dc8f358a967c38c72f9152e07b3a0ae94a35d09","review_commit":"59053b4f032b416dc1fd5808f0962ea77d126c8b","scientific_verdict":"narrow","narrative_verdict":"faithful","consumed_by":"front-desk-pool-migration","next_task":"F001-S1"}
+  ],
+  "last_review_consumed":"59053b4f032b416dc1fd5808f0962ea77d126c8b",
+  "weekly_review_due_at":"2026-11-21T22:50:00Z",
+  "notification_policy":"Meaningful reviewed progress/urgent blockers plus daily health digest; no idle filler",
+  "scientific_status":"Source-aligned exact local swap obstruction, independently assistant-reviewed; no new source Lean, selected-law spatial rate or mass gap."
 }

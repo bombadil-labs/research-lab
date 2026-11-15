@@ -1,0 +1,235 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "ym-replica-exchange",
+  "claims": [
+    {
+      "id": "F001-U3:root-involution:v1",
+      "statement": "The proposed one-relative-Haar-root swap of the B plaquette holonomies is product-reference-Haar preserving and involutive at fixed relative frame; under independent site gauges it is equivariant after transforming the relative root, yielding equivariance in distribution.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "model": "finite positive bare SU(2) Wilson endpoint",
+        "dimension": 4,
+        "side": 4,
+        "claim_type": "algebraic map feasibility, not physical mixing"
+      },
+      "assumptions": [
+        "Rooted holonomy H=W L^-1 with stored positive closing link L; conditional reference Haar on each L.",
+        "Relative frame r is distributed by one independent normalized SU2 Haar.",
+        "Two-copy swap is composed at fixed r then Barker-reweighted."
+      ],
+      "limitations": [
+        "This is standard tree/Haar algebra; not a new formal compilation.",
+        "Not an estimate under the selected RG law."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "01aba048d5f2a8410b7dc10ccf092f8be0fb9eac",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "5d49ff958a5c0fbb6a59bfac73c6af5fed93542a",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostic.py"
+        }
+      ]
+    },
+    {
+      "id": "F001-U3:full-halo:v1",
+      "statement": "On the n=4 four-dimensional torus, the changed stored closing link belongs to exactly six positive oriented faces per copy, of which B cancels in the pair energy; the remaining defect is charged to five neighboring faces per copy.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "model": "source bare Wilson energy, all 1536 positive faces",
+        "dimension": 4,
+        "side": 4
+      },
+      "assumptions": [
+        "First positive (0,1) B face and closing negative last edge; stored link x,1."
+      ],
+      "limitations": [
+        "Exact face count is finite combinatorics; full SU2 energy matching was floating-point tested.",
+        "No spatial decay or conditional mixing consequence."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7d1314d06ac13b5cb9685711cc9ced4e9e3ca883",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostics.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "01aba048d5f2a8410b7dc10ccf092f8be0fb9eac",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "5d49ff958a5c0fbb6a59bfac73c6af5fed93542a",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostic.py"
+        }
+      ]
+    },
+    {
+      "id": "F001-U3:balance-numeric:v1",
+      "statement": "In 24 finite random controls, source-compatible full-energy versus halo ΔE, two independent gauge transforms, local F sign, exterior G preservation, and Barker log detailed balance all passed numerical tolerance 1e-8, with maximum full-energy residual 2.29e-14.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "model": "n=4 SU2, fixed synthetic fields",
+        "precision": "float64 NumPy",
+        "draws": 24
+      },
+      "assumptions": [
+        "The executed quaternion code reproduces SU2 defining-representation trace price."
+      ],
+      "limitations": [
+        "Finite sample and numerical test; not a Lean proof.",
+        "Not an equilibrium dynamical coupling or human-reviewed evidence."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7d1314d06ac13b5cb9685711cc9ced4e9e3ca883",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostics.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "5d49ff958a5c0fbb6a59bfac73c6af5fed93542a",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostic.py"
+        }
+      ]
+    },
+    {
+      "id": "F001-U3:nearflat-contrast:v1",
+      "statement": "For an explicitly constructed noncommuting O(beta^-1/2) link-rotation family, the nonzero local times distant contrast Q has written asymptotic 0.0294735675 beta^-2, while measured root-frame Barker acceptance remains roughly 0.53 over beta=1,...,256.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "model": "deterministic bare-Wilson input pair; Haar samples only over one relative root",
+        "beta_sampled": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          64,
+          256
+        ],
+        "draws_per_beta": 1200
+      },
+      "assumptions": [
+        "Local B and exterior C trace contrast as specified in diagnostic.py.",
+        "Inputs deliberately tuned as beta changes, not sampled from the Wilson law."
+      ],
+      "limitations": [
+        "The beta^-2 contrast asymptotic follows elementary cosine expansion; sampling uncertainties only govern Haar-frame acceptance.",
+        "Nonvanishing acceptance does not imply a normalized physical connected response.",
+        "No statistical sampling of the selected or Wilson equilibrium law."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7d1314d06ac13b5cb9685711cc9ced4e9e3ca883",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostics.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "01aba048d5f2a8410b7dc10ccf092f8be0fb9eac",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "5d49ff958a5c0fbb6a59bfac73c6af5fed93542a",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostic.py"
+        }
+      ]
+    },
+    {
+      "id": "F001-U3:stop:v1",
+      "statement": "The finite construction avoids the previous U2 artificial flat-pair frame collapse, but demonstrates only standard tree/Barker feasibility and contrived nonzero contrasts, with no source-selected physical mixing or decay leverage. No autonomous U4 is recommended before independent review and synthesis.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "question_id": "ym-replica-exchange",
+        "decision_leverage": "none",
+        "novelty": "overlap/uncertain",
+        "review_status": "unreviewed"
+      },
+      "assumptions": [
+        "The user authorized three investigation units for this F001 seed.",
+        "A scientific continuation requires novelty and a source-specific nontrivial falsifier, not acceptance alone."
+      ],
+      "limitations": [
+        "A stop recommendation is a worker judgment, not a universal no-go result.",
+        "Other properly aligned or source-controlled couplings are not ruled out."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "01aba048d5f2a8410b7dc10ccf092f8be0fb9eac",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7d1314d06ac13b5cb9685711cc9ced4e9e3ca883",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostics.json"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "predicate": "tested_by",
+      "roles": {
+        "algebraic_claim": [
+          "F001-U3:root-involution:v1"
+        ],
+        "numeric_check": [
+          "F001-U3:balance-numeric:v1"
+        ]
+      },
+      "scope": "Finite numerical controls corroborate but do not formally prove the algebra.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7d1314d06ac13b5cb9685711cc9ced4e9e3ca883",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostics.json"
+        }
+      ]
+    },
+    {
+      "predicate": "narrows",
+      "roles": {
+        "negative_decision": [
+          "F001-U3:stop:v1"
+        ],
+        "accepted_nonzero_example": [
+          "F001-U3:nearflat-contrast:v1"
+        ]
+      },
+      "scope": "Acceptance at selected fixed nearflat inputs does not supply source-selected covariance control; Q itself shrinks.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "01aba048d5f2a8410b7dc10ccf092f8be0fb9eac",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/REPORT.md"
+        }
+      ]
+    },
+    {
+      "predicate": "reported_support_within_scope",
+      "roles": {
+        "finite_face_geometry": [
+          "F001-U3:full-halo:v1"
+        ],
+        "balance_control": [
+          "F001-U3:balance-numeric:v1"
+        ]
+      },
+      "scope": "Both hold only at the finite bare Wilson endpoint and should not be promoted to the selected history.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7d1314d06ac13b5cb9685711cc9ced4e9e3ca883",
+          "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostics.json"
+        }
+      ]
+    }
+  ]
+}

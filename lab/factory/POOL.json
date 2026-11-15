@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 9,
-  "updated_at": "2026-11-15T03:59:23.793Z",
-  "last_writer": "W3-review-completion",
+  "revision": 10,
+  "updated_at": "2026-11-15T04:11:19.757010Z",
+  "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -456,11 +456,219 @@
       "blob": "91f6ea1db932ce1a4daac8d1fcd791855dbcbcdc",
       "imported_at": "2026-11-15T04:10:47.968062Z"
     },
-    "journal": [],
-    "receipts": {},
+    "journal": [
+      {
+        "id": "W1-admission-smoke-inspect-v1",
+        "type": "inspect",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "97ed177c3b717faa90cbb807c76362539c44ce11:lab/factory/commands/2026-11-15/W1-admission-smoke-inspect-v1.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-admission-smoke-inspect-v1",
+          "type": "inspect",
+          "expected_revision": 9,
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-15T04:11:19.757010Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "3234bf87e155e5b08ae21db27f032691dc94512f",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "97ed177c3b717faa90cbb807c76362539c44ce11",
+            "path": "lab/factory/commands/2026-11-15/W1-admission-smoke-inspect-v1.json",
+            "blob_sha": "0f7b8e0e82b8e79edb19a5dbf5d6e16cffbde6dd",
+            "github_actor": "mbilokonsky"
+          }
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "97ed177c3b717faa90cbb807c76362539c44ce11",
+          "path": "lab/factory/commands/2026-11-15/W1-admission-smoke-inspect-v1.json",
+          "blob_sha": "0f7b8e0e82b8e79edb19a5dbf5d6e16cffbde6dd",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 10,
+        "recorded_at": "2026-11-15T04:11:19.757010Z",
+        "payload_hash": "5555b6df812d8fbcc3da398adbc73cd1043c06538c3c3e77c632c6d004d69f94",
+        "previous_hash": null,
+        "hash": "68188c9a61d9e363ef430e86f37c274ed0c5af71fe430c6b1372811f04d36a97"
+      }
+    ],
+    "receipts": {
+      "W1-admission-smoke-inspect-v1": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-admission-smoke-inspect-v1",
+        "fingerprint": "4dfa9281e50d73e2f44ba6e6da9d85b0c104bc004bfef4f4efd84565088fe73e",
+        "status": "accepted",
+        "type": "inspect",
+        "worker_id": "W1",
+        "revision": 10,
+        "recorded_at": "2026-11-15T04:11:19.757010Z",
+        "response": {
+          "mode": "running",
+          "revision_before": 9,
+          "task_count": 7
+        }
+      }
+    },
     "outbox": [],
     "health": "unknown",
     "authorizations": [],
-    "contexts": {}
+    "contexts": {
+      "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0": {
+        "control": {
+          "schema": "research-factory-control-v2",
+          "enabled": true,
+          "mode": "hourly-worker-pool",
+          "migration_status": "complete; pool plus final ideation/approval gate configured",
+          "authorization_date": "2026-11-14",
+          "front_desk": "Myk's current chat; private Git records canonical across sessions",
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "connector": "DEFAULT GitHub",
+          "protocol": "main:lab/factory/WORKER_POOL.md",
+          "approval_protocol": "main:lab/factory/IDEATION_GATE.md",
+          "queue": "research/project-coordination:lab/factory/POOL.json",
+          "schedule_registry": "main:lab/factory/POOL_TASKS.json",
+          "workers": {
+            "W1": "Automation_594defb8a7dc81919677dc3ca4429a1b",
+            "W2": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
+            "W3": "Automation_5013205b8ee48191a48e3f4b9f44220c"
+          },
+          "reconciler": {
+            "worker_id": "HEALTH",
+            "automation_id": "Automation_6671aff3269081919b1815c32a757238",
+            "allowed_kinds": [
+              "reconcile"
+            ],
+            "daily_approximate_time": "08:00 America/New_York"
+          },
+          "budgets": {
+            "worker_slots": 3,
+            "wakes_per_worker_per_day": 24,
+            "max_running_tasks": 3,
+            "max_concurrent_research_tasks": 2,
+            "max_concurrent_publication_tasks": 1,
+            "max_running_tasks_per_worker": 1,
+            "max_active_questions": 4,
+            "max_investigator_units_per_rolling_24h": null,
+            "research_units_per_checkpoint_round": 6,
+            "reviewed_renewal_within_user_scope": true,
+            "pause_after_consecutive_no_leverage_units": 2,
+            "lease_minutes": 90,
+            "heartbeat_target_minutes": 30,
+            "max_execution_retries": 2,
+            "max_claim_conflict_attempts": 3,
+            "paid_external_compute_authorized": false
+          },
+          "branch_policy": {
+            "queue_and_synthesis": "research/project-coordination",
+            "research_artifacts": "research/factory-work",
+            "review_artifacts": "research/new-project-review",
+            "writers": "Any pool worker within claimed task kind; unique append-only artifact paths; shared pointers require publication resource",
+            "reviewer_must_differ_from_result_worker": true
+          },
+          "authority": {
+            "auto_activate_user_research_intake": true,
+            "auto_activate_fallow_or_unrelated_self_generated_ideas": false,
+            "auto_related_continuation_after_review": true,
+            "human_approval_for_evidence_derived_followups": false,
+            "auto_create_agents_or_schedules": false,
+            "auto_change_model_or_budget": false,
+            "write_main": false,
+            "merge_or_publish_pr": false,
+            "external_repository_mutations": false,
+            "public_publication_or_contact": false,
+            "pause_registered_research_workers_after_proposal_gate": true,
+            "autonomous_resume_after_approval_gate": false
+          },
+          "on_exhaustion": {
+            "role": "ideator",
+            "task_kind": "ideate",
+            "assignment": "Any existing pool worker; exclusive one-shot task, no additional schedule",
+            "trigger": "No executable authorized work across pool, no running work, unfinished review/synthesis, unprocessed research intake or unresolved operational dependency; reviewed continuations exhausted",
+            "deduplicate": "One slate per exhaustion epoch, claimed in POOL before ideating",
+            "resource_keys": [
+              "publication",
+              "ideation"
+            ],
+            "usual_proposal_count": "2-4; fewer when justified",
+            "output": "Immutable proposal slate, explicit recommendation, first bounded tests, prior-art uncertainty, effort and stop gates",
+            "completion_state": "awaiting_approval",
+            "notify": "User-facing task result plus notify_parent if available; dedupe by proposal ID; tool acknowledgement is not proof of user delivery",
+            "suspend_after_verified_gate": "Disable only the three registered hourly worker jobs; record snapshot and successes; no schedule/model changes",
+            "daily_health_remains_enabled": true,
+            "notification_recovery_attempts": 1,
+            "resume_authority": "User/front desk only, after explicit approval of specific proposal IDs or a new explicit research request",
+            "no_automatic_reideation_while_waiting": true
+          },
+          "notifications": {
+            "workers": "Meaningful reviewed findings, urgent blockers and one approval-request slate at exhaustion; routine claims/idle wakes stay in Git/dashboard",
+            "daily_reconciler": "Daily compact health/research digest; recognize intentional approval pause, recover missing proposal notification once, never resume research",
+            "weekly": "Portfolio review included in daily pass once per week"
+          },
+          "scientific_status": "No selected-law physical exponential clustering or mass-gap proof established.",
+          "legacy": {
+            "old_STATE_CLAIM_HANDOFF": "historical/compatibility only; POOL is authoritative",
+            "p1_worst_case_single_link_route": "paused; do not resume",
+            "p2_generic_symmetry_formalization": "retired upstream duplicate",
+            "prediction_watch": "untouched"
+          },
+          "enforcement_note": "Cooperative optimistic Git concurrency and recorded budgets; not a hard scheduler/token/spend quota or guaranteed fresh conversation per wake. User/front desk alone changes this file. Final ideation exception permits only suspension of registered worker jobs after verified awaiting_approval, never autonomous restart."
+        },
+        "intake": [
+          {
+            "id": "ym-replica-exchange",
+            "original_words": "Follow the disagreement, not both entire worlds.",
+            "origin": "assistant translation in INTUITION_PUMPS.md, activated by Myk's request for the next semi-autonomous narrative-led research program",
+            "domain": "Yang-Mills / mathematical physics",
+            "intent": "research",
+            "purpose": "Test whether a source-valid two-copy local exchange exposes a new connected-response mechanism rather than repeating a failed one-link contraction.",
+            "sources": [
+              "INTUITION_PUMPS.md#ip-09",
+              "lab/factory/questions/ym-replica-exchange.md"
+            ],
+            "privacy": "private",
+            "priority": "primary",
+            "max_units": 3,
+            "budget_family": "ym-connected-replica-method",
+            "constraints": [
+              "Actual YM source first",
+              "No physical rate inferred from an algebraic identity",
+              "No upstream writes or PR",
+              "Preserve all old stopped routes"
+            ],
+            "submitted_at": "2026-11-14T22:50:00Z"
+          },
+          {
+            "id": "boundary-continuation",
+            "original_words": "The boundary is a promise about joining; the same turtle can continue the story.",
+            "origin": "assistant proposed combination of Myk's narrative frame; retained, not an activated project",
+            "domain": "relational summaries / gauge-theoretic gluing",
+            "intent": "fallow",
+            "purpose": "Ask whether two summaries equivalent in isolation remain equivalent when joined to the same neighboring region.",
+            "sources": [
+              "INTUITION_PUMPS.md#ip-01",
+              "INTUITION_PUMPS.md#ip-04"
+            ],
+            "privacy": "private",
+            "priority": "fallow",
+            "max_units": 0,
+            "constraints": [
+              "Do not activate without a front-desk/user decision",
+              "Do not force an unformed idea into an experiment"
+            ],
+            "submitted_at": "2026-11-14T22:50:00Z"
+          }
+        ]
+      }
+    }
   }
 }

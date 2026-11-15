@@ -1,15 +1,15 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 18,
-  "updated_at": "2026-11-15T05:57:06.464920Z",
-  "last_writer": "gateway:W3",
+  "revision": 19,
+  "updated_at": "2026-11-15T06:06:16.339910Z",
+  "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": null
+      "current_task": "F001-U3-R-ac06ff8b"
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -505,7 +505,7 @@
       "id": "F001-U3-R-ac06ff8b",
       "kind": "review",
       "question_id": "ym-replica-exchange",
-      "status": "ready",
+      "status": "running",
       "priority": 20,
       "depends_on": [
         "F001-U3"
@@ -519,9 +519,17 @@
       "resource_keys": [
         "review:F001-U3"
       ],
-      "attempt": 0,
-      "generation": 0,
-      "owner": null,
+      "attempt": 1,
+      "generation": 1,
+      "owner": {
+        "worker_id": "W1",
+        "run_id": "W1-20261115T0605Z-i0i9ita9dh-review",
+        "token": "bdd9c719c11945b90996a2d60f36e9ab5a6f543e",
+        "generation": 1,
+        "claimed_at": "2026-11-15T06:06:16.339910Z",
+        "heartbeat_at": "2026-11-15T06:06:16.339910Z",
+        "lease_expires_at": "2026-11-15T07:36:16.339910Z"
+      },
       "authored_by": []
     }
   ],
@@ -1102,6 +1110,52 @@
         "payload_hash": "102c263d50b59e19d8ea5dcc0005502b6e79e95a6bb6076de6e444e2d19f5c81",
         "previous_hash": "fb815730b81c3ee9f0912c8626fb900b0f58e13e6f6b0d3afe5deca68e3d0e7a",
         "hash": "72651076ab74b6605b5ab4104bed3eb6d76014b35bf5b4e68ce517418a059975"
+      },
+      {
+        "id": "W1-20261115T0605Z-i0i9ita9dh",
+        "type": "claim",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "67280a340e101deb5549685a9d53ec54647e8c20:lab/factory/commands/2026-11-15/W1-20261115T0605Z-i0i9ita9dh.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-20261115T0605Z-i0i9ita9dh",
+          "type": "claim",
+          "expected_revision": 18,
+          "task_id": "F001-U3-R-ac06ff8b",
+          "run_id": "W1-20261115T0605Z-i0i9ita9dh-review",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-15T06:06:16.339910Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "bdd9c719c11945b90996a2d60f36e9ab5a6f543e",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "67280a340e101deb5549685a9d53ec54647e8c20",
+            "path": "lab/factory/commands/2026-11-15/W1-20261115T0605Z-i0i9ita9dh.json",
+            "blob_sha": "9775f1da58968be3e05764210502ab83d5a5318b",
+            "github_actor": "mbilokonsky"
+          }
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "67280a340e101deb5549685a9d53ec54647e8c20",
+          "path": "lab/factory/commands/2026-11-15/W1-20261115T0605Z-i0i9ita9dh.json",
+          "blob_sha": "9775f1da58968be3e05764210502ab83d5a5318b",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 19,
+        "recorded_at": "2026-11-15T06:06:16.339910Z",
+        "payload_hash": "5497bf4762d3fac62310f18d57c7224634fe6ac41b7acd2137e3ec67173c3609",
+        "previous_hash": "72651076ab74b6605b5ab4104bed3eb6d76014b35bf5b4e68ce517418a059975",
+        "hash": "7c8ca42825a37bdb227c6e69b54eee61dd420590d11c9affa6336b2faa7ddab4"
       }
     ],
     "receipts": {
@@ -1279,6 +1333,28 @@
             "scientific_verdict": "correct-with-scope for finite endpoint construction; no new scientific leverage",
             "no_continuation": false,
             "review_status": "pending"
+          }
+        }
+      },
+      "W1-20261115T0605Z-i0i9ita9dh": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-20261115T0605Z-i0i9ita9dh",
+        "fingerprint": "346720cea565ca639ea85f4403a00549c1f99bf12fd024b9dd96de918de6b86d",
+        "status": "accepted",
+        "type": "claim",
+        "worker_id": "W1",
+        "revision": 19,
+        "recorded_at": "2026-11-15T06:06:16.339910Z",
+        "response": {
+          "task_id": "F001-U3-R-ac06ff8b",
+          "owner": {
+            "worker_id": "W1",
+            "run_id": "W1-20261115T0605Z-i0i9ita9dh-review",
+            "token": "bdd9c719c11945b90996a2d60f36e9ab5a6f543e",
+            "generation": 1,
+            "claimed_at": "2026-11-15T06:06:16.339910Z",
+            "heartbeat_at": "2026-11-15T06:06:16.339910Z",
+            "lease_expires_at": "2026-11-15T07:36:16.339910Z"
           }
         }
       }

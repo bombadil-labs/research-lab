@@ -75,6 +75,10 @@ def verified_artifact(api,ref,task):
          'scientific_verdict':result.get('scientific_verdict','unreviewed'),
          'narrative_verdict':result.get('narrative_verdict','unclear'),
          'target_commit':result.get('target_commit'),'no_continuation':result.get('no_continuation') is True}
+    if task['kind']=='review':
+        leverage=result.get('decision_leverage')
+        require(leverage in {None,'meaningful','none'},'Unrecognized reviewer decision leverage')
+        out['decision_leverage']=leverage
     if task['kind'] in {'research','discovery'}:
         path=ref.get('bundle_path','');require(path.startswith(prefix) and '..' not in Path(path).parts,'Typed bundle path required')
         bundle,_=api.json(ref['commit'],path);validate_bundle(bundle)
@@ -173,7 +177,7 @@ def host_facts(api,command,state,control,source):
     f=Facts(now=now(),control=control,intake=tuple((seeds or {}).get('seeds',[])),
             lease_token=secrets.token_hex(20),command_ref=source)
     kind=command.get('type');data=command.get('data',{})
-    if kind in {'complete','fail'}:
+    if kind in {'complete','fail','decision'}:
         t=next((x for x in state['tasks'] if x['id']==command.get('task_id')),None)
         require(t,'Task missing');f=replace(f,artifact=verified_artifact(api,data.get('artifact'),t))
     elif kind=='propose':
@@ -237,18 +241,7 @@ def main():
                 state=bootstrap(state,{'branch':COORD,'blob':sha,'imported_at':now()})
                 api.put(COORD,POOL,state,sha,'lab: adopt guarded state machine; preserve prior work')
         elif op in {'approve','pause','resume'}:
-            # Manual Actions invocation is the privileged channel. Worker inbox can never reach it.
-            command=json.loads(inputs.get('command','{}'))
-            require(command.get('type')==op,'Manual operation mismatch')
-            decision={'proposal_commit':command.get('data',{}).get('proposal_commit'),
-                      'option_ids':command.get('data',{}).get('option_ids',[]),
-                      'decision_ref':'github-workflow-run:'+os.environ['GITHUB_RUN_ID']}
-            control,_=api.json('main','lab/factory/CONTROL.json')
-            p=Principal(os.environ['GITHUB_ACTOR'],'front_desk','workflow_dispatch:'+os.environ['GITHUB_RUN_ID'])
-            seeds,_=api.json('main','lab/factory/INBOX.json')
-            state,receipt=apply(state,command,p,Facts(now(),control,tuple(seeds['seeds']),user_decision=decision))
-            api.put(COORD,POOL,state,sha,'lab: explicit authenticated control decision')
-            print(json.dumps(receipt))
+            raise Rejected('Privileged control requires an immutable main-branch front-desk authorization record; workflow_dispatch alone is not a user decision')
         elif op!='inspect':raise Rejected('Unknown manual operation')
         print(json.dumps({'mode':state.get('_engine',{}).get('mode'),'revision':state['revision'],'tasks':len(state['tasks'])}))
     if config.get('enabled') and config.get('migration_authorized'):
@@ -256,6 +249,10 @@ def main():
         if '_engine' not in live:
             live=bootstrap(live,{'branch':COORD,'blob':lsha,'imported_at':now()})
             api.put(COORD,POOL,live,lsha,'lab: guarded migration of drained pool; no research replay')
+    if config.get('enabled'):
+        from frontdesk import run as apply_frontdesk_authorizations
+        admin_receipts=apply_frontdesk_authorizations(api)
+        if admin_receipts:print('Front-desk receipts:',json.dumps(admin_receipts))
     # Every wake scans the durable inbox, so coalesced workflow triggers don't lose commands.
     receipts=[]
     index,index_sha=api.json(COORD,'lab/factory/receipts/INDEX.json')

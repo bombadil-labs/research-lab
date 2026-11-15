@@ -294,7 +294,8 @@ def apply(old,c,p,f):
         previous={a['id']:a['worker_id'] for a in active_attempts(t)}
         record=checked_attempt(begin_attempt,t,attempt_id=c.get('attempt_id',c['id']),
                worker_id=p.worker,run_id=c['run_id'],token=f.lease_token,now=f.now,
-               speculative=True,max_attempts=4,target_authors=authors)
+               speculative=True,max_attempts=f.control['budgets']['max_execution_retries']+2,
+               target_authors=authors)
         occupants=live_owners(s);budget=f.control['budgets']
         require(len(occupants)<=budget['max_running_tasks'],'Pool attempt capacity')
         require(sum(x['kind'] in SCIENCE for x,_ in occupants)<=budget['max_concurrent_research_tasks'],'Research attempt capacity')
@@ -375,7 +376,7 @@ def apply(old,c,p,f):
                  reason='Repeated nonterminal attempts require bounded operational assessment')
         response={'status':t['status'],'attempt_id':out['id'],'diagnostic':attempt_diagnose(t)}
     elif typ=='late_evidence':
-        require(attempt_mode(s) and p.role=='worker','Late evidence requires worker')
+        require(attempt_mode(s) and m['mode']=='running' and p.role=='worker','Late evidence requires active worker mode')
         t=task(s,c.get('task_id'))
         require(v4_task(s,t) and f.artifact and f.artifact.get('ref')==data.get('artifact'),
                 'Trusted readback required')
@@ -386,8 +387,12 @@ def apply(old,c,p,f):
         require(f.artifact.get('attempt_id')==aid,'Evidence belongs to another attempt')
         evidence=checked_attempt(record_late_evidence,t,attempt_id=aid,token=record['token'],
                    now=f.now,artifact={**f.artifact['ref'],'attempt_id':aid,
-                      'task_id':t['id'],'host_verified':True})
+                      'task_id':t['id'],'host_verified':True,
+                      'evidence_class':f.artifact.get('evidence_class'),
+                      'scientific_verdict':f.artifact.get('scientific_verdict'),
+                      'narrative_verdict':f.artifact.get('narrative_verdict')})
         emit('ReviewLateEvidence',task_id=t['id'],attempt_id=aid,artifact=deepcopy(f.artifact['ref']),
+             scientific_verdict=f.artifact.get('scientific_verdict'),evidence_class=f.artifact.get('evidence_class'),
              canonical_winner=t.get('winning_attempt_id'))
         response={'recorded':True,'canonical':False,'artifact':evidence}
     elif typ in {'complete','fail','recover_complete'}:
@@ -399,6 +404,9 @@ def apply(old,c,p,f):
                     'Orphan recovery requires a registered v4 worker')
             require(t.get('winning_attempt_id') is None,
                     'A canonical winner already exists')
+            require(question(s,t['question_id']).get('status') not in
+                    {'fallow','hold','retired','stopped','cancelled','paused'},
+                    'Research question no longer admits recovery')
         require(f.artifact and f.artifact.get('ref')==data.get('artifact'), 'Verified immutable artifact required')
         a=f.artifact; result=dict(a['ref']);result.update(evidence_class=a.get('evidence_class','reported'),
                      scientific_verdict=a.get('scientific_verdict','unreviewed'),no_continuation=a.get('no_continuation',False),review_status='pending' if t['kind'] in SCIENCE else 'not-applicable')

@@ -226,6 +226,9 @@ def apply(old,c,p,f):
 
     if typ=='inspect':
         response={'mode':m['mode'],'revision_before':s['revision'],'task_count':len(s['tasks'])}
+    elif typ=='migrate_v4':
+        human()
+        response={'migrated':enable_v4(s),'attempt_mode':s['_engine'].get('attempt_mode')}
     elif typ=='claim':
         t=task(s,c.get('task_id'))
         require(m['mode']=='running' or (p.role=='health' and t['kind']=='reconcile' and m['mode']=='awaiting_approval'),'Lab mode prohibits claim')
@@ -234,12 +237,13 @@ def apply(old,c,p,f):
         require(t['status']=='ready','Task is not ready')
         if t['kind'] not in {'reconcile','review','publish','synthesis'}: admitted_question(s,t['question_id'],f)
         running=[x for x in s['tasks'] if x['status']=='running']
+        occupants=live_owners(s)
         budget=f.control['budgets']
-        require(len(running)<budget['max_running_tasks'],'Pool capacity')
-        require(not any((x.get('owner') or {}).get('worker_id')==p.worker for x in running),'Worker busy')
+        require(len(occupants)<budget['max_running_tasks'],'Pool capacity')
+        require(not any(a.get('worker_id')==p.worker for _,a in occupants),'Worker busy')
         require(not any(resources(t)&resources(x) for x in running),'Resource already leased')
         if t['kind'] in SCIENCE:
-            require(sum(x['kind'] in SCIENCE for x in running)<budget['max_concurrent_research_tasks'],'Research capacity')
+            require(sum(x['kind'] in SCIENCE for x,_ in occupants)<budget['max_concurrent_research_tasks'],'Research capacity')
             q=question(s,t['question_id'])
             require(t.get('round',1)==q.get('round',1),'Task round is not the admitted question round')
             require(q.get('consecutive_no_leverage',0)<budget['pause_after_consecutive_no_leverage_units'],'No-leverage pause required')
@@ -251,14 +255,74 @@ def apply(old,c,p,f):
             require(p.worker not in set(source.get('authored_by',[]))|set(t.get('target_authors',[])),'Self review')
             require(source.get('result',{}).get('commit')==t['target_commit'],'Stale review target')
         require(f.lease_token and c.get('run_id'),'Run/host token required')
-        t['generation']=t.get('generation',0)+1; t['attempt']=t.get('attempt',0)+1
-        require(t['attempt']<=budget['max_execution_retries']+1,'Retry budget exhausted')
-        t['owner']={'worker_id':p.worker,'run_id':c['run_id'],'token':f.lease_token,
-                    'generation':t['generation'],'claimed_at':f.now,'heartbeat_at':f.now,
-                    'lease_expires_at':iso(now+timedelta(minutes=budget['lease_minutes']))}
-        t['resource_keys']=sorted(resources(t));t['status']='running'
+        if v4_task(s,t):
+            authors=(set(source.get('authored_by',[]))|set(t.get('target_authors',[]))) if t['kind']=='review' else ()
+            record=checked_attempt(begin_attempt,t,attempt_id=c.get('attempt_id',c['id']),
+                   worker_id=p.worker,run_id=c['run_id'],token=f.lease_token,now=f.now,
+                   max_attempts=4,target_authors=authors)
+            t['generation']=record['generation'];t['attempt']=len(t['attempts_v4'])
+            t['owner']={'worker_id':p.worker,'run_id':c['run_id'],'token':f.lease_token,
+                'generation':record['generation'],'claimed_at':f.now,'heartbeat_at':f.now,
+                'lease_expires_at':iso(now+timedelta(minutes=budget['lease_minutes']))}
+            s['workers'][p.worker]['current_task']=t['id']
+            response={'task_id':t['id'],'attempt_id':record['id'],'owner':deepcopy(t['owner'])}
+        else:
+            t['generation']=t.get('generation',0)+1; t['attempt']=t.get('attempt',0)+1
+            require(t['attempt']<=budget['max_execution_retries']+1,'Retry budget exhausted')
+            t['owner']={'worker_id':p.worker,'run_id':c['run_id'],'token':f.lease_token,
+                        'generation':t['generation'],'claimed_at':f.now,'heartbeat_at':f.now,
+                        'lease_expires_at':iso(now+timedelta(minutes=budget['lease_minutes']))}
+            t['resource_keys']=sorted(resources(t));t['status']='running'
+            s['workers'][p.worker]['current_task']=t['id']
+            response={'task_id':t['id'],'owner':deepcopy(t['owner'])}
+    elif typ=='speculate':
+        require(attempt_mode(s) and m['mode']=='running' and p.role=='worker','Speculation not admitted')
+        t=task(s,c.get('task_id'))
+        require(v4_task(s,t) and 'attempts_v4' in t,'Task does not support speculative attempts')
+        require(t['status'] in {'running','needs_recovery'},'Task not recoverable')
+        if t['kind'] in SCIENCE: admitted_question(s,t['question_id'],f)
+        for dep in t.get('depends_on',[]):require(task(s,dep)['status']=='completed','Unfinished dependency')
+        authors=()
+        if t['kind']=='review':
+            source=task(s,t['target_task'])
+            authors=set(source.get('authored_by',[]))|set(t.get('target_authors',[]))
+            require(source.get('result',{}).get('commit')==t['target_commit'],'Stale review target')
+        require(not any(a.get('worker_id')==p.worker for _,a in live_owners(s)),'Worker busy')
+        require(not any(x['id']!=t['id'] and x['status']=='running' and resources(x)&resources(t) for x in s['tasks']),'Resource already leased')
+        require(c.get('run_id') and f.lease_token,'Missing run identity')
+        previous={a['id']:a['worker_id'] for a in active_attempts(t)}
+        record=checked_attempt(begin_attempt,t,attempt_id=c.get('attempt_id',c['id']),
+               worker_id=p.worker,run_id=c['run_id'],token=f.lease_token,now=f.now,
+               speculative=True,max_attempts=4,target_authors=authors)
+        occupants=live_owners(s);budget=f.control['budgets']
+        require(len(occupants)<=budget['max_running_tasks'],'Pool attempt capacity')
+        require(sum(x['kind'] in SCIENCE for x,_ in occupants)<=budget['max_concurrent_research_tasks'],'Research attempt capacity')
+        for replaced in record['replaced_attempt_ids']:
+            former=previous[replaced]
+            if not any(a['worker_id']==former for a in active_attempts(t)) and s['workers'][former].get('current_task')==t['id']:
+                s['workers'][former]['current_task']=None
+        t['generation']=record['generation'];t['attempt']=len(t['attempts_v4'])
         s['workers'][p.worker]['current_task']=t['id']
-        response={'task_id':t['id'],'owner':deepcopy(t['owner'])}
+        response={'task_id':t['id'],'attempt_id':record['id'],
+                  'owner':{'worker_id':p.worker,'run_id':c['run_id'],'token':f.lease_token,
+                           'generation':record['generation'],'claimed_at':f.now,
+                           'heartbeat_at':f.now,'lease_expires_at':iso(now+timedelta(minutes=budget['lease_minutes']))},
+                  'fenced_attempts':record['replaced_attempt_ids']}
+    elif typ=='fence_stalled':
+        require(attempt_mode(s) and m['mode']=='running' and p.role in {'worker','health'},'Fencing not admitted')
+        t=task(s,c.get('task_id'))
+        require(v4_task(s,t) and t['status']=='running','No v4 running task to fence')
+        fid=data.get('attempt_id')
+        former=next((a for a in active_attempts(t) if a['id']==fid),None)
+        require(former is not None,'Attempt is not active')
+        result=checked_attempt(fence_attempt,t,attempt_id=fid,now=f.now)
+        w=former['worker_id']
+        if not any(a['worker_id']==w for a in active_attempts(t)) and s['workers'][w].get('current_task')==t['id']:
+            s['workers'][w]['current_task']=None
+        if t.get('decomposition_requested'):
+            emit('DecompositionNeeded',task_id=t['id'],attempts=len(t['attempts_v4']),
+                 reason='Repeated nonterminal attempts require bounded operational assessment')
+        response={'fenced_attempt_id':fid,'task_status':t['status'],'diagnostic':attempt_diagnose(t)}
     elif typ=='heartbeat':
         t=owned(s,c,p,f)
         require(m['mode']=='running' or t['kind'] in {'ideate','reconcile'},'No science heartbeat in hold')

@@ -251,8 +251,12 @@ def host_facts(api,command,state,control,source):
             require(source_attempt,'Unknown source attempt for result')
             expected_prefix=('lab/factory/reviews/' if t['kind']=='review' else 'lab/factory/work/')+t['id']+'/'+source_attempt['run_id']+'/'
             is_legacy=source_attempt.get('migrated_from_v3') is True and not command.get('attempt_id')
+            ref=data.get('artifact',{})
+            task_prefix=('lab/factory/reviews/' if t['kind']=='review' else 'lab/factory/work/')+t['id']+'/'
+            require(ref.get('result_path','').startswith(task_prefix) and
+                    ref.get('report_path','').startswith(task_prefix),
+                    'Result escapes task namespace')
             if not is_legacy:
-                ref=data.get('artifact',{})
                 require(ref.get('result_path','').startswith(expected_prefix) and
                         ref.get('report_path','').startswith(expected_prefix),
                         'Result escapes original attempt namespace')

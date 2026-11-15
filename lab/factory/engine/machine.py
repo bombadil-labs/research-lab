@@ -1,0 +1,365 @@
+"""Deterministic v3 admission. No network, clocks, model calls, or side effects.
+Principal and Facts are host-supplied; command JSON cannot grant authority.
+Execution status is never a scientific truth assessment.
+"""
+from __future__ import annotations
+from copy import deepcopy
+from dataclasses import dataclass, field, asdict
+from datetime import datetime, timedelta, timezone
+import hashlib
+import json
+import re
+
+class Rejected(ValueError):
+    pass
+
+ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.:-]{0,150}$')
+SHA = re.compile(r'^[0-9a-f]{40}$')
+KINDS = {'research','discovery','review','synthesis','plan','publish','reconcile','ideate'}
+SCIENCE = {'research','discovery'}
+ACTIVE = {'ready','running','blocked'}
+
+def canonical(x):
+    return json.dumps(x, sort_keys=True, separators=(',', ':'), ensure_ascii=False, allow_nan=False)
+
+def digest(x):
+    return hashlib.sha256(canonical(x).encode()).hexdigest()
+
+def dt(s):
+    x = datetime.fromisoformat(s.replace('Z','+00:00'))
+    if x.tzinfo is None:
+        raise Rejected('Timezone required')
+    return x
+
+def iso(t):
+    return t.astimezone(timezone.utc).isoformat().replace('+00:00','Z')
+
+def require(ok, message):
+    if not ok:
+        raise Rejected(message)
+
+@dataclass(frozen=True)
+class Principal:
+    worker: str
+    role: str = 'worker'  # host binds worker/health/front_desk, never from command
+    authority_ref: str = ''
+
+@dataclass(frozen=True)
+class Facts:
+    now: str
+    control: dict
+    intake: tuple = ()
+    artifact: dict | None = None  # adapter fetched report/result/bundle at exact commit
+    proposal: dict | None = None
+    terminal_run_ref: str | None = None
+    user_decision: dict | None = None
+    lease_token: str = ''
+    command_ref: dict = field(default_factory=dict)
+
+
+def bootstrap(old, anchor):
+    require(old.get('schema') == 'research-worker-pool-v2', 'Unsupported queue schema')
+    require(not any(t['status']=='running' for t in old['tasks']), 'Drain running tasks before migration')
+    s=deepcopy(old)
+    require('_engine' not in s, 'Already migrated')
+    mode = (s.get('approval_gate') or {}).get('status','running')
+    if mode in {'open','none'}: mode='running'
+    require(mode in {'running','ideating','awaiting_approval','paused'}, 'Unknown lab mode')
+    s['_engine']={'schema':'research-admission-v3','mode':mode,'paused_from':None,
+                  'anchor':anchor,'journal':[],'receipts':{},'outbox':[],
+                  'health':'unknown','authorizations':[],'contexts':{}}
+    return s
+
+
+def task(s, tid):
+    ts=[t for t in s['tasks'] if t['id']==tid]
+    require(len(ts)==1, 'Missing or duplicate task')
+    return ts[0]
+
+
+def question(s,qid):
+    qs=[q for q in s['questions'] if q['id']==qid]
+    require(len(qs)==1, 'Unknown question')
+    return qs[0]
+
+
+def admitted_question(s,qid,f):
+    q=question(s,qid)
+    require(q.get('status') not in {'fallow','hold','retired','stopped','cancelled','paused'}, 'Question not authorized for work')
+    seeds={x['id']:x for x in f.intake}
+    seed=seeds.get(qid)
+    granted=any(qid in a.get('question_ids',[]) for a in s['_engine']['authorizations'])
+    require((seed and seed.get('intent')=='research') or granted, 'No research intake/approval for question')
+    return q
+
+
+def owned(s,c,p,f):
+    t=task(s,c.get('task_id')); o=t.get('owner') or {}
+    require(t['status']=='running' and o.get('worker_id')==p.worker,
+            'Not the running owner')
+    require(c.get('lease_token')==o.get('token') and c.get('generation')==o.get('generation'),
+            'Lost fencing token/generation')
+    require(dt(o['lease_expires_at'])>dt(f.now), 'Lease expired: reconciliation required')
+    return t
+
+
+def resources(t):
+    r=set(t.get('resource_keys',[]))
+    if t['kind'] in {'synthesis','plan','publish','reconcile','ideate'}: r.add('publication')
+    if t['kind']=='ideate': r.add('ideation')
+    return r
+
+
+def exhaustible(s,f,exclude=None):
+    require(not any(t['id']!=exclude and t['status'] in ACTIVE for t in s['tasks']),
+            'Pending, running or blocked work is not exhaustion')
+    seen=set(s.get('processed_intake_ids',[]))
+    require(not any(x.get('intent')=='research' and x['id'] not in seen for x in f.intake),
+            'Unprocessed research intake remains')
+    require(s['_engine']['health']!='needs_attention','Unresolved operational uncertainty')
+    candidates=[t for t in s['tasks'] if t['status']=='completed' and t['kind'] in {'synthesis','plan'}]
+    require(candidates, 'Need a completed synthesis before exhaustion')
+    last=max(candidates,key=lambda t:t.get('completed_at',''))
+    require((last.get('result') or {}).get('no_continuation') is True,
+            'Last synthesis did not justify exhaustion')
+
+
+def apply(old,c,p,f):
+    """Return atomic state/journal/receipt/outbox snapshot. Persistence is adapter CAS."""
+    require(old.get('_engine',{}).get('schema')=='research-admission-v3','Not migrated')
+    require(isinstance(c,dict) and c.get('schema')=='lab-command-v1','Unknown command schema')
+    require(ID.fullmatch(c.get('id','')) is not None,'Invalid command ID')
+    require(not any(k in c for k in ('actor','principal','role','facts','control','user_decision')),
+            'Command cannot supply authority/facts')
+    require(p.role in {'worker','health','front_desk'},'Invalid host principal')
+    require(p.role=='front_desk' or p.worker in old['workers'],'Unregistered worker')
+    fp=digest({'command':c,'principal':[p.worker,p.role]})
+    prior=old['_engine']['receipts'].get(c['id'])
+    if prior:
+        require(prior['fingerprint']==fp,'Command ID collision with changed payload/actor')
+        return deepcopy(old),deepcopy(prior)
+    require(type(c.get('expected_revision')) is int and c['expected_revision']==old['revision'],
+            'Stale expected revision')
+    require(f.control.get('enabled') or p.role=='front_desk','Lab disabled')
+    s=deepcopy(old); m=s['_engine']; typ=c.get('type'); now=dt(f.now)
+    before=m['mode']; data=c.get('data',{})
+    require(isinstance(data,dict),'Data must be object')
+    effects=[]; response={}
+    def emit(kind,**payload):
+        effects.append({'id':c['id']+':'+str(len(effects)), 'kind':kind,
+                        'payload':payload,'status':'pending'})
+    def human():
+        require(p.role=='front_desk' and p.authority_ref and f.user_decision,
+                'Explicit authenticated front-desk approval required')
+    def done(t,result):
+        owner=t.get('owner')
+        t.setdefault('attempt_history',[]).append(deepcopy(owner))
+        t.update(status='completed',owner=None,result=result,completed_at=f.now)
+        t['authored_by']=sorted(set(t.get('authored_by',[]))|{p.worker})
+        if p.worker in s['workers']: s['workers'][p.worker]['current_task']=None
+    def add(t):
+        require(ID.fullmatch(t.get('id','')) is not None and t.get('kind') in KINDS,'Invalid new task')
+        require(not any(x['id']==t['id'] or x.get('dedupe_key')==t.get('dedupe_key') for x in s['tasks']),
+                'Duplicate task/dedupe key')
+        s['tasks'].append(t)
+
+    if typ=='inspect':
+        response={'mode':m['mode'],'revision_before':s['revision'],'task_count':len(s['tasks'])}
+    elif typ=='claim':
+        t=task(s,c.get('task_id'))
+        require(m['mode']=='running' or (p.role=='health' and t['kind']=='reconcile' and m['mode']=='awaiting_approval'),'Lab mode prohibits claim')
+        require(p.role!='front_desk','Front desk does not masquerade as worker')
+        require(p.role!='health' or t['kind']=='reconcile','Health cannot run science')
+        require(t['status']=='ready','Task is not ready')
+        if t['kind'] not in {'reconcile','review','publish'}: admitted_question(s,t['question_id'],f)
+        running=[x for x in s['tasks'] if x['status']=='running']
+        budget=f.control['budgets']
+        require(len(running)<budget['max_running_tasks'],'Pool capacity')
+        require(not any((x.get('owner') or {}).get('worker_id')==p.worker for x in running),'Worker busy')
+        require(not any(resources(t)&resources(x) for x in running),'Resource already leased')
+        if t['kind'] in SCIENCE:
+            require(sum(x['kind'] in SCIENCE for x in running)<budget['max_concurrent_research_tasks'],'Research capacity')
+            q=question(s,t['question_id'])
+            require(q.get('consecutive_no_leverage',0)<budget['pause_after_consecutive_no_leverage_units'],'No-leverage pause required')
+            n=sum(x['kind'] in SCIENCE and x.get('question_id')==t['question_id'] and x.get('round',1)==t.get('round',1) and x['status'] in {'running','completed'} for x in s['tasks'])
+            require(n<budget['research_units_per_checkpoint_round'],'Question round needs reviewed renewal')
+        for dep in t.get('depends_on',[]): require(task(s,dep)['status']=='completed','Unfinished dependency')
+        if t['kind']=='review':
+            source=task(s,t['target_task'])
+            require(p.worker not in set(source.get('authored_by',[]))|set(t.get('target_authors',[])),'Self review')
+            require(source.get('result',{}).get('commit')==t['target_commit'],'Stale review target')
+        require(f.lease_token and c.get('run_id'),'Run/host token required')
+        t['generation']=t.get('generation',0)+1; t['attempt']=t.get('attempt',0)+1
+        require(t['attempt']<=budget['max_execution_retries']+1,'Retry budget exhausted')
+        t['owner']={'worker_id':p.worker,'run_id':c['run_id'],'token':f.lease_token,
+                    'generation':t['generation'],'claimed_at':f.now,'heartbeat_at':f.now,
+                    'lease_expires_at':iso(now+timedelta(minutes=budget['lease_minutes']))}
+        t['resource_keys']=sorted(resources(t));t['status']='running'
+        s['workers'][p.worker]['current_task']=t['id']
+        response={'task_id':t['id'],'owner':deepcopy(t['owner'])}
+    elif typ=='heartbeat':
+        t=owned(s,c,p,f)
+        require(m['mode']=='running' or t['kind'] in {'ideate','reconcile'},'No science heartbeat in hold')
+        t['owner']['heartbeat_at']=f.now
+        t['owner']['lease_expires_at']=iso(now+timedelta(minutes=f.control['budgets']['lease_minutes']))
+        response={'owner':deepcopy(t['owner'])}
+    elif typ in {'complete','fail'}:
+        t=owned(s,c,p,f)
+        require(m['mode']=='running' or (t['kind']=='reconcile' and m['mode']=='awaiting_approval'), 'Mode blocks completion')
+        require(t['kind']!='ideate','Use proposal transition for ideation')
+        require(f.artifact and f.artifact.get('ref')==data.get('artifact'), 'Verified immutable artifact required')
+        a=f.artifact; result=dict(a['ref']);result.update(evidence_class=a.get('evidence_class','reported'),
+                    scientific_verdict=a.get('scientific_verdict','unreviewed'),no_continuation=a.get('no_continuation',False),review_status='pending' if t['kind'] in SCIENCE else 'not-applicable')
+        if typ=='fail':
+            done(t,result);t['status']='blocked';t['failure_kind']='execution';response={'status':'blocked'}
+        else:
+            if t['kind']=='review':
+                require(a.get('target_commit')==t['target_commit'],'Review must bind target artifact')
+                require(a.get('scientific_verdict') in {'correct-with-scope','approve-with-scope','narrow','fail','blocked'},'Invalid review verdict')
+                require(a.get('narrative_verdict') in {'faithful','changed-question','unclear'},'Narrative review required')
+                result.update(target_commit=t['target_commit'],narrative_verdict=a['narrative_verdict'])
+                source=task(s,t['target_task']);source['result']['review_status']=a['scientific_verdict']
+            if t['kind'] in SCIENCE:
+                require(a.get('bundle_validated') is True,'Typed findings bundle required')
+                emit('ProjectFindingBundle',artifact=deepcopy(a['ref']),task_id=t['id'],worker_id=p.worker)
+            done(t,result)
+            if t['kind'] in SCIENCE:
+                add({'id':t['id']+'-R-'+result['commit'][:8],'kind':'review','question_id':t['question_id'],
+                     'status':'ready','priority':20,'depends_on':[t['id']],'dedupe_key':'review:'+result['commit'],
+                     'target_task':t['id'],'target_commit':result['commit'],'target_authors':t['authored_by'],
+                     'resource_keys':['review:'+t['id']],'attempt':0,'generation':0,'owner':None,'authored_by':[]})
+                question(s,t['question_id'])['status']='review_pending'
+            elif t['kind']=='review':
+                add({'id':t['id']+'-S','kind':'synthesis','question_id':t['question_id'],
+                     'status':'ready','priority':30,'depends_on':[t['id']],'dedupe_key':'synthesis:'+result['commit'],
+                     'resource_keys':['publication'],'attempt':0,'generation':0,'owner':None,'authored_by':[],
+                     'task':'Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.'})
+                emit('ProjectReview',artifact=deepcopy(a['ref']),target_ref=deepcopy(source['result']),worker_id=p.worker)
+            response={'status':'completed','artifact':result}
+    elif typ=='enqueue':
+        parent=owned(s,c,p,f)
+        require(m['mode']=='running' and parent['kind'] in {'synthesis','plan'},'Only running planner may enqueue')
+        items=data.get('tasks');require(isinstance(items,list) and 0<len(items)<=4,'One to four bounded descendants')
+        for raw in items:
+            require(raw.get('question_id')==parent['question_id'],'New agenda needs user authority')
+            admitted_question(s,raw['question_id'],f)
+            require(raw.get('origin')=='continuation' and raw.get('lineage_reason'),'Continuation provenance required')
+            require(raw.get('parent_task_ids') and raw.get('parent_result_commits'),'Immutable parent refs required')
+            for pid in raw['parent_task_ids']:
+                pt=task(s,pid); require(pt['status']=='completed' and pt.get('result',{}).get('commit') in raw['parent_result_commits'],'Unverified parent')
+            require(raw.get('kind') in SCIENCE|{'plan','publish'},'Cannot forge review/control tasks')
+            require(isinstance(raw.get('task'),str) and raw.get('success') and raw.get('stop'),'Frozen bounded test required')
+            new=deepcopy(raw);new.update(status='ready',attempt=0,generation=0,owner=None,authored_by=[],approval_required=False,created_at=f.now)
+            new['resource_keys']=sorted(resources(new));add(new)
+        question(s,parent['question_id'])['status']='ready'
+    elif typ=='intake':
+        require(m['mode']=='running' and p.role=='worker','Intake requires running worker')
+        require(not any(t['status']=='running' and 'publication' in resources(t) for t in s['tasks']),'Publisher busy')
+        qid=data.get('question_id');seeds=[x for x in f.intake if x['id']==qid and x.get('intent')=='research']
+        require(len(seeds)==1 and qid not in s.get('processed_intake_ids',[]),'No new authorized research intake')
+        seed=seeds[0]
+        require(sum(q.get('status') not in {'fallow','hold','retired','stopped','cancelled','paused'} for q in s['questions'])<f.control['budgets']['max_active_questions'],'Active question capacity')
+        s['questions'].append({'id':qid,'status':'ready','domain':seed.get('domain','research'),'round':1,'research_units_consumed':0})
+        s.setdefault('processed_intake_ids',[]).append(qid)
+        add({'id':'plan:'+qid+':'+c['id'],'kind':'plan','question_id':qid,'status':'ready','priority':30,
+             'depends_on':[],'dedupe_key':'intake:'+qid,'resource_keys':['publication'],'owner':None,
+             'attempt':0,'generation':0,'authored_by':[],'task':seed['original_words'],
+             'success':'Freeze one bounded source-grounded task for this actual user request, not a substituted question.',
+             'stop':'Missing permission, ambiguous goal or no discriminating test: report rather than invent.'})
+    elif typ=='ideate':
+        require(m['mode']=='running' and p.role=='worker','Wrong mode/actor')
+        exhaustible(s,f);require(f.lease_token,'Host lease token required')
+        tid='ideate:'+c['id']
+        add({'id':tid,'kind':'ideate','question_id':None,'status':'running','dedupe_key':tid,
+             'resource_keys':['publication','ideation'],'attempt':1,'generation':1,'authored_by':[],
+             'owner':{'worker_id':p.worker,'run_id':c.get('run_id',c['id']),'token':f.lease_token,
+                      'generation':1,'claimed_at':f.now,'heartbeat_at':f.now,
+                      'lease_expires_at':iso(now+timedelta(minutes=90))}})
+        s['workers'][p.worker]['current_task']=tid;m['mode']='ideating'
+        s['approval_gate']={'status':'ideating','task_id':tid}
+        response={'task_id':tid,'owner':deepcopy(task(s,tid)['owner'])}
+    elif typ=='propose':
+        require(m['mode']=='ideating','Not ideating');t=owned(s,c,p,f)
+        require(t['kind']=='ideate','Not ideator');exhaustible(s,f,exclude=t['id'])
+        require(f.proposal and f.proposal.get('ref')==data.get('artifact'),'Proposal readback required')
+        ids=f.proposal.get('option_ids',[])
+        require(0<len(ids)<=4 and len(set(ids))==len(ids),'One to four distinct options')
+        done(t,dict(f.proposal['ref']))
+        m['mode']='awaiting_approval';s['status']='awaiting_approval'
+        s['approval_gate']={'status':'awaiting_approval','proposal_commit':f.proposal['ref']['commit'],
+                            'proposed_ids':ids,'approved_ids':[],'requested_at':f.now,
+                            'notification':{'status':'pending'},'suspended_worker_ids':[],
+                            'options':deepcopy(f.proposal.get('options',[]))}
+        emit('NotifyProposal',proposal=deepcopy(f.proposal['ref']),option_ids=ids)
+        emit('SuspendRegisteredWorkers',worker_ids=list(f.control['workers']))
+    elif typ=='approve':
+        human();g=s.get('approval_gate') or {};d=f.user_decision
+        require(m['mode']=='awaiting_approval' and d.get('proposal_commit')==g.get('proposal_commit'),'Exact live proposal approval required')
+        selected=d.get('option_ids',[])
+        require(selected and len(set(selected))==len(selected) and set(selected)<=set(g['proposed_ids']),'Invalid selected options')
+        require(data.get('option_ids')==selected and data.get('proposal_commit')==d['proposal_commit'],'Payload exceeds actual authorization')
+        approved=[o for o in g.get('options',[]) if o.get('id') in selected]
+        require(len(approved)==len(selected),'Missing frozen proposal scope')
+        qids=[]
+        for option in approved:
+            qid=option.get('question_id');require(isinstance(qid,str) and ID.fullmatch(qid),'Invalid approved question ID')
+            require(not any(q['id']==qid for q in s['questions']),'Approved question already exists')
+            qids.append(qid);s['questions'].append({'id':qid,'status':'ready','domain':option.get('domain','research'),'round':1,'research_units_consumed':0})
+            add({'id':'plan:'+qid+':'+c['id'],'kind':'plan','question_id':qid,'status':'ready','priority':30,
+                 'depends_on':[],'dedupe_key':'approved:'+g['proposal_commit']+':'+option['id'],
+                 'resource_keys':['publication'],'owner':None,'attempt':0,'generation':0,'authored_by':[],
+                 'task':option['question'],'success':option['first_test'],'stop':option['stop'],
+                 'origin':'user-approved-proposal','proposal_commit':g['proposal_commit']})
+        require(sum(q.get('status') not in {'fallow','hold','retired','stopped','cancelled','paused'} for q in s['questions'])<=f.control['budgets']['max_active_questions'],'Active question capacity')
+        m['authorizations'].append({**deepcopy(d),'question_ids':qids});m['mode']='running';g['status']='approved';g['approved_ids']=selected;s['status']='ready'
+        # Approvals authorize scope; a planning packet is separately frozen from those exact options.
+        emit('ActivateApprovedOptions',decision=deepcopy(d))
+        emit('ResumeGateSuspendedWorkers',worker_ids=g.get('suspended_worker_ids',[]))
+    elif typ=='pause':
+        human();require(m['mode']!='paused','Already paused');m['paused_from']=m['mode'];m['mode']='paused'
+        emit('SuspendRegisteredWorkers',worker_ids=list(f.control['workers']))
+    elif typ=='resume':
+        human();require(m['mode']=='paused','Not paused');m['mode']=m['paused_from'];m['paused_from']=None
+        if m['mode']=='running':emit('ResumeUserPausedWorkers')
+    elif typ=='health':
+        require(p.role in {'health','front_desk'},'Health authority required')
+        require(data.get('status') in {'healthy','degraded','needs_attention'},'Invalid health status')
+        m['health']=data['status']  # NEVER clears scientific approval hold
+    elif typ=='retry':
+        require(p.role in {'health','front_desk'} and f.terminal_run_ref,'Verified terminal scheduler record required')
+        t=task(s,c.get('task_id'))
+        require(t['status']=='blocked' and t.get('failure_kind')=='execution','Only execution failure retry')
+        require(t.get('attempt',0)<=f.control['budgets']['max_execution_retries'],'Retry limit')
+        require(m['mode']=='running','Cannot retry science under hold')
+        t['generation']+=1;t['owner']=None;t['status']='ready'
+    else:
+        raise Rejected('Unknown command type')
+
+    s['revision']+=1;s['last_writer']='gateway:'+p.worker;s['updated_at']=f.now
+    receipt={'schema':'lab-command-receipt-v1','id':c['id'],'fingerprint':fp,'status':'accepted',
+             'type':typ,'worker_id':p.worker,'revision':s['revision'],'recorded_at':f.now,'response':response}
+    m['receipts'][c['id']]=receipt
+    context={'control':f.control,'intake':list(f.intake)}
+    context_id=digest(context);m.setdefault('contexts',{})[context_id]=deepcopy(context)
+    fact_record=asdict(f);fact_record.pop('control');fact_record.pop('intake')
+    entry={'id':c['id'],'type':typ,'actor':p.worker,'role':p.role,'authority_ref':p.authority_ref,
+           'command':deepcopy(c),'context_hash':context_id,'verified_inputs':fact_record,
+           'command_ref':f.command_ref,'from':before,'to':m['mode'],'revision':s['revision'],
+           'recorded_at':f.now,'payload_hash':digest(c),'previous_hash':m['journal'][-1]['hash'] if m['journal'] else None}
+    entry['hash']=digest(entry);m['journal'].append(entry);m['outbox']+=effects
+    return s,receipt
+
+
+def replay(anchor_state, journal, contexts):
+    """Rebuild admitted state from an anchored checkpoint and already verified inputs.
+    Never performs effects, authentication, evidence verification or new research.
+    """
+    s=deepcopy(anchor_state)
+    for entry in journal:
+        check=deepcopy(entry);claimed_hash=check.pop('hash')
+        require(digest(check)==claimed_hash,'Event hash mismatch')
+        ctx=contexts[entry['context_hash']]
+        facts=Facts(**deepcopy(entry['verified_inputs']),control=deepcopy(ctx['control']),intake=tuple(deepcopy(ctx['intake'])))
+        s,_=apply(s,entry['command'],Principal(entry['actor'],entry['role'],entry['authority_ref']),facts)
+        require(s['_engine']['journal'][-1]['hash']==claimed_hash,'Replay divergence')
+    return s

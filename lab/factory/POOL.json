@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 4,
-  "updated_at": "2026-11-15T03:10:38.821Z",
-  "last_writer": "W1",
+  "revision": 5,
+  "updated_at": "2026-11-15T03:11:32.859Z",
+  "last_writer": "W1-handoff",
   "status": "ready",
   "summary": "F001-S1 completed: one distinct source-falsifiable F001-U2 ready after verified independent review. No physical Yang-Mills gap result.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -217,6 +217,42 @@
         "commit": "eaab4971b59888766ea99415000ccda227522b73"
       },
       "result": null
+    },
+    {
+      "id": "F001-P1",
+      "kind": "publish",
+      "status": "ready",
+      "question_id": "ym-replica-exchange",
+      "priority": 70,
+      "origin": "continuation",
+      "approval_required": false,
+      "created_at": "2026-11-15T03:11:32.859Z",
+      "depends_on": [
+        "F001-S1"
+      ],
+      "dedupe_key": "publish:eaab4971b59888766ea99415000ccda227522b73",
+      "parent_task_ids": [
+        "F001-S1"
+      ],
+      "parent_result_commits": [
+        "eaab4971b59888766ea99415000ccda227522b73"
+      ],
+      "resource_keys": [
+        "publication"
+      ],
+      "attempt": 0,
+      "generation": 0,
+      "owner": null,
+      "authored_by": [],
+      "task": "Sync compatibility pointers from verified authoritative POOL state: research/project-coordination:lab/factory/STATE.json and lab/projects/COORDINATION.json; research/factory-work:lab/projects/ym-replica-exchange/LATEST.json; preserve reviewed F001-U1, next ready F001-U2, status not physical proof. Do not update any scientific evidence, change queue assignments or restart retired tasks.",
+      "success": "Pointers accurately reflect F001-S1 verified artifact and F001-U2 ready; exact Git blob readback with status and source links.",
+      "stop": "If another publisher holds resource, blocked permissions or newer evidence supersedes state, preserve current pointers and report drift; no stale overwrite.",
+      "packet_ref": {
+        "branch": "research/project-coordination",
+        "path": "lab/factory/decisions/F001-S1/2026-11-15T0302Z-W1/RESULT.json",
+        "commit": "eaab4971b59888766ea99415000ccda227522b73"
+      },
+      "result": null
     }
   ],
   "processed_intake_ids": [
@@ -242,6 +278,13 @@
       "queued": "F001-U2",
       "origin": "continuation",
       "detail": "Reviewed narrow/faithful U1. Retire free raw swap only. Enqueue one source-falsifiable gauge-randomized balanced follow-up. No ideation gate or human approval required."
+    },
+    {
+      "at": "2026-11-15T03:11:32.859Z",
+      "type": "projection_sync_queued",
+      "task_id": "F001-P1",
+      "source_commit": "eaab4971b59888766ea99415000ccda227522b73",
+      "detail": "Deferred pointer update to a separate claimed publication slot; POOL is already authoritative."
     }
   ],
   "last_daily_scan": null,

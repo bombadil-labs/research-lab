@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 10,
-  "updated_at": "2026-11-15T04:11:19.757010Z",
+  "revision": 11,
+  "updated_at": "2026-11-15T04:12:23.299049Z",
   "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
@@ -9,7 +9,7 @@
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": null
+      "current_task": "F001-P1"
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -251,7 +251,7 @@
     {
       "id": "F001-P1",
       "kind": "publish",
-      "status": "ready",
+      "status": "running",
       "question_id": "ym-replica-exchange",
       "priority": 70,
       "origin": "continuation",
@@ -270,9 +270,17 @@
       "resource_keys": [
         "publication"
       ],
-      "attempt": 0,
-      "generation": 0,
-      "owner": null,
+      "attempt": 1,
+      "generation": 1,
+      "owner": {
+        "worker_id": "W1",
+        "run_id": "frontdesk-migration-live-smoke-W1-not-scheduled",
+        "token": "d6fbdc03dc24f69a70355a8be737263952c8dd14",
+        "generation": 1,
+        "claimed_at": "2026-11-15T04:12:23.299049Z",
+        "heartbeat_at": "2026-11-15T04:12:23.299049Z",
+        "lease_expires_at": "2026-11-15T05:42:23.299049Z"
+      },
       "authored_by": [],
       "task": "Sync compatibility pointers from verified authoritative POOL state: research/project-coordination:lab/factory/STATE.json and lab/projects/COORDINATION.json; research/factory-work:lab/projects/ym-replica-exchange/LATEST.json; preserve reviewed F001-U1, next ready F001-U2, status not physical proof. Do not update any scientific evidence, change queue assignments or restart retired tasks.",
       "success": "Pointers accurately reflect F001-S1 verified artifact and F001-U2 ready; exact Git blob readback with status and source links.",
@@ -500,6 +508,52 @@
         "payload_hash": "5555b6df812d8fbcc3da398adbc73cd1043c06538c3c3e77c632c6d004d69f94",
         "previous_hash": null,
         "hash": "68188c9a61d9e363ef430e86f37c274ed0c5af71fe430c6b1372811f04d36a97"
+      },
+      {
+        "id": "W1-admission-smoke-publish-claim-v1",
+        "type": "claim",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "6dbbc3fec490417b7afc08b74df0e151cb571a4c:lab/factory/commands/2026-11-15/W1-admission-smoke-publish-claim-v1.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-admission-smoke-publish-claim-v1",
+          "type": "claim",
+          "expected_revision": 10,
+          "task_id": "F001-P1",
+          "run_id": "frontdesk-migration-live-smoke-W1-not-scheduled",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-15T04:12:23.299049Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "d6fbdc03dc24f69a70355a8be737263952c8dd14",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "6dbbc3fec490417b7afc08b74df0e151cb571a4c",
+            "path": "lab/factory/commands/2026-11-15/W1-admission-smoke-publish-claim-v1.json",
+            "blob_sha": "c74451040e42bbe12db439474f1731b96a265b66",
+            "github_actor": "mbilokonsky"
+          }
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "6dbbc3fec490417b7afc08b74df0e151cb571a4c",
+          "path": "lab/factory/commands/2026-11-15/W1-admission-smoke-publish-claim-v1.json",
+          "blob_sha": "c74451040e42bbe12db439474f1731b96a265b66",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 11,
+        "recorded_at": "2026-11-15T04:12:23.299049Z",
+        "payload_hash": "8d12a0d184c6ec04340c405e58bfb3bf0db453ff3c9781620aa4aed9608d0647",
+        "previous_hash": "68188c9a61d9e363ef430e86f37c274ed0c5af71fe430c6b1372811f04d36a97",
+        "hash": "6a83ae682e754d1af54d2f7e33f36f2f9209e9b982577c26a991bbadebd5e5f1"
       }
     ],
     "receipts": {
@@ -516,6 +570,28 @@
           "mode": "running",
           "revision_before": 9,
           "task_count": 7
+        }
+      },
+      "W1-admission-smoke-publish-claim-v1": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-admission-smoke-publish-claim-v1",
+        "fingerprint": "a698be837368c13692ede6adcbadd46a54e08a3d0983f0e493eed8b42aba4ae5",
+        "status": "accepted",
+        "type": "claim",
+        "worker_id": "W1",
+        "revision": 11,
+        "recorded_at": "2026-11-15T04:12:23.299049Z",
+        "response": {
+          "task_id": "F001-P1",
+          "owner": {
+            "worker_id": "W1",
+            "run_id": "frontdesk-migration-live-smoke-W1-not-scheduled",
+            "token": "d6fbdc03dc24f69a70355a8be737263952c8dd14",
+            "generation": 1,
+            "claimed_at": "2026-11-15T04:12:23.299049Z",
+            "heartbeat_at": "2026-11-15T04:12:23.299049Z",
+            "lease_expires_at": "2026-11-15T05:42:23.299049Z"
+          }
         }
       }
     },

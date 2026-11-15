@@ -161,6 +161,7 @@ def project_outbox(api,state):
         if bundle is None:bundle={'schema':'research-finding-bundle-v1','question_id':result.get('question_id','unknown'),'claims':[],'relations':[]}
         record={'artifact':{'repository':REPO,'commit':a['commit'],'path':a.get('bundle_path',a['result_path'])},
                 'bundle':bundle,'asserted_by':effect['payload']['worker_id'],
+                'contributors':effect['payload'].get('contributors',[effect['payload']['worker_id']]),
                 'recorded_at':next(e['recorded_at'] for e in state['_engine']['journal'] if effect['id'].startswith(e['id']+':'))}
         if effect['kind']=='ProjectReview':
             target=effect['payload']['target_ref']

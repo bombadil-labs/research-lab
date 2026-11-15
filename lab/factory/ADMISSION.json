@@ -1,12 +1,18 @@
 {
   "schema": "lab-admission-config-v3",
-  "enabled": false,
-  "migration_authorized": false,
+  "enabled": true,
+  "migration_authorized": true,
   "allowed_github_actors": ["mbilokonsky"],
   "runtime": "GitHub Actions; trusted code checked out from main",
   "queue": "research/project-coordination:lab/factory/POOL.json",
   "protocol": "main:lab/factory/engine/PROTOCOL.md",
   "source_trust": "Authenticated repository account and branch lanes; not separately credentialed worker identities",
   "human_control": "manual workflow_dispatch only; worker inbox cannot impersonate front desk",
-  "status": "staged; existing work drains before activation"
+  "status": "core admission enabled after worker schedules paused and in-flight review completed; end-to-end smoke verification in progress",
+  "staged_not_live": [
+    "frontdesk.py main-branch authorization adapter is not yet called by the deployed runner",
+    "decision transition artifact binding and review decision_leverage extraction need the blocked runner update",
+    "Do not submit decision commands or assume automatic round renewal until host adapter is landed"
+  ],
+  "tooling_note": "Final runner.py update was blocked by tool safety checks. Existing tested host is retained; no attempt was made to bypass that block. Core claim/heartbeat/complete/review/lineage/gate/graph path is independently exercised."
 }

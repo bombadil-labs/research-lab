@@ -1,4 +1,22 @@
-# Admission v3 — operational protocol
+# Admission v3/v4 — operational protocol
+
+## Planner handoffs: user-authorized repair (November 16, 2026)
+
+Read [PLANNER_HANDOFFS.md](PLANNER_HANDOFFS.md) for the v4 `recover_handoff`
+transition and atomic `enqueue`/`decision` finalization. Before exiting merely
+because your stable worker owns an expired planner, inspect its original
+immutable REPORT/RESULT and accepted handoff. A verified, unambiguous completed
+plan/synthesis can be finalized through the gateway without re-execution,
+scheduler-death assumptions, direct POOL edits or new approvals. Missing or
+ambiguous evidence still blocks recovery. No planner speculation is introduced.
+
+Finished planners should use `data.finalize: true` plus `data.artifact` in their
+enqueue/decision command. The parent completion and child creation/question
+decision share one POOL compare-and-swap. The trusted host verifies original
+worker/run identity and actual frozen packet files; existing scope/review/budget
+gates remain. Lost standalone receipts are reconstructed from the already
+accepted embedded receipt before re-opening a now-completed owner. Worker wake
+instructions are in [V4_WORKER_WAKE.md](V4_WORKER_WAKE.md); schedules are unchanged.
 
 ## Conditional user-approved follow-ons (November 16, 2026)
 
@@ -11,7 +29,7 @@ Myk has provisionally approved **IG26-B / residual-memory-closure** *after* **IG
 - The gateway receipt for the actual conditional approval is at `research/project-coordination:lab/factory/receipts/FRONT_DESK/arm-ig26-b-after-a-20261116-v2.json`. An earlier rejected record is retained in history, not rewritten.
 
 
-**Staged v4 addition (not automatically live):** see
+**V4 addition (gated by canonical mode):** see
 [SPECULATIVE_V4.md](SPECULATIVE_V4.md) and
 [V4_WORKER_WAKE.md](V4_WORKER_WAKE.md).
 The deterministic gateway now supports attempt-level `checkpoint`,
@@ -72,7 +90,7 @@ Human control is the manual GitHub Actions workflow_dispatch channel, not worker
 
 Accepted command, event journal, verified inputs, receipt and side-effect intents share one expected-SHA POOL write. A crash before the separate receipt file is recovered by retrying the identical command; no second claim. Changed content under the same ID is rejected. A stale expected revision requires a new request ID after rereading state. Journal replay performs no side effects.
 
-The workflow scans durable lane inboxes, so coalesced workflow triggers do not discard command files. Hourly workers trigger processing; there is no new high-frequency scheduler. Daily health checks delayed receipts, failures and projection drift. A late or expired owner cannot publish canonical completion. Unknown liveness is not failure and does not authorize automatic theft.
+The workflow scans durable lane inboxes, so coalesced workflow triggers do not discard command files. Hourly workers trigger processing; there is no new high-frequency scheduler. Daily health checks delayed receipts, failures and projection drift. A late or expired owner cannot publish canonical completion. Unknown liveness is not failure and does not authorize automatic theft. The narrow planner-handoff exception above admits verified finalization by a separate gateway command, not publication under an expired token.
 
 Health observations cannot clear user approval. The retry reducer requires a verified terminal scheduler fact. This GitHub-only host cannot independently query ChatGPT automation history, so ambiguous lease recovery is deliberately escalated to the front desk rather than accepting a model-supplied terminal flag.
 
@@ -86,7 +104,7 @@ Main code, workflow definitions, CONTROL, INBOX and manual control are administr
 
 ## Verification and graph backend
 
-Run python3 -m unittest discover -s lab/factory/tests -v. The initial suite contains 65 local checks for mode/lease/dependency/capacity/approval/idempotency/replay, typed records, graph ordering/conflicts and an adapter crash after queue commit. CI repeats those checks before admission.
+Run python3 -m unittest discover -s lab/factory/tests -v. The initial suite contains 65 local checks for mode/lease/dependency/capacity/approval/idempotency/replay, typed records, graph ordering/conflicts and an adapter crash after queue commit. CI repeats those checks before admission. Planner-handoff regressions additionally cover original-run provenance, expired-owner fencing, atomic enqueue/decision, hold rejection, and receipt recovery after POOL commit.
 
 Pilot: python3 lab/factory/engine/knowledge.py lab/factory/knowledge/seed-records.json --output /tmp/graph.json --sqlite /tmp/graph.sqlite --related intuition:IP-09
 

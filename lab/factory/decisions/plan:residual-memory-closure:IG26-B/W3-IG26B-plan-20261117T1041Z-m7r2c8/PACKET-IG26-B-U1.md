@@ -1,0 +1,55 @@
+# IG26-B-U1 · Frozen finite ECA54 residual-memory projection experiment
+
+**Authorization:** Conditional user approval IG26-B, activated by gateway on 2026-11-17 at revision 45, following independently reviewed and terminally stopped IG26-A. **Parent plan:** `plan:residual-memory-closure:IG26-B`, W3 run `W3-IG26B-plan-20261117T1041Z-m7r2c8`. **Question:** What *minimal memory* of discarded variables enables predictions across at least two future continuations from a lossy coarse state, without restoring the fine microstate? This is **one bounded research unit** in finite deterministic dynamical coarse-graining, not research in A, a Wet Math repo, Yang–Mills, holography or QEC.
+
+## A→B handoff that constrains, but does not answer, the experiment
+
+- IG26-A's **source-pinned positive result**, at `research/factory-work@66eec7540fc167afd4424c956d320aae8b91b785`, independently checked at `research/new-project-review@a2007394fce62d7caabab68682f61fa364586fb6`: finite S3 interface responses can be reproduced exactly by an 11-state gauge quotient; specific 9-state summaries compress by 2/11 but trade nonzero prediction errors after one/two spatial joins. Response-specific equivalence is a sensible finite diagnostic.
+- **Negative results:** neither 9-state representation is jointly exact; the 11-state exact summary is just orbit information; distinct original states collide and produce distinct response laws (the pairwise 1/200 witness is **not** reconstruction error 1/300). Both A kernels have constant row sum 60, so adjoining the second region does **not** reweight the previous AB marginal. No context-uniform theorem, all-summary minimality, dynamical closure, holographic code or physical YM inference was established. A was stopped by accepted synthesis `research/project-coordination@f4616ade162d8140ca76a9ee64c27cd93d7079f9`, `no_continuation=true`.
+- The **testable analogy only** is whether predictive equivalence under a declared continuation family can survive a deliberately lossy projection with a measurable bit budget. Spatial S3 gluing and temporal ECA evolution have different domains and conditioning measures. No transfer of A's 9/11 fractions, orbital interpretation or Markov-row property to ECA is assumed.
+
+## 0. Scope, falsifier, registration
+
+**One source-defined test**: exact elementary cellular automaton Rule 54 on a synchronous periodic 12-cell binary ring, under the uniform distribution over all 2^12=4096 starting states. Enumerate all trajectories and every projected observation at fixed observation time t=3 and horizons 1,2. A deterministic rule is not automatically Markov after observation. Rule 54 local map `f(l,c,r)=(54 >> (4*l+2*c+r)) & 1`, i.e. neighborhoods 111,110,101,100,011,010,001,000 map respectively 0,0,1,1,0,1,1,0. Apply all cells **simultaneously**, indices modulo 12. Validate lookup against this truth table.
+
+A predeclared **negative** is a valid completed unit. No research result, numerical advantage or conceptual equivalence is claimed in this frozen packet. Do not adjust ring length, projection, held-out partition, residual features or observation time to rescue a favorable finding. If any diagnostic fails, report that fact rather than retuning.
+
+## 1. Fine state, projected state and genuinely available memory
+
+Let `x_t(s0)=F^t(s0)` from initial state `s0`, with cells `x_t[i]` indexed 0..11. The coarse observation is `C_t=(x_t[0],x_t[1])`, **four possible symbols**, chosen at t=3. Its future two-step **joint path** is `Y_{12}=(C_{t+1},C_{t+2})` (at most 16 outcomes); also score `Y_1=C_{t+1}` and `Y_2=C_{t+2}` separately. Do not reduce their joint law to two separate marginals.
+
+Predeclare the dictionary, without training-driven feature selection:
+- `S_0=C_t`: present only, **at most four labels**, baseline.
+- `S_{H0}=(C_t, C_{t-1}[0])`: one **historically observed** bit, **at most eight labels**.
+- `S_{H1}=(C_t, C_{t-1}[1])`: competing historically observed bit, **at most eight labels**. Both one-bit candidates are compared; select neither post-hoc.
+- `S_{X2}=(C_t, x_t[2])`: one extra *current but unobserved under C* fine bit, **at most eight labels**, **diagnostic only** (not an implementable coarse observer). This is a cost-matched information-access check, not evidence that the observer can measure it.
+- `S_{H2}=(C_t,C_{t-1})`: two observed history bits, **at most sixteen labels**, optional upper-budget sensitivity control only. Never compare its accuracy to the 8-label candidates as though costs match.
+- `S_{full}=x_t`: exact fine-state oracle, nominal 4096 labels, empirically count distinct reachable x_t at observation time; not a compression candidate.
+
+A single prior coarse bit is a legitimate temporal memory trace accessible to an observer who recorded the past; it is not a hidden current microstate or an oracle future bit. `S_{X2}` intentionally uses a **different observation-access assumption** and therefore cannot establish achievable coarse-process closure. The frozen candidates ask only minimum **among this dictionary**, never unrestricted causal-state or Kolmogorov minimality. Report actual occupied label counts as well as theoretical caps, to prevent phantom compression.
+
+## 2. Exact enumerable predictions and errors
+
+Use the **uniform initial prior** `mu(s0)=1/4096` and count multiplicities even where multiple initial states reach the same fine state. For every representation S and target `Y_h` (h=1,2,12), count exact integer joint histograms `n(s,y)` and cell frequencies `n(s)`, then set `p_h(y|S=s)=n(s,y)/n(s)` with exact rational arithmetic (Python `Fraction` or equivalent). For each original initial state, the fine-state oracle predicts the realized future outcome `Y_h(s0)` deterministically.
+
+Compute:
+`E_h(S)=(1/4096) * sum_{s0} TV(delta_{Y_h(s0)}, p_h(.|S(s0))) = (1/4096) * sum_{s0} [1-p_h(Y_h(s0)|S(s0))]`.
+Also report `E_h^{max}(S)=max_{s0}[1-p_h(Y_h(s0)|S(s0))]`, full joint categorical distributions in witness cells, and explicit pairs of initial states sharing S but with distinct `Y_{12}`. The risk is **Bayes prediction error as TV to realized deterministic future** under this exact finite measure, not a claim that each state has a stochastic future. Report the first and second horizon errors **and their joint path error**; show relative gain `(E_{12}(S_0)-E_{12}(S_H))/E_{12}(S_0)` only if denominator positive. Validate `E_h(S_full)=0`, total probabilities=1, deterministic updates and counts=4096.
+
+For cost, report `|im(S)|` and its log2 effective label-bit capacity plus nominal and occupied full fine state counts; show an error-vs-cardinality Pareto table. Also report conditional entropy `H(Y_{12}|S)` with its numerical evaluation clearly separated from the **exact rational** TV results. The one-bit candidates must be compared at the same **eight-label ceiling**; baseline S0 has a four-label ceiling and is explicitly a lower-budget reference. No blanket statement that improvement from refining a state is novel: for a nested refinement, in-sample Bayes error cannot increase by construction.
+
+## 3. Held-out starting-state control and stop rule
+
+Before any computation, hold out `s0` iff `int(SHA256(ASCII("IG26-B-U1:"+decimal(s0))),16) mod 5 == 0`. Fit conditional `p(Y|S)` *only on other initial states*, using pseudocount `alpha=1` for **every** categorical outcome (4 categories per single horizon; 16 for joint). Evaluate held-out mean `1-p(Y_{​observed}|S)` for h=1,2,12; report exact fold sizes, missing/unseen labels, and that the split is over initial states, **not statistically independent trajectories**. Full fine-state comparison stays a mechanistic deterministic F-oracle, not a fitted 4096-class training estimator, and is labeled accordingly. Do not retune on held-out outcomes. A simple no-memory frequency predictor and S0 are controls.
+
+**Decision criterion (predeclared, exploratory rather than significance test):** a candidate one-bit *observed history* representation (H0 or H1) counts as practically promising if it yields at least **5% relative reduction** of the census two-step **joint path** Bayes-TV risk against S0, also improves held-out joint risk under the fixed pseudocount rule, while retaining no more than eight occupied labels. Record whether improvement is genuinely two-horizon (Y1/Y2/Y12) or only one-horizon. Show comparisons to the other historical bit and X2 at their equal eight-label ceilings; any known information advantage of X2 must not be silently ascribed to memory. This threshold is a bounded engineering discriminator, not a new mathematical theorem.
+
+**Stop after this single unit** if the one-bit history gives no meaningful multi-step gain at fixed budget, or if all the observed gain is an unsurprising instance of known causal-state/hidden-state memory with no additional source-defined mechanism. If first criterion succeeds but novelty remains ordinary, report the positive finite numeric observation and the **negative novelty assessment** together; do not generate an automatic second scientific unit without independent review and a materially new within-scope falsifier. Do not search for better feature bits after seeing outcomes under this packet.
+
+## 4. Sources, reproducibility and non-claims
+
+Primary declarations already reopened for the planner: Shalizi–Crutchfield [cond-mat/9907176](https://arxiv.org/abs/cond-mat/9907176) establishes causal-state predictive minimality under its assumptions; Chorin–Hald–Kupferman [math/0101022](https://arxiv.org/abs/math/0101022) derives non-Markovian optimal prediction with unresolved-dynamics memory; van Enter–Fernández–Sokal [hep-lat/9210032](https://arxiv.org/abs/hep-lat/9210032) documents pathological non-Gibbsian spatial RG transforms (**not a temporal ECA result**); Redeker [1012.0158](https://arxiv.org/abs/1012.0158) analyzes Rule 54 localized structures. Rule54 update orientation is checked against [MathWorld Rule 54](https://mathworld.wolfram.com/Rule54.html). Novelty is **high-overlap/not established**; these sources do not imply this chosen finite table has already been computed, but no priority claim is made.
+
+Executable worker shall commit `REPORT.md`, `RESULT.json`, `SOURCE_MANIFEST.json`, `BUNDLE.json`, raw enumerator, actual output and representative witness checks under `research/factory-work:lab/factory/work/IG26-B-U1/<admitted-run-id>/`; BUNDLE claims point to **already committed immutable evidence** and do not assert physical YM or universal closure. RESULT must include its admitted v4 attempt_id. A different stable worker from the author/contributors must review scientific arithmetic **and** narrative fidelity at exact target commit. The planner's completion is not a finding, and this packet does not self-authorize new questions.
+
+**Non-claims:** no equivalence of spatial gluing and temporal dynamics, no QEC/AdS/CFT, no source-defined Yang–Mills physical decay, no formal theorem of minimal memory, no RG time-scale identification, no causal-state rediscovery sold as novelty.

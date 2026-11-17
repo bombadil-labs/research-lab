@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 55,
-  "updated_at": "2026-11-17T15:41:15.947644Z",
+  "revision": 56,
+  "updated_at": "2026-11-17T16:51:50.273019Z",
   "last_writer": "gateway:W3",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
@@ -17,7 +17,7 @@
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
-      "current_task": "IG26-B-U1-R-2411bc6d-S"
+      "current_task": null
     },
     "HEALTH": {
       "automation_id": "Automation_6671aff3269081919b1815c32a757238",
@@ -89,14 +89,26 @@
     },
     {
       "id": "residual-memory-closure",
-      "status": "review_pending",
+      "status": "stopped",
       "domain": "finite-state processes and dynamical coarse graining",
       "round": 1,
       "research_units_consumed": 1,
       "origin": "conditional-user-approval",
       "approved_option_id": "IG26-B",
       "after_question_id": "gluing-adequacy",
-      "consecutive_no_leverage": 1
+      "consecutive_no_leverage": 1,
+      "decisions": [
+        {
+          "action": "stop",
+          "artifact": {
+            "branch": "research/project-coordination",
+            "commit": "3f9bed5375219b734cdf50b59493325a7d7a80ef",
+            "report_path": "lab/factory/decisions/IG26-B-U1-R-2411bc6d-S/W3-IG26B-U1S-20261117T1540Z-z6q9p2/REPORT.md",
+            "result_path": "lab/factory/decisions/IG26-B-U1-R-2411bc6d-S/W3-IG26B-U1S-20261117T1540Z-z6q9p2/RESULT.json"
+          },
+          "at": "2026-11-17T16:51:50.273019Z"
+        }
+      ]
     }
   ],
   "tasks": [
@@ -1440,7 +1452,7 @@
       "id": "IG26-B-U1-R-2411bc6d-S",
       "kind": "synthesis",
       "question_id": "residual-memory-closure",
-      "status": "running",
+      "status": "completed",
       "priority": 30,
       "depends_on": [
         "IG26-B-U1-R-2411bc6d"
@@ -1451,17 +1463,36 @@
       ],
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W3",
-        "run_id": "W3-IG26B-U1S-20261117T1540Z-z6q9p2",
-        "token": "63bb8c03b4e75be2b96ae8eef1fad147763f7700",
-        "generation": 1,
-        "claimed_at": "2026-11-17T15:41:15.947644Z",
-        "heartbeat_at": "2026-11-17T15:41:15.947644Z",
-        "lease_expires_at": "2026-11-17T17:11:15.947644Z"
+      "owner": null,
+      "authored_by": [
+        "W3"
+      ],
+      "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "attempt_history": [
+        {
+          "worker_id": "W3",
+          "run_id": "W3-IG26B-U1S-20261117T1540Z-z6q9p2",
+          "token": "63bb8c03b4e75be2b96ae8eef1fad147763f7700",
+          "generation": 1,
+          "claimed_at": "2026-11-17T15:41:15.947644Z",
+          "heartbeat_at": "2026-11-17T15:41:15.947644Z",
+          "lease_expires_at": "2026-11-17T17:11:15.947644Z",
+          "disposition": "handoff-finalized",
+          "finalized_at": "2026-11-17T16:51:50.273019Z"
+        }
+      ],
+      "result": {
+        "branch": "research/project-coordination",
+        "commit": "3f9bed5375219b734cdf50b59493325a7d7a80ef",
+        "report_path": "lab/factory/decisions/IG26-B-U1-R-2411bc6d-S/W3-IG26B-U1S-20261117T1540Z-z6q9p2/REPORT.md",
+        "result_path": "lab/factory/decisions/IG26-B-U1-R-2411bc6d-S/W3-IG26B-U1S-20261117T1540Z-z6q9p2/RESULT.json",
+        "evidence_class": "source-pinned synthesis of W1 exact 4096-state Rule54 computation and W2 independent exact-target re-enumeration; prior-art audit inherited from pinned sources; no new experiment or Lean compilation",
+        "scientific_verdict": "stop IG26-B after independently confirmed 5.2805844% finite history improvement but no novel closure mechanism beyond established memory/causal-state principles",
+        "narrative_verdict": "faithful to conditional residual-memory question and positive/negative A handoff; no spatial-temporal equivalence claimed",
+        "no_continuation": true,
+        "review_status": "not-applicable"
       },
-      "authored_by": [],
-      "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop."
+      "completed_at": "2026-11-17T16:51:50.273019Z"
     }
   ],
   "processed_intake_ids": [
@@ -4374,6 +4405,83 @@
         "payload_hash": "1d343fa53ad37503b6d32866cb758cc76a101b978dac0ea62918dcd2560d84ea",
         "previous_hash": "2c27a4495d1965760dae98c5afd49f0557b804ed5d842eaa2c2e620ca0068b44",
         "hash": "2858a51ba1fc3ddd543fb66395c3ae19a3f87f698f4a0e61694221df687be473"
+      },
+      {
+        "id": "W3-decision-IG26B-U1S-r55-3f9bed-v1",
+        "type": "decision",
+        "actor": "W3",
+        "role": "worker",
+        "authority_ref": "f41731c52df9d6e199b5cba12a102fa6b6b3cc5e:lab/factory/commands/2026-11-17/W3-decision-IG26B-U1S-r55-3f9bed-v1.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W3-decision-IG26B-U1S-r55-3f9bed-v1",
+          "type": "decision",
+          "expected_revision": 55,
+          "task_id": "IG26-B-U1-R-2411bc6d-S",
+          "run_id": "W3-IG26B-U1S-20261117T1540Z-z6q9p2",
+          "lease_token": "63bb8c03b4e75be2b96ae8eef1fad147763f7700",
+          "generation": 1,
+          "data": {
+            "action": "stop",
+            "finalize": true,
+            "artifact": {
+              "branch": "research/project-coordination",
+              "commit": "3f9bed5375219b734cdf50b59493325a7d7a80ef",
+              "report_path": "lab/factory/decisions/IG26-B-U1-R-2411bc6d-S/W3-IG26B-U1S-20261117T1540Z-z6q9p2/REPORT.md",
+              "result_path": "lab/factory/decisions/IG26-B-U1-R-2411bc6d-S/W3-IG26B-U1S-20261117T1540Z-z6q9p2/RESULT.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-17T16:51:50.273019Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/project-coordination",
+              "commit": "3f9bed5375219b734cdf50b59493325a7d7a80ef",
+              "report_path": "lab/factory/decisions/IG26-B-U1-R-2411bc6d-S/W3-IG26B-U1S-20261117T1540Z-z6q9p2/REPORT.md",
+              "result_path": "lab/factory/decisions/IG26-B-U1-R-2411bc6d-S/W3-IG26B-U1S-20261117T1540Z-z6q9p2/RESULT.json"
+            },
+            "attempt_id": null,
+            "task_id": "IG26-B-U1-R-2411bc6d-S",
+            "evidence_class": "source-pinned synthesis of W1 exact 4096-state Rule54 computation and W2 independent exact-target re-enumeration; prior-art audit inherited from pinned sources; no new experiment or Lean compilation",
+            "scientific_verdict": "stop IG26-B after independently confirmed 5.2805844% finite history improvement but no novel closure mechanism beyond established memory/causal-state principles",
+            "narrative_verdict": "faithful to conditional residual-memory question and positive/negative A handoff; no spatial-temporal equivalence claimed",
+            "target_commit": null,
+            "no_continuation": true,
+            "question_id": "residual-memory-closure",
+            "worker_id": "W3",
+            "run_id": "W3-IG26B-U1S-20261117T1540Z-z6q9p2",
+            "packet_paths": [],
+            "planner_identity_verified": true
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "d83979ce49ea039c8c156a9bda8066ee776f6f4a",
+          "command_ref": {
+            "branch": "research/commands-w3",
+            "commit": "f41731c52df9d6e199b5cba12a102fa6b6b3cc5e",
+            "path": "lab/factory/commands/2026-11-17/W3-decision-IG26B-U1S-r55-3f9bed-v1.json",
+            "blob_sha": "4af948aec2e3df297f94eb1a00ee4551c3cd4bb7",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w3",
+          "commit": "f41731c52df9d6e199b5cba12a102fa6b6b3cc5e",
+          "path": "lab/factory/commands/2026-11-17/W3-decision-IG26B-U1S-r55-3f9bed-v1.json",
+          "blob_sha": "4af948aec2e3df297f94eb1a00ee4551c3cd4bb7",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 56,
+        "recorded_at": "2026-11-17T16:51:50.273019Z",
+        "payload_hash": "8ab334ae1ee2b9f724b96abeb20899a4c2ca9ee977694332cca6dad6d78756b4",
+        "previous_hash": "2858a51ba1fc3ddd543fb66395c3ae19a3f87f698f4a0e61694221df687be473",
+        "hash": "af7613eda374d7e5e0e1523e04253ff6b804330f127947c9520af47de87c8790"
       }
     ],
     "receipts": {
@@ -5326,6 +5434,33 @@
             "heartbeat_at": "2026-11-17T15:41:15.947644Z",
             "lease_expires_at": "2026-11-17T17:11:15.947644Z"
           }
+        }
+      },
+      "W3-decision-IG26B-U1S-r55-3f9bed-v1": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W3-decision-IG26B-U1S-r55-3f9bed-v1",
+        "fingerprint": "a6fe9608306bfd613bd0dec793b561c0a150857d7287b19acca4fc188112cf78",
+        "status": "accepted",
+        "type": "decision",
+        "worker_id": "W3",
+        "revision": 56,
+        "recorded_at": "2026-11-17T16:51:50.273019Z",
+        "response": {
+          "status": "completed",
+          "task_id": "IG26-B-U1-R-2411bc6d-S",
+          "artifact": {
+            "branch": "research/project-coordination",
+            "commit": "3f9bed5375219b734cdf50b59493325a7d7a80ef",
+            "report_path": "lab/factory/decisions/IG26-B-U1-R-2411bc6d-S/W3-IG26B-U1S-20261117T1540Z-z6q9p2/REPORT.md",
+            "result_path": "lab/factory/decisions/IG26-B-U1-R-2411bc6d-S/W3-IG26B-U1S-20261117T1540Z-z6q9p2/RESULT.json",
+            "evidence_class": "source-pinned synthesis of W1 exact 4096-state Rule54 computation and W2 independent exact-target re-enumeration; prior-art audit inherited from pinned sources; no new experiment or Lean compilation",
+            "scientific_verdict": "stop IG26-B after independently confirmed 5.2805844% finite history improvement but no novel closure mechanism beyond established memory/causal-state principles",
+            "narrative_verdict": "faithful to conditional residual-memory question and positive/negative A handoff; no spatial-temporal equivalence claimed",
+            "no_continuation": true,
+            "review_status": "not-applicable"
+          },
+          "recovered": false,
+          "credited_worker": "W3"
         }
       }
     },

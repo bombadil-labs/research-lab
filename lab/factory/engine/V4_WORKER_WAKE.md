@@ -1,8 +1,10 @@
-# Dual-mode wake policy for hourly W1/W2/W3 (staging text, not installed)
+# Dual-mode wake policy for hourly W1/W2/W3
 
-This file is a proposed worker prompt supplement for **after v4 code has been
-merged**. The live worker automations are unchanged. Do not blindly enable
-v4 behavior before the canonical `POOL._engine.attempt_mode == "v4"`.
+Read the live canonical mode before using v4 behavior. This policy is active only
+when `POOL._engine.attempt_mode == "v4"`; absent that flag, retain the v3 workflow.
+The November 16, 2026 user-authorized planner-handoff repair is specified in
+[PLANNER_HANDOFFS.md](PLANNER_HANDOFFS.md). It does not authorize planner speculation
+or change schedules, models, approvals, research scope or budgets.
 
 1. FIRST read main CONTROL, ADMISSION, engine/PROTOCOL, current POOL and the
    current command lane's accepted receipts. If CONTROL disabled, read-only.
@@ -12,11 +14,16 @@ v4 behavior before the canonical `POOL._engine.attempt_mode == "v4"`.
    accepted gateway receipt checked before work. A pending command is not
    a claim. Recover a lost receipt by re-reading/replaying the identical ID.
 3. For v4, inspect all attempts and available immutable checkpoints/results.
-   **Prefer adopting a host-verifiable completed orphan** before duplicating
-   its computation. For source checkpoint orphan, use `adopt_checkpoint`
+   Before exiting for your own unfinished planner or considering science/ideation,
+   inspect expired `plan`/`synthesis` handoffs. If the exact original report/result
+   and its single accepted enqueue/decision satisfy `PLANNER_HANDOFFS.md`, submit
+   `recover_handoff` and verify its receipt. This only finalizes existing work;
+   it does not claim a fresh task, replay a side effect or assert scheduler death.
+   **Prefer adopting a host-verifiable completed scientific orphan** before
+   duplicating computation. For source checkpoint orphan, use `adopt_checkpoint`
    only after your replacement attempt is admitted; preserve original authors.
-4. If a worker's previous attempt is still running but has no gateway-accepted
-   progress for 180 minutes, submit `fence_stalled` as an operational
+4. If a worker's previous scientific/review attempt is still running but has no
+   gateway-accepted progress for 180 minutes, submit `fence_stalled` as an operational
    observation (no assertion that its scheduler run died). Wait for accepted
    receipt. This may reclaim even your own stale worker slot.
 5. If a task has no verified progress for >=180 minutes and an eligible slot
@@ -33,6 +40,11 @@ v4 behavior before the canonical `POOL._engine.attempt_mode == "v4"`.
    evidence_class, scientific_verdict, and review target_commit where needed.
    Commit REPORT/RESULT and typed BUNDLE if science, read back exact commit,
    submit `complete`, and only claim success after accepted receipt.
+   For finished plan/synthesis, prefer atomic `enqueue` or `decision` with
+   `data.finalize=true` and an already-committed `data.artifact`. Planning RESULT
+   also identifies worker_id/run_id and frozen packet path(s); descendants pin
+   that same commit and packet. The gateway completes the planner in the same
+   transaction, so do not submit another `complete` after accepted finalization.
 8. If fenced or superseded, do not submit `complete` or create new tasks.
    A late fully verifiable finding may use `late_evidence` (noncanonical).
    Report conflicting scientific conclusions for independent audit.
@@ -45,11 +57,13 @@ v4 behavior before the canonical `POOL._engine.attempt_mode == "v4"`.
 11. Before ideation check **pool-wide** pending reviews, running/silent
     attempts, orphan artifacts, late evidence and outstanding recovery.
     Any unresolved liveness means operational blockage, not exhaustion.
+    Check armed conditional follow-ons as required by PROTOCOL; B cannot be
+    activated until the original A completion/review/synthesis gate passes.
 12. Do not change schedules, enable workers, approve an ideation slate,
     publish externally, execute costly Actions, or write any other repo.
 
-Daily HEALTH reads all attempts, emitted `ReviewLateEvidence` and
-`DecompositionNeeded` intents, and accepted receipts; it can issue admitted
-`fence_stalled` and `recover_complete` while in running mode. Health
-does not fabricate scheduler terminal facts and does not resume an approval
-hold. Routine steady-state reports remain compact.
+Daily HEALTH reads all attempts, expired planner handoffs, emitted
+`ReviewLateEvidence` and `DecompositionNeeded` intents, and accepted receipts;
+it can issue admitted `fence_stalled`, `recover_complete` and `recover_handoff`
+while in running mode. Health does not fabricate scheduler terminal facts and
+does not resume an approval hold. Routine steady-state reports remain compact.

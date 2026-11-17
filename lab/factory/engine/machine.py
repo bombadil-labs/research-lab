@@ -444,6 +444,9 @@ def apply(old,c,p,f):
              scientific_verdict=f.artifact.get('scientific_verdict'),evidence_class=f.artifact.get('evidence_class'),
              canonical_winner=t.get('winning_attempt_id'))
         response={'recorded':True,'canonical':False,'artifact':evidence}
+    elif typ=='recover_handoff':
+        from handoffs import recover_handoff
+        response=recover_handoff(s,c,p,f)
     elif typ in {'complete','fail','recover_complete'}:
         t=task(s,c.get('task_id')) if typ=='recover_complete' else owned(s,c,p,f)
         require(m['mode']=='running' or (t['kind']=='reconcile' and m['mode']=='awaiting_approval'), 'Mode blocks completion')
@@ -558,12 +561,13 @@ def apply(old,c,p,f):
     elif typ=='enqueue':
         parent=owned(s,c,p,f)
         require(m['mode']=='running' and parent['kind'] in {'synthesis','plan'},'Only running planner may enqueue')
+        require(type(data.get('finalize',False)) is bool,'finalize must be boolean')
         items=data.get('tasks');require(isinstance(items,list) and 0<len(items)<=4,'One to four bounded descendants')
         for raw in items:
             require(raw.get('question_id')==parent['question_id'],'New agenda needs user authority')
             admitted_question(s,raw['question_id'],f)
             require(raw.get('origin')=='continuation' and raw.get('lineage_reason'),'Continuation provenance required')
-            first_plan=parent['kind']=='plan' and (parent.get('dedupe_key','').startswith('intake:') or parent.get('origin')=='user-approved-proposal')
+            first_plan=parent['kind']=='plan' and (parent.get('dedupe_key','').startswith('intake:') or parent.get('origin') in {'user-approved-proposal','user-approved-conditional-followon'})
             if not first_plan:
                 require(raw.get('parent_task_ids') and raw.get('parent_result_commits'),'Immutable parent refs required')
                 for pid in raw['parent_task_ids']:
@@ -583,9 +587,20 @@ def apply(old,c,p,f):
                 new['intake_authorization_ref']=f.command_ref
             new['resource_keys']=sorted(resources(new));add(new)
         question(s,parent['question_id'])['status']='ready'
+        if data.get('finalize') is True:
+            from handoffs import finish_handoff, verify_descendants
+            require(f.artifact is not None,'Verified planning artifact required')
+            verify_descendants(s,parent,items,f.artifact)
+            response=finish_handoff(s,parent,c,p,f)
+            response['enqueued_task_ids']=[raw['id'] for raw in items]
+            for raw in items:
+                child=task(s,raw['id'])
+                child['parent_task_ids']=sorted(set(child.get('parent_task_ids',[]))|{parent['id']})
+                child['parent_result_commits']=sorted(set(child.get('parent_result_commits',[]))|{f.artifact['ref']['commit']})
     elif typ=='decision':
         parent=owned(s,c,p,f)
         require(m['mode']=='running' and parent['kind'] in {'synthesis','plan'},'Owned planner required')
+        require(type(data.get('finalize',False)) is bool,'finalize must be boolean')
         require(f.artifact and f.artifact.get('ref')==data.get('artifact'),'Read-back decision artifact required')
         action=data.get('action');q=question(s,parent['question_id'])
         require(action in {'pause','stop','renew'},'Unknown question decision')
@@ -604,6 +619,9 @@ def apply(old,c,p,f):
                 if child.get('question_id')==q['id'] and child['id']!=parent['id'] and child['status'] in {'ready','blocked'} and child['kind'] in SCIENCE|{'plan','synthesis'}:
                     child['status']='cancelled';child['cancelled_by_decision']=deepcopy(f.artifact['ref'])
         q.setdefault('decisions',[]).append({'action':action,'artifact':deepcopy(f.artifact['ref']),'at':f.now})
+        if data.get('finalize') is True:
+            from handoffs import finish_handoff
+            response=finish_handoff(s,parent,c,p,f)
     elif typ=='effect_receipt':
         effect=next((x for x in m['outbox'] if x['id']==data.get('effect_id')),None)
         require(effect and p.role in {'worker','health','front_desk'},'Known effect required')

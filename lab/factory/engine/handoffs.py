@@ -1,0 +1,147 @@
+"""Atomic planner handoffs and recovery of already-admitted, stranded handoffs.
+
+Pure transitions only. No task execution, scheduler-death claim, new approval,
+science promotion, or external side-effect replay. The host supplies verified
+original-run artifacts; machine.apply supplies the journal/receipt/CAS boundary.
+"""
+from copy import deepcopy
+
+PLANNERS = frozenset({'plan', 'synthesis'})
+
+
+def _artifact(task, command, facts):
+    from machine import require, SHA, ID
+    require(task.get('kind') in PLANNERS and task.get('status') == 'running',
+            'Only a running plan/synthesis can finalize a handoff')
+    owner = task.get('owner') or {}
+    require(owner.get('worker_id') and isinstance(owner.get('run_id'), str)
+            and ID.fullmatch(owner['run_id']), 'Original planner identity missing')
+    artifact = facts.artifact
+    require(artifact and artifact.get('ref') == command.get('data', {}).get('artifact')
+            and artifact.get('planner_identity_verified') is True,
+            'Host-verified original planner artifact required')
+    require(artifact.get('task_id') == task['id']
+            and artifact.get('question_id') == task['question_id']
+            and artifact.get('worker_id') == owner['worker_id']
+            and artifact.get('run_id') == owner['run_id'],
+            'Planner artifact identity mismatch')
+    ref = artifact['ref']
+    prefix = 'lab/factory/decisions/' + task['id'] + '/' + owner['run_id'] + '/'
+    require(ref.get('branch') == 'research/project-coordination'
+            and SHA.fullmatch(ref.get('commit', '')) is not None
+            and all(ref.get(k, '').startswith(prefix) for k in ('report_path', 'result_path')),
+            'Planner artifact outside original run namespace')
+    return owner, artifact
+
+
+def finish_handoff(state, task, command, principal, facts, *, recovered=False):
+    """Finish the original obligation; never credit an operational rescuer as author."""
+    from machine import require
+    owner, artifact = _artifact(task, command, facts)
+    require(state['_engine']['mode'] == 'running' and facts.control.get('enabled') is True,
+            'Handoff finalization cannot bypass a lab hold')
+    require((state.get('approval_gate') or {}).get('status') not in
+            {'paused', 'awaiting_approval', 'ideating'}, 'Approval gate blocks handoff')
+    result = deepcopy(artifact['ref'])
+    result.update(evidence_class=artifact['evidence_class'],
+                  scientific_verdict=artifact['scientific_verdict'],
+                  narrative_verdict=artifact.get('narrative_verdict', 'unclear'),
+                  no_continuation=artifact.get('no_continuation', False),
+                  review_status='not-applicable')
+    history = deepcopy(owner)
+    history['disposition'] = 'handoff-recovered' if recovered else 'handoff-finalized'
+    history['finalized_at'] = facts.now
+    task.setdefault('attempt_history', []).append(history)
+    task.update(status='completed', owner=None, result=result, completed_at=facts.now)
+    task['authored_by'] = sorted(set(task.get('authored_by', [])) | {owner['worker_id']})
+    worker = state['workers'].get(owner['worker_id'])
+    if worker and worker.get('current_task') == task['id']:
+        worker['current_task'] = None
+    response = {'status': 'completed', 'task_id': task['id'], 'artifact': result,
+                'recovered': recovered, 'credited_worker': owner['worker_id']}
+    if recovered:
+        audit = {'source_run_id': owner['run_id'], 'source_generation': owner['generation'],
+                 'source_handoff_id': command['data']['source_handoff_id'],
+                 'recovered_by': principal.worker, 'recovered_at': facts.now,
+                 'scheduler_liveness': 'not asserted; canonical admission rights revoked'}
+        task['handoff_recovery'] = audit
+        response.update(audit)
+    return response
+
+
+
+def verify_descendants(state, parent, items, artifact):
+    """Ensure admitted child obligations consume the exact host-read frozen packet."""
+    from machine import require, task as get_task
+    require(isinstance(items, list) and 0 < len(items) <= 4, 'Original descendants missing')
+    packets = artifact.get('packet_paths', [])
+    require(packets, 'Verified frozen packet required for enqueue finalization')
+    ref = artifact['ref']
+    for raw in items:
+        child = get_task(state, raw['id'])
+        require(parent['id'] in child.get('depends_on', [])
+                and child.get('question_id') == parent['question_id']
+                and child.get('status') == 'ready' and child.get('owner') is None
+                and child.get('attempt', 0) == 0
+                and all(child.get(k) == raw.get(k) for k in
+                        ('kind', 'dedupe_key', 'task', 'success', 'stop', 'origin', 'lineage_reason')),
+                'Accepted descendant changed or missing')
+        structured = raw.get('packet_ref') or {}
+        structured_pin = (structured.get('branch') == ref['branch']
+                          and structured.get('commit') == ref['commit']
+                          and structured.get('path') in packets)
+        # Compatibility with the original IG26-A frozen address in task text.
+        legacy_pin = any(ref['branch'] + '@' + ref['commit'] + ':' + path
+                         in raw.get('task', '') for path in packets)
+        require(structured_pin or legacy_pin, 'Finalization commit not pinned by accepted handoff')
+
+
+def recover_handoff(state, command, principal, facts):
+    """Recover a completed plan whose one accepted enqueue/decision outlived its lease.
+
+    This is not speculative re-execution. Multiple/ambiguous handoffs, unknown
+    artifacts, unadmitted side effects and mutable publish/ideate jobs still need
+    front-desk assessment. Receipt identity + original generation fence races.
+    """
+    from machine import require, task as get_task, question, admitted_question, dt
+    require(state['_engine'].get('attempt_mode') == 'v4'
+            and state['_engine']['mode'] == 'running'
+            and principal.role in {'worker', 'health'}, 'Handoff recovery not admitted')
+    task = get_task(state, command.get('task_id'))
+    owner, artifact = _artifact(task, command, facts)
+    data = command.get('data', {})
+    require(dt(owner['lease_expires_at']) <= dt(facts.now), 'Planner lease still live')
+    require(data.get('source_run_id') == owner['run_id']
+            and type(data.get('source_generation')) is int
+            and data['source_generation'] == owner['generation'], 'Stale source planner generation')
+    require(not task.get('attempts_v4') and not task.get('result'),
+            'Planner recovery cannot replace existing/competing results')
+    handoffs = [e for e in state['_engine']['journal']
+                if e.get('type') in {'enqueue', 'decision'}
+                and e.get('actor') == owner['worker_id']
+                and e.get('command', {}).get('task_id') == task['id']
+                and e['command'].get('generation') == owner['generation']
+                and e['command'].get('lease_token') == owner['token']]
+    require(len(handoffs) == 1 and handoffs[0]['id'] == data.get('source_handoff_id'),
+            'One unambiguous accepted original handoff required')
+    event = handoffs[0]
+    receipt = state['_engine']['receipts'].get(event['id'], {})
+    require(receipt.get('status') == 'accepted' and receipt.get('type') == event['type']
+            and receipt.get('worker_id') == owner['worker_id']
+            and receipt.get('revision') == event['revision'], 'Original handoff receipt mismatch')
+    require(dt(owner['claimed_at']) <= dt(event['recorded_at']) <= dt(owner['lease_expires_at']),
+            'Handoff outside original ownership window')
+    original = event['command']['data']
+    ref = artifact['ref']
+    if event['type'] == 'enqueue':
+        admitted_question(state, task['question_id'], facts)
+        verify_descendants(state, task, original.get('tasks', []), artifact)
+    else:
+        require(original.get('artifact') == ref
+                and (event.get('verified_inputs', {}).get('artifact') or {}).get('ref') == ref,
+                'Decision recovery must use its already-admitted exact artifact')
+        decisions = question(state, task['question_id']).get('decisions', [])
+        require(any(d.get('artifact') == ref and d.get('action') == original.get('action')
+                    and d.get('at') == event['recorded_at'] for d in decisions),
+                'Accepted decision effect missing')
+    return finish_handoff(state, task, command, principal, facts, recovered=True)

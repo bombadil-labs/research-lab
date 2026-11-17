@@ -92,6 +92,35 @@ def verified_artifact(api,ref,task):
     return out
 
 
+def verified_planner_artifact(api, ref, task, verified):
+    """Bind immutable planning evidence to its original owner, not the rescuer."""
+    require(task.get('kind') in {'plan','synthesis'}, 'Unsupported handoff task kind')
+    owner=task.get('owner') or {}
+    run_id=owner.get('run_id','')
+    require(isinstance(run_id,str) and ID.fullmatch(run_id), 'Original planner run missing')
+    prefix='lab/factory/decisions/'+task['id']+'/'+run_id+'/'
+    require(all(ref.get(k,'').startswith(prefix) for k in ('report_path','result_path')),
+            'Planner evidence escapes original run namespace')
+    result,_=api.json(ref['commit'],ref['result_path'])
+    require(result.get('task_id')==task['id'] and result.get('question_id')==task['question_id']
+            and result.get('worker_id')==owner.get('worker_id') and result.get('run_id')==run_id,
+            'Original planner RESULT identity mismatch')
+    require(all(isinstance(result.get(k),str) and result[k].strip()
+                for k in ('evidence_class','scientific_verdict')), 'Planner evidence classification required')
+    packets=result.get('frozen_packet_paths',[])
+    require(isinstance(packets,list), 'Planner packet list required')
+    packets=list(packets)
+    if result.get('frozen_packet_path'): packets.append(result['frozen_packet_path'])
+    require(len(packets)<=4, 'Planner packet budget')
+    for path in packets:
+        require(isinstance(path,str) and path.startswith(prefix)
+                and '..' not in Path(path).parts and '\\' not in path, 'Unsafe planner packet path')
+        text,_=api.read(ref['commit'],path)
+        require(isinstance(text,str) and text.strip(), 'Missing frozen planner packet')
+    return {**verified, 'question_id':result['question_id'], 'worker_id':result['worker_id'],
+            'run_id':run_id, 'packet_paths':sorted(set(packets)), 'planner_identity_verified':True}
+
+
 def verified_checkpoint(api, ref, task, attempt):
     """Trusted host verification for both new and orphaned immutable checkpoints.
 
@@ -235,10 +264,13 @@ def host_facts(api,command,state,control,source):
     f=Facts(now=now(),control=control,intake=tuple((seeds or {}).get('seeds',[])),
             lease_token=secrets.token_hex(20),command_ref=source)
     kind=command.get('type');data=command.get('data',{})
-    if kind in {'complete','fail','decision','late_evidence','recover_complete'}:
+    if (kind in {'complete','fail','decision','late_evidence','recover_complete','recover_handoff'}
+            or (kind=='enqueue' and data.get('finalize') is True)):
         t=next((x for x in state['tasks'] if x['id']==command.get('task_id')),None)
         require(t,'Task missing')
         verified=verified_artifact(api,data.get('artifact'),t)
+        if kind=='recover_handoff' or (kind in {'enqueue','decision'} and data.get('finalize') is True):
+            verified=verified_planner_artifact(api,data.get('artifact'),t,verified)
         # For v4, every new attempt's result resides in that exact run's
         # namespace. Legacy migrated v3 results retain v3 compatibility.
         if state.get('_engine',{}).get('attempt_mode')=='v4' and t.get('kind') in {'research','discovery','review'}:
@@ -307,7 +339,13 @@ def process(api,command,worker,source,config):
         try:
             require(config.get('enabled') is True,'Gateway not enabled')
             require('_engine' in s,'Migration not installed')
-            f=host_facts(api,command,s,control,source)
+            # A POOL commit may have succeeded before its standalone receipt.
+            # Replay its embedded receipt BEFORE reopening now-terminal owners
+            # or re-reading artifacts; apply verifies command/principal identity.
+            if command['id'] in s['_engine']['receipts']:
+                f=Facts(now=now(),control=control)
+            else:
+                f=host_facts(api,command,s,control,source)
             next_state,receipt=apply(s,command,p,f)
             if next_state!=s: api.put(COORD,POOL,next_state,sha)
             receipt={**receipt,'command_hash':digest(command),'source':source}

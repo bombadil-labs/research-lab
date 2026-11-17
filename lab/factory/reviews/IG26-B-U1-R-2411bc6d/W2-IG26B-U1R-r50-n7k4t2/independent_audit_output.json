@@ -1,0 +1,81 @@
+{
+  "schema": "lab-independent-finite-audit-v1",
+  "audited_task": "IG26-B-U1",
+  "target_commit": "2411bc6db6be390d0dadfaa123d76178da383735",
+  "review_worker": "W2",
+  "method": "Executed independent Python state-tuple lookup-table evolution and Fraction histogram audit on all 4096 initial conditions; NOT W1's bitshift enumerator",
+  "executed_command": "python3 /mnt/data/ig26b_independent_audit.py > /mnt/data/ig26b_independent_output.json",
+  "counts": {
+    "initial": 4096,
+    "training": 3278,
+    "heldout": 818,
+    "distinct_x3": 1001
+  },
+  "metric": "E=mean_s0 TV(delta_Y(s0), p(Y|S(s0))) with exact uniform initial prior; this is conditional Gini risk, NOT Bayes-optimal TV loss",
+  "outcomes": {
+    "none": {
+      "occupied": 1,
+      "E12": "3607071/4194304",
+      "heldout_joint": "2321119/2694492"
+    },
+    "S0": {
+      "occupied": 4,
+      "E1": "2487865/5245952",
+      "E2": "2971580797/4448567296",
+      "E12": "3218010445/4448567296",
+      "heldout_joint": "4129468151141/5666155697917"
+    },
+    "SH0": {
+      "occupied": 7,
+      "E1": "173725191/368997376",
+      "E2": "169540194629/269151027200",
+      "E12": "3135098984893/4575567462400",
+      "heldout_joint": "7134374379465329779/10250919739387343016",
+      "max_joint": "21/22"
+    },
+    "SH1": {
+      "occupied": 7,
+      "E1": "173725191/368997376",
+      "E2": "169540194629/269151027200",
+      "E12": "3135098984893/4575567462400",
+      "heldout_joint": "319720618158356351/459392050510156764"
+    },
+    "SX2": {
+      "occupied": 8,
+      "E12": "122257980367/226579292160",
+      "heldout_joint": "3165959684447207/5733336856185120",
+      "observer_access": "unobserved fine bit; diagnostic only"
+    },
+    "SH2": {
+      "occupied": 9,
+      "E12": "2118306173/3140403200",
+      "heldout_joint": "1614073612618902773777/2341159632389229115464",
+      "budget_note": "16 nominal labels; not 8-label competitor"
+    },
+    "full": {
+      "occupied": 1001,
+      "E1": "0",
+      "E2": "0",
+      "E12": "0",
+      "heldout_note": "oracle only; not a fitted holdout comparator"
+    }
+  },
+  "relative_joint_gain_SH0_vs_S0": "1009709877679764/19121176713406625",
+  "relative_joint_gain_percent": 5.280584415978,
+  "checks": {
+    "truth_table": true,
+    "all_initial_conditions": true,
+    "multiplicities_preserved": true,
+    "observed_history_sh0_sh1_equal_census": true,
+    "all_target_E_exact_match": true,
+    "all_holdout_exact_match": true,
+    "all_max_exact_match": true,
+    "full_oracle_zero": true
+  },
+  "limitations": [
+    "Our independently written verifier reused the published frozen question and metric definitions, but not the original W1 program",
+    "The split is over initial states, not independent dynamical trajectories",
+    "The predeclared metric is a conditional-distribution score and does not establish decision-theoretic Bayes risk under TV loss; zero oracle remains true",
+    "This is one finite Rule54 ring12/t3 instance, not a minimum-memory theorem or a physical holographic relation"
+  ]
+}

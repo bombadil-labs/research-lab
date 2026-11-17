@@ -1,9 +1,9 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 29,
-  "updated_at": "2026-11-15T18:56:25.197018Z",
-  "last_writer": "gateway:W3",
-  "status": "awaiting_approval",
+  "revision": 30,
+  "updated_at": "2026-11-17T00:20:57.803121Z",
+  "last_writer": "gateway:FRONT_DESK",
+  "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
   "workers": {
@@ -66,6 +66,13 @@
       "research_units_consumed": 0,
       "round_limit": 0,
       "note": "Not activated by increased throughput."
+    },
+    {
+      "id": "gluing-adequacy",
+      "status": "ready",
+      "domain": "finite relational probability / lattice boundary interfaces",
+      "round": 1,
+      "research_units_consumed": 0
     }
   ],
   "tasks": [
@@ -718,6 +725,27 @@
         "result_path": "lab/factory/proposals/exhaustion-20261115-r27/W3-v4-ideate-20261115T1852Z-e9x2d7x7-run/PROPOSALS.json"
       },
       "completed_at": "2026-11-15T18:56:25.197018Z"
+    },
+    {
+      "id": "plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116",
+      "kind": "plan",
+      "question_id": "gluing-adequacy",
+      "status": "ready",
+      "priority": 30,
+      "depends_on": [],
+      "dedupe_key": "approved:9c6e2eb8d7260a444b433e507b314e48f93469a5:IG26-A",
+      "resource_keys": [
+        "publication"
+      ],
+      "owner": null,
+      "attempt": 0,
+      "generation": 0,
+      "authored_by": [],
+      "task": "When two boundary descriptions agree for specified observables, does that equivalence survive one and then two joins to the same neighbors, with a bounded, compressive summary?",
+      "success": "Exactly enumerate a 3-block finite S3 lattice/factor-graph surrogate with positive normalized weights, gauge-invariant joint observables and all interface data; compare separate-loop marginal, task-specific joint, and full boundary summaries after first and second joins, measuring joint response error and summary cardinality.",
+      "stop": "Stop after one bounded unit if it only reproduces marginal-versus-joint failure, requires the whole boundary, or fails to produce a quantitative summary/composition tradeoff.",
+      "origin": "user-approved-proposal",
+      "proposal_commit": "9c6e2eb8d7260a444b433e507b314e48f93469a5"
     }
   ],
   "processed_intake_ids": [
@@ -777,7 +805,7 @@
   "scientific_status": "No new source Lean proof, selected-law physical exponential rate, or mass-gap result.",
   "_engine": {
     "schema": "research-admission-v3",
-    "mode": "awaiting_approval",
+    "mode": "running",
     "paused_from": null,
     "anchor": {
       "branch": "research/project-coordination",
@@ -2006,6 +2034,60 @@
         "payload_hash": "089df316783c1c5a61fb4479120944c7099bfc246686e617aec86ca2a6969bfe",
         "previous_hash": "86fe6ef848679c8efca696c2f4614095bcca2fcdc6b2b79e3dfa33f370290125",
         "hash": "9c794842e740e8caeeefc91bb94345091916e7f687c4c6bcdfb8bd4806f1bba0"
+      },
+      {
+        "id": "frontdesk:approve-ig26-a-20261116",
+        "type": "approve",
+        "actor": "FRONT_DESK",
+        "role": "front_desk",
+        "authority_ref": "50a3a907aef27dec5e73c9b10dc3139b971bd324:lab/factory/authorizations/approve-ig26-a-20261116.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "frontdesk:approve-ig26-a-20261116",
+          "type": "approve",
+          "expected_revision": 29,
+          "data": {
+            "proposal_commit": "9c6e2eb8d7260a444b433e507b314e48f93469a5",
+            "option_ids": [
+              "IG26-A"
+            ]
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-17T00:20:57.803121Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": {
+            "decision_ref": "current ChatGPT conversation \u00b7 user message 2026-11-16 19:19 America/New_York \u00b7 approves IG26-A",
+            "proposal_commit": "9c6e2eb8d7260a444b433e507b314e48f93469a5",
+            "option_ids": [
+              "IG26-A"
+            ]
+          },
+          "lease_token": "",
+          "command_ref": {
+            "branch": "main",
+            "commit": "50a3a907aef27dec5e73c9b10dc3139b971bd324",
+            "path": "lab/factory/authorizations/approve-ig26-a-20261116.json",
+            "blob_sha": "eb3b1a66e13d839d4c0d7e48b57201937a1336a7"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "main",
+          "commit": "50a3a907aef27dec5e73c9b10dc3139b971bd324",
+          "path": "lab/factory/authorizations/approve-ig26-a-20261116.json",
+          "blob_sha": "eb3b1a66e13d839d4c0d7e48b57201937a1336a7"
+        },
+        "from": "awaiting_approval",
+        "to": "running",
+        "revision": 30,
+        "recorded_at": "2026-11-17T00:20:57.803121Z",
+        "payload_hash": "8c037b02f1992a89b7123327d379d1904b094e09d72df71202f5e7ad355c3dc8",
+        "previous_hash": "9c794842e740e8caeeefc91bb94345091916e7f687c4c6bcdfb8bd4806f1bba0",
+        "hash": "00e8c394a749117fe0b3241629391115665c108317bdc6cb812510833a5dc827"
       }
     ],
     "receipts": {
@@ -2400,6 +2482,17 @@
         "revision": 29,
         "recorded_at": "2026-11-15T18:56:25.197018Z",
         "response": {}
+      },
+      "frontdesk:approve-ig26-a-20261116": {
+        "schema": "lab-command-receipt-v1",
+        "id": "frontdesk:approve-ig26-a-20261116",
+        "fingerprint": "648d076db8e13e6c0b6b88580fa7e77565eb5ab317f5ea04e11ee2b833e7784c",
+        "status": "accepted",
+        "type": "approve",
+        "worker_id": "FRONT_DESK",
+        "revision": 30,
+        "recorded_at": "2026-11-17T00:20:57.803121Z",
+        "response": {}
       }
     },
     "outbox": [
@@ -2473,10 +2566,43 @@
           ]
         },
         "status": "pending"
+      },
+      {
+        "id": "frontdesk:approve-ig26-a-20261116:0",
+        "kind": "ActivateApprovedOptions",
+        "payload": {
+          "decision": {
+            "decision_ref": "current ChatGPT conversation \u00b7 user message 2026-11-16 19:19 America/New_York \u00b7 approves IG26-A",
+            "proposal_commit": "9c6e2eb8d7260a444b433e507b314e48f93469a5",
+            "option_ids": [
+              "IG26-A"
+            ]
+          }
+        },
+        "status": "pending"
+      },
+      {
+        "id": "frontdesk:approve-ig26-a-20261116:1",
+        "kind": "ResumeGateSuspendedWorkers",
+        "payload": {
+          "worker_ids": []
+        },
+        "status": "pending"
       }
     ],
     "health": "unknown",
-    "authorizations": [],
+    "authorizations": [
+      {
+        "decision_ref": "current ChatGPT conversation \u00b7 user message 2026-11-16 19:19 America/New_York \u00b7 approves IG26-A",
+        "proposal_commit": "9c6e2eb8d7260a444b433e507b314e48f93469a5",
+        "option_ids": [
+          "IG26-A"
+        ],
+        "question_ids": [
+          "gluing-adequacy"
+        ]
+      }
+    ],
     "contexts": {
       "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0": {
         "control": {
@@ -2628,14 +2754,16 @@
     "attempt_mode": "v4"
   },
   "approval_gate": {
-    "status": "awaiting_approval",
+    "status": "approved",
     "proposal_commit": "9c6e2eb8d7260a444b433e507b314e48f93469a5",
     "proposed_ids": [
       "IG26-A",
       "IG26-B",
       "IG26-C"
     ],
-    "approved_ids": [],
+    "approved_ids": [
+      "IG26-A"
+    ],
     "requested_at": "2026-11-15T18:56:25.197018Z",
     "notification": {
       "status": "pending"

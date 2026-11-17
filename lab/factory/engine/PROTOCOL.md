@@ -1,5 +1,16 @@
 # Admission v3 — operational protocol
 
+## Conditional user-approved follow-ons (November 16, 2026)
+
+Myk has provisionally approved **IG26-B / residual-memory-closure** *after* **IG26-A / gluing-adequacy** finishes and all its findings have been independently reviewed, regardless of whether A succeeds or fails. Preserve exact wording in `main:lab/factory/intuitions/IG26-B-conditional-after-A.md`. Only B is conditionally approved, not IG26-C.
+
+- Front desk records `arm_followon` with an immutable, user-authenticated main-branch authorization; data `{proposal_commit, option_id:"IG26-B", after_question_id:"gluing-adequacy"}`. It is state `armed` only, not permission to run a B experiment immediately.
+- At each normal hourly wake, **after reading current POOL and before ideation**, a worker checks for `_engine.deferred_followons[]` status `armed`. Only when A is closed (`stopped`/`completed`), no A work remains, every completed A research artifact is covered by independent exact-commit review, and a completed A synthesis has `no_continuation=true`, may it submit `activate_followon` with `data:{"option_id":"IG26-B"}` on its own immutable command branch. The gateway performs the actual checks. A rejected/early activation must not be bypassed.
+- On acceptance, gateway creates B's `residual-memory-closure` question and a **planning task** with the complete source-pinned A evidence/review/synthesis handoff. That planner first records what A added or ruled out for B, then freezes B's first bounded residual-memory/projection experiment. B remains its own finite-state domain; it cannot silently replace its question with A's toy gluing question or claim formal holographic/Yang–Mills equivalence.
+- The mere presence of an armed, genuine user-approved follow-on blocks the pool-wide ideation exhaustion gate. Normal reviewed descendants from A or activated B remain automatic, without further human approval. If A is stalled rather than complete, B stays dormant.
+- The gateway receipt for the actual conditional approval is at `research/project-coordination:lab/factory/receipts/FRONT_DESK/arm-ig26-b-after-a-20261116-v2.json`. An earlier rejected record is retained in history, not rewritten.
+
+
 **Staged v4 addition (not automatically live):** see
 [SPECULATIVE_V4.md](SPECULATIVE_V4.md) and
 [V4_WORKER_WAKE.md](V4_WORKER_WAKE.md).

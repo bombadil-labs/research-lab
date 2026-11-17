@@ -125,6 +125,11 @@ def completed_followon_prerequisites(s, record):
               and t.get('result',{}).get('commit') and t.get('result',{}).get('target_commit')]
     if not reviewed:
         return None
+    reviewed_targets={t['result']['target_commit'] for t in reviewed}
+    science=[t for t in relevant if t.get('kind') in SCIENCE and t.get('status')=='completed']
+    if any(not t.get('result',{}).get('commit') or
+           t['result']['commit'] not in reviewed_targets for t in science):
+        return None
     refs=[{'task_id':t['id'],'kind':t['kind'],'commit':t['result']['commit'],
            'report_path':t['result'].get('report_path'),'result_path':t['result'].get('result_path')}
           for t in relevant if t.get('status')=='completed' and t.get('result',{}).get('commit')]

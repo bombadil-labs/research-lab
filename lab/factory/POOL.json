@@ -1,15 +1,15 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 47,
-  "updated_at": "2026-11-17T11:49:34.517093Z",
-  "last_writer": "gateway:W3",
+  "revision": 48,
+  "updated_at": "2026-11-17T12:07:50.054636Z",
+  "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": null
+      "current_task": "IG26-B-U1"
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -1214,10 +1214,18 @@
       "task": "Execute exactly ONE source-defined finite synchronous ECA Rule54 12-cell periodic-ring experiment at research/project-coordination@0bdf3517e4adffffc0a7b2fb24a829b289c8e494:lab/factory/decisions/plan:residual-memory-closure:IG26-B/W3-IG26B-plan-20261117T1041Z-m7r2c8/PACKET-IG26-B-U1.md. Enumerate all 4096 initial states at t=3, 1-/2-step and joint two-step coarse futures, exact rational TV risks and cardinality, 4-label coarse baseline, \u22648-label one-bit observed-history variants and matched-size current-hidden-bit diagnostic, full-state oracle, fixed SHA256 initial-state held-out control, collisions, and primary causal-state/Mori-Zwanzig novelty check. Preserve both positive and negative A\u2192B lineage and any negative B outcome; no physical or universal theorem inference. Full frozen packet is authoritative.",
       "success": "Reproducible exact census/heldout quantitative two-step prediction error versus occupied state cost, declared pair witnesses and controls, whether an observed one-bit history yields \u22655% relative exact joint-path improvement and held-out advantage at \u22648 labels; or a clear negative plus precise novelty verdict. Independent different-worker review must follow.",
       "stop": "No meaningful multi-step gain at fixed budget, only generic causal-state/Mori-Zwanzig memory rediscovery, feature-information leakage, or need to restore full state; no retuning or unauthorized related agenda.",
-      "status": "ready",
-      "attempt": 0,
-      "generation": 0,
-      "owner": null,
+      "status": "running",
+      "attempt": 1,
+      "generation": 1,
+      "owner": {
+        "worker_id": "W1",
+        "run_id": "W1-IG26B-U1-20261117T1206Z-k6n8p2",
+        "token": "13863980aa08e915a853d9fd7e033410cb32afe6",
+        "generation": 1,
+        "claimed_at": "2026-11-17T12:07:50.054636Z",
+        "heartbeat_at": "2026-11-17T12:07:50.054636Z",
+        "lease_expires_at": "2026-11-17T13:37:50.054636Z"
+      },
       "authored_by": [],
       "approval_required": false,
       "created_at": "2026-11-17T11:49:34.517093Z",
@@ -1233,6 +1241,23 @@
       },
       "parent_result_commits": [
         "0bdf3517e4adffffc0a7b2fb24a829b289c8e494"
+      ],
+      "attempts_v4": [
+        {
+          "id": "W1-claim-IG26B-U1-20261117T1206Z-k6n8p2",
+          "worker_id": "W1",
+          "run_id": "W1-IG26B-U1-20261117T1206Z-k6n8p2",
+          "token": "13863980aa08e915a853d9fd7e033410cb32afe6",
+          "generation": 1,
+          "state": "running",
+          "started_at": "2026-11-17T12:07:50.054636Z",
+          "progress_at": "2026-11-17T12:07:50.054636Z",
+          "heartbeat_at": "2026-11-17T12:07:50.054636Z",
+          "checkpoints": [],
+          "adopted_checkpoints": [],
+          "speculative": false,
+          "replaced_attempt_ids": []
+        }
       ]
     }
   ],
@@ -3645,6 +3670,53 @@
         "payload_hash": "09fcff033e1d277beef4f46f9f6a327dc1afd34f9f7c8ccac7835ac73cd96dc7",
         "previous_hash": "5ed297c41bedcacbe6e7733c825c4b26c97cbe7500d7a6e47c8fb1495cee6901",
         "hash": "c2208f2a8a43763478869a92b1a72fb214e4f5514587c83847e27fab46af1e5c"
+      },
+      {
+        "id": "W1-claim-IG26B-U1-20261117T1206Z-k6n8p2",
+        "type": "claim",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "ccb80fc96af70e3aea789858e96430dbca971641:lab/factory/commands/2026-11-17/W1-claim-IG26B-U1-20261117T1206Z-k6n8p2.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-claim-IG26B-U1-20261117T1206Z-k6n8p2",
+          "type": "claim",
+          "expected_revision": 47,
+          "task_id": "IG26-B-U1",
+          "run_id": "W1-IG26B-U1-20261117T1206Z-k6n8p2",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-17T12:07:50.054636Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "13863980aa08e915a853d9fd7e033410cb32afe6",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "ccb80fc96af70e3aea789858e96430dbca971641",
+            "path": "lab/factory/commands/2026-11-17/W1-claim-IG26B-U1-20261117T1206Z-k6n8p2.json",
+            "blob_sha": "8a08eb2972e50eb400f34c213e7c74ec6f6c9962",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "ccb80fc96af70e3aea789858e96430dbca971641",
+          "path": "lab/factory/commands/2026-11-17/W1-claim-IG26B-U1-20261117T1206Z-k6n8p2.json",
+          "blob_sha": "8a08eb2972e50eb400f34c213e7c74ec6f6c9962",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 48,
+        "recorded_at": "2026-11-17T12:07:50.054636Z",
+        "payload_hash": "cc91cc5e51cc687b8aafa8860c7757e113118c695609ef2cd3e3a07372e2bca2",
+        "previous_hash": "c2208f2a8a43763478869a92b1a72fb214e4f5514587c83847e27fab46af1e5c",
+        "hash": "1cd1dd98039d9d5b42f5105d83be10174175beaf8312441653b07f4140b25c82"
       }
     ],
     "receipts": {
@@ -4426,6 +4498,29 @@
           "enqueued_task_ids": [
             "IG26-B-U1"
           ]
+        }
+      },
+      "W1-claim-IG26B-U1-20261117T1206Z-k6n8p2": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-claim-IG26B-U1-20261117T1206Z-k6n8p2",
+        "fingerprint": "cc60176a7366bca887ac880bf97efb1f624a1b8d277daeb8d03b32eae14a1928",
+        "status": "accepted",
+        "type": "claim",
+        "worker_id": "W1",
+        "revision": 48,
+        "recorded_at": "2026-11-17T12:07:50.054636Z",
+        "response": {
+          "task_id": "IG26-B-U1",
+          "attempt_id": "W1-claim-IG26B-U1-20261117T1206Z-k6n8p2",
+          "owner": {
+            "worker_id": "W1",
+            "run_id": "W1-IG26B-U1-20261117T1206Z-k6n8p2",
+            "token": "13863980aa08e915a853d9fd7e033410cb32afe6",
+            "generation": 1,
+            "claimed_at": "2026-11-17T12:07:50.054636Z",
+            "heartbeat_at": "2026-11-17T12:07:50.054636Z",
+            "lease_expires_at": "2026-11-17T13:37:50.054636Z"
+          }
         }
       }
     },

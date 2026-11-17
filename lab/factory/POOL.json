@@ -1,15 +1,15 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 56,
-  "updated_at": "2026-11-17T16:51:50.273019Z",
-  "last_writer": "gateway:W3",
+  "revision": 57,
+  "updated_at": "2026-11-17T17:02:28.742987Z",
+  "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": null
+      "current_task": "ideate:W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2"
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -1493,6 +1493,29 @@
         "review_status": "not-applicable"
       },
       "completed_at": "2026-11-17T16:51:50.273019Z"
+    },
+    {
+      "id": "ideate:W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2",
+      "kind": "ideate",
+      "question_id": null,
+      "status": "running",
+      "dedupe_key": "ideate:W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2",
+      "resource_keys": [
+        "publication",
+        "ideation"
+      ],
+      "attempt": 1,
+      "generation": 1,
+      "authored_by": [],
+      "owner": {
+        "worker_id": "W1",
+        "run_id": "W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2-run",
+        "token": "a41e0d47c5ddcd847988ebd6f5628bdf8afa6069",
+        "generation": 1,
+        "claimed_at": "2026-11-17T17:02:28.742987Z",
+        "heartbeat_at": "2026-11-17T17:02:28.742987Z",
+        "lease_expires_at": "2026-11-17T18:32:28.742987Z"
+      }
     }
   ],
   "processed_intake_ids": [
@@ -1552,7 +1575,7 @@
   "scientific_status": "No new source Lean proof, selected-law physical exponential rate, or mass-gap result.",
   "_engine": {
     "schema": "research-admission-v3",
-    "mode": "running",
+    "mode": "ideating",
     "paused_from": null,
     "anchor": {
       "branch": "research/project-coordination",
@@ -4482,6 +4505,52 @@
         "payload_hash": "8ab334ae1ee2b9f724b96abeb20899a4c2ca9ee977694332cca6dad6d78756b4",
         "previous_hash": "2858a51ba1fc3ddd543fb66395c3ae19a3f87f698f4a0e61694221df687be473",
         "hash": "af7613eda374d7e5e0e1523e04253ff6b804330f127947c9520af47de87c8790"
+      },
+      {
+        "id": "W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2",
+        "type": "ideate",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "4407580a8979f38e7e9cf2c78d26d9b2a3bae1e2:lab/factory/commands/2026-11-17/W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2",
+          "type": "ideate",
+          "expected_revision": 56,
+          "run_id": "W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2-run",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-17T17:02:28.742987Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "a41e0d47c5ddcd847988ebd6f5628bdf8afa6069",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "4407580a8979f38e7e9cf2c78d26d9b2a3bae1e2",
+            "path": "lab/factory/commands/2026-11-17/W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2.json",
+            "blob_sha": "5a5d4d3fc519b4b4337758b7e2abc5b02a144c86",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "4407580a8979f38e7e9cf2c78d26d9b2a3bae1e2",
+          "path": "lab/factory/commands/2026-11-17/W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2.json",
+          "blob_sha": "5a5d4d3fc519b4b4337758b7e2abc5b02a144c86",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "ideating",
+        "revision": 57,
+        "recorded_at": "2026-11-17T17:02:28.742987Z",
+        "payload_hash": "db5f27fa9771ac530203aed18b226e819a812d1e3e6c88d1b814818d3d09dead",
+        "previous_hash": "af7613eda374d7e5e0e1523e04253ff6b804330f127947c9520af47de87c8790",
+        "hash": "3e4b67cc28c757d01750fb3698e96cb7a515829da60519b2187d9dd085f54275"
       }
     ],
     "receipts": {
@@ -5462,6 +5531,28 @@
           "recovered": false,
           "credited_worker": "W3"
         }
+      },
+      "W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2",
+        "fingerprint": "d55f7eee272d7da05ed873880a728954ad2addb200d9dc77599b3e951075884d",
+        "status": "accepted",
+        "type": "ideate",
+        "worker_id": "W1",
+        "revision": 57,
+        "recorded_at": "2026-11-17T17:02:28.742987Z",
+        "response": {
+          "task_id": "ideate:W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2",
+          "owner": {
+            "worker_id": "W1",
+            "run_id": "W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2-run",
+            "token": "a41e0d47c5ddcd847988ebd6f5628bdf8afa6069",
+            "generation": 1,
+            "claimed_at": "2026-11-17T17:02:28.742987Z",
+            "heartbeat_at": "2026-11-17T17:02:28.742987Z",
+            "lease_expires_at": "2026-11-17T18:32:28.742987Z"
+          }
+        }
       }
     },
     "outbox": [
@@ -5866,86 +5957,7 @@
     ]
   },
   "approval_gate": {
-    "status": "approved",
-    "proposal_commit": "9c6e2eb8d7260a444b433e507b314e48f93469a5",
-    "proposed_ids": [
-      "IG26-A",
-      "IG26-B",
-      "IG26-C"
-    ],
-    "approved_ids": [
-      "IG26-A"
-    ],
-    "requested_at": "2026-11-15T18:56:25.197018Z",
-    "notification": {
-      "status": "pending"
-    },
-    "suspended_worker_ids": [],
-    "options": [
-      {
-        "id": "IG26-A",
-        "question_id": "gluing-adequacy",
-        "domain": "finite relational probability / lattice boundary interfaces",
-        "title": "Compositional boundary adequacy",
-        "question": "When two boundary descriptions agree for specified observables, does that equivalence survive one and then two joins to the same neighbors, with a bounded, compressive summary?",
-        "why": "The fallow boundary-continuation narrative demands composition, not isolated equivalence. Earlier single-link Gram classification already addressed a different, strictly local joint-statistic question.",
-        "origin": "fallow-intake-boundary-continuation; IP-01; IP-04",
-        "prior_art": [
-          "https://arxiv.org/abs/cond-mat/9907176",
-          "https://arxiv.org/abs/1601.04744",
-          "https://arxiv.org/abs/hep-th/0008095"
-        ],
-        "novelty": "uncertain; substantial predictive-state/boundary duality overlap",
-        "effort": "small",
-        "first_test": "Exactly enumerate a 3-block finite S3 lattice/factor-graph surrogate with positive normalized weights, gauge-invariant joint observables and all interface data; compare separate-loop marginal, task-specific joint, and full boundary summaries after first and second joins, measuring joint response error and summary cardinality.",
-        "expected_learning": "Whether a nontrivial task-specific interface summary makes composed joint-response error controllable at two joins beyond archived one-link Gram classification; SU2 YM relevance remains untested.",
-        "stop": "Stop after one bounded unit if it only reproduces marginal-versus-joint failure, requires the whole boundary, or fails to produce a quantitative summary/composition tradeoff.",
-        "scope": "toy finite non-Abelian group; no actual selected YM law, physical exponential rate, or novel theorem without further proof",
-        "status": "proposed"
-      },
-      {
-        "id": "IG26-B",
-        "question_id": "residual-memory-closure",
-        "domain": "finite-state processes and dynamical coarse graining",
-        "title": "Residual memory versus closure after projection",
-        "question": "What minimal memory of discarded variables is needed to predict two or more continuations from a lossy coarse state, without simply restoring the full microstate?",
-        "why": "IP-02/IP-03/IP-05 and remainder-becomes-ground ask what survives deletion as predictive context.",
-        "origin": "intuition-pumps-IP-02-IP-03-IP-05; independent new research agenda",
-        "prior_art": [
-          "https://arxiv.org/abs/math/0101022",
-          "https://arxiv.org/abs/hep-lat/9210032",
-          "https://arxiv.org/abs/cond-mat/9907176"
-        ],
-        "novelty": "high-overlap; known non-Markovian and causal-state mechanisms, novel constrained closure not established",
-        "effort": "small-to-medium",
-        "first_test": "Exact finite ECA54 ring histories and declared lossy projection; compare present coarse state, coarse-plus-one-residual variable and full state on two-step predictions at fixed compression budget and held-out initial states.",
-        "expected_learning": "Whether a compact residual variable improves multi-step prediction without hidden full-state restoration; no direct inference about YM RG scale.",
-        "stop": "Stop if no meaningful multi-step advantage at fixed state count, or only a generic rediscovery of causal-state/Mori-Zwanzig memory.",
-        "scope": "finite process, not a physical YM mass-gap program or implicit authorization for unrelated wet-math repo work",
-        "status": "proposed"
-      },
-      {
-        "id": "IG26-C",
-        "question_id": "source-response-cancellation",
-        "domain": "Yang-Mills selected-source law and signed expansions",
-        "title": "Dressed source response and signed cancellation",
-        "question": "Can a source-matched normalized response retain useful signed gas/regular/reference cancellations that disappear in a termwise absolute envelope, without repeating replica exchange?",
-        "why": "IP-08/IP-11 distinguishes bare signal from response including its environment, while U3 ruled out leverage of a rooted bare Wilson exchange.",
-        "origin": "intuition-pumps-IP-08-IP-11; new question after F001 stop, not continuation authorization",
-        "prior_art": [
-          "https://arxiv.org/abs/hep-th/0008095",
-          "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/RG/History.lean",
-          "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/RG/Activities.lean",
-          "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/RG/PathActions.lean"
-        ],
-        "novelty": "uncertain, high risk; no proven source-specific cancellation or normalizer positivity",
-        "effort": "medium",
-        "first_test": "First pin actual selected-history source density, shared tags and full observable supports; check exact-cover admissibility plus all reference, regular and shape-compressed gas terms. If legitimate, execute a finite two- or three-forced-label symbolic control comparing normalized signed grouped ratio against its absolute envelope.",
-        "expected_learning": "Either a source-grounded nontrivial cancellation candidate or a precise source/normalizer obstruction; textbook signed-sum algebra is not a contribution.",
-        "stop": "Stop if positivity or source support is not supplied, if cancellation is generic toy algebra, or if a physical rate would need an unproved mixing bound; never rerun F001-U1/U2/U3.",
-        "scope": "source-audit feasibility; no uniform physical YM rate, OS spectrum or mass gap",
-        "status": "proposed"
-      }
-    ]
+    "status": "ideating",
+    "task_id": "ideate:W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2"
   }
 }

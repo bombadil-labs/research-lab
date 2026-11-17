@@ -44,7 +44,10 @@ def run(api):
         pool,sha=api.json(COORD,POOL)
         control,_=api.json('main','lab/factory/CONTROL.json')
         data=command.get('data',{})
-        decision={'decision_ref':auth['user_decision_ref'],'proposal_commit':data.get('proposal_commit'),'option_ids':data.get('option_ids',[])}
+        selected_ids=data.get('option_ids',[])
+        if command.get('type')=='arm_followon':
+            selected_ids=[data['option_id']] if isinstance(data.get('option_id'),str) else []
+        decision={'decision_ref':auth['user_decision_ref'],'proposal_commit':data.get('proposal_commit'),'option_ids':selected_ids}
         principal=Principal('FRONT_DESK','front_desk',commit+':'+path)
         seeds,_=api.json('main','lab/factory/INBOX.json')
         facts=Facts(datetime.now(timezone.utc).isoformat().replace('+00:00','Z'),control,

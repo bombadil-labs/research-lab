@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 35,
-  "updated_at": "2026-11-17T03:10:48.356309Z",
+  "revision": 36,
+  "updated_at": "2026-11-17T04:10:49.955213Z",
   "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
@@ -834,9 +834,41 @@
           "generation": 1,
           "state": "running",
           "started_at": "2026-11-17T03:10:48.356309Z",
-          "progress_at": "2026-11-17T03:10:48.356309Z",
-          "heartbeat_at": "2026-11-17T03:10:48.356309Z",
-          "checkpoints": [],
+          "progress_at": "2026-11-17T04:10:49.955213Z",
+          "heartbeat_at": "2026-11-17T04:10:49.955213Z",
+          "checkpoints": [
+            {
+              "ref": {
+                "branch": "research/factory-work",
+                "commit": "14a660bfdceef3dbc936e4452db25fd45f318b13",
+                "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/checkpoints/1.json"
+              },
+              "branch": "research/factory-work",
+              "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/checkpoints/1.json",
+              "commit": "14a660bfdceef3dbc936e4452db25fd45f318b13",
+              "task_id": "IG26-A-U1",
+              "attempt_id": "W1-claim-IG26A-U1-20261117T0311Z-p9n4",
+              "stage": 1,
+              "progress_summary": "Executed source-frozen full S3 36^2 and 36^3 exact integer/BigInt enumerations under global factor-graph weights. Verified Z_AB=3240, Z_ABC=194400, 11 exact gauge orbits, 7,776 gauge-covariance transition controls, zero orbit/full conditional TV; computed four joint-law rational TV errors and state costs for all predeclared summary maps. Actual source and stdout already committed.",
+              "remaining_work": "Audit prior-art scope and exact summary witnesses, write source-pinned REPORT/RESULT/BUNDLE and verify, then submit gateway complete for this admitted attempt.",
+              "contributors": [
+                "W1"
+              ],
+              "evidence": [
+                {
+                  "repository": "bombadil-labs/ym-frontier-lab",
+                  "commit": "a896f19d7153d9bfa095f1be1015f3178c00e109",
+                  "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/s3_exact.js"
+                },
+                {
+                  "repository": "bombadil-labs/ym-frontier-lab",
+                  "commit": "a896f19d7153d9bfa095f1be1015f3178c00e109",
+                  "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/s3_exact_stdout.json"
+                }
+              ],
+              "host_verified": true
+            }
+          ],
           "adopted_checkpoints": [],
           "speculative": false,
           "replaced_attempt_ids": []
@@ -2478,6 +2510,91 @@
         "payload_hash": "0c2ef85ec77f5f776276e0465b650d77f462ea12a63eb8caa1d7382220c077c7",
         "previous_hash": "1e7ede43283d1e2ab1de1516cd982a376cec22df21075afe6b088b746f365e46",
         "hash": "460d6bc176d8ae8fc614c3cf6e71335271a6271ec9a9605d36d5d13b388b92bf"
+      },
+      {
+        "id": "W1-cp1-IG26A-20261117041037-r35",
+        "type": "checkpoint",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "00e4c93d2cecf52e1e6e09408f3273a49dd2ab4c:lab/factory/commands/2026-11-17/W1-cp1-IG26A-20261117041037-r35.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-cp1-IG26A-20261117041037-r35",
+          "type": "checkpoint",
+          "task_id": "IG26-A-U1",
+          "attempt_id": "W1-claim-IG26A-U1-20261117T0311Z-p9n4",
+          "run_id": "W1-IG26A-U1-20261117T0311Z-p9n4",
+          "lease_token": "e6e1cb7c3ff003e9ceaadfa5a5fc51dbfcf84cf9",
+          "generation": 1,
+          "expected_revision": 35,
+          "data": {
+            "artifact": {
+              "branch": "research/factory-work",
+              "commit": "14a660bfdceef3dbc936e4452db25fd45f318b13",
+              "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/checkpoints/1.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-17T04:10:49.955213Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "2b227de78fc29eb7382766c8c320c381ebf820f1",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "00e4c93d2cecf52e1e6e09408f3273a49dd2ab4c",
+            "path": "lab/factory/commands/2026-11-17/W1-cp1-IG26A-20261117041037-r35.json",
+            "blob_sha": "fd9100a4cfd58be931e2c9f137756db1d0e3242d",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": {
+            "ref": {
+              "branch": "research/factory-work",
+              "commit": "14a660bfdceef3dbc936e4452db25fd45f318b13",
+              "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/checkpoints/1.json"
+            },
+            "branch": "research/factory-work",
+            "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/checkpoints/1.json",
+            "commit": "14a660bfdceef3dbc936e4452db25fd45f318b13",
+            "task_id": "IG26-A-U1",
+            "attempt_id": "W1-claim-IG26A-U1-20261117T0311Z-p9n4",
+            "stage": 1,
+            "progress_summary": "Executed source-frozen full S3 36^2 and 36^3 exact integer/BigInt enumerations under global factor-graph weights. Verified Z_AB=3240, Z_ABC=194400, 11 exact gauge orbits, 7,776 gauge-covariance transition controls, zero orbit/full conditional TV; computed four joint-law rational TV errors and state costs for all predeclared summary maps. Actual source and stdout already committed.",
+            "remaining_work": "Audit prior-art scope and exact summary witnesses, write source-pinned REPORT/RESULT/BUNDLE and verify, then submit gateway complete for this admitted attempt.",
+            "contributors": [
+              "W1"
+            ],
+            "evidence": [
+              {
+                "repository": "bombadil-labs/ym-frontier-lab",
+                "commit": "a896f19d7153d9bfa095f1be1015f3178c00e109",
+                "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/s3_exact.js"
+              },
+              {
+                "repository": "bombadil-labs/ym-frontier-lab",
+                "commit": "a896f19d7153d9bfa095f1be1015f3178c00e109",
+                "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/s3_exact_stdout.json"
+              }
+            ]
+          }
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "00e4c93d2cecf52e1e6e09408f3273a49dd2ab4c",
+          "path": "lab/factory/commands/2026-11-17/W1-cp1-IG26A-20261117041037-r35.json",
+          "blob_sha": "fd9100a4cfd58be931e2c9f137756db1d0e3242d",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 36,
+        "recorded_at": "2026-11-17T04:10:49.955213Z",
+        "payload_hash": "e347e1a2e69a93afcf9a2d2fc897866589d29ef074f7af2ba343e6d2cc0ec034",
+        "previous_hash": "460d6bc176d8ae8fc614c3cf6e71335271a6271ec9a9605d36d5d13b388b92bf",
+        "hash": "e3f3d8d86b9642d7e760173d9e73b5528585a6d50a45854eb80b0d4628681176"
       }
     ],
     "receipts": {
@@ -2987,6 +3104,21 @@
             "heartbeat_at": "2026-11-17T03:10:48.356309Z",
             "lease_expires_at": "2026-11-17T04:40:48.356309Z"
           }
+        }
+      },
+      "W1-cp1-IG26A-20261117041037-r35": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-cp1-IG26A-20261117041037-r35",
+        "fingerprint": "d72fa71b1b7232ad70647f0ea2de6146a95ba8ccc06ecb23aa528b65350ee269",
+        "status": "accepted",
+        "type": "checkpoint",
+        "worker_id": "W1",
+        "revision": 36,
+        "recorded_at": "2026-11-17T04:10:49.955213Z",
+        "response": {
+          "attempt_id": "W1-claim-IG26A-U1-20261117T0311Z-p9n4",
+          "stage": 1,
+          "progress_at": "2026-11-17T04:10:49.955213Z"
         }
       }
     },

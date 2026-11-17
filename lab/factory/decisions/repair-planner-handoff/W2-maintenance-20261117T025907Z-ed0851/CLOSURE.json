@@ -1,0 +1,84 @@
+{
+  "schema": "lab-maintenance-closure-v1",
+  "operation_id": "repair-planner-handoff-W2-20261117-ed0851",
+  "kind": "user-authorized operational maintenance; not a research task",
+  "user_request": "Ok, please go ahead and repair and then update the state machine to account for this case in the future.",
+  "status": "deployed-and-live-recovery-accepted",
+  "evidence_class": "executed deterministic operational tests and gateway-accepted state transition",
+  "deployment": {
+    "pull_request": 3,
+    "head_commit": "95c8c7536f45cf7ac7f008aa1abf8ea4013b8fe4",
+    "merge_commit": "142f9af746505b0a1304608dd905216ec7638560",
+    "baseline_main_commit": "dc3593445ea487e02e3c0f204c5ce05a73b82f8c",
+    "main_handoffs_blob_verified": "653d08a281d57df6393d6568d3f1c7a46ef1eccd",
+    "changes": [
+      "Gateway recover_handoff verifies original immutable plan/synthesis evidence and one accepted handoff before finalizing an expired original owner; no task re-execution or side-effect replay.",
+      "enqueue and decision support finalize=true with a verified artifact: child creation or question decision and planner completion share one canonical compare-and-swap.",
+      "A committed embedded acceptance receipt is replayed before opening a now-terminal owner, repairing the crash-after-POOL-write-before-standalone-receipt window.",
+      "Authoritative protocol and worker wake guidance describe recovery and atomic finalization; no schedule or model changes."
+    ]
+  },
+  "verification": {
+    "provider": "GitHub Actions",
+    "workflow_run_id": 44006718641,
+    "job_id": 133783739009,
+    "job_name": "deterministic-tests",
+    "conclusion": "success",
+    "tested_merge_ref": "060ffdb2c4fbedacbdd804419c4033ff0791331e",
+    "commands": [
+      "python3 -m compileall -q lab/factory/engine lab/factory/tests",
+      "python3 -m unittest discover -s lab/factory/tests -v"
+    ],
+    "full_suite_tests_passed": 148,
+    "added_tests": 22,
+    "actual_log_excerpt": "2026-11-17T02:57:39.8739315Z Ran 148 tests in 0.110s\n2026-11-17T02:57:39.8740484Z OK",
+    "scope": "Operational reducer and host-adapter regressions, including synthetic crash recovery; not a formal proof, independent external review or scientific experiment."
+  },
+  "live_recovery": {
+    "command_id": "W2-recover-IG26A-plan-20261117T025907Z-ed0851",
+    "command_type": "recover_handoff",
+    "command_branch": "research/commands-w2",
+    "command_commit": "3b3feb58f9e857217366b5fead93c4dba12c1ea0",
+    "command_path": "lab/factory/commands/2026-11-17/W2-recover-IG26A-plan-20261117T025907Z-ed0851.json",
+    "expected_revision": 33,
+    "accepted_revision": 34,
+    "accepted_at": "2026-11-17T02:59:31.483836Z",
+    "receipt_path": "lab/factory/receipts/W2/W2-recover-IG26A-plan-20261117T025907Z-ed0851.json",
+    "receipt_blob": "9049c1d999735c238ee7838082196ea980454aac",
+    "original_task_id": "plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116",
+    "original_run_id": "W2-plan-IG26A-20261117T0023Z-d4r8",
+    "original_generation": 1,
+    "original_handoff_id": "W2-enqueue-IG26A-U1-20261117T0030Z-d4r8",
+    "original_artifact_commit_preserved": "5b20a7e74417966560855a38d6fedb5b240f1f86"
+  },
+  "verified_canonical_snapshot": {
+    "branch": "research/project-coordination",
+    "commit": "4961fad20ae5ce6bf94b0d117edc69f1a62bd625",
+    "path": "lab/factory/POOL.json",
+    "blob": "5e4eec72993c8faf2f04d2733e1c45993f03cf34",
+    "revision": 34,
+    "mode": "running",
+    "original_planner_status": "completed",
+    "original_planner_owner": null,
+    "credited_author": "W2",
+    "W2_current_task": null,
+    "child_task": "IG26-A-U1",
+    "child_status": "ready",
+    "child_attempt": 0,
+    "child_dependencies_satisfied": true,
+    "child_packet_and_obligation": "unchanged",
+    "gluing_adequacy_research_units_consumed": 0,
+    "IG26_B_status": "armed, dormant; no activation",
+    "IG26_C": "unapproved"
+  },
+  "boundaries": {
+    "direct_pool_edits": false,
+    "science_executed": false,
+    "duplicate_planning_or_child_created": false,
+    "scheduler_death_asserted": false,
+    "schedule_or_model_changes": false,
+    "budget_or_control_changes": false,
+    "new_agenda_approved": false
+  },
+  "next_gate": "An ordinary worker may claim the existing IG26-A-U1 through the gateway. This maintenance did not claim or execute that scientific task."
+}

@@ -1,0 +1,214 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "residual-memory-closure",
+  "claims": [
+    {
+      "id": "IG26-B-U1:finite-census:v1",
+      "statement": "Exact full 4096-start-state synchronous period-12 Rule54 census at t3 with 3278/818 SHA256 initial-state training/heldout split and 1001 distinct reachable fine states. Per-representation three horizon risks are exact rational histogram Bayes-TV errors; full fine-state oracle has zero risk.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "dynamics": "ECA54 periodic ring",
+        "cells": 12,
+        "t": 3,
+        "prior": "uniform initial state",
+        "horizons": [
+          1,
+          2,
+          "joint"
+        ]
+      },
+      "assumptions": [
+        "No feature retuning; deterministic synchronous Rule54 truth table and uniform initial prior",
+        "Heldout alpha=1 pseudocount across all joint 16 outcomes"
+      ],
+      "limitations": [
+        "Many starting states share fine trajectories; holdout is not independent trajectory sampling",
+        "Only one ring size and time"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7ba66940a1d96f22e2c48bbbc1556db91820e0c8",
+          "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/eca54_exact.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a87f1a8a2678923695ddb8ed0d9576935e1f6686",
+          "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/eca54_output.json"
+        }
+      ]
+    },
+    {
+      "id": "IG26-B-U1:observed-history-threshold:v1",
+      "statement": "SH0 and SH1 (one historically observed coarse bit) each use seven occupied labels and reduce exact joint two-step census risk from 3218010445/4448567296 (S0, four labels) to 3135098984893/4575567462400, a 5.2805844% relative gain. Both improve predeclared held-out joint risk, crossing the >=5% exploratory threshold at <=8 labels.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "dynamics": "Rule54 ring 12",
+        "representation": [
+          "S0",
+          "SH0",
+          "SH1"
+        ],
+        "metric": "Bayes-TV joint path risk",
+        "cost": "occupied labels <=8"
+      },
+      "assumptions": [
+        "Predeclared previous observed bits, no test-set tuning",
+        "S0 is a smaller four-label baseline; improvements are not equal-state-count comparisons"
+      ],
+      "limitations": [
+        "Refined history costs more labels than S0; this does not prove new causal-state theory",
+        "In-sample Bayes risk is monotone under nested refinement"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7ba66940a1d96f22e2c48bbbc1556db91820e0c8",
+          "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/eca54_exact.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a87f1a8a2678923695ddb8ed0d9576935e1f6686",
+          "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/eca54_output.json"
+        }
+      ]
+    },
+    {
+      "id": "IG26-B-U1:horizon-concentration:v1",
+      "statement": "The observed one-bit histories reduce census Y1 error only from 2487865/5245952 to 173725191/368997376 (~0.73% relative) but Y2 error from 2971580797/4448567296 to 169540194629/269151027200 (~5.70% relative). Joint benefit is mainly second-horizon memory; SH0 and SH1 have identical census errors but slightly different SHA256 heldout risks.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "dynamics": "Rule54 ring 12",
+        "horizons": [
+          1,
+          2,
+          "joint"
+        ],
+        "features": [
+          "SH0",
+          "SH1"
+        ]
+      },
+      "assumptions": [
+        "Same prior and conditional risk functional for all targets"
+      ],
+      "limitations": [
+        "Does not establish a universal temporal memory depth or robust out-of-sample effect"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7ba66940a1d96f22e2c48bbbc1556db91820e0c8",
+          "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/eca54_exact.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a87f1a8a2678923695ddb8ed0d9576935e1f6686",
+          "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/eca54_output.json"
+        }
+      ]
+    },
+    {
+      "id": "IG26-B-U1:observer-access-control:v1",
+      "statement": "Eight occupied-label SX2 uses an unavailable current hidden fine bit and lowers census joint risk to 122257980367/226579292160 (approximately 25.41% relative improvement), substantially better than observed-history candidates, but does not represent an implementable coarse observer. Nine-label SH2 has a higher budget than SH0/SH1.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "dynamics": "Rule54 ring 12",
+        "features": [
+          "SX2",
+          "SH2"
+        ],
+        "cost_occupied": [
+          8,
+          9
+        ]
+      },
+      "assumptions": [
+        "SX2 observes x_t[2] which C_t does not reveal",
+        "SH2 retains both previously observed bits"
+      ],
+      "limitations": [
+        "Forbidden feature access prevents interpreting SX2 as available memory",
+        "Larger SH2 capacity is not cost matched"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7ba66940a1d96f22e2c48bbbc1556db91820e0c8",
+          "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/eca54_exact.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a87f1a8a2678923695ddb8ed0d9576935e1f6686",
+          "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/eca54_output.json"
+        }
+      ]
+    },
+    {
+      "id": "IG26-B-U1:nonclosure-witness:v1",
+      "statement": "Starting states s0=0 and s0=5 share S0=0 and a one-bit history label SH0=SH1=1 but have distinct coarse joint futures Y12=0 versus 7; finite coarse present/history summaries still suffer collisions, whereas full x_t is deterministic. Starting states 3 and 5 share current C_t but differ in previous observed bits and future paths.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "dynamics": "Rule54 ring 12",
+        "witness_initial_states": [
+          0,
+          3,
+          5
+        ],
+        "property": "conditional future mismatch for same summary"
+      },
+      "assumptions": [
+        "Exact recorded start-state trajectories and joint future codes"
+      ],
+      "limitations": [
+        "Witness is not proof of unrestricted minimal state partition or of general non-Markovianity at all horizons"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7ba66940a1d96f22e2c48bbbc1556db91820e0c8",
+          "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/eca54_exact.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a87f1a8a2678923695ddb8ed0d9576935e1f6686",
+          "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/eca54_output.json"
+        }
+      ]
+    },
+    {
+      "id": "IG26-B-U1:prior-art-stop:v1",
+      "statement": "The source-specific finite gain is consistent with established causal-state prediction and unresolved-dynamics memory. We did not establish a new minimal memory theorem or physical correspondence, and the frozen novelty stop gate remains live despite passing the exploratory numerical threshold.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "domain": "finite CA projection interpreted against causal-state and non-Markovian prediction",
+        "novelty_status": "high overlap, no claim of priority"
+      },
+      "assumptions": [
+        "Primary Shalizi-Crutchfield, Chorin-Hald-Kupferman and Rule54 declarations surveyed via source manifest"
+      ],
+      "limitations": [
+        "Primary declarations/abstracts, not exhaustive prior-art proof",
+        "No identification of mechanism beyond well-known history dependence"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "2d48a2f95f2cbfe1d54c6eba9dc1289e4d4e9044",
+          "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/SOURCE_MANIFEST.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7ba66940a1d96f22e2c48bbbc1556db91820e0c8",
+          "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/eca54_exact.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a87f1a8a2678923695ddb8ed0d9576935e1f6686",
+          "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/eca54_output.json"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

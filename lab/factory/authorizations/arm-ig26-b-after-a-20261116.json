@@ -1,0 +1,27 @@
+{
+  "schema": "lab-frontdesk-authorization-v1",
+  "id": "arm-ig26-b-after-a-20261116",
+  "user_decision_ref": "ChatGPT user message, 2026-11-16 · conditional approval IG26-B after reviewed IG26-A completion",
+  "user_words": "Can you give provisional approval for B such that if and when A completes, whatever it finds, we update B with anything additional that may have come from the work in A and then we kick it off as a followup?",
+  "command": {
+    "schema": "lab-command-v1",
+    "id": "frontdesk:arm-ig26-b-after-a-20261116",
+    "type": "arm_followon",
+    "expected_revision": 32,
+    "data": {
+      "proposal_commit": "9c6e2eb8d7260a444b433e507b314e48f93469a5",
+      "option_id": "IG26-B",
+      "after_question_id": "gluing-adequacy"
+    }
+  },
+  "scope": {
+    "status": "conditional only, not immediate activation",
+    "approved_option_id": "IG26-B",
+    "after_question_id": "gluing-adequacy",
+    "proposal_commit": "9c6e2eb8d7260a444b433e507b314e48f93469a5",
+    "prerequisite": "A formally stopped/completed; all A research independently reviewed; final synthesis no_continuation=true; no pending A work",
+    "handoff": "lab/factory/intuitions/IG26-B-conditional-after-A.md",
+    "other_options": "IG26-C remains unapproved",
+    "followups": "Within B scope automatically allowed after reviewed evidence"
+  }
+}

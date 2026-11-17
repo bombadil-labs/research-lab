@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 33,
-  "updated_at": "2026-11-17T01:20:17.254730Z",
-  "last_writer": "gateway:FRONT_DESK",
+  "revision": 34,
+  "updated_at": "2026-11-17T02:59:31.483836Z",
+  "last_writer": "gateway:W2",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -13,7 +13,7 @@
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
-      "current_task": "plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116"
+      "current_task": null
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
@@ -730,30 +730,57 @@
       "id": "plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116",
       "kind": "plan",
       "question_id": "gluing-adequacy",
-      "status": "running",
+      "status": "completed",
       "priority": 30,
       "depends_on": [],
       "dedupe_key": "approved:9c6e2eb8d7260a444b433e507b314e48f93469a5:IG26-A",
       "resource_keys": [
         "publication"
       ],
-      "owner": {
-        "worker_id": "W2",
-        "run_id": "W2-plan-IG26A-20261117T0023Z-d4r8",
-        "token": "0120c88e4408fc39e626e38017b5db832e36efbd",
-        "generation": 1,
-        "claimed_at": "2026-11-17T00:22:46.671073Z",
-        "heartbeat_at": "2026-11-17T00:22:46.671073Z",
-        "lease_expires_at": "2026-11-17T01:52:46.671073Z"
-      },
+      "owner": null,
       "attempt": 1,
       "generation": 1,
-      "authored_by": [],
+      "authored_by": [
+        "W2"
+      ],
       "task": "When two boundary descriptions agree for specified observables, does that equivalence survive one and then two joins to the same neighbors, with a bounded, compressive summary?",
       "success": "Exactly enumerate a 3-block finite S3 lattice/factor-graph surrogate with positive normalized weights, gauge-invariant joint observables and all interface data; compare separate-loop marginal, task-specific joint, and full boundary summaries after first and second joins, measuring joint response error and summary cardinality.",
       "stop": "Stop after one bounded unit if it only reproduces marginal-versus-joint failure, requires the whole boundary, or fails to produce a quantitative summary/composition tradeoff.",
       "origin": "user-approved-proposal",
-      "proposal_commit": "9c6e2eb8d7260a444b433e507b314e48f93469a5"
+      "proposal_commit": "9c6e2eb8d7260a444b433e507b314e48f93469a5",
+      "attempt_history": [
+        {
+          "worker_id": "W2",
+          "run_id": "W2-plan-IG26A-20261117T0023Z-d4r8",
+          "token": "0120c88e4408fc39e626e38017b5db832e36efbd",
+          "generation": 1,
+          "claimed_at": "2026-11-17T00:22:46.671073Z",
+          "heartbeat_at": "2026-11-17T00:22:46.671073Z",
+          "lease_expires_at": "2026-11-17T01:52:46.671073Z",
+          "disposition": "handoff-recovered",
+          "finalized_at": "2026-11-17T02:59:31.483836Z"
+        }
+      ],
+      "result": {
+        "branch": "research/project-coordination",
+        "commit": "5b20a7e74417966560855a38d6fedb5b240f1f86",
+        "report_path": "lab/factory/decisions/plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116/W2-plan-IG26A-20261117T0023Z-d4r8/REPORT.md",
+        "result_path": "lab/factory/decisions/plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116/W2-plan-IG26A-20261117T0023Z-d4r8/RESULT.json",
+        "evidence_class": "literature-synthesis-and-frozen-experiment-design",
+        "scientific_verdict": "one bounded source-defined finite test ready; no scientific outcome yet",
+        "narrative_verdict": "faithful",
+        "no_continuation": false,
+        "review_status": "not-applicable"
+      },
+      "completed_at": "2026-11-17T02:59:31.483836Z",
+      "handoff_recovery": {
+        "source_run_id": "W2-plan-IG26A-20261117T0023Z-d4r8",
+        "source_generation": 1,
+        "source_handoff_id": "W2-enqueue-IG26A-U1-20261117T0030Z-d4r8",
+        "recovered_by": "W2",
+        "recovered_at": "2026-11-17T02:59:31.483836Z",
+        "scheduler_liveness": "not asserted; canonical admission rights revoked"
+      }
     },
     {
       "id": "IG26-A-U1",
@@ -2302,6 +2329,83 @@
         "payload_hash": "7d5e254d93135fd242565d00001bf48ff69bccfca9f8079db3f6a25fbabd7ea4",
         "previous_hash": "617dfc6e69d8283dba248b254a45583a0540139d59a1ea5a67b3cad2650f597a",
         "hash": "14f19084512008db5b89c9049e157122842cf738ed6796a7fa29d6482c7cafb5"
+      },
+      {
+        "id": "W2-recover-IG26A-plan-20261117T025907Z-ed0851",
+        "type": "recover_handoff",
+        "actor": "W2",
+        "role": "worker",
+        "authority_ref": "3b3feb58f9e857217366b5fead93c4dba12c1ea0:lab/factory/commands/2026-11-17/W2-recover-IG26A-plan-20261117T025907Z-ed0851.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W2-recover-IG26A-plan-20261117T025907Z-ed0851",
+          "type": "recover_handoff",
+          "expected_revision": 33,
+          "task_id": "plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116",
+          "data": {
+            "source_run_id": "W2-plan-IG26A-20261117T0023Z-d4r8",
+            "source_generation": 1,
+            "source_handoff_id": "W2-enqueue-IG26A-U1-20261117T0030Z-d4r8",
+            "artifact": {
+              "branch": "research/project-coordination",
+              "commit": "5b20a7e74417966560855a38d6fedb5b240f1f86",
+              "report_path": "lab/factory/decisions/plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116/W2-plan-IG26A-20261117T0023Z-d4r8/REPORT.md",
+              "result_path": "lab/factory/decisions/plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116/W2-plan-IG26A-20261117T0023Z-d4r8/RESULT.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-17T02:59:31.483836Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/project-coordination",
+              "commit": "5b20a7e74417966560855a38d6fedb5b240f1f86",
+              "report_path": "lab/factory/decisions/plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116/W2-plan-IG26A-20261117T0023Z-d4r8/REPORT.md",
+              "result_path": "lab/factory/decisions/plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116/W2-plan-IG26A-20261117T0023Z-d4r8/RESULT.json"
+            },
+            "attempt_id": null,
+            "task_id": "plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116",
+            "evidence_class": "literature-synthesis-and-frozen-experiment-design",
+            "scientific_verdict": "one bounded source-defined finite test ready; no scientific outcome yet",
+            "narrative_verdict": "faithful",
+            "target_commit": null,
+            "no_continuation": false,
+            "question_id": "gluing-adequacy",
+            "worker_id": "W2",
+            "run_id": "W2-plan-IG26A-20261117T0023Z-d4r8",
+            "packet_paths": [
+              "lab/factory/decisions/plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116/W2-plan-IG26A-20261117T0023Z-d4r8/PACKET-IG26-A-U1.md"
+            ],
+            "planner_identity_verified": true
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "f929f3d78d9b99a82dcc84f040c02fa40ec3b859",
+          "command_ref": {
+            "branch": "research/commands-w2",
+            "commit": "3b3feb58f9e857217366b5fead93c4dba12c1ea0",
+            "path": "lab/factory/commands/2026-11-17/W2-recover-IG26A-plan-20261117T025907Z-ed0851.json",
+            "blob_sha": "9bdebc085e3a12f80ad17eb2019a23e3211fa0ce",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w2",
+          "commit": "3b3feb58f9e857217366b5fead93c4dba12c1ea0",
+          "path": "lab/factory/commands/2026-11-17/W2-recover-IG26A-plan-20261117T025907Z-ed0851.json",
+          "blob_sha": "9bdebc085e3a12f80ad17eb2019a23e3211fa0ce",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 34,
+        "recorded_at": "2026-11-17T02:59:31.483836Z",
+        "payload_hash": "f59f1cfda7e32ba8d8163fc3d78cbbf156c6df3199dd7257285d6b6a9c8a5578",
+        "previous_hash": "14f19084512008db5b89c9049e157122842cf738ed6796a7fa29d6482c7cafb5",
+        "hash": "1e7ede43283d1e2ab1de1516cd982a376cec22df21075afe6b088b746f365e46"
       }
     ],
     "receipts": {
@@ -2755,6 +2859,39 @@
           "option_id": "IG26-B",
           "after_question_id": "gluing-adequacy",
           "prerequisite_complete": false
+        }
+      },
+      "W2-recover-IG26A-plan-20261117T025907Z-ed0851": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W2-recover-IG26A-plan-20261117T025907Z-ed0851",
+        "fingerprint": "2fc3ba8264225fd637d01ba9b5cb76608a927892d166659c7fb1a71656e1aca0",
+        "status": "accepted",
+        "type": "recover_handoff",
+        "worker_id": "W2",
+        "revision": 34,
+        "recorded_at": "2026-11-17T02:59:31.483836Z",
+        "response": {
+          "status": "completed",
+          "task_id": "plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116",
+          "artifact": {
+            "branch": "research/project-coordination",
+            "commit": "5b20a7e74417966560855a38d6fedb5b240f1f86",
+            "report_path": "lab/factory/decisions/plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116/W2-plan-IG26A-20261117T0023Z-d4r8/REPORT.md",
+            "result_path": "lab/factory/decisions/plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116/W2-plan-IG26A-20261117T0023Z-d4r8/RESULT.json",
+            "evidence_class": "literature-synthesis-and-frozen-experiment-design",
+            "scientific_verdict": "one bounded source-defined finite test ready; no scientific outcome yet",
+            "narrative_verdict": "faithful",
+            "no_continuation": false,
+            "review_status": "not-applicable"
+          },
+          "recovered": true,
+          "credited_worker": "W2",
+          "source_run_id": "W2-plan-IG26A-20261117T0023Z-d4r8",
+          "source_generation": 1,
+          "source_handoff_id": "W2-enqueue-IG26A-U1-20261117T0030Z-d4r8",
+          "recovered_by": "W2",
+          "recovered_at": "2026-11-17T02:59:31.483836Z",
+          "scheduler_liveness": "not asserted; canonical admission rights revoked"
         }
       }
     },

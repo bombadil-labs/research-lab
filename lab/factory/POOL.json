@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 46,
-  "updated_at": "2026-11-17T10:42:02.864480Z",
+  "revision": 47,
+  "updated_at": "2026-11-17T11:49:34.517093Z",
   "last_writer": "gateway:W3",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
@@ -17,7 +17,7 @@
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
-      "current_task": "plan:residual-memory-closure:IG26-B"
+      "current_task": null
     },
     "HEALTH": {
       "automation_id": "Automation_6671aff3269081919b1815c32a757238",
@@ -1108,25 +1108,19 @@
       "id": "plan:residual-memory-closure:IG26-B",
       "kind": "plan",
       "question_id": "residual-memory-closure",
-      "status": "running",
+      "status": "completed",
       "priority": 30,
       "depends_on": [],
       "dedupe_key": "conditional:9c6e2eb8d7260a444b433e507b314e48f93469a5:IG26-B",
       "resource_keys": [
         "publication"
       ],
-      "owner": {
-        "worker_id": "W3",
-        "run_id": "W3-IG26B-plan-20261117T1041Z-m7r2c8",
-        "token": "76a5b538292c6f2e996dcbb2606c895a0612b72d",
-        "generation": 1,
-        "claimed_at": "2026-11-17T10:42:02.864480Z",
-        "heartbeat_at": "2026-11-17T10:42:02.864480Z",
-        "lease_expires_at": "2026-11-17T12:12:02.864480Z"
-      },
+      "owner": null,
       "attempt": 1,
       "generation": 1,
-      "authored_by": [],
+      "authored_by": [
+        "W3"
+      ],
       "origin": "user-approved-conditional-followon",
       "proposal_commit": "9c6e2eb8d7260a444b433e507b314e48f93469a5",
       "parent_question_id": "gluing-adequacy",
@@ -1170,7 +1164,76 @@
       },
       "task": "FIRST compile a source-pinned A\u2192B handoff using all applicable reviewed A findings, limitations and negative results. Preserve the frozen B question: What minimal memory of discarded variables is needed to predict two or more continuations from a lossy coarse state, without simply restoring the full microstate? Then adapt the first bounded B packet where genuine A evidence warrants it; do not silently swap B into another domain. Review causal-state/Mori-Zwanzig prior art and freeze the experiment before enqueuing.",
       "success": "Document which A findings change B, which do not, and a bounded discriminating B experiment with measurable prediction error and fixed compression budget. Original proposal first test: Exact finite ECA54 ring histories and declared lossy projection; compare present coarse state, coarse-plus-one-residual variable and full state on two-step predictions at fixed compression budget and held-out initial states.",
-      "stop": "Stop if no meaningful multi-step advantage at fixed state count, or only a generic rediscovery of causal-state/Mori-Zwanzig memory."
+      "stop": "Stop if no meaningful multi-step advantage at fixed state count, or only a generic rediscovery of causal-state/Mori-Zwanzig memory.",
+      "attempt_history": [
+        {
+          "worker_id": "W3",
+          "run_id": "W3-IG26B-plan-20261117T1041Z-m7r2c8",
+          "token": "76a5b538292c6f2e996dcbb2606c895a0612b72d",
+          "generation": 1,
+          "claimed_at": "2026-11-17T10:42:02.864480Z",
+          "heartbeat_at": "2026-11-17T10:42:02.864480Z",
+          "lease_expires_at": "2026-11-17T12:12:02.864480Z",
+          "disposition": "handoff-finalized",
+          "finalized_at": "2026-11-17T11:49:34.517093Z"
+        }
+      ],
+      "result": {
+        "branch": "research/project-coordination",
+        "commit": "0bdf3517e4adffffc0a7b2fb24a829b289c8e494",
+        "report_path": "lab/factory/decisions/plan:residual-memory-closure:IG26-B/W3-IG26B-plan-20261117T1041Z-m7r2c8/REPORT.md",
+        "result_path": "lab/factory/decisions/plan:residual-memory-closure:IG26-B/W3-IG26B-plan-20261117T1041Z-m7r2c8/RESULT.json",
+        "evidence_class": "source-pinned A-to-B synthesis and frozen finite experiment design; primary-declaration literature audit",
+        "scientific_verdict": "one bounded source-defined ECA54 projection/memory test frozen; no scientific B outcome yet",
+        "narrative_verdict": "faithful",
+        "no_continuation": false,
+        "review_status": "not-applicable"
+      },
+      "completed_at": "2026-11-17T11:49:34.517093Z"
+    },
+    {
+      "id": "IG26-B-U1",
+      "kind": "research",
+      "question_id": "residual-memory-closure",
+      "priority": 40,
+      "resource_keys": [
+        "research:residual-memory-closure"
+      ],
+      "origin": "continuation",
+      "parent_task_ids": [
+        "plan:residual-memory-closure:IG26-B"
+      ],
+      "lineage_reason": "User conditionally authorized IG26-B after IG26-A; A terminal positive and negative independently reviewed findings are source-pinned in the B planning REPORT at 0bdf3517e4adffffc0a7b2fb24a829b289c8e494. This is IG26-B's FIRST original bounded finite ECA54 projection and residual-memory experiment, not an unauthorized A/YM/wet-math continuation.",
+      "dedupe_key": "IG26-B:residual-memory-closure:ECA54-12ring-two-step-residual-v1",
+      "round": 1,
+      "packet_ref": {
+        "branch": "research/project-coordination",
+        "commit": "0bdf3517e4adffffc0a7b2fb24a829b289c8e494",
+        "path": "lab/factory/decisions/plan:residual-memory-closure:IG26-B/W3-IG26B-plan-20261117T1041Z-m7r2c8/PACKET-IG26-B-U1.md"
+      },
+      "task": "Execute exactly ONE source-defined finite synchronous ECA Rule54 12-cell periodic-ring experiment at research/project-coordination@0bdf3517e4adffffc0a7b2fb24a829b289c8e494:lab/factory/decisions/plan:residual-memory-closure:IG26-B/W3-IG26B-plan-20261117T1041Z-m7r2c8/PACKET-IG26-B-U1.md. Enumerate all 4096 initial states at t=3, 1-/2-step and joint two-step coarse futures, exact rational TV risks and cardinality, 4-label coarse baseline, \u22648-label one-bit observed-history variants and matched-size current-hidden-bit diagnostic, full-state oracle, fixed SHA256 initial-state held-out control, collisions, and primary causal-state/Mori-Zwanzig novelty check. Preserve both positive and negative A\u2192B lineage and any negative B outcome; no physical or universal theorem inference. Full frozen packet is authoritative.",
+      "success": "Reproducible exact census/heldout quantitative two-step prediction error versus occupied state cost, declared pair witnesses and controls, whether an observed one-bit history yields \u22655% relative exact joint-path improvement and held-out advantage at \u22648 labels; or a clear negative plus precise novelty verdict. Independent different-worker review must follow.",
+      "stop": "No meaningful multi-step gain at fixed budget, only generic causal-state/Mori-Zwanzig memory rediscovery, feature-information leakage, or need to restore full state; no retuning or unauthorized related agenda.",
+      "status": "ready",
+      "attempt": 0,
+      "generation": 0,
+      "owner": null,
+      "authored_by": [],
+      "approval_required": false,
+      "created_at": "2026-11-17T11:49:34.517093Z",
+      "depends_on": [
+        "plan:residual-memory-closure:IG26-B"
+      ],
+      "intake_authorization_ref": {
+        "branch": "research/commands-w3",
+        "commit": "e7f1e457f932a4c61135e6cce93fa65c4b111a06",
+        "path": "lab/factory/commands/2026-11-17/W3-enqueue-finalize-IG26B-U1-20261117T1149Z-t8w5.json",
+        "blob_sha": "9fea8fa0aa795c3e8480d05c3a1fe9cfabda1a25",
+        "github_actor": "mbilokonsky"
+      },
+      "parent_result_commits": [
+        "0bdf3517e4adffffc0a7b2fb24a829b289c8e494"
+      ]
     }
   ],
   "processed_intake_ids": [
@@ -3479,6 +3542,109 @@
         "payload_hash": "ed6eb01b5071de8a6b670101e3e7a1f89f8f5f189936732df64bfaf5d231c85c",
         "previous_hash": "37a90a4c50f1b947ac0cb5949e95ab84375e62b8dc44134e6e2b78eb98b66b41",
         "hash": "5ed297c41bedcacbe6e7733c825c4b26c97cbe7500d7a6e47c8fb1495cee6901"
+      },
+      {
+        "id": "W3-enqueue-finalize-IG26B-U1-20261117T1149Z-t8w5",
+        "type": "enqueue",
+        "actor": "W3",
+        "role": "worker",
+        "authority_ref": "e7f1e457f932a4c61135e6cce93fa65c4b111a06:lab/factory/commands/2026-11-17/W3-enqueue-finalize-IG26B-U1-20261117T1149Z-t8w5.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W3-enqueue-finalize-IG26B-U1-20261117T1149Z-t8w5",
+          "type": "enqueue",
+          "expected_revision": 46,
+          "task_id": "plan:residual-memory-closure:IG26-B",
+          "lease_token": "76a5b538292c6f2e996dcbb2606c895a0612b72d",
+          "generation": 1,
+          "data": {
+            "tasks": [
+              {
+                "id": "IG26-B-U1",
+                "kind": "research",
+                "question_id": "residual-memory-closure",
+                "priority": 40,
+                "resource_keys": [
+                  "research:residual-memory-closure"
+                ],
+                "origin": "continuation",
+                "parent_task_ids": [
+                  "plan:residual-memory-closure:IG26-B"
+                ],
+                "lineage_reason": "User conditionally authorized IG26-B after IG26-A; A terminal positive and negative independently reviewed findings are source-pinned in the B planning REPORT at 0bdf3517e4adffffc0a7b2fb24a829b289c8e494. This is IG26-B's FIRST original bounded finite ECA54 projection and residual-memory experiment, not an unauthorized A/YM/wet-math continuation.",
+                "dedupe_key": "IG26-B:residual-memory-closure:ECA54-12ring-two-step-residual-v1",
+                "round": 1,
+                "packet_ref": {
+                  "branch": "research/project-coordination",
+                  "commit": "0bdf3517e4adffffc0a7b2fb24a829b289c8e494",
+                  "path": "lab/factory/decisions/plan:residual-memory-closure:IG26-B/W3-IG26B-plan-20261117T1041Z-m7r2c8/PACKET-IG26-B-U1.md"
+                },
+                "task": "Execute exactly ONE source-defined finite synchronous ECA Rule54 12-cell periodic-ring experiment at research/project-coordination@0bdf3517e4adffffc0a7b2fb24a829b289c8e494:lab/factory/decisions/plan:residual-memory-closure:IG26-B/W3-IG26B-plan-20261117T1041Z-m7r2c8/PACKET-IG26-B-U1.md. Enumerate all 4096 initial states at t=3, 1-/2-step and joint two-step coarse futures, exact rational TV risks and cardinality, 4-label coarse baseline, \u22648-label one-bit observed-history variants and matched-size current-hidden-bit diagnostic, full-state oracle, fixed SHA256 initial-state held-out control, collisions, and primary causal-state/Mori-Zwanzig novelty check. Preserve both positive and negative A\u2192B lineage and any negative B outcome; no physical or universal theorem inference. Full frozen packet is authoritative.",
+                "success": "Reproducible exact census/heldout quantitative two-step prediction error versus occupied state cost, declared pair witnesses and controls, whether an observed one-bit history yields \u22655% relative exact joint-path improvement and held-out advantage at \u22648 labels; or a clear negative plus precise novelty verdict. Independent different-worker review must follow.",
+                "stop": "No meaningful multi-step gain at fixed budget, only generic causal-state/Mori-Zwanzig memory rediscovery, feature-information leakage, or need to restore full state; no retuning or unauthorized related agenda."
+              }
+            ],
+            "finalize": true,
+            "artifact": {
+              "branch": "research/project-coordination",
+              "commit": "0bdf3517e4adffffc0a7b2fb24a829b289c8e494",
+              "report_path": "lab/factory/decisions/plan:residual-memory-closure:IG26-B/W3-IG26B-plan-20261117T1041Z-m7r2c8/REPORT.md",
+              "result_path": "lab/factory/decisions/plan:residual-memory-closure:IG26-B/W3-IG26B-plan-20261117T1041Z-m7r2c8/RESULT.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-17T11:49:34.517093Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/project-coordination",
+              "commit": "0bdf3517e4adffffc0a7b2fb24a829b289c8e494",
+              "report_path": "lab/factory/decisions/plan:residual-memory-closure:IG26-B/W3-IG26B-plan-20261117T1041Z-m7r2c8/REPORT.md",
+              "result_path": "lab/factory/decisions/plan:residual-memory-closure:IG26-B/W3-IG26B-plan-20261117T1041Z-m7r2c8/RESULT.json"
+            },
+            "attempt_id": null,
+            "task_id": "plan:residual-memory-closure:IG26-B",
+            "evidence_class": "source-pinned A-to-B synthesis and frozen finite experiment design; primary-declaration literature audit",
+            "scientific_verdict": "one bounded source-defined ECA54 projection/memory test frozen; no scientific B outcome yet",
+            "narrative_verdict": "faithful",
+            "target_commit": null,
+            "no_continuation": false,
+            "question_id": "residual-memory-closure",
+            "worker_id": "W3",
+            "run_id": "W3-IG26B-plan-20261117T1041Z-m7r2c8",
+            "packet_paths": [
+              "lab/factory/decisions/plan:residual-memory-closure:IG26-B/W3-IG26B-plan-20261117T1041Z-m7r2c8/PACKET-IG26-B-U1.md"
+            ],
+            "planner_identity_verified": true
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "a4566d2d1a5b467cf9c4a0212463a50cd0a5e4d0",
+          "command_ref": {
+            "branch": "research/commands-w3",
+            "commit": "e7f1e457f932a4c61135e6cce93fa65c4b111a06",
+            "path": "lab/factory/commands/2026-11-17/W3-enqueue-finalize-IG26B-U1-20261117T1149Z-t8w5.json",
+            "blob_sha": "9fea8fa0aa795c3e8480d05c3a1fe9cfabda1a25",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w3",
+          "commit": "e7f1e457f932a4c61135e6cce93fa65c4b111a06",
+          "path": "lab/factory/commands/2026-11-17/W3-enqueue-finalize-IG26B-U1-20261117T1149Z-t8w5.json",
+          "blob_sha": "9fea8fa0aa795c3e8480d05c3a1fe9cfabda1a25",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 47,
+        "recorded_at": "2026-11-17T11:49:34.517093Z",
+        "payload_hash": "09fcff033e1d277beef4f46f9f6a327dc1afd34f9f7c8ccac7835ac73cd96dc7",
+        "previous_hash": "5ed297c41bedcacbe6e7733c825c4b26c97cbe7500d7a6e47c8fb1495cee6901",
+        "hash": "c2208f2a8a43763478869a92b1a72fb214e4f5514587c83847e27fab46af1e5c"
       }
     ],
     "receipts": {
@@ -4230,6 +4396,36 @@
             "heartbeat_at": "2026-11-17T10:42:02.864480Z",
             "lease_expires_at": "2026-11-17T12:12:02.864480Z"
           }
+        }
+      },
+      "W3-enqueue-finalize-IG26B-U1-20261117T1149Z-t8w5": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W3-enqueue-finalize-IG26B-U1-20261117T1149Z-t8w5",
+        "fingerprint": "c8214ef6919182e2fa6f4bad6ffe04eaa0166b3f28fa8a5a169e52448522edaa",
+        "status": "accepted",
+        "type": "enqueue",
+        "worker_id": "W3",
+        "revision": 47,
+        "recorded_at": "2026-11-17T11:49:34.517093Z",
+        "response": {
+          "status": "completed",
+          "task_id": "plan:residual-memory-closure:IG26-B",
+          "artifact": {
+            "branch": "research/project-coordination",
+            "commit": "0bdf3517e4adffffc0a7b2fb24a829b289c8e494",
+            "report_path": "lab/factory/decisions/plan:residual-memory-closure:IG26-B/W3-IG26B-plan-20261117T1041Z-m7r2c8/REPORT.md",
+            "result_path": "lab/factory/decisions/plan:residual-memory-closure:IG26-B/W3-IG26B-plan-20261117T1041Z-m7r2c8/RESULT.json",
+            "evidence_class": "source-pinned A-to-B synthesis and frozen finite experiment design; primary-declaration literature audit",
+            "scientific_verdict": "one bounded source-defined ECA54 projection/memory test frozen; no scientific B outcome yet",
+            "narrative_verdict": "faithful",
+            "no_continuation": false,
+            "review_status": "not-applicable"
+          },
+          "recovered": false,
+          "credited_worker": "W3",
+          "enqueued_task_ids": [
+            "IG26-B-U1"
+          ]
         }
       }
     },

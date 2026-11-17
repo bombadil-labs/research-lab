@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 44,
-  "updated_at": "2026-11-17T10:13:21.973261Z",
-  "last_writer": "gateway:W1",
+  "revision": 45,
+  "updated_at": "2026-11-17T10:29:34.423675Z",
+  "last_writer": "gateway:W2",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -86,6 +86,16 @@
           "at": "2026-11-17T10:13:21.973261Z"
         }
       ]
+    },
+    {
+      "id": "residual-memory-closure",
+      "status": "ready",
+      "domain": "finite-state processes and dynamical coarse graining",
+      "round": 1,
+      "research_units_consumed": 0,
+      "origin": "conditional-user-approval",
+      "approved_option_id": "IG26-B",
+      "after_question_id": "gluing-adequacy"
     }
   ],
   "tasks": [
@@ -1093,6 +1103,66 @@
         "review_status": "not-applicable"
       },
       "completed_at": "2026-11-17T10:13:21.973261Z"
+    },
+    {
+      "id": "plan:residual-memory-closure:IG26-B",
+      "kind": "plan",
+      "question_id": "residual-memory-closure",
+      "status": "ready",
+      "priority": 30,
+      "depends_on": [],
+      "dedupe_key": "conditional:9c6e2eb8d7260a444b433e507b314e48f93469a5:IG26-B",
+      "resource_keys": [
+        "publication"
+      ],
+      "owner": null,
+      "attempt": 0,
+      "generation": 0,
+      "authored_by": [],
+      "origin": "user-approved-conditional-followon",
+      "proposal_commit": "9c6e2eb8d7260a444b433e507b314e48f93469a5",
+      "parent_question_id": "gluing-adequacy",
+      "approved_option_id": "IG26-B",
+      "prerequisite_handoff": {
+        "terminal_synthesis_task_id": "IG26-A-U1-R-66eec754-S",
+        "terminal_synthesis_commit": "f4616ade162d8140ca76a9ee64c27cd93d7079f9",
+        "reviewed_task_ids": [
+          "IG26-A-U1-R-66eec754"
+        ],
+        "source_artifacts": [
+          {
+            "task_id": "plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116",
+            "kind": "plan",
+            "commit": "5b20a7e74417966560855a38d6fedb5b240f1f86",
+            "report_path": "lab/factory/decisions/plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116/W2-plan-IG26A-20261117T0023Z-d4r8/REPORT.md",
+            "result_path": "lab/factory/decisions/plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116/W2-plan-IG26A-20261117T0023Z-d4r8/RESULT.json"
+          },
+          {
+            "task_id": "IG26-A-U1",
+            "kind": "research",
+            "commit": "66eec7540fc167afd4424c956d320aae8b91b785",
+            "report_path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/REPORT.md",
+            "result_path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/RESULT.json"
+          },
+          {
+            "task_id": "IG26-A-U1-R-66eec754",
+            "kind": "review",
+            "commit": "a2007394fce62d7caabab68682f61fa364586fb6",
+            "report_path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/REVIEW.md",
+            "result_path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/RESULT.json"
+          },
+          {
+            "task_id": "IG26-A-U1-R-66eec754-S",
+            "kind": "synthesis",
+            "commit": "f4616ade162d8140ca76a9ee64c27cd93d7079f9",
+            "report_path": "lab/factory/decisions/IG26-A-U1-R-66eec754-S/W1-IG26A-U1S-20261117T1009Z-r5v2m9/REPORT.md",
+            "result_path": "lab/factory/decisions/IG26-A-U1-R-66eec754-S/W1-IG26A-U1S-20261117T1009Z-r5v2m9/RESULT.json"
+          }
+        ]
+      },
+      "task": "FIRST compile a source-pinned A\u2192B handoff using all applicable reviewed A findings, limitations and negative results. Preserve the frozen B question: What minimal memory of discarded variables is needed to predict two or more continuations from a lossy coarse state, without simply restoring the full microstate? Then adapt the first bounded B packet where genuine A evidence warrants it; do not silently swap B into another domain. Review causal-state/Mori-Zwanzig prior art and freeze the experiment before enqueuing.",
+      "success": "Document which A findings change B, which do not, and a bounded discriminating B experiment with measurable prediction error and fixed compression budget. Original proposal first test: Exact finite ECA54 ring histories and declared lossy projection; compare present coarse state, coarse-plus-one-residual variable and full state on two-step predictions at fixed compression budget and held-out initial states.",
+      "stop": "Stop if no meaningful multi-step advantage at fixed state count, or only a generic rediscovery of causal-state/Mori-Zwanzig memory."
     }
   ],
   "processed_intake_ids": [
@@ -3307,6 +3377,53 @@
         "payload_hash": "a50cf56ac1e78d49fb8fd7bfe7ed607777b9c8da066c637e130bf1cc2e527da3",
         "previous_hash": "00ec98f1465414836651493f5961fa02ff2d2b7553034197a5f320f4efb525e7",
         "hash": "0cf2d6ee28e045d897c7008d8a41a494bf764c4ea3f8d37515a66dd1b2f2d53e"
+      },
+      {
+        "id": "W2-activate-IG26B-r44-20261117-k7m3t9",
+        "type": "activate_followon",
+        "actor": "W2",
+        "role": "worker",
+        "authority_ref": "52662f483c75a857bd2f775a5820c7d17783e14a:lab/factory/commands/2026-11-17/W2-activate-IG26B-r44-20261117-k7m3t9.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W2-activate-IG26B-r44-20261117-k7m3t9",
+          "type": "activate_followon",
+          "expected_revision": 44,
+          "data": {
+            "option_id": "IG26-B"
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-17T10:29:34.423675Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "020023accdbbd42276aa67cba8e9876e4b7345e9",
+          "command_ref": {
+            "branch": "research/commands-w2",
+            "commit": "52662f483c75a857bd2f775a5820c7d17783e14a",
+            "path": "lab/factory/commands/2026-11-17/W2-activate-IG26B-r44-20261117-k7m3t9.json",
+            "blob_sha": "62715b96c1f061d199178a47784b21c6205c975c",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w2",
+          "commit": "52662f483c75a857bd2f775a5820c7d17783e14a",
+          "path": "lab/factory/commands/2026-11-17/W2-activate-IG26B-r44-20261117-k7m3t9.json",
+          "blob_sha": "62715b96c1f061d199178a47784b21c6205c975c",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 45,
+        "recorded_at": "2026-11-17T10:29:34.423675Z",
+        "payload_hash": "d0dcb817f5bea3a675e86d32482a1263ace058fcfb14778078aa2fa3e7520399",
+        "previous_hash": "0cf2d6ee28e045d897c7008d8a41a494bf764c4ea3f8d37515a66dd1b2f2d53e",
+        "hash": "37a90a4c50f1b947ac0cb5949e95ab84375e62b8dc44134e6e2b78eb98b66b41"
       }
     ],
     "receipts": {
@@ -4021,6 +4138,22 @@
           "recovered": false,
           "credited_worker": "W1"
         }
+      },
+      "W2-activate-IG26B-r44-20261117-k7m3t9": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W2-activate-IG26B-r44-20261117-k7m3t9",
+        "fingerprint": "872df0242c44bf940382fcf0f99586a494828c4138f39181a5cbd31e64e9fca4",
+        "status": "accepted",
+        "type": "activate_followon",
+        "worker_id": "W2",
+        "revision": 45,
+        "recorded_at": "2026-11-17T10:29:34.423675Z",
+        "response": {
+          "status": "activated",
+          "question_id": "residual-memory-closure",
+          "task_id": "plan:residual-memory-closure:IG26-B",
+          "terminal_synthesis_commit": "f4616ade162d8140ca76a9ee64c27cd93d7079f9"
+        }
       }
     },
     "outbox": [
@@ -4176,6 +4309,19 @@
         "question_ids": [
           "gluing-adequacy"
         ]
+      },
+      {
+        "proposal_commit": "9c6e2eb8d7260a444b433e507b314e48f93469a5",
+        "option_ids": [
+          "IG26-B"
+        ],
+        "question_ids": [
+          "residual-memory-closure"
+        ],
+        "decision_ref": "User message in current ChatGPT thread, November 16 2026, requesting provisional IG26-B approval after IG26-A completes",
+        "kind": "conditional-followon",
+        "after_question_id": "gluing-adequacy",
+        "terminal_synthesis_commit": "f4616ade162d8140ca76a9ee64c27cd93d7079f9"
       }
     ],
     "contexts": {
@@ -4353,11 +4499,14 @@
         },
         "proposal_commit": "9c6e2eb8d7260a444b433e507b314e48f93469a5",
         "after_question_id": "gluing-adequacy",
-        "status": "armed",
+        "status": "activated",
         "decision_ref": "User message in current ChatGPT thread, November 16 2026, requesting provisional IG26-B approval after IG26-A completes",
         "require_reviewed_terminal_synthesis": true,
         "requested_at": "2026-11-17T01:20:17.254730Z",
-        "intent": "Start after all work on A is terminal, including negative findings; first synthesize A evidence before B experiment."
+        "intent": "Start after all work on A is terminal, including negative findings; first synthesize A evidence before B experiment.",
+        "activated_at": "2026-11-17T10:29:34.423675Z",
+        "terminal_synthesis_commit": "f4616ade162d8140ca76a9ee64c27cd93d7079f9",
+        "task_id": "plan:residual-memory-closure:IG26-B"
       }
     ]
   },

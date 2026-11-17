@@ -1,15 +1,15 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 57,
-  "updated_at": "2026-11-17T17:02:28.742987Z",
+  "revision": 58,
+  "updated_at": "2026-11-17T17:06:57.048273Z",
   "last_writer": "gateway:W1",
-  "status": "ready",
+  "status": "awaiting_approval",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": "ideate:W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2"
+      "current_task": null
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -1498,7 +1498,7 @@
       "id": "ideate:W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2",
       "kind": "ideate",
       "question_id": null,
-      "status": "running",
+      "status": "completed",
       "dedupe_key": "ideate:W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2",
       "resource_keys": [
         "publication",
@@ -1506,16 +1506,28 @@
       ],
       "attempt": 1,
       "generation": 1,
-      "authored_by": [],
-      "owner": {
-        "worker_id": "W1",
-        "run_id": "W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2-run",
-        "token": "a41e0d47c5ddcd847988ebd6f5628bdf8afa6069",
-        "generation": 1,
-        "claimed_at": "2026-11-17T17:02:28.742987Z",
-        "heartbeat_at": "2026-11-17T17:02:28.742987Z",
-        "lease_expires_at": "2026-11-17T18:32:28.742987Z"
-      }
+      "authored_by": [
+        "W1"
+      ],
+      "owner": null,
+      "attempt_history": [
+        {
+          "worker_id": "W1",
+          "run_id": "W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2-run",
+          "token": "a41e0d47c5ddcd847988ebd6f5628bdf8afa6069",
+          "generation": 1,
+          "claimed_at": "2026-11-17T17:02:28.742987Z",
+          "heartbeat_at": "2026-11-17T17:02:28.742987Z",
+          "lease_expires_at": "2026-11-17T18:32:28.742987Z"
+        }
+      ],
+      "result": {
+        "branch": "research/project-coordination",
+        "commit": "4262934461c2e1da828c2deedd71d8e34d442eec",
+        "report_path": "lab/factory/proposals/exhaustion-20261117-r56/W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2-run/PROPOSALS.md",
+        "result_path": "lab/factory/proposals/exhaustion-20261117-r56/W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2-run/PROPOSALS.json"
+      },
+      "completed_at": "2026-11-17T17:06:57.048273Z"
     }
   ],
   "processed_intake_ids": [
@@ -1575,7 +1587,7 @@
   "scientific_status": "No new source Lean proof, selected-law physical exponential rate, or mass-gap result.",
   "_engine": {
     "schema": "research-admission-v3",
-    "mode": "ideating",
+    "mode": "awaiting_approval",
     "paused_from": null,
     "anchor": {
       "branch": "research/project-coordination",
@@ -4551,6 +4563,142 @@
         "payload_hash": "db5f27fa9771ac530203aed18b226e819a812d1e3e6c88d1b814818d3d09dead",
         "previous_hash": "af7613eda374d7e5e0e1523e04253ff6b804330f127947c9520af47de87c8790",
         "hash": "3e4b67cc28c757d01750fb3698e96cb7a515829da60519b2187d9dd085f54275"
+      },
+      {
+        "id": "W1-propose-post-IG26B-r57-20261117T1715Z-d3t8q4",
+        "type": "propose",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "39b52a13d31625a4e24c6d932c108f49c8d12d7a:lab/factory/commands/2026-11-17/W1-propose-post-IG26B-r57-20261117T1715Z-d3t8q4.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-propose-post-IG26B-r57-20261117T1715Z-d3t8q4",
+          "type": "propose",
+          "expected_revision": 57,
+          "task_id": "ideate:W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2",
+          "run_id": "W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2-run",
+          "lease_token": "a41e0d47c5ddcd847988ebd6f5628bdf8afa6069",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/project-coordination",
+              "commit": "4262934461c2e1da828c2deedd71d8e34d442eec",
+              "report_path": "lab/factory/proposals/exhaustion-20261117-r56/W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2-run/PROPOSALS.md",
+              "result_path": "lab/factory/proposals/exhaustion-20261117-r56/W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2-run/PROPOSALS.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-17T17:06:57.048273Z",
+          "artifact": null,
+          "proposal": {
+            "ref": {
+              "branch": "research/project-coordination",
+              "commit": "4262934461c2e1da828c2deedd71d8e34d442eec",
+              "report_path": "lab/factory/proposals/exhaustion-20261117-r56/W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2-run/PROPOSALS.md",
+              "result_path": "lab/factory/proposals/exhaustion-20261117-r56/W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2-run/PROPOSALS.json"
+            },
+            "option_ids": [
+              "IG26-D",
+              "IG26-C",
+              "IG26-E"
+            ],
+            "options": [
+              {
+                "id": "IG26-D",
+                "question_id": "contextual-continuation-deficiency",
+                "domain": "finite stochastic processes, contextual equivalence, statistical experiments",
+                "title": "Continuation-sufficient descriptions across context families",
+                "question": "Is there a useful, non-tautological quantitative notion of a description remaining adequate when its family of permissible continuations grows or composes, without conflating spatial joins and temporal futures?",
+                "why": "A found imperfect but compressed S3 spatial summaries, with a constant-row-sum obstruction; B found a 5.2805844% finite improvement from observed history with seven occupied labels, but this was a conditional-Gini-style score, not Bayes-optimal TV. The original holographic/Turtle Beam association asks for continuation across descriptions, not an asserted bulk-boundary correspondence. This is a NEW cross-domain abstraction question, not a continuation of stopped A/B.",
+                "origin": "new proposal synthesized from independently reviewed IG26-A and IG26-B, IP-01/IP-02/IP-04/IP-05, and Myk's November 16 holographic rhyme; their contexts are NOT claimed equivalent",
+                "prior_art": [
+                  "https://doi.org/10.1525/9780520411586-009",
+                  "https://arxiv.org/abs/1701.04547",
+                  "https://arxiv.org/abs/2407.07584",
+                  "https://arxiv.org/abs/2211.02507",
+                  "https://arxiv.org/abs/cond-mat/9907176"
+                ],
+                "novelty": "very uncertain, with strong Blackwell/Le Cam, probabilistic bisimulation, and Markov-category overlap; potential value only in a source-distinct composition-cost obstruction or bound that is not a reformulation of existing sufficiency",
+                "effort": "small-to-medium",
+                "first_test": "Source-audit Blackwell deficiency and finite-horizon approximate bisimulation first; then freeze a tiny finite-kernel context grammar, a cardinality budget, and an explicitly proper prediction/response loss. Express A's two S3 joins and B's two ECA54 horizons as SEPARATE typed instances, not one identified process. Enumerate whether errors of locally adequate summaries admit any informative bound for composite contexts, and generate an exact counterexample if not. Report compression costs and distinguish infimum over decoders from a fixed histogram score.",
+                "expected_learning": "A precise obstruction, genuinely new context-closed inequality under stated assumptions, or decisive evidence that the proposal merely renames established deficiency/bisimulation; no theorem without actual derivation and independent review.",
+                "stop": "Stop after source audit and one bounded exact finite contrast if context expansion simply recovers standard Blackwell/bisimulation order, if a useful bound requires full microstate or all future contexts by definition, or if no source-distinct falsifier can be frozen.",
+                "scope": "abstract finite contexts only; no spatial-temporal equivalence, no holographic QEC or AdS/CFT claim, no YM mass gap, no Wet Math repo changes",
+                "status": "proposed"
+              },
+              {
+                "id": "IG26-C",
+                "question_id": "source-response-cancellation",
+                "domain": "Yang-Mills selected-source law and signed expansions",
+                "title": "Dressed source response and signed cancellation",
+                "question": "Can a source-matched normalized response retain useful signed gas/regular/reference cancellations that disappear in a termwise absolute envelope, without repeating replica exchange?",
+                "why": "IP-08/IP-11 distinguishes bare signal from response including its environment, while the independently reviewed F001-U3 stopped the rooted two-copy exchange route. This is a carry-forward of the UNAPPROVED original IG26-C option, not a new permission or revised question.",
+                "origin": "CARRIED FORWARD UNCHANGED IN SCIENTIFIC SCOPE from the immutable November 15 slate at 9c6e2eb8d7260a444b433e507b314e48f93469a5; intuition-pumps-IP-08-IP-11",
+                "prior_art": [
+                  "https://arxiv.org/abs/hep-th/0008095",
+                  "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/RG/History.lean",
+                  "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/RG/Activities.lean",
+                  "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/RG/PathActions.lean"
+                ],
+                "novelty": "uncertain, high risk; no proven source-specific cancellation or normalizer positivity; not further investigated in this ideation pass",
+                "effort": "medium",
+                "first_test": "First pin actual selected-history source density, shared tags and full observable supports; check exact-cover admissibility plus all reference, regular and shape-compressed gas terms. If legitimate, execute a finite two- or three-forced-label symbolic control comparing normalized signed grouped ratio against its absolute envelope.",
+                "expected_learning": "Either a source-grounded nontrivial cancellation candidate or a precise source/normalizer obstruction; textbook signed-sum algebra is not a contribution.",
+                "stop": "Stop if positivity or source support is not supplied, if cancellation is generic toy algebra, or if a physical rate would need an unproved mixing bound; never rerun F001-U1/U2/U3.",
+                "scope": "source-audit feasibility; no uniform physical YM rate, OS spectrum or mass gap",
+                "status": "proposed"
+              },
+              {
+                "id": "IG26-E",
+                "question_id": "sector-disturbance-separation",
+                "domain": "exact finite Gibbs measures and connected correlations",
+                "title": "Shared organization is not shared disturbance",
+                "question": "Can an exact finite model make the distinction between persistent sector-level organization and genuinely connected within-sector response operationally sharp, while avoiding a spurious clustering claim from conditioning?",
+                "why": "IP-07 says stable common organization need not transmit a local fluctuation. The Yang-Mills route stalled partly because rearranging formal representations does not control physical covariance; this option starts with a well-known contrasting model rather than reviving the failed two-copy exchange.",
+                "origin": "new proposed diagnostic question from IP-06/IP-07/IP-10 and the stopped F001 route; NOT an approved YM continuation",
+                "prior_art": [
+                  "https://doi.org/10.1007/s00220-019-03633-y",
+                  "https://arxiv.org/abs/1808.00439",
+                  "https://doi.org/10.1525/9780520411586-009"
+                ],
+                "novelty": "low for the basic law of total covariance and pure-phase clustering, which are established; plausible value is at most in a carefully source-defined observable/representation test and negative-control methodology; NOT a novel theorem claim",
+                "effort": "small",
+                "first_test": "Exactly enumerate a small finite Ising cylinder under separately specified plus/minus boundary ensembles, define their 50/50 mixture explicitly, and decompose separated-spin covariance into conditional connected contribution plus between-ensemble contribution. Predeclare separation and boundary-size controls, verify direct enumeration against the decomposition, and test whether a proposed coarse sector label removes a signal merely by changing the observable/question. This is a finite demonstrator, not a limit theorem or an infinite-volume pure-phase simulation.",
+                "expected_learning": "A source-pinned falsification of false long-range-response inference, or an explicit demonstration that the experiment offers nothing beyond a known covariance identity; either way, no inference about 4D SU(2) or YM decay.",
+                "stop": "Do not continue if the result is only a textbook total-covariance decomposition without a distinct source-matched next question, if conditioning changes the target law, or if finite-size trends are used as a physical spectral-gap assertion.",
+                "scope": "finite Ising diagnostic with source distinctions explicit; no YM bound, novel phase theorem, or construction of new agents",
+                "status": "proposed"
+              }
+            ]
+          },
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "e93f50565e007e682c4c47becc5131de4f7c8df5",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "39b52a13d31625a4e24c6d932c108f49c8d12d7a",
+            "path": "lab/factory/commands/2026-11-17/W1-propose-post-IG26B-r57-20261117T1715Z-d3t8q4.json",
+            "blob_sha": "ceca83cc1a103c610bbaeb6f17f0f6dc45d935eb",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "39b52a13d31625a4e24c6d932c108f49c8d12d7a",
+          "path": "lab/factory/commands/2026-11-17/W1-propose-post-IG26B-r57-20261117T1715Z-d3t8q4.json",
+          "blob_sha": "ceca83cc1a103c610bbaeb6f17f0f6dc45d935eb",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "ideating",
+        "to": "awaiting_approval",
+        "revision": 58,
+        "recorded_at": "2026-11-17T17:06:57.048273Z",
+        "payload_hash": "0820dc07e328b5e29752268a51fbdf9963827606cd1f219dee200ab09fe3e407",
+        "previous_hash": "3e4b67cc28c757d01750fb3698e96cb7a515829da60519b2187d9dd085f54275",
+        "hash": "6f5e13765be0ebc5f2907718e4b30759995c8be984ca8c98d0872fe2b747b2fa"
       }
     ],
     "receipts": {
@@ -5553,6 +5701,17 @@
             "lease_expires_at": "2026-11-17T18:32:28.742987Z"
           }
         }
+      },
+      "W1-propose-post-IG26B-r57-20261117T1715Z-d3t8q4": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-propose-post-IG26B-r57-20261117T1715Z-d3t8q4",
+        "fingerprint": "5ff90a19ae271ba5c3fe7a8ba0256ec195c8c838d92a79bdeae7171899450194",
+        "status": "accepted",
+        "type": "propose",
+        "worker_id": "W1",
+        "revision": 58,
+        "recorded_at": "2026-11-17T17:06:57.048273Z",
+        "response": {}
       }
     },
     "outbox": [
@@ -5740,6 +5899,36 @@
             ]
           },
           "worker_id": "W2"
+        },
+        "status": "pending"
+      },
+      {
+        "id": "W1-propose-post-IG26B-r57-20261117T1715Z-d3t8q4:0",
+        "kind": "NotifyProposal",
+        "payload": {
+          "proposal": {
+            "branch": "research/project-coordination",
+            "commit": "4262934461c2e1da828c2deedd71d8e34d442eec",
+            "report_path": "lab/factory/proposals/exhaustion-20261117-r56/W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2-run/PROPOSALS.md",
+            "result_path": "lab/factory/proposals/exhaustion-20261117-r56/W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2-run/PROPOSALS.json"
+          },
+          "option_ids": [
+            "IG26-D",
+            "IG26-C",
+            "IG26-E"
+          ]
+        },
+        "status": "pending"
+      },
+      {
+        "id": "W1-propose-post-IG26B-r57-20261117T1715Z-d3t8q4:1",
+        "kind": "SuspendRegisteredWorkers",
+        "payload": {
+          "worker_ids": [
+            "W1",
+            "W2",
+            "W3"
+          ]
         },
         "status": "pending"
       }
@@ -5957,7 +6146,86 @@
     ]
   },
   "approval_gate": {
-    "status": "ideating",
-    "task_id": "ideate:W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2"
+    "status": "awaiting_approval",
+    "proposal_commit": "4262934461c2e1da828c2deedd71d8e34d442eec",
+    "proposed_ids": [
+      "IG26-D",
+      "IG26-C",
+      "IG26-E"
+    ],
+    "approved_ids": [],
+    "requested_at": "2026-11-17T17:06:57.048273Z",
+    "notification": {
+      "status": "pending"
+    },
+    "suspended_worker_ids": [],
+    "options": [
+      {
+        "id": "IG26-D",
+        "question_id": "contextual-continuation-deficiency",
+        "domain": "finite stochastic processes, contextual equivalence, statistical experiments",
+        "title": "Continuation-sufficient descriptions across context families",
+        "question": "Is there a useful, non-tautological quantitative notion of a description remaining adequate when its family of permissible continuations grows or composes, without conflating spatial joins and temporal futures?",
+        "why": "A found imperfect but compressed S3 spatial summaries, with a constant-row-sum obstruction; B found a 5.2805844% finite improvement from observed history with seven occupied labels, but this was a conditional-Gini-style score, not Bayes-optimal TV. The original holographic/Turtle Beam association asks for continuation across descriptions, not an asserted bulk-boundary correspondence. This is a NEW cross-domain abstraction question, not a continuation of stopped A/B.",
+        "origin": "new proposal synthesized from independently reviewed IG26-A and IG26-B, IP-01/IP-02/IP-04/IP-05, and Myk's November 16 holographic rhyme; their contexts are NOT claimed equivalent",
+        "prior_art": [
+          "https://doi.org/10.1525/9780520411586-009",
+          "https://arxiv.org/abs/1701.04547",
+          "https://arxiv.org/abs/2407.07584",
+          "https://arxiv.org/abs/2211.02507",
+          "https://arxiv.org/abs/cond-mat/9907176"
+        ],
+        "novelty": "very uncertain, with strong Blackwell/Le Cam, probabilistic bisimulation, and Markov-category overlap; potential value only in a source-distinct composition-cost obstruction or bound that is not a reformulation of existing sufficiency",
+        "effort": "small-to-medium",
+        "first_test": "Source-audit Blackwell deficiency and finite-horizon approximate bisimulation first; then freeze a tiny finite-kernel context grammar, a cardinality budget, and an explicitly proper prediction/response loss. Express A's two S3 joins and B's two ECA54 horizons as SEPARATE typed instances, not one identified process. Enumerate whether errors of locally adequate summaries admit any informative bound for composite contexts, and generate an exact counterexample if not. Report compression costs and distinguish infimum over decoders from a fixed histogram score.",
+        "expected_learning": "A precise obstruction, genuinely new context-closed inequality under stated assumptions, or decisive evidence that the proposal merely renames established deficiency/bisimulation; no theorem without actual derivation and independent review.",
+        "stop": "Stop after source audit and one bounded exact finite contrast if context expansion simply recovers standard Blackwell/bisimulation order, if a useful bound requires full microstate or all future contexts by definition, or if no source-distinct falsifier can be frozen.",
+        "scope": "abstract finite contexts only; no spatial-temporal equivalence, no holographic QEC or AdS/CFT claim, no YM mass gap, no Wet Math repo changes",
+        "status": "proposed"
+      },
+      {
+        "id": "IG26-C",
+        "question_id": "source-response-cancellation",
+        "domain": "Yang-Mills selected-source law and signed expansions",
+        "title": "Dressed source response and signed cancellation",
+        "question": "Can a source-matched normalized response retain useful signed gas/regular/reference cancellations that disappear in a termwise absolute envelope, without repeating replica exchange?",
+        "why": "IP-08/IP-11 distinguishes bare signal from response including its environment, while the independently reviewed F001-U3 stopped the rooted two-copy exchange route. This is a carry-forward of the UNAPPROVED original IG26-C option, not a new permission or revised question.",
+        "origin": "CARRIED FORWARD UNCHANGED IN SCIENTIFIC SCOPE from the immutable November 15 slate at 9c6e2eb8d7260a444b433e507b314e48f93469a5; intuition-pumps-IP-08-IP-11",
+        "prior_art": [
+          "https://arxiv.org/abs/hep-th/0008095",
+          "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/RG/History.lean",
+          "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/RG/Activities.lean",
+          "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/RG/PathActions.lean"
+        ],
+        "novelty": "uncertain, high risk; no proven source-specific cancellation or normalizer positivity; not further investigated in this ideation pass",
+        "effort": "medium",
+        "first_test": "First pin actual selected-history source density, shared tags and full observable supports; check exact-cover admissibility plus all reference, regular and shape-compressed gas terms. If legitimate, execute a finite two- or three-forced-label symbolic control comparing normalized signed grouped ratio against its absolute envelope.",
+        "expected_learning": "Either a source-grounded nontrivial cancellation candidate or a precise source/normalizer obstruction; textbook signed-sum algebra is not a contribution.",
+        "stop": "Stop if positivity or source support is not supplied, if cancellation is generic toy algebra, or if a physical rate would need an unproved mixing bound; never rerun F001-U1/U2/U3.",
+        "scope": "source-audit feasibility; no uniform physical YM rate, OS spectrum or mass gap",
+        "status": "proposed"
+      },
+      {
+        "id": "IG26-E",
+        "question_id": "sector-disturbance-separation",
+        "domain": "exact finite Gibbs measures and connected correlations",
+        "title": "Shared organization is not shared disturbance",
+        "question": "Can an exact finite model make the distinction between persistent sector-level organization and genuinely connected within-sector response operationally sharp, while avoiding a spurious clustering claim from conditioning?",
+        "why": "IP-07 says stable common organization need not transmit a local fluctuation. The Yang-Mills route stalled partly because rearranging formal representations does not control physical covariance; this option starts with a well-known contrasting model rather than reviving the failed two-copy exchange.",
+        "origin": "new proposed diagnostic question from IP-06/IP-07/IP-10 and the stopped F001 route; NOT an approved YM continuation",
+        "prior_art": [
+          "https://doi.org/10.1007/s00220-019-03633-y",
+          "https://arxiv.org/abs/1808.00439",
+          "https://doi.org/10.1525/9780520411586-009"
+        ],
+        "novelty": "low for the basic law of total covariance and pure-phase clustering, which are established; plausible value is at most in a carefully source-defined observable/representation test and negative-control methodology; NOT a novel theorem claim",
+        "effort": "small",
+        "first_test": "Exactly enumerate a small finite Ising cylinder under separately specified plus/minus boundary ensembles, define their 50/50 mixture explicitly, and decompose separated-spin covariance into conditional connected contribution plus between-ensemble contribution. Predeclare separation and boundary-size controls, verify direct enumeration against the decomposition, and test whether a proposed coarse sector label removes a signal merely by changing the observable/question. This is a finite demonstrator, not a limit theorem or an infinite-volume pure-phase simulation.",
+        "expected_learning": "A source-pinned falsification of false long-range-response inference, or an explicit demonstration that the experiment offers nothing beyond a known covariance identity; either way, no inference about 4D SU(2) or YM decay.",
+        "stop": "Do not continue if the result is only a textbook total-covariance decomposition without a distinct source-matched next question, if conditioning changes the target law, or if finite-size trends are used as a physical spectral-gap assertion.",
+        "scope": "finite Ising diagnostic with source distinctions explicit; no YM bound, novel phase theorem, or construction of new agents",
+        "status": "proposed"
+      }
+    ]
   }
 }

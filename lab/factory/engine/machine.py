@@ -107,6 +107,31 @@ def admitted_question(s,qid,f):
     return q
 
 
+def completed_followon_prerequisites(s, record):
+    """Check CLOSED, independently reviewed parent work; no truth or novelty upgrade."""
+    qid=record['after_question_id']
+    matches=[q for q in s['questions'] if q['id']==qid]
+    if len(matches)!=1 or matches[0].get('status') not in {'stopped','completed','complete'}:
+        return None
+    relevant=[t for t in s['tasks'] if t.get('question_id')==qid]
+    if not relevant or any(t.get('status') in {'ready','running','blocked','needs_recovery'} for t in relevant):
+        return None
+    synth=[t for t in relevant if t.get('kind')=='synthesis' and t.get('status')=='completed'
+           and t.get('result',{}).get('no_continuation') is True and t.get('result',{}).get('commit')]
+    if not synth:
+        return None
+    last=max(synth,key=lambda t:t.get('completed_at',''))
+    reviewed=[t for t in relevant if t.get('kind')=='review' and t.get('status')=='completed'
+              and t.get('result',{}).get('commit') and t.get('result',{}).get('target_commit')]
+    if not reviewed:
+        return None
+    refs=[{'task_id':t['id'],'kind':t['kind'],'commit':t['result']['commit'],
+           'report_path':t['result'].get('report_path'),'result_path':t['result'].get('result_path')}
+          for t in relevant if t.get('status')=='completed' and t.get('result',{}).get('commit')]
+    return {'terminal_synthesis_task_id':last['id'],'terminal_synthesis_commit':last['result']['commit'],
+            'reviewed_task_ids':[t['id'] for t in reviewed], 'source_artifacts':refs}
+
+
 def attempt_mode(s):
     return s.get('_engine', {}).get('attempt_mode') == 'v4'
 
@@ -178,6 +203,8 @@ def exhaustible(s,f,exclude=None):
     require(not any(x.get('intent')=='research' and x['id'] not in seen for x in f.intake),
             'Unprocessed research intake remains')
     require(s['_engine']['health']!='needs_attention','Unresolved operational uncertainty')
+    require(not any(x.get('status')=='armed' for x in s['_engine'].get('deferred_followons',[])),
+            'Approved conditional follow-on must be activated before ideation')
     require(not any(x.get('kind') in {'ReviewLateEvidence','DecompositionNeeded'} and
                     not x.get('resolution_ref') for x in s['_engine'].get('outbox',[])),
             'Unresolved late scientific evidence or decomposition blocks ideation')
@@ -625,6 +652,62 @@ def apply(old,c,p,f):
                             'options':deepcopy(f.proposal.get('options',[]))}
         emit('NotifyProposal',proposal=deepcopy(f.proposal['ref']),option_ids=ids)
         emit('SuspendRegisteredWorkers',worker_ids=list(f.control['workers']))
+    elif typ=='arm_followon':
+        human()
+        require(m['mode']=='running','Conditional follow-on must not bypass a lab pause or approval gate')
+        g=s.get('approval_gate') or {}
+        commit=data.get('proposal_commit');selected=data.get('option_id')
+        require(commit==g.get('proposal_commit') and commit==f.user_decision.get('proposal_commit'),
+                'Conditional approval must bind the original immutable proposal slate')
+        require(selected and selected in g.get('proposed_ids',[]) and selected not in g.get('approved_ids',[]),
+                'Option not an outstanding proposal')
+        require(f.user_decision.get('option_ids')==[selected] and data.get('after_question_id')=='gluing-adequacy',
+                'Approval cannot expand to unrelated options or a different prerequisite')
+        option=next((o for o in g.get('options',[]) if o.get('id')==selected),None)
+        require(option and option.get('question_id')=='residual-memory-closure' and selected=='IG26-B',
+                'Approval is only for the frozen IG26-B proposal')
+        prerequisite=question(s,data['after_question_id'])
+        require(prerequisite['id'] in {q for a in m.get('authorizations',[]) for q in a.get('question_ids',[])},
+                'Prerequisite question must already have genuine user authorization')
+        require(not any(x.get('id')==selected and x.get('status') in {'armed','activated'} for x in m.get('deferred_followons',[])),
+                'Conditional approval already recorded')
+        require(not any(q['id']==option['question_id'] for q in s['questions']),
+                'Follow-on already activated')
+        new={'id':selected,'option':deepcopy(option),'proposal_commit':commit,
+             'after_question_id':data['after_question_id'],'status':'armed','decision_ref':f.user_decision['decision_ref'],
+             'require_reviewed_terminal_synthesis':True,'requested_at':f.now,
+             'intent':'Start after all work on A is terminal, including negative findings; first synthesize A evidence before B experiment.'}
+        m.setdefault('deferred_followons',[]).append(new)
+        response={'status':'armed','option_id':selected,'after_question_id':data['after_question_id'],
+                  'prerequisite_complete':completed_followon_prerequisites(s,new) is not None}
+    elif typ=='activate_followon':
+        require(m['mode']=='running' and p.role=='worker','Worker cannot activate during pause/approval hold')
+        item=next((x for x in m.get('deferred_followons',[]) if x.get('id')==data.get('option_id') and x.get('status')=='armed'),None)
+        require(item,'No armed conditional user authorization')
+        handoff=completed_followon_prerequisites(s,item)
+        require(handoff is not None,'Prerequisite research is not terminal and independently reviewed')
+        require(not any(x['id']==item['option']['question_id'] for x in s['questions']),'Follow-on already active')
+        require(sum(q.get('status') not in {'fallow','hold','retired','stopped','cancelled','paused','completed','complete'} for q in s['questions']) < f.control['budgets']['max_active_questions'],
+                'Active question capacity')
+        opt=item['option'];qid=opt['question_id']
+        s['questions'].append({'id':qid,'status':'ready','domain':opt.get('domain','research'),
+             'round':1,'research_units_consumed':0,'origin':'conditional-user-approval',
+             'approved_option_id':item['id'],'after_question_id':item['after_question_id']})
+        m.setdefault('authorizations',[]).append({'proposal_commit':item['proposal_commit'],'option_ids':[item['id']],
+             'question_ids':[qid],'decision_ref':item['decision_ref'],'kind':'conditional-followon',
+             'after_question_id':item['after_question_id'],'terminal_synthesis_commit':handoff['terminal_synthesis_commit']})
+        tid='plan:'+qid+':'+item['id']
+        add({'id':tid,'kind':'plan','question_id':qid,'status':'ready','priority':30,
+             'depends_on':[],'dedupe_key':'conditional:'+item['proposal_commit']+':'+item['id'],
+             'resource_keys':['publication'],'owner':None,'attempt':0,'generation':0,'authored_by':[],
+             'origin':'user-approved-conditional-followon','proposal_commit':item['proposal_commit'],
+             'parent_question_id':item['after_question_id'],'approved_option_id':item['id'],
+             'prerequisite_handoff':handoff,
+             'task':'FIRST compile a source-pinned A→B handoff using all applicable reviewed A findings, limitations and negative results. Preserve the frozen B question: '+opt['question']+' Then adapt the first bounded B packet where genuine A evidence warrants it; do not silently swap B into another domain. Review causal-state/Mori-Zwanzig prior art and freeze the experiment before enqueuing.',
+             'success':'Document which A findings change B, which do not, and a bounded discriminating B experiment with measurable prediction error and fixed compression budget. Original proposal first test: '+opt['first_test'],
+             'stop':opt['stop']})
+        item.update(status='activated',activated_at=f.now,terminal_synthesis_commit=handoff['terminal_synthesis_commit'],task_id=tid)
+        response={'status':'activated','question_id':qid,'task_id':tid,'terminal_synthesis_commit':handoff['terminal_synthesis_commit']}
     elif typ=='approve':
         human();g=s.get('approval_gate') or {};d=f.user_decision
         require(m['mode']=='awaiting_approval' and d.get('proposal_commit')==g.get('proposal_commit'),'Exact live proposal approval required')

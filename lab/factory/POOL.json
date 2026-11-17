@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 41,
-  "updated_at": "2026-11-17T08:49:24.557329Z",
+  "revision": 42,
+  "updated_at": "2026-11-17T09:52:57.648621Z",
   "last_writer": "gateway:W3",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
@@ -17,7 +17,7 @@
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
-      "current_task": "IG26-A-U1-R-66eec754"
+      "current_task": null
     },
     "HEALTH": {
       "automation_id": "Automation_6671aff3269081919b1815c32a757238",
@@ -72,7 +72,8 @@
       "status": "review_pending",
       "domain": "finite relational probability / lattice boundary interfaces",
       "round": 1,
-      "research_units_consumed": 1
+      "research_units_consumed": 1,
+      "consecutive_no_leverage": 0
     }
   ],
   "tasks": [
@@ -900,7 +901,7 @@
         "evidence_class": "executed exact finite S3 two-join enumeration + rational worst-case and mean TV + written row-sum proof + targeted primary prior-art reading",
         "scientific_verdict": "finite-tradeoff-with-important-limitation; no uniform strict-compression theorem",
         "no_continuation": false,
-        "review_status": "pending",
+        "review_status": "correct-with-scope",
         "contributors": [
           "W1"
         ]
@@ -911,7 +912,7 @@
       "id": "IG26-A-U1-R-66eec754",
       "kind": "review",
       "question_id": "gluing-adequacy",
-      "status": "running",
+      "status": "completed",
       "priority": 20,
       "depends_on": [
         "IG26-A-U1"
@@ -927,16 +928,10 @@
       ],
       "attempt": 2,
       "generation": 2,
-      "owner": {
-        "worker_id": "W3",
-        "run_id": "W3-IG26A-review-20261117T0845Z-m4q8n2",
-        "token": "e56653675e6ee88a5fc5b88d87c10b94d8a77e24",
-        "generation": 2,
-        "claimed_at": "2026-11-17T08:46:19.351901Z",
-        "heartbeat_at": "2026-11-17T08:46:19.351901Z",
-        "lease_expires_at": "2026-11-17T10:16:19.351901Z"
-      },
-      "authored_by": [],
+      "owner": null,
+      "authored_by": [
+        "W3"
+      ],
       "attempts_v4": [
         {
           "id": "W2-claim-IG26A-review-20261117T052613827Z-cv3u4swa",
@@ -961,7 +956,7 @@
           "run_id": "W3-IG26A-review-20261117T0845Z-m4q8n2",
           "token": "e56653675e6ee88a5fc5b88d87c10b94d8a77e24",
           "generation": 2,
-          "state": "running",
+          "state": "completed",
           "started_at": "2026-11-17T08:46:19.351901Z",
           "progress_at": "2026-11-17T08:49:24.557329Z",
           "heartbeat_at": "2026-11-17T08:49:24.557329Z",
@@ -998,9 +993,67 @@
           ],
           "adopted_checkpoints": [],
           "speculative": true,
-          "replaced_attempt_ids": []
+          "replaced_attempt_ids": [],
+          "completed_at": "2026-11-17T09:52:57.648621Z",
+          "result": {
+            "branch": "research/new-project-review",
+            "commit": "a2007394fce62d7caabab68682f61fa364586fb6",
+            "report_path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/REVIEW.md",
+            "result_path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/RESULT.json",
+            "task_id": "IG26-A-U1-R-66eec754",
+            "attempt_id": "W3-spec-IG26A-review-20261117T0845Z-m4q8n2",
+            "host_verified": true
+          }
         }
-      ]
+      ],
+      "winning_attempt_id": "W3-spec-IG26A-review-20261117T0845Z-m4q8n2",
+      "attempt_history": [
+        {
+          "worker_id": "W3",
+          "run_id": "W3-IG26A-review-20261117T0845Z-m4q8n2",
+          "token": "e56653675e6ee88a5fc5b88d87c10b94d8a77e24",
+          "generation": 2,
+          "claimed_at": "2026-11-17T08:46:19.351901Z",
+          "heartbeat_at": "2026-11-17T08:49:24.557329Z",
+          "lease_expires_at": "2026-11-17T09:52:57.648621Z"
+        }
+      ],
+      "result": {
+        "branch": "research/new-project-review",
+        "commit": "a2007394fce62d7caabab68682f61fa364586fb6",
+        "report_path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/REVIEW.md",
+        "result_path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/RESULT.json",
+        "evidence_class": "Independent executed exact S3 two-transfer-matrix contraction, BigInt rational TV and full finite controls, elementary 60-row-sum derivation, targeted primary paper declarations and original narrative audit",
+        "scientific_verdict": "correct-with-scope",
+        "no_continuation": false,
+        "review_status": "not-applicable",
+        "contributors": [
+          "W3"
+        ],
+        "target_commit": "66eec7540fc167afd4424c956d320aae8b91b785",
+        "narrative_verdict": "faithful",
+        "decision_leverage": "meaningful"
+      },
+      "completed_at": "2026-11-17T09:52:57.648621Z"
+    },
+    {
+      "id": "IG26-A-U1-R-66eec754-S",
+      "kind": "synthesis",
+      "question_id": "gluing-adequacy",
+      "status": "ready",
+      "priority": 30,
+      "depends_on": [
+        "IG26-A-U1-R-66eec754"
+      ],
+      "dedupe_key": "synthesis:a2007394fce62d7caabab68682f61fa364586fb6",
+      "resource_keys": [
+        "publication"
+      ],
+      "attempt": 0,
+      "generation": 0,
+      "owner": null,
+      "authored_by": [],
+      "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop."
     }
   ],
   "processed_intake_ids": [
@@ -3020,6 +3073,78 @@
         "payload_hash": "249062c0e60028f221cd20a4ff4d2fa62afdc86a87b2a83aa13715e6e33b1929",
         "previous_hash": "376a13f71fc46cf912b50e66b1a00c94632e201a37ee828bfe1f0ed9eaf2dda7",
         "hash": "be95870814c0f6e7469ec3f3755deaf27d843c790cc8c1ec2dc5fac4fae2fc1d"
+      },
+      {
+        "id": "W3-complete-IG26A-U1R-20261117T0958Z-a2007394",
+        "type": "complete",
+        "actor": "W3",
+        "role": "worker",
+        "authority_ref": "0869ea90502d63cfe9f1018c9fe80f35d22af928:lab/factory/commands/2026-11-17/W3-complete-IG26A-U1R-20261117T0958Z-a2007394.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W3-complete-IG26A-U1R-20261117T0958Z-a2007394",
+          "type": "complete",
+          "expected_revision": 41,
+          "task_id": "IG26-A-U1-R-66eec754",
+          "attempt_id": "W3-spec-IG26A-review-20261117T0845Z-m4q8n2",
+          "run_id": "W3-IG26A-review-20261117T0845Z-m4q8n2",
+          "lease_token": "e56653675e6ee88a5fc5b88d87c10b94d8a77e24",
+          "generation": 2,
+          "data": {
+            "artifact": {
+              "branch": "research/new-project-review",
+              "commit": "a2007394fce62d7caabab68682f61fa364586fb6",
+              "report_path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/REVIEW.md",
+              "result_path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/RESULT.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-17T09:52:57.648621Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/new-project-review",
+              "commit": "a2007394fce62d7caabab68682f61fa364586fb6",
+              "report_path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/REVIEW.md",
+              "result_path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/RESULT.json"
+            },
+            "attempt_id": "W3-spec-IG26A-review-20261117T0845Z-m4q8n2",
+            "task_id": "IG26-A-U1-R-66eec754",
+            "evidence_class": "Independent executed exact S3 two-transfer-matrix contraction, BigInt rational TV and full finite controls, elementary 60-row-sum derivation, targeted primary paper declarations and original narrative audit",
+            "scientific_verdict": "correct-with-scope",
+            "narrative_verdict": "faithful",
+            "target_commit": "66eec7540fc167afd4424c956d320aae8b91b785",
+            "no_continuation": false,
+            "decision_leverage": "meaningful"
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "4b2a2620d861c1a62575397672a4edbce3d8e44b",
+          "command_ref": {
+            "branch": "research/commands-w3",
+            "commit": "0869ea90502d63cfe9f1018c9fe80f35d22af928",
+            "path": "lab/factory/commands/2026-11-17/W3-complete-IG26A-U1R-20261117T0958Z-a2007394.json",
+            "blob_sha": "70cefebcaa48974da7a1cb6e11565d8cf0654f0a",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w3",
+          "commit": "0869ea90502d63cfe9f1018c9fe80f35d22af928",
+          "path": "lab/factory/commands/2026-11-17/W3-complete-IG26A-U1R-20261117T0958Z-a2007394.json",
+          "blob_sha": "70cefebcaa48974da7a1cb6e11565d8cf0654f0a",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 42,
+        "recorded_at": "2026-11-17T09:52:57.648621Z",
+        "payload_hash": "9c268c7cbb78f5b850f448d0d6f73f04b350799e38bb5f87822b9cd6ecea9886",
+        "previous_hash": "be95870814c0f6e7469ec3f3755deaf27d843c790cc8c1ec2dc5fac4fae2fc1d",
+        "hash": "bcfdacbbeb2e01f9e02b925f25f9ffcdb6f5e48a71cd66640092f02bdd7e2b29"
       }
     ],
     "receipts": {
@@ -3655,6 +3780,36 @@
           "stage": 1,
           "progress_at": "2026-11-17T08:49:24.557329Z"
         }
+      },
+      "W3-complete-IG26A-U1R-20261117T0958Z-a2007394": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W3-complete-IG26A-U1R-20261117T0958Z-a2007394",
+        "fingerprint": "0e0bdda65dc32ab4455baaa03eca4382be3b1882fef379985810c067c7401e01",
+        "status": "accepted",
+        "type": "complete",
+        "worker_id": "W3",
+        "revision": 42,
+        "recorded_at": "2026-11-17T09:52:57.648621Z",
+        "response": {
+          "status": "completed",
+          "artifact": {
+            "branch": "research/new-project-review",
+            "commit": "a2007394fce62d7caabab68682f61fa364586fb6",
+            "report_path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/REVIEW.md",
+            "result_path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/RESULT.json",
+            "evidence_class": "Independent executed exact S3 two-transfer-matrix contraction, BigInt rational TV and full finite controls, elementary 60-row-sum derivation, targeted primary paper declarations and original narrative audit",
+            "scientific_verdict": "correct-with-scope",
+            "no_continuation": false,
+            "review_status": "not-applicable",
+            "contributors": [
+              "W3"
+            ],
+            "target_commit": "66eec7540fc167afd4424c956d320aae8b91b785",
+            "narrative_verdict": "faithful",
+            "decision_leverage": "meaningful"
+          },
+          "recovered": false
+        }
       }
     },
     "outbox": [
@@ -3767,6 +3922,34 @@
           "contributors": [
             "W1"
           ]
+        },
+        "status": "pending"
+      },
+      {
+        "id": "W3-complete-IG26A-U1R-20261117T0958Z-a2007394:0",
+        "kind": "ProjectReview",
+        "payload": {
+          "artifact": {
+            "branch": "research/new-project-review",
+            "commit": "a2007394fce62d7caabab68682f61fa364586fb6",
+            "report_path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/REVIEW.md",
+            "result_path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/RESULT.json"
+          },
+          "target_ref": {
+            "branch": "research/factory-work",
+            "commit": "66eec7540fc167afd4424c956d320aae8b91b785",
+            "report_path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/REPORT.md",
+            "result_path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/RESULT.json",
+            "bundle_path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/BUNDLE.json",
+            "evidence_class": "executed exact finite S3 two-join enumeration + rational worst-case and mean TV + written row-sum proof + targeted primary prior-art reading",
+            "scientific_verdict": "finite-tradeoff-with-important-limitation; no uniform strict-compression theorem",
+            "no_continuation": false,
+            "review_status": "correct-with-scope",
+            "contributors": [
+              "W1"
+            ]
+          },
+          "worker_id": "W3"
         },
         "status": "pending"
       }

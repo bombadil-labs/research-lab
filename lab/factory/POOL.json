@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 38,
-  "updated_at": "2026-11-17T05:26:27.664416Z",
+  "revision": 39,
+  "updated_at": "2026-11-17T08:31:27.302178Z",
   "last_writer": "gateway:W2",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
@@ -13,7 +13,7 @@
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
-      "current_task": "IG26-A-U1-R-66eec754"
+      "current_task": null
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
@@ -911,7 +911,7 @@
       "id": "IG26-A-U1-R-66eec754",
       "kind": "review",
       "question_id": "gluing-adequacy",
-      "status": "running",
+      "status": "needs_recovery",
       "priority": 20,
       "depends_on": [
         "IG26-A-U1"
@@ -927,15 +927,7 @@
       ],
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W2",
-        "run_id": "W2-IG26A-review-20261117T052613827Z-kbdsca",
-        "token": "18eeb18daa41c28ddd7999a8d5799d900b017c76",
-        "generation": 1,
-        "claimed_at": "2026-11-17T05:26:27.664416Z",
-        "heartbeat_at": "2026-11-17T05:26:27.664416Z",
-        "lease_expires_at": "2026-11-17T06:56:27.664416Z"
-      },
+      "owner": null,
       "authored_by": [],
       "attempts_v4": [
         {
@@ -944,14 +936,16 @@
           "run_id": "W2-IG26A-review-20261117T052613827Z-kbdsca",
           "token": "18eeb18daa41c28ddd7999a8d5799d900b017c76",
           "generation": 1,
-          "state": "running",
+          "state": "fenced",
           "started_at": "2026-11-17T05:26:27.664416Z",
           "progress_at": "2026-11-17T05:26:27.664416Z",
           "heartbeat_at": "2026-11-17T05:26:27.664416Z",
           "checkpoints": [],
           "adopted_checkpoints": [],
           "speculative": false,
-          "replaced_attempt_ids": []
+          "replaced_attempt_ids": [],
+          "fenced_at": "2026-11-17T08:31:27.302178Z",
+          "fence_reason": "no-verified-progress"
         }
       ]
     }
@@ -2795,6 +2789,54 @@
         "payload_hash": "c875ed6e80a367a7cff390c7f832c01960ef12ee2e14d441eacf5753277b6d2a",
         "previous_hash": "525f3295455e2550b02291b119b9371a55a6459b7411843d5ae2a2dfa11696c5",
         "hash": "7959353f38e162e02589fe92387e33d7af1df092f2e0f2a6b43b035c58abe37a"
+      },
+      {
+        "id": "W2-fence-IG26A-review-20261117T0831Z-r8k4",
+        "type": "fence_stalled",
+        "actor": "W2",
+        "role": "worker",
+        "authority_ref": "9f5da4e3b95d8cdecfe8b70cabbf2a6322630877:lab/factory/commands/2026-11-17/W2-fence-IG26A-review-20261117T0831Z-r8k4.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W2-fence-IG26A-review-20261117T0831Z-r8k4",
+          "type": "fence_stalled",
+          "expected_revision": 38,
+          "task_id": "IG26-A-U1-R-66eec754",
+          "data": {
+            "attempt_id": "W2-claim-IG26A-review-20261117T052613827Z-cv3u4swa"
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-17T08:31:27.302178Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "5d0b3f5f637edb6e2d9c046cde79c0741715cf7e",
+          "command_ref": {
+            "branch": "research/commands-w2",
+            "commit": "9f5da4e3b95d8cdecfe8b70cabbf2a6322630877",
+            "path": "lab/factory/commands/2026-11-17/W2-fence-IG26A-review-20261117T0831Z-r8k4.json",
+            "blob_sha": "7bf2b6c7c2478499c49238720ac6161d9949ff79",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w2",
+          "commit": "9f5da4e3b95d8cdecfe8b70cabbf2a6322630877",
+          "path": "lab/factory/commands/2026-11-17/W2-fence-IG26A-review-20261117T0831Z-r8k4.json",
+          "blob_sha": "7bf2b6c7c2478499c49238720ac6161d9949ff79",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 39,
+        "recorded_at": "2026-11-17T08:31:27.302178Z",
+        "payload_hash": "15fcdd3d9008923c6ba67fb3b39097fedb359572401b0d328c9a5f500f69147c",
+        "previous_hash": "7959353f38e162e02589fe92387e33d7af1df092f2e0f2a6b43b035c58abe37a",
+        "hash": "139cf215b1a16752d30ac2abb022aac29000a9711cabbb1ad6e6ea8d5b70096c"
       }
     ],
     "receipts": {
@@ -3369,6 +3411,26 @@
             "claimed_at": "2026-11-17T05:26:27.664416Z",
             "heartbeat_at": "2026-11-17T05:26:27.664416Z",
             "lease_expires_at": "2026-11-17T06:56:27.664416Z"
+          }
+        }
+      },
+      "W2-fence-IG26A-review-20261117T0831Z-r8k4": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W2-fence-IG26A-review-20261117T0831Z-r8k4",
+        "fingerprint": "9585655ea60cc1ab9f069f478cf74302ffb0ec99eecc0703b0e41557391c1c67",
+        "status": "accepted",
+        "type": "fence_stalled",
+        "worker_id": "W2",
+        "revision": 39,
+        "recorded_at": "2026-11-17T08:31:27.302178Z",
+        "response": {
+          "fenced_attempt_id": "W2-claim-IG26A-review-20261117T052613827Z-cv3u4swa",
+          "task_status": "needs_recovery",
+          "diagnostic": {
+            "nonterminal_attempts": 1,
+            "needs_decomposition": false,
+            "checkpoint_count": 0,
+            "running_attempts": 0
           }
         }
       }

@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 30,
-  "updated_at": "2026-11-17T00:20:57.803121Z",
-  "last_writer": "gateway:FRONT_DESK",
+  "revision": 31,
+  "updated_at": "2026-11-17T00:22:46.671073Z",
+  "last_writer": "gateway:W2",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -13,7 +13,7 @@
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
-      "current_task": null
+      "current_task": "plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116"
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
@@ -730,16 +730,24 @@
       "id": "plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116",
       "kind": "plan",
       "question_id": "gluing-adequacy",
-      "status": "ready",
+      "status": "running",
       "priority": 30,
       "depends_on": [],
       "dedupe_key": "approved:9c6e2eb8d7260a444b433e507b314e48f93469a5:IG26-A",
       "resource_keys": [
         "publication"
       ],
-      "owner": null,
-      "attempt": 0,
-      "generation": 0,
+      "owner": {
+        "worker_id": "W2",
+        "run_id": "W2-plan-IG26A-20261117T0023Z-d4r8",
+        "token": "0120c88e4408fc39e626e38017b5db832e36efbd",
+        "generation": 1,
+        "claimed_at": "2026-11-17T00:22:46.671073Z",
+        "heartbeat_at": "2026-11-17T00:22:46.671073Z",
+        "lease_expires_at": "2026-11-17T01:52:46.671073Z"
+      },
+      "attempt": 1,
+      "generation": 1,
       "authored_by": [],
       "task": "When two boundary descriptions agree for specified observables, does that equivalence survive one and then two joins to the same neighbors, with a bounded, compressive summary?",
       "success": "Exactly enumerate a 3-block finite S3 lattice/factor-graph surrogate with positive normalized weights, gauge-invariant joint observables and all interface data; compare separate-loop marginal, task-specific joint, and full boundary summaries after first and second joins, measuring joint response error and summary cardinality.",
@@ -2088,6 +2096,53 @@
         "payload_hash": "8c037b02f1992a89b7123327d379d1904b094e09d72df71202f5e7ad355c3dc8",
         "previous_hash": "9c794842e740e8caeeefc91bb94345091916e7f687c4c6bcdfb8bd4806f1bba0",
         "hash": "00e8c394a749117fe0b3241629391115665c108317bdc6cb812510833a5dc827"
+      },
+      {
+        "id": "W2-claim-IG26A-plan-20261117T0023Z-d4r8",
+        "type": "claim",
+        "actor": "W2",
+        "role": "worker",
+        "authority_ref": "8c4e0309937622ab18e10ed473f9c7af63ceeeb9:lab/factory/commands/2026-11-17/W2-claim-IG26A-plan-20261117T0023Z-d4r8.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W2-claim-IG26A-plan-20261117T0023Z-d4r8",
+          "type": "claim",
+          "expected_revision": 30,
+          "task_id": "plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116",
+          "run_id": "W2-plan-IG26A-20261117T0023Z-d4r8",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-17T00:22:46.671073Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "0120c88e4408fc39e626e38017b5db832e36efbd",
+          "command_ref": {
+            "branch": "research/commands-w2",
+            "commit": "8c4e0309937622ab18e10ed473f9c7af63ceeeb9",
+            "path": "lab/factory/commands/2026-11-17/W2-claim-IG26A-plan-20261117T0023Z-d4r8.json",
+            "blob_sha": "69db1c61e7b6f29f545bfc59b34f61028c550300",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w2",
+          "commit": "8c4e0309937622ab18e10ed473f9c7af63ceeeb9",
+          "path": "lab/factory/commands/2026-11-17/W2-claim-IG26A-plan-20261117T0023Z-d4r8.json",
+          "blob_sha": "69db1c61e7b6f29f545bfc59b34f61028c550300",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 31,
+        "recorded_at": "2026-11-17T00:22:46.671073Z",
+        "payload_hash": "fce4ca63693ce021572fd6662177e4db2f82139a2e3ead3689c1d638da26f306",
+        "previous_hash": "00e8c394a749117fe0b3241629391115665c108317bdc6cb812510833a5dc827",
+        "hash": "699d3077f6f5fc7dc9aa4b9112274bdbc91a055c48bbf317b64ff0d1a889c241"
       }
     ],
     "receipts": {
@@ -2493,6 +2548,28 @@
         "revision": 30,
         "recorded_at": "2026-11-17T00:20:57.803121Z",
         "response": {}
+      },
+      "W2-claim-IG26A-plan-20261117T0023Z-d4r8": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W2-claim-IG26A-plan-20261117T0023Z-d4r8",
+        "fingerprint": "361dc005ea5f151df85cbe626631ca14ecd40a6ec6574a6dc8fe1d34e1f187e8",
+        "status": "accepted",
+        "type": "claim",
+        "worker_id": "W2",
+        "revision": 31,
+        "recorded_at": "2026-11-17T00:22:46.671073Z",
+        "response": {
+          "task_id": "plan:gluing-adequacy:frontdesk:approve-ig26-a-20261116",
+          "owner": {
+            "worker_id": "W2",
+            "run_id": "W2-plan-IG26A-20261117T0023Z-d4r8",
+            "token": "0120c88e4408fc39e626e38017b5db832e36efbd",
+            "generation": 1,
+            "claimed_at": "2026-11-17T00:22:46.671073Z",
+            "heartbeat_at": "2026-11-17T00:22:46.671073Z",
+            "lease_expires_at": "2026-11-17T01:52:46.671073Z"
+          }
+        }
       }
     },
     "outbox": [

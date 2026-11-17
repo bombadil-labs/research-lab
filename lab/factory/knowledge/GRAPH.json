@@ -3,6 +3,15 @@
   "projector_version": "1.0.0",
   "nodes": [
     {
+      "id": "artifact:111a2569e72f261041e9f0f2458f59a98ef9cbaf8c99867f889d4240bbcd191c",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "66eec7540fc167afd4424c956d320aae8b91b785",
+        "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:4a9a98d1dd957ac4599b61b46fd29cf256c14fea895c66068bc698e9584c4c44",
       "kind": "ArtifactRevision",
       "ref": {
@@ -164,6 +173,86 @@
       ]
     },
     {
+      "id": "claim:5940a2639b908627e83766c246c6c374d199c4f4d0c853fc77859fd4aedd2a63",
+      "kind": "ClaimRevision",
+      "logical_id": "IG26-A-U1:9state-tradeoff:v1",
+      "statement": "At nine states, S_sep has worst-case TV response errors (Y1,Z1,Y2,Z2)=(1/45,0,3/200,0), whereas S_rel has (1/15,0,0,1/300); therefore the two summaries trade first- versus second-join response quality, and neither is exactly adequate for the complete declared observable family.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "model": "frozen finite S3 exact conditional laws",
+        "joint_questions": [
+          "Y",
+          "Z"
+        ],
+        "joins": [
+          1,
+          2
+        ],
+        "state_count": 9,
+        "metric": "worst-case TV over all 36 b0"
+      },
+      "assumptions": [
+        "Reconstruction conditions on the summary using the exact prior induced by the relevant joined law.",
+        "All joint categorical outcomes are retained rather than separate means."
+      ],
+      "limitations": [
+        "Errors refer only to the two frozen observable families and two specific joins.",
+        "No general inequality or strict sufficient compressed representation is proved."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a896f19d7153d9bfa095f1be1015f3178c00e109",
+          "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/s3_exact.js"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a896f19d7153d9bfa095f1be1015f3178c00e109",
+          "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/s3_exact_stdout.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a95742543fb73a0fb659551c3e6aad84ffbbbbb0",
+          "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:5b8545aae5e3a4e2c8e99a2194ac7f7b036fe510fef26ef7252a762b9dd3ec85",
+      "kind": "ClaimRevision",
+      "logical_id": "IG26-A-U1:second-join-witness:v1",
+      "statement": "Two initial boundaries (021,012) and (021,120) sharing S_rel but belonging to distinct diagonal-conjugacy orbits have different Z2 conditional joint distributions of exact pairwise TV 1/200 after the second join.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "model": "specific S3 frozen model",
+        "states": [
+          6,
+          9
+        ],
+        "question": "Z2",
+        "metric": "pairwise TV, not summary-aggregated E2"
+      },
+      "assumptions": [
+        "Indices and permutation names as emitted by the exact enumerator."
+      ],
+      "limitations": [
+        "Pairwise witness TV is not the same as E2(S_rel)=1/300.",
+        "No universal obstruction or physical decay result."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a896f19d7153d9bfa095f1be1015f3178c00e109",
+          "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/s3_exact_stdout.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a896f19d7153d9bfa095f1be1015f3178c00e109",
+          "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/s3_exact.js"
+        }
+      ]
+    },
+    {
       "id": "claim:71d8aafe9b76677bd40a8f89cf835392c4790a87f74dc158bcc0380b6b34b147",
       "kind": "ClaimRevision",
       "logical_id": "F001-U3:stop:v1",
@@ -247,6 +336,144 @@
       ]
     },
     {
+      "id": "claim:838968ba7df3d28a2458f9d6f1ab6656e593cd27c918ed8433b27e1fc6963a7d",
+      "kind": "ClaimRevision",
+      "logical_id": "IG26-A-U1:holographic-prior-art-scope:v1",
+      "statement": "Published holographic-QEC literature uses code/isometry and entanglement-wedge reconstruction hypotheses absent from this classical S3 factor graph; its measured state-cardinality tradeoff is not a demonstration of quantum error correction, holography or AdS/CFT.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "model": "classical S3 finite factor graph contrasted with named holographic-QEC papers",
+        "review_status": "targeted declarations only"
+      },
+      "assumptions": [
+        "Prior-art comparison limited to the listed primary abstracts and introductions."
+      ],
+      "limitations": [
+        "No exhaustive theorem or novelty review.",
+        "Association in Myk's original wording remains a motivation rather than independent physical evidence."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "02ca6d16b1802cab5483771c1714782d51525a40",
+          "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/SOURCE_MANIFEST.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a95742543fb73a0fb659551c3e6aad84ffbbbbb0",
+          "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:89a6e447d79e8815f3f268f761cdf90646f9c424a81687578c29bfbb079e4958",
+      "kind": "ClaimRevision",
+      "logical_id": "IG26-A-U1:enumeration:v1",
+      "statement": "Full exact integer/BigInt S3 enumeration of 1296 AB and 46656 ABC configurations under the frozen positive factor graph gives global normalizers 3240 and 194400, with 7776 passing diagonal-conjugation transition checks and exactly 11 simultaneous-conjugacy orbits of 36 boundaries.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "model": "frozen S3 two-strand three-block factor graph",
+        "n_blocks": 3,
+        "raw_boundary_states": 36,
+        "observables": [
+          "Y1",
+          "Z1",
+          "Y2",
+          "Z2"
+        ]
+      },
+      "assumptions": [
+        "Weights a,wB,wC and character tuple observables are exactly those declared in the approved frozen IG26-A-U1 packet.",
+        "Exact all-state finite enumeration and positive denominators."
+      ],
+      "limitations": [
+        "No selected physical Yang-Mills law, no thermodynamic or holographic limit.",
+        "Program output needs independent different-worker audit."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a896f19d7153d9bfa095f1be1015f3178c00e109",
+          "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/s3_exact.js"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a896f19d7153d9bfa095f1be1015f3178c00e109",
+          "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/s3_exact_stdout.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:dd3136e5e8a9768f0ae9986e03003936c09947c484f1e652239aa55940de7f83",
+      "kind": "ClaimRevision",
+      "logical_id": "IG26-A-U1:constant-row-limitation:v1",
+      "statement": "For the exact frozen weights every row of wB and wC sums to 60 (36 baseline plus six-way equality contributions), implying Z_AB=54*60 and Z_ABC=54*60^2 and equality of the ABC (b0,b1) marginal with P_AB. The second join changes endpoint response distributions but does not retroactively reweight the AB marginal in this instance.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "model": "specific frozen S3 weights only",
+        "claim_type": "constant row sum and limitation",
+        "equality_count": 36
+      },
+      "assumptions": [
+        "Each indicator fixes one of two S3 variables and leaves six possibilities for the other.",
+        "The base initial weight a sums to 54."
+      ],
+      "limitations": [
+        "The constant-row property is an accidental feature of these weights, not a generic fact about global factor graphs or spatial gluing.",
+        "This model cannot test second-join back-reweighting."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a896f19d7153d9bfa095f1be1015f3178c00e109",
+          "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/s3_exact.js"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a896f19d7153d9bfa095f1be1015f3178c00e109",
+          "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/s3_exact_stdout.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a95742543fb73a0fb659551c3e6aad84ffbbbbb0",
+          "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:e26410ffdf3ee508632cdffb0f13bbe31130c43b5267685c56c7879536a269a1",
+      "kind": "ClaimRevision",
+      "logical_id": "IG26-A-U1:orbit-control:v1",
+      "statement": "The 36-state raw boundary and 11-state simultaneous-conjugacy orbit summaries have exactly zero four-response TV error; the frozen 11-state class(x),class(y),class(x*y^-1) tuple is likewise exact but uses the full 11-orbit state count and provides no compression below the gauge quotient.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "model": "frozen S3 factor graph",
+        "metric": "worst-case exact conditional TV",
+        "summary_states": [
+          36,
+          11
+        ]
+      },
+      "assumptions": [
+        "Weights and observable family invariant under diagonal conjugation."
+      ],
+      "limitations": [
+        "Zero error for these questions does not establish minimality among every possible summary or every continuation."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a896f19d7153d9bfa095f1be1015f3178c00e109",
+          "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/s3_exact.js"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a896f19d7153d9bfa095f1be1015f3178c00e109",
+          "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/s3_exact_stdout.json"
+        }
+      ]
+    },
+    {
       "id": "claim:e9385b2ece742db2684a9d99c4e1580aff51948b5a1dbfd5b19f376980e576ba",
       "kind": "ClaimRevision",
       "logical_id": "F001-U3:balance-numeric:v1",
@@ -281,6 +508,11 @@
       "id": "intuition:IP-09",
       "kind": "UnresolvedReference",
       "status": "not silently merged"
+    },
+    {
+      "id": "question:gluing-adequacy",
+      "kind": "Question",
+      "question_id": "gluing-adequacy"
     },
     {
       "id": "question:ym-replica-exchange",
@@ -330,6 +562,30 @@
   ],
   "assertions": [
     {
+      "id": "assertion:049ed1bcfc4912a7b6eff2bbafb565c236d271c0c3b308498cac90bf55515a89",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:5940a2639b908627e83766c246c6c374d199c4f4d0c853fc77859fd4aedd2a63"
+        ],
+        "artifact": [
+          "artifact:111a2569e72f261041e9f0f2458f59a98ef9cbaf8c99867f889d4240bbcd191c"
+        ],
+        "question": [
+          "question:gluing-adequacy"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "66eec7540fc167afd4424c956d320aae8b91b785",
+        "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-17T05:10:44.977592Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:0d1359a6f1a6c836e5c3e3ca898f61af227a025767580c19933676dee648dfad",
       "predicate": "reported_in",
       "roles": {
@@ -378,6 +634,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:20cb41733d7df57b9faa5f4f5c9bdbb293586e6463007b61b2f587bd581639da",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:e26410ffdf3ee508632cdffb0f13bbe31130c43b5267685c56c7879536a269a1"
+        ],
+        "artifact": [
+          "artifact:111a2569e72f261041e9f0f2458f59a98ef9cbaf8c99867f889d4240bbcd191c"
+        ],
+        "question": [
+          "question:gluing-adequacy"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "66eec7540fc167afd4424c956d320aae8b91b785",
+        "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-17T05:10:44.977592Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:35feed985c1e8330e1bc36b5da6004537ad208ba2430aec6a666a6f9ed269584",
       "predicate": "reported_in",
       "roles": {
@@ -399,6 +679,54 @@
       },
       "asserted_by": "W3",
       "recorded_at": "2026-11-15T05:57:06.464920Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:4068cc05799c170480f56e2cb2e75018417eae80da95e546ae3b0d24d16dc5e0",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:dd3136e5e8a9768f0ae9986e03003936c09947c484f1e652239aa55940de7f83"
+        ],
+        "artifact": [
+          "artifact:111a2569e72f261041e9f0f2458f59a98ef9cbaf8c99867f889d4240bbcd191c"
+        ],
+        "question": [
+          "question:gluing-adequacy"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "66eec7540fc167afd4424c956d320aae8b91b785",
+        "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-17T05:10:44.977592Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:51d8b3a462907f71dd0e0de1d5293c72197f7ad72ddace4f7bd05a28350bb219",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:838968ba7df3d28a2458f9d6f1ab6656e593cd27c918ed8433b27e1fc6963a7d"
+        ],
+        "artifact": [
+          "artifact:111a2569e72f261041e9f0f2458f59a98ef9cbaf8c99867f889d4240bbcd191c"
+        ],
+        "question": [
+          "question:gluing-adequacy"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "66eec7540fc167afd4424c956d320aae8b91b785",
+        "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-17T05:10:44.977592Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -451,6 +779,30 @@
       },
       "asserted_by": "W3",
       "recorded_at": "2026-11-15T05:57:06.464920Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:818e5d239e6848b23798789bbd1a30b7b772599acc9b2687e5e235f219902855",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:89a6e447d79e8815f3f268f761cdf90646f9c424a81687578c29bfbb079e4958"
+        ],
+        "artifact": [
+          "artifact:111a2569e72f261041e9f0f2458f59a98ef9cbaf8c99867f889d4240bbcd191c"
+        ],
+        "question": [
+          "question:gluing-adequacy"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "66eec7540fc167afd4424c956d320aae8b91b785",
+        "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-17T05:10:44.977592Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -531,6 +883,30 @@
       },
       "asserted_by": "W3",
       "recorded_at": "2026-11-15T05:57:06.464920Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:a8721ad4e14dbf8eafefe422512ed97bb57ebf37f9b9160bf1fd746970d523d2",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:5b8545aae5e3a4e2c8e99a2194ac7f7b036fe510fef26ef7252a762b9dd3ec85"
+        ],
+        "artifact": [
+          "artifact:111a2569e72f261041e9f0f2458f59a98ef9cbaf8c99867f889d4240bbcd191c"
+        ],
+        "question": [
+          "question:gluing-adequacy"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "66eec7540fc167afd4424c956d320aae8b91b785",
+        "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-17T05:10:44.977592Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -641,5 +1017,5 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "content_sha256": "22591645efb47b8f3015cf2d887e303649607da2426952d441f594940c171ccb"
+  "content_sha256": "4e794809fe1c34b197ca7309b49a95c52bf43c0854be461ad778a4a7dfc51e59"
 }

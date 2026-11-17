@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 32,
-  "updated_at": "2026-11-17T00:27:43.873660Z",
-  "last_writer": "gateway:W2",
+  "revision": 33,
+  "updated_at": "2026-11-17T01:20:17.254730Z",
+  "last_writer": "gateway:FRONT_DESK",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -2249,6 +2249,59 @@
         "payload_hash": "715ff9f269ce888f103f4b158a1cb69baa2ed1728b65cf5f54896d69c022bc66",
         "previous_hash": "699d3077f6f5fc7dc9aa4b9112274bdbc91a055c48bbf317b64ff0d1a889c241",
         "hash": "617dfc6e69d8283dba248b254a45583a0540139d59a1ea5a67b3cad2650f597a"
+      },
+      {
+        "id": "frontdesk:arm-ig26-b-after-a-20261116-v2",
+        "type": "arm_followon",
+        "actor": "FRONT_DESK",
+        "role": "front_desk",
+        "authority_ref": "fc245a7f1f7a7c0f368025f02c610105019ee383:lab/factory/authorizations/arm-ig26-b-after-a-20261116-v2.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "frontdesk:arm-ig26-b-after-a-20261116-v2",
+          "type": "arm_followon",
+          "expected_revision": 32,
+          "data": {
+            "proposal_commit": "9c6e2eb8d7260a444b433e507b314e48f93469a5",
+            "option_id": "IG26-B",
+            "after_question_id": "gluing-adequacy"
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-17T01:20:17.254730Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": {
+            "decision_ref": "User message in current ChatGPT thread, November 16 2026, requesting provisional IG26-B approval after IG26-A completes",
+            "proposal_commit": "9c6e2eb8d7260a444b433e507b314e48f93469a5",
+            "option_ids": [
+              "IG26-B"
+            ]
+          },
+          "lease_token": "",
+          "command_ref": {
+            "branch": "main",
+            "commit": "fc245a7f1f7a7c0f368025f02c610105019ee383",
+            "path": "lab/factory/authorizations/arm-ig26-b-after-a-20261116-v2.json",
+            "blob_sha": "ab61489f9fd8f870a44e5c28cd29349b97db52c8"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "main",
+          "commit": "fc245a7f1f7a7c0f368025f02c610105019ee383",
+          "path": "lab/factory/authorizations/arm-ig26-b-after-a-20261116-v2.json",
+          "blob_sha": "ab61489f9fd8f870a44e5c28cd29349b97db52c8"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 33,
+        "recorded_at": "2026-11-17T01:20:17.254730Z",
+        "payload_hash": "7d5e254d93135fd242565d00001bf48ff69bccfca9f8079db3f6a25fbabd7ea4",
+        "previous_hash": "617dfc6e69d8283dba248b254a45583a0540139d59a1ea5a67b3cad2650f597a",
+        "hash": "14f19084512008db5b89c9049e157122842cf738ed6796a7fa29d6482c7cafb5"
       }
     ],
     "receipts": {
@@ -2687,6 +2740,22 @@
         "revision": 32,
         "recorded_at": "2026-11-17T00:27:43.873660Z",
         "response": {}
+      },
+      "frontdesk:arm-ig26-b-after-a-20261116-v2": {
+        "schema": "lab-command-receipt-v1",
+        "id": "frontdesk:arm-ig26-b-after-a-20261116-v2",
+        "fingerprint": "f8646a2ea169e67ba9f85386f1bc490cc712518f82be2be8c73a68918d591923",
+        "status": "accepted",
+        "type": "arm_followon",
+        "worker_id": "FRONT_DESK",
+        "revision": 33,
+        "recorded_at": "2026-11-17T01:20:17.254730Z",
+        "response": {
+          "status": "armed",
+          "option_id": "IG26-B",
+          "after_question_id": "gluing-adequacy",
+          "prerequisite_complete": false
+        }
       }
     },
     "outbox": [
@@ -2945,7 +3014,40 @@
         ]
       }
     },
-    "attempt_mode": "v4"
+    "attempt_mode": "v4",
+    "deferred_followons": [
+      {
+        "id": "IG26-B",
+        "option": {
+          "id": "IG26-B",
+          "question_id": "residual-memory-closure",
+          "domain": "finite-state processes and dynamical coarse graining",
+          "title": "Residual memory versus closure after projection",
+          "question": "What minimal memory of discarded variables is needed to predict two or more continuations from a lossy coarse state, without simply restoring the full microstate?",
+          "why": "IP-02/IP-03/IP-05 and remainder-becomes-ground ask what survives deletion as predictive context.",
+          "origin": "intuition-pumps-IP-02-IP-03-IP-05; independent new research agenda",
+          "prior_art": [
+            "https://arxiv.org/abs/math/0101022",
+            "https://arxiv.org/abs/hep-lat/9210032",
+            "https://arxiv.org/abs/cond-mat/9907176"
+          ],
+          "novelty": "high-overlap; known non-Markovian and causal-state mechanisms, novel constrained closure not established",
+          "effort": "small-to-medium",
+          "first_test": "Exact finite ECA54 ring histories and declared lossy projection; compare present coarse state, coarse-plus-one-residual variable and full state on two-step predictions at fixed compression budget and held-out initial states.",
+          "expected_learning": "Whether a compact residual variable improves multi-step prediction without hidden full-state restoration; no direct inference about YM RG scale.",
+          "stop": "Stop if no meaningful multi-step advantage at fixed state count, or only a generic rediscovery of causal-state/Mori-Zwanzig memory.",
+          "scope": "finite process, not a physical YM mass-gap program or implicit authorization for unrelated wet-math repo work",
+          "status": "proposed"
+        },
+        "proposal_commit": "9c6e2eb8d7260a444b433e507b314e48f93469a5",
+        "after_question_id": "gluing-adequacy",
+        "status": "armed",
+        "decision_ref": "User message in current ChatGPT thread, November 16 2026, requesting provisional IG26-B approval after IG26-A completes",
+        "require_reviewed_terminal_synthesis": true,
+        "requested_at": "2026-11-17T01:20:17.254730Z",
+        "intent": "Start after all work on A is terminal, including negative findings; first synthesize A evidence before B experiment."
+      }
+    ]
   },
   "approval_gate": {
     "status": "approved",

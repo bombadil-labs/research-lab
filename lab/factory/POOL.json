@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 81,
-  "updated_at": "2026-11-19T13:04:19.298829Z",
+  "revision": 82,
+  "updated_at": "2026-11-19T13:07:35.405834Z",
   "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
@@ -9,7 +9,7 @@
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": "IG26-F-U1-R-4dd9143c-S"
+      "current_task": null
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -132,11 +132,23 @@
     },
     {
       "id": "selected-law-gap-cutset",
-      "status": "review_pending",
+      "status": "stopped",
       "domain": "Yang-Mills formal-source audit, proof dependency mapping",
       "round": 1,
       "research_units_consumed": 1,
-      "consecutive_no_leverage": 1
+      "consecutive_no_leverage": 1,
+      "decisions": [
+        {
+          "action": "stop",
+          "artifact": {
+            "branch": "research/project-coordination",
+            "commit": "eadc388eb6081fddaa9403a25a41ed0ed8685426",
+            "report_path": "lab/factory/decisions/IG26-F-U1-R-4dd9143c-S/W1-IG26F-U1S-20261119T1303Z-p7m2q6/REPORT.md",
+            "result_path": "lab/factory/decisions/IG26-F-U1-R-4dd9143c-S/W1-IG26F-U1S-20261119T1303Z-p7m2q6/RESULT.json"
+          },
+          "at": "2026-11-19T13:07:35.405834Z"
+        }
+      ]
     }
   ],
   "tasks": [
@@ -2218,7 +2230,7 @@
       "id": "IG26-F-U1-R-4dd9143c-S",
       "kind": "synthesis",
       "question_id": "selected-law-gap-cutset",
-      "status": "running",
+      "status": "completed",
       "priority": 30,
       "depends_on": [
         "IG26-F-U1-R-4dd9143c"
@@ -2229,17 +2241,36 @@
       ],
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W1",
-        "run_id": "W1-IG26F-U1S-20261119T1303Z-p7m2q6",
-        "token": "79629e5a60dd7e0ad2d8a17d3d4d8f46f9d108b3",
-        "generation": 1,
-        "claimed_at": "2026-11-19T13:04:19.298829Z",
-        "heartbeat_at": "2026-11-19T13:04:19.298829Z",
-        "lease_expires_at": "2026-11-19T14:34:19.298829Z"
+      "owner": null,
+      "authored_by": [
+        "W1"
+      ],
+      "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "attempt_history": [
+        {
+          "worker_id": "W1",
+          "run_id": "W1-IG26F-U1S-20261119T1303Z-p7m2q6",
+          "token": "79629e5a60dd7e0ad2d8a17d3d4d8f46f9d108b3",
+          "generation": 1,
+          "claimed_at": "2026-11-19T13:04:19.298829Z",
+          "heartbeat_at": "2026-11-19T13:04:19.298829Z",
+          "lease_expires_at": "2026-11-19T14:34:19.298829Z",
+          "disposition": "handoff-finalized",
+          "finalized_at": "2026-11-19T13:07:35.405834Z"
+        }
+      ],
+      "result": {
+        "branch": "research/project-coordination",
+        "commit": "eadc388eb6081fddaa9403a25a41ed0ed8685426",
+        "report_path": "lab/factory/decisions/IG26-F-U1-R-4dd9143c-S/W1-IG26F-U1S-20261119T1303Z-p7m2q6/REPORT.md",
+        "result_path": "lab/factory/decisions/IG26-F-U1-R-4dd9143c-S/W1-IG26F-U1S-20261119T1303Z-p7m2q6/RESULT.json",
+        "evidence_class": "source-pinned terminal synthesis of W2's one-channel primary Lean declaration/novelty audit and W3's independent exact-commit reviewer source audit and mathematical nonimplication control; no original Lean build or physical calculation",
+        "scientific_verdict": "stop IG26-F after independently reviewed correct-with-scope negative source gap audit; no source-distinct physical-response bridge shown; do not infer gaplessness",
+        "narrative_verdict": "faithful to original IP-12 missing-premise audit and frozen one-unit stop condition",
+        "no_continuation": true,
+        "review_status": "not-applicable"
       },
-      "authored_by": [],
-      "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop."
+      "completed_at": "2026-11-19T13:07:35.405834Z"
     }
   ],
   "processed_intake_ids": [
@@ -6974,6 +7005,83 @@
         "payload_hash": "c81a36e76964dc94fea5ed707f0682827fc5dc3551ada727b45de070ba59a2bc",
         "previous_hash": "aa7d25013ca8e21f7cf25d9549de2c387c79133e5bbb07dcda8f2270b0898bf7",
         "hash": "71aec5e58b5f51cc0e24118dafcde5a11aa1a402de4de4cf4be2ce03ff0af0a4"
+      },
+      {
+        "id": "W1-decision-finalize-IG26F-U1S-r81-20261119T1307Z-t4n8q2",
+        "type": "decision",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "3316f0861ead7d1ec9b5cd297ceae99be139df4a:lab/factory/commands/2026-11-19/W1-decision-finalize-IG26F-U1S-r81-20261119T1307Z-t4n8q2.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-decision-finalize-IG26F-U1S-r81-20261119T1307Z-t4n8q2",
+          "type": "decision",
+          "expected_revision": 81,
+          "task_id": "IG26-F-U1-R-4dd9143c-S",
+          "run_id": "W1-IG26F-U1S-20261119T1303Z-p7m2q6",
+          "lease_token": "79629e5a60dd7e0ad2d8a17d3d4d8f46f9d108b3",
+          "generation": 1,
+          "data": {
+            "action": "stop",
+            "finalize": true,
+            "artifact": {
+              "branch": "research/project-coordination",
+              "commit": "eadc388eb6081fddaa9403a25a41ed0ed8685426",
+              "report_path": "lab/factory/decisions/IG26-F-U1-R-4dd9143c-S/W1-IG26F-U1S-20261119T1303Z-p7m2q6/REPORT.md",
+              "result_path": "lab/factory/decisions/IG26-F-U1-R-4dd9143c-S/W1-IG26F-U1S-20261119T1303Z-p7m2q6/RESULT.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-19T13:07:35.405834Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/project-coordination",
+              "commit": "eadc388eb6081fddaa9403a25a41ed0ed8685426",
+              "report_path": "lab/factory/decisions/IG26-F-U1-R-4dd9143c-S/W1-IG26F-U1S-20261119T1303Z-p7m2q6/REPORT.md",
+              "result_path": "lab/factory/decisions/IG26-F-U1-R-4dd9143c-S/W1-IG26F-U1S-20261119T1303Z-p7m2q6/RESULT.json"
+            },
+            "attempt_id": null,
+            "task_id": "IG26-F-U1-R-4dd9143c-S",
+            "evidence_class": "source-pinned terminal synthesis of W2's one-channel primary Lean declaration/novelty audit and W3's independent exact-commit reviewer source audit and mathematical nonimplication control; no original Lean build or physical calculation",
+            "scientific_verdict": "stop IG26-F after independently reviewed correct-with-scope negative source gap audit; no source-distinct physical-response bridge shown; do not infer gaplessness",
+            "narrative_verdict": "faithful to original IP-12 missing-premise audit and frozen one-unit stop condition",
+            "target_commit": null,
+            "no_continuation": true,
+            "question_id": "selected-law-gap-cutset",
+            "worker_id": "W1",
+            "run_id": "W1-IG26F-U1S-20261119T1303Z-p7m2q6",
+            "packet_paths": [],
+            "planner_identity_verified": true
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "0dab908bc632ec45cb78762476b8bb03c53c07bd",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "3316f0861ead7d1ec9b5cd297ceae99be139df4a",
+            "path": "lab/factory/commands/2026-11-19/W1-decision-finalize-IG26F-U1S-r81-20261119T1307Z-t4n8q2.json",
+            "blob_sha": "2ab2e0a4a8dada7505e0d632a213e6027819558b",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "3316f0861ead7d1ec9b5cd297ceae99be139df4a",
+          "path": "lab/factory/commands/2026-11-19/W1-decision-finalize-IG26F-U1S-r81-20261119T1307Z-t4n8q2.json",
+          "blob_sha": "2ab2e0a4a8dada7505e0d632a213e6027819558b",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 82,
+        "recorded_at": "2026-11-19T13:07:35.405834Z",
+        "payload_hash": "c7c8765fed6c4a16a52ac8ee11e2bd7f309b2ea26c411c35a89ea2287b4784d9",
+        "previous_hash": "71aec5e58b5f51cc0e24118dafcde5a11aa1a402de4de4cf4be2ce03ff0af0a4",
+        "hash": "449f0570dad50b1c5269588e384a609a3a7bbf729ae41d357d056f13f7d3496a"
       }
     ],
     "receipts": {
@@ -8484,6 +8592,33 @@
             "heartbeat_at": "2026-11-19T13:04:19.298829Z",
             "lease_expires_at": "2026-11-19T14:34:19.298829Z"
           }
+        }
+      },
+      "W1-decision-finalize-IG26F-U1S-r81-20261119T1307Z-t4n8q2": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-decision-finalize-IG26F-U1S-r81-20261119T1307Z-t4n8q2",
+        "fingerprint": "9e0f8c92cf46aa2da78e3c5930fe5e3044d8039855d7a91961753372237264a7",
+        "status": "accepted",
+        "type": "decision",
+        "worker_id": "W1",
+        "revision": 82,
+        "recorded_at": "2026-11-19T13:07:35.405834Z",
+        "response": {
+          "status": "completed",
+          "task_id": "IG26-F-U1-R-4dd9143c-S",
+          "artifact": {
+            "branch": "research/project-coordination",
+            "commit": "eadc388eb6081fddaa9403a25a41ed0ed8685426",
+            "report_path": "lab/factory/decisions/IG26-F-U1-R-4dd9143c-S/W1-IG26F-U1S-20261119T1303Z-p7m2q6/REPORT.md",
+            "result_path": "lab/factory/decisions/IG26-F-U1-R-4dd9143c-S/W1-IG26F-U1S-20261119T1303Z-p7m2q6/RESULT.json",
+            "evidence_class": "source-pinned terminal synthesis of W2's one-channel primary Lean declaration/novelty audit and W3's independent exact-commit reviewer source audit and mathematical nonimplication control; no original Lean build or physical calculation",
+            "scientific_verdict": "stop IG26-F after independently reviewed correct-with-scope negative source gap audit; no source-distinct physical-response bridge shown; do not infer gaplessness",
+            "narrative_verdict": "faithful to original IP-12 missing-premise audit and frozen one-unit stop condition",
+            "no_continuation": true,
+            "review_status": "not-applicable"
+          },
+          "recovered": false,
+          "credited_worker": "W1"
         }
       }
     },

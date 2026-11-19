@@ -1,0 +1,119 @@
+{
+  "schema": "ig26-d-independent-pair-collision-review-v1",
+  "verification": "PASS",
+  "target_commit": "02cdfb8547ccb3fadb9a944f5103c5d84c7b38e1",
+  "method": "Independent exact rational ordered-discordant-pair Brier identity and modal within-fibre 0-1/point-TV risk; independently implemented in Python and executed locally",
+  "loss_notes": "For deterministic outcome Y, group Brier risk = (1/m)*sum_{x,x' in group, Y(x)!=Y(x')} mu(x)mu(x'), while optimal point-TV = m - max_y sum_{x:Y(x)=y} mu(x). Full-state risk=0 for both.",
+  "rows": {
+    "initial": {
+      "S2": {
+        "C1": {
+          "Brier": "0",
+          "point_TV": "0"
+        },
+        "C12": {
+          "Brier": "1/2",
+          "point_TV": "1/2"
+        },
+        "global_labels": 2,
+        "occupied_labels": 1,
+        "entropy_bits": "0"
+      },
+      "S3": {
+        "C1": {
+          "Brier": "0",
+          "point_TV": "0"
+        },
+        "C12": {
+          "Brier": "0",
+          "point_TV": "0"
+        },
+        "global_labels": 3,
+        "occupied_labels": 2,
+        "entropy_bits": "1"
+      },
+      "S4": {
+        "C1": {
+          "Brier": "0",
+          "point_TV": "0"
+        },
+        "C12": {
+          "Brier": "0",
+          "point_TV": "0"
+        },
+        "global_labels": 4,
+        "occupied_labels": 2,
+        "entropy_bits": "1"
+      }
+    },
+    "uniform": {
+      "S2": {
+        "C1": {
+          "Brier": "1/4",
+          "point_TV": "1/4"
+        },
+        "C12": {
+          "Brier": "1/2",
+          "point_TV": "1/2"
+        },
+        "global_labels": 2,
+        "occupied_labels": 2,
+        "entropy_bits": "1"
+      },
+      "S3": {
+        "C1": {
+          "Brier": "1/4",
+          "point_TV": "1/4"
+        },
+        "C12": {
+          "Brier": "1/4",
+          "point_TV": "1/4"
+        },
+        "global_labels": 3,
+        "occupied_labels": 3,
+        "entropy_bits": "3/2"
+      },
+      "S4": {
+        "C1": {
+          "Brier": "0",
+          "point_TV": "0"
+        },
+        "C12": {
+          "Brier": "0",
+          "point_TV": "0"
+        },
+        "global_labels": 4,
+        "occupied_labels": 4,
+        "entropy_bits": "2"
+      }
+    }
+  },
+  "collision": {
+    "states": [
+      "a",
+      "b"
+    ],
+    "same_S2": "0",
+    "same_C1": [
+      1
+    ],
+    "C12_a": [
+      1,
+      0
+    ],
+    "C12_b": [
+      1,
+      1
+    ],
+    "reachable_states": [
+      "c",
+      "d"
+    ],
+    "same_reachable_observation": 1,
+    "next_observations": [
+      0,
+      1
+    ]
+  },
+  "qualification": "S3 is not an observer-only memory channel and is not globally sufficient; uniform prior falsifies that inference. No source-distinct generalized composition theorem established."
+}

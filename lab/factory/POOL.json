@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 82,
-  "updated_at": "2026-11-19T13:07:35.405834Z",
-  "last_writer": "gateway:W1",
+  "revision": 83,
+  "updated_at": "2026-11-19T13:31:16.234067Z",
+  "last_writer": "gateway:W2",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -13,7 +13,7 @@
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
-      "current_task": null
+      "current_task": "ideate:W2-ideate-post-IG26F-r82-20261119T1329Z-v6m4p2"
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
@@ -2271,6 +2271,29 @@
         "review_status": "not-applicable"
       },
       "completed_at": "2026-11-19T13:07:35.405834Z"
+    },
+    {
+      "id": "ideate:W2-ideate-post-IG26F-r82-20261119T1329Z-v6m4p2",
+      "kind": "ideate",
+      "question_id": null,
+      "status": "running",
+      "dedupe_key": "ideate:W2-ideate-post-IG26F-r82-20261119T1329Z-v6m4p2",
+      "resource_keys": [
+        "publication",
+        "ideation"
+      ],
+      "attempt": 1,
+      "generation": 1,
+      "authored_by": [],
+      "owner": {
+        "worker_id": "W2",
+        "run_id": "W2-ideate-20261119T1329Z-v6m4p2",
+        "token": "3f36de7c96c60db2bfb7dc9db99f7e2eef66854d",
+        "generation": 1,
+        "claimed_at": "2026-11-19T13:31:16.234067Z",
+        "heartbeat_at": "2026-11-19T13:31:16.234067Z",
+        "lease_expires_at": "2026-11-19T15:01:16.234067Z"
+      }
     }
   ],
   "processed_intake_ids": [
@@ -2330,7 +2353,7 @@
   "scientific_status": "No new source Lean proof, selected-law physical exponential rate, or mass-gap result.",
   "_engine": {
     "schema": "research-admission-v3",
-    "mode": "running",
+    "mode": "ideating",
     "paused_from": null,
     "anchor": {
       "branch": "research/project-coordination",
@@ -7082,6 +7105,52 @@
         "payload_hash": "c7c8765fed6c4a16a52ac8ee11e2bd7f309b2ea26c411c35a89ea2287b4784d9",
         "previous_hash": "71aec5e58b5f51cc0e24118dafcde5a11aa1a402de4de4cf4be2ce03ff0af0a4",
         "hash": "449f0570dad50b1c5269588e384a609a3a7bbf729ae41d357d056f13f7d3496a"
+      },
+      {
+        "id": "W2-ideate-post-IG26F-r82-20261119T1329Z-v6m4p2",
+        "type": "ideate",
+        "actor": "W2",
+        "role": "worker",
+        "authority_ref": "f0bd8ff868530728f7142d416a18597a6961d08f:lab/factory/commands/2026-11-19/W2-ideate-post-IG26F-r82-20261119T1329Z-v6m4p2.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W2-ideate-post-IG26F-r82-20261119T1329Z-v6m4p2",
+          "type": "ideate",
+          "expected_revision": 82,
+          "run_id": "W2-ideate-20261119T1329Z-v6m4p2",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-19T13:31:16.234067Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "3f36de7c96c60db2bfb7dc9db99f7e2eef66854d",
+          "command_ref": {
+            "branch": "research/commands-w2",
+            "commit": "f0bd8ff868530728f7142d416a18597a6961d08f",
+            "path": "lab/factory/commands/2026-11-19/W2-ideate-post-IG26F-r82-20261119T1329Z-v6m4p2.json",
+            "blob_sha": "75acfdc74e9666c7f1a04dcdf3244c46e59f0460",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w2",
+          "commit": "f0bd8ff868530728f7142d416a18597a6961d08f",
+          "path": "lab/factory/commands/2026-11-19/W2-ideate-post-IG26F-r82-20261119T1329Z-v6m4p2.json",
+          "blob_sha": "75acfdc74e9666c7f1a04dcdf3244c46e59f0460",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "ideating",
+        "revision": 83,
+        "recorded_at": "2026-11-19T13:31:16.234067Z",
+        "payload_hash": "e23647d69fa1bb528f4f73046d950471e77b5fc8cab1836ca582e30341d8aae2",
+        "previous_hash": "449f0570dad50b1c5269588e384a609a3a7bbf729ae41d357d056f13f7d3496a",
+        "hash": "b9b97db5060fdce7d958a59704f6355e26e93e87f192c4e40e544079f6b8893a"
       }
     ],
     "receipts": {
@@ -8620,6 +8689,28 @@
           "recovered": false,
           "credited_worker": "W1"
         }
+      },
+      "W2-ideate-post-IG26F-r82-20261119T1329Z-v6m4p2": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W2-ideate-post-IG26F-r82-20261119T1329Z-v6m4p2",
+        "fingerprint": "5d713a4961ee326780ee6ef8c3c61027a81ce2488be01690ac5cd756eaa245d5",
+        "status": "accepted",
+        "type": "ideate",
+        "worker_id": "W2",
+        "revision": 83,
+        "recorded_at": "2026-11-19T13:31:16.234067Z",
+        "response": {
+          "task_id": "ideate:W2-ideate-post-IG26F-r82-20261119T1329Z-v6m4p2",
+          "owner": {
+            "worker_id": "W2",
+            "run_id": "W2-ideate-20261119T1329Z-v6m4p2",
+            "token": "3f36de7c96c60db2bfb7dc9db99f7e2eef66854d",
+            "generation": 1,
+            "claimed_at": "2026-11-19T13:31:16.234067Z",
+            "heartbeat_at": "2026-11-19T13:31:16.234067Z",
+            "lease_expires_at": "2026-11-19T15:01:16.234067Z"
+          }
+        }
       }
     },
     "outbox": [
@@ -9242,85 +9333,7 @@
     ]
   },
   "approval_gate": {
-    "status": "approved",
-    "proposal_commit": "b85abe766b4c9dd1a37abf267eafbd08fd153c9c",
-    "proposed_ids": [
-      "IG26-F",
-      "IG26-C",
-      "IG26-E"
-    ],
-    "approved_ids": [
-      "IG26-F"
-    ],
-    "requested_at": "2026-11-19T08:32:50.331820Z",
-    "notification": {
-      "status": "pending"
-    },
-    "suspended_worker_ids": [],
-    "options": [
-      {
-        "id": "IG26-F",
-        "question_id": "selected-law-gap-cutset",
-        "domain": "Yang-Mills formal-source audit, proof dependency mapping",
-        "title": "Locate the smallest missing physical-response bridge",
-        "question": "Can we pinpoint one exact missing implication between the currently verified Wilson/Wightman construction and a selected-law physical-distance connected-response estimate, without calling an informal analogy a theorem?",
-        "why": "Repeated F001 source-facing exchange, A/B finite analogues and D compositional adequacy produced correct bounded facts but no physical rate. IP-12 asks that failure reveal the missing premise. The November 2026 YM group assessment says the October construction is not a mass-gap proof.",
-        "origin": "NEW agenda from IP-12 and the reviewed F001/A/B/D negative leverage; not a continuation, no reuse of stopped experiments",
-        "prior_art": [
-          "https://github.com/yang-mills-group/YM",
-          "https://github.com/yang-mills-group/OpenAI-YM-20261028",
-          "https://github.com/scottnarmstrong/yang-mills-informalization"
-        ],
-        "novelty": "Low as a new mathematical claim; source-dependency and informalization work already exist. Only a genuinely uncovered, precisely typed and source-pinned candidate bridge with a falsifier would justify another question; otherwise this is an audit, not discovery.",
-        "effort": "small",
-        "first_test": "At a frozen public YM source revision, select ONE explicit connected two-point observable and a physical-distance decay target; trace the theorem/definition chain in actual Lean declarations and the independently assessed Wilson/Wightman statements. Distinguish compiled statements, construction hypotheses, spectral condition and absent positive gap. Compare with existing source maps; output one minimal missing premise with exact source locations, or demonstrate the gap is already well documented. No compilation claim unless a real build occurs.",
-        "expected_learning": "A sharply scoped and source-nonduplicative candidate lemma suitable for a separately reviewed feasibility decision, or a verified no-leverage map that rules out further analogy-driven tests.",
-        "stop": "Stop after one source audit if it merely rediscovers the documented absence of a mass gap, repeats Armstrong's dependency map, cannot localize an actual type-correct missing bridge, or requires a presumed selected-law clustering bound.",
-        "scope": "read-only public source audit and private immutable lab notes; no upstream mutation, mass-gap claim, physical rate or theorem program without a new reviewed decision",
-        "status": "proposed"
-      },
-      {
-        "id": "IG26-C",
-        "question_id": "source-response-cancellation",
-        "domain": "Yang-Mills selected-source law and signed expansions",
-        "title": "Dressed source response and signed cancellation",
-        "question": "Does a source-matched normalized response retain a useful signed cancellation lost by termwise absolute estimates, without repeating failed replica exchanges?",
-        "why": "Unapproved earlier IP-08/IP-11 proposal, carried unchanged: the medium's induced response may matter to the chosen observable even when a bare exchange has no leverage.",
-        "origin": "UNAPPROVED carry-forward from 9c6e2eb8d7260a444b433e507b314e48f93469a5 and 4262934461c2e1da828c2deedd71d8e34d442eec, not activation",
-        "prior_art": [
-          "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/RG/History.lean",
-          "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/RG/Activities.lean",
-          "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/RG/PathActions.lean",
-          "https://arxiv.org/abs/hep-th/0008095"
-        ],
-        "novelty": "Unverified/high-risk; standard signed-sum cancellation and source reparametrization are not novel. Positive normalizers and selected source hypotheses are unproven here.",
-        "effort": "medium",
-        "first_test": "Pin one selected-history source density and insertion with complete supports/shared tags. Audit exact-cover signed gas, regular/reference terms and any denominator positivity; only if admissible evaluate one finite two-/three-forced-label symbolic control of grouped normalized response versus absolute envelope.",
-        "expected_learning": "A source-distinct cancellation hypothesis or an exact support/normalization obstruction; not an automatic correlation bound.",
-        "stop": "Immediately stop if source positivity or matching cannot be justified, only textbook algebra survives, or the candidate requires a missing selected-law rate; never rerun F001-U1/U2/U3.",
-        "scope": "source audit and one permitted finite symbolic subcase only; no claims of physical YM decay, OS gap or mass gap",
-        "status": "proposed"
-      },
-      {
-        "id": "IG26-E",
-        "question_id": "sector-disturbance-separation",
-        "domain": "finite statistical mechanics / correlation interpretation",
-        "title": "Separate shared sector identity from connected disturbance",
-        "question": "Can a fixed finite Gibbs-law test expose how sector mixing produces correlations while the conditional connected response behaves differently, without changing the physical question mid-calculation?",
-        "why": "Unapproved IP-07 proposal, carried unchanged. F001 failed to bound physical response; organized common structure need not mean a transmitted perturbation.",
-        "origin": "UNAPPROVED carry-forward from 4262934461c2e1da828c2deedd71d8e34d442eec, not activation",
-        "prior_art": [
-          "https://doi.org/10.1007/s00220-019-03633-y",
-          "https://arxiv.org/abs/1808.00439"
-        ],
-        "novelty": "Very low for law of total covariance and pure-phase clustering, which are known. A finite source-bound diagnostic is useful pedagogy/negative control, not new mathematical evidence unless a distinct falsifier emerges.",
-        "effort": "small",
-        "first_test": "Exactly enumerate a predeclared small Ising cylinder with separate plus/minus boundary Gibbs ensembles and their 50/50 mixture. Report direct two-point covariance versus conditional connected plus between-ensemble contributions at fixed separations; test that the same observable and law are retained when interpreting the result.",
-        "expected_learning": "An auditable false-clustering-inference witness or a demonstration that this is only a standard covariance identity.",
-        "stop": "Stop if all effects reduce to textbook total covariance, conditioning changes the target measure, or finite-size behavior is used to assert infinite-volume or SU2 facts.",
-        "scope": "finite classical Ising only; no selected YM bound, no proof of a novel phase theorem",
-        "status": "proposed"
-      }
-    ]
+    "status": "ideating",
+    "task_id": "ideate:W2-ideate-post-IG26F-r82-20261119T1329Z-v6m4p2"
   }
 }

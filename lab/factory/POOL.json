@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 79,
-  "updated_at": "2026-11-19T12:53:15.762930Z",
+  "revision": 80,
+  "updated_at": "2026-11-19T12:55:49.676298Z",
   "last_writer": "gateway:W3",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
@@ -17,7 +17,7 @@
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
-      "current_task": "IG26-F-U1-R-4dd9143c"
+      "current_task": null
     },
     "HEALTH": {
       "automation_id": "Automation_6671aff3269081919b1815c32a757238",
@@ -135,7 +135,8 @@
       "status": "review_pending",
       "domain": "Yang-Mills formal-source audit, proof dependency mapping",
       "round": 1,
-      "research_units_consumed": 1
+      "research_units_consumed": 1,
+      "consecutive_no_leverage": 1
     }
   ],
   "tasks": [
@@ -2099,7 +2100,7 @@
         "evidence_class": "pinned primary Lean declaration and formal-check documentation audit; pinned independent informalization/source-map comparison; written spectral-measure nonimplication diagnostic; no local Lean compilation",
         "scientific_verdict": "negative/no new source-distinct physical-response bridge: positive-energy/unique-vacuum and small-r trace plus selected Wilson extraction do not supply an exponential large-r traceTwo estimate; absence of proof is not gaplessness",
         "no_continuation": false,
-        "review_status": "pending",
+        "review_status": "correct-with-scope",
         "contributors": [
           "W2"
         ]
@@ -2110,7 +2111,7 @@
       "id": "IG26-F-U1-R-4dd9143c",
       "kind": "review",
       "question_id": "selected-law-gap-cutset",
-      "status": "running",
+      "status": "completed",
       "priority": 20,
       "depends_on": [
         "IG26-F-U1"
@@ -2126,16 +2127,10 @@
       ],
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W3",
-        "run_id": "W3-IG26F-U1R-20261119T1141Z-5p8k2q",
-        "token": "0460baf99f62c1d2d01498aba46bae53e663578e",
-        "generation": 1,
-        "claimed_at": "2026-11-19T11:42:32.363981Z",
-        "heartbeat_at": "2026-11-19T11:42:32.363981Z",
-        "lease_expires_at": "2026-11-19T13:12:32.363981Z"
-      },
-      "authored_by": [],
+      "owner": null,
+      "authored_by": [
+        "W3"
+      ],
       "attempts_v4": [
         {
           "id": "W3-claim-IG26F-U1R-r77-20261119T1141Z-5p8k2q",
@@ -2143,7 +2138,7 @@
           "run_id": "W3-IG26F-U1R-20261119T1141Z-5p8k2q",
           "token": "0460baf99f62c1d2d01498aba46bae53e663578e",
           "generation": 1,
-          "state": "running",
+          "state": "completed",
           "started_at": "2026-11-19T11:42:32.363981Z",
           "progress_at": "2026-11-19T12:53:15.762930Z",
           "heartbeat_at": "2026-11-19T12:53:15.762930Z",
@@ -2176,9 +2171,67 @@
           ],
           "adopted_checkpoints": [],
           "speculative": false,
-          "replaced_attempt_ids": []
+          "replaced_attempt_ids": [],
+          "completed_at": "2026-11-19T12:55:49.676298Z",
+          "result": {
+            "branch": "research/new-project-review",
+            "commit": "44a419ca6aa3f15bd5acf6799032e403ef79f503",
+            "report_path": "lab/factory/reviews/IG26-F-U1-R-4dd9143c/W3-IG26F-U1R-20261119T1141Z-5p8k2q/REVIEW.md",
+            "result_path": "lab/factory/reviews/IG26-F-U1-R-4dd9143c/W3-IG26F-U1R-20261119T1141Z-5p8k2q/RESULT.json",
+            "task_id": "IG26-F-U1-R-4dd9143c",
+            "attempt_id": "W3-claim-IG26F-U1R-r77-20261119T1141Z-5p8k2q",
+            "host_verified": true
+          }
         }
-      ]
+      ],
+      "winning_attempt_id": "W3-claim-IG26F-U1R-r77-20261119T1141Z-5p8k2q",
+      "attempt_history": [
+        {
+          "worker_id": "W3",
+          "run_id": "W3-IG26F-U1R-20261119T1141Z-5p8k2q",
+          "token": "0460baf99f62c1d2d01498aba46bae53e663578e",
+          "generation": 1,
+          "claimed_at": "2026-11-19T11:42:32.363981Z",
+          "heartbeat_at": "2026-11-19T12:53:15.762930Z",
+          "lease_expires_at": "2026-11-19T12:55:49.676298Z"
+        }
+      ],
+      "result": {
+        "branch": "research/new-project-review",
+        "commit": "44a419ca6aa3f15bd5acf6799032e403ef79f503",
+        "report_path": "lab/factory/reviews/IG26-F-U1-R-4dd9143c/W3-IG26F-U1R-20261119T1141Z-5p8k2q/REVIEW.md",
+        "result_path": "lab/factory/reviews/IG26-F-U1-R-4dd9143c/W3-IG26F-U1R-20261119T1141Z-5p8k2q/RESULT.json",
+        "evidence_class": "independent direct pinned public Lean declaration and original narrative read; independent exact analytical abstract spectral-representation nonimplication; dated verification-status and source-map comparison; no Lean compilation",
+        "scientific_verdict": "correct-with-scope",
+        "no_continuation": false,
+        "review_status": "not-applicable",
+        "contributors": [
+          "W3"
+        ],
+        "target_commit": "4dd9143cc029af422bfc2b423d5fc069b996c505",
+        "narrative_verdict": "faithful",
+        "decision_leverage": "none"
+      },
+      "completed_at": "2026-11-19T12:55:49.676298Z"
+    },
+    {
+      "id": "IG26-F-U1-R-4dd9143c-S",
+      "kind": "synthesis",
+      "question_id": "selected-law-gap-cutset",
+      "status": "ready",
+      "priority": 30,
+      "depends_on": [
+        "IG26-F-U1-R-4dd9143c"
+      ],
+      "dedupe_key": "synthesis:44a419ca6aa3f15bd5acf6799032e403ef79f503",
+      "resource_keys": [
+        "publication"
+      ],
+      "attempt": 0,
+      "generation": 0,
+      "owner": null,
+      "authored_by": [],
+      "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop."
     }
   ],
   "processed_intake_ids": [
@@ -6794,6 +6847,78 @@
         "payload_hash": "47c01ecbd7908dcee33089200d0d7eed3590da5bdf8962d2834c6dc8f12b26af",
         "previous_hash": "7097d1cf5fd91dccfe964e2e9670020f6ec375a979ba1f39bda43a017e655133",
         "hash": "20e0272d320dca8ae22644f97d553e278b6d0f8bc8576bac271f6136c4727b40"
+      },
+      {
+        "id": "W3-complete-IG26F-U1R-r79-20261119T1301Z-n4r8q2",
+        "type": "complete",
+        "actor": "W3",
+        "role": "worker",
+        "authority_ref": "b3141031b509da08ba6ccebddd35dc95a28a1376:lab/factory/commands/2026-11-19/W3-complete-IG26F-U1R-r79-20261119T1301Z-n4r8q2.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W3-complete-IG26F-U1R-r79-20261119T1301Z-n4r8q2",
+          "type": "complete",
+          "expected_revision": 79,
+          "task_id": "IG26-F-U1-R-4dd9143c",
+          "run_id": "W3-IG26F-U1R-20261119T1141Z-5p8k2q",
+          "attempt_id": "W3-claim-IG26F-U1R-r77-20261119T1141Z-5p8k2q",
+          "lease_token": "0460baf99f62c1d2d01498aba46bae53e663578e",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/new-project-review",
+              "commit": "44a419ca6aa3f15bd5acf6799032e403ef79f503",
+              "report_path": "lab/factory/reviews/IG26-F-U1-R-4dd9143c/W3-IG26F-U1R-20261119T1141Z-5p8k2q/REVIEW.md",
+              "result_path": "lab/factory/reviews/IG26-F-U1-R-4dd9143c/W3-IG26F-U1R-20261119T1141Z-5p8k2q/RESULT.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-19T12:55:49.676298Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/new-project-review",
+              "commit": "44a419ca6aa3f15bd5acf6799032e403ef79f503",
+              "report_path": "lab/factory/reviews/IG26-F-U1-R-4dd9143c/W3-IG26F-U1R-20261119T1141Z-5p8k2q/REVIEW.md",
+              "result_path": "lab/factory/reviews/IG26-F-U1-R-4dd9143c/W3-IG26F-U1R-20261119T1141Z-5p8k2q/RESULT.json"
+            },
+            "attempt_id": "W3-claim-IG26F-U1R-r77-20261119T1141Z-5p8k2q",
+            "task_id": "IG26-F-U1-R-4dd9143c",
+            "evidence_class": "independent direct pinned public Lean declaration and original narrative read; independent exact analytical abstract spectral-representation nonimplication; dated verification-status and source-map comparison; no Lean compilation",
+            "scientific_verdict": "correct-with-scope",
+            "narrative_verdict": "faithful",
+            "target_commit": "4dd9143cc029af422bfc2b423d5fc069b996c505",
+            "no_continuation": false,
+            "decision_leverage": "none"
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "e55dadc986fd268eab5e7d08b7f95f548731910c",
+          "command_ref": {
+            "branch": "research/commands-w3",
+            "commit": "b3141031b509da08ba6ccebddd35dc95a28a1376",
+            "path": "lab/factory/commands/2026-11-19/W3-complete-IG26F-U1R-r79-20261119T1301Z-n4r8q2.json",
+            "blob_sha": "5087652a6c43157571b0a16565426980057b4313",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w3",
+          "commit": "b3141031b509da08ba6ccebddd35dc95a28a1376",
+          "path": "lab/factory/commands/2026-11-19/W3-complete-IG26F-U1R-r79-20261119T1301Z-n4r8q2.json",
+          "blob_sha": "5087652a6c43157571b0a16565426980057b4313",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 80,
+        "recorded_at": "2026-11-19T12:55:49.676298Z",
+        "payload_hash": "ab34a3fdc4d1057e313a82da0bf77d7fb711f4f5f88555eee5c27b3dc41768e9",
+        "previous_hash": "20e0272d320dca8ae22644f97d553e278b6d0f8bc8576bac271f6136c4727b40",
+        "hash": "aa7d25013ca8e21f7cf25d9549de2c387c79133e5bbb07dcda8f2270b0898bf7"
       }
     ],
     "receipts": {
@@ -8253,6 +8378,36 @@
           "stage": 1,
           "progress_at": "2026-11-19T12:53:15.762930Z"
         }
+      },
+      "W3-complete-IG26F-U1R-r79-20261119T1301Z-n4r8q2": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W3-complete-IG26F-U1R-r79-20261119T1301Z-n4r8q2",
+        "fingerprint": "c4dfcd51173600c59b6dca33155c22e09860be28c566b7cf0a29a60e26c827f4",
+        "status": "accepted",
+        "type": "complete",
+        "worker_id": "W3",
+        "revision": 80,
+        "recorded_at": "2026-11-19T12:55:49.676298Z",
+        "response": {
+          "status": "completed",
+          "artifact": {
+            "branch": "research/new-project-review",
+            "commit": "44a419ca6aa3f15bd5acf6799032e403ef79f503",
+            "report_path": "lab/factory/reviews/IG26-F-U1-R-4dd9143c/W3-IG26F-U1R-20261119T1141Z-5p8k2q/REVIEW.md",
+            "result_path": "lab/factory/reviews/IG26-F-U1-R-4dd9143c/W3-IG26F-U1R-20261119T1141Z-5p8k2q/RESULT.json",
+            "evidence_class": "independent direct pinned public Lean declaration and original narrative read; independent exact analytical abstract spectral-representation nonimplication; dated verification-status and source-map comparison; no Lean compilation",
+            "scientific_verdict": "correct-with-scope",
+            "no_continuation": false,
+            "review_status": "not-applicable",
+            "contributors": [
+              "W3"
+            ],
+            "target_commit": "4dd9143cc029af422bfc2b423d5fc069b996c505",
+            "narrative_verdict": "faithful",
+            "decision_leverage": "none"
+          },
+          "recovered": false
+        }
       }
     },
     "outbox": [
@@ -8610,6 +8765,34 @@
           "contributors": [
             "W2"
           ]
+        },
+        "status": "pending"
+      },
+      {
+        "id": "W3-complete-IG26F-U1R-r79-20261119T1301Z-n4r8q2:0",
+        "kind": "ProjectReview",
+        "payload": {
+          "artifact": {
+            "branch": "research/new-project-review",
+            "commit": "44a419ca6aa3f15bd5acf6799032e403ef79f503",
+            "report_path": "lab/factory/reviews/IG26-F-U1-R-4dd9143c/W3-IG26F-U1R-20261119T1141Z-5p8k2q/REVIEW.md",
+            "result_path": "lab/factory/reviews/IG26-F-U1-R-4dd9143c/W3-IG26F-U1R-20261119T1141Z-5p8k2q/RESULT.json"
+          },
+          "target_ref": {
+            "branch": "research/factory-work",
+            "commit": "4dd9143cc029af422bfc2b423d5fc069b996c505",
+            "report_path": "lab/factory/work/IG26-F-U1/W2-IG26F-U1-20261119T1125Z-q8v2m6/REPORT.md",
+            "result_path": "lab/factory/work/IG26-F-U1/W2-IG26F-U1-20261119T1125Z-q8v2m6/RESULT.json",
+            "bundle_path": "lab/factory/work/IG26-F-U1/W2-IG26F-U1-20261119T1125Z-q8v2m6/BUNDLE.json",
+            "evidence_class": "pinned primary Lean declaration and formal-check documentation audit; pinned independent informalization/source-map comparison; written spectral-measure nonimplication diagnostic; no local Lean compilation",
+            "scientific_verdict": "negative/no new source-distinct physical-response bridge: positive-energy/unique-vacuum and small-r trace plus selected Wilson extraction do not supply an exponential large-r traceTwo estimate; absence of proof is not gaplessness",
+            "no_continuation": false,
+            "review_status": "correct-with-scope",
+            "contributors": [
+              "W2"
+            ]
+          },
+          "worker_id": "W3"
         },
         "status": "pending"
       }

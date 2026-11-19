@@ -1,15 +1,15 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 72,
-  "updated_at": "2026-11-19T10:50:07.732299Z",
-  "last_writer": "gateway:FRONT_DESK",
+  "revision": 73,
+  "updated_at": "2026-11-19T11:02:47.497039Z",
+  "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": null
+      "current_task": "plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119"
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -1931,16 +1931,24 @@
       "id": "plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119",
       "kind": "plan",
       "question_id": "selected-law-gap-cutset",
-      "status": "ready",
+      "status": "running",
       "priority": 30,
       "depends_on": [],
       "dedupe_key": "approved:b85abe766b4c9dd1a37abf267eafbd08fd153c9c:IG26-F",
       "resource_keys": [
         "publication"
       ],
-      "owner": null,
-      "attempt": 0,
-      "generation": 0,
+      "owner": {
+        "worker_id": "W1",
+        "run_id": "W1-IG26F-plan-20261119T1102Z-v6n3q8",
+        "token": "c4ff250c599f06d7db9f3b578461488ba90b1b56",
+        "generation": 1,
+        "claimed_at": "2026-11-19T11:02:47.497039Z",
+        "heartbeat_at": "2026-11-19T11:02:47.497039Z",
+        "lease_expires_at": "2026-11-19T12:32:47.497039Z"
+      },
+      "attempt": 1,
+      "generation": 1,
       "authored_by": [],
       "task": "Can we pinpoint one exact missing implication between the currently verified Wilson/Wightman construction and a selected-law physical-distance connected-response estimate, without calling an informal analogy a theorem?",
       "success": "At a frozen public YM source revision, select ONE explicit connected two-point observable and a physical-distance decay target; trace the theorem/definition chain in actual Lean declarations and the independently assessed Wilson/Wightman statements. Distinguish compiled statements, construction hypotheses, spectral condition and absent positive gap. Compare with existing source maps; output one minimal missing premise with exact source locations, or demonstrate the gap is already well documented. No compilation claim unless a real build occurs.",
@@ -6082,6 +6090,53 @@
         "payload_hash": "ec2a077c698a090ae5edb76f9892cc8c7ea6466f65d513ee6f7332e5d2588de6",
         "previous_hash": "d4ee691cb5a88758c4f7814e45abaf4f35fe7075359460d66db008f052ffded3",
         "hash": "1f5eeb6cd54fb476901648e20d39d0b13eecb79b21a530096c1ce0e2ecc92abf"
+      },
+      {
+        "id": "W1-claim-IG26F-plan-20261119T1102Z-v6n3q8",
+        "type": "claim",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "87264ff7049f39c8cf44b321368437895ce94b44:lab/factory/commands/2026-11-19/W1-claim-IG26F-plan-20261119T1102Z-v6n3q8.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-claim-IG26F-plan-20261119T1102Z-v6n3q8",
+          "type": "claim",
+          "expected_revision": 72,
+          "task_id": "plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119",
+          "run_id": "W1-IG26F-plan-20261119T1102Z-v6n3q8",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-19T11:02:47.497039Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "c4ff250c599f06d7db9f3b578461488ba90b1b56",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "87264ff7049f39c8cf44b321368437895ce94b44",
+            "path": "lab/factory/commands/2026-11-19/W1-claim-IG26F-plan-20261119T1102Z-v6n3q8.json",
+            "blob_sha": "41cd509b46881d37207f1ac41716b817cff45e61",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "87264ff7049f39c8cf44b321368437895ce94b44",
+          "path": "lab/factory/commands/2026-11-19/W1-claim-IG26F-plan-20261119T1102Z-v6n3q8.json",
+          "blob_sha": "41cd509b46881d37207f1ac41716b817cff45e61",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 73,
+        "recorded_at": "2026-11-19T11:02:47.497039Z",
+        "payload_hash": "859eeb24fd9587f5f0dfbaf4bd4621533825fabb08d59b23598c3786ff9a183c",
+        "previous_hash": "1f5eeb6cd54fb476901648e20d39d0b13eecb79b21a530096c1ce0e2ecc92abf",
+        "hash": "e01667f61851ecc619a4726aad59b76616c206d4535da55d808565008ff8309b"
       }
     ],
     "receipts": {
@@ -7385,6 +7440,28 @@
         "revision": 72,
         "recorded_at": "2026-11-19T10:50:07.732299Z",
         "response": {}
+      },
+      "W1-claim-IG26F-plan-20261119T1102Z-v6n3q8": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-claim-IG26F-plan-20261119T1102Z-v6n3q8",
+        "fingerprint": "f5b7bd923335c64afce98c5ae4844c145555934d51b9eaaf9c96aba2d1e2634c",
+        "status": "accepted",
+        "type": "claim",
+        "worker_id": "W1",
+        "revision": 73,
+        "recorded_at": "2026-11-19T11:02:47.497039Z",
+        "response": {
+          "task_id": "plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119",
+          "owner": {
+            "worker_id": "W1",
+            "run_id": "W1-IG26F-plan-20261119T1102Z-v6n3q8",
+            "token": "c4ff250c599f06d7db9f3b578461488ba90b1b56",
+            "generation": 1,
+            "claimed_at": "2026-11-19T11:02:47.497039Z",
+            "heartbeat_at": "2026-11-19T11:02:47.497039Z",
+            "lease_expires_at": "2026-11-19T12:32:47.497039Z"
+          }
+        }
       }
     },
     "outbox": [

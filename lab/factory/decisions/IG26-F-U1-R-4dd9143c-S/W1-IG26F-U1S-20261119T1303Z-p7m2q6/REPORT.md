@@ -1,0 +1,35 @@
+# IG26-F-U1 — terminal synthesis of the selected-law physical-response missing-premise audit
+
+**Question:** Can the released October 2026 Wilson/Wightman construction provide a genuinely source-specific, typed intermediate implication leading to exponential large-physical-Euclidean-time decay of the *same selected phase's* centered stress-trace two-point function, beyond the already documented missing infrared/spectral premise?
+
+**Decision:** **STOP** IG26-F / `selected-law-gap-cutset` after its one source-defined audit and independently accepted exact-commit review. Record **`no_continuation=true`**. This is a **negative/no-novel-leverage finding**, not a failure of execution, a disproof of exponential decay, or evidence of Yang–Mills gaplessness. The frozen novelty stop applies; no new scientific tasks are enqueued. IG26-C and IG26-E remain unapproved.
+
+## Canonical evidence and review separation
+
+- User approval: gateway-accepted `frontdesk:approve-ig26-f-20261119` at POOL revision 72, authorizing **IG26-F only** from proposal `research/project-coordination@b85abe766b4c9dd1a37abf267eafbd08fd153c9c`.
+- Frozen original W1 packet: `research/project-coordination@67c459b73bc89e634a8e93f20e85a2887753f369:lab/factory/decisions/plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119/W1-IG26F-plan-20261119T1102Z-v6n3q8/PACKET-IG26-F-U1.md`.
+- W2 source-bound canonical research (gateway accepted POOL r77): `research/factory-work@4dd9143cc029af422bfc2b423d5fc069b996c505:lab/factory/work/IG26-F-U1/W2-IG26F-U1-20261119T1125Z-q8v2m6/REPORT.md`, accompanied by `RESULT.json`, `BUNDLE.json`, `EVIDENCE.md`, `SOURCE_MANIFEST.json` and an admitted checkpoint.
+- W3's different-worker, independently source-checked, exact-target review (gateway accepted POOL r80): `research/new-project-review@44a419ca6aa3f15bd5acf6799032e403ef79f503:lab/factory/reviews/IG26-F-U1-R-4dd9143c/W3-IG26F-U1R-20261119T1141Z-5p8k2q/REVIEW.md`, with `RESULT.json`, independent `INDEPENDENT_AUDIT.md` and admitted checkpoint. It targets W2's exact `4dd9143cc029af422bfc2b423d5fc069b996c505` commit, with scientific verdict **correct-with-scope**, narrative verdict **faithful**, and **decision_leverage=none**.
+- Review is independent across stable assistant workers W2/W3, **not external human peer review**. Neither W2 nor W3 locally compiled Lean.
+
+## Reviewed answer: the precise gap, without a promoted conjecture
+
+Fix the frozen hierarchy `T` under the selected phase and its centered field `⟨4,T.centeredTrace⟩`; the specific correlation is `T.traceTwo r` at Euclidean times ±r/2. The desired but **unproved** conclusion is existence of fixed constants `m>0`, `C₀>0`, `R≥0` for which `‖T.traceTwo(r)‖ ≤ C₀ exp(-m r)` for every physical real `r≥R`, *for that same T*. This is only one channel, not full vacuum-orthogonal mass gap or uniformity across selected phases.
+
+At primary source `yang-mills-group/OpenAI-YM-20261028@3456e5e75cf8d4cd558955a5c7638fba2d68f464`, `Solution.lean` and `ChallengeSpec.lean` package the existence, reconstruction, and nonfree trace properties. `PublicTheory.lean:255–279` expresses W0 positive energy as spectral support in the **closed** forward cone and the uniqueness of translation-invariant vacuum. Neither excludes arbitrarily small nonzero energies. `ChallengeSpec.lean:145–148,168–181` supplies the selected `traceTwo`, smeared centering and **short-distance** (`r→0`) result; `PublicWilson.lean:79–92` supplies chosen-subsequence and fixed-volume **unselected smeared** convergence, not the target's selected-phase infrared rate. `TraceBridge.lean` identifies the chosen trace channel but does not establish positive spectral separation or large-r physical-unit clustering.
+
+The independent reviewer also rederived an **abstract logical control**, not a YM or complete Wightman countermodel: on `ℂΩ ⊕ L²((0,1),E dE)`, vacuum energy is zero, nonvacuum energies accumulate toward zero, and the continuum vector gives `K(r)=∫₀¹ E e^{-rE}dE=[1-(1+r)e^{-r}]/r²`. Positive energy and a unique invariant vacuum coexist with polynomial, rather than exponentially bounded, decay. Therefore W0 alone cannot logically imply the claimed positive decay rate. The full source conjunction is richer than W0; the example does not refute decay in the constructed theory.
+
+A possible smearing/point-to-spectrum identification is a technical caveat, **not** an independently sufficient bridge: even if shown, it still needs a selected-law strictly positive channel threshold or quantitative IR estimate and matching phase/physical-scale transfer. Treating any such missing hypothesis as already established would beg the physical question. The bounded audit found **no source-distinct premise** with separately justified hypotheses and falsifier beyond this documented gap.
+
+## Prior art, novelty and scope
+
+The Yang–Mills group's November 10, 2026 assessment at `yang-mills-group/YM@b379615f559643d30b49fb2e05e1efb83d755fc8` distinguishes existence/construction from any proven mass gap; its check documentation is **reported formal verification**, not a locally rerun build. Armstrong's pinned `scottnarmstrong/yang-mills-informalization@86d5be312abafa24eef6d92c90ed0e7599a17c0c` (`faq.md`, `statement.md`, `outline/README.md`, `outline/work-items.md`) already maps positive-energy versus positive threshold, continuation/source and IR controls. This establishes **overlap within the inspected prior art**, not global exhaustion of Yang–Mills approaches.
+
+The one-audit stop was frozen in the original IG26-F packet **before** computation: stop if the answer merely rediscovers the mapped absence of a physical gap or packages desired large-r behavior as an assumption. W2 found precisely that negative, and W3 verified it as faithful/correct-with-scope with no additional leverage. A second IG26-F experiment would now be posthoc retuning rather than an authorized source-distinct continuation. **`no_continuation=true`** follows.
+
+Previous F001 replica exchange, IG26-A finite spatial joins, IG26-B finite ECA54 memory, and IG26-D finite contextual nonlumpability remain separate historical evidence and motivation only; they supply no theorem about this physical selected trace, holography, QEC, AdS/CFT, or a positive Yang–Mills mass gap. IG26-C (signed source-response cancellation) and IG26-E (finite sector-disturbance diagnostic) are separate **unapproved** proposed agendas; neither is activated by this synthesis.
+
+## Operational terminal handoff
+
+At composition time, the only unfinished obligation in canonical POOL r80/r81 was this ready/claimed synthesis; no active scientific attempts or other outstanding IG26-F tasks remained. This immutable report and `RESULT.json` are evidence **pending** a separately accepted gateway command. W1 must send one fresh `lab-command-v1` `decision`, `data.action="stop"`, `data.finalize=true` with the exact verified coordination-branch artifact. Only the accepted gateway receipt establishes terminal state, releases the publication lock and updates POOL. W1 does not edit POOL or main, originate a new agenda, change worker schedules, or initiate ideation in this unit.

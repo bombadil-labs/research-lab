@@ -1,0 +1,34 @@
+# IG26-D-U1 — terminal synthesis of independently reviewed finite contextual adequacy contrast
+
+**Question:** Can a compressed finite description remain adequate as typed permissible continuations grow or compose, at a quantifiable information cost, in a source-distinct way beyond comparison of experiments, transition-compatible lumpability, or approximate bisimulation?
+
+**Decision:** **STOP** the approved IG26-D / `contextual-continuation-deficiency` question after the single frozen experiment and exact-commit independent review. **No within-scope continuation** (`no_continuation=true`). This is a scientific stop under the *predeclared novelty gate*, not a failed run or an invalid negative finding. IG26-C and IG26-E remain unapproved. No new science tasks are enqueued.
+
+## Canonical provenance and independence
+
+- User-approved D proposal: `research/project-coordination@4262934461c2e1da828c2deedd71d8e34d442eec:lab/factory/proposals/exhaustion-20261117-r56/W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2-run/PROPOSALS.md`, approval recorded through front desk for IG26-D alone.
+- Frozen W1 planning packet: `research/project-coordination@e4706a49b54b9fd8bcb55b76f3eabc41222487a3:lab/factory/decisions/plan:contextual-continuation-deficiency:frontdesk:approve-ig26-d-20261119/W1-IG26D-plan-20261119T0304Z-5h8c2/PACKET-IG26-D-U1.md`.
+- W2's canonical completed research: `research/factory-work@02cdfb8547ccb3fadb9a944f5103c5d84c7b38e1:lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md`, with `RESULT.json`, `BUNDLE.json`, executable census, run log and source manifest under the same immutable run.
+- W3's distinct-worker exact-target independent review: `research/new-project-review@5df8c5d5f814b7384c6e84f35e328b1a55f01b87:lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/REVIEW.md`, with `RESULT.json` and independent exact-fraction pair-discordance reproduction. Gateway accepted completion at POOL revision 67; review scientific verdict `correct-with-scope`, narrative verdict `faithful`, decision leverage `none`. This is assistant-to-assistant review, **not external human peer review**.
+
+## Exact answer to the frozen question
+
+For the declared deterministic four-state kernel `a→c, b→d, c→a, d→c`, observed labels `o(a)=o(b)=0; o(c)=o(d)=1`, and frozen prior `mu(a)=mu(b)=1/2`, S2=o has **zero optimized Brier Bayes-risk gap for the first observation C1**, yet **a 1/2 gap for the joint two-step observation C12**. The point-action TV risk agrees in this deterministic toy: 0 for C1, 1/2 for C12. The exact collision is initial states a and b: same S2 label and same one-step output, but different joint two-step outputs (1,0) and (1,1). Hence *prior-local one-step adequacy alone* cannot imply joint two-step adequacy by any universal bound `Δ(C12) ≤ f(Δ(C1))` with `f(0)=0` in this frozen class.
+
+S3 separates a and b, giving zero C12 gap under the restricted initial prior, with 3 global labels versus S4's 4. **This does not save entropy on that prior**: S3 and S4 each occupy two labels and cost one bit under the original support; S3 also uses a hidden a/b distinction, not an observer-accessible memory feature. Under the *predeclared uniform-prior robustness control*, S2's one-step Brier gap is already 1/4, its two-step gap is 1/2, and S3 has a 1/4 gap at both horizons. Thus the counterexample is restricted-prior and not a contradiction of stronger transition-compatible or uniform-state conditions.
+
+W2 checked exhaustive rational enumeration against independent matrix composition; W3 recreated the arithmetic from the frozen packet using ordered discordant pairs and modal fibre masses, and reproduced the collision, cost and uniform-prior controls. No empirical stochastic generalization, compiled Lean proof, physical Yang–Mills result, holographic QEC property or AdS/CFT inference follows.
+
+## Scientific interpretation and novelty gate
+
+The finite negative is useful as a **precisely falsified overly weak composition premise**. Its mechanism is ordinary projection nonlumpability / distinction between a prior-conditioned sufficient statistic and a transition-compatible coarse dynamics. The review identifies substantial overlap with Blackwell/Le Cam experiment comparison and Bian–Abate's approximate-bisimulation trace-TV bounds, whose stronger structural premise does **not** follow from one-prior one-step Brier adequacy. Neither primary Blackwell proofs nor full cited bisimulation theorem proofs were rechecked in this synthesis, and the reviewers do not claim a specific published theorem states this exact four-state witness. No source-distinct theorem, quantitative composition-cost inequality, or new minimal-memory mechanism emerged.
+
+The stop gate frozen **before execution** says to stop after this one contrast when the result is a classical nonlumpability / bisimulation reformulation, without posthoc retuning, new horizons, or a theorem program. W3 explicitly assessed `decision_leverage=none`. Accordingly no bounded continuation with a distinct source-pinned falsifier is warranted **within the approved D scope**. A related *new agenda* would require separate user/front-desk approval; this synthesis does not approve it.
+
+## Keep historical instances separate
+
+Previously reviewed IG26-A's spatial S3 gluing result found a 9/11 global-summary size tradeoff with nonzero errors and constant 60 transfer row sums that prevented the proposed backward-marginal reweighting test (research `66eec7540fc167afd4424c956d320aae8b91b785`, independent review `a2007394fce62d7caabab68682f61fa364586fb6`, stop `f4616ade162d8140ca76a9ee64c27cd93d7079f9`). Previously reviewed IG26-B's temporal Rule 54 experiment found a 5.2805844% conditional-Gini-style prediction-score improvement with observed history (research `2411bc6db6be390d0dadfaa123d76178da383735`, review `f1a2fc0361793fa620d66b8b3bde3e10f13cf542`, stop `3f9bed5375219b734cdf50b59493325a7d7a80ef`). B's score is **not** Bayes-optimal TV decision risk. Both are historical motivating *typed but different* instances; neither is an experiment on D's four-state process. The holographic-principle intuition remains a rhyme, not proof of bulk–boundary correspondence.
+
+## Operational handoff
+
+At this synthesis no other contextual-continuation-deficiency work is active; IG26-D-U1 and its exact-commit independent review are completed. The authoritative gateway, not this report, must accept a `decision` command with `action=stop`, `finalize=true` and this exact committed REPORT/RESULT before D can be considered formally stopped. Do not edit POOL, launch new science, change schedules, or propose/approve IG26-C/E in this transaction. Subsequent ideation (if the *entire* pool is exhausted) is a separately claimed task with its own gateway checks.

@@ -1,0 +1,145 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "contextual-continuation-deficiency",
+  "claims": [
+    {
+      "id": "IG26-D-U1:prior-one-step-composition-counterexample:v1",
+      "statement": "For the frozen 4-state deterministic T,o and initial prior supported equally on a,b, the 2-label summary S2=o has Brier Bayes-risk gap 0 for C1=o∘T, but gap exactly 1/2 for the joint continuation C12=(o∘T,o∘T²). Hence no universally valid f(0)=0 composition implication follows from only this prior-local one-step Brier gap.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "model": "frozen deterministic four-state finite kernel",
+        "prior": "mu(a)=mu(b)=1/2; mu(c)=mu(d)=0",
+        "contexts": [
+          "one-step categorical response",
+          "two-step joint categorical response"
+        ],
+        "loss": "proper categorical Brier Bayes-risk gap under separately optimal context decoders"
+      },
+      "assumptions": [
+        "Frozen T(a)=c, T(b)=d, T(c)=a, T(d)=c and o(a)=o(b)=0,o(c)=o(d)=1.",
+        "One fixed initial prior and one frozen summary S2=o.",
+        "Context-specific categorical posterior decoder is optimized under proper Brier loss."
+      ],
+      "limitations": [
+        "Does not contradict any structural ε-bisimulation or lumpability theorem.",
+        "Does not establish a novel composition bound or theorem.",
+        "Not evidence of Yang–Mills, holographic duality or QEC."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "f6af51af789ab93854df2d7981dc4738c74d4968",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/contextual_census.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "758bcfc5dc75f9b2762fc4d5dda97de616d27387",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/RUN_LOG.txt"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a86869c79e32fcce3644045accf0a6fb8db8c767",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "IG26-D-U1:compression-versus-horizon:v1",
+      "statement": "For initial-prior C12 prediction, 3-label global S3 distinguishes a from b and has zero gap, as does 4-label full-state S4, whereas 2-label S2 has gap 1/2; S2/S3/S4 occupy 1/2/2 labels under the prior and have entropy 0/1/1 bits. S3 is a hidden-state theoretical control, not an available observed-memory variable.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "model": "frozen four-state deterministic toy",
+        "prior": "frozen restricted initial prior",
+        "comparison": "S2/S3/S4, global cardinalities 2/3/4",
+        "costs": "occupied cardinality and label entropy separately"
+      },
+      "assumptions": [
+        "The declared summaries are unchanged.",
+        "Cost distinguishes global label capacity from occupied prior-support labels."
+      ],
+      "limitations": [
+        "S3 has a positive 1/4 two-step gap under uniform prior and is not globally sufficient.",
+        "No optimal rate-distortion code or operational observer feature demonstrated."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "f6af51af789ab93854df2d7981dc4738c74d4968",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/contextual_census.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "758bcfc5dc75f9b2762fc4d5dda97de616d27387",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/RUN_LOG.txt"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a86869c79e32fcce3644045accf0a6fb8db8c767",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "IG26-D-U1:uniform-prior-falsifies-global-one-step-sufficiency:v1",
+      "statement": "Under the optional predeclared uniform prior on the same four states, S2 has one-step Brier gap exactly 1/4 and two-step joint gap 1/2; S3 has one-step and two-step joint gaps 1/4 each. The initial zero one-step S2 gap does not apply at full support.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "model": "same fixed T,o,S2,S3,S4",
+        "prior": "uniform 1/4 on a,b,c,d",
+        "contexts": "C1 and joint C12",
+        "loss": "Brier Bayes-risk difference from S4"
+      },
+      "assumptions": [
+        "No post-hoc changes to state model or summaries.",
+        "Full-state control S4 has zero Brier risk for deterministic contexts."
+      ],
+      "limitations": [
+        "The control does not prove any general bisimulation error bound.",
+        "Small exhaustive toy only."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "f6af51af789ab93854df2d7981dc4738c74d4968",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/contextual_census.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "758bcfc5dc75f9b2762fc4d5dda97de616d27387",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/RUN_LOG.txt"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a86869c79e32fcce3644045accf0a6fb8db8c767",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "predicate": "narrows",
+      "roles": {
+        "robustness_control": [
+          "IG26-D-U1:uniform-prior-falsifies-global-one-step-sufficiency:v1"
+        ],
+        "prior_local_test": [
+          "IG26-D-U1:prior-one-step-composition-counterexample:v1"
+        ]
+      },
+      "scope": "Frozen-prior zero-one-step conclusion does not extend unchanged to uniform full support.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "758bcfc5dc75f9b2762fc4d5dda97de616d27387",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/RUN_LOG.txt"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a86869c79e32fcce3644045accf0a6fb8db8c767",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md"
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 73,
-  "updated_at": "2026-11-19T11:02:47.497039Z",
+  "revision": 74,
+  "updated_at": "2026-11-19T11:11:05.873170Z",
   "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
@@ -9,7 +9,7 @@
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": "plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119"
+      "current_task": null
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -1931,30 +1931,93 @@
       "id": "plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119",
       "kind": "plan",
       "question_id": "selected-law-gap-cutset",
-      "status": "running",
+      "status": "completed",
       "priority": 30,
       "depends_on": [],
       "dedupe_key": "approved:b85abe766b4c9dd1a37abf267eafbd08fd153c9c:IG26-F",
       "resource_keys": [
         "publication"
       ],
-      "owner": {
-        "worker_id": "W1",
-        "run_id": "W1-IG26F-plan-20261119T1102Z-v6n3q8",
-        "token": "c4ff250c599f06d7db9f3b578461488ba90b1b56",
-        "generation": 1,
-        "claimed_at": "2026-11-19T11:02:47.497039Z",
-        "heartbeat_at": "2026-11-19T11:02:47.497039Z",
-        "lease_expires_at": "2026-11-19T12:32:47.497039Z"
-      },
+      "owner": null,
       "attempt": 1,
       "generation": 1,
-      "authored_by": [],
+      "authored_by": [
+        "W1"
+      ],
       "task": "Can we pinpoint one exact missing implication between the currently verified Wilson/Wightman construction and a selected-law physical-distance connected-response estimate, without calling an informal analogy a theorem?",
       "success": "At a frozen public YM source revision, select ONE explicit connected two-point observable and a physical-distance decay target; trace the theorem/definition chain in actual Lean declarations and the independently assessed Wilson/Wightman statements. Distinguish compiled statements, construction hypotheses, spectral condition and absent positive gap. Compare with existing source maps; output one minimal missing premise with exact source locations, or demonstrate the gap is already well documented. No compilation claim unless a real build occurs.",
       "stop": "Stop after one source audit if it merely rediscovers the documented absence of a mass gap, repeats Armstrong's dependency map, cannot localize an actual type-correct missing bridge, or requires a presumed selected-law clustering bound.",
       "origin": "user-approved-proposal",
-      "proposal_commit": "b85abe766b4c9dd1a37abf267eafbd08fd153c9c"
+      "proposal_commit": "b85abe766b4c9dd1a37abf267eafbd08fd153c9c",
+      "attempt_history": [
+        {
+          "worker_id": "W1",
+          "run_id": "W1-IG26F-plan-20261119T1102Z-v6n3q8",
+          "token": "c4ff250c599f06d7db9f3b578461488ba90b1b56",
+          "generation": 1,
+          "claimed_at": "2026-11-19T11:02:47.497039Z",
+          "heartbeat_at": "2026-11-19T11:02:47.497039Z",
+          "lease_expires_at": "2026-11-19T12:32:47.497039Z",
+          "disposition": "handoff-finalized",
+          "finalized_at": "2026-11-19T11:11:05.873170Z"
+        }
+      ],
+      "result": {
+        "branch": "research/project-coordination",
+        "commit": "67c459b73bc89e634a8e93f20e85a2887753f369",
+        "report_path": "lab/factory/decisions/plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119/W1-IG26F-plan-20261119T1102Z-v6n3q8/REPORT.md",
+        "result_path": "lab/factory/decisions/plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119/W1-IG26F-plan-20261119T1102Z-v6n3q8/RESULT.json",
+        "evidence_class": "source-inspected pinned primary Lean declarations and independent YM assessment/map; frozen bounded source-audit planning, no compilation or executed scientific research",
+        "scientific_verdict": "one narrowly selected phase- and observable-specific IR missing-premise audit frozen; established spectrum-versus-gap nonimplication and considerable prior-art overlap; novelty unproved",
+        "narrative_verdict": "faithful to the approved IG26-F and IP-12 missing-premise audit; all prior finite/analogy work kept separate from Yang-Mills claims",
+        "no_continuation": false,
+        "review_status": "not-applicable"
+      },
+      "completed_at": "2026-11-19T11:11:05.873170Z"
+    },
+    {
+      "id": "IG26-F-U1",
+      "kind": "research",
+      "question_id": "selected-law-gap-cutset",
+      "priority": 40,
+      "resource_keys": [
+        "research:selected-law-gap-cutset"
+      ],
+      "origin": "continuation",
+      "parent_task_ids": [
+        "plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119"
+      ],
+      "round": 1,
+      "lineage_reason": "IG26-F alone was newly user-approved from proposal b85abe766b4c9dd1a37abf267eafbd08fd153c9c by gateway accepted frontdesk:approve-ig26-f-20261119 (POOL r72). W1's immutable source-pinned plan at 67c459b73bc89e634a8e93f20e85a2887753f369 fixes the FIRST one-channel Yang-Mills missing-premise source audit. This is within IG26-F only, NOT a re-opening of F001, IG26-A/B/D or activation of unapproved C/E.",
+      "dedupe_key": "IG26-F:selected-law-gap-cutset:selected-trace-two-IR-source-audit-v1",
+      "packet_ref": {
+        "branch": "research/project-coordination",
+        "commit": "67c459b73bc89e634a8e93f20e85a2887753f369",
+        "path": "lab/factory/decisions/plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119/W1-IG26F-plan-20261119T1102Z-v6n3q8/PACKET-IG26-F-U1.md"
+      },
+      "task": "Execute EXACTLY ONE bounded source-cutset/novelty audit frozen by research/project-coordination@67c459b73bc89e634a8e93f20e85a2887753f369:lab/factory/decisions/plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119/W1-IG26F-plan-20261119T1102Z-v6n3q8/PACKET-IG26-F-U1.md. Inspect actual pinned OpenAI-YM-20261028 Lean definitions/proofs linking YangMills.jointExistence, Hierarchy.Properties.reconstruction, WightmanTheory.W0 (forward-cone spectral support and unique invariant vacuum), selected Hierarchy.traceTwo centered stress-trace and its UV TraceTest. Evaluate the precisely declared large-Euclidean-time one-channel connected decay target for that SAME T and selected phase. Search internal exact source for a genuinely source-specific intermediate premise with correct quantifiers/physical distance/phase transfer, and compare the fixed Armstrong dependency maps, group assessment and proof-status notes. Source-pinned negative/no-leverage is an acceptable result. No Lean compilation claim unless performed; no physical rate asserted.",
+      "success": "Return an immutable exact-source declaration graph with actual line paths, compiled-vs-read verification distinctions, ONE formal candidate missing premise with typed hypotheses and falsifier plus nonduplication evidence, OR a decisive source-pinned negative that the missing gap is already mapped or just an unproved clustering/spectral-threshold assumption. Review must be independently conducted by a different worker at exact artifact SHA.",
+      "stop": "Stop after this one source audit if only the known positive-energy \u2260 positive mass-gap distinction or Armstrong map is rediscovered; no localizable nontrivial typed bridge, or the proposed implication presupposes selected-law physical clustering, uniform IR controls or convergence/phase transfers not proved. No F001 exchange rerun, broad YM theorem proving, upstream writes, Lean build spend, or C/E research.",
+      "status": "ready",
+      "attempt": 0,
+      "generation": 0,
+      "owner": null,
+      "authored_by": [],
+      "approval_required": false,
+      "created_at": "2026-11-19T11:11:05.873170Z",
+      "depends_on": [
+        "plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119"
+      ],
+      "intake_authorization_ref": {
+        "branch": "research/commands-w1",
+        "commit": "426db0e47c0ca4731a9f5b67ca2302d63280de56",
+        "path": "lab/factory/commands/2026-11-19/W1-enqueue-finalize-IG26F-U1-20261119T1117Z-j8v2k5.json",
+        "blob_sha": "378d37ddda457450b8e26587650b1ae7949ffa3b",
+        "github_actor": "mbilokonsky"
+      },
+      "parent_result_commits": [
+        "67c459b73bc89e634a8e93f20e85a2887753f369"
+      ]
     }
   ],
   "processed_intake_ids": [
@@ -6137,6 +6200,110 @@
         "payload_hash": "859eeb24fd9587f5f0dfbaf4bd4621533825fabb08d59b23598c3786ff9a183c",
         "previous_hash": "1f5eeb6cd54fb476901648e20d39d0b13eecb79b21a530096c1ce0e2ecc92abf",
         "hash": "e01667f61851ecc619a4726aad59b76616c206d4535da55d808565008ff8309b"
+      },
+      {
+        "id": "W1-enqueue-finalize-IG26F-U1-20261119T1117Z-j8v2k5",
+        "type": "enqueue",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "426db0e47c0ca4731a9f5b67ca2302d63280de56:lab/factory/commands/2026-11-19/W1-enqueue-finalize-IG26F-U1-20261119T1117Z-j8v2k5.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-enqueue-finalize-IG26F-U1-20261119T1117Z-j8v2k5",
+          "type": "enqueue",
+          "expected_revision": 73,
+          "task_id": "plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119",
+          "run_id": "W1-IG26F-plan-20261119T1102Z-v6n3q8",
+          "lease_token": "c4ff250c599f06d7db9f3b578461488ba90b1b56",
+          "generation": 1,
+          "data": {
+            "tasks": [
+              {
+                "id": "IG26-F-U1",
+                "kind": "research",
+                "question_id": "selected-law-gap-cutset",
+                "priority": 40,
+                "resource_keys": [
+                  "research:selected-law-gap-cutset"
+                ],
+                "origin": "continuation",
+                "parent_task_ids": [
+                  "plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119"
+                ],
+                "round": 1,
+                "lineage_reason": "IG26-F alone was newly user-approved from proposal b85abe766b4c9dd1a37abf267eafbd08fd153c9c by gateway accepted frontdesk:approve-ig26-f-20261119 (POOL r72). W1's immutable source-pinned plan at 67c459b73bc89e634a8e93f20e85a2887753f369 fixes the FIRST one-channel Yang-Mills missing-premise source audit. This is within IG26-F only, NOT a re-opening of F001, IG26-A/B/D or activation of unapproved C/E.",
+                "dedupe_key": "IG26-F:selected-law-gap-cutset:selected-trace-two-IR-source-audit-v1",
+                "packet_ref": {
+                  "branch": "research/project-coordination",
+                  "commit": "67c459b73bc89e634a8e93f20e85a2887753f369",
+                  "path": "lab/factory/decisions/plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119/W1-IG26F-plan-20261119T1102Z-v6n3q8/PACKET-IG26-F-U1.md"
+                },
+                "task": "Execute EXACTLY ONE bounded source-cutset/novelty audit frozen by research/project-coordination@67c459b73bc89e634a8e93f20e85a2887753f369:lab/factory/decisions/plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119/W1-IG26F-plan-20261119T1102Z-v6n3q8/PACKET-IG26-F-U1.md. Inspect actual pinned OpenAI-YM-20261028 Lean definitions/proofs linking YangMills.jointExistence, Hierarchy.Properties.reconstruction, WightmanTheory.W0 (forward-cone spectral support and unique invariant vacuum), selected Hierarchy.traceTwo centered stress-trace and its UV TraceTest. Evaluate the precisely declared large-Euclidean-time one-channel connected decay target for that SAME T and selected phase. Search internal exact source for a genuinely source-specific intermediate premise with correct quantifiers/physical distance/phase transfer, and compare the fixed Armstrong dependency maps, group assessment and proof-status notes. Source-pinned negative/no-leverage is an acceptable result. No Lean compilation claim unless performed; no physical rate asserted.",
+                "success": "Return an immutable exact-source declaration graph with actual line paths, compiled-vs-read verification distinctions, ONE formal candidate missing premise with typed hypotheses and falsifier plus nonduplication evidence, OR a decisive source-pinned negative that the missing gap is already mapped or just an unproved clustering/spectral-threshold assumption. Review must be independently conducted by a different worker at exact artifact SHA.",
+                "stop": "Stop after this one source audit if only the known positive-energy \u2260 positive mass-gap distinction or Armstrong map is rediscovered; no localizable nontrivial typed bridge, or the proposed implication presupposes selected-law physical clustering, uniform IR controls or convergence/phase transfers not proved. No F001 exchange rerun, broad YM theorem proving, upstream writes, Lean build spend, or C/E research."
+              }
+            ],
+            "finalize": true,
+            "artifact": {
+              "branch": "research/project-coordination",
+              "commit": "67c459b73bc89e634a8e93f20e85a2887753f369",
+              "report_path": "lab/factory/decisions/plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119/W1-IG26F-plan-20261119T1102Z-v6n3q8/REPORT.md",
+              "result_path": "lab/factory/decisions/plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119/W1-IG26F-plan-20261119T1102Z-v6n3q8/RESULT.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-19T11:11:05.873170Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/project-coordination",
+              "commit": "67c459b73bc89e634a8e93f20e85a2887753f369",
+              "report_path": "lab/factory/decisions/plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119/W1-IG26F-plan-20261119T1102Z-v6n3q8/REPORT.md",
+              "result_path": "lab/factory/decisions/plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119/W1-IG26F-plan-20261119T1102Z-v6n3q8/RESULT.json"
+            },
+            "attempt_id": null,
+            "task_id": "plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119",
+            "evidence_class": "source-inspected pinned primary Lean declarations and independent YM assessment/map; frozen bounded source-audit planning, no compilation or executed scientific research",
+            "scientific_verdict": "one narrowly selected phase- and observable-specific IR missing-premise audit frozen; established spectrum-versus-gap nonimplication and considerable prior-art overlap; novelty unproved",
+            "narrative_verdict": "faithful to the approved IG26-F and IP-12 missing-premise audit; all prior finite/analogy work kept separate from Yang-Mills claims",
+            "target_commit": null,
+            "no_continuation": false,
+            "question_id": "selected-law-gap-cutset",
+            "worker_id": "W1",
+            "run_id": "W1-IG26F-plan-20261119T1102Z-v6n3q8",
+            "packet_paths": [
+              "lab/factory/decisions/plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119/W1-IG26F-plan-20261119T1102Z-v6n3q8/PACKET-IG26-F-U1.md"
+            ],
+            "planner_identity_verified": true
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "2db4e31c62881ad6ff755ebde986d3464fa13ea1",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "426db0e47c0ca4731a9f5b67ca2302d63280de56",
+            "path": "lab/factory/commands/2026-11-19/W1-enqueue-finalize-IG26F-U1-20261119T1117Z-j8v2k5.json",
+            "blob_sha": "378d37ddda457450b8e26587650b1ae7949ffa3b",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "426db0e47c0ca4731a9f5b67ca2302d63280de56",
+          "path": "lab/factory/commands/2026-11-19/W1-enqueue-finalize-IG26F-U1-20261119T1117Z-j8v2k5.json",
+          "blob_sha": "378d37ddda457450b8e26587650b1ae7949ffa3b",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 74,
+        "recorded_at": "2026-11-19T11:11:05.873170Z",
+        "payload_hash": "294e58acba34a5b5087f773fc4d62914e726eac4ddcd776bb67921ec0742536d",
+        "previous_hash": "e01667f61851ecc619a4726aad59b76616c206d4535da55d808565008ff8309b",
+        "hash": "38a68388066a351356dd51834147f485a295622fecfe8c6670a6b43a8929378c"
       }
     ],
     "receipts": {
@@ -7461,6 +7628,36 @@
             "heartbeat_at": "2026-11-19T11:02:47.497039Z",
             "lease_expires_at": "2026-11-19T12:32:47.497039Z"
           }
+        }
+      },
+      "W1-enqueue-finalize-IG26F-U1-20261119T1117Z-j8v2k5": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-enqueue-finalize-IG26F-U1-20261119T1117Z-j8v2k5",
+        "fingerprint": "d2242c6038229ba56a8db0de290f7d4493f7509c105d3404054edfd4b50c3c9e",
+        "status": "accepted",
+        "type": "enqueue",
+        "worker_id": "W1",
+        "revision": 74,
+        "recorded_at": "2026-11-19T11:11:05.873170Z",
+        "response": {
+          "status": "completed",
+          "task_id": "plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119",
+          "artifact": {
+            "branch": "research/project-coordination",
+            "commit": "67c459b73bc89e634a8e93f20e85a2887753f369",
+            "report_path": "lab/factory/decisions/plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119/W1-IG26F-plan-20261119T1102Z-v6n3q8/REPORT.md",
+            "result_path": "lab/factory/decisions/plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119/W1-IG26F-plan-20261119T1102Z-v6n3q8/RESULT.json",
+            "evidence_class": "source-inspected pinned primary Lean declarations and independent YM assessment/map; frozen bounded source-audit planning, no compilation or executed scientific research",
+            "scientific_verdict": "one narrowly selected phase- and observable-specific IR missing-premise audit frozen; established spectrum-versus-gap nonimplication and considerable prior-art overlap; novelty unproved",
+            "narrative_verdict": "faithful to the approved IG26-F and IP-12 missing-premise audit; all prior finite/analogy work kept separate from Yang-Mills claims",
+            "no_continuation": false,
+            "review_status": "not-applicable"
+          },
+          "recovered": false,
+          "credited_worker": "W1",
+          "enqueued_task_ids": [
+            "IG26-F-U1"
+          ]
         }
       }
     },

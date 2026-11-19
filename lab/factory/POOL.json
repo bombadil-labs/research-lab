@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 61,
-  "updated_at": "2026-11-19T03:14:00.223251Z",
-  "last_writer": "gateway:W1",
+  "revision": 62,
+  "updated_at": "2026-11-19T03:30:19.183928Z",
+  "last_writer": "gateway:W2",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -13,7 +13,7 @@
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
-      "current_task": null
+      "current_task": "IG26-D-U1"
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
@@ -1607,10 +1607,18 @@
       "task": "Execute EXACTLY ONE frozen four-state finite-kernel contextual-adequacy/cost contrast specified by research/project-coordination@e4706a49b54b9fd8bcb55b76f3eabc41222487a3:lab/factory/decisions/plan:contextual-continuation-deficiency:frontdesk:approve-ig26-d-20261119/W1-IG26D-plan-20261119T0304Z-5h8c2/PACKET-IG26-D-U1.md. Use fixed T, o, prior, two context horizons, S2/S3/S4; exact rational Brier proper Bayes-risk gaps and point-decision TV risk, cardinality/entropy and collision witnesses, direct and matrix reproduction, source audit of Blackwell/Le Cam/bisimulation novelty. Preserve A/B as separately typed reviewed historical controls, not an equivalence. No new physical, holographic, or Yang\u2013Mills claims.",
       "success": "Exact reproducible finite counterexample OR negative to initial-prior one-step adequacy => two-step adequacy, quantifier-aware comparison of 2/3/4 label costs and proper-loss vs optimal point-TV, precise source-distinct novelty assessment (expected likely no novelty), different-worker exact-commit review.",
       "stop": "After ONE source-defined finite contrast if only textbook nonlumpability, Blackwell deficiency or Bian\u2013Abate bisimulation rewording; no posthoc retuning, added ring/summaries or theorem program, no broad spatial-temporal or physical equivalence. Full state/all contexts required or no source-distinct falsifier means stop.",
-      "status": "ready",
-      "attempt": 0,
-      "generation": 0,
-      "owner": null,
+      "status": "running",
+      "attempt": 1,
+      "generation": 1,
+      "owner": {
+        "worker_id": "W2",
+        "run_id": "W2-IG26D-U1-20261119T032956Z-5fdab41a",
+        "token": "37fff25961d8549a1ced23e392e8e22d94697d1c",
+        "generation": 1,
+        "claimed_at": "2026-11-19T03:30:19.183928Z",
+        "heartbeat_at": "2026-11-19T03:30:19.183928Z",
+        "lease_expires_at": "2026-11-19T05:00:19.183928Z"
+      },
       "authored_by": [],
       "approval_required": false,
       "created_at": "2026-11-19T03:14:00.223251Z",
@@ -1626,6 +1634,23 @@
       },
       "parent_result_commits": [
         "e4706a49b54b9fd8bcb55b76f3eabc41222487a3"
+      ],
+      "attempts_v4": [
+        {
+          "id": "W2-claim-IG26D-U1-20261119T032956Z-5fdab41a",
+          "worker_id": "W2",
+          "run_id": "W2-IG26D-U1-20261119T032956Z-5fdab41a",
+          "token": "37fff25961d8549a1ced23e392e8e22d94697d1c",
+          "generation": 1,
+          "state": "running",
+          "started_at": "2026-11-19T03:30:19.183928Z",
+          "progress_at": "2026-11-19T03:30:19.183928Z",
+          "heartbeat_at": "2026-11-19T03:30:19.183928Z",
+          "checkpoints": [],
+          "adopted_checkpoints": [],
+          "speculative": false,
+          "replaced_attempt_ids": []
+        }
       ]
     }
   ],
@@ -5003,6 +5028,53 @@
         "payload_hash": "bd657c9fad6d233f1fdb60219820e639a629f26084a48a44ec113f84124eeea1",
         "previous_hash": "905701a82a804ade8ad490d7f9538476c567fd40568ce1dcffd002f713d99385",
         "hash": "63a9431adbfc921445ecde94ee9a625a822844c60a7371ae620657889a139305"
+      },
+      {
+        "id": "W2-claim-IG26D-U1-20261119T032956Z-5fdab41a",
+        "type": "claim",
+        "actor": "W2",
+        "role": "worker",
+        "authority_ref": "1caccffd8efb955e741ca116bdb63a003ad43a46:lab/factory/commands/2026-11-19/W2-claim-IG26D-U1-20261119T032956Z-5fdab41a.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W2-claim-IG26D-U1-20261119T032956Z-5fdab41a",
+          "type": "claim",
+          "expected_revision": 61,
+          "task_id": "IG26-D-U1",
+          "run_id": "W2-IG26D-U1-20261119T032956Z-5fdab41a",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-19T03:30:19.183928Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "37fff25961d8549a1ced23e392e8e22d94697d1c",
+          "command_ref": {
+            "branch": "research/commands-w2",
+            "commit": "1caccffd8efb955e741ca116bdb63a003ad43a46",
+            "path": "lab/factory/commands/2026-11-19/W2-claim-IG26D-U1-20261119T032956Z-5fdab41a.json",
+            "blob_sha": "c0d13195c3e736b3ac91d2e105c46f133e23d4d7",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w2",
+          "commit": "1caccffd8efb955e741ca116bdb63a003ad43a46",
+          "path": "lab/factory/commands/2026-11-19/W2-claim-IG26D-U1-20261119T032956Z-5fdab41a.json",
+          "blob_sha": "c0d13195c3e736b3ac91d2e105c46f133e23d4d7",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 62,
+        "recorded_at": "2026-11-19T03:30:19.183928Z",
+        "payload_hash": "83d2031a70fd2c4455cfd8c39589b74cb3a8316635510d14476e59340eb89b7d",
+        "previous_hash": "63a9431adbfc921445ecde94ee9a625a822844c60a7371ae620657889a139305",
+        "hash": "796040b5ab1241a237895fccbfe5613dbf614932967e52cb1ddef9dc00d1d34b"
       }
     ],
     "receipts": {
@@ -6078,6 +6150,29 @@
           "enqueued_task_ids": [
             "IG26-D-U1"
           ]
+        }
+      },
+      "W2-claim-IG26D-U1-20261119T032956Z-5fdab41a": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W2-claim-IG26D-U1-20261119T032956Z-5fdab41a",
+        "fingerprint": "191df2d04d24db0c8fd1e4ae1913a869bc800470e0a34e37481c0d98d87618cc",
+        "status": "accepted",
+        "type": "claim",
+        "worker_id": "W2",
+        "revision": 62,
+        "recorded_at": "2026-11-19T03:30:19.183928Z",
+        "response": {
+          "task_id": "IG26-D-U1",
+          "attempt_id": "W2-claim-IG26D-U1-20261119T032956Z-5fdab41a",
+          "owner": {
+            "worker_id": "W2",
+            "run_id": "W2-IG26D-U1-20261119T032956Z-5fdab41a",
+            "token": "37fff25961d8549a1ced23e392e8e22d94697d1c",
+            "generation": 1,
+            "claimed_at": "2026-11-19T03:30:19.183928Z",
+            "heartbeat_at": "2026-11-19T03:30:19.183928Z",
+            "lease_expires_at": "2026-11-19T05:00:19.183928Z"
+          }
         }
       }
     },

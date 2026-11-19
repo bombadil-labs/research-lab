@@ -1,15 +1,15 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 59,
-  "updated_at": "2026-11-19T03:03:08.074402Z",
-  "last_writer": "gateway:FRONT_DESK",
+  "revision": 60,
+  "updated_at": "2026-11-19T03:05:20.544678Z",
+  "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": null
+      "current_task": "plan:contextual-continuation-deficiency:frontdesk:approve-ig26-d-20261119"
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -1540,16 +1540,24 @@
       "id": "plan:contextual-continuation-deficiency:frontdesk:approve-ig26-d-20261119",
       "kind": "plan",
       "question_id": "contextual-continuation-deficiency",
-      "status": "ready",
+      "status": "running",
       "priority": 30,
       "depends_on": [],
       "dedupe_key": "approved:4262934461c2e1da828c2deedd71d8e34d442eec:IG26-D",
       "resource_keys": [
         "publication"
       ],
-      "owner": null,
-      "attempt": 0,
-      "generation": 0,
+      "owner": {
+        "worker_id": "W1",
+        "run_id": "W1-IG26D-plan-20261119T0304Z-5h8c2",
+        "token": "0c324088a50db02685607f70b32329566bc718d0",
+        "generation": 1,
+        "claimed_at": "2026-11-19T03:05:20.544678Z",
+        "heartbeat_at": "2026-11-19T03:05:20.544678Z",
+        "lease_expires_at": "2026-11-19T04:35:20.544678Z"
+      },
+      "attempt": 1,
+      "generation": 1,
       "authored_by": [],
       "task": "Is there a useful, non-tautological quantitative notion of a description remaining adequate when its family of permissible continuations grows or composes, without conflating spatial joins and temporal futures?",
       "success": "Source-audit Blackwell deficiency and finite-horizon approximate bisimulation first; then freeze a tiny finite-kernel context grammar, a cardinality budget, and an explicitly proper prediction/response loss. Express A's two S3 joins and B's two ECA54 horizons as SEPARATE typed instances, not one identified process. Enumerate whether errors of locally adequate summaries admit any informative bound for composite contexts, and generate an exact counterexample if not. Report compression costs and distinguish infimum over decoders from a fixed histogram score.",
@@ -4781,6 +4789,53 @@
         "payload_hash": "3dae80f4f88e1f6f704780125cb6d223cd75b11e2a670ef20573d1ba02d9a813",
         "previous_hash": "6f5e13765be0ebc5f2907718e4b30759995c8be984ca8c98d0872fe2b747b2fa",
         "hash": "130a5f3d2876e5aa0cba3e379fb170c9384e305114a787ae247a05a4b1eef5ae"
+      },
+      {
+        "id": "W1-claim-IG26D-plan-20261119T0304Z-5h8c2",
+        "type": "claim",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "b36e20f246f78211fe2c6d675b593a0a03e848af:lab/factory/commands/2026-11-19/W1-claim-IG26D-plan-20261119T0304Z-5h8c2.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-claim-IG26D-plan-20261119T0304Z-5h8c2",
+          "type": "claim",
+          "expected_revision": 59,
+          "task_id": "plan:contextual-continuation-deficiency:frontdesk:approve-ig26-d-20261119",
+          "run_id": "W1-IG26D-plan-20261119T0304Z-5h8c2",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-19T03:05:20.544678Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "0c324088a50db02685607f70b32329566bc718d0",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "b36e20f246f78211fe2c6d675b593a0a03e848af",
+            "path": "lab/factory/commands/2026-11-19/W1-claim-IG26D-plan-20261119T0304Z-5h8c2.json",
+            "blob_sha": "8b0ea223ec3de1ac786452554ee3515ccf8d5bd3",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "b36e20f246f78211fe2c6d675b593a0a03e848af",
+          "path": "lab/factory/commands/2026-11-19/W1-claim-IG26D-plan-20261119T0304Z-5h8c2.json",
+          "blob_sha": "8b0ea223ec3de1ac786452554ee3515ccf8d5bd3",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 60,
+        "recorded_at": "2026-11-19T03:05:20.544678Z",
+        "payload_hash": "80d6b0e73808afcb8b1df297d50de7321ae89a9349f363aa4e2ffce6013bd0fe",
+        "previous_hash": "130a5f3d2876e5aa0cba3e379fb170c9384e305114a787ae247a05a4b1eef5ae",
+        "hash": "905701a82a804ade8ad490d7f9538476c567fd40568ce1dcffd002f713d99385"
       }
     ],
     "receipts": {
@@ -5805,6 +5860,28 @@
         "revision": 59,
         "recorded_at": "2026-11-19T03:03:08.074402Z",
         "response": {}
+      },
+      "W1-claim-IG26D-plan-20261119T0304Z-5h8c2": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-claim-IG26D-plan-20261119T0304Z-5h8c2",
+        "fingerprint": "dc35d263d28c1cc8a889229ab0029eeedab08ead6368458b074a141eb3d5b822",
+        "status": "accepted",
+        "type": "claim",
+        "worker_id": "W1",
+        "revision": 60,
+        "recorded_at": "2026-11-19T03:05:20.544678Z",
+        "response": {
+          "task_id": "plan:contextual-continuation-deficiency:frontdesk:approve-ig26-d-20261119",
+          "owner": {
+            "worker_id": "W1",
+            "run_id": "W1-IG26D-plan-20261119T0304Z-5h8c2",
+            "token": "0c324088a50db02685607f70b32329566bc718d0",
+            "generation": 1,
+            "claimed_at": "2026-11-19T03:05:20.544678Z",
+            "heartbeat_at": "2026-11-19T03:05:20.544678Z",
+            "lease_expires_at": "2026-11-19T04:35:20.544678Z"
+          }
+        }
       }
     },
     "outbox": [

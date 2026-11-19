@@ -1,9 +1,9 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 58,
-  "updated_at": "2026-11-17T17:06:57.048273Z",
-  "last_writer": "gateway:W1",
-  "status": "awaiting_approval",
+  "revision": 59,
+  "updated_at": "2026-11-19T03:03:08.074402Z",
+  "last_writer": "gateway:FRONT_DESK",
+  "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
   "workers": {
@@ -109,6 +109,13 @@
           "at": "2026-11-17T16:51:50.273019Z"
         }
       ]
+    },
+    {
+      "id": "contextual-continuation-deficiency",
+      "status": "ready",
+      "domain": "finite stochastic processes, contextual equivalence, statistical experiments",
+      "round": 1,
+      "research_units_consumed": 0
     }
   ],
   "tasks": [
@@ -1528,6 +1535,27 @@
         "result_path": "lab/factory/proposals/exhaustion-20261117-r56/W1-ideate-post-IG26B-r56-20261117T1705Z-c7m4p2-run/PROPOSALS.json"
       },
       "completed_at": "2026-11-17T17:06:57.048273Z"
+    },
+    {
+      "id": "plan:contextual-continuation-deficiency:frontdesk:approve-ig26-d-20261119",
+      "kind": "plan",
+      "question_id": "contextual-continuation-deficiency",
+      "status": "ready",
+      "priority": 30,
+      "depends_on": [],
+      "dedupe_key": "approved:4262934461c2e1da828c2deedd71d8e34d442eec:IG26-D",
+      "resource_keys": [
+        "publication"
+      ],
+      "owner": null,
+      "attempt": 0,
+      "generation": 0,
+      "authored_by": [],
+      "task": "Is there a useful, non-tautological quantitative notion of a description remaining adequate when its family of permissible continuations grows or composes, without conflating spatial joins and temporal futures?",
+      "success": "Source-audit Blackwell deficiency and finite-horizon approximate bisimulation first; then freeze a tiny finite-kernel context grammar, a cardinality budget, and an explicitly proper prediction/response loss. Express A's two S3 joins and B's two ECA54 horizons as SEPARATE typed instances, not one identified process. Enumerate whether errors of locally adequate summaries admit any informative bound for composite contexts, and generate an exact counterexample if not. Report compression costs and distinguish infimum over decoders from a fixed histogram score.",
+      "stop": "Stop after source audit and one bounded exact finite contrast if context expansion simply recovers standard Blackwell/bisimulation order, if a useful bound requires full microstate or all future contexts by definition, or if no source-distinct falsifier can be frozen.",
+      "origin": "user-approved-proposal",
+      "proposal_commit": "4262934461c2e1da828c2deedd71d8e34d442eec"
     }
   ],
   "processed_intake_ids": [
@@ -1587,7 +1615,7 @@
   "scientific_status": "No new source Lean proof, selected-law physical exponential rate, or mass-gap result.",
   "_engine": {
     "schema": "research-admission-v3",
-    "mode": "awaiting_approval",
+    "mode": "running",
     "paused_from": null,
     "anchor": {
       "branch": "research/project-coordination",
@@ -4699,6 +4727,60 @@
         "payload_hash": "0820dc07e328b5e29752268a51fbdf9963827606cd1f219dee200ab09fe3e407",
         "previous_hash": "3e4b67cc28c757d01750fb3698e96cb7a515829da60519b2187d9dd085f54275",
         "hash": "6f5e13765be0ebc5f2907718e4b30759995c8be984ca8c98d0872fe2b747b2fa"
+      },
+      {
+        "id": "frontdesk:approve-ig26-d-20261119",
+        "type": "approve",
+        "actor": "FRONT_DESK",
+        "role": "front_desk",
+        "authority_ref": "af73c4e6aa78c16007e9febd25352e76896a5fb8:lab/factory/authorizations/approve-ig26-d-20261119.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "frontdesk:approve-ig26-d-20261119",
+          "type": "approve",
+          "expected_revision": 58,
+          "data": {
+            "proposal_commit": "4262934461c2e1da828c2deedd71d8e34d442eec",
+            "option_ids": [
+              "IG26-D"
+            ]
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-19T03:03:08.074402Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": {
+            "decision_ref": "Owner's ChatGPT Dot option picker response on 2026-11-19 (UTC), selection 0 for IG26-D.",
+            "proposal_commit": "4262934461c2e1da828c2deedd71d8e34d442eec",
+            "option_ids": [
+              "IG26-D"
+            ]
+          },
+          "lease_token": "",
+          "command_ref": {
+            "branch": "main",
+            "commit": "af73c4e6aa78c16007e9febd25352e76896a5fb8",
+            "path": "lab/factory/authorizations/approve-ig26-d-20261119.json",
+            "blob_sha": "3eb2cc26cb73c206dc912b461047723d5df7ab84"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "main",
+          "commit": "af73c4e6aa78c16007e9febd25352e76896a5fb8",
+          "path": "lab/factory/authorizations/approve-ig26-d-20261119.json",
+          "blob_sha": "3eb2cc26cb73c206dc912b461047723d5df7ab84"
+        },
+        "from": "awaiting_approval",
+        "to": "running",
+        "revision": 59,
+        "recorded_at": "2026-11-19T03:03:08.074402Z",
+        "payload_hash": "3dae80f4f88e1f6f704780125cb6d223cd75b11e2a670ef20573d1ba02d9a813",
+        "previous_hash": "6f5e13765be0ebc5f2907718e4b30759995c8be984ca8c98d0872fe2b747b2fa",
+        "hash": "130a5f3d2876e5aa0cba3e379fb170c9384e305114a787ae247a05a4b1eef5ae"
       }
     ],
     "receipts": {
@@ -5712,6 +5794,17 @@
         "revision": 58,
         "recorded_at": "2026-11-17T17:06:57.048273Z",
         "response": {}
+      },
+      "frontdesk:approve-ig26-d-20261119": {
+        "schema": "lab-command-receipt-v1",
+        "id": "frontdesk:approve-ig26-d-20261119",
+        "fingerprint": "fd6b428a89e451795d1b2f6c39127c1f3bce0192af2813ef4cb4942e38bc17a0",
+        "status": "accepted",
+        "type": "approve",
+        "worker_id": "FRONT_DESK",
+        "revision": 59,
+        "recorded_at": "2026-11-19T03:03:08.074402Z",
+        "response": {}
       }
     },
     "outbox": [
@@ -5931,6 +6024,28 @@
           ]
         },
         "status": "pending"
+      },
+      {
+        "id": "frontdesk:approve-ig26-d-20261119:0",
+        "kind": "ActivateApprovedOptions",
+        "payload": {
+          "decision": {
+            "decision_ref": "Owner's ChatGPT Dot option picker response on 2026-11-19 (UTC), selection 0 for IG26-D.",
+            "proposal_commit": "4262934461c2e1da828c2deedd71d8e34d442eec",
+            "option_ids": [
+              "IG26-D"
+            ]
+          }
+        },
+        "status": "pending"
+      },
+      {
+        "id": "frontdesk:approve-ig26-d-20261119:1",
+        "kind": "ResumeGateSuspendedWorkers",
+        "payload": {
+          "worker_ids": []
+        },
+        "status": "pending"
       }
     ],
     "health": "unknown",
@@ -5957,6 +6072,16 @@
         "kind": "conditional-followon",
         "after_question_id": "gluing-adequacy",
         "terminal_synthesis_commit": "f4616ade162d8140ca76a9ee64c27cd93d7079f9"
+      },
+      {
+        "decision_ref": "Owner's ChatGPT Dot option picker response on 2026-11-19 (UTC), selection 0 for IG26-D.",
+        "proposal_commit": "4262934461c2e1da828c2deedd71d8e34d442eec",
+        "option_ids": [
+          "IG26-D"
+        ],
+        "question_ids": [
+          "contextual-continuation-deficiency"
+        ]
       }
     ],
     "contexts": {
@@ -6146,14 +6271,16 @@
     ]
   },
   "approval_gate": {
-    "status": "awaiting_approval",
+    "status": "approved",
     "proposal_commit": "4262934461c2e1da828c2deedd71d8e34d442eec",
     "proposed_ids": [
       "IG26-D",
       "IG26-C",
       "IG26-E"
     ],
-    "approved_ids": [],
+    "approved_ids": [
+      "IG26-D"
+    ],
     "requested_at": "2026-11-17T17:06:57.048273Z",
     "notification": {
       "status": "pending"

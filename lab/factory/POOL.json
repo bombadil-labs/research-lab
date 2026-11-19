@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 68,
-  "updated_at": "2026-11-19T06:10:15.142476Z",
+  "revision": 69,
+  "updated_at": "2026-11-19T07:11:14.329474Z",
   "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
@@ -9,7 +9,7 @@
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": "IG26-D-U1-R-02cdfb85-S"
+      "current_task": null
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -112,11 +112,23 @@
     },
     {
       "id": "contextual-continuation-deficiency",
-      "status": "review_pending",
+      "status": "stopped",
       "domain": "finite stochastic processes, contextual equivalence, statistical experiments",
       "round": 1,
       "research_units_consumed": 1,
-      "consecutive_no_leverage": 1
+      "consecutive_no_leverage": 1,
+      "decisions": [
+        {
+          "action": "stop",
+          "artifact": {
+            "branch": "research/project-coordination",
+            "commit": "03ea66c9d75b6e77fb009657c5e57aedf6431407",
+            "report_path": "lab/factory/decisions/IG26-D-U1-R-02cdfb85-S/W1-IG26D-U1S-20261119T0611Z-r6m2c9/REPORT.md",
+            "result_path": "lab/factory/decisions/IG26-D-U1-R-02cdfb85-S/W1-IG26D-U1S-20261119T0611Z-r6m2c9/RESULT.json"
+          },
+          "at": "2026-11-19T07:11:14.329474Z"
+        }
+      ]
     }
   ],
   "tasks": [
@@ -1831,7 +1843,7 @@
       "id": "IG26-D-U1-R-02cdfb85-S",
       "kind": "synthesis",
       "question_id": "contextual-continuation-deficiency",
-      "status": "running",
+      "status": "completed",
       "priority": 30,
       "depends_on": [
         "IG26-D-U1-R-02cdfb85"
@@ -1842,17 +1854,36 @@
       ],
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W1",
-        "run_id": "W1-IG26D-U1S-20261119T0611Z-r6m2c9",
-        "token": "8f8c91b62e203d6dbe514ffefb1dc3989551c829",
-        "generation": 1,
-        "claimed_at": "2026-11-19T06:10:15.142476Z",
-        "heartbeat_at": "2026-11-19T06:10:15.142476Z",
-        "lease_expires_at": "2026-11-19T07:40:15.142476Z"
+      "owner": null,
+      "authored_by": [
+        "W1"
+      ],
+      "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "attempt_history": [
+        {
+          "worker_id": "W1",
+          "run_id": "W1-IG26D-U1S-20261119T0611Z-r6m2c9",
+          "token": "8f8c91b62e203d6dbe514ffefb1dc3989551c829",
+          "generation": 1,
+          "claimed_at": "2026-11-19T06:10:15.142476Z",
+          "heartbeat_at": "2026-11-19T06:10:15.142476Z",
+          "lease_expires_at": "2026-11-19T07:40:15.142476Z",
+          "disposition": "handoff-finalized",
+          "finalized_at": "2026-11-19T07:11:14.329474Z"
+        }
+      ],
+      "result": {
+        "branch": "research/project-coordination",
+        "commit": "03ea66c9d75b6e77fb009657c5e57aedf6431407",
+        "report_path": "lab/factory/decisions/IG26-D-U1-R-02cdfb85-S/W1-IG26D-U1S-20261119T0611Z-r6m2c9/REPORT.md",
+        "result_path": "lab/factory/decisions/IG26-D-U1-R-02cdfb85-S/W1-IG26D-U1S-20261119T0611Z-r6m2c9/RESULT.json",
+        "evidence_class": "source-pinned synthesis of one exhaustive rational four-state finite test and independently executed exact-commit review; no new computation or formal proof",
+        "scientific_verdict": "stop IG26-D after correct-with-scope negative composition witness and no source-distinct novelty or further within-scope leverage",
+        "narrative_verdict": "faithful to approved IG26-D typed-context question; A/B kept separate; holographic rhyme not promoted",
+        "no_continuation": true,
+        "review_status": "not-applicable"
       },
-      "authored_by": [],
-      "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop."
+      "completed_at": "2026-11-19T07:11:14.329474Z"
     }
   ],
   "processed_intake_ids": [
@@ -5678,6 +5709,83 @@
         "payload_hash": "1e566c78d2fb5eefe4ed0b0917b288a9b708edf0cce88efacbef1d8855740739",
         "previous_hash": "1efa66916cc94da85f0144ce6997fa2702490d5153d240ee7f9ef3bea7edf9ac",
         "hash": "43ac3c25bfb9ea00a02933ca0214dd00feae3581e247d73a59a1fe06b78d83c4"
+      },
+      {
+        "id": "W1-decision-finalize-IG26D-U1S-r68-20261119T0711Z-p8c5v2",
+        "type": "decision",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "9d9cdd197fc2eabfebd11dfe7769b9710f39fb53:lab/factory/commands/2026-11-19/W1-decision-finalize-IG26D-U1S-r68-20261119T0711Z-p8c5v2.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-decision-finalize-IG26D-U1S-r68-20261119T0711Z-p8c5v2",
+          "type": "decision",
+          "expected_revision": 68,
+          "task_id": "IG26-D-U1-R-02cdfb85-S",
+          "run_id": "W1-IG26D-U1S-20261119T0611Z-r6m2c9",
+          "lease_token": "8f8c91b62e203d6dbe514ffefb1dc3989551c829",
+          "generation": 1,
+          "data": {
+            "action": "stop",
+            "finalize": true,
+            "artifact": {
+              "branch": "research/project-coordination",
+              "commit": "03ea66c9d75b6e77fb009657c5e57aedf6431407",
+              "report_path": "lab/factory/decisions/IG26-D-U1-R-02cdfb85-S/W1-IG26D-U1S-20261119T0611Z-r6m2c9/REPORT.md",
+              "result_path": "lab/factory/decisions/IG26-D-U1-R-02cdfb85-S/W1-IG26D-U1S-20261119T0611Z-r6m2c9/RESULT.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-19T07:11:14.329474Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/project-coordination",
+              "commit": "03ea66c9d75b6e77fb009657c5e57aedf6431407",
+              "report_path": "lab/factory/decisions/IG26-D-U1-R-02cdfb85-S/W1-IG26D-U1S-20261119T0611Z-r6m2c9/REPORT.md",
+              "result_path": "lab/factory/decisions/IG26-D-U1-R-02cdfb85-S/W1-IG26D-U1S-20261119T0611Z-r6m2c9/RESULT.json"
+            },
+            "attempt_id": null,
+            "task_id": "IG26-D-U1-R-02cdfb85-S",
+            "evidence_class": "source-pinned synthesis of one exhaustive rational four-state finite test and independently executed exact-commit review; no new computation or formal proof",
+            "scientific_verdict": "stop IG26-D after correct-with-scope negative composition witness and no source-distinct novelty or further within-scope leverage",
+            "narrative_verdict": "faithful to approved IG26-D typed-context question; A/B kept separate; holographic rhyme not promoted",
+            "target_commit": null,
+            "no_continuation": true,
+            "question_id": "contextual-continuation-deficiency",
+            "worker_id": "W1",
+            "run_id": "W1-IG26D-U1S-20261119T0611Z-r6m2c9",
+            "packet_paths": [],
+            "planner_identity_verified": true
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "67b5bbdf13f74f75bb355f17ca53c5f98253f86a",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "9d9cdd197fc2eabfebd11dfe7769b9710f39fb53",
+            "path": "lab/factory/commands/2026-11-19/W1-decision-finalize-IG26D-U1S-r68-20261119T0711Z-p8c5v2.json",
+            "blob_sha": "be987df3d334cb596dd0897355e612000ba08733",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "9d9cdd197fc2eabfebd11dfe7769b9710f39fb53",
+          "path": "lab/factory/commands/2026-11-19/W1-decision-finalize-IG26D-U1S-r68-20261119T0711Z-p8c5v2.json",
+          "blob_sha": "be987df3d334cb596dd0897355e612000ba08733",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 69,
+        "recorded_at": "2026-11-19T07:11:14.329474Z",
+        "payload_hash": "2b2c60c55b5fc5a2d7e7297a2d9052ac8c5e49b05399692bf282bbfa0184bf69",
+        "previous_hash": "43ac3c25bfb9ea00a02933ca0214dd00feae3581e247d73a59a1fe06b78d83c4",
+        "hash": "7fb43cc73673e82556b91d24812f41e3ecc9e783b1df67890a44a296d2ec3e67"
       }
     ],
     "receipts": {
@@ -6909,6 +7017,33 @@
             "heartbeat_at": "2026-11-19T06:10:15.142476Z",
             "lease_expires_at": "2026-11-19T07:40:15.142476Z"
           }
+        }
+      },
+      "W1-decision-finalize-IG26D-U1S-r68-20261119T0711Z-p8c5v2": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-decision-finalize-IG26D-U1S-r68-20261119T0711Z-p8c5v2",
+        "fingerprint": "069b207cd2959f44819e258b02cca92fea0142a93e2e5f83c8f4a94774879664",
+        "status": "accepted",
+        "type": "decision",
+        "worker_id": "W1",
+        "revision": 69,
+        "recorded_at": "2026-11-19T07:11:14.329474Z",
+        "response": {
+          "status": "completed",
+          "task_id": "IG26-D-U1-R-02cdfb85-S",
+          "artifact": {
+            "branch": "research/project-coordination",
+            "commit": "03ea66c9d75b6e77fb009657c5e57aedf6431407",
+            "report_path": "lab/factory/decisions/IG26-D-U1-R-02cdfb85-S/W1-IG26D-U1S-20261119T0611Z-r6m2c9/REPORT.md",
+            "result_path": "lab/factory/decisions/IG26-D-U1-R-02cdfb85-S/W1-IG26D-U1S-20261119T0611Z-r6m2c9/RESULT.json",
+            "evidence_class": "source-pinned synthesis of one exhaustive rational four-state finite test and independently executed exact-commit review; no new computation or formal proof",
+            "scientific_verdict": "stop IG26-D after correct-with-scope negative composition witness and no source-distinct novelty or further within-scope leverage",
+            "narrative_verdict": "faithful to approved IG26-D typed-context question; A/B kept separate; holographic rhyme not promoted",
+            "no_continuation": true,
+            "review_status": "not-applicable"
+          },
+          "recovered": false,
+          "credited_worker": "W1"
         }
       }
     },

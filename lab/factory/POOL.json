@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 66,
-  "updated_at": "2026-11-19T05:52:24.059025Z",
+  "revision": 67,
+  "updated_at": "2026-11-19T05:55:14.041797Z",
   "last_writer": "gateway:W3",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
@@ -17,7 +17,7 @@
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
-      "current_task": "IG26-D-U1-R-02cdfb85"
+      "current_task": null
     },
     "HEALTH": {
       "automation_id": "Automation_6671aff3269081919b1815c32a757238",
@@ -115,7 +115,8 @@
       "status": "review_pending",
       "domain": "finite stochastic processes, contextual equivalence, statistical experiments",
       "round": 1,
-      "research_units_consumed": 1
+      "research_units_consumed": 1,
+      "consecutive_no_leverage": 1
     }
   ],
   "tasks": [
@@ -1708,7 +1709,7 @@
         "evidence_class": "exact-finite-test; exhaustive rational four-state census with independent direct/matrix execution and scoped primary source audit",
         "scientific_verdict": "source-bounded exact negative: prior-local one-step Brier adequacy does not imply two-step joint adequacy; no novelty beyond nonlumpability established",
         "no_continuation": false,
-        "review_status": "pending",
+        "review_status": "correct-with-scope",
         "contributors": [
           "W2"
         ]
@@ -1719,7 +1720,7 @@
       "id": "IG26-D-U1-R-02cdfb85",
       "kind": "review",
       "question_id": "contextual-continuation-deficiency",
-      "status": "running",
+      "status": "completed",
       "priority": 20,
       "depends_on": [
         "IG26-D-U1"
@@ -1735,16 +1736,10 @@
       ],
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W3",
-        "run_id": "W3-IG26D-U1R-20261119T0448Z-r8n3k",
-        "token": "cc63564ebe98cae56d8789e934c8b18b3401d717",
-        "generation": 1,
-        "claimed_at": "2026-11-19T04:49:34.671318Z",
-        "heartbeat_at": "2026-11-19T04:49:34.671318Z",
-        "lease_expires_at": "2026-11-19T06:19:34.671318Z"
-      },
-      "authored_by": [],
+      "owner": null,
+      "authored_by": [
+        "W3"
+      ],
       "attempts_v4": [
         {
           "id": "W3-claim-IG26D-U1R-r64-20261119T0448Z-r8n3k",
@@ -1752,7 +1747,7 @@
           "run_id": "W3-IG26D-U1R-20261119T0448Z-r8n3k",
           "token": "cc63564ebe98cae56d8789e934c8b18b3401d717",
           "generation": 1,
-          "state": "running",
+          "state": "completed",
           "started_at": "2026-11-19T04:49:34.671318Z",
           "progress_at": "2026-11-19T05:52:24.059025Z",
           "heartbeat_at": "2026-11-19T05:52:24.059025Z",
@@ -1789,9 +1784,67 @@
           ],
           "adopted_checkpoints": [],
           "speculative": false,
-          "replaced_attempt_ids": []
+          "replaced_attempt_ids": [],
+          "completed_at": "2026-11-19T05:55:14.041797Z",
+          "result": {
+            "branch": "research/new-project-review",
+            "commit": "5df8c5d5f814b7384c6e84f35e328b1a55f01b87",
+            "report_path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/REVIEW.md",
+            "result_path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/RESULT.json",
+            "task_id": "IG26-D-U1-R-02cdfb85",
+            "attempt_id": "W3-claim-IG26D-U1R-r64-20261119T0448Z-r8n3k",
+            "host_verified": true
+          }
         }
-      ]
+      ],
+      "winning_attempt_id": "W3-claim-IG26D-U1R-r64-20261119T0448Z-r8n3k",
+      "attempt_history": [
+        {
+          "worker_id": "W3",
+          "run_id": "W3-IG26D-U1R-20261119T0448Z-r8n3k",
+          "token": "cc63564ebe98cae56d8789e934c8b18b3401d717",
+          "generation": 1,
+          "claimed_at": "2026-11-19T04:49:34.671318Z",
+          "heartbeat_at": "2026-11-19T05:52:24.059025Z",
+          "lease_expires_at": "2026-11-19T05:55:14.041797Z"
+        }
+      ],
+      "result": {
+        "branch": "research/new-project-review",
+        "commit": "5df8c5d5f814b7384c6e84f35e328b1a55f01b87",
+        "report_path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/REVIEW.md",
+        "result_path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/RESULT.json",
+        "evidence_class": "independently executed exact-fraction four-state pair-collision formula reproducing initial/uniform Brier and optimal point-TV risks, collision witnesses and global/occupied label costs; scoped primary prior-art audit",
+        "scientific_verdict": "correct-with-scope",
+        "no_continuation": false,
+        "review_status": "not-applicable",
+        "contributors": [
+          "W3"
+        ],
+        "target_commit": "02cdfb8547ccb3fadb9a944f5103c5d84c7b38e1",
+        "narrative_verdict": "faithful",
+        "decision_leverage": "none"
+      },
+      "completed_at": "2026-11-19T05:55:14.041797Z"
+    },
+    {
+      "id": "IG26-D-U1-R-02cdfb85-S",
+      "kind": "synthesis",
+      "question_id": "contextual-continuation-deficiency",
+      "status": "ready",
+      "priority": 30,
+      "depends_on": [
+        "IG26-D-U1-R-02cdfb85"
+      ],
+      "dedupe_key": "synthesis:5df8c5d5f814b7384c6e84f35e328b1a55f01b87",
+      "resource_keys": [
+        "publication"
+      ],
+      "attempt": 0,
+      "generation": 0,
+      "owner": null,
+      "authored_by": [],
+      "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop."
     }
   ],
   "processed_intake_ids": [
@@ -5499,6 +5552,77 @@
         "payload_hash": "73f38e9f132ebcfda9a02a2e73a31ef2d11be97cf8318e007ce1326dadf77908",
         "previous_hash": "84f6c68fe1937095af1f0b1b9a5b6edadccab72658ec3a5fac32748d2afd0f3c",
         "hash": "422cc5961c0d43a774430ae8c9d2bcd5a0434564ee2247ef615067502e90b63f"
+      },
+      {
+        "id": "W3-complete-IG26D-U1R-r66-20261119T0601Z-v9k2p4",
+        "type": "complete",
+        "actor": "W3",
+        "role": "worker",
+        "authority_ref": "70ab2bf6a3d0631124c116b7f6cf2c6d7b60f7bb:lab/factory/commands/2026-11-19/W3-complete-IG26D-U1R-r66-20261119T0601Z-v9k2p4.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W3-complete-IG26D-U1R-r66-20261119T0601Z-v9k2p4",
+          "type": "complete",
+          "expected_revision": 66,
+          "task_id": "IG26-D-U1-R-02cdfb85",
+          "attempt_id": "W3-claim-IG26D-U1R-r64-20261119T0448Z-r8n3k",
+          "lease_token": "cc63564ebe98cae56d8789e934c8b18b3401d717",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/new-project-review",
+              "commit": "5df8c5d5f814b7384c6e84f35e328b1a55f01b87",
+              "report_path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/REVIEW.md",
+              "result_path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/RESULT.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-19T05:55:14.041797Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/new-project-review",
+              "commit": "5df8c5d5f814b7384c6e84f35e328b1a55f01b87",
+              "report_path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/REVIEW.md",
+              "result_path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/RESULT.json"
+            },
+            "attempt_id": "W3-claim-IG26D-U1R-r64-20261119T0448Z-r8n3k",
+            "task_id": "IG26-D-U1-R-02cdfb85",
+            "evidence_class": "independently executed exact-fraction four-state pair-collision formula reproducing initial/uniform Brier and optimal point-TV risks, collision witnesses and global/occupied label costs; scoped primary prior-art audit",
+            "scientific_verdict": "correct-with-scope",
+            "narrative_verdict": "faithful",
+            "target_commit": "02cdfb8547ccb3fadb9a944f5103c5d84c7b38e1",
+            "no_continuation": false,
+            "decision_leverage": "none"
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "27bf98800b2d2bb84bf24f504bb8a4e1cee42444",
+          "command_ref": {
+            "branch": "research/commands-w3",
+            "commit": "70ab2bf6a3d0631124c116b7f6cf2c6d7b60f7bb",
+            "path": "lab/factory/commands/2026-11-19/W3-complete-IG26D-U1R-r66-20261119T0601Z-v9k2p4.json",
+            "blob_sha": "66e37e8747396dd7b26f5364f7708593cfe92624",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w3",
+          "commit": "70ab2bf6a3d0631124c116b7f6cf2c6d7b60f7bb",
+          "path": "lab/factory/commands/2026-11-19/W3-complete-IG26D-U1R-r66-20261119T0601Z-v9k2p4.json",
+          "blob_sha": "66e37e8747396dd7b26f5364f7708593cfe92624",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 67,
+        "recorded_at": "2026-11-19T05:55:14.041797Z",
+        "payload_hash": "eda7673b7c6dacd433d24193bd2301c8461d4f615f346d7aa2fdbbb3b0249f16",
+        "previous_hash": "422cc5961c0d43a774430ae8c9d2bcd5a0434564ee2247ef615067502e90b63f",
+        "hash": "1efa66916cc94da85f0144ce6997fa2702490d5153d240ee7f9ef3bea7edf9ac"
       }
     ],
     "receipts": {
@@ -6679,6 +6803,36 @@
           "stage": 1,
           "progress_at": "2026-11-19T05:52:24.059025Z"
         }
+      },
+      "W3-complete-IG26D-U1R-r66-20261119T0601Z-v9k2p4": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W3-complete-IG26D-U1R-r66-20261119T0601Z-v9k2p4",
+        "fingerprint": "9d04d8dd3739c943455daf307f98f8040df2036195a9e3383d0323dbd4533ee2",
+        "status": "accepted",
+        "type": "complete",
+        "worker_id": "W3",
+        "revision": 67,
+        "recorded_at": "2026-11-19T05:55:14.041797Z",
+        "response": {
+          "status": "completed",
+          "artifact": {
+            "branch": "research/new-project-review",
+            "commit": "5df8c5d5f814b7384c6e84f35e328b1a55f01b87",
+            "report_path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/REVIEW.md",
+            "result_path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/RESULT.json",
+            "evidence_class": "independently executed exact-fraction four-state pair-collision formula reproducing initial/uniform Brier and optimal point-TV risks, collision witnesses and global/occupied label costs; scoped primary prior-art audit",
+            "scientific_verdict": "correct-with-scope",
+            "no_continuation": false,
+            "review_status": "not-applicable",
+            "contributors": [
+              "W3"
+            ],
+            "target_commit": "02cdfb8547ccb3fadb9a944f5103c5d84c7b38e1",
+            "narrative_verdict": "faithful",
+            "decision_leverage": "none"
+          },
+          "recovered": false
+        }
       }
     },
     "outbox": [
@@ -6937,6 +7091,34 @@
           "contributors": [
             "W2"
           ]
+        },
+        "status": "pending"
+      },
+      {
+        "id": "W3-complete-IG26D-U1R-r66-20261119T0601Z-v9k2p4:0",
+        "kind": "ProjectReview",
+        "payload": {
+          "artifact": {
+            "branch": "research/new-project-review",
+            "commit": "5df8c5d5f814b7384c6e84f35e328b1a55f01b87",
+            "report_path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/REVIEW.md",
+            "result_path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/RESULT.json"
+          },
+          "target_ref": {
+            "branch": "research/factory-work",
+            "commit": "02cdfb8547ccb3fadb9a944f5103c5d84c7b38e1",
+            "report_path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md",
+            "result_path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/RESULT.json",
+            "bundle_path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/BUNDLE.json",
+            "evidence_class": "exact-finite-test; exhaustive rational four-state census with independent direct/matrix execution and scoped primary source audit",
+            "scientific_verdict": "source-bounded exact negative: prior-local one-step Brier adequacy does not imply two-step joint adequacy; no novelty beyond nonlumpability established",
+            "no_continuation": false,
+            "review_status": "correct-with-scope",
+            "contributors": [
+              "W2"
+            ]
+          },
+          "worker_id": "W3"
         },
         "status": "pending"
       }

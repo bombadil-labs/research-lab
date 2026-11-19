@@ -21,6 +21,15 @@
       }
     },
     {
+      "id": "artifact:2ddbe37a9d37ba1caa094dcffa966b64d932d17e5deb90e2fb14ceeba57e0f26",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "02cdfb8547ccb3fadb9a944f5103c5d84c7b38e1",
+        "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:324536f53ce079f4d5e3ba583aa5a6c2147efd962a0d1e513888bf72085eff47",
       "kind": "ArtifactRevision",
       "ref": {
@@ -252,6 +261,44 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "a87f1a8a2678923695ddb8ed0d9576935e1f6686",
           "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/eca54_output.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:296bd87252ec581a7ec9a99623849c0363f1919c311a219d2ebc9f3aab418212",
+      "kind": "ClaimRevision",
+      "logical_id": "IG26-D-U1:compression-versus-horizon:v1",
+      "statement": "For initial-prior C12 prediction, 3-label global S3 distinguishes a from b and has zero gap, as does 4-label full-state S4, whereas 2-label S2 has gap 1/2; S2/S3/S4 occupy 1/2/2 labels under the prior and have entropy 0/1/1 bits. S3 is a hidden-state theoretical control, not an available observed-memory variable.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "model": "frozen four-state deterministic toy",
+        "prior": "frozen restricted initial prior",
+        "comparison": "S2/S3/S4, global cardinalities 2/3/4",
+        "costs": "occupied cardinality and label entropy separately"
+      },
+      "assumptions": [
+        "The declared summaries are unchanged.",
+        "Cost distinguishes global label capacity from occupied prior-support labels."
+      ],
+      "limitations": [
+        "S3 has a positive 1/4 two-step gap under uniform prior and is not globally sufficient.",
+        "No optimal rate-distortion code or operational observer feature demonstrated."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "f6af51af789ab93854df2d7981dc4738c74d4968",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/contextual_census.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "758bcfc5dc75f9b2762fc4d5dda97de616d27387",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/RUN_LOG.txt"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a86869c79e32fcce3644045accf0a6fb8db8c767",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md"
         }
       ]
     },
@@ -490,6 +537,44 @@
       ]
     },
     {
+      "id": "claim:7db018299bb7147a0172fb2ff6c551b87f467ca5cefd8e51800b8e4172f69d7d",
+      "kind": "ClaimRevision",
+      "logical_id": "IG26-D-U1:uniform-prior-falsifies-global-one-step-sufficiency:v1",
+      "statement": "Under the optional predeclared uniform prior on the same four states, S2 has one-step Brier gap exactly 1/4 and two-step joint gap 1/2; S3 has one-step and two-step joint gaps 1/4 each. The initial zero one-step S2 gap does not apply at full support.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "model": "same fixed T,o,S2,S3,S4",
+        "prior": "uniform 1/4 on a,b,c,d",
+        "contexts": "C1 and joint C12",
+        "loss": "Brier Bayes-risk difference from S4"
+      },
+      "assumptions": [
+        "No post-hoc changes to state model or summaries.",
+        "Full-state control S4 has zero Brier risk for deterministic contexts."
+      ],
+      "limitations": [
+        "The control does not prove any general bisimulation error bound.",
+        "Small exhaustive toy only."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "f6af51af789ab93854df2d7981dc4738c74d4968",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/contextual_census.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "758bcfc5dc75f9b2762fc4d5dda97de616d27387",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/RUN_LOG.txt"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a86869c79e32fcce3644045accf0a6fb8db8c767",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md"
+        }
+      ]
+    },
+    {
       "id": "claim:838968ba7df3d28a2458f9d6f1ab6656e593cd27c918ed8433b27e1fc6963a7d",
       "kind": "ClaimRevision",
       "logical_id": "IG26-A-U1:holographic-prior-art-scope:v1",
@@ -554,6 +639,49 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "a896f19d7153d9bfa095f1be1015f3178c00e109",
           "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/s3_exact_stdout.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:8afaf832db6c331948b58c7c2e4f65b222b4af661d5b594e67c5c4d2edc0e122",
+      "kind": "ClaimRevision",
+      "logical_id": "IG26-D-U1:prior-one-step-composition-counterexample:v1",
+      "statement": "For the frozen 4-state deterministic T,o and initial prior supported equally on a,b, the 2-label summary S2=o has Brier Bayes-risk gap 0 for C1=o\u2218T, but gap exactly 1/2 for the joint continuation C12=(o\u2218T,o\u2218T\u00b2). Hence no universally valid f(0)=0 composition implication follows from only this prior-local one-step Brier gap.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "model": "frozen deterministic four-state finite kernel",
+        "prior": "mu(a)=mu(b)=1/2; mu(c)=mu(d)=0",
+        "contexts": [
+          "one-step categorical response",
+          "two-step joint categorical response"
+        ],
+        "loss": "proper categorical Brier Bayes-risk gap under separately optimal context decoders"
+      },
+      "assumptions": [
+        "Frozen T(a)=c, T(b)=d, T(c)=a, T(d)=c and o(a)=o(b)=0,o(c)=o(d)=1.",
+        "One fixed initial prior and one frozen summary S2=o.",
+        "Context-specific categorical posterior decoder is optimized under proper Brier loss."
+      ],
+      "limitations": [
+        "Does not contradict any structural \u03b5-bisimulation or lumpability theorem.",
+        "Does not establish a novel composition bound or theorem.",
+        "Not evidence of Yang\u2013Mills, holographic duality or QEC."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "f6af51af789ab93854df2d7981dc4738c74d4968",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/contextual_census.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "758bcfc5dc75f9b2762fc4d5dda97de616d27387",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/RUN_LOG.txt"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a86869c79e32fcce3644045accf0a6fb8db8c767",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md"
         }
       ]
     },
@@ -772,6 +900,11 @@
       "id": "intuition:IP-09",
       "kind": "UnresolvedReference",
       "status": "not silently merged"
+    },
+    {
+      "id": "question:contextual-continuation-deficiency",
+      "kind": "Question",
+      "question_id": "contextual-continuation-deficiency"
     },
     {
       "id": "question:gluing-adequacy",
@@ -1063,6 +1196,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:61729c394be6ad8a35a66a2799ffe7cf83c9a097250c08d3bf32d2cee5eede0f",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:7db018299bb7147a0172fb2ff6c551b87f467ca5cefd8e51800b8e4172f69d7d"
+        ],
+        "artifact": [
+          "artifact:2ddbe37a9d37ba1caa094dcffa966b64d932d17e5deb90e2fb14ceeba57e0f26"
+        ],
+        "question": [
+          "question:contextual-continuation-deficiency"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "02cdfb8547ccb3fadb9a944f5103c5d84c7b38e1",
+        "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-19T04:28:35.512532Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:657fd9d51478864d0470bb63c9d8db43a197392134fe872616485da80f7a29b7",
       "predicate": "reported_support_within_scope",
       "roles": {
@@ -1212,6 +1369,63 @@
       },
       "asserted_by": "W1",
       "recorded_at": "2026-11-17T14:12:49.216680Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:97c4be177c84e4c07650a084df93c2b651f6d6c0c43379fab09801293c9a4657",
+      "predicate": "narrows",
+      "roles": {
+        "robustness_control": [
+          "claim:7db018299bb7147a0172fb2ff6c551b87f467ca5cefd8e51800b8e4172f69d7d"
+        ],
+        "prior_local_test": [
+          "claim:8afaf832db6c331948b58c7c2e4f65b222b4af661d5b594e67c5c4d2edc0e122"
+        ]
+      },
+      "scope": "Frozen-prior zero-one-step conclusion does not extend unchanged to uniform full support.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "758bcfc5dc75f9b2762fc4d5dda97de616d27387",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/RUN_LOG.txt"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a86869c79e32fcce3644045accf0a6fb8db8c767",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md"
+        }
+      ],
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "02cdfb8547ccb3fadb9a944f5103c5d84c7b38e1",
+        "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-19T04:28:35.512532Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:9e777506127730466e9822b1a165ff46fc2148caf287b283a0b012c9c2ec6dc4",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:8afaf832db6c331948b58c7c2e4f65b222b4af661d5b594e67c5c4d2edc0e122"
+        ],
+        "artifact": [
+          "artifact:2ddbe37a9d37ba1caa094dcffa966b64d932d17e5deb90e2fb14ceeba57e0f26"
+        ],
+        "question": [
+          "question:contextual-continuation-deficiency"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "02cdfb8547ccb3fadb9a944f5103c5d84c7b38e1",
+        "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-19T04:28:35.512532Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -1415,6 +1629,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:ccfc4f0aead2a302f967bb3b3c6114be20c1133758b909569f593cf4c729b9cc",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:296bd87252ec581a7ec9a99623849c0363f1919c311a219d2ebc9f3aab418212"
+        ],
+        "artifact": [
+          "artifact:2ddbe37a9d37ba1caa094dcffa966b64d932d17e5deb90e2fb14ceeba57e0f26"
+        ],
+        "question": [
+          "question:contextual-continuation-deficiency"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "02cdfb8547ccb3fadb9a944f5103c5d84c7b38e1",
+        "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-19T04:28:35.512532Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:e370b8614fbeb70c66ca29123cd3b66d841d574a83857dfc4418fc796da68542",
       "predicate": "motivated_by",
       "roles": {
@@ -1470,5 +1708,5 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "content_sha256": "8518c17b38ac0d8d4bec03c24e97eab5fdf168b0f6533cea23cfc62894602e82"
+  "content_sha256": "3964f5d326a69c48a17cd3470efdd7a67c280756848e803b9fc03cad5192aa72"
 }

@@ -1,9 +1,9 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 71,
-  "updated_at": "2026-11-19T08:32:50.331820Z",
-  "last_writer": "gateway:W2",
-  "status": "awaiting_approval",
+  "revision": 72,
+  "updated_at": "2026-11-19T10:50:07.732299Z",
+  "last_writer": "gateway:FRONT_DESK",
+  "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
   "workers": {
@@ -129,6 +129,13 @@
           "at": "2026-11-19T07:11:14.329474Z"
         }
       ]
+    },
+    {
+      "id": "selected-law-gap-cutset",
+      "status": "ready",
+      "domain": "Yang-Mills formal-source audit, proof dependency mapping",
+      "round": 1,
+      "research_units_consumed": 0
     }
   ],
   "tasks": [
@@ -1919,6 +1926,27 @@
         "result_path": "lab/factory/proposals/exhaustion-20261119-r69/W2-ideate-post-IG26D-r69-20261119T0725Z-j4q7m3-run/PROPOSALS.json"
       },
       "completed_at": "2026-11-19T08:32:50.331820Z"
+    },
+    {
+      "id": "plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119",
+      "kind": "plan",
+      "question_id": "selected-law-gap-cutset",
+      "status": "ready",
+      "priority": 30,
+      "depends_on": [],
+      "dedupe_key": "approved:b85abe766b4c9dd1a37abf267eafbd08fd153c9c:IG26-F",
+      "resource_keys": [
+        "publication"
+      ],
+      "owner": null,
+      "attempt": 0,
+      "generation": 0,
+      "authored_by": [],
+      "task": "Can we pinpoint one exact missing implication between the currently verified Wilson/Wightman construction and a selected-law physical-distance connected-response estimate, without calling an informal analogy a theorem?",
+      "success": "At a frozen public YM source revision, select ONE explicit connected two-point observable and a physical-distance decay target; trace the theorem/definition chain in actual Lean declarations and the independently assessed Wilson/Wightman statements. Distinguish compiled statements, construction hypotheses, spectral condition and absent positive gap. Compare with existing source maps; output one minimal missing premise with exact source locations, or demonstrate the gap is already well documented. No compilation claim unless a real build occurs.",
+      "stop": "Stop after one source audit if it merely rediscovers the documented absence of a mass gap, repeats Armstrong's dependency map, cannot localize an actual type-correct missing bridge, or requires a presumed selected-law clustering bound.",
+      "origin": "user-approved-proposal",
+      "proposal_commit": "b85abe766b4c9dd1a37abf267eafbd08fd153c9c"
     }
   ],
   "processed_intake_ids": [
@@ -1978,7 +2006,7 @@
   "scientific_status": "No new source Lean proof, selected-law physical exponential rate, or mass-gap result.",
   "_engine": {
     "schema": "research-admission-v3",
-    "mode": "awaiting_approval",
+    "mode": "running",
     "paused_from": null,
     "anchor": {
       "branch": "research/project-coordination",
@@ -6000,6 +6028,60 @@
         "payload_hash": "fc4517cc82552e32cb40fa4c4ba4094e66a60c7f1ca244f0361b973fb457c8c3",
         "previous_hash": "38a08f01a831d206c8c62a4d521839f0955e541b592dc2d031d18538dd93d01e",
         "hash": "d4ee691cb5a88758c4f7814e45abaf4f35fe7075359460d66db008f052ffded3"
+      },
+      {
+        "id": "frontdesk:approve-ig26-f-20261119",
+        "type": "approve",
+        "actor": "FRONT_DESK",
+        "role": "front_desk",
+        "authority_ref": "ecdef47ddbd0c85b0daeb24b485acbdb5f5014b0:lab/factory/authorizations/approve-ig26-f-20261119.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "frontdesk:approve-ig26-f-20261119",
+          "type": "approve",
+          "expected_revision": 71,
+          "data": {
+            "proposal_commit": "b85abe766b4c9dd1a37abf267eafbd08fd153c9c",
+            "option_ids": [
+              "IG26-F"
+            ]
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-19T10:50:07.732299Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": {
+            "decision_ref": "Owner's ChatGPT Dot option picker response on 2026-11-19, selection 0 for IG26-F.",
+            "proposal_commit": "b85abe766b4c9dd1a37abf267eafbd08fd153c9c",
+            "option_ids": [
+              "IG26-F"
+            ]
+          },
+          "lease_token": "",
+          "command_ref": {
+            "branch": "main",
+            "commit": "ecdef47ddbd0c85b0daeb24b485acbdb5f5014b0",
+            "path": "lab/factory/authorizations/approve-ig26-f-20261119.json",
+            "blob_sha": "5967709a227aaaa185fad3ed20221a918913562b"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "main",
+          "commit": "ecdef47ddbd0c85b0daeb24b485acbdb5f5014b0",
+          "path": "lab/factory/authorizations/approve-ig26-f-20261119.json",
+          "blob_sha": "5967709a227aaaa185fad3ed20221a918913562b"
+        },
+        "from": "awaiting_approval",
+        "to": "running",
+        "revision": 72,
+        "recorded_at": "2026-11-19T10:50:07.732299Z",
+        "payload_hash": "ec2a077c698a090ae5edb76f9892cc8c7ea6466f65d513ee6f7332e5d2588de6",
+        "previous_hash": "d4ee691cb5a88758c4f7814e45abaf4f35fe7075359460d66db008f052ffded3",
+        "hash": "1f5eeb6cd54fb476901648e20d39d0b13eecb79b21a530096c1ce0e2ecc92abf"
       }
     ],
     "receipts": {
@@ -7292,6 +7374,17 @@
         "revision": 71,
         "recorded_at": "2026-11-19T08:32:50.331820Z",
         "response": {}
+      },
+      "frontdesk:approve-ig26-f-20261119": {
+        "schema": "lab-command-receipt-v1",
+        "id": "frontdesk:approve-ig26-f-20261119",
+        "fingerprint": "6cd5baa92453ada84217a3b841675f68d2aa658c9326aeda6b74e93d05d5561d",
+        "status": "accepted",
+        "type": "approve",
+        "worker_id": "FRONT_DESK",
+        "revision": 72,
+        "recorded_at": "2026-11-19T10:50:07.732299Z",
+        "response": {}
       }
     },
     "outbox": [
@@ -7610,6 +7703,28 @@
           ]
         },
         "status": "pending"
+      },
+      {
+        "id": "frontdesk:approve-ig26-f-20261119:0",
+        "kind": "ActivateApprovedOptions",
+        "payload": {
+          "decision": {
+            "decision_ref": "Owner's ChatGPT Dot option picker response on 2026-11-19, selection 0 for IG26-F.",
+            "proposal_commit": "b85abe766b4c9dd1a37abf267eafbd08fd153c9c",
+            "option_ids": [
+              "IG26-F"
+            ]
+          }
+        },
+        "status": "pending"
+      },
+      {
+        "id": "frontdesk:approve-ig26-f-20261119:1",
+        "kind": "ResumeGateSuspendedWorkers",
+        "payload": {
+          "worker_ids": []
+        },
+        "status": "pending"
       }
     ],
     "health": "unknown",
@@ -7645,6 +7760,16 @@
         ],
         "question_ids": [
           "contextual-continuation-deficiency"
+        ]
+      },
+      {
+        "decision_ref": "Owner's ChatGPT Dot option picker response on 2026-11-19, selection 0 for IG26-F.",
+        "proposal_commit": "b85abe766b4c9dd1a37abf267eafbd08fd153c9c",
+        "option_ids": [
+          "IG26-F"
+        ],
+        "question_ids": [
+          "selected-law-gap-cutset"
         ]
       }
     ],
@@ -7835,14 +7960,16 @@
     ]
   },
   "approval_gate": {
-    "status": "awaiting_approval",
+    "status": "approved",
     "proposal_commit": "b85abe766b4c9dd1a37abf267eafbd08fd153c9c",
     "proposed_ids": [
       "IG26-F",
       "IG26-C",
       "IG26-E"
     ],
-    "approved_ids": [],
+    "approved_ids": [
+      "IG26-F"
+    ],
     "requested_at": "2026-11-19T08:32:50.331820Z",
     "notification": {
       "status": "pending"

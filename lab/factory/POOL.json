@@ -1,15 +1,15 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 109,
-  "updated_at": "2026-11-24T07:47:25.598649Z",
-  "last_writer": "gateway:GATEWAY",
+  "revision": 110,
+  "updated_at": "2026-11-24T08:06:52.689087Z",
+  "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": "LIFT26-U1-R-58eec6ea-S"
+      "current_task": null
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -152,11 +152,23 @@
     },
     {
       "id": "iterated-lift-multiplicity",
-      "status": "review_pending",
+      "status": "stopped",
       "domain": "finite-state dynamics / multiscale operator algebra with cautious automorphic analogy",
       "round": 1,
       "research_units_consumed": 1,
-      "consecutive_no_leverage": 0
+      "consecutive_no_leverage": 0,
+      "decisions": [
+        {
+          "action": "stop",
+          "artifact": {
+            "branch": "research/project-coordination",
+            "commit": "f4d46f5eb4b62533fb164b3925008025159dc68e",
+            "report_path": "lab/factory/decisions/LIFT26-U1-R-58eec6ea-S/W1-LIFT26-U1S-20261124T0705Z-f8q3/REPORT.md",
+            "result_path": "lab/factory/decisions/LIFT26-U1-R-58eec6ea-S/W1-LIFT26-U1S-20261124T0705Z-f8q3/RESULT.json"
+          },
+          "at": "2026-11-24T08:06:52.689087Z"
+        }
+      ]
     },
     {
       "id": "rh26-local-height",
@@ -3054,7 +3066,7 @@
       "id": "LIFT26-U1-R-58eec6ea-S",
       "kind": "synthesis",
       "question_id": "iterated-lift-multiplicity",
-      "status": "running",
+      "status": "completed",
       "priority": 30,
       "depends_on": [
         "LIFT26-U1-R-58eec6ea"
@@ -3065,17 +3077,36 @@
       ],
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W1",
-        "run_id": "W1-LIFT26-U1S-20261124T0705Z-f8q3",
-        "token": "a2ee4fee5fe6e499d2117ac275928dbf9b34fc58",
-        "generation": 1,
-        "claimed_at": "2026-11-24T07:06:01.936819Z",
-        "heartbeat_at": "2026-11-24T07:06:01.936819Z",
-        "lease_expires_at": "2026-11-24T08:36:01.936819Z"
+      "owner": null,
+      "authored_by": [
+        "W1"
+      ],
+      "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "attempt_history": [
+        {
+          "worker_id": "W1",
+          "run_id": "W1-LIFT26-U1S-20261124T0705Z-f8q3",
+          "token": "a2ee4fee5fe6e499d2117ac275928dbf9b34fc58",
+          "generation": 1,
+          "claimed_at": "2026-11-24T07:06:01.936819Z",
+          "heartbeat_at": "2026-11-24T07:06:01.936819Z",
+          "lease_expires_at": "2026-11-24T08:36:01.936819Z",
+          "disposition": "handoff-finalized",
+          "finalized_at": "2026-11-24T08:06:52.689087Z"
+        }
+      ],
+      "result": {
+        "branch": "research/project-coordination",
+        "commit": "f4d46f5eb4b62533fb164b3925008025159dc68e",
+        "report_path": "lab/factory/decisions/LIFT26-U1-R-58eec6ea-S/W1-LIFT26-U1S-20261124T0705Z-f8q3/REPORT.md",
+        "result_path": "lab/factory/decisions/LIFT26-U1-R-58eec6ea-S/W1-LIFT26-U1S-20261124T0705Z-f8q3/RESULT.json",
+        "evidence_class": "source-pinned terminal synthesis of independently reproduced exact finite enumeration and elementary written survivor-set proof",
+        "scientific_verdict": "stop fixed Boolean scale-defect route: independent function rank is not vanishing multiplicity, with permanent survivor plateau in the fixed tested systems",
+        "narrative_verdict": "faithful",
+        "no_continuation": true,
+        "review_status": "not-applicable"
       },
-      "authored_by": [],
-      "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop."
+      "completed_at": "2026-11-24T08:06:52.689087Z"
     },
     {
       "id": "RH26-B1",
@@ -10524,6 +10555,83 @@
         "payload_hash": "a77cb8113a72109d078c5bbe90b57afbbb2d447d4f47a67be209e8fc3ba580cd",
         "previous_hash": "6688e63a00c58d7e8865e1480ba1454a174127a1445c76875f53e0bbf9fb5bba",
         "hash": "4a7e7d6cd02e982300fe9d91927700227409632e9037908b77bac9897f3915fa"
+      },
+      {
+        "id": "W1-decision-finalize-LIFT26-U1S-20261124T0805Z-k9m4",
+        "type": "decision",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "71c2bf7600ac08a371ebf3504048504be316accb:lab/factory/commands/2026-11-24/W1-decision-finalize-LIFT26-U1S-20261124T0805Z-k9m4.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-decision-finalize-LIFT26-U1S-20261124T0805Z-k9m4",
+          "type": "decision",
+          "expected_revision": 109,
+          "task_id": "LIFT26-U1-R-58eec6ea-S",
+          "run_id": "W1-LIFT26-U1S-20261124T0705Z-f8q3",
+          "lease_token": "a2ee4fee5fe6e499d2117ac275928dbf9b34fc58",
+          "generation": 1,
+          "data": {
+            "action": "stop",
+            "finalize": true,
+            "artifact": {
+              "branch": "research/project-coordination",
+              "commit": "f4d46f5eb4b62533fb164b3925008025159dc68e",
+              "report_path": "lab/factory/decisions/LIFT26-U1-R-58eec6ea-S/W1-LIFT26-U1S-20261124T0705Z-f8q3/REPORT.md",
+              "result_path": "lab/factory/decisions/LIFT26-U1-R-58eec6ea-S/W1-LIFT26-U1S-20261124T0705Z-f8q3/RESULT.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T08:06:52.689087Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/project-coordination",
+              "commit": "f4d46f5eb4b62533fb164b3925008025159dc68e",
+              "report_path": "lab/factory/decisions/LIFT26-U1-R-58eec6ea-S/W1-LIFT26-U1S-20261124T0705Z-f8q3/REPORT.md",
+              "result_path": "lab/factory/decisions/LIFT26-U1-R-58eec6ea-S/W1-LIFT26-U1S-20261124T0705Z-f8q3/RESULT.json"
+            },
+            "attempt_id": null,
+            "task_id": "LIFT26-U1-R-58eec6ea-S",
+            "evidence_class": "source-pinned terminal synthesis of independently reproduced exact finite enumeration and elementary written survivor-set proof",
+            "scientific_verdict": "stop fixed Boolean scale-defect route: independent function rank is not vanishing multiplicity, with permanent survivor plateau in the fixed tested systems",
+            "narrative_verdict": "faithful",
+            "target_commit": null,
+            "no_continuation": true,
+            "question_id": "iterated-lift-multiplicity",
+            "worker_id": "W1",
+            "run_id": "W1-LIFT26-U1S-20261124T0705Z-f8q3",
+            "packet_paths": [],
+            "planner_identity_verified": true
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "1902c67ceb95dc72a8ebc79a37d2c791b34b8f7f",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "71c2bf7600ac08a371ebf3504048504be316accb",
+            "path": "lab/factory/commands/2026-11-24/W1-decision-finalize-LIFT26-U1S-20261124T0805Z-k9m4.json",
+            "blob_sha": "efd7b56dbbfe9a5f1abc78c6f5dec5a45addf313",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "71c2bf7600ac08a371ebf3504048504be316accb",
+          "path": "lab/factory/commands/2026-11-24/W1-decision-finalize-LIFT26-U1S-20261124T0805Z-k9m4.json",
+          "blob_sha": "efd7b56dbbfe9a5f1abc78c6f5dec5a45addf313",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 110,
+        "recorded_at": "2026-11-24T08:06:52.689087Z",
+        "payload_hash": "899cddcc2b760797a53d5791106c949c2ae4272c75a3c89285b2cf2a5a64b82a",
+        "previous_hash": "4a7e7d6cd02e982300fe9d91927700227409632e9037908b77bac9897f3915fa",
+        "hash": "57dbe4a8e8ce36ee9fb25152468affb83414d507f292f2492ad530f97b1bff79"
       }
     ],
     "receipts": {
@@ -12678,6 +12786,33 @@
           "counts": {
             "verified": 1
           }
+        }
+      },
+      "W1-decision-finalize-LIFT26-U1S-20261124T0805Z-k9m4": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-decision-finalize-LIFT26-U1S-20261124T0805Z-k9m4",
+        "fingerprint": "382eab6583642d6be171a139f1301348b438e9c8570f30eb3e94dbd3fe82bca1",
+        "status": "accepted",
+        "type": "decision",
+        "worker_id": "W1",
+        "revision": 110,
+        "recorded_at": "2026-11-24T08:06:52.689087Z",
+        "response": {
+          "status": "completed",
+          "task_id": "LIFT26-U1-R-58eec6ea-S",
+          "artifact": {
+            "branch": "research/project-coordination",
+            "commit": "f4d46f5eb4b62533fb164b3925008025159dc68e",
+            "report_path": "lab/factory/decisions/LIFT26-U1-R-58eec6ea-S/W1-LIFT26-U1S-20261124T0705Z-f8q3/REPORT.md",
+            "result_path": "lab/factory/decisions/LIFT26-U1-R-58eec6ea-S/W1-LIFT26-U1S-20261124T0705Z-f8q3/RESULT.json",
+            "evidence_class": "source-pinned terminal synthesis of independently reproduced exact finite enumeration and elementary written survivor-set proof",
+            "scientific_verdict": "stop fixed Boolean scale-defect route: independent function rank is not vanishing multiplicity, with permanent survivor plateau in the fixed tested systems",
+            "narrative_verdict": "faithful",
+            "no_continuation": true,
+            "review_status": "not-applicable"
+          },
+          "recovered": false,
+          "credited_worker": "W1"
         }
       }
     },

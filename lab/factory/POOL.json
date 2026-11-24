@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 102,
-  "updated_at": "2026-11-24T06:09:08.797834Z",
-  "last_writer": "gateway:W1",
+  "revision": 103,
+  "updated_at": "2026-11-24T06:09:21.369334Z",
+  "last_writer": "gateway:GATEWAY",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -9626,6 +9626,113 @@
         "payload_hash": "907ef7c366cf7d649461fc2458a4c802126a4e386676baf9ca211c55e83c0a4d",
         "previous_hash": "2294330974fedea344b73b565c02497e8685481de7de15b2a6c557df613cd23a",
         "hash": "bbd3202db003f76331242d66bbb7fc989fa185f52485e490367cc55530878265"
+      },
+      {
+        "id": "gateway-reconcile-outbox-r102-69c7093b0c400f82",
+        "type": "reconcile_outbox",
+        "actor": "GATEWAY",
+        "role": "projector",
+        "authority_ref": "trusted-gateway:graph-readback",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "gateway-reconcile-outbox-r102-69c7093b0c400f82",
+          "type": "reconcile_outbox",
+          "expected_revision": 102,
+          "data": {
+            "graph_ref": {
+              "branch": "research/project-coordination",
+              "path": "lab/factory/knowledge/GRAPH.json",
+              "blob_sha": "82843fc979e448b9d4bcdfa3b0ed20fd6dcb7aa1",
+              "content_sha256": "0df1ef49dd045e71175104290fbfb5e109f90dab05232e30480e285e2522643f",
+              "covered_effect_ids": [
+                "W1-complete-IG26A-U1-20261117T0505Z-66eec7:0",
+                "W1-complete-IG26B-U1-20261117T1405Z-2411bc:0",
+                "W1-complete-LIFT26-U1R-20261124T0605Z-v1:0",
+                "W1-v4-U3R-complete-20261115T1828Z:0",
+                "W2-complete-IG26B-U1R-r53-20261117T1536Z-f1a2fc:0",
+                "W2-complete-IG26D-U1-r63-02cdfb85:0",
+                "W2-complete-IG26F-U1-r76-4dd9143c:0",
+                "W2-complete-LIFT26-U1-20261124T0500Z:0",
+                "W3-20261115T055650857Z-pwpbzpfeso:0",
+                "W3-complete-IG26A-U1R-20261117T0958Z-a2007394:0",
+                "W3-complete-IG26D-U1R-r66-20261119T0601Z-v9k2p4:0",
+                "W3-complete-IG26F-U1R-r79-20261119T1301Z-n4r8q2:0"
+              ]
+            },
+            "updates": [
+              {
+                "effect_id": "W1-complete-LIFT26-U1R-20261124T0605Z-v1:0",
+                "status": "verified",
+                "delivery_verification": "not-applicable",
+                "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+                "evidence": {
+                  "kind": "graph-readback",
+                  "graph": {
+                    "branch": "research/project-coordination",
+                    "path": "lab/factory/knowledge/GRAPH.json",
+                    "blob_sha": "82843fc979e448b9d4bcdfa3b0ed20fd6dcb7aa1",
+                    "content_sha256": "0df1ef49dd045e71175104290fbfb5e109f90dab05232e30480e285e2522643f"
+                  },
+                  "artifact": {
+                    "branch": "research/new-project-review",
+                    "commit": "b496fae51eb7cf18f63ba50e2385228b100a549f",
+                    "report_path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/REPORT.md",
+                    "result_path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/RESULT.json"
+                  },
+                  "emitting_event": "W1-complete-LIFT26-U1R-20261124T0605Z-v1"
+                }
+              }
+            ]
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T06:09:21.369334Z",
+          "artifact": {
+            "graph_ref": {
+              "branch": "research/project-coordination",
+              "path": "lab/factory/knowledge/GRAPH.json",
+              "blob_sha": "82843fc979e448b9d4bcdfa3b0ed20fd6dcb7aa1",
+              "content_sha256": "0df1ef49dd045e71175104290fbfb5e109f90dab05232e30480e285e2522643f",
+              "covered_effect_ids": [
+                "W1-complete-IG26A-U1-20261117T0505Z-66eec7:0",
+                "W1-complete-IG26B-U1-20261117T1405Z-2411bc:0",
+                "W1-complete-LIFT26-U1R-20261124T0605Z-v1:0",
+                "W1-v4-U3R-complete-20261115T1828Z:0",
+                "W2-complete-IG26B-U1R-r53-20261117T1536Z-f1a2fc:0",
+                "W2-complete-IG26D-U1-r63-02cdfb85:0",
+                "W2-complete-IG26F-U1-r76-4dd9143c:0",
+                "W2-complete-LIFT26-U1-20261124T0500Z:0",
+                "W3-20261115T055650857Z-pwpbzpfeso:0",
+                "W3-complete-IG26A-U1R-20261117T0958Z-a2007394:0",
+                "W3-complete-IG26D-U1R-r66-20261119T0601Z-v9k2p4:0",
+                "W3-complete-IG26F-U1R-r79-20261119T1301Z-n4r8q2:0"
+              ]
+            }
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "",
+          "command_ref": {
+            "kind": "trusted-projector-readback",
+            "graph_blob_sha": "82843fc979e448b9d4bcdfa3b0ed20fd6dcb7aa1",
+            "graph_digest": "0df1ef49dd045e71175104290fbfb5e109f90dab05232e30480e285e2522643f"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "kind": "trusted-projector-readback",
+          "graph_blob_sha": "82843fc979e448b9d4bcdfa3b0ed20fd6dcb7aa1",
+          "graph_digest": "0df1ef49dd045e71175104290fbfb5e109f90dab05232e30480e285e2522643f"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 103,
+        "recorded_at": "2026-11-24T06:09:21.369334Z",
+        "payload_hash": "71cecc688c270e90e17f5f46824abb2c2b3e44479bfad8b077edee00b5f3314d",
+        "previous_hash": "bbd3202db003f76331242d66bbb7fc989fa185f52485e490367cc55530878265",
+        "hash": "de10a9fbd51a006a77180cf0c14323179f0d5b4378842df4fc1907ddee05468b"
       }
     ],
     "receipts": {
@@ -11625,6 +11732,24 @@
           },
           "recovered": false
         }
+      },
+      "gateway-reconcile-outbox-r102-69c7093b0c400f82": {
+        "schema": "lab-command-receipt-v1",
+        "id": "gateway-reconcile-outbox-r102-69c7093b0c400f82",
+        "fingerprint": "c165e38c5412ce2121642ea97b7504c5f8420aacffead639502487256fb161bb",
+        "status": "accepted",
+        "type": "reconcile_outbox",
+        "worker_id": "GATEWAY",
+        "revision": 103,
+        "recorded_at": "2026-11-24T06:09:21.369334Z",
+        "response": {
+          "reconciled_effect_ids": [
+            "W1-complete-LIFT26-U1R-20261124T0605Z-v1:0"
+          ],
+          "counts": {
+            "verified": 1
+          }
+        }
       }
     },
     "outbox": [
@@ -12625,7 +12750,33 @@
           },
           "worker_id": "W1"
         },
-        "status": "pending"
+        "status": "verified",
+        "resolution": {
+          "effect_id": "W1-complete-LIFT26-U1R-20261124T0605Z-v1:0",
+          "status": "verified",
+          "delivery_verification": "not-applicable",
+          "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+          "evidence": {
+            "kind": "graph-readback",
+            "graph": {
+              "branch": "research/project-coordination",
+              "path": "lab/factory/knowledge/GRAPH.json",
+              "blob_sha": "82843fc979e448b9d4bcdfa3b0ed20fd6dcb7aa1",
+              "content_sha256": "0df1ef49dd045e71175104290fbfb5e109f90dab05232e30480e285e2522643f"
+            },
+            "artifact": {
+              "branch": "research/new-project-review",
+              "commit": "b496fae51eb7cf18f63ba50e2385228b100a549f",
+              "report_path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/REPORT.md",
+              "result_path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/RESULT.json"
+            },
+            "emitting_event": "W1-complete-LIFT26-U1R-20261124T0605Z-v1"
+          },
+          "recorded_at": "2026-11-24T06:09:21.369334Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r102-69c7093b0c400f82",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r102-69c7093b0c400f82"
       }
     ],
     "health": "unknown",

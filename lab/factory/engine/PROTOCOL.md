@@ -1,5 +1,7 @@
 # Admission v3/v4 — operational protocol
 
+**Storage repair (November 24, 2026):** read [SEGMENTED_STORAGE.md](SEGMENTED_STORAGE.md) when `POOL._storage.schema == "lab-pool-storage-v1"`. POOL retains all current obligations and compact historical indexes; archived journal/receipts and terminal details are referenced at immutable paths. The gateway hydrates the exact full logical state before admission. Never treat the recent journal/receipt tail as the entire history, or edit POOL/archives directly. Schedules and scientific authorization are unchanged.
+
 ## Planner handoffs: user-authorized repair (November 16, 2026)
 
 Read [PLANNER_HANDOFFS.md](PLANNER_HANDOFFS.md) for the v4 `recover_handoff`
@@ -88,7 +90,7 @@ Human control is the manual GitHub Actions workflow_dispatch channel, not worker
 
 ## Durability, liveness and boundaries
 
-Accepted command, event journal, verified inputs, receipt and side-effect intents share one expected-SHA POOL write. A crash before the separate receipt file is recovered by retrying the identical command; no second claim. Changed content under the same ID is rejected. A stale expected revision requires a new request ID after rereading state. Journal replay performs no side effects.
+Accepted command, event journal, verified inputs, receipt and side-effect intents share one atomic logical POOL transaction. For segmented storage, one guarded Git tree commit publishes the manifest and immutable archive objects together; a non-forced ref update rejects intervening writers. A crash before the separate receipt file is recovered by retrying the identical command; no second claim. Changed content under the same ID is rejected. A stale expected revision requires a new request ID after rereading state. Journal replay performs no side effects.
 
 The workflow scans durable lane inboxes, so coalesced workflow triggers do not discard command files. Hourly workers trigger processing; there is no new high-frequency scheduler. Daily health checks delayed receipts, failures and projection drift. A late or expired owner cannot publish canonical completion. Unknown liveness is not failure and does not authorize automatic theft. The narrow planner-handoff exception above admits verified finalization by a separate gateway command, not publication under an expired token.
 

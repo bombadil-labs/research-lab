@@ -1,15 +1,15 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 128,
-  "updated_at": "2026-11-24T12:46:19.667558Z",
-  "last_writer": "gateway:W3",
+  "revision": 129,
+  "updated_at": "2026-11-24T13:07:25.436868Z",
+  "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": "RH26-C1"
+      "current_task": null
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -200,10 +200,10 @@
     },
     {
       "id": "rh26-analytic-observers",
-      "status": "ready",
+      "status": "review_pending",
       "domain": "analytic number theory conceptual models; Dirichlet convolution, dilation and Riesz windows; exact finite controls",
       "round": 1,
-      "research_units_consumed": 0,
+      "research_units_consumed": 1,
       "program_id": "RH26-arithmetic-of-the-remainder",
       "program_packet_ref": {
         "branch": "main",
@@ -3603,19 +3603,13 @@
         "commit": "f6ccff5b2f2a2df78c4cb2013bf4dbdc85a162ca",
         "path": "lab/factory/decisions/plan:rh26-analytic-observers:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1/W3-RH26-C-plan-20261124T0845Z-j7n4/PACKET-RH26-C1.md"
       },
-      "status": "running",
+      "status": "completed",
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W1",
-        "run_id": "W1-RH26-C1-20261124T1105Z-d4n7",
-        "token": "cf97cc89fb0becdc0790c90149c32e6338cb2e89",
-        "generation": 1,
-        "claimed_at": "2026-11-24T11:05:51.672632Z",
-        "heartbeat_at": "2026-11-24T11:05:51.672632Z",
-        "lease_expires_at": "2026-11-24T12:35:51.672632Z"
-      },
-      "authored_by": [],
+      "owner": null,
+      "authored_by": [
+        "W1"
+      ],
       "approval_required": false,
       "created_at": "2026-11-24T09:47:43.668808Z",
       "depends_on": [
@@ -3635,7 +3629,7 @@
           "run_id": "W1-RH26-C1-20261124T1105Z-d4n7",
           "token": "cf97cc89fb0becdc0790c90149c32e6338cb2e89",
           "generation": 1,
-          "state": "running",
+          "state": "completed",
           "started_at": "2026-11-24T11:05:51.672632Z",
           "progress_at": "2026-11-24T12:12:06.910161Z",
           "heartbeat_at": "2026-11-24T12:12:06.910161Z",
@@ -3672,9 +3666,47 @@
           ],
           "adopted_checkpoints": [],
           "speculative": false,
-          "replaced_attempt_ids": []
+          "replaced_attempt_ids": [],
+          "completed_at": "2026-11-24T13:07:25.436868Z",
+          "result": {
+            "branch": "research/factory-work",
+            "commit": "be0866084a65829ad080e1f79ddb92732055bded",
+            "report_path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/REPORT.md",
+            "result_path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/RESULT.json",
+            "bundle_path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/BUNDLE.json",
+            "task_id": "RH26-C1",
+            "attempt_id": "W1-claim-RH26-C1-20261124T1105Z-d4n7",
+            "host_verified": true
+          }
         }
-      ]
+      ],
+      "winning_attempt_id": "W1-claim-RH26-C1-20261124T1105Z-d4n7",
+      "attempt_history": [
+        {
+          "worker_id": "W1",
+          "run_id": "W1-RH26-C1-20261124T1105Z-d4n7",
+          "token": "cf97cc89fb0becdc0790c90149c32e6338cb2e89",
+          "generation": 1,
+          "claimed_at": "2026-11-24T11:05:51.672632Z",
+          "heartbeat_at": "2026-11-24T12:12:06.910161Z",
+          "lease_expires_at": "2026-11-24T13:07:25.436868Z"
+        }
+      ],
+      "result": {
+        "branch": "research/factory-work",
+        "commit": "be0866084a65829ad080e1f79ddb92732055bded",
+        "report_path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/REPORT.md",
+        "result_path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/RESULT.json",
+        "bundle_path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/BUNDLE.json",
+        "evidence_class": "written-argument and exact-finite-test, source-normalized literature interpretation; no Lean compilation",
+        "scientific_verdict": "Frozen controls passed; exact scale dictionary and boundary terms established by elementary written derivation. Known identities, explanatory only.",
+        "no_continuation": false,
+        "review_status": "pending",
+        "contributors": [
+          "W1"
+        ]
+      },
+      "completed_at": "2026-11-24T13:07:25.436868Z"
     },
     {
       "id": "RH26-C2",
@@ -3837,6 +3869,29 @@
       },
       "authored_by": [],
       "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop."
+    },
+    {
+      "id": "RH26-C1-R-be086608",
+      "kind": "review",
+      "question_id": "rh26-analytic-observers",
+      "status": "ready",
+      "priority": 20,
+      "depends_on": [
+        "RH26-C1"
+      ],
+      "dedupe_key": "review:be0866084a65829ad080e1f79ddb92732055bded",
+      "target_task": "RH26-C1",
+      "target_commit": "be0866084a65829ad080e1f79ddb92732055bded",
+      "target_authors": [
+        "W1"
+      ],
+      "resource_keys": [
+        "review:RH26-C1"
+      ],
+      "attempt": 0,
+      "generation": 0,
+      "owner": null,
+      "authored_by": []
     }
   ],
   "processed_intake_ids": [
@@ -12528,6 +12583,79 @@
         "payload_hash": "4b9c9efb4b9a3a6fe490575a54a50a0e52979baca20b38894e4fe578aee50a2f",
         "previous_hash": "2740d3464d47ff49c4be03915b66ac573f5e3859ea23222bb95675e9668f9897",
         "hash": "5a3aac8f1721f6d1a7fb3d123f28c351835b34e3a291a65a89f89bdd20cb2582"
+      },
+      {
+        "id": "W1-complete-RH26-C1-20261124T1305Z-d4n7",
+        "type": "complete",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "c1bdbc033b9b968c9e32fed9f1b2a05eb0736d6f:lab/factory/commands/2026-11-24/W1-complete-RH26-C1-20261124T1305Z-d4n7.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-complete-RH26-C1-20261124T1305Z-d4n7",
+          "type": "complete",
+          "expected_revision": 128,
+          "task_id": "RH26-C1",
+          "attempt_id": "W1-claim-RH26-C1-20261124T1105Z-d4n7",
+          "lease_token": "cf97cc89fb0becdc0790c90149c32e6338cb2e89",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/factory-work",
+              "commit": "be0866084a65829ad080e1f79ddb92732055bded",
+              "report_path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/REPORT.md",
+              "result_path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/RESULT.json",
+              "bundle_path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/BUNDLE.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T13:07:25.436868Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/factory-work",
+              "commit": "be0866084a65829ad080e1f79ddb92732055bded",
+              "report_path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/REPORT.md",
+              "result_path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/RESULT.json",
+              "bundle_path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/BUNDLE.json"
+            },
+            "attempt_id": "W1-claim-RH26-C1-20261124T1105Z-d4n7",
+            "task_id": "RH26-C1",
+            "evidence_class": "written-argument and exact-finite-test, source-normalized literature interpretation; no Lean compilation",
+            "scientific_verdict": "Frozen controls passed; exact scale dictionary and boundary terms established by elementary written derivation. Known identities, explanatory only.",
+            "narrative_verdict": "faithful; separates distinct arithmetic and analytic operators without proof equivalence",
+            "target_commit": null,
+            "no_continuation": false,
+            "bundle_validated": true
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "db65a34af1b5000b2416a52a2b8c4525f7d6bb3e",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "c1bdbc033b9b968c9e32fed9f1b2a05eb0736d6f",
+            "path": "lab/factory/commands/2026-11-24/W1-complete-RH26-C1-20261124T1305Z-d4n7.json",
+            "blob_sha": "27e64b67b5f4af221975e038431b972b677d6fb6",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "c1bdbc033b9b968c9e32fed9f1b2a05eb0736d6f",
+          "path": "lab/factory/commands/2026-11-24/W1-complete-RH26-C1-20261124T1305Z-d4n7.json",
+          "blob_sha": "27e64b67b5f4af221975e038431b972b677d6fb6",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 129,
+        "recorded_at": "2026-11-24T13:07:25.436868Z",
+        "payload_hash": "8bb0705a77f8421244691138e7a8810e52f8464961e7262386da536d2f31ec9b",
+        "previous_hash": "5a3aac8f1721f6d1a7fb3d123f28c351835b34e3a291a65a89f89bdd20cb2582",
+        "hash": "0ad4258bfd033159190d94dfffdc51f6258c8f46587a566a992411e84de473be"
       }
     ],
     "receipts": {
@@ -15111,6 +15239,34 @@
             "lease_expires_at": "2026-11-24T14:16:19.667558Z"
           }
         }
+      },
+      "W1-complete-RH26-C1-20261124T1305Z-d4n7": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-complete-RH26-C1-20261124T1305Z-d4n7",
+        "fingerprint": "c6e71d39df12339d4a2517473eeafdc6ae1aa941311abb4fabfe76cf23e570f4",
+        "status": "accepted",
+        "type": "complete",
+        "worker_id": "W1",
+        "revision": 129,
+        "recorded_at": "2026-11-24T13:07:25.436868Z",
+        "response": {
+          "status": "completed",
+          "artifact": {
+            "branch": "research/factory-work",
+            "commit": "be0866084a65829ad080e1f79ddb92732055bded",
+            "report_path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/REPORT.md",
+            "result_path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/RESULT.json",
+            "bundle_path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/BUNDLE.json",
+            "evidence_class": "written-argument and exact-finite-test, source-normalized literature interpretation; no Lean compilation",
+            "scientific_verdict": "Frozen controls passed; exact scale dictionary and boundary terms established by elementary written derivation. Known identities, explanatory only.",
+            "no_continuation": false,
+            "review_status": "pending",
+            "contributors": [
+              "W1"
+            ]
+          },
+          "recovered": false
+        }
       }
     },
     "outbox": [
@@ -16338,6 +16494,25 @@
           "authority": "trusted-gateway"
         },
         "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r124-da6f7bbe752425ab"
+      },
+      {
+        "id": "W1-complete-RH26-C1-20261124T1305Z-d4n7:0",
+        "kind": "ProjectFindingBundle",
+        "payload": {
+          "artifact": {
+            "branch": "research/factory-work",
+            "commit": "be0866084a65829ad080e1f79ddb92732055bded",
+            "report_path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/REPORT.md",
+            "result_path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/RESULT.json",
+            "bundle_path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/BUNDLE.json"
+          },
+          "task_id": "RH26-C1",
+          "worker_id": "W1",
+          "contributors": [
+            "W1"
+          ]
+        },
+        "status": "pending"
       }
     ],
     "health": "unknown",

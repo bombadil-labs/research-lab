@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 98,
-  "updated_at": "2026-11-24T05:22:17.595426Z",
+  "revision": 99,
+  "updated_at": "2026-11-24T05:25:47.304790Z",
   "last_writer": "gateway:W2",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
@@ -13,7 +13,7 @@
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
-      "current_task": null
+      "current_task": "plan:rh26-lattice-transport:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1"
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
@@ -2684,16 +2684,24 @@
       "id": "plan:rh26-lattice-transport:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1",
       "kind": "plan",
       "question_id": "rh26-lattice-transport",
-      "status": "ready",
+      "status": "running",
       "priority": 30,
       "depends_on": [],
       "dedupe_key": "portfolio:RH26-arithmetic-of-the-remainder:rh26-lattice-transport",
       "resource_keys": [
         "publication"
       ],
-      "owner": null,
-      "attempt": 0,
-      "generation": 0,
+      "owner": {
+        "worker_id": "W2",
+        "run_id": "W2-RH26-B-plan-20261124T0525Z",
+        "token": "d36142e8c3bfa1f78cffa594d197e390c3219e40",
+        "generation": 1,
+        "claimed_at": "2026-11-24T05:25:47.304790Z",
+        "heartbeat_at": "2026-11-24T05:25:47.304790Z",
+        "lease_expires_at": "2026-11-24T06:55:47.304790Z"
+      },
+      "attempt": 1,
+      "generation": 1,
       "authored_by": [],
       "task": "What precisely makes arithmetic gains survive composition, quotient, changes of integral structure, and the passage from one transported image to a distributed family? Build short source-faithful toy lemmas and counterexamples. Read exact RH26 packet \u00a74 B1\u2013B4.",
       "success": "Freeze B1 transported-image saturation-index cocycle and rectangular counterexamples; B2 exact intersection/image defect and local-gluing null control; B3 arithmetic index versus real frame coverage, as separate bounded first-wave packets. Exact arithmetic, independent review, source-matched scope. B4 norm/valuation/denominator ledger only with evidence-derived leverage.",
@@ -9263,6 +9271,53 @@
         "payload_hash": "aa7789e396c9a3012a5a3514d8a8ef6f5a7afaa227fea7495d2314b9ff0b8c08",
         "previous_hash": "e3ba0d1528b0b94a362201dcc9882f9b2efbdba0a052493235ddb349f0c354d4",
         "hash": "31007cc9350c7c4a29aa076e0f903616ef257faa4c58d9d0645df107ffff3f67"
+      },
+      {
+        "id": "W2-claim-RH26-B-plan-20261124T0525Z",
+        "type": "claim",
+        "actor": "W2",
+        "role": "worker",
+        "authority_ref": "746cf03d0aef0a221f78e45f4b0e555912d36911:lab/factory/commands/2026-11-24/W2-claim-RH26-B-plan-20261124T0525Z.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W2-claim-RH26-B-plan-20261124T0525Z",
+          "type": "claim",
+          "expected_revision": 98,
+          "task_id": "plan:rh26-lattice-transport:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1",
+          "run_id": "W2-RH26-B-plan-20261124T0525Z",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T05:25:47.304790Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "d36142e8c3bfa1f78cffa594d197e390c3219e40",
+          "command_ref": {
+            "branch": "research/commands-w2",
+            "commit": "746cf03d0aef0a221f78e45f4b0e555912d36911",
+            "path": "lab/factory/commands/2026-11-24/W2-claim-RH26-B-plan-20261124T0525Z.json",
+            "blob_sha": "c4f6c858463fcf5358ba020d98ee51511e501573",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w2",
+          "commit": "746cf03d0aef0a221f78e45f4b0e555912d36911",
+          "path": "lab/factory/commands/2026-11-24/W2-claim-RH26-B-plan-20261124T0525Z.json",
+          "blob_sha": "c4f6c858463fcf5358ba020d98ee51511e501573",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 99,
+        "recorded_at": "2026-11-24T05:25:47.304790Z",
+        "payload_hash": "33193efd75fba0b5e15ade39207eb26ec2e0a7898e165679c0634cd0f8d49ba0",
+        "previous_hash": "31007cc9350c7c4a29aa076e0f903616ef257faa4c58d9d0645df107ffff3f67",
+        "hash": "a13f0ed8c22438e4e7f3e22c4c2fc6200bf7b34d16f3318f0dbd2581700ee504"
       }
     ],
     "receipts": {
@@ -11171,6 +11226,28 @@
             "RH26-A2",
             "RH26-A3"
           ]
+        }
+      },
+      "W2-claim-RH26-B-plan-20261124T0525Z": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W2-claim-RH26-B-plan-20261124T0525Z",
+        "fingerprint": "a5aaf0ac5ae2df1c72d47086d453b69ad2378f0763f4498cf968b46caeef3fc6",
+        "status": "accepted",
+        "type": "claim",
+        "worker_id": "W2",
+        "revision": 99,
+        "recorded_at": "2026-11-24T05:25:47.304790Z",
+        "response": {
+          "task_id": "plan:rh26-lattice-transport:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1",
+          "owner": {
+            "worker_id": "W2",
+            "run_id": "W2-RH26-B-plan-20261124T0525Z",
+            "token": "d36142e8c3bfa1f78cffa594d197e390c3219e40",
+            "generation": 1,
+            "claimed_at": "2026-11-24T05:25:47.304790Z",
+            "heartbeat_at": "2026-11-24T05:25:47.304790Z",
+            "lease_expires_at": "2026-11-24T06:55:47.304790Z"
+          }
         }
       }
     },

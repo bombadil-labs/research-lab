@@ -1,15 +1,15 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 158,
-  "updated_at": "2026-11-24T19:46:07.307306Z",
-  "last_writer": "gateway:W3",
+  "revision": 159,
+  "updated_at": "2026-11-24T20:06:34.575007Z",
+  "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": "RH26-A2-R-7e986a08-S"
+      "current_task": null
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -4482,7 +4482,7 @@
       "id": "RH26-A2-R-7e986a08-S",
       "kind": "synthesis",
       "question_id": "rh26-local-height",
-      "status": "running",
+      "status": "completed",
       "priority": 30,
       "depends_on": [
         "RH26-A2-R-7e986a08"
@@ -4493,17 +4493,33 @@
       ],
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W1",
-        "run_id": "W1-RH26-A2S-20261124T1905Z-v1",
-        "token": "169d79b2061d806bdf3c9880c7140abf3a3a4189",
-        "generation": 1,
-        "claimed_at": "2026-11-24T19:06:16.859824Z",
-        "heartbeat_at": "2026-11-24T19:06:16.859824Z",
-        "lease_expires_at": "2026-11-24T20:36:16.859824Z"
+      "owner": null,
+      "authored_by": [
+        "W1"
+      ],
+      "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "attempt_history": [
+        {
+          "worker_id": "W1",
+          "run_id": "W1-RH26-A2S-20261124T1905Z-v1",
+          "token": "169d79b2061d806bdf3c9880c7140abf3a3a4189",
+          "generation": 1,
+          "claimed_at": "2026-11-24T19:06:16.859824Z",
+          "heartbeat_at": "2026-11-24T19:06:16.859824Z",
+          "lease_expires_at": "2026-11-24T20:36:16.859824Z"
+        }
+      ],
+      "result": {
+        "branch": "research/project-coordination",
+        "commit": "9a11c0a012cde0e181463691bb2ee3ce1bee38b1",
+        "report_path": "lab/factory/decisions/RH26-A2-R-7e986a08-S/W1-RH26-A2S-20261124T1905Z-v1/REPORT.md",
+        "result_path": "lab/factory/decisions/RH26-A2-R-7e986a08-S/W1-RH26-A2S-20261124T1905Z-v1/RESULT.json",
+        "evidence_class": "source-pinned synthesis of independently reviewed written arguments and exact finite controls",
+        "scientific_verdict": "A2 reviewed correct-with-scope; fixed-lattice cyclotomic algebra separates support, uniform divisibility and local image length; known mathematics, explanatory value only",
+        "no_continuation": false,
+        "review_status": "not-applicable"
       },
-      "authored_by": [],
-      "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop."
+      "completed_at": "2026-11-24T20:06:34.575007Z"
     },
     {
       "id": "RH26-A3-R-aa06d2d6",
@@ -15567,6 +15583,75 @@
         "payload_hash": "7c56f02c9a86263f4fc841d07a807f26a0eea605151b25ed22189051a5793fc8",
         "previous_hash": "89721dd0f10de521f8cf23f20f283bc161fd073a70dc5dfcec1f38e0e66df404",
         "hash": "f3d8ef4647a881adf133be3112221ee24c572421ed6d987731c986a55f344207"
+      },
+      {
+        "id": "W1-complete-RH26-A2S-r158-20261124T2005Z-v1",
+        "type": "complete",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "5008679b25c10bae302de0d52c6e730ac69400c8:lab/factory/commands/2026-11-24/W1-complete-RH26-A2S-r158-20261124T2005Z-v1.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-complete-RH26-A2S-r158-20261124T2005Z-v1",
+          "type": "complete",
+          "expected_revision": 158,
+          "task_id": "RH26-A2-R-7e986a08-S",
+          "lease_token": "169d79b2061d806bdf3c9880c7140abf3a3a4189",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/project-coordination",
+              "commit": "9a11c0a012cde0e181463691bb2ee3ce1bee38b1",
+              "report_path": "lab/factory/decisions/RH26-A2-R-7e986a08-S/W1-RH26-A2S-20261124T1905Z-v1/REPORT.md",
+              "result_path": "lab/factory/decisions/RH26-A2-R-7e986a08-S/W1-RH26-A2S-20261124T1905Z-v1/RESULT.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T20:06:34.575007Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/project-coordination",
+              "commit": "9a11c0a012cde0e181463691bb2ee3ce1bee38b1",
+              "report_path": "lab/factory/decisions/RH26-A2-R-7e986a08-S/W1-RH26-A2S-20261124T1905Z-v1/REPORT.md",
+              "result_path": "lab/factory/decisions/RH26-A2-R-7e986a08-S/W1-RH26-A2S-20261124T1905Z-v1/RESULT.json"
+            },
+            "attempt_id": null,
+            "task_id": "RH26-A2-R-7e986a08-S",
+            "evidence_class": "source-pinned synthesis of independently reviewed written arguments and exact finite controls",
+            "scientific_verdict": "A2 reviewed correct-with-scope; fixed-lattice cyclotomic algebra separates support, uniform divisibility and local image length; known mathematics, explanatory value only",
+            "narrative_verdict": "faithful",
+            "target_commit": null,
+            "no_continuation": false
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "a05bfacb65cb3067c96f60145f0d29bc44367942",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "5008679b25c10bae302de0d52c6e730ac69400c8",
+            "path": "lab/factory/commands/2026-11-24/W1-complete-RH26-A2S-r158-20261124T2005Z-v1.json",
+            "blob_sha": "7927446817255920d1b6699e3cef3b27baa7864a",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "5008679b25c10bae302de0d52c6e730ac69400c8",
+          "path": "lab/factory/commands/2026-11-24/W1-complete-RH26-A2S-r158-20261124T2005Z-v1.json",
+          "blob_sha": "7927446817255920d1b6699e3cef3b27baa7864a",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 159,
+        "recorded_at": "2026-11-24T20:06:34.575007Z",
+        "payload_hash": "feb4879ef290f528afce82e2916fd4bc13b55261426390150b5167182347795e",
+        "previous_hash": "f3d8ef4647a881adf133be3112221ee24c572421ed6d987731c986a55f344207",
+        "hash": "61e13d4a420676437bdc92abcdf6b24475eac96455f8a06e584bd54c968f2f09"
       }
     ],
     "receipts": {
@@ -18813,6 +18898,30 @@
             "heartbeat_at": "2026-11-24T19:46:07.307306Z",
             "lease_expires_at": "2026-11-24T21:16:07.307306Z"
           }
+        }
+      },
+      "W1-complete-RH26-A2S-r158-20261124T2005Z-v1": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-complete-RH26-A2S-r158-20261124T2005Z-v1",
+        "fingerprint": "c413771188e8df97128847e213ba69c971b4f3f99755eed391ce78a059927774",
+        "status": "accepted",
+        "type": "complete",
+        "worker_id": "W1",
+        "revision": 159,
+        "recorded_at": "2026-11-24T20:06:34.575007Z",
+        "response": {
+          "status": "completed",
+          "artifact": {
+            "branch": "research/project-coordination",
+            "commit": "9a11c0a012cde0e181463691bb2ee3ce1bee38b1",
+            "report_path": "lab/factory/decisions/RH26-A2-R-7e986a08-S/W1-RH26-A2S-20261124T1905Z-v1/REPORT.md",
+            "result_path": "lab/factory/decisions/RH26-A2-R-7e986a08-S/W1-RH26-A2S-20261124T1905Z-v1/RESULT.json",
+            "evidence_class": "source-pinned synthesis of independently reviewed written arguments and exact finite controls",
+            "scientific_verdict": "A2 reviewed correct-with-scope; fixed-lattice cyclotomic algebra separates support, uniform divisibility and local image length; known mathematics, explanatory value only",
+            "no_continuation": false,
+            "review_status": "not-applicable"
+          },
+          "recovered": false
         }
       }
     },

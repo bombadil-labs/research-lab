@@ -60,7 +60,7 @@ class API:
             raw=base64.b64decode(''.join(source['content'].split()),validate=True)
             require(len(raw)==size,'Blob byte length mismatch')
             import hashlib
-            require(hashlib.sha1(('blob '+str(size)+'\\0').encode()+raw).hexdigest()==r['sha'],
+            require(hashlib.sha1(('blob '+str(size)).encode()+bytes([0])+raw).hexdigest()==r['sha'],
                     'Git blob content hash mismatch')
             return raw.decode('utf-8'),r['sha']
         except (ValueError,UnicodeError) as exc:

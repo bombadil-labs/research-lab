@@ -1,15 +1,15 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 121,
-  "updated_at": "2026-11-24T10:46:10.764099Z",
-  "last_writer": "gateway:W3",
+  "revision": 122,
+  "updated_at": "2026-11-24T11:05:51.672632Z",
+  "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": null
+      "current_task": "RH26-C1"
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -3544,10 +3544,18 @@
         "commit": "f6ccff5b2f2a2df78c4cb2013bf4dbdc85a162ca",
         "path": "lab/factory/decisions/plan:rh26-analytic-observers:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1/W3-RH26-C-plan-20261124T0845Z-j7n4/PACKET-RH26-C1.md"
       },
-      "status": "ready",
-      "attempt": 0,
-      "generation": 0,
-      "owner": null,
+      "status": "running",
+      "attempt": 1,
+      "generation": 1,
+      "owner": {
+        "worker_id": "W1",
+        "run_id": "W1-RH26-C1-20261124T1105Z-d4n7",
+        "token": "cf97cc89fb0becdc0790c90149c32e6338cb2e89",
+        "generation": 1,
+        "claimed_at": "2026-11-24T11:05:51.672632Z",
+        "heartbeat_at": "2026-11-24T11:05:51.672632Z",
+        "lease_expires_at": "2026-11-24T12:35:51.672632Z"
+      },
       "authored_by": [],
       "approval_required": false,
       "created_at": "2026-11-24T09:47:43.668808Z",
@@ -3560,7 +3568,24 @@
         "path": "lab/factory/commands/2026-11-24/W3-enqueue-RH26-C-finalize-r115-20261124T0945Z-k2v7.json",
         "blob_sha": "27ded2fad1c05891fb53e885ff175698c54259de",
         "github_actor": "mbilokonsky"
-      }
+      },
+      "attempts_v4": [
+        {
+          "id": "W1-claim-RH26-C1-20261124T1105Z-d4n7",
+          "worker_id": "W1",
+          "run_id": "W1-RH26-C1-20261124T1105Z-d4n7",
+          "token": "cf97cc89fb0becdc0790c90149c32e6338cb2e89",
+          "generation": 1,
+          "state": "running",
+          "started_at": "2026-11-24T11:05:51.672632Z",
+          "progress_at": "2026-11-24T11:05:51.672632Z",
+          "heartbeat_at": "2026-11-24T11:05:51.672632Z",
+          "checkpoints": [],
+          "adopted_checkpoints": [],
+          "speculative": false,
+          "replaced_attempt_ids": []
+        }
+      ]
     },
     {
       "id": "RH26-C2",
@@ -11893,6 +11918,53 @@
         "payload_hash": "911d6d56257aaed95e19130f2e0f13e8d621813f65f37f58cbd79130ab29dcf2",
         "previous_hash": "66791acc74939c495c6771a8b363516c38959792e7ed6942310b586927cc4828",
         "hash": "9608ae430756d2d9520937f715c701a4150370dedc55395aa555944abf45454a"
+      },
+      {
+        "id": "W1-claim-RH26-C1-20261124T1105Z-d4n7",
+        "type": "claim",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "c0a24523dc3d61d65b15ce36e1c265ae2de9d9e8:lab/factory/commands/2026-11-24/W1-claim-RH26-C1-20261124T1105Z-d4n7.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-claim-RH26-C1-20261124T1105Z-d4n7",
+          "type": "claim",
+          "expected_revision": 121,
+          "task_id": "RH26-C1",
+          "run_id": "W1-RH26-C1-20261124T1105Z-d4n7",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T11:05:51.672632Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "cf97cc89fb0becdc0790c90149c32e6338cb2e89",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "c0a24523dc3d61d65b15ce36e1c265ae2de9d9e8",
+            "path": "lab/factory/commands/2026-11-24/W1-claim-RH26-C1-20261124T1105Z-d4n7.json",
+            "blob_sha": "142f750e024938243c45f4574262846cc65a0f39",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "c0a24523dc3d61d65b15ce36e1c265ae2de9d9e8",
+          "path": "lab/factory/commands/2026-11-24/W1-claim-RH26-C1-20261124T1105Z-d4n7.json",
+          "blob_sha": "142f750e024938243c45f4574262846cc65a0f39",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 122,
+        "recorded_at": "2026-11-24T11:05:51.672632Z",
+        "payload_hash": "795be1ef000202e979940d80dfd9d93d46a1516ee06aea71eb361667f6966a08",
+        "previous_hash": "9608ae430756d2d9520937f715c701a4150370dedc55395aa555944abf45454a",
+        "hash": "a171fbb082bb8dba83ff04c043662e34d76ba3573862363ec8bdf2572ce526d2"
       }
     ],
     "receipts": {
@@ -14319,6 +14391,29 @@
             "claimed_at": "2026-11-24T10:46:10.764099Z",
             "heartbeat_at": "2026-11-24T10:46:10.764099Z",
             "lease_expires_at": "2026-11-24T12:16:10.764099Z"
+          }
+        }
+      },
+      "W1-claim-RH26-C1-20261124T1105Z-d4n7": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-claim-RH26-C1-20261124T1105Z-d4n7",
+        "fingerprint": "96c5a2f0ab81ec1ec577ed31fdb66fa82a241271d3c621bfc406b833d4968c4e",
+        "status": "accepted",
+        "type": "claim",
+        "worker_id": "W1",
+        "revision": 122,
+        "recorded_at": "2026-11-24T11:05:51.672632Z",
+        "response": {
+          "task_id": "RH26-C1",
+          "attempt_id": "W1-claim-RH26-C1-20261124T1105Z-d4n7",
+          "owner": {
+            "worker_id": "W1",
+            "run_id": "W1-RH26-C1-20261124T1105Z-d4n7",
+            "token": "cf97cc89fb0becdc0790c90149c32e6338cb2e89",
+            "generation": 1,
+            "claimed_at": "2026-11-24T11:05:51.672632Z",
+            "heartbeat_at": "2026-11-24T11:05:51.672632Z",
+            "lease_expires_at": "2026-11-24T12:35:51.672632Z"
           }
         }
       }

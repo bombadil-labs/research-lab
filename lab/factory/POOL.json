@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 125,
-  "updated_at": "2026-11-24T11:47:26.938858Z",
-  "last_writer": "gateway:GATEWAY",
+  "revision": 126,
+  "updated_at": "2026-11-24T12:12:06.910161Z",
+  "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -3612,9 +3612,39 @@
           "generation": 1,
           "state": "running",
           "started_at": "2026-11-24T11:05:51.672632Z",
-          "progress_at": "2026-11-24T11:05:51.672632Z",
-          "heartbeat_at": "2026-11-24T11:05:51.672632Z",
-          "checkpoints": [],
+          "progress_at": "2026-11-24T12:12:06.910161Z",
+          "heartbeat_at": "2026-11-24T12:12:06.910161Z",
+          "checkpoints": [
+            {
+              "ref": {
+                "branch": "research/factory-work",
+                "commit": "a502f38b1a9e6f64a007ba9407715a4a02a12ac3",
+                "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/checkpoints/1.json"
+              },
+              "branch": "research/factory-work",
+              "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/checkpoints/1.json",
+              "commit": "a502f38b1a9e6f64a007ba9407715a4a02a12ac3",
+              "task_id": "RH26-C1",
+              "attempt_id": "W1-claim-RH26-C1-20261124T1105Z-d4n7",
+              "stage": 1,
+              "progress_summary": "All frozen exact finite checks passed through n=10000; directly inspected S1 pp.5,30 and S2 p.8, confirming kernel and centering. Arithmetic log-polynomial symbolic coefficients and rational weights; cutoff and atom controls passed.",
+              "remaining_work": "Write exact derivations, explicit zero-extension boundary correction and limitations, source manifest, result and typed finding bundle.",
+              "contributors": [
+                "W1"
+              ],
+              "evidence": [
+                {
+                  "commit": "ec595a155ce0e3ddb9c2cc5f412ded0eec704b53",
+                  "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/checks.py"
+                },
+                {
+                  "commit": "8c60d5aa0497e31d6ac19b2cb5408b2739f99e3b",
+                  "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/checks.json"
+                }
+              ],
+              "host_verified": true
+            }
+          ],
           "adopted_checkpoints": [],
           "speculative": false,
           "replaced_attempt_ids": []
@@ -12289,6 +12319,88 @@
         "payload_hash": "e53edef6e131f51d85b1e748096c876e55ddec577a38f26e6427205fa68be459",
         "previous_hash": "daa862cf4c37aaf05f0f71cd7b8b130e512981a3bd099951a132eb6f26358ed8",
         "hash": "35a26f03824e8a1d70266f305bf063efe286477a09a3cb786a5fc96024fa2ff6"
+      },
+      {
+        "id": "W1-checkpoint-RH26-C1-20261124T1205Z-k9s2",
+        "type": "checkpoint",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "cb41bfae607d7fe3e48e7e6587828057d44bc0d3:lab/factory/commands/2026-11-24/W1-checkpoint-RH26-C1-20261124T1205Z-k9s2.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-checkpoint-RH26-C1-20261124T1205Z-k9s2",
+          "type": "checkpoint",
+          "expected_revision": 125,
+          "task_id": "RH26-C1",
+          "attempt_id": "W1-claim-RH26-C1-20261124T1105Z-d4n7",
+          "lease_token": "cf97cc89fb0becdc0790c90149c32e6338cb2e89",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/factory-work",
+              "commit": "a502f38b1a9e6f64a007ba9407715a4a02a12ac3",
+              "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/checkpoints/1.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T12:12:06.910161Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "68505012d43b1b53d729a3399e1298480545c023",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "cb41bfae607d7fe3e48e7e6587828057d44bc0d3",
+            "path": "lab/factory/commands/2026-11-24/W1-checkpoint-RH26-C1-20261124T1205Z-k9s2.json",
+            "blob_sha": "6da16ab5adac623bfd8ef99befd6c27bb496511d",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": {
+            "ref": {
+              "branch": "research/factory-work",
+              "commit": "a502f38b1a9e6f64a007ba9407715a4a02a12ac3",
+              "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/checkpoints/1.json"
+            },
+            "branch": "research/factory-work",
+            "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/checkpoints/1.json",
+            "commit": "a502f38b1a9e6f64a007ba9407715a4a02a12ac3",
+            "task_id": "RH26-C1",
+            "attempt_id": "W1-claim-RH26-C1-20261124T1105Z-d4n7",
+            "stage": 1,
+            "progress_summary": "All frozen exact finite checks passed through n=10000; directly inspected S1 pp.5,30 and S2 p.8, confirming kernel and centering. Arithmetic log-polynomial symbolic coefficients and rational weights; cutoff and atom controls passed.",
+            "remaining_work": "Write exact derivations, explicit zero-extension boundary correction and limitations, source manifest, result and typed finding bundle.",
+            "contributors": [
+              "W1"
+            ],
+            "evidence": [
+              {
+                "commit": "ec595a155ce0e3ddb9c2cc5f412ded0eec704b53",
+                "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/checks.py"
+              },
+              {
+                "commit": "8c60d5aa0497e31d6ac19b2cb5408b2739f99e3b",
+                "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/checks.json"
+              }
+            ]
+          }
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "cb41bfae607d7fe3e48e7e6587828057d44bc0d3",
+          "path": "lab/factory/commands/2026-11-24/W1-checkpoint-RH26-C1-20261124T1205Z-k9s2.json",
+          "blob_sha": "6da16ab5adac623bfd8ef99befd6c27bb496511d",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 126,
+        "recorded_at": "2026-11-24T12:12:06.910161Z",
+        "payload_hash": "d066da32a2218e889f0ce5e109488e68958fec228760a2f36f364b350708b4af",
+        "previous_hash": "35a26f03824e8a1d70266f305bf063efe286477a09a3cb786a5fc96024fa2ff6",
+        "hash": "2942eed772a147855f2b6b4f43ad92c758cea1afda615ec7b76fbf74101b9441"
       }
     ],
     "receipts": {
@@ -14811,6 +14923,21 @@
           "counts": {
             "verified": 1
           }
+        }
+      },
+      "W1-checkpoint-RH26-C1-20261124T1205Z-k9s2": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-checkpoint-RH26-C1-20261124T1205Z-k9s2",
+        "fingerprint": "f90089e4f2444e0949d0a82b5e0396fd4cf0aeb51b895f0bf794947c5b3d1964",
+        "status": "accepted",
+        "type": "checkpoint",
+        "worker_id": "W1",
+        "revision": 126,
+        "recorded_at": "2026-11-24T12:12:06.910161Z",
+        "response": {
+          "attempt_id": "W1-claim-RH26-C1-20261124T1105Z-d4n7",
+          "stage": 1,
+          "progress_at": "2026-11-24T12:12:06.910161Z"
         }
       }
     },

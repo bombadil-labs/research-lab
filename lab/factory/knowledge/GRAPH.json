@@ -48,6 +48,15 @@
       }
     },
     {
+      "id": "artifact:4b26c8b390ed189c23c9356a57492af4b41a88a165967f60ceb6488baa12a2da",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "58eec6eae2877b3a49e02677a6631362729f8161",
+        "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:55df76c86f925b75980322b0b8df20efdf2c067f14fdfd6c600e7b4bc4d1e787",
       "kind": "ArtifactRevision",
       "ref": {
@@ -310,6 +319,45 @@
       ]
     },
     {
+      "id": "claim:28a02d5f8013bffc3ee4459946e047cc6e88ec168362d96f502557e9b7612c40",
+      "kind": "ClaimRevision",
+      "logical_id": "lift26-u1-rule90-linear-control",
+      "statement": "For the same finite ring sizes 8 and 12, rule 90's cumulative defect-function rank saturates by depth 2 and its same-resolution nearest-neighbor XOR derivative commutes with one-step evolution on all enumerated states.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "systems": "ECA90 periodic binary rings",
+        "sizes": [
+          8,
+          12
+        ],
+        "time_depths": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "derivative": "nearest-neighbor XOR"
+      },
+      "assumptions": [
+        "Specified ECA convention and periodic boundaries"
+      ],
+      "limitations": [
+        "A finite exact check, not an asymptotic proof; additive linearity is established prior art"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "54a3920583ba2540ec4b64f9ebfca250f5456ce9",
+          "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/experiment.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a710d7b4a66b0f7412eeabdede9d0996e03f04ca",
+          "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/checks.json"
+        }
+      ]
+    },
+    {
       "id": "claim:296bd87252ec581a7ec9a99623849c0363f1919c311a219d2ebc9f3aab418212",
       "kind": "ClaimRevision",
       "logical_id": "IG26-D-U1:compression-versus-horizon:v1",
@@ -464,6 +512,54 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "a95742543fb73a0fb659551c3e6aad84ffbbbbb0",
           "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:5a6a470e62ae4461702e9fcaf18d8b63179d5f92d87943aed61a2922c83725a5",
+      "kind": "ClaimRevision",
+      "logical_id": "lift26-u1-rank-versus-common-zero",
+      "statement": "For n=8,12 periodic ECAs 54 and 110 under the specified block-parity scale defect, cumulative GF(2) truth-table rank increases by n/2 on each of depths 1..4, yet the common zero-defect set stops shrinking after depth 2 (n=12: Rule 54 six states; Rule 110 four states).",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "systems": "periodic 1D ECA 54 and 110",
+        "sizes": [
+          8,
+          12
+        ],
+        "time_depths": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "projection": "adjacent-block XOR",
+        "measure": "Boolean truth-table function rank and nested exact zero sets"
+      },
+      "assumptions": [
+        "Use usual ECA local truth-table convention and same rule on coarse ring",
+        "Uniform enumeration of all 2^n initial microstates"
+      ],
+      "limitations": [
+        "No result for arbitrary n or theta lifts",
+        "Truth-table rank does not imply independent vanishing conditions, and these zero cores may be familiar invariant sets",
+        "Single shuffled-label control not statistical evidence"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "54a3920583ba2540ec4b64f9ebfca250f5456ce9",
+          "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/experiment.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a710d7b4a66b0f7412eeabdede9d0996e03f04ca",
+          "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/checks.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "20287404c2a8e21fbbaaba9a673c5548e79c711f",
+          "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/zero_cores.json"
         }
       ]
     },
@@ -881,6 +977,31 @@
       ]
     },
     {
+      "id": "claim:abe51c0ae66751b8298f0ce086f4d2d182b878ff897c79f1010d6ac0c384dfd2",
+      "kind": "ClaimRevision",
+      "logical_id": "lift26-u1-no-theta-equivalence",
+      "statement": "The finite ECA scale-map calculations do not implement or substantiate a theta-correspondence/Stepanov multiplicity mechanism; interpreting block-parity P as Alp\u00f6ge's automorphic theta lifts remains an untested analogy.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "interpretation only; not a mathematical theorem",
+        "source": "motivating expositions"
+      },
+      "assumptions": [
+        "Use terms 'theta lift', 'scale map' and Wet Math D with distinct domains/codomains"
+      ],
+      "limitations": [
+        "Human formal reading of full Lean GRH development not performed",
+        "No novelty claim and no RH implication"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a3dfbd6306d85de7d61afd432ae04c3bcfc85e30",
+          "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/SOURCE_MANIFEST.json"
+        }
+      ]
+    },
+    {
       "id": "claim:dd3136e5e8a9768f0ae9986e03003936c09947c484f1e652239aa55940de7f83",
       "kind": "ClaimRevision",
       "logical_id": "IG26-A-U1:constant-row-limitation:v1",
@@ -1057,6 +1178,43 @@
       ]
     },
     {
+      "id": "claim:f971e946f457e536684cac7d2eb6519f50641741d6b0d33ffece40d1329d7650",
+      "kind": "ClaimRevision",
+      "logical_id": "lift26-u1-memory-budget",
+      "statement": "Under uniform s0 and a fixed Bayes-optimal 0\u20131 joint two-step coarse-outcome classifier, one old coarse bit improves on coarse-only for finite rules 54 and 110, but one current microstate bit at equal nominal label budget yields higher accuracy for n=8 and 12; rule 90 shows no improvement.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "systems": "ECA54,90,110",
+        "sizes": [
+          8,
+          12
+        ],
+        "sampling": "uniform all s0",
+        "target": "joint P(s2),P(s3)",
+        "metric": "Bayes-optimal 0-1 success under finite law"
+      },
+      "assumptions": [
+        "One preselected bit only; no hyperparameter search"
+      ],
+      "limitations": [
+        "Does not reproduce IG26-B's TV objective",
+        "Occupied observation labels differ despite equal nominal bit budget",
+        "No claim of universal optimality"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "8f98d2a225b5cd63c1f3f108f45f4ecfb10931ba",
+          "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/memory_control.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a61a35d3b36ebf21554032712a81b32715cbb312",
+          "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/memory_scores.json"
+        }
+      ]
+    },
+    {
       "id": "intuition:IP-09",
       "kind": "UnresolvedReference",
       "status": "not silently merged"
@@ -1070,6 +1228,11 @@
       "id": "question:gluing-adequacy",
       "kind": "Question",
       "question_id": "gluing-adequacy"
+    },
+    {
+      "id": "question:iterated-lift-multiplicity",
+      "kind": "Question",
+      "question_id": "iterated-lift-multiplicity"
     },
     {
       "id": "question:residual-memory-closure",
@@ -1377,6 +1540,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:2f39bc9d7d881645367fc05b510dd5b6aef5b5ebc8cb92bba3ec4ed48eaf29a0",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:f971e946f457e536684cac7d2eb6519f50641741d6b0d33ffece40d1329d7650"
+        ],
+        "artifact": [
+          "artifact:4b26c8b390ed189c23c9356a57492af4b41a88a165967f60ceb6488baa12a2da"
+        ],
+        "question": [
+          "question:iterated-lift-multiplicity"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "58eec6eae2877b3a49e02677a6631362729f8161",
+        "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-24T04:49:47.263410Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:35feed985c1e8330e1bc36b5da6004537ad208ba2430aec6a666a6f9ed269584",
       "predicate": "reported_in",
       "roles": {
@@ -1497,6 +1684,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:653b62307489341ec6460fade631c267effde55d4f4294f2cc5d018e5e42e512",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:28a02d5f8013bffc3ee4459946e047cc6e88ec168362d96f502557e9b7612c40"
+        ],
+        "artifact": [
+          "artifact:4b26c8b390ed189c23c9356a57492af4b41a88a165967f60ceb6488baa12a2da"
+        ],
+        "question": [
+          "question:iterated-lift-multiplicity"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "58eec6eae2877b3a49e02677a6631362729f8161",
+        "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-24T04:49:47.263410Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:657fd9d51478864d0470bb63c9d8db43a197392134fe872616485da80f7a29b7",
       "predicate": "reported_support_within_scope",
       "roles": {
@@ -1594,6 +1805,30 @@
       },
       "asserted_by": "W1",
       "recorded_at": "2026-11-17T05:10:44.977592Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:89326b0c28bcb876b061f38a2a0881951c4fab7fb2311def2512f313a1772c13",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:abe51c0ae66751b8298f0ce086f4d2d182b878ff897c79f1010d6ac0c384dfd2"
+        ],
+        "artifact": [
+          "artifact:4b26c8b390ed189c23c9356a57492af4b41a88a165967f60ceb6488baa12a2da"
+        ],
+        "question": [
+          "question:iterated-lift-multiplicity"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "58eec6eae2877b3a49e02677a6631362729f8161",
+        "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-24T04:49:47.263410Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -1906,6 +2141,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:c807069e5ba8f955d87af1c14979bfc04d5d9d911c6c962d37db82075649df74",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:5a6a470e62ae4461702e9fcaf18d8b63179d5f92d87943aed61a2922c83725a5"
+        ],
+        "artifact": [
+          "artifact:4b26c8b390ed189c23c9356a57492af4b41a88a165967f60ceb6488baa12a2da"
+        ],
+        "question": [
+          "question:iterated-lift-multiplicity"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "58eec6eae2877b3a49e02677a6631362729f8161",
+        "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-24T04:49:47.263410Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:ccfc4f0aead2a302f967bb3b3c6114be20c1133758b909569f593cf4c729b9cc",
       "predicate": "reported_in",
       "roles": {
@@ -1985,5 +2244,5 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "content_sha256": "8fbbfc3f3bc0b4febb18be17ad328593a5d570f0f20c70dc2d94a3977dfdc3c1"
+  "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
 }

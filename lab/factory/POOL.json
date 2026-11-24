@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 110,
-  "updated_at": "2026-11-24T08:06:52.689087Z",
-  "last_writer": "gateway:W1",
+  "revision": 111,
+  "updated_at": "2026-11-24T08:26:51.826143Z",
+  "last_writer": "gateway:W2",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -3170,9 +3170,35 @@
           "generation": 1,
           "state": "running",
           "started_at": "2026-11-24T07:25:58.065413Z",
-          "progress_at": "2026-11-24T07:25:58.065413Z",
-          "heartbeat_at": "2026-11-24T07:25:58.065413Z",
-          "checkpoints": [],
+          "progress_at": "2026-11-24T08:26:51.826143Z",
+          "heartbeat_at": "2026-11-24T08:26:51.826143Z",
+          "checkpoints": [
+            {
+              "ref": {
+                "branch": "research/factory-work",
+                "commit": "c6dcc7a473ba7b2137f44a36f4089ac930abd0ac",
+                "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/checkpoints/1.json"
+              },
+              "branch": "research/factory-work",
+              "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/checkpoints/1.json",
+              "commit": "c6dcc7a473ba7b2137f44a36f4089ac930abd0ac",
+              "task_id": "RH26-B1",
+              "attempt_id": "W2-claim-RH26-B1-20261124T0725Z-v1",
+              "stage": 1,
+              "progress_summary": "Executed exact saturation-index controls: 542 rank-preserved steps, 1626 prime checks, no discrepancy, 17 rank-drop stops and 11 rejected initial matrices. Independent saturated basis via modular null relation and prime-index enlargement; directional/ambient and target-rescaling counterexamples reproduce. Read S1 I.7, II.6.8, III.6, III.11 M3 and S2 4.5, 11.",
+              "remaining_work": "Persist exact summary, proof and source-scope comparison; independent review still needed.",
+              "contributors": [
+                "W2"
+              ],
+              "evidence": [
+                {
+                  "commit": "e79500896276574a508c7f5b1ad77d69a268b22b",
+                  "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/b1.py"
+                }
+              ],
+              "host_verified": true
+            }
+          ],
           "adopted_checkpoints": [],
           "speculative": false,
           "replaced_attempt_ids": []
@@ -10632,6 +10658,84 @@
         "payload_hash": "899cddcc2b760797a53d5791106c949c2ae4272c75a3c89285b2cf2a5a64b82a",
         "previous_hash": "4a7e7d6cd02e982300fe9d91927700227409632e9037908b77bac9897f3915fa",
         "hash": "57dbe4a8e8ce36ee9fb25152468affb83414d507f292f2492ad530f97b1bff79"
+      },
+      {
+        "id": "W2-checkpoint-RH26-B1-20261124T0825Z-v1",
+        "type": "checkpoint",
+        "actor": "W2",
+        "role": "worker",
+        "authority_ref": "6264b1210a546411bd6db0e9aedd80605a77f556:lab/factory/commands/2026-11-24/W2-checkpoint-RH26-B1-20261124T0825Z-v1.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W2-checkpoint-RH26-B1-20261124T0825Z-v1",
+          "type": "checkpoint",
+          "expected_revision": 110,
+          "task_id": "RH26-B1",
+          "attempt_id": "W2-claim-RH26-B1-20261124T0725Z-v1",
+          "lease_token": "76ed4b81b8b590173fcfe7fa9ea4f5e63d698de1",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/factory-work",
+              "commit": "c6dcc7a473ba7b2137f44a36f4089ac930abd0ac",
+              "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/checkpoints/1.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T08:26:51.826143Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "87bc7923fe86d8db8d9e698f2c76f41145608e47",
+          "command_ref": {
+            "branch": "research/commands-w2",
+            "commit": "6264b1210a546411bd6db0e9aedd80605a77f556",
+            "path": "lab/factory/commands/2026-11-24/W2-checkpoint-RH26-B1-20261124T0825Z-v1.json",
+            "blob_sha": "ff328638a4945a2efb9a38728c77faebbb562aa1",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": {
+            "ref": {
+              "branch": "research/factory-work",
+              "commit": "c6dcc7a473ba7b2137f44a36f4089ac930abd0ac",
+              "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/checkpoints/1.json"
+            },
+            "branch": "research/factory-work",
+            "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/checkpoints/1.json",
+            "commit": "c6dcc7a473ba7b2137f44a36f4089ac930abd0ac",
+            "task_id": "RH26-B1",
+            "attempt_id": "W2-claim-RH26-B1-20261124T0725Z-v1",
+            "stage": 1,
+            "progress_summary": "Executed exact saturation-index controls: 542 rank-preserved steps, 1626 prime checks, no discrepancy, 17 rank-drop stops and 11 rejected initial matrices. Independent saturated basis via modular null relation and prime-index enlargement; directional/ambient and target-rescaling counterexamples reproduce. Read S1 I.7, II.6.8, III.6, III.11 M3 and S2 4.5, 11.",
+            "remaining_work": "Persist exact summary, proof and source-scope comparison; independent review still needed.",
+            "contributors": [
+              "W2"
+            ],
+            "evidence": [
+              {
+                "commit": "e79500896276574a508c7f5b1ad77d69a268b22b",
+                "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/b1.py"
+              }
+            ]
+          }
+        },
+        "command_ref": {
+          "branch": "research/commands-w2",
+          "commit": "6264b1210a546411bd6db0e9aedd80605a77f556",
+          "path": "lab/factory/commands/2026-11-24/W2-checkpoint-RH26-B1-20261124T0825Z-v1.json",
+          "blob_sha": "ff328638a4945a2efb9a38728c77faebbb562aa1",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 111,
+        "recorded_at": "2026-11-24T08:26:51.826143Z",
+        "payload_hash": "41afc5ff82fa10755da6522ccf475ad0a920d1490371bdc2def23981542aa5f4",
+        "previous_hash": "57dbe4a8e8ce36ee9fb25152468affb83414d507f292f2492ad530f97b1bff79",
+        "hash": "008e950cd431f31e9acb6f4735b1a8bdc38a017f3a05f957eb323b5e36d7cb3e"
       }
     ],
     "receipts": {
@@ -12813,6 +12917,21 @@
           },
           "recovered": false,
           "credited_worker": "W1"
+        }
+      },
+      "W2-checkpoint-RH26-B1-20261124T0825Z-v1": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W2-checkpoint-RH26-B1-20261124T0825Z-v1",
+        "fingerprint": "6603cf9d622b53380cdc5db430757a259ea9f1d03a92b3cbb14ae69b0f88810c",
+        "status": "accepted",
+        "type": "checkpoint",
+        "worker_id": "W2",
+        "revision": 111,
+        "recorded_at": "2026-11-24T08:26:51.826143Z",
+        "response": {
+          "attempt_id": "W2-claim-RH26-B1-20261124T0725Z-v1",
+          "stage": 1,
+          "progress_at": "2026-11-24T08:26:51.826143Z"
         }
       }
     },

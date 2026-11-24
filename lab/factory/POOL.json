@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 90,
-  "updated_at": "2026-11-24T04:45:16.745567Z",
-  "last_writer": "gateway:W1",
+  "revision": 91,
+  "updated_at": "2026-11-24T04:45:47.517354Z",
+  "last_writer": "gateway:W2",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -13,7 +13,7 @@
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
-      "current_task": null
+      "current_task": "LIFT26-U1"
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
@@ -2434,10 +2434,18 @@
         "commit": "1d7551ddcdba2a0b092508d59fd2ce8c5c88a27c",
         "path": "lab/factory/decisions/plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1/W1-lift-plan-20261124T0449Z/PACKET-LIFT26-U1.md"
       },
-      "status": "ready",
-      "attempt": 0,
-      "generation": 0,
-      "owner": null,
+      "status": "running",
+      "attempt": 1,
+      "generation": 1,
+      "owner": {
+        "worker_id": "W2",
+        "run_id": "W2-LIFT26-U1-20261124T0454Z",
+        "token": "f35df11d96729e1bcf5a55f3493217f65ea9132a",
+        "generation": 1,
+        "claimed_at": "2026-11-24T04:45:47.517354Z",
+        "heartbeat_at": "2026-11-24T04:45:47.517354Z",
+        "lease_expires_at": "2026-11-24T06:15:47.517354Z"
+      },
       "authored_by": [],
       "approval_required": false,
       "created_at": "2026-11-24T04:45:16.745567Z",
@@ -2450,7 +2458,24 @@
         "path": "lab/factory/commands/2026-11-24/W1-enqueue-lift-U1-finalize-20261124T0450Z.json",
         "blob_sha": "564c7bf3200b20ddecd5de25c6e5b3801abf9cef",
         "github_actor": "mbilokonsky"
-      }
+      },
+      "attempts_v4": [
+        {
+          "id": "W2-claim-LIFT26-U1-20261124T0454Z",
+          "worker_id": "W2",
+          "run_id": "W2-LIFT26-U1-20261124T0454Z",
+          "token": "f35df11d96729e1bcf5a55f3493217f65ea9132a",
+          "generation": 1,
+          "state": "running",
+          "started_at": "2026-11-24T04:45:47.517354Z",
+          "progress_at": "2026-11-24T04:45:47.517354Z",
+          "heartbeat_at": "2026-11-24T04:45:47.517354Z",
+          "checkpoints": [],
+          "adopted_checkpoints": [],
+          "speculative": false,
+          "replaced_attempt_ids": []
+        }
+      ]
     }
   ],
   "processed_intake_ids": [
@@ -7789,6 +7814,53 @@
         "payload_hash": "74f3e9394f0991e6eb4c933adea59020d1ceafe408d564423fb2286042db5f95",
         "previous_hash": "0bae115963b9ad8ba45d1e084b8018a4f47325775452a572a0f775793e0cca3f",
         "hash": "df30157e4d8eded243e12fd85a79a1f35261a19bda51ee00c8068a3a83535d26"
+      },
+      {
+        "id": "W2-claim-LIFT26-U1-20261124T0454Z",
+        "type": "claim",
+        "actor": "W2",
+        "role": "worker",
+        "authority_ref": "7cca6014f096d093ea4ad2fdd1a0074477d63e75:lab/factory/commands/2026-11-24/W2-claim-LIFT26-U1-20261124T0454Z.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W2-claim-LIFT26-U1-20261124T0454Z",
+          "type": "claim",
+          "expected_revision": 90,
+          "task_id": "LIFT26-U1",
+          "run_id": "W2-LIFT26-U1-20261124T0454Z",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T04:45:47.517354Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "f35df11d96729e1bcf5a55f3493217f65ea9132a",
+          "command_ref": {
+            "branch": "research/commands-w2",
+            "commit": "7cca6014f096d093ea4ad2fdd1a0074477d63e75",
+            "path": "lab/factory/commands/2026-11-24/W2-claim-LIFT26-U1-20261124T0454Z.json",
+            "blob_sha": "495f430c2b32d5fe98f435fa5154b0a195c1682d",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w2",
+          "commit": "7cca6014f096d093ea4ad2fdd1a0074477d63e75",
+          "path": "lab/factory/commands/2026-11-24/W2-claim-LIFT26-U1-20261124T0454Z.json",
+          "blob_sha": "495f430c2b32d5fe98f435fa5154b0a195c1682d",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 91,
+        "recorded_at": "2026-11-24T04:45:47.517354Z",
+        "payload_hash": "0bb318681c6794e399ede894a4314e2c88a0e7e4d1bfd2c960a66626b1d84e0d",
+        "previous_hash": "df30157e4d8eded243e12fd85a79a1f35261a19bda51ee00c8068a3a83535d26",
+        "hash": "2406b9fd0543c47f65814b8bb9ae9b96f13ccab8495414e30ee318d40a9590e1"
       }
     ],
     "receipts": {
@@ -9485,6 +9557,29 @@
           "enqueued_task_ids": [
             "LIFT26-U1"
           ]
+        }
+      },
+      "W2-claim-LIFT26-U1-20261124T0454Z": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W2-claim-LIFT26-U1-20261124T0454Z",
+        "fingerprint": "0e46e7c686dba4d2e01fc074a4ad2f24bb434c52c1983b1811c1eeb21d6079e8",
+        "status": "accepted",
+        "type": "claim",
+        "worker_id": "W2",
+        "revision": 91,
+        "recorded_at": "2026-11-24T04:45:47.517354Z",
+        "response": {
+          "task_id": "LIFT26-U1",
+          "attempt_id": "W2-claim-LIFT26-U1-20261124T0454Z",
+          "owner": {
+            "worker_id": "W2",
+            "run_id": "W2-LIFT26-U1-20261124T0454Z",
+            "token": "f35df11d96729e1bcf5a55f3493217f65ea9132a",
+            "generation": 1,
+            "claimed_at": "2026-11-24T04:45:47.517354Z",
+            "heartbeat_at": "2026-11-24T04:45:47.517354Z",
+            "lease_expires_at": "2026-11-24T06:15:47.517354Z"
+          }
         }
       }
     },

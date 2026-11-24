@@ -282,6 +282,15 @@
       }
     },
     {
+      "id": "artifact:e6a42dd9e5fab82567c371f9d1c973f9c7a89d544d070ce03db3a01c802aa93d",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "aa06d2d65c0957958e3419a1d5621706ba72b18c",
+        "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:f06baf6541a8d9620bad339152d9a8264e62e18419dc542e377403b715f51d6b",
       "kind": "ArtifactRevision",
       "ref": {
@@ -878,6 +887,53 @@
       ]
     },
     {
+      "id": "claim:401cecfe00fb240bdf778e733e285b0b99db48991fb87ed9b27e0a1b4254bb5d",
+      "kind": "ClaimRevision",
+      "logical_id": "rh26-a3:finite-comparison",
+      "statement": "Exact enumeration of 17,664 rule/state pairs for rules 54,90,110,150 on n=6,8,12 passes 243,796 assertions; full eight-monomial obstruction counts are 8,18,104 for Rule 54, 2,2,2 for Rule 110, and zero for both F2-linear controls.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "rules": [
+          54,
+          90,
+          110,
+          150
+        ],
+        "ring_sizes": [
+          6,
+          8,
+          12
+        ],
+        "r": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "states": "binary; higher comparisons conditional on mod2 zero defect"
+      },
+      "assumptions": [
+        "specified left-center-right convention",
+        "frozen perturbations and labeled full-span extension"
+      ],
+      "limitations": [
+        "Finite counts; independent review pending",
+        "not a universal CA discriminator"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "99563e022e6088138a706c232feccba1df895f05",
+          "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "4446dc9ac60334173977d59b6b8ef416066f51dc",
+          "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/a3.py"
+        }
+      ]
+    },
+    {
       "id": "claim:4835b0871c132497d8e0c0ce016e7e9397faf526677c0ccf50115b88188c7e2c",
       "kind": "ClaimRevision",
       "logical_id": "RH26-B2:local-gluing-null:v1",
@@ -977,6 +1033,37 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "a6ce6c3f32a9b7a42af291fbc7f2dfcdf6f3fded",
           "path": "lab/factory/work/IG26-F-U1/W2-IG26F-U1-20261119T1125Z-q8v2m6/SOURCE_MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:57662100f8e3bed84c1daef7694bf091a3b058f510141c8ba8c9b925adb38b28",
+      "kind": "ClaimRevision",
+      "logical_id": "rh26-a3:wider-lift-falsifier",
+      "statement": "On alternating Rule 110 input, replacing E by E-c(c-1) leaves its binary values unchanged but makes G exactly zero; the restricted cokernel obstruction does not survive arbitrary polynomial extensions.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "even cyclic rings n>=4, alternating binary state"
+      },
+      "assumptions": [
+        "D=T-I",
+        "canonical multilinear starting lift",
+        "c denotes center coordinate"
+      ],
+      "limitations": [
+        "Not a statement about all inputs or all rules",
+        "no RH equivalence"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "99563e022e6088138a706c232feccba1df895f05",
+          "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "4446dc9ac60334173977d59b6b8ef416066f51dc",
+          "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/a3.py"
         }
       ]
     },
@@ -1433,6 +1520,38 @@
       ]
     },
     {
+      "id": "claim:83abb0be8e944c82061bc2a8bc910bab3462103ae2b0ac32561acab9527f4731",
+      "kind": "ClaimRevision",
+      "logical_id": "rh26-a3:conditional-cokernel",
+      "statement": "On a binary state with even G, the class of G/2 modulo 2 in the cokernel of H\u21a6DH-H\u2218D is invariant under coefficient-even translation-equivariant radius-one polynomial lift perturbations; for Rule 110 alternating input this class is nonzero.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "fixed binary state, first coefficient, translation-equivariant radius-one integer polynomial lift group"
+      },
+      "assumptions": [
+        "G even",
+        "same fixed D",
+        "coefficient-even perturbations"
+      ],
+      "limitations": [
+        "Statewise quotient, not simultaneous global lift",
+        "does not cover all polynomial lifts agreeing on the Boolean cube",
+        "no priority claim"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "99563e022e6088138a706c232feccba1df895f05",
+          "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "4446dc9ac60334173977d59b6b8ef416066f51dc",
+          "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/a3.py"
+        }
+      ]
+    },
+    {
       "id": "claim:86437ad5166793706a8f7d4a232f98f0ee616a21ad69b68860a37b1ace3b381c",
       "kind": "ClaimRevision",
       "logical_id": "RH26-A2-smith-controls",
@@ -1855,6 +1974,44 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "a87f1a8a2678923695ddb8ed0d9576935e1f6686",
           "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/eca54_output.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:e6376b3ae978a24094b88ce2e28ff615a92854441f4f5ca254bd8544505d3011",
+      "kind": "ClaimRevision",
+      "logical_id": "rh26-a3:lift-difference",
+      "statement": "For D=T-I and coefficient-even lift perturbations E'=E+2H, G(E')-G(E)=2(DH-H\u2218D). Rule 90 on a six-cell single-pulse state has zero canonical defect and nonzero defect under +2lc.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "integer polynomial radius-one cyclic CA",
+        "ring": "Z/2^r",
+        "r": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "assumptions": [
+        "fixed D and input",
+        "same Boolean rule",
+        "coefficient-even local perturbation"
+      ],
+      "limitations": [
+        "No intrinsic higher valuation for arbitrary lift",
+        "no automorphic implication"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "99563e022e6088138a706c232feccba1df895f05",
+          "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "4446dc9ac60334173977d59b6b8ef416066f51dc",
+          "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/a3.py"
         }
       ]
     },
@@ -2352,6 +2509,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:0f5e447146d504eae1cb3fff34059eb0db12237d081307cbf07c5acafcda6f64",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:e6376b3ae978a24094b88ce2e28ff615a92854441f4f5ca254bd8544505d3011"
+        ],
+        "artifact": [
+          "artifact:e6a42dd9e5fab82567c371f9d1c973f9c7a89d544d070ce03db3a01c802aa93d"
+        ],
+        "question": [
+          "question:rh26-local-height"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "aa06d2d65c0957958e3419a1d5621706ba72b18c",
+        "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-24T19:28:23.799618Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:100fac7dd02c621d432b646a5b814bc20490f849bc09470ed33aa76a5aeb3ec4",
       "predicate": "reported_in",
       "roles": {
@@ -2397,6 +2578,30 @@
       },
       "asserted_by": "W2",
       "recorded_at": "2026-11-19T11:35:38.885293Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:1439537e53b291ae8e2fa5c8b9f104b887bc2a95d68b9fa6c7993ba418ae62cf",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:83abb0be8e944c82061bc2a8bc910bab3462103ae2b0ac32561acab9527f4731"
+        ],
+        "artifact": [
+          "artifact:e6a42dd9e5fab82567c371f9d1c973f9c7a89d544d070ce03db3a01c802aa93d"
+        ],
+        "question": [
+          "question:rh26-local-height"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "aa06d2d65c0957958e3419a1d5621706ba72b18c",
+        "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-24T19:28:23.799618Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -2805,6 +3010,30 @@
       },
       "asserted_by": "W1",
       "recorded_at": "2026-11-17T05:10:44.977592Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:5c1868c000a46c734ca2f7af9b2ddeed8466aeca508578fb70617655741f19d8",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:401cecfe00fb240bdf778e733e285b0b99db48991fb87ed9b27e0a1b4254bb5d"
+        ],
+        "artifact": [
+          "artifact:e6a42dd9e5fab82567c371f9d1c973f9c7a89d544d070ce03db3a01c802aa93d"
+        ],
+        "question": [
+          "question:rh26-local-height"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "aa06d2d65c0957958e3419a1d5621706ba72b18c",
+        "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-24T19:28:23.799618Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -3646,10 +3875,34 @@
       "asserted_by": "W1",
       "recorded_at": "2026-11-17T14:12:49.216680Z",
       "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:f8df502bb2e7dde4a3b3b5c035267d3b2813fe281935b25485c1c15a6b3dc0ce",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:57662100f8e3bed84c1daef7694bf091a3b058f510141c8ba8c9b925adb38b28"
+        ],
+        "artifact": [
+          "artifact:e6a42dd9e5fab82567c371f9d1c973f9c7a89d544d070ce03db3a01c802aa93d"
+        ],
+        "question": [
+          "question:rh26-local-height"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "aa06d2d65c0957958e3419a1d5621706ba72b18c",
+        "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-24T19:28:23.799618Z",
+      "extraction": "worker-reported, not automatic verification"
     }
   ],
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "content_sha256": "233c969625b37c1f7e3e2dd193e2f5ff6af55d0b14e3573901bf8da03afa28e3"
+  "content_sha256": "7ab977c01a58232c2454febb616fbec0d1ecbc93fd4867e50ce0ba1e21326fb8"
 }

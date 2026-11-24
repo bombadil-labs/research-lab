@@ -201,6 +201,15 @@
       }
     },
     {
+      "id": "artifact:d4e7f9a95ac8923fe5f6db16e736646ab7e991285ee01254e8fdefd979e48dff",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "bac17d4791113f733a5a082630959c12cc6347f3",
+        "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:d5e8b138f4ee6e52f9156996d84280eef14224de426a2737a05afad608b1493d",
       "kind": "ArtifactRevision",
       "ref": {
@@ -409,6 +418,45 @@
       ]
     },
     {
+      "id": "claim:1affcbe7ba891220814fecb9de1f9935d3a372208540ee091335e993df139550",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-B2:finite-controls:v1",
+      "statement": "All 87 structured, 55 direct-sum, 36 null, 240 random-map and 2 CRT controls passed; 26 random cases had nontrivial quotient.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "primes": [
+          2,
+          3,
+          5
+        ],
+        "max_prime_power": 125,
+        "random_seed": 2602
+      },
+      "assumptions": [
+        "Recorded finite execution"
+      ],
+      "limitations": [
+        "Cardinality comparison rather than explicit map in random cases; finite tests not general proof"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a85eba7362d72a75d344504145e13da552a78d1c",
+          "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "4849f769517d153eeaa2815e9ac010255767ac5a",
+          "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/checks.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "110d4c774d310658523e1f8914a6d345563a2934",
+          "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/checks-summary.json"
+        }
+      ]
+    },
+    {
       "id": "claim:28a02d5f8013bffc3ee4459946e047cc6e88ec168362d96f502557e9b7612c40",
       "kind": "ClaimRevision",
       "logical_id": "lift26-u1-rule90-linear-control",
@@ -561,6 +609,29 @@
       ]
     },
     {
+      "id": "claim:2f4239ec76d7fa427e61420837fe39b3fa1e39f63df9513aae921f402f1219ce",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-B2:intersection-quotient:v1",
+      "statement": "For an abelian group map f and subgroups L,M, the quotient of the intersection of images by the image of the intersection is isomorphic to ((L+M)\u2229ker f)/((L\u2229ker f)+(M\u2229ker f)).",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "abelian groups"
+      },
+      "assumptions": [
+        "f homomorphism; L,M subgroups"
+      ],
+      "limitations": [
+        "Elementary known exact-sequence mathematics; no source automorphic equivalence"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a85eba7362d72a75d344504145e13da552a78d1c",
+          "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
       "id": "claim:30ac047943c7da6eaf285e4bd22f40e556b1614c9a7a45bf6c5a5dd0ac5d1e39",
       "kind": "ClaimRevision",
       "logical_id": "RH26-B1:transported-index:v1",
@@ -590,6 +661,34 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "5f7ce4336a639a485c71ade61ffeafdfcced77f6",
           "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/SOURCE_MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:380a92f580224a69408da22b8a537035a2c4b3f1e41044cb7ea72af4d7c9030d",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-B2:source-boundary:v1",
+      "statement": "The November 22 working guide identifies ordinary CRT gluing and separately compares twist-denominator losses; it does not establish that the family quotient A/(A\u2229A\u2032) gives the final record etaJ. No matching B2 quotient map is established.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "source": "S1 v2 II.6.8, III.6, III.9; S2 \u00a74,11"
+      },
+      "assumptions": [
+        "Read specified human-readable sources"
+      ],
+      "limitations": [
+        "Not original Lean source verification; no inference of proof gap"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a85eba7362d72a75d344504145e13da552a78d1c",
+          "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "e27bf061cb6d7a02be59098cc839d6605a5a7532",
+          "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/SOURCE_MANIFEST.json"
         }
       ]
     },
@@ -721,6 +820,34 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "6e541de4cb2381f8f130cf3543861766c872fc72",
           "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/SOURCE_MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:4835b0871c132497d8e0c0ce016e7e9397faf526677c0ccf50115b88188c7e2c",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-B2:local-gluing-null:v1",
+      "statement": "For compatible full-rank local lattices with standard lattice outside finitely many primes and one fixed rational linear map, localization of the image equals the image of the localization; the glued image equals the image of the glued lattice.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "rational lattices and p-adic completions"
+      },
+      "assumptions": [
+        "fixed rational map; compatible local lattices"
+      ],
+      "limitations": [
+        "Does not bound twist comparison or cohomological losses"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a85eba7362d72a75d344504145e13da552a78d1c",
+          "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "e27bf061cb6d7a02be59098cc839d6605a5a7532",
+          "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/SOURCE_MANIFEST.json"
         }
       ]
     },
@@ -2327,6 +2454,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:2a2958a13bf33556fc954df267e08f9aa8806794727f939d4e2b0eeef973a08d",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:2f4239ec76d7fa427e61420837fe39b3fa1e39f63df9513aae921f402f1219ce"
+        ],
+        "artifact": [
+          "artifact:d4e7f9a95ac8923fe5f6db16e736646ab7e991285ee01254e8fdefd979e48dff"
+        ],
+        "question": [
+          "question:rh26-lattice-transport"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "bac17d4791113f733a5a082630959c12cc6347f3",
+        "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-24T15:08:08.299766Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:2f39bc9d7d881645367fc05b510dd5b6aef5b5ebc8cb92bba3ec4ed48eaf29a0",
       "predicate": "reported_in",
       "roles": {
@@ -2399,6 +2550,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:425d5eed9e46701230359a08e56e0ef248e8085620ba2beb2505742b01351b7a",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:380a92f580224a69408da22b8a537035a2c4b3f1e41044cb7ea72af4d7c9030d"
+        ],
+        "artifact": [
+          "artifact:d4e7f9a95ac8923fe5f6db16e736646ab7e991285ee01254e8fdefd979e48dff"
+        ],
+        "question": [
+          "question:rh26-lattice-transport"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "bac17d4791113f733a5a082630959c12cc6347f3",
+        "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-24T15:08:08.299766Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:499eed56169c6bb79f1b05f7aa5956ca4816811b031fcc1e459dc62a141cf143",
       "predicate": "reported_in",
       "roles": {
@@ -2468,6 +2643,30 @@
       },
       "asserted_by": "W1",
       "recorded_at": "2026-11-24T13:07:25.436868Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:502adaf65cc050df7db0da49ccbd51bc819601276fc8cb16d8e219dd1c7ded1f",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:4835b0871c132497d8e0c0ce016e7e9397faf526677c0ccf50115b88188c7e2c"
+        ],
+        "artifact": [
+          "artifact:d4e7f9a95ac8923fe5f6db16e736646ab7e991285ee01254e8fdefd979e48dff"
+        ],
+        "question": [
+          "question:rh26-lattice-transport"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "bac17d4791113f733a5a082630959c12cc6347f3",
+        "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-24T15:08:08.299766Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -2616,6 +2815,30 @@
       },
       "asserted_by": "W1",
       "recorded_at": "2026-11-24T13:07:25.436868Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:7a50ed1904c61d3baa435083e1e8f0e5450aa1a2e1f1937f8f165d8a99279eba",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:1affcbe7ba891220814fecb9de1f9935d3a372208540ee091335e993df139550"
+        ],
+        "artifact": [
+          "artifact:d4e7f9a95ac8923fe5f6db16e736646ab7e991285ee01254e8fdefd979e48dff"
+        ],
+        "question": [
+          "question:rh26-lattice-transport"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "bac17d4791113f733a5a082630959c12cc6347f3",
+        "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-24T15:08:08.299766Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -3314,5 +3537,5 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "content_sha256": "a4fe9995c161250f9ccd8d599681eb09f5fbbe0b29617b010ea469d7224d3967"
+  "content_sha256": "951af309482bb0f7c36bbf76fd5220d0ad419060880f788d0124ca285b547e96"
 }

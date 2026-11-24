@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 92,
-  "updated_at": "2026-11-24T04:47:24.661010Z",
+  "revision": 93,
+  "updated_at": "2026-11-24T04:49:47.263410Z",
   "last_writer": "gateway:W2",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
@@ -13,7 +13,7 @@
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
-      "current_task": "LIFT26-U1"
+      "current_task": null
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
@@ -152,10 +152,10 @@
     },
     {
       "id": "iterated-lift-multiplicity",
-      "status": "ready",
+      "status": "review_pending",
       "domain": "finite-state dynamics / multiscale operator algebra with cautious automorphic analogy",
       "round": 1,
-      "research_units_consumed": 0
+      "research_units_consumed": 1
     }
   ],
   "tasks": [
@@ -2434,19 +2434,13 @@
         "commit": "1d7551ddcdba2a0b092508d59fd2ce8c5c88a27c",
         "path": "lab/factory/decisions/plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1/W1-lift-plan-20261124T0449Z/PACKET-LIFT26-U1.md"
       },
-      "status": "running",
+      "status": "completed",
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W2",
-        "run_id": "W2-LIFT26-U1-20261124T0454Z",
-        "token": "f35df11d96729e1bcf5a55f3493217f65ea9132a",
-        "generation": 1,
-        "claimed_at": "2026-11-24T04:45:47.517354Z",
-        "heartbeat_at": "2026-11-24T04:45:47.517354Z",
-        "lease_expires_at": "2026-11-24T06:15:47.517354Z"
-      },
-      "authored_by": [],
+      "owner": null,
+      "authored_by": [
+        "W2"
+      ],
       "approval_required": false,
       "created_at": "2026-11-24T04:45:16.745567Z",
       "depends_on": [
@@ -2466,7 +2460,7 @@
           "run_id": "W2-LIFT26-U1-20261124T0454Z",
           "token": "f35df11d96729e1bcf5a55f3493217f65ea9132a",
           "generation": 1,
-          "state": "running",
+          "state": "completed",
           "started_at": "2026-11-24T04:45:47.517354Z",
           "progress_at": "2026-11-24T04:47:24.661010Z",
           "heartbeat_at": "2026-11-24T04:47:24.661010Z",
@@ -2503,9 +2497,70 @@
           ],
           "adopted_checkpoints": [],
           "speculative": false,
-          "replaced_attempt_ids": []
+          "replaced_attempt_ids": [],
+          "completed_at": "2026-11-24T04:49:47.263410Z",
+          "result": {
+            "branch": "research/factory-work",
+            "commit": "58eec6eae2877b3a49e02677a6631362729f8161",
+            "report_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/REPORT.md",
+            "result_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/RESULT.json",
+            "bundle_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/BUNDLE.json",
+            "task_id": "LIFT26-U1",
+            "attempt_id": "W2-claim-LIFT26-U1-20261124T0454Z",
+            "host_verified": true
+          }
         }
-      ]
+      ],
+      "winning_attempt_id": "W2-claim-LIFT26-U1-20261124T0454Z",
+      "attempt_history": [
+        {
+          "worker_id": "W2",
+          "run_id": "W2-LIFT26-U1-20261124T0454Z",
+          "token": "f35df11d96729e1bcf5a55f3493217f65ea9132a",
+          "generation": 1,
+          "claimed_at": "2026-11-24T04:45:47.517354Z",
+          "heartbeat_at": "2026-11-24T04:47:24.661010Z",
+          "lease_expires_at": "2026-11-24T04:49:47.263410Z"
+        }
+      ],
+      "result": {
+        "branch": "research/factory-work",
+        "commit": "58eec6eae2877b3a49e02677a6631362729f8161",
+        "report_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/REPORT.md",
+        "result_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/RESULT.json",
+        "bundle_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/BUNDLE.json",
+        "evidence_class": "exact-finite-test: exhaustive ECA enumeration with fixed-seed shuffled control; source-aligned written interpretation",
+        "scientific_verdict": "scoped finite negative for interpreting linear defect-rank accumulation as increasing zero-set multiplicity; invariant finite zero cores and matched-budget prediction diagnostics",
+        "no_continuation": false,
+        "review_status": "pending",
+        "contributors": [
+          "W2"
+        ]
+      },
+      "completed_at": "2026-11-24T04:49:47.263410Z"
+    },
+    {
+      "id": "LIFT26-U1-R-58eec6ea",
+      "kind": "review",
+      "question_id": "iterated-lift-multiplicity",
+      "status": "ready",
+      "priority": 20,
+      "depends_on": [
+        "LIFT26-U1"
+      ],
+      "dedupe_key": "review:58eec6eae2877b3a49e02677a6631362729f8161",
+      "target_task": "LIFT26-U1",
+      "target_commit": "58eec6eae2877b3a49e02677a6631362729f8161",
+      "target_authors": [
+        "W2"
+      ],
+      "resource_keys": [
+        "review:LIFT26-U1"
+      ],
+      "attempt": 0,
+      "generation": 0,
+      "owner": null,
+      "authored_by": []
     }
   ],
   "processed_intake_ids": [
@@ -7974,6 +8029,80 @@
         "payload_hash": "ab0354fc0fe67a58168d26f090d43f1080e8b0bfbd1b7032d08f96d127a4d58c",
         "previous_hash": "2406b9fd0543c47f65814b8bb9ae9b96f13ccab8495414e30ee318d40a9590e1",
         "hash": "c7b090159820a8bf114457294f4c88e73b384b9d6d1972913927f8931d1b9ff9"
+      },
+      {
+        "id": "W2-complete-LIFT26-U1-20261124T0500Z",
+        "type": "complete",
+        "actor": "W2",
+        "role": "worker",
+        "authority_ref": "84dd07413d214a03794b82d2f1666f0c036ba340:lab/factory/commands/2026-11-24/W2-complete-LIFT26-U1-20261124T0500Z.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W2-complete-LIFT26-U1-20261124T0500Z",
+          "type": "complete",
+          "expected_revision": 92,
+          "task_id": "LIFT26-U1",
+          "run_id": "W2-LIFT26-U1-20261124T0454Z",
+          "attempt_id": "W2-claim-LIFT26-U1-20261124T0454Z",
+          "lease_token": "f35df11d96729e1bcf5a55f3493217f65ea9132a",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/factory-work",
+              "commit": "58eec6eae2877b3a49e02677a6631362729f8161",
+              "report_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/REPORT.md",
+              "result_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/RESULT.json",
+              "bundle_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/BUNDLE.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T04:49:47.263410Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/factory-work",
+              "commit": "58eec6eae2877b3a49e02677a6631362729f8161",
+              "report_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/REPORT.md",
+              "result_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/RESULT.json",
+              "bundle_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/BUNDLE.json"
+            },
+            "attempt_id": "W2-claim-LIFT26-U1-20261124T0454Z",
+            "task_id": "LIFT26-U1",
+            "evidence_class": "exact-finite-test: exhaustive ECA enumeration with fixed-seed shuffled control; source-aligned written interpretation",
+            "scientific_verdict": "scoped finite negative for interpreting linear defect-rank accumulation as increasing zero-set multiplicity; invariant finite zero cores and matched-budget prediction diagnostics",
+            "narrative_verdict": "faithful to a loosely proposed D-as-scale analogy without asserting actual theta-lift equivalence",
+            "target_commit": null,
+            "no_continuation": false,
+            "bundle_validated": true
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "ba5e675b47a89392206c55a402ca3a52175f8f03",
+          "command_ref": {
+            "branch": "research/commands-w2",
+            "commit": "84dd07413d214a03794b82d2f1666f0c036ba340",
+            "path": "lab/factory/commands/2026-11-24/W2-complete-LIFT26-U1-20261124T0500Z.json",
+            "blob_sha": "086ecca9a403cde6de08859fd64c246c9fe2da33",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w2",
+          "commit": "84dd07413d214a03794b82d2f1666f0c036ba340",
+          "path": "lab/factory/commands/2026-11-24/W2-complete-LIFT26-U1-20261124T0500Z.json",
+          "blob_sha": "086ecca9a403cde6de08859fd64c246c9fe2da33",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 93,
+        "recorded_at": "2026-11-24T04:49:47.263410Z",
+        "payload_hash": "808ef294ade4a418700d608c4ca0ba5025107eaa8f8b7cf3e2cd548e4b24a736",
+        "previous_hash": "c7b090159820a8bf114457294f4c88e73b384b9d6d1972913927f8931d1b9ff9",
+        "hash": "641fb8cdac17af25a047ed5c6aa0e37b6f624abe47762ef1c4173ed3986d4028"
       }
     ],
     "receipts": {
@@ -9709,6 +9838,34 @@
           "stage": 1,
           "progress_at": "2026-11-24T04:47:24.661010Z"
         }
+      },
+      "W2-complete-LIFT26-U1-20261124T0500Z": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W2-complete-LIFT26-U1-20261124T0500Z",
+        "fingerprint": "99e56c8a40a8ae1ecab2507ae7c1a72864c0ca6afa53397b3e3b426dae57880e",
+        "status": "accepted",
+        "type": "complete",
+        "worker_id": "W2",
+        "revision": 93,
+        "recorded_at": "2026-11-24T04:49:47.263410Z",
+        "response": {
+          "status": "completed",
+          "artifact": {
+            "branch": "research/factory-work",
+            "commit": "58eec6eae2877b3a49e02677a6631362729f8161",
+            "report_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/REPORT.md",
+            "result_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/RESULT.json",
+            "bundle_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/BUNDLE.json",
+            "evidence_class": "exact-finite-test: exhaustive ECA enumeration with fixed-seed shuffled control; source-aligned written interpretation",
+            "scientific_verdict": "scoped finite negative for interpreting linear defect-rank accumulation as increasing zero-set multiplicity; invariant finite zero cores and matched-budget prediction diagnostics",
+            "no_continuation": false,
+            "review_status": "pending",
+            "contributors": [
+              "W2"
+            ]
+          },
+          "recovered": false
+        }
       }
     },
     "outbox": [
@@ -10131,6 +10288,25 @@
         "kind": "ResumeGateSuspendedWorkers",
         "payload": {
           "worker_ids": []
+        },
+        "status": "pending"
+      },
+      {
+        "id": "W2-complete-LIFT26-U1-20261124T0500Z:0",
+        "kind": "ProjectFindingBundle",
+        "payload": {
+          "artifact": {
+            "branch": "research/factory-work",
+            "commit": "58eec6eae2877b3a49e02677a6631362729f8161",
+            "report_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/REPORT.md",
+            "result_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/RESULT.json",
+            "bundle_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/BUNDLE.json"
+          },
+          "task_id": "LIFT26-U1",
+          "worker_id": "W2",
+          "contributors": [
+            "W2"
+          ]
         },
         "status": "pending"
       }

@@ -207,6 +207,57 @@ def project_outbox(api,state):
     return {'nodes':len(graph['nodes']),'assertions':len(graph['assertions']),'digest':graph['content_sha256']}
 
 
+def reconcile_projected_outbox(api,state,state_sha,graph):
+    """Journal a host-verified reconciliation, never a worker-lane claim.
+
+    If a crash occurs after the POOL CAS but before standalone receipt
+    publication, the next invocation reconstructs the exact embedded receipt.
+    The graph remains a replaceable projection, and no external delivery is
+    inferred from the projection.
+    """
+    from outbox_reconcile import plan, PROJECT_KINDS, GRAPH_PATH
+    def publish_receipts(snapshot):
+        for e in snapshot['_engine']['journal']:
+            if e.get('role')!='projector' or e.get('type')!='reconcile_outbox':
+                continue
+            receipt=snapshot['_engine']['receipts'][e['id']]
+            path='lab/factory/receipts/GATEWAY/'+e['id']+'.json'
+            expected={**receipt,'command_hash':digest(e['command']),
+                      'source':e['command_ref']}
+            old,sha=api.json(COORD,path)
+            if old is None:
+                api.put(COORD,path,expected,message='lab: publish exact projector reconciliation receipt')
+            else:
+                require(old==expected,'Conflicting projector receipt')
+    publish_receipts(state)
+    control,_=api.json('main','lab/factory/CONTROL.json')
+    if not control.get('enabled'):
+        return state
+    # Read the exact graph back; confirm the computed content digest,
+    # including the body, instead of trusting the write acknowledgment.
+    persisted,blob=api.json(COORD,GRAPH_PATH)
+    require(isinstance(persisted,dict) and persisted.get('content_sha256')==graph['digest']
+            and digest({k:v for k,v in persisted.items() if k!='content_sha256'})==graph['digest']
+            and SHA.fullmatch(blob or '') is not None,'Graph projection readback mismatch')
+    ref={'branch':COORD,'path':GRAPH_PATH,'blob_sha':blob,'content_sha256':graph['digest'],
+         'covered_effect_ids':sorted(e['id'] for e in state['_engine']['outbox'] if e['kind'] in PROJECT_KINDS)}
+    updates=plan(state,ref)
+    if not updates:
+        return state
+    cid='gateway-reconcile-outbox-r'+str(state['revision'])+'-'+digest(updates)[:16]
+    command={'schema':'lab-command-v1','id':cid,'type':'reconcile_outbox',
+             'expected_revision':state['revision'],'data':{'graph_ref':ref,'updates':updates}}
+    source={'kind':'trusted-projector-readback','graph_blob_sha':blob,'graph_digest':graph['digest']}
+    principal=Principal('GATEWAY','projector','trusted-gateway:graph-readback')
+    seeds,_=api.json('main','lab/factory/INBOX.json')
+    facts=Facts(now=now(),control=control,intake=tuple((seeds or {}).get('seeds',[])),
+                artifact={'graph_ref':ref},command_ref=source)
+    after,receipt=apply(state,command,principal,facts)
+    api.put(COORD,POOL,after,state_sha,'lab: admit read-back outbox reconciliation')
+    publish_receipts(after)
+    print('Outbox reconciliation:',json.dumps(receipt['response']))
+    return after
+
 
 def refresh_views(api,state):
     """Repairable display views; authoritative transitions already committed atomically."""
@@ -243,11 +294,6 @@ def refresh_views(api,state):
                 reviews['assessments'][q['id']]=assessment;reviews['updated_at']=v.get('completed_at')
     put_changed('research/new-project-review','lab/reviews/LATEST.json',reviews)
     old,sha=api.json(COORD,'lab/factory/STATE.json')
-    if old:
-        old['authority']='Display projection only; POOL transitions are admitted by code.'
-        old['pool_ref']=COORD+':'+POOL;old['revision']=state['revision'];old['updated_at']=state['updated_at']
-        old['active_assignment']=None;old['questions']=state['questions'];old['status']=state['_engine']['mode']
-        put_changed(COORD,'lab/factory/STATE.json',old)
     mode=state['_engine']['mode'];gate=state.get('approval_gate') or {}
     synth=[t for t in state['tasks'] if t['kind']=='synthesis' and t['status']=='completed' and t.get('result')]
     latest=max(synth,key=lambda t:t.get('completed_at','')) if synth else None
@@ -255,6 +301,19 @@ def refresh_views(api,state):
     if latest:url='https://github.com/'+REPO+'/blob/'+latest['result']['commit']+'/'+latest['result']['report_path']
     if mode=='awaiting_approval':summary='Research is intentionally held for explicit selection of proposal options: '+', '.join(gate.get('proposed_ids',[]))
     else:summary='Guarded state machine active; '+str(sum(t['status']=='running' for t in state['tasks']))+' tasks running, '+str(sum(t['status']=='ready' for t in state['tasks']))+' ready. Execution status is not scientific evidence.'
+    if old:
+        old['authority']='Display projection only; POOL transitions are admitted by code.'
+        old['pool_ref']=COORD+':'+POOL;old['revision']=state['revision'];old['updated_at']=state['updated_at']
+        old['active_assignment']=None;old['questions']=state['questions'];old['status']=mode
+        old['summary']=summary
+        old['weekly_review_due_at']=state.get('weekly_review_due_at')
+        old['last_daily_scan']=state.get('last_daily_scan')
+        old['latest_synthesis_url']=url
+        old['outbox_status_counts']={k:sum(e.get('status')==k for e in state['_engine']['outbox'])
+                                    for k in sorted({e.get('status','pending') for e in state['_engine']['outbox']})}
+        # Preserve legacy review-history fields as historical, not as current evidence.
+        old['legacy_pointer_note']='assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.'
+        put_changed(COORD,'lab/factory/STATE.json',old)
     put_changed(COORD,'lab/projects/COORDINATION.json',{'schema':'ym-coordination-v1','updated_at':state['updated_at'],
                 'verdict':mode.upper(),'summary':summary,'next_priority':'Use the current admitted queue; preserve review and approval gates.','synthesis_url':url})
 
@@ -418,9 +477,11 @@ def main():
                 index['commands'][index_key]={'blob_sha':item['sha'],'status':r['status'],'source':source}
                 receipts.append({'worker':worker,'id':cmd['id'],'status':r['status']})
         if index!=original_index:api.put(COORD,'lab/factory/receipts/INDEX.json',index,index_sha,'lab: index consumed immutable commands')
-        s,_=api.json(COORD,POOL)
+        s,ssha=api.json(COORD,POOL)
         if '_engine' in s:
-            graph=project_outbox(api,s);refresh_views(api,s);print('Graph projection:',json.dumps(graph))
+            graph=project_outbox(api,s)
+            s=reconcile_projected_outbox(api,s,ssha,graph)
+            refresh_views(api,s);print('Graph projection:',json.dumps(graph))
     print(json.dumps({'receipts':receipts}))
 
 if __name__=='__main__':main()

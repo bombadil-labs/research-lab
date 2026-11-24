@@ -1,0 +1,164 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "rh26-local-height",
+  "claims": [
+    {
+      "id": "RH26-A2-index-rank",
+      "statement": "For cyclic integer difference powers, saturation index is N^(m-1) while mod-p rank is N-min(m,p^v_p(N)); these are distinct invariants.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "integer cyclic group ring",
+        "operator": "D=T-I",
+        "N": "N>=2",
+        "m": "m>=1",
+        "prime": "p prime"
+      },
+      "assumptions": [
+        "Fixed cyclic permutation T on Z^N",
+        "m>=1"
+      ],
+      "limitations": [
+        "Known group-ring algebra; no automorphic or RH implication"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "3a4ee791ce5ac18946a994016713dcbde5f42dd6",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/checks.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "3a4ee791ce5ac18946a994016713dcbde5f42dd6",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/experiment.js"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "1041059773cd968af41c0bb77a6ca34a339b21ed",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "RH26-A2-smith-controls",
+      "statement": "498 frozen exact local Smith cases agree with the truncated triangular presentation, including N=6,p=2 rank plateau with index growth and N=8,p=2 zero mod-p rank with heterogeneous higher valuations.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "frozen A2 finite grid",
+        "N": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          12,
+          16,
+          25
+        ],
+        "p": [
+          2,
+          3,
+          5
+        ],
+        "m": "1..min(24,2N)"
+      },
+      "assumptions": [
+        "Integer cyclic lattice",
+        "Checkpointed executable BigInt calculation"
+      ],
+      "limitations": [
+        "Same local Smith algorithm applied to two presentations; only tiny cases independently enumerated",
+        "Not independent peer review"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "3a4ee791ce5ac18946a994016713dcbde5f42dd6",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/checks.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "3a4ee791ce5ac18946a994016713dcbde5f42dd6",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/experiment.js"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "1041059773cd968af41c0bb77a6ca34a339b21ed",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "RH26-A2-cyclotomic-slopes",
+      "statement": "On primitive p^j cyclotomic directions the eigenvalue valuation is 1/phi(p^j); sorted nonzero Smith valuations have these asymptotic slopes up to bounded offsets, not necessarily equal finite exponents. Primitive p-cycle valuations are explicitly determined by the quotient and remainder of (m-1)/(p-1).",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "integer cyclic group ring",
+        "operator": "D=T-I",
+        "N": "N>=2",
+        "m": "m>=1",
+        "prime": "p prime"
+      },
+      "assumptions": [
+        "Fixed N and p",
+        "Comparison to eigenbasis after finite splitting extension"
+      ],
+      "limitations": [
+        "No integral diagonalization asserted",
+        "Different from the height-two CM rate p/(p²-1)"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "3a4ee791ce5ac18946a994016713dcbde5f42dd6",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/checks.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "3a4ee791ce5ac18946a994016713dcbde5f42dd6",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/experiment.js"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "1041059773cd968af41c0bb77a6ca34a339b21ed",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "RH26-A2-coarse-fine",
+      "statement": "D^p and T^p-I agree mod p but need not have equal rational rank: for N=p the coarse difference vanishes over Z while D^p retains rank p-1 and minimum valuation 1.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "integer cyclic shift",
+        "N": "N=p prime"
+      },
+      "assumptions": [
+        "D=T-I"
+      ],
+      "limitations": [
+        "Not a theta lift or claim about arbitrary nonlinear rules"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "3a4ee791ce5ac18946a994016713dcbde5f42dd6",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/checks.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "3a4ee791ce5ac18946a994016713dcbde5f42dd6",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/experiment.js"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "1041059773cd968af41c0bb77a6ca34a339b21ed",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/REPORT.md"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

@@ -30,6 +30,15 @@
       }
     },
     {
+      "id": "artifact:18b68fc8b1f02c4424a59db332cf8658902935f1dc817a2db623a55f21075922",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "cd6ebc141203dd628a9c30f23208e54a35a02ecd",
+        "path": "lab/factory/work/RH26-C2/W2-RH26-C2-20261124T2025Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:1b854c5f80a9c4c4c2d5b235fa309ee2391b7bedb72f589a12a5519f998f65ac",
       "kind": "ArtifactRevision",
       "ref": {
@@ -652,6 +661,36 @@
       ]
     },
     {
+      "id": "claim:2cc14f514daf419128cfa1992416228c0634f5fae647bb19d1b66166519e30f5",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-C2-grid",
+      "statement": "Nine frozen synthetic signals evaluated on a 10001-point binary64 grid and eight numerical witness assertions passed; sampled margins distinguish the near-cancellation case from the late threshold.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "grid": "0..200 by 0.02",
+        "signal_evaluations": 90009
+      },
+      "assumptions": [
+        "floating-point diagnostic"
+      ],
+      "limitations": [
+        "no continuous sign certification",
+        "tiny-frequency late window lies beyond sample range"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "e36cfa6d1e4fd536dc80feb2deb996ec6a426898",
+          "path": "lab/factory/work/RH26-C2/W2-RH26-C2-20261124T2025Z-v1/checks.js"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "54bd8a403c49e578ba35ff2c751d953140026d15",
+          "path": "lab/factory/work/RH26-C2/W2-RH26-C2-20261124T2025Z-v1/grid.json"
+        }
+      ]
+    },
+    {
       "id": "claim:2e3f3874bc56e90c67f318bfa482925dac0373077292c718e468f9813b782815",
       "kind": "ClaimRevision",
       "logical_id": "RH26-A2-index-rank",
@@ -742,6 +781,36 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "5f7ce4336a639a485c71ade61ffeafdfcced77f6",
           "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/SOURCE_MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:33c00595f4a2ef88d7625fe4f916f0a93d2ecb3754d58f85d68e225e1e53a988",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-C2-finite-recurrence",
+      "statement": "A nonzero finite real trigonometric polynomial with fixed nonzero frequencies has a positive threshold attained in every sufficiently long interval; with a uniformly lower-order remainder and beta>theta, the resulting exponentially weighted signal exceeds exp(theta*t) somewhere in every sufficiently late growing log window.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "finite real trigonometric polynomials",
+        "window": "[U,lambda U], lambda>1 fixed"
+      },
+      "assumptions": [
+        "fixed finite frequencies",
+        "zero mean",
+        "nonzero after merging",
+        "uniform o(exp(beta*t)) remainder",
+        "beta>theta"
+      ],
+      "limitations": [
+        "standard almost periodicity; not novel",
+        "no uniform bound over all frequencies",
+        "not applicable to unverified infinite zero expansions"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "e87fea579e79d24d9067f322043990f2a8ecb141",
+          "path": "lab/factory/work/RH26-C2/W2-RH26-C2-20261124T2025Z-v1/REPORT.md"
         }
       ]
     },
@@ -1837,6 +1906,35 @@
       ]
     },
     {
+      "id": "claim:b84a99d4621e2538a3507820f66a8b5723add9837ad802cc5a2788806813aa9c",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-C2-source-distinction",
+      "statement": "The source window criterion uses Mellin-transform derivatives with concentrated positive kernels, nearby poles and positive family weights; unlike a finite trigonometric toy it requires no uniform finite spectral truncation.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "source": "S1 v2 II.1 and I.10; S2 v1 \u00a72"
+      },
+      "assumptions": [
+        "source's hypotheses, including tied families for Prop 2.3"
+      ],
+      "limitations": [
+        "source interpretation only, no formal verification",
+        "no RH proof-equivalence"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "e87fea579e79d24d9067f322043990f2a8ecb141",
+          "path": "lab/factory/work/RH26-C2/W2-RH26-C2-20261124T2025Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "db302e0b1087cfec382bd19a83a77812e8ce7e90",
+          "path": "lab/factory/work/RH26-C2/W2-RH26-C2-20261124T2025Z-v1/SOURCE_MANIFEST.json"
+        }
+      ]
+    },
+    {
       "id": "claim:b98ca0e1a8920f7f2609ceca0dab9b04cdb57b3ef61f52b296797ff5e8730188",
       "kind": "ClaimRevision",
       "logical_id": "RH26-A1:first-order-budget:v1",
@@ -2061,6 +2159,30 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "5d49ff958a5c0fbb6a59bfac73c6af5fed93542a",
           "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostic.py"
+        }
+      ]
+    },
+    {
+      "id": "claim:f0d68fad18f82dd0fe3b2dfdebc37c632119e94372a4bb62d4917ea76076266a",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-C2-window-adversaries",
+      "statement": "A tiny fixed frequency can evade a large finite log window, while a negative constant or exact signed cancellation can hide all positive excursions; varying frequency with the window invalidates uniformity.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "explicit synthetic signals in frozen packet"
+      },
+      "assumptions": [
+        "beta=3/4, theta=5/8 for examples"
+      ],
+      "limitations": [
+        "not actual zeta zero signals",
+        "does not contradict source analytic criterion"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "e87fea579e79d24d9067f322043990f2a8ecb141",
+          "path": "lab/factory/work/RH26-C2/W2-RH26-C2-20261124T2025Z-v1/REPORT.md"
         }
       ]
     },
@@ -2595,6 +2717,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:103462a0cd121f5e2130950ce7d825ad65d4647b1b1b48a2b475bd3c3fd43b46",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:f0d68fad18f82dd0fe3b2dfdebc37c632119e94372a4bb62d4917ea76076266a"
+        ],
+        "artifact": [
+          "artifact:18b68fc8b1f02c4424a59db332cf8658902935f1dc817a2db623a55f21075922"
+        ],
+        "question": [
+          "question:rh26-analytic-observers"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "cd6ebc141203dd628a9c30f23208e54a35a02ecd",
+        "path": "lab/factory/work/RH26-C2/W2-RH26-C2-20261124T2025Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-24T21:27:35.845530Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:10f17b72b08de3075519905ae9dba18bc1584ed17159201ab16e627af80c63bd",
       "predicate": "reported_in",
       "roles": {
@@ -2883,6 +3029,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:3e38678e2f9d898e0159bec99e19c92b14785bef8a546f3df711ac07df5effb4",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:2cc14f514daf419128cfa1992416228c0634f5fae647bb19d1b66166519e30f5"
+        ],
+        "artifact": [
+          "artifact:18b68fc8b1f02c4424a59db332cf8658902935f1dc817a2db623a55f21075922"
+        ],
+        "question": [
+          "question:rh26-analytic-observers"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "cd6ebc141203dd628a9c30f23208e54a35a02ecd",
+        "path": "lab/factory/work/RH26-C2/W2-RH26-C2-20261124T2025Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-24T21:27:35.845530Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:4068cc05799c170480f56e2cb2e75018417eae80da95e546ae3b0d24d16dc5e0",
       "predicate": "reported_in",
       "roles": {
@@ -2952,6 +3122,30 @@
       },
       "asserted_by": "W2",
       "recorded_at": "2026-11-24T09:28:06.072268Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:4e1279f33eb663eaf6686dae6908bb5ade25e77a6b684c0fdb311020d48e53fb",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:33c00595f4a2ef88d7625fe4f916f0a93d2ecb3754d58f85d68e225e1e53a988"
+        ],
+        "artifact": [
+          "artifact:18b68fc8b1f02c4424a59db332cf8658902935f1dc817a2db623a55f21075922"
+        ],
+        "question": [
+          "question:rh26-analytic-observers"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "cd6ebc141203dd628a9c30f23208e54a35a02ecd",
+        "path": "lab/factory/work/RH26-C2/W2-RH26-C2-20261124T2025Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-24T21:27:35.845530Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -3072,6 +3266,30 @@
       },
       "asserted_by": "W2",
       "recorded_at": "2026-11-24T19:28:23.799618Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:5cfc02f891d1d1b95400072ba98be9a4282cc567702c4932aa1bd75e40d96ab3",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:b84a99d4621e2538a3507820f66a8b5723add9837ad802cc5a2788806813aa9c"
+        ],
+        "artifact": [
+          "artifact:18b68fc8b1f02c4424a59db332cf8658902935f1dc817a2db623a55f21075922"
+        ],
+        "question": [
+          "question:rh26-analytic-observers"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "cd6ebc141203dd628a9c30f23208e54a35a02ecd",
+        "path": "lab/factory/work/RH26-C2/W2-RH26-C2-20261124T2025Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-24T21:27:35.845530Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -3942,5 +4160,5 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "content_sha256": "1bd988d2aa83b8aadecc58a40e1d97ba2bef21b014613ca98ccdce5a24cfb45b"
+  "content_sha256": "1b7ff984307994112ac6514e541e5db472cf234684cc98bb0584b3181486a2db"
 }

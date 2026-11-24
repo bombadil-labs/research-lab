@@ -37,7 +37,7 @@ def run(api):
             require(prior.get('authorization_blob')==item['sha'],'Consumed authorization changed')
             continue
         command=auth.get('command',{})
-        require(command.get('id')=='frontdesk:'+aid and command.get('type') in {'approve','pause','resume','migrate_v4','arm_followon'},'Unsupported admin command')
+        require(command.get('id')=='frontdesk:'+aid and command.get('type') in {'approve','pause','resume','migrate_v4','arm_followon','authorize_intake'},'Unsupported admin command')
         require(isinstance(auth.get('user_decision_ref'),str) and auth['user_decision_ref'],'Real user decision reference required')
         require(isinstance(auth.get('user_words'),str) and auth['user_words'],'Preserve actual user wording')
         from machine import Rejected
@@ -48,6 +48,8 @@ def run(api):
         if command.get('type')=='arm_followon':
             selected_ids=[data['option_id']] if isinstance(data.get('option_id'),str) else []
         decision={'decision_ref':auth['user_decision_ref'],'proposal_commit':data.get('proposal_commit'),'option_ids':selected_ids}
+        if command.get('type')=='authorize_intake':
+            decision['question_id']=data.get('question_id')
         principal=Principal('FRONT_DESK','front_desk',commit+':'+path)
         seeds,_=api.json('main','lab/factory/INBOX.json')
         facts=Facts(datetime.now(timezone.utc).isoformat().replace('+00:00','Z'),control,

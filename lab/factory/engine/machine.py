@@ -621,7 +621,7 @@ def apply(old,c,p,f):
             require(raw.get('question_id')==parent['question_id'],'New agenda needs user authority')
             admitted_question(s,raw['question_id'],f)
             require(raw.get('origin')=='continuation' and raw.get('lineage_reason'),'Continuation provenance required')
-            first_plan=parent['kind']=='plan' and (parent.get('dedupe_key','').startswith('intake:') or parent.get('origin') in {'user-approved-proposal','user-approved-conditional-followon'})
+            first_plan=parent['kind']=='plan' and (parent.get('dedupe_key','').startswith('intake:') or parent.get('origin') in {'user-approved-proposal','user-approved-conditional-followon','user-explicit-intake'})
             if not first_plan:
                 require(raw.get('parent_task_ids') and raw.get('parent_result_commits'),'Immutable parent refs required')
                 for pid in raw['parent_task_ids']:

@@ -41,14 +41,35 @@ class API:
     def read(self,ref,path):
         r=self.request('GET','contents/'+quote(path,safe='/')+'?ref='+quote(ref,safe=''))
         if r is None:return None,None
-        require(isinstance(r,dict) and r.get('type')=='file' and r.get('encoding')=='base64','Expected UTF8 file, not directory/symlink')
-        require(r.get('size',0)<2_000_000,'Oversized artifact')
-        return base64.b64decode(r['content']).decode('utf-8'),r['sha']
+        require(isinstance(r,dict) and r.get('type')=='file'
+                and SHA.fullmatch(r.get('sha','')) is not None,'Expected UTF8 file, not directory/symlink')
+        size=r.get('size')
+        limit=8_000_000 if path in {POOL,'lab/factory/knowledge/GRAPH.json',
+                                   'lab/factory/receipts/INDEX.json'} else 2_000_000
+        require(type(size) is int and 0<=size<limit,'Oversized artifact or invalid size')
+        source=r
+        # GitHub Contents returns encoding=none and empty content for files >1 MiB.
+        # Fetch the exact immutable blob named by that metadata, not a moving ref.
+        if r.get('encoding')!='base64' or (size and not r.get('content')):
+            source=self.request('GET','git/blobs/'+r['sha'])
+            require(isinstance(source,dict) and source.get('sha')==r['sha']
+                    and source.get('size')==size,'Blob identity/size mismatch')
+        require(source.get('encoding')=='base64' and isinstance(source.get('content'),str),
+                'Expected base64 blob content')
+        try:
+            raw=base64.b64decode(''.join(source['content'].split()),validate=True)
+            require(len(raw)==size,'Blob byte length mismatch')
+            import hashlib
+            require(hashlib.sha1(('blob '+str(size)).encode()+bytes([0])+raw).hexdigest()==r['sha'],
+                    'Git blob content hash mismatch')
+            return raw.decode('utf-8'),r['sha']
+        except (ValueError,UnicodeError) as exc:
+            raise Rejected('Invalid UTF8/base64 blob') from exc
     def json(self,ref,path):
         text,sha=self.read(ref,path)
         return (None if text is None else json.loads(text)),sha
     def put(self,branch,path,data,sha=None,message='lab: admitted state transition'):
-        body={'branch':branch,'message':message,'content':base64.b64encode((json.dumps(data,indent=2)+'\n').encode()).decode()}
+        body={'branch':branch,'message':message,'content':base64.b64encode(((canonical(data) if branch==COORD and path==POOL else json.dumps(data,indent=2))+'\n').encode()).decode()}
         if sha:body['sha']=sha
         result=self.request('PUT','contents/'+quote(path,safe='/'),body)
         require(result and result.get('commit',{}).get('sha'),'Git write did not return commit receipt')

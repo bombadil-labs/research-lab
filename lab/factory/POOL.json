@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 113,
-  "updated_at": "2026-11-24T09:05:50.163209Z",
-  "last_writer": "gateway:W1",
+  "revision": 114,
+  "updated_at": "2026-11-24T09:28:06.072268Z",
+  "last_writer": "gateway:W2",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -13,7 +13,7 @@
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
-      "current_task": "RH26-B1"
+      "current_task": null
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
@@ -185,10 +185,10 @@
     },
     {
       "id": "rh26-lattice-transport",
-      "status": "ready",
+      "status": "review_pending",
       "domain": "exact lattice arithmetic, local-global compatibility, frame/slope comparisons",
       "round": 1,
-      "research_units_consumed": 0,
+      "research_units_consumed": 1,
       "program_id": "RH26-arithmetic-of-the-remainder",
       "program_packet_ref": {
         "branch": "main",
@@ -3144,19 +3144,13 @@
         "commit": "7d676fba600435c9dacc21551e00bf3f728de198",
         "path": "lab/factory/decisions/plan:rh26-lattice-transport:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1/W2-RH26-B-plan-20261124T0525Z/PACKET-RH26-B1.md"
       },
-      "status": "running",
+      "status": "completed",
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W2",
-        "run_id": "W2-RH26-B1-20261124T0725Z-v1",
-        "token": "76ed4b81b8b590173fcfe7fa9ea4f5e63d698de1",
-        "generation": 1,
-        "claimed_at": "2026-11-24T07:25:58.065413Z",
-        "heartbeat_at": "2026-11-24T07:25:58.065413Z",
-        "lease_expires_at": "2026-11-24T08:55:58.065413Z"
-      },
-      "authored_by": [],
+      "owner": null,
+      "authored_by": [
+        "W2"
+      ],
       "approval_required": false,
       "created_at": "2026-11-24T06:27:11.336310Z",
       "depends_on": [
@@ -3176,7 +3170,7 @@
           "run_id": "W2-RH26-B1-20261124T0725Z-v1",
           "token": "76ed4b81b8b590173fcfe7fa9ea4f5e63d698de1",
           "generation": 1,
-          "state": "running",
+          "state": "completed",
           "started_at": "2026-11-24T07:25:58.065413Z",
           "progress_at": "2026-11-24T08:26:51.826143Z",
           "heartbeat_at": "2026-11-24T08:26:51.826143Z",
@@ -3209,9 +3203,47 @@
           ],
           "adopted_checkpoints": [],
           "speculative": false,
-          "replaced_attempt_ids": []
+          "replaced_attempt_ids": [],
+          "completed_at": "2026-11-24T09:28:06.072268Z",
+          "result": {
+            "branch": "research/factory-work",
+            "commit": "c6e9adbd16459b21d5b19311eb130f3cdf413a62",
+            "report_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/REPORT.md",
+            "result_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/RESULT.json",
+            "bundle_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/BUNDLE.json",
+            "task_id": "RH26-B1",
+            "attempt_id": "W2-claim-RH26-B1-20261124T0725Z-v1",
+            "host_verified": true
+          }
         }
-      ]
+      ],
+      "winning_attempt_id": "W2-claim-RH26-B1-20261124T0725Z-v1",
+      "attempt_history": [
+        {
+          "worker_id": "W2",
+          "run_id": "W2-RH26-B1-20261124T0725Z-v1",
+          "token": "76ed4b81b8b590173fcfe7fa9ea4f5e63d698de1",
+          "generation": 1,
+          "claimed_at": "2026-11-24T07:25:58.065413Z",
+          "heartbeat_at": "2026-11-24T08:26:51.826143Z",
+          "lease_expires_at": "2026-11-24T09:28:06.072268Z"
+        }
+      ],
+      "result": {
+        "branch": "research/factory-work",
+        "commit": "c6e9adbd16459b21d5b19311eb130f3cdf413a62",
+        "report_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/REPORT.md",
+        "result_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/RESULT.json",
+        "bundle_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/BUNDLE.json",
+        "evidence_class": "written-argument and exact-finite-test; source-anchored elementary lattice mathematics, no formal compilation",
+        "scientific_verdict": "frozen tests passed; standard saturation-index cocycle and counterexamples verified; no novelty or proof-equivalence claimed",
+        "no_continuation": false,
+        "review_status": "pending",
+        "contributors": [
+          "W2"
+        ]
+      },
+      "completed_at": "2026-11-24T09:28:06.072268Z"
     },
     {
       "id": "RH26-B2",
@@ -3352,6 +3384,29 @@
           "replaced_attempt_ids": []
         }
       ]
+    },
+    {
+      "id": "RH26-B1-R-c6e9adbd",
+      "kind": "review",
+      "question_id": "rh26-lattice-transport",
+      "status": "ready",
+      "priority": 20,
+      "depends_on": [
+        "RH26-B1"
+      ],
+      "dedupe_key": "review:c6e9adbd16459b21d5b19311eb130f3cdf413a62",
+      "target_task": "RH26-B1",
+      "target_commit": "c6e9adbd16459b21d5b19311eb130f3cdf413a62",
+      "target_authors": [
+        "W2"
+      ],
+      "resource_keys": [
+        "review:RH26-B1"
+      ],
+      "attempt": 0,
+      "generation": 0,
+      "owner": null,
+      "authored_by": []
     }
   ],
   "processed_intake_ids": [
@@ -10863,6 +10918,79 @@
         "payload_hash": "475e1d6caf496dec91b0cde09f72f3eeb93f9469aa58443b41acee374bbf14e8",
         "previous_hash": "eeb620be2bc1e8707e6e20b26a8be8ecbd612486734355873aa2903c43667eb9",
         "hash": "c9ae848ef039207875ceae57db76ddadd391419add6674a98bff1ce8262a2efc"
+      },
+      {
+        "id": "W2-complete-RH26-B1-20261124T0925Z-c6e9adbd",
+        "type": "complete",
+        "actor": "W2",
+        "role": "worker",
+        "authority_ref": "219541d847120239656754437368e040486d2e43:lab/factory/commands/2026-11-24/W2-complete-RH26-B1-20261124T0925Z-c6e9adbd.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W2-complete-RH26-B1-20261124T0925Z-c6e9adbd",
+          "type": "complete",
+          "expected_revision": 113,
+          "task_id": "RH26-B1",
+          "attempt_id": "W2-claim-RH26-B1-20261124T0725Z-v1",
+          "lease_token": "76ed4b81b8b590173fcfe7fa9ea4f5e63d698de1",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/factory-work",
+              "commit": "c6e9adbd16459b21d5b19311eb130f3cdf413a62",
+              "report_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/REPORT.md",
+              "result_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/RESULT.json",
+              "bundle_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/BUNDLE.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T09:28:06.072268Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/factory-work",
+              "commit": "c6e9adbd16459b21d5b19311eb130f3cdf413a62",
+              "report_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/REPORT.md",
+              "result_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/RESULT.json",
+              "bundle_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/BUNDLE.json"
+            },
+            "attempt_id": "W2-claim-RH26-B1-20261124T0725Z-v1",
+            "task_id": "RH26-B1",
+            "evidence_class": "written-argument and exact-finite-test; source-anchored elementary lattice mathematics, no formal compilation",
+            "scientific_verdict": "frozen tests passed; standard saturation-index cocycle and counterexamples verified; no novelty or proof-equivalence claimed",
+            "narrative_verdict": "faithful within fixed integral rank-preserving lattice model",
+            "target_commit": null,
+            "no_continuation": false,
+            "bundle_validated": true
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "c3fd09bccd04a1053fa01f5d1d06af05667e435a",
+          "command_ref": {
+            "branch": "research/commands-w2",
+            "commit": "219541d847120239656754437368e040486d2e43",
+            "path": "lab/factory/commands/2026-11-24/W2-complete-RH26-B1-20261124T0925Z-c6e9adbd.json",
+            "blob_sha": "137a7a400c6fa7b59ba1b7548868d8c77a26a85f",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w2",
+          "commit": "219541d847120239656754437368e040486d2e43",
+          "path": "lab/factory/commands/2026-11-24/W2-complete-RH26-B1-20261124T0925Z-c6e9adbd.json",
+          "blob_sha": "137a7a400c6fa7b59ba1b7548868d8c77a26a85f",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 114,
+        "recorded_at": "2026-11-24T09:28:06.072268Z",
+        "payload_hash": "566feae62903315c1342bb2b83a31fa085bf8aafcbef91b179c3afcc3c53e247",
+        "previous_hash": "c9ae848ef039207875ceae57db76ddadd391419add6674a98bff1ce8262a2efc",
+        "hash": "8bd081d39d52dfd89310ce947c854cf6eedd65477af35d912d9197ee42813f8a"
       }
     ],
     "receipts": {
@@ -13105,6 +13233,34 @@
             "lease_expires_at": "2026-11-24T10:35:50.163209Z"
           }
         }
+      },
+      "W2-complete-RH26-B1-20261124T0925Z-c6e9adbd": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W2-complete-RH26-B1-20261124T0925Z-c6e9adbd",
+        "fingerprint": "d7bfa6bab88c36902a4703f9bb4b5ebe78f381f7ceaa21b1c448dcfca087b5f2",
+        "status": "accepted",
+        "type": "complete",
+        "worker_id": "W2",
+        "revision": 114,
+        "recorded_at": "2026-11-24T09:28:06.072268Z",
+        "response": {
+          "status": "completed",
+          "artifact": {
+            "branch": "research/factory-work",
+            "commit": "c6e9adbd16459b21d5b19311eb130f3cdf413a62",
+            "report_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/REPORT.md",
+            "result_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/RESULT.json",
+            "bundle_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/BUNDLE.json",
+            "evidence_class": "written-argument and exact-finite-test; source-anchored elementary lattice mathematics, no formal compilation",
+            "scientific_verdict": "frozen tests passed; standard saturation-index cocycle and counterexamples verified; no novelty or proof-equivalence claimed",
+            "no_continuation": false,
+            "review_status": "pending",
+            "contributors": [
+              "W2"
+            ]
+          },
+          "recovered": false
+        }
       }
     },
     "outbox": [
@@ -14178,6 +14334,25 @@
           "authority": "trusted-gateway"
         },
         "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r108-4797c4c39f705254"
+      },
+      {
+        "id": "W2-complete-RH26-B1-20261124T0925Z-c6e9adbd:0",
+        "kind": "ProjectFindingBundle",
+        "payload": {
+          "artifact": {
+            "branch": "research/factory-work",
+            "commit": "c6e9adbd16459b21d5b19311eb130f3cdf413a62",
+            "report_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/REPORT.md",
+            "result_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/RESULT.json",
+            "bundle_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/BUNDLE.json"
+          },
+          "task_id": "RH26-B1",
+          "worker_id": "W2",
+          "contributors": [
+            "W2"
+          ]
+        },
+        "status": "pending"
       }
     ],
     "health": "unknown",

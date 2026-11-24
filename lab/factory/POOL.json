@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 141,
-  "updated_at": "2026-11-24T15:27:43.920933Z",
-  "last_writer": "gateway:GATEWAY",
+  "revision": 142,
+  "updated_at": "2026-11-24T15:46:20.905143Z",
+  "last_writer": "gateway:W3",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -17,7 +17,7 @@
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
-      "current_task": null
+      "current_task": "RH26-B2-R-bac17d47"
     },
     "HEALTH": {
       "automation_id": "Automation_6671aff3269081919b1815c32a757238",
@@ -4144,7 +4144,7 @@
       "id": "RH26-B2-R-bac17d47",
       "kind": "review",
       "question_id": "rh26-lattice-transport",
-      "status": "ready",
+      "status": "running",
       "priority": 20,
       "depends_on": [
         "RH26-B2"
@@ -4158,10 +4158,35 @@
       "resource_keys": [
         "review:RH26-B2"
       ],
-      "attempt": 0,
-      "generation": 0,
-      "owner": null,
-      "authored_by": []
+      "attempt": 1,
+      "generation": 1,
+      "owner": {
+        "worker_id": "W3",
+        "run_id": "W3-RH26-B2R-20261124T1545Z-v1",
+        "token": "fd02800f7436fb83ef53658efb965ce4ca5769ff",
+        "generation": 1,
+        "claimed_at": "2026-11-24T15:46:20.905143Z",
+        "heartbeat_at": "2026-11-24T15:46:20.905143Z",
+        "lease_expires_at": "2026-11-24T17:16:20.905143Z"
+      },
+      "authored_by": [],
+      "attempts_v4": [
+        {
+          "id": "W3-claim-RH26-B2R-r141-20261124T1545Z-v1",
+          "worker_id": "W3",
+          "run_id": "W3-RH26-B2R-20261124T1545Z-v1",
+          "token": "fd02800f7436fb83ef53658efb965ce4ca5769ff",
+          "generation": 1,
+          "state": "running",
+          "started_at": "2026-11-24T15:46:20.905143Z",
+          "progress_at": "2026-11-24T15:46:20.905143Z",
+          "heartbeat_at": "2026-11-24T15:46:20.905143Z",
+          "checkpoints": [],
+          "adopted_checkpoints": [],
+          "speculative": false,
+          "replaced_attempt_ids": []
+        }
+      ]
     },
     {
       "id": "RH26-C1-R-be086608-S",
@@ -13972,6 +13997,53 @@
         "payload_hash": "7dd8c651f1902232e30fe44b5e867701c51b418222d6168e8fe2d5f4c7807aee",
         "previous_hash": "bb4a11daf17f7108d259eadaa6524be0a1f5746e3ddc73b281c06250b3f5d399",
         "hash": "02bc685a21b1e1454866bc0aecf9bdd7a80054e3276a7c7fe0fddf453a177ced"
+      },
+      {
+        "id": "W3-claim-RH26-B2R-r141-20261124T1545Z-v1",
+        "type": "claim",
+        "actor": "W3",
+        "role": "worker",
+        "authority_ref": "fe26732eca05958c16049f92c9520dea1a559061:lab/factory/commands/2026-11-24/W3-claim-RH26-B2R-r141-20261124T1545Z-v1.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W3-claim-RH26-B2R-r141-20261124T1545Z-v1",
+          "type": "claim",
+          "expected_revision": 141,
+          "task_id": "RH26-B2-R-bac17d47",
+          "run_id": "W3-RH26-B2R-20261124T1545Z-v1",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T15:46:20.905143Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "fd02800f7436fb83ef53658efb965ce4ca5769ff",
+          "command_ref": {
+            "branch": "research/commands-w3",
+            "commit": "fe26732eca05958c16049f92c9520dea1a559061",
+            "path": "lab/factory/commands/2026-11-24/W3-claim-RH26-B2R-r141-20261124T1545Z-v1.json",
+            "blob_sha": "1a7b20ff8ba637f3f5b403f36eb2d82449ba94ca",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w3",
+          "commit": "fe26732eca05958c16049f92c9520dea1a559061",
+          "path": "lab/factory/commands/2026-11-24/W3-claim-RH26-B2R-r141-20261124T1545Z-v1.json",
+          "blob_sha": "1a7b20ff8ba637f3f5b403f36eb2d82449ba94ca",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 142,
+        "recorded_at": "2026-11-24T15:46:20.905143Z",
+        "payload_hash": "a878ff9cfa57a8e48e3f99b29d9a5d47d3676b781d79ac57cdae4fe46898e3e3",
+        "previous_hash": "02bc685a21b1e1454866bc0aecf9bdd7a80054e3276a7c7fe0fddf453a177ced",
+        "hash": "6f32d741fc44b317f0ad30949e41d649e6443cbd892ebb283337dad526fecd82"
       }
     ],
     "receipts": {
@@ -16839,6 +16911,29 @@
           ],
           "counts": {
             "verified": 1
+          }
+        }
+      },
+      "W3-claim-RH26-B2R-r141-20261124T1545Z-v1": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W3-claim-RH26-B2R-r141-20261124T1545Z-v1",
+        "fingerprint": "7ad3e2ab3730a7716eb01f5c67c1fda73d9038af8379657e35172a984dc01bcb",
+        "status": "accepted",
+        "type": "claim",
+        "worker_id": "W3",
+        "revision": 142,
+        "recorded_at": "2026-11-24T15:46:20.905143Z",
+        "response": {
+          "task_id": "RH26-B2-R-bac17d47",
+          "attempt_id": "W3-claim-RH26-B2R-r141-20261124T1545Z-v1",
+          "owner": {
+            "worker_id": "W3",
+            "run_id": "W3-RH26-B2R-20261124T1545Z-v1",
+            "token": "fd02800f7436fb83ef53658efb965ce4ca5769ff",
+            "generation": 1,
+            "claimed_at": "2026-11-24T15:46:20.905143Z",
+            "heartbeat_at": "2026-11-24T15:46:20.905143Z",
+            "lease_expires_at": "2026-11-24T17:16:20.905143Z"
           }
         }
       }

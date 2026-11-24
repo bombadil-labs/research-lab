@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 100,
-  "updated_at": "2026-11-24T05:45:45.245067Z",
-  "last_writer": "gateway:W3",
+  "revision": 101,
+  "updated_at": "2026-11-24T06:07:54.332999Z",
+  "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -2617,9 +2617,39 @@
           "generation": 1,
           "state": "running",
           "started_at": "2026-11-24T05:05:45.961957Z",
-          "progress_at": "2026-11-24T05:05:45.961957Z",
-          "heartbeat_at": "2026-11-24T05:05:45.961957Z",
-          "checkpoints": [],
+          "progress_at": "2026-11-24T06:07:54.332999Z",
+          "heartbeat_at": "2026-11-24T06:07:54.332999Z",
+          "checkpoints": [
+            {
+              "ref": {
+                "branch": "research/new-project-review",
+                "commit": "a7bcc8ce767efedb82460d54d763035a6e1db69a",
+                "path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/checkpoints/1.json"
+              },
+              "branch": "research/new-project-review",
+              "path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/checkpoints/1.json",
+              "commit": "a7bcc8ce767efedb82460d54d763035a6e1db69a",
+              "task_id": "LIFT26-U1-R-58eec6ea",
+              "attempt_id": "W1-claim-LIFT26-U1R-20261124T0505Z-b6d2",
+              "stage": 1,
+              "progress_summary": "Independently reconstructed all six exact ECA cases using short-row Gaussian elimination rather than packed truth-table columns; all ranks, zero counts, same/two-scale controls, and memory scores/label counts agree. Verified K2 forward closure and survivor recurrence in each case.",
+              "remaining_work": "Finalize source/narrative and omitted-control scope assessment, verify final immutable review and submit complete.",
+              "contributors": [
+                "W1"
+              ],
+              "evidence": [
+                {
+                  "commit": "9c72c22d74dd0e47b5ca39ca8e3f105f8376f176",
+                  "path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/independent_review.js"
+                },
+                {
+                  "commit": "4f9801e606818dfa4fddc87b64d1f4a105e06d67",
+                  "path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/independent_checks.json"
+                }
+              ],
+              "host_verified": true
+            }
+          ],
           "adopted_checkpoints": [],
           "speculative": false,
           "replaced_attempt_ids": []
@@ -9390,6 +9420,88 @@
         "payload_hash": "75bb339a2376512c0faaceecfae8bab403a73ac23cf0f27cda0bddeb32a8de5f",
         "previous_hash": "a13f0ed8c22438e4e7f3e22c4c2fc6200bf7b34d16f3318f0dbd2581700ee504",
         "hash": "edf2fb828b8c0ab594898b98e964d828d3380c875d8132d9307c4e29c9f57c16"
+      },
+      {
+        "id": "W1-checkpoint-LIFT26-U1R-20261124T0605Z-s1",
+        "type": "checkpoint",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "438d15002adf662a501d12428be2e09965a0274a:lab/factory/commands/2026-11-24/W1-checkpoint-LIFT26-U1R-20261124T0605Z-s1.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-checkpoint-LIFT26-U1R-20261124T0605Z-s1",
+          "type": "checkpoint",
+          "expected_revision": 100,
+          "task_id": "LIFT26-U1-R-58eec6ea",
+          "attempt_id": "W1-claim-LIFT26-U1R-20261124T0505Z-b6d2",
+          "lease_token": "6d613e8d69f14992c900838a8c6b2f7b6e90a162",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/new-project-review",
+              "commit": "a7bcc8ce767efedb82460d54d763035a6e1db69a",
+              "path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/checkpoints/1.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T06:07:54.332999Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "493a41488321afa5279e5a9b5c91af3ccfeee998",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "438d15002adf662a501d12428be2e09965a0274a",
+            "path": "lab/factory/commands/2026-11-24/W1-checkpoint-LIFT26-U1R-20261124T0605Z-s1.json",
+            "blob_sha": "359a0a1f67ce222ece8793cdf9cac01a69f6e0b3",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": {
+            "ref": {
+              "branch": "research/new-project-review",
+              "commit": "a7bcc8ce767efedb82460d54d763035a6e1db69a",
+              "path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/checkpoints/1.json"
+            },
+            "branch": "research/new-project-review",
+            "path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/checkpoints/1.json",
+            "commit": "a7bcc8ce767efedb82460d54d763035a6e1db69a",
+            "task_id": "LIFT26-U1-R-58eec6ea",
+            "attempt_id": "W1-claim-LIFT26-U1R-20261124T0505Z-b6d2",
+            "stage": 1,
+            "progress_summary": "Independently reconstructed all six exact ECA cases using short-row Gaussian elimination rather than packed truth-table columns; all ranks, zero counts, same/two-scale controls, and memory scores/label counts agree. Verified K2 forward closure and survivor recurrence in each case.",
+            "remaining_work": "Finalize source/narrative and omitted-control scope assessment, verify final immutable review and submit complete.",
+            "contributors": [
+              "W1"
+            ],
+            "evidence": [
+              {
+                "commit": "9c72c22d74dd0e47b5ca39ca8e3f105f8376f176",
+                "path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/independent_review.js"
+              },
+              {
+                "commit": "4f9801e606818dfa4fddc87b64d1f4a105e06d67",
+                "path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/independent_checks.json"
+              }
+            ]
+          }
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "438d15002adf662a501d12428be2e09965a0274a",
+          "path": "lab/factory/commands/2026-11-24/W1-checkpoint-LIFT26-U1R-20261124T0605Z-s1.json",
+          "blob_sha": "359a0a1f67ce222ece8793cdf9cac01a69f6e0b3",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 101,
+        "recorded_at": "2026-11-24T06:07:54.332999Z",
+        "payload_hash": "49b1914f61931bb4750650185fb2325e1b40c0b91c61283a0559ec2f96457d9d",
+        "previous_hash": "edf2fb828b8c0ab594898b98e964d828d3380c875d8132d9307c4e29c9f57c16",
+        "hash": "2294330974fedea344b73b565c02497e8685481de7de15b2a6c557df613cd23a"
       }
     ],
     "receipts": {
@@ -11343,6 +11455,21 @@
             "heartbeat_at": "2026-11-24T05:45:45.245067Z",
             "lease_expires_at": "2026-11-24T07:15:45.245067Z"
           }
+        }
+      },
+      "W1-checkpoint-LIFT26-U1R-20261124T0605Z-s1": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-checkpoint-LIFT26-U1R-20261124T0605Z-s1",
+        "fingerprint": "d11ab9c3b75f1ece9ae59a4d191c6a86c346b5a76ea550c4f11dfd3898a0de03",
+        "status": "accepted",
+        "type": "checkpoint",
+        "worker_id": "W1",
+        "revision": 101,
+        "recorded_at": "2026-11-24T06:07:54.332999Z",
+        "response": {
+          "attempt_id": "W1-claim-LIFT26-U1R-20261124T0505Z-b6d2",
+          "stage": 1,
+          "progress_at": "2026-11-24T06:07:54.332999Z"
         }
       }
     },

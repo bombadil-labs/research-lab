@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 130,
-  "updated_at": "2026-11-24T13:07:47.149385Z",
-  "last_writer": "gateway:GATEWAY",
+  "revision": 131,
+  "updated_at": "2026-11-24T13:26:40.661029Z",
+  "last_writer": "gateway:W2",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -13,7 +13,7 @@
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
-      "current_task": "RH26-B1-R-c6e9adbd-S"
+      "current_task": null
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
@@ -3847,7 +3847,7 @@
       "id": "RH26-B1-R-c6e9adbd-S",
       "kind": "synthesis",
       "question_id": "rh26-lattice-transport",
-      "status": "running",
+      "status": "completed",
       "priority": 30,
       "depends_on": [
         "RH26-B1-R-c6e9adbd"
@@ -3858,17 +3858,33 @@
       ],
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W2",
-        "run_id": "W2-RH26-B1S-20261124T1225Z-v1",
-        "token": "1516d499d95d00aa9ec25dc1e56499d38925c9f4",
-        "generation": 1,
-        "claimed_at": "2026-11-24T12:26:14.556035Z",
-        "heartbeat_at": "2026-11-24T12:26:14.556035Z",
-        "lease_expires_at": "2026-11-24T13:56:14.556035Z"
+      "owner": null,
+      "authored_by": [
+        "W2"
+      ],
+      "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "attempt_history": [
+        {
+          "worker_id": "W2",
+          "run_id": "W2-RH26-B1S-20261124T1225Z-v1",
+          "token": "1516d499d95d00aa9ec25dc1e56499d38925c9f4",
+          "generation": 1,
+          "claimed_at": "2026-11-24T12:26:14.556035Z",
+          "heartbeat_at": "2026-11-24T12:26:14.556035Z",
+          "lease_expires_at": "2026-11-24T13:56:14.556035Z"
+        }
+      ],
+      "result": {
+        "branch": "research/project-coordination",
+        "commit": "563df3377e7bb80d7a9e8f97fe9d6c0033d45593",
+        "report_path": "lab/factory/decisions/RH26-B1-R-c6e9adbd-S/W2-RH26-B1S-20261124T1225Z-v1/REPORT.md",
+        "result_path": "lab/factory/decisions/RH26-B1-R-c6e9adbd-S/W2-RH26-B1S-20261124T1225Z-v1/RESULT.json",
+        "evidence_class": "source-pinned synthesis of independently reviewed written argument and exact finite test",
+        "scientific_verdict": "reviewed B1 correct-with-scope; established lattice algebra with explanatory directional and lattice-rescaling falsifiers",
+        "no_continuation": false,
+        "review_status": "not-applicable"
       },
-      "authored_by": [],
-      "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop."
+      "completed_at": "2026-11-24T13:26:40.661029Z"
     },
     {
       "id": "RH26-C1-R-be086608",
@@ -12774,6 +12790,75 @@
         "payload_hash": "dbc93a29a83e84f527d3acade9e84b1ce71203fd3582bbd394b992680fedf151",
         "previous_hash": "0ad4258bfd033159190d94dfffdc51f6258c8f46587a566a992411e84de473be",
         "hash": "91d5e993fadf78d23717f1b38b80b07bf3028a1a87e9662abdb3347a542e4c3e"
+      },
+      {
+        "id": "W2-complete-RH26-B1S-20261124T1325Z-563df337",
+        "type": "complete",
+        "actor": "W2",
+        "role": "worker",
+        "authority_ref": "f98aa9dc88cd95bfedd3b211a33027d9a413c1d6:lab/factory/commands/2026-11-24/W2-complete-RH26-B1S-20261124T1325Z-563df337.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W2-complete-RH26-B1S-20261124T1325Z-563df337",
+          "type": "complete",
+          "expected_revision": 130,
+          "task_id": "RH26-B1-R-c6e9adbd-S",
+          "lease_token": "1516d499d95d00aa9ec25dc1e56499d38925c9f4",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/project-coordination",
+              "commit": "563df3377e7bb80d7a9e8f97fe9d6c0033d45593",
+              "report_path": "lab/factory/decisions/RH26-B1-R-c6e9adbd-S/W2-RH26-B1S-20261124T1225Z-v1/REPORT.md",
+              "result_path": "lab/factory/decisions/RH26-B1-R-c6e9adbd-S/W2-RH26-B1S-20261124T1225Z-v1/RESULT.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T13:26:40.661029Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/project-coordination",
+              "commit": "563df3377e7bb80d7a9e8f97fe9d6c0033d45593",
+              "report_path": "lab/factory/decisions/RH26-B1-R-c6e9adbd-S/W2-RH26-B1S-20261124T1225Z-v1/REPORT.md",
+              "result_path": "lab/factory/decisions/RH26-B1-R-c6e9adbd-S/W2-RH26-B1S-20261124T1225Z-v1/RESULT.json"
+            },
+            "attempt_id": null,
+            "task_id": "RH26-B1-R-c6e9adbd-S",
+            "evidence_class": "source-pinned synthesis of independently reviewed written argument and exact finite test",
+            "scientific_verdict": "reviewed B1 correct-with-scope; established lattice algebra with explanatory directional and lattice-rescaling falsifiers",
+            "narrative_verdict": "faithful",
+            "target_commit": null,
+            "no_continuation": false
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "c27688d50074b58e9776c729e7ad5211c6a11667",
+          "command_ref": {
+            "branch": "research/commands-w2",
+            "commit": "f98aa9dc88cd95bfedd3b211a33027d9a413c1d6",
+            "path": "lab/factory/commands/2026-11-24/W2-complete-RH26-B1S-20261124T1325Z-563df337.json",
+            "blob_sha": "e63cb34972fad108e0be411d3120a0c5324b2b95",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w2",
+          "commit": "f98aa9dc88cd95bfedd3b211a33027d9a413c1d6",
+          "path": "lab/factory/commands/2026-11-24/W2-complete-RH26-B1S-20261124T1325Z-563df337.json",
+          "blob_sha": "e63cb34972fad108e0be411d3120a0c5324b2b95",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 131,
+        "recorded_at": "2026-11-24T13:26:40.661029Z",
+        "payload_hash": "7a2b82a177234e41efd2e40d4ab6a3226996f9379a0edcce13b7d989ff3d9898",
+        "previous_hash": "91d5e993fadf78d23717f1b38b80b07bf3028a1a87e9662abdb3347a542e4c3e",
+        "hash": "ef0901c10f9f16bf89d05296f7585f7262c702b61f50addddf8ac26c49b9bbf1"
       }
     ],
     "receipts": {
@@ -15402,6 +15487,30 @@
           "counts": {
             "verified": 1
           }
+        }
+      },
+      "W2-complete-RH26-B1S-20261124T1325Z-563df337": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W2-complete-RH26-B1S-20261124T1325Z-563df337",
+        "fingerprint": "074ab04188a78791809626b401c9441de1180f19bfd54a17398f249a0c90a8bd",
+        "status": "accepted",
+        "type": "complete",
+        "worker_id": "W2",
+        "revision": 131,
+        "recorded_at": "2026-11-24T13:26:40.661029Z",
+        "response": {
+          "status": "completed",
+          "artifact": {
+            "branch": "research/project-coordination",
+            "commit": "563df3377e7bb80d7a9e8f97fe9d6c0033d45593",
+            "report_path": "lab/factory/decisions/RH26-B1-R-c6e9adbd-S/W2-RH26-B1S-20261124T1225Z-v1/REPORT.md",
+            "result_path": "lab/factory/decisions/RH26-B1-R-c6e9adbd-S/W2-RH26-B1S-20261124T1225Z-v1/RESULT.json",
+            "evidence_class": "source-pinned synthesis of independently reviewed written argument and exact finite test",
+            "scientific_verdict": "reviewed B1 correct-with-scope; established lattice algebra with explanatory directional and lattice-rescaling falsifiers",
+            "no_continuation": false,
+            "review_status": "not-applicable"
+          },
+          "recovered": false
         }
       }
     },

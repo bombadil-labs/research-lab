@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 136,
-  "updated_at": "2026-11-24T14:47:52.179595Z",
-  "last_writer": "gateway:GATEWAY",
+  "revision": 137,
+  "updated_at": "2026-11-24T15:06:40.863635Z",
+  "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -3415,9 +3415,39 @@
           "generation": 1,
           "state": "running",
           "started_at": "2026-11-24T14:06:02.603523Z",
-          "progress_at": "2026-11-24T14:06:02.603523Z",
-          "heartbeat_at": "2026-11-24T14:06:02.603523Z",
-          "checkpoints": [],
+          "progress_at": "2026-11-24T15:06:40.863635Z",
+          "heartbeat_at": "2026-11-24T15:06:40.863635Z",
+          "checkpoints": [
+            {
+              "ref": {
+                "branch": "research/factory-work",
+                "commit": "cfcadd66acede3a9e69c51111bf58f1eb95702f8",
+                "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/checkpoints/1.json"
+              },
+              "branch": "research/factory-work",
+              "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/checkpoints/1.json",
+              "commit": "cfcadd66acede3a9e69c51111bf58f1eb95702f8",
+              "task_id": "RH26-B2",
+              "attempt_id": "W1-claim-RH26-B2-r132-20261124T1405Z-v1",
+              "stage": 1,
+              "progress_summary": "Executed frozen finite obstruction and CRT controls: 87 structured cases, 55 direct sum cross-checks, 36 null controls, 240 random map/pair cases (26 nontrivial); both CRT tests pass. Audited source II.6.8 and III.6/9 plus S2 \u00a74/11.",
+              "remaining_work": "Finalize the proof, source comparison and typed evidence; submit completion only after checkpoint admission.",
+              "contributors": [
+                "W1"
+              ],
+              "evidence": [
+                {
+                  "commit": "4849f769517d153eeaa2815e9ac010255767ac5a",
+                  "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/checks.py"
+                },
+                {
+                  "commit": "110d4c774d310658523e1f8914a6d345563a2934",
+                  "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/checks-summary.json"
+                }
+              ],
+              "host_verified": true
+            }
+          ],
           "adopted_checkpoints": [],
           "speculative": false,
           "replaced_attempt_ids": []
@@ -13363,6 +13393,88 @@
         "payload_hash": "6ce92523ff60581f24f71fe1be5c81fda3d26236a58b247429c3799035dd77fa",
         "previous_hash": "64cd5adbe7ad7b2e236894ae6fed847700813af25c2529310632c2639fe6475b",
         "hash": "2013d238e1aa143ceb7939bc073603dc4ba65275c5a7e07504165eedeb10592a"
+      },
+      {
+        "id": "W1-checkpoint-RH26-B2-20261124T1505Z-v1",
+        "type": "checkpoint",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "2d28a511c11ad2f5ea8c1d982777a2d172beece5:lab/factory/commands/2026-11-24/W1-checkpoint-RH26-B2-20261124T1505Z-v1.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-checkpoint-RH26-B2-20261124T1505Z-v1",
+          "type": "checkpoint",
+          "expected_revision": 136,
+          "task_id": "RH26-B2",
+          "attempt_id": "W1-claim-RH26-B2-r132-20261124T1405Z-v1",
+          "lease_token": "5ac7f71931304e5037cdbbb18b87c92d82628e07",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/factory-work",
+              "commit": "cfcadd66acede3a9e69c51111bf58f1eb95702f8",
+              "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/checkpoints/1.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T15:06:40.863635Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "c7800e8aff8daf6a0e96561f2977a222afdb8afc",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "2d28a511c11ad2f5ea8c1d982777a2d172beece5",
+            "path": "lab/factory/commands/2026-11-24/W1-checkpoint-RH26-B2-20261124T1505Z-v1.json",
+            "blob_sha": "9c5b3938a8895f5037115a5a11fa5566e5d234b3",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": {
+            "ref": {
+              "branch": "research/factory-work",
+              "commit": "cfcadd66acede3a9e69c51111bf58f1eb95702f8",
+              "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/checkpoints/1.json"
+            },
+            "branch": "research/factory-work",
+            "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/checkpoints/1.json",
+            "commit": "cfcadd66acede3a9e69c51111bf58f1eb95702f8",
+            "task_id": "RH26-B2",
+            "attempt_id": "W1-claim-RH26-B2-r132-20261124T1405Z-v1",
+            "stage": 1,
+            "progress_summary": "Executed frozen finite obstruction and CRT controls: 87 structured cases, 55 direct sum cross-checks, 36 null controls, 240 random map/pair cases (26 nontrivial); both CRT tests pass. Audited source II.6.8 and III.6/9 plus S2 \u00a74/11.",
+            "remaining_work": "Finalize the proof, source comparison and typed evidence; submit completion only after checkpoint admission.",
+            "contributors": [
+              "W1"
+            ],
+            "evidence": [
+              {
+                "commit": "4849f769517d153eeaa2815e9ac010255767ac5a",
+                "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/checks.py"
+              },
+              {
+                "commit": "110d4c774d310658523e1f8914a6d345563a2934",
+                "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/checks-summary.json"
+              }
+            ]
+          }
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "2d28a511c11ad2f5ea8c1d982777a2d172beece5",
+          "path": "lab/factory/commands/2026-11-24/W1-checkpoint-RH26-B2-20261124T1505Z-v1.json",
+          "blob_sha": "9c5b3938a8895f5037115a5a11fa5566e5d234b3",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 137,
+        "recorded_at": "2026-11-24T15:06:40.863635Z",
+        "payload_hash": "78a38d8111da3ab53afc0ed92d408b815c267bf522f67991d6c73851704b87ee",
+        "previous_hash": "2013d238e1aa143ceb7939bc073603dc4ba65275c5a7e07504165eedeb10592a",
+        "hash": "c6015e872e4f25b4d278cd0e833c36cfb17868e38b8b15dba61b7f743102d50d"
       }
     ],
     "receipts": {
@@ -16122,6 +16234,21 @@
           "counts": {
             "verified": 1
           }
+        }
+      },
+      "W1-checkpoint-RH26-B2-20261124T1505Z-v1": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-checkpoint-RH26-B2-20261124T1505Z-v1",
+        "fingerprint": "4a0c4fbb5d5607c262c4a290fd71d4d7c95c034884df5c16ce8cc929af2f6805",
+        "status": "accepted",
+        "type": "checkpoint",
+        "worker_id": "W1",
+        "revision": 137,
+        "recorded_at": "2026-11-24T15:06:40.863635Z",
+        "response": {
+          "attempt_id": "W1-claim-RH26-B2-r132-20261124T1405Z-v1",
+          "stage": 1,
+          "progress_at": "2026-11-24T15:06:40.863635Z"
         }
       }
     },

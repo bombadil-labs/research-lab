@@ -1,9 +1,9 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 87,
-  "updated_at": "2026-11-24T04:42:02.026132Z",
-  "last_writer": "gateway:HEALTH",
-  "status": "awaiting_approval",
+  "revision": 88,
+  "updated_at": "2026-11-24T04:42:41.777093Z",
+  "last_writer": "gateway:FRONT_DESK",
+  "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
   "workers": {
@@ -149,6 +149,13 @@
           "at": "2026-11-19T13:07:35.405834Z"
         }
       ]
+    },
+    {
+      "id": "iterated-lift-multiplicity",
+      "status": "ready",
+      "domain": "finite-state dynamics / multiscale operator algebra with cautious automorphic analogy",
+      "round": 1,
+      "research_units_consumed": 0
     }
   ],
   "tasks": [
@@ -2350,6 +2357,27 @@
         "review_status": "not-applicable"
       },
       "completed_at": "2026-11-24T04:42:02.026132Z"
+    },
+    {
+      "id": "plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1",
+      "kind": "plan",
+      "question_id": "iterated-lift-multiplicity",
+      "status": "ready",
+      "priority": 30,
+      "depends_on": [],
+      "dedupe_key": "explicit-intake:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1",
+      "resource_keys": [
+        "publication"
+      ],
+      "owner": null,
+      "attempt": 0,
+      "generation": 0,
+      "authored_by": [],
+      "task": "Investigate the user's scale-operator intuition: whether iterated coarse-graining or lift-like operators can play a D-like role relative to evolution E and produce accumulating independent obstruction or memory constraints, compared carefully with theta-lift multiplicity in Alp\u00f6ge's claimed RH/GRH argument. Distinguish literal automorphic theta correspondence from a finite dynamical toy analogy; do not assert equivalence or new RH proof.",
+      "success": "Freeze a finite exact experiment: ECA rules 54, 90 and 110 on rings of size 8 and 12; define one explicit scale/coarse-graining operator D and a compatible coarse evolution Ebar, then compute ranks/independence of iterated noncommutation constraints across depths, controlled by standard finite differences, random transformations, and equal-description-budget memory predictors. Source-pin Alp\u00f6ge remark and 2026 outline; independent review exact commit before synthesis.",
+      "stop": "Stop if accumulation is entirely explained by finite-dimensional rank saturation, ordinary nonlumpability, trivial parity linearity or matched random controls, or if the theta-lift analogy cannot be made into an explicit structure-preserving correspondence. No unsupported RH, Yang-Mills or holographic theorem claim; report negative findings.",
+      "origin": "user-explicit-intake",
+      "user_decision_ref": "current-chat:2026-11-23T23:38-05:00:explicit-research-request-iterated-lifts"
     }
   ],
   "processed_intake_ids": [
@@ -2409,7 +2437,7 @@
   "scientific_status": "No new source Lean proof, selected-law physical exponential rate, or mass-gap result.",
   "_engine": {
     "schema": "research-admission-v3",
-    "mode": "awaiting_approval",
+    "mode": "running",
     "paused_from": null,
     "anchor": {
       "branch": "research/project-coordination",
@@ -7481,6 +7509,61 @@
         "payload_hash": "761f6217c8cc0a51c7d65a782acf8dd8c02dca4648326b4bc563116235f33f6f",
         "previous_hash": "61b3eac4a36825c0a5c07f959d35d812564d2320c6da0416bee2bd547fb28a60",
         "hash": "55d692c929b4093f8abbc67a29cac077664885d133310aff7af859f6b712295e"
+      },
+      {
+        "id": "frontdesk:authorize-iterated-lift-multiplicity-20261124-v1",
+        "type": "authorize_intake",
+        "actor": "FRONT_DESK",
+        "role": "front_desk",
+        "authority_ref": "2ec50a04209d16720b2c64f51f185c383e8fd060:lab/factory/authorizations/authorize-iterated-lift-multiplicity-20261124-v1.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "frontdesk:authorize-iterated-lift-multiplicity-20261124-v1",
+          "type": "authorize_intake",
+          "expected_revision": 87,
+          "run_id": "frontdesk-iterated-lifts-20261124",
+          "data": {
+            "question_id": "iterated-lift-multiplicity",
+            "domain": "finite-state dynamics / multiscale operator algebra with cautious automorphic analogy",
+            "question": "Investigate the user's scale-operator intuition: whether iterated coarse-graining or lift-like operators can play a D-like role relative to evolution E and produce accumulating independent obstruction or memory constraints, compared carefully with theta-lift multiplicity in Alp\u00f6ge's claimed RH/GRH argument. Distinguish literal automorphic theta correspondence from a finite dynamical toy analogy; do not assert equivalence or new RH proof.",
+            "first_test": "Freeze a finite exact experiment: ECA rules 54, 90 and 110 on rings of size 8 and 12; define one explicit scale/coarse-graining operator D and a compatible coarse evolution Ebar, then compute ranks/independence of iterated noncommutation constraints across depths, controlled by standard finite differences, random transformations, and equal-description-budget memory predictors. Source-pin Alp\u00f6ge remark and 2026 outline; independent review exact commit before synthesis.",
+            "stop": "Stop if accumulation is entirely explained by finite-dimensional rank saturation, ordinary nonlumpability, trivial parity linearity or matched random controls, or if the theta-lift analogy cannot be made into an explicit structure-preserving correspondence. No unsupported RH, Yang-Mills or holographic theorem claim; report negative findings."
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T04:42:41.777093Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": {
+            "decision_ref": "current-chat:2026-11-23T23:38-05:00:explicit-research-request-iterated-lifts",
+            "proposal_commit": null,
+            "option_ids": [],
+            "question_id": "iterated-lift-multiplicity"
+          },
+          "lease_token": "",
+          "command_ref": {
+            "branch": "main",
+            "commit": "2ec50a04209d16720b2c64f51f185c383e8fd060",
+            "path": "lab/factory/authorizations/authorize-iterated-lift-multiplicity-20261124-v1.json",
+            "blob_sha": "4896ae01a904268e669012bdb0470fb60ba874cb"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "main",
+          "commit": "2ec50a04209d16720b2c64f51f185c383e8fd060",
+          "path": "lab/factory/authorizations/authorize-iterated-lift-multiplicity-20261124-v1.json",
+          "blob_sha": "4896ae01a904268e669012bdb0470fb60ba874cb"
+        },
+        "from": "awaiting_approval",
+        "to": "running",
+        "revision": 88,
+        "recorded_at": "2026-11-24T04:42:41.777093Z",
+        "payload_hash": "122bc3529ddd47e06f78a24d22c22ae5b98bf76ceea03d6da94df2decbadf706",
+        "previous_hash": "55d692c929b4093f8abbc67a29cac077664885d133310aff7af859f6b712295e",
+        "hash": "f5ff69deaaa9e13916cf9d10d451b8d9037c468f0331880cbced8e09cd29e46f"
       }
     ],
     "receipts": {
@@ -9112,6 +9195,20 @@
           },
           "recovered": false
         }
+      },
+      "frontdesk:authorize-iterated-lift-multiplicity-20261124-v1": {
+        "schema": "lab-command-receipt-v1",
+        "id": "frontdesk:authorize-iterated-lift-multiplicity-20261124-v1",
+        "fingerprint": "2e43ca10c78df9487dd0ccee4089193b3dbbb582ec7eb6338739e94351a109ce",
+        "status": "accepted",
+        "type": "authorize_intake",
+        "worker_id": "FRONT_DESK",
+        "revision": 88,
+        "recorded_at": "2026-11-24T04:42:41.777093Z",
+        "response": {
+          "question_id": "iterated-lift-multiplicity",
+          "task_id": "plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1"
+        }
       }
     },
     "outbox": [
@@ -9528,6 +9625,14 @@
           ]
         },
         "status": "pending"
+      },
+      {
+        "id": "frontdesk:authorize-iterated-lift-multiplicity-20261124-v1:0",
+        "kind": "ResumeGateSuspendedWorkers",
+        "payload": {
+          "worker_ids": []
+        },
+        "status": "pending"
       }
     ],
     "health": "unknown",
@@ -9574,6 +9679,13 @@
         "question_ids": [
           "selected-law-gap-cutset"
         ]
+      },
+      {
+        "decision_ref": "current-chat:2026-11-23T23:38-05:00:explicit-research-request-iterated-lifts",
+        "question_ids": [
+          "iterated-lift-multiplicity"
+        ],
+        "kind": "explicit-intake"
       }
     ],
     "contexts": {
@@ -9763,7 +9875,7 @@
     ]
   },
   "approval_gate": {
-    "status": "awaiting_approval",
+    "status": "superseded-by-explicit-intake",
     "proposal_commit": "61a4c0427d1c2dee6598cc13657eb0a3794b0e5f",
     "proposed_ids": [
       "IG26-C",

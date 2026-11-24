@@ -1,0 +1,112 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "rh26-analytic-observers",
+  "claims": [
+    {
+      "id": "RH26-C2-finite-recurrence",
+      "statement": "A nonzero finite real trigonometric polynomial with fixed nonzero frequencies has a positive threshold attained in every sufficiently long interval; with a uniformly lower-order remainder and beta>theta, the resulting exponentially weighted signal exceeds exp(theta*t) somewhere in every sufficiently late growing log window.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "finite real trigonometric polynomials",
+        "window": "[U,lambda U], lambda>1 fixed"
+      },
+      "assumptions": [
+        "fixed finite frequencies",
+        "zero mean",
+        "nonzero after merging",
+        "uniform o(exp(beta*t)) remainder",
+        "beta>theta"
+      ],
+      "limitations": [
+        "standard almost periodicity; not novel",
+        "no uniform bound over all frequencies",
+        "not applicable to unverified infinite zero expansions"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "e87fea579e79d24d9067f322043990f2a8ecb141",
+          "path": "lab/factory/work/RH26-C2/W2-RH26-C2-20261124T2025Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "RH26-C2-window-adversaries",
+      "statement": "A tiny fixed frequency can evade a large finite log window, while a negative constant or exact signed cancellation can hide all positive excursions; varying frequency with the window invalidates uniformity.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "explicit synthetic signals in frozen packet"
+      },
+      "assumptions": [
+        "beta=3/4, theta=5/8 for examples"
+      ],
+      "limitations": [
+        "not actual zeta zero signals",
+        "does not contradict source analytic criterion"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "e87fea579e79d24d9067f322043990f2a8ecb141",
+          "path": "lab/factory/work/RH26-C2/W2-RH26-C2-20261124T2025Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "RH26-C2-grid",
+      "statement": "Nine frozen synthetic signals evaluated on a 10001-point binary64 grid and eight numerical witness assertions passed; sampled margins distinguish the near-cancellation case from the late threshold.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "grid": "0..200 by 0.02",
+        "signal_evaluations": 90009
+      },
+      "assumptions": [
+        "floating-point diagnostic"
+      ],
+      "limitations": [
+        "no continuous sign certification",
+        "tiny-frequency late window lies beyond sample range"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "e36cfa6d1e4fd536dc80feb2deb996ec6a426898",
+          "path": "lab/factory/work/RH26-C2/W2-RH26-C2-20261124T2025Z-v1/checks.js"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "54bd8a403c49e578ba35ff2c751d953140026d15",
+          "path": "lab/factory/work/RH26-C2/W2-RH26-C2-20261124T2025Z-v1/grid.json"
+        }
+      ]
+    },
+    {
+      "id": "RH26-C2-source-distinction",
+      "statement": "The source window criterion uses Mellin-transform derivatives with concentrated positive kernels, nearby poles and positive family weights; unlike a finite trigonometric toy it requires no uniform finite spectral truncation.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "source": "S1 v2 II.1 and I.10; S2 v1 §2"
+      },
+      "assumptions": [
+        "source's hypotheses, including tied families for Prop 2.3"
+      ],
+      "limitations": [
+        "source interpretation only, no formal verification",
+        "no RH proof-equivalence"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "e87fea579e79d24d9067f322043990f2a8ecb141",
+          "path": "lab/factory/work/RH26-C2/W2-RH26-C2-20261124T2025Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "db302e0b1087cfec382bd19a83a77812e8ce7e90",
+          "path": "lab/factory/work/RH26-C2/W2-RH26-C2-20261124T2025Z-v1/SOURCE_MANIFEST.json"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

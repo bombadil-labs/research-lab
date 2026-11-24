@@ -57,6 +57,15 @@
       }
     },
     {
+      "id": "artifact:365f8f83cd0f4d93057cf708abfe2b2dbb399beec372f7341742de9eee8512a2",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "be0866084a65829ad080e1f79ddb92732055bded",
+        "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:4a9a98d1dd957ac4599b61b46fd29cf256c14fea895c66068bc698e9584c4c44",
       "kind": "ArtifactRevision",
       "ref": {
@@ -579,6 +588,46 @@
       ]
     },
     {
+      "id": "claim:3d3f0011d01bef7b04c989877be3bff617b78a4819501e0e145b7ac7c669da8f",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-C1:finite-controls:v1",
+      "statement": "All 1,264,674 frozen arithmetic, shift, slope-jump and truncation assertions passed through n=10,000, using exact formal log coefficients and rational weights.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "N": 10000,
+        "shift_bases": [
+          2,
+          3,
+          5,
+          7
+        ],
+        "signal_controls": 6
+      },
+      "assumptions": [
+        "Recorded executed script and receipt"
+      ],
+      "limitations": [
+        "Finite tests do not prove general identities; Riesz summation routine shared across both sides; boundary distribution formula is written, not tested by script."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ec595a155ce0e3ddb9c2cc5f412ded0eec704b53",
+          "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/checks.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "8c60d5aa0497e31d6ac19b2cb5408b2739f99e3b",
+          "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/checks.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7724e595e09b77aa65fc9cd565070192c35e4e35",
+          "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/REPORT.md"
+        }
+      ]
+    },
+    {
       "id": "claim:4004dc8dd9cacc3aeb5f3a052b36e96ad1e0777b5d8de00c94cb94497f1ba9d0",
       "kind": "ClaimRevision",
       "logical_id": "RH26-A1:generator-controls:v1",
@@ -871,6 +920,39 @@
       ]
     },
     {
+      "id": "claim:6b6fb31bf66e7fd050cdd3262b1d3cf5127abe2fb09ccd9854c66c59f3e294a1",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-C1:arithmetic-dictionary:v1",
+      "statement": "Arithmetic dilation is convolution by delta_b, log multiplication is a convolution derivation with [L,T_b]=log(b)T_b, and Mobius inversion is the distinct inverse of divisor summation.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "arithmetic functions under Dirichlet convolution"
+      },
+      "assumptions": [
+        "b positive integer; logarithm real on positive integers"
+      ],
+      "limitations": [
+        "Standard identities, no theta-lift equivalence."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7724e595e09b77aa65fc9cd565070192c35e4e35",
+          "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ec595a155ce0e3ddb9c2cc5f412ded0eec704b53",
+          "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/checks.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "8c60d5aa0497e31d6ac19b2cb5408b2739f99e3b",
+          "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/checks.json"
+        }
+      ]
+    },
+    {
       "id": "claim:6f03508a9df8b43b8301f661840162d3a5915ebc95625c0ea2067bd296c7b855",
       "kind": "ClaimRevision",
       "logical_id": "IG26-B-U1:nonclosure-witness:v1",
@@ -984,6 +1066,34 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "59053b4f032b416dc1fd5808f0962ea77d126c8b",
           "path": "lab/factory/reviews/F001-U1/2026-11-15T0130Z/RESULT.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:7bbb9383f380a885dac0b8be63c776c6ad7027c2132bf898c65ac895642a1d21",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-C1:boundary:v1",
+      "statement": "For zero extension of the centered Riesz signal to negative log-scale, the distributional inverse includes (1+gamma)delta'_0\u2212delta_0 in addition to the atom measure minus the positive-time exponential density. Analytic extension of the centering instead gives no such boundary terms.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "centered Lambda Riesz signal, t=log X"
+      },
+      "assumptions": [
+        "Unnormalized source centering; Lambda(1)=0"
+      ],
+      "limitations": [
+        "Written distribution derivation, not formal verification; no implications for the one-sided analytic window theorem."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7724e595e09b77aa65fc9cd565070192c35e4e35",
+          "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "94bba1938504e0068d86fbe83ba640903ebb2bfc",
+          "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/SOURCE_MANIFEST.json"
         }
       ]
     },
@@ -1254,6 +1364,35 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "550167c0496ae694bdd95ccf2a642db6ea2ed694",
           "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:bac37ae298269ba26434a9a16f6a275e6e2cb67980bb271a1a5a3e877350f6d7",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-C1:green-observer:v1",
+      "statement": "The unnormalized Riesz observer intertwines arithmetic dilation with log-scale translation and is a retarded right inverse of \u2202\u00b2\u2212\u2202 on locally finite arithmetic atom measures supported in [0,infinity).",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "distributions on log-scale real line",
+        "kernel": "(exp(t)-1)_+"
+      },
+      "assumptions": [
+        "Exact continuous observation; retarded boundary condition"
+      ],
+      "limitations": [
+        "Finite samples or one-sided bounds do not suffice for inversion; standard Green/Mellin identity, not a proof of RH."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7724e595e09b77aa65fc9cd565070192c35e4e35",
+          "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "94bba1938504e0068d86fbe83ba640903ebb2bfc",
+          "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/SOURCE_MANIFEST.json"
         }
       ]
     },
@@ -1541,6 +1680,11 @@
       "id": "question:residual-memory-closure",
       "kind": "Question",
       "question_id": "residual-memory-closure"
+    },
+    {
+      "id": "question:rh26-analytic-observers",
+      "kind": "Question",
+      "question_id": "rh26-analytic-observers"
     },
     {
       "id": "question:rh26-lattice-transport",
@@ -2081,6 +2225,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:501f6795696c44c0c0234cdd85325693aa86b34930799e7861819bb146448620",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:6b6fb31bf66e7fd050cdd3262b1d3cf5127abe2fb09ccd9854c66c59f3e294a1"
+        ],
+        "artifact": [
+          "artifact:365f8f83cd0f4d93057cf708abfe2b2dbb399beec372f7341742de9eee8512a2"
+        ],
+        "question": [
+          "question:rh26-analytic-observers"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "be0866084a65829ad080e1f79ddb92732055bded",
+        "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-24T13:07:25.436868Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:51d8b3a462907f71dd0e0de1d5293c72197f7ad72ddace4f7bd05a28350bb219",
       "predicate": "reported_in",
       "roles": {
@@ -2202,6 +2370,30 @@
       },
       "asserted_by": "W3",
       "recorded_at": "2026-11-15T05:57:06.464920Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:6fba65f8fcd0482bbd0d056d63b1843d1c70651c7dadffe5212e128dbae8303f",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:7bbb9383f380a885dac0b8be63c776c6ad7027c2132bf898c65ac895642a1d21"
+        ],
+        "artifact": [
+          "artifact:365f8f83cd0f4d93057cf708abfe2b2dbb399beec372f7341742de9eee8512a2"
+        ],
+        "question": [
+          "question:rh26-analytic-observers"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "be0866084a65829ad080e1f79ddb92732055bded",
+        "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-24T13:07:25.436868Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -2725,6 +2917,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:dcbe0c3267180dd19355f1806a3dda34e29e42f2e532919ff7d61c58d57f3803",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:bac37ae298269ba26434a9a16f6a275e6e2cb67980bb271a1a5a3e877350f6d7"
+        ],
+        "artifact": [
+          "artifact:365f8f83cd0f4d93057cf708abfe2b2dbb399beec372f7341742de9eee8512a2"
+        ],
+        "question": [
+          "question:rh26-analytic-observers"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "be0866084a65829ad080e1f79ddb92732055bded",
+        "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-24T13:07:25.436868Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:e370b8614fbeb70c66ca29123cd3b66d841d574a83857dfc4418fc796da68542",
       "predicate": "motivated_by",
       "roles": {
@@ -2750,6 +2966,30 @@
       },
       "asserted_by": "front-desk importer of the pinned W3 review; not a new verification",
       "recorded_at": "2026-11-15T04:00:00Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:f5a2a3dc68c33b85c42bb2b36931cdb54c46a67996615440da07f289e9e55901",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:3d3f0011d01bef7b04c989877be3bff617b78a4819501e0e145b7ac7c669da8f"
+        ],
+        "artifact": [
+          "artifact:365f8f83cd0f4d93057cf708abfe2b2dbb399beec372f7341742de9eee8512a2"
+        ],
+        "question": [
+          "question:rh26-analytic-observers"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "be0866084a65829ad080e1f79ddb92732055bded",
+        "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-24T13:07:25.436868Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -2804,5 +3044,5 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "content_sha256": "5443368cdf609019f9ef4810db3431bba4ff0cb3ce4ba28236adfe674cd87e17"
+  "content_sha256": "5fd04cb9ffbddd969ee3e0b74aa1d086fe1cc49313fac452aa5bad204cba534d"
 }

@@ -1,15 +1,15 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 132,
-  "updated_at": "2026-11-24T13:46:53.826793Z",
-  "last_writer": "gateway:W3",
+  "revision": 133,
+  "updated_at": "2026-11-24T14:06:02.603523Z",
+  "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": null
+      "current_task": "RH26-B2"
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -3349,10 +3349,18 @@
         "commit": "7d676fba600435c9dacc21551e00bf3f728de198",
         "path": "lab/factory/decisions/plan:rh26-lattice-transport:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1/W2-RH26-B-plan-20261124T0525Z/PACKET-RH26-B2.md"
       },
-      "status": "ready",
-      "attempt": 0,
-      "generation": 0,
-      "owner": null,
+      "status": "running",
+      "attempt": 1,
+      "generation": 1,
+      "owner": {
+        "worker_id": "W1",
+        "run_id": "W1-RH26-B2-20261124T1405Z-v1",
+        "token": "5ac7f71931304e5037cdbbb18b87c92d82628e07",
+        "generation": 1,
+        "claimed_at": "2026-11-24T14:06:02.603523Z",
+        "heartbeat_at": "2026-11-24T14:06:02.603523Z",
+        "lease_expires_at": "2026-11-24T15:36:02.603523Z"
+      },
       "authored_by": [],
       "approval_required": false,
       "created_at": "2026-11-24T06:27:11.336310Z",
@@ -3365,7 +3373,24 @@
         "path": "lab/factory/commands/2026-11-24/W2-enqueue-RH26-B-finalize-r103-20261124-v1.json",
         "blob_sha": "142d746135f1e823f55cd84cd03ec0b9cbd864ae",
         "github_actor": "mbilokonsky"
-      }
+      },
+      "attempts_v4": [
+        {
+          "id": "W1-claim-RH26-B2-r132-20261124T1405Z-v1",
+          "worker_id": "W1",
+          "run_id": "W1-RH26-B2-20261124T1405Z-v1",
+          "token": "5ac7f71931304e5037cdbbb18b87c92d82628e07",
+          "generation": 1,
+          "state": "running",
+          "started_at": "2026-11-24T14:06:02.603523Z",
+          "progress_at": "2026-11-24T14:06:02.603523Z",
+          "heartbeat_at": "2026-11-24T14:06:02.603523Z",
+          "checkpoints": [],
+          "adopted_checkpoints": [],
+          "speculative": false,
+          "replaced_attempt_ids": []
+        }
+      ]
     },
     {
       "id": "RH26-B3",
@@ -12971,6 +12996,53 @@
         "payload_hash": "a90a99a2562503eb96b1c5bf4a6276c9b32ae087fad23ee67bee4ef234b455a3",
         "previous_hash": "ef0901c10f9f16bf89d05296f7585f7262c702b61f50addddf8ac26c49b9bbf1",
         "hash": "4327a8a581209cb7d08df83b218fbf2456ed7e635fe1888c6c78c85b4c04fb53"
+      },
+      {
+        "id": "W1-claim-RH26-B2-r132-20261124T1405Z-v1",
+        "type": "claim",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "070031f5aba0692b7c7fe8086efe8625521aa428:lab/factory/commands/2026-11-24/W1-claim-RH26-B2-r132-20261124T1405Z-v1.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-claim-RH26-B2-r132-20261124T1405Z-v1",
+          "type": "claim",
+          "expected_revision": 132,
+          "task_id": "RH26-B2",
+          "run_id": "W1-RH26-B2-20261124T1405Z-v1",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T14:06:02.603523Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "5ac7f71931304e5037cdbbb18b87c92d82628e07",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "070031f5aba0692b7c7fe8086efe8625521aa428",
+            "path": "lab/factory/commands/2026-11-24/W1-claim-RH26-B2-r132-20261124T1405Z-v1.json",
+            "blob_sha": "137e66dba019a3b767f482b727babb089ddc8717",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "070031f5aba0692b7c7fe8086efe8625521aa428",
+          "path": "lab/factory/commands/2026-11-24/W1-claim-RH26-B2-r132-20261124T1405Z-v1.json",
+          "blob_sha": "137e66dba019a3b767f482b727babb089ddc8717",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 133,
+        "recorded_at": "2026-11-24T14:06:02.603523Z",
+        "payload_hash": "5be2323bb17b74eb6d688cc5191b90f0ded7ea45520af6b4f801bcf9c1dc7897",
+        "previous_hash": "4327a8a581209cb7d08df83b218fbf2456ed7e635fe1888c6c78c85b4c04fb53",
+        "hash": "1258a9c2bed12a1a48833cfaa145c35a7b9e6af3bf849125b383a3be01fc3e28"
       }
     ],
     "receipts": {
@@ -15638,6 +15710,29 @@
           "attempt_id": "W3-claim-RH26-A2-r127-20261124T1245Z-v1",
           "stage": 1,
           "progress_at": "2026-11-24T13:46:53.826793Z"
+        }
+      },
+      "W1-claim-RH26-B2-r132-20261124T1405Z-v1": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-claim-RH26-B2-r132-20261124T1405Z-v1",
+        "fingerprint": "8de71ec7d749fd8d7bedcbe83ad9bdb0fb32e9c695112c73787b5474aaf543de",
+        "status": "accepted",
+        "type": "claim",
+        "worker_id": "W1",
+        "revision": 133,
+        "recorded_at": "2026-11-24T14:06:02.603523Z",
+        "response": {
+          "task_id": "RH26-B2",
+          "attempt_id": "W1-claim-RH26-B2-r132-20261124T1405Z-v1",
+          "owner": {
+            "worker_id": "W1",
+            "run_id": "W1-RH26-B2-20261124T1405Z-v1",
+            "token": "5ac7f71931304e5037cdbbb18b87c92d82628e07",
+            "generation": 1,
+            "claimed_at": "2026-11-24T14:06:02.603523Z",
+            "heartbeat_at": "2026-11-24T14:06:02.603523Z",
+            "lease_expires_at": "2026-11-24T15:36:02.603523Z"
+          }
         }
       }
     },

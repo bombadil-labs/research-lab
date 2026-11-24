@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 114,
-  "updated_at": "2026-11-24T09:28:06.072268Z",
-  "last_writer": "gateway:W2",
+  "revision": 115,
+  "updated_at": "2026-11-24T09:28:25.989377Z",
+  "last_writer": "gateway:GATEWAY",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -10991,6 +10991,118 @@
         "payload_hash": "566feae62903315c1342bb2b83a31fa085bf8aafcbef91b179c3afcc3c53e247",
         "previous_hash": "c9ae848ef039207875ceae57db76ddadd391419add6674a98bff1ce8262a2efc",
         "hash": "8bd081d39d52dfd89310ce947c854cf6eedd65477af35d912d9197ee42813f8a"
+      },
+      {
+        "id": "gateway-reconcile-outbox-r114-0a95feb38e272841",
+        "type": "reconcile_outbox",
+        "actor": "GATEWAY",
+        "role": "projector",
+        "authority_ref": "trusted-gateway:graph-readback",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "gateway-reconcile-outbox-r114-0a95feb38e272841",
+          "type": "reconcile_outbox",
+          "expected_revision": 114,
+          "data": {
+            "graph_ref": {
+              "branch": "research/project-coordination",
+              "path": "lab/factory/knowledge/GRAPH.json",
+              "blob_sha": "6322a67e61b61e793cd23f857a6ed1aa27980f5b",
+              "content_sha256": "202d4408b2683e6028219078e2b9d4fdfa8c7e507fde4851b9b3b82a6a131973",
+              "covered_effect_ids": [
+                "W1-complete-IG26A-U1-20261117T0505Z-66eec7:0",
+                "W1-complete-IG26B-U1-20261117T1405Z-2411bc:0",
+                "W1-complete-LIFT26-U1R-20261124T0605Z-v1:0",
+                "W1-v4-U3R-complete-20261115T1828Z:0",
+                "W2-complete-IG26B-U1R-r53-20261117T1536Z-f1a2fc:0",
+                "W2-complete-IG26D-U1-r63-02cdfb85:0",
+                "W2-complete-IG26F-U1-r76-4dd9143c:0",
+                "W2-complete-LIFT26-U1-20261124T0500Z:0",
+                "W2-complete-RH26-B1-20261124T0925Z-c6e9adbd:0",
+                "W3-20261115T055650857Z-pwpbzpfeso:0",
+                "W3-complete-IG26A-U1R-20261117T0958Z-a2007394:0",
+                "W3-complete-IG26D-U1R-r66-20261119T0601Z-v9k2p4:0",
+                "W3-complete-IG26F-U1R-r79-20261119T1301Z-n4r8q2:0",
+                "W3-complete-RH26A1-r107-20261124T0745Z-h6v2:0"
+              ]
+            },
+            "updates": [
+              {
+                "effect_id": "W2-complete-RH26-B1-20261124T0925Z-c6e9adbd:0",
+                "status": "verified",
+                "delivery_verification": "not-applicable",
+                "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+                "evidence": {
+                  "kind": "graph-readback",
+                  "graph": {
+                    "branch": "research/project-coordination",
+                    "path": "lab/factory/knowledge/GRAPH.json",
+                    "blob_sha": "6322a67e61b61e793cd23f857a6ed1aa27980f5b",
+                    "content_sha256": "202d4408b2683e6028219078e2b9d4fdfa8c7e507fde4851b9b3b82a6a131973"
+                  },
+                  "artifact": {
+                    "branch": "research/factory-work",
+                    "commit": "c6e9adbd16459b21d5b19311eb130f3cdf413a62",
+                    "report_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/REPORT.md",
+                    "result_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/RESULT.json",
+                    "bundle_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/BUNDLE.json"
+                  },
+                  "emitting_event": "W2-complete-RH26-B1-20261124T0925Z-c6e9adbd"
+                }
+              }
+            ]
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T09:28:25.989377Z",
+          "artifact": {
+            "graph_ref": {
+              "branch": "research/project-coordination",
+              "path": "lab/factory/knowledge/GRAPH.json",
+              "blob_sha": "6322a67e61b61e793cd23f857a6ed1aa27980f5b",
+              "content_sha256": "202d4408b2683e6028219078e2b9d4fdfa8c7e507fde4851b9b3b82a6a131973",
+              "covered_effect_ids": [
+                "W1-complete-IG26A-U1-20261117T0505Z-66eec7:0",
+                "W1-complete-IG26B-U1-20261117T1405Z-2411bc:0",
+                "W1-complete-LIFT26-U1R-20261124T0605Z-v1:0",
+                "W1-v4-U3R-complete-20261115T1828Z:0",
+                "W2-complete-IG26B-U1R-r53-20261117T1536Z-f1a2fc:0",
+                "W2-complete-IG26D-U1-r63-02cdfb85:0",
+                "W2-complete-IG26F-U1-r76-4dd9143c:0",
+                "W2-complete-LIFT26-U1-20261124T0500Z:0",
+                "W2-complete-RH26-B1-20261124T0925Z-c6e9adbd:0",
+                "W3-20261115T055650857Z-pwpbzpfeso:0",
+                "W3-complete-IG26A-U1R-20261117T0958Z-a2007394:0",
+                "W3-complete-IG26D-U1R-r66-20261119T0601Z-v9k2p4:0",
+                "W3-complete-IG26F-U1R-r79-20261119T1301Z-n4r8q2:0",
+                "W3-complete-RH26A1-r107-20261124T0745Z-h6v2:0"
+              ]
+            }
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "",
+          "command_ref": {
+            "kind": "trusted-projector-readback",
+            "graph_blob_sha": "6322a67e61b61e793cd23f857a6ed1aa27980f5b",
+            "graph_digest": "202d4408b2683e6028219078e2b9d4fdfa8c7e507fde4851b9b3b82a6a131973"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "kind": "trusted-projector-readback",
+          "graph_blob_sha": "6322a67e61b61e793cd23f857a6ed1aa27980f5b",
+          "graph_digest": "202d4408b2683e6028219078e2b9d4fdfa8c7e507fde4851b9b3b82a6a131973"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 115,
+        "recorded_at": "2026-11-24T09:28:25.989377Z",
+        "payload_hash": "40e97cc03c58fda9281378abae74d7f8b01368b1e80e36949bbb9f35264fe69b",
+        "previous_hash": "8bd081d39d52dfd89310ce947c854cf6eedd65477af35d912d9197ee42813f8a",
+        "hash": "fde15dc6d6f7d7b9018c10445d69756422785e4cea4ce581423239023c992770"
       }
     ],
     "receipts": {
@@ -13261,6 +13373,24 @@
           },
           "recovered": false
         }
+      },
+      "gateway-reconcile-outbox-r114-0a95feb38e272841": {
+        "schema": "lab-command-receipt-v1",
+        "id": "gateway-reconcile-outbox-r114-0a95feb38e272841",
+        "fingerprint": "6242788a3e41579eaaf7d453fe2e871a663c117cee252d4656e07058fd9ef4af",
+        "status": "accepted",
+        "type": "reconcile_outbox",
+        "worker_id": "GATEWAY",
+        "revision": 115,
+        "recorded_at": "2026-11-24T09:28:25.989377Z",
+        "response": {
+          "reconciled_effect_ids": [
+            "W2-complete-RH26-B1-20261124T0925Z-c6e9adbd:0"
+          ],
+          "counts": {
+            "verified": 1
+          }
+        }
       }
     },
     "outbox": [
@@ -14352,7 +14482,34 @@
             "W2"
           ]
         },
-        "status": "pending"
+        "status": "verified",
+        "resolution": {
+          "effect_id": "W2-complete-RH26-B1-20261124T0925Z-c6e9adbd:0",
+          "status": "verified",
+          "delivery_verification": "not-applicable",
+          "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+          "evidence": {
+            "kind": "graph-readback",
+            "graph": {
+              "branch": "research/project-coordination",
+              "path": "lab/factory/knowledge/GRAPH.json",
+              "blob_sha": "6322a67e61b61e793cd23f857a6ed1aa27980f5b",
+              "content_sha256": "202d4408b2683e6028219078e2b9d4fdfa8c7e507fde4851b9b3b82a6a131973"
+            },
+            "artifact": {
+              "branch": "research/factory-work",
+              "commit": "c6e9adbd16459b21d5b19311eb130f3cdf413a62",
+              "report_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/REPORT.md",
+              "result_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/RESULT.json",
+              "bundle_path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/BUNDLE.json"
+            },
+            "emitting_event": "W2-complete-RH26-B1-20261124T0925Z-c6e9adbd"
+          },
+          "recorded_at": "2026-11-24T09:28:25.989377Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r114-0a95feb38e272841",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r114-0a95feb38e272841"
       }
     ],
     "health": "unknown",

@@ -1,0 +1,118 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "rh26-lattice-transport",
+  "claims": [
+    {
+      "id": "RH26-B1:transported-index:v1",
+      "statement": "For integral A_i injective on the transported rational image of rank r, the saturation-index valuation increases exactly by v_p([S_(i+1):A_i S_i]); the accumulated height is the sum of these increments plus the initial height.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "model": "free integer lattices with fixed ambient integral structures",
+        "rank": "preserved positive finite rank",
+        "prime": "any prime"
+      },
+      "assumptions": [
+        "S_i is saturation in the declared ambient lattice.",
+        "A_i is integral and injective on Q J_i."
+      ],
+      "limitations": [
+        "Standard subgroup-index multiplicativity, no novelty claim.",
+        "Rank loss, changing lattice or denominator debt requires separate bookkeeping.",
+        "No automorphic or RH implication."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "dcbb23c662aefe762420beee4b5feb0b81e04281",
+          "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "5f7ce4336a639a485c71ade61ffeafdfcced77f6",
+          "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/SOURCE_MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "RH26-B1:directional-falsifier:v1",
+      "statement": "The two maps diag(1,p^a) and diag(p^a,1) have the same ambient determinant but contribute respectively 0 and a to the transported line Ze1. Uniform entry divisibility by p^e instead ensures an increment at least r e in the fixed rank-preserved model.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "model": "integer matrices on transported sublattices",
+        "rank": "positive preserved rank"
+      },
+      "assumptions": [
+        "Fixed compatible ambient lattices.",
+        "p prime, a≥1, e≥0."
+      ],
+      "limitations": [
+        "Index valuation is not a uniform divisibility exponent.",
+        "No control of mean slope from one image.",
+        "No proof of corrected local gains in theta lift construction."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "dcbb23c662aefe762420beee4b5feb0b81e04281",
+          "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "e79500896276574a508c7f5b1ad77d69a268b22b",
+          "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/b1.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "deeb7f300abd997352748cc5ba249ab63a7f8ae7",
+          "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/RUN.json"
+        }
+      ]
+    },
+    {
+      "id": "RH26-B1:finite-controls:v1",
+      "statement": "The frozen seed-2601 experiment passed 1626 prime-specific equality and uniform-bound checks at 542 rank-preserving random steps; 17 rank-loss stops and 11 rejected starts were recorded, and the 41 structured cases passed. In nonsingular square cases the ambient determinant overstated the transported increment on 124 prime-step comparisons.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "ranks": [
+          1,
+          2
+        ],
+        "primes": [
+          2,
+          3,
+          5
+        ],
+        "seed": 2601,
+        "chains_attempted": 200,
+        "max_depth": 5,
+        "max_dimension": 4
+      },
+      "assumptions": [
+        "Pinned exact integer algorithm, saturation computed separately using modular column relations."
+      ],
+      "limitations": [
+        "Finite controls are not proof of general identity.",
+        "Counts are not independent statistical observations.",
+        "No independent review yet."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "e79500896276574a508c7f5b1ad77d69a268b22b",
+          "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/b1.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "deeb7f300abd997352748cc5ba249ab63a7f8ae7",
+          "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/RUN.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "dcbb23c662aefe762420beee4b5feb0b81e04281",
+          "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/REPORT.md"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

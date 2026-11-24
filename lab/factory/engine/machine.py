@@ -227,8 +227,12 @@ def apply(old,c,p,f):
     require(ID.fullmatch(c.get('id','')) is not None,'Invalid command ID')
     require(not any(k in c for k in ('actor','principal','role','facts','control','user_decision')),
             'Command cannot supply authority/facts')
-    require(p.role in {'worker','health','front_desk'},'Invalid host principal')
-    require(p.role=='front_desk' or p.worker in old['workers'],'Unregistered worker')
+    require(p.role in {'worker','health','front_desk','projector'},'Invalid host principal')
+    if p.role=='projector':
+        require(p.worker=='GATEWAY' and c.get('type')=='reconcile_outbox',
+                'Projector can only reconcile effects')
+    else:
+        require(p.role=='front_desk' or p.worker in old['workers'],'Unregistered worker')
     fp=digest({'command':c,'principal':[p.worker,p.role]})
     prior=old['_engine']['receipts'].get(c['id'])
     if prior:
@@ -265,7 +269,66 @@ def apply(old,c,p,f):
                 'Duplicate task/dedupe key')
         s['tasks'].append(t)
 
-    if typ=='open_reconcile':
+    if typ=='reconcile_outbox':
+        from outbox_reconcile import plan as reconciliation_plan, apply_plan
+        require(p.role=='projector' and p.worker=='GATEWAY','Trusted projector authority required')
+        require(f.artifact and f.artifact.get('graph_ref')==data.get('graph_ref'),
+                'Trusted graph readback required')
+        updates=reconciliation_plan(s,data['graph_ref'])
+        require(updates and updates==data.get('updates'),'Reconciliation must match exact derived plan')
+        apply_plan(s,updates,command_id=c['id'],now=f.now)
+        response={'reconciled_effect_ids':[u['effect_id'] for u in updates],
+                  'counts':{k:sum(u['status']==k for u in updates)
+                            for k in sorted({u['status'] for u in updates})}}
+    elif typ=='authorize_portfolio':
+        human()
+        require(f.control.get('enabled') is True,'Disabled lab must remain untouched')
+        require(m['mode'] in {'running','awaiting_approval'},'Cannot bypass a user pause')
+        items=data.get('questions')
+        require(isinstance(items,list) and 1<=len(items)<=4,'One to four explicit bounded questions')
+        qids=[x.get('question_id') for x in items if isinstance(x,dict)]
+        require(len(qids)==len(items) and all(isinstance(qid,str) and ID.fullmatch(qid) for qid in qids)
+                and len(set(qids))==len(qids),'Unique bounded question IDs required')
+        require(f.user_decision.get('question_ids')==qids,'User decision must bind each question')
+        require(not set(qids)&{q['id'] for q in s['questions']},'Duplicate question')
+        require(sum(q.get('status') not in {'fallow','hold','retired','stopped','cancelled','paused','completed','complete'}
+                    for q in s['questions'])+len(items)<=f.control['budgets']['max_active_questions'],
+                'Active question capacity')
+        program=data.get('program_id')
+        require(isinstance(program,str) and ID.fullmatch(program),'Program ID required')
+        require(type(data.get('target_hours')) is int and 1<=data['target_hours']<=72,'Bounded exploration window')
+        ref=data.get('packet_ref')
+        require(isinstance(ref,dict) and ref.get('branch')=='main' and SHA.fullmatch(ref.get('commit',''))
+                and isinstance(ref.get('path'),str) and ref['path'].startswith('lab/factory/research-programs/')
+                and '..' not in ref['path'].split('/'),'Immutable private program packet required')
+        require(f.artifact and f.artifact.get('program_packet_ref')==ref,'Host packet readback required')
+        for item in items:
+            qid=item['question_id']
+            for k in ('question','first_test','stop','domain'):
+                require(isinstance(item.get(k),str) and item[k].strip(),'Explicit bounded '+k+' required')
+            s['questions'].append({'id':qid,'status':'ready','domain':item['domain'],
+                  'round':1,'research_units_consumed':0,'program_id':program,
+                  'program_packet_ref':deepcopy(ref)})
+            tid='plan:'+qid+':'+c['id']
+            add({'id':tid,'kind':'plan','question_id':qid,'status':'ready',
+                 'priority':30,'depends_on':[],'dedupe_key':'portfolio:'+program+':'+qid,
+                 'resource_keys':['publication'],'owner':None,'attempt':0,'generation':0,
+                 'authored_by':[],'task':item['question'],'success':item['first_test'],
+                 'stop':item['stop'],'origin':'user-explicit-intake',
+                 'packet_ref':deepcopy(ref),'program_id':program,
+                 'user_decision_ref':f.user_decision['decision_ref']})
+        m['authorizations'].append({'decision_ref':f.user_decision['decision_ref'],
+             'question_ids':qids,'kind':'explicit-portfolio','program_id':program,
+             'packet_ref':deepcopy(ref),'target_hours':data['target_hours'],
+             'review_target_at':iso(now+timedelta(hours=data['target_hours']))})
+        if m['mode']=='awaiting_approval':
+            gate=s.get('approval_gate') or {}
+            gate['status']='superseded-by-explicit-intake'
+            m['mode']='running';s['status']='ready'
+            emit('ResumeGateSuspendedWorkers',worker_ids=gate.get('suspended_worker_ids',[]))
+        response={'question_ids':qids,'task_ids':['plan:'+qid+':'+c['id'] for qid in qids],
+                  'program_id':program,'review_target_at':m['authorizations'][-1]['review_target_at']}
+    elif typ=='open_reconcile':
         # Health can create one genuine, due reconciliation obligation, including
         # during an intentional approval hold. It cannot claim research or clear it.
         require(p.role=='health' and m['mode'] in {'running','awaiting_approval'},
@@ -685,15 +748,24 @@ def apply(old,c,p,f):
         effect.setdefault('observations',[]).append(observation)
         # An adapter observation is not a host-verified delivery receipt.
         # Do not silently erase the pending intent or set resolution_ref.
-        if data['status']=='reported-success':
-            effect['status']='reported'
-        elif data['status']=='failed':
-            effect['status']='failed'
+        from outbox_reconcile import TERMINAL
+        if effect.get('status') not in TERMINAL:
+            if data['status']=='reported-success':
+                effect['status']='reported'
+            elif data['status']=='failed':
+                effect['status']='failed'
         if effect['kind']=='SuspendRegisteredWorkers' and data['status']=='reported-success':
             workers=data.get('worker_ids',[])
             require(set(workers)<=set(effect['payload']['worker_ids']),'Cannot alter unrelated schedules')
             gate=s.get('approval_gate') or {}
-            if m['mode']=='awaiting_approval':gate['suspended_worker_ids']=sorted(set(gate.get('suspended_worker_ids',[]))|set(workers))
+            # Only the suspension intent emitted by the live proposal can
+            # populate that proposal's suspension list; historical effects
+            # must not affect a newer approval gate.
+            event=next((j for j in m['journal'] if j['id']==effect['id'].rsplit(':',1)[0]),None)
+            current=(event or {}).get('verified_inputs',{}).get('proposal') or {}
+            if (effect.get('status') not in TERMINAL and m['mode']=='awaiting_approval'
+                and (current.get('ref') or {}).get('commit')==gate.get('proposal_commit')):
+                gate['suspended_worker_ids']=sorted(set(gate.get('suspended_worker_ids',[]))|set(workers))
         # Effects are not automatically replayed. Actual scheduling/notification remains a chat adapter action.
     elif typ=='intake':
         require(m['mode']=='running' and p.role=='worker','Intake requires running worker')

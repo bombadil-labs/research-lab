@@ -155,7 +155,8 @@ def unpack(snapshot,read_archive):
                 path==PREFIX+kind+'/'+key+'.json','Unsafe archive reference')
         obj=read_archive(path)
         require(isinstance(obj,dict) and digest(obj)==key,'Missing/corrupt archive object')
-        return obj
+        # Never expose mutable references to the host's immutable-object cache.
+        return deepcopy(obj)
     history=[];receipts={};index={}
     for seq,ref in enumerate(meta['journal_segments']):
         obj=load('journal',ref)

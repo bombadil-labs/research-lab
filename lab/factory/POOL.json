@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 84,
-  "updated_at": "2026-11-19T13:35:33.645665Z",
-  "last_writer": "gateway:W2",
+  "revision": 85,
+  "updated_at": "2026-11-24T04:40:36.667401Z",
+  "last_writer": "gateway:HEALTH",
   "status": "awaiting_approval",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -2306,6 +2306,26 @@
         "result_path": "lab/factory/proposals/exhaustion-20261119-r82-post-IG26F/W2-ideate-20261119T1329Z-v6m4p2/PROPOSALS.json"
       },
       "completed_at": "2026-11-19T13:35:33.645665Z"
+    },
+    {
+      "id": "reconcile:weekly:20261121225000",
+      "kind": "reconcile",
+      "question_id": null,
+      "status": "ready",
+      "priority": 10,
+      "depends_on": [],
+      "dedupe_key": "reconcile:weekly:20261121225000",
+      "resource_keys": [
+        "publication"
+      ],
+      "owner": null,
+      "attempt": 0,
+      "generation": 0,
+      "authored_by": [],
+      "task": "Reconcile the weekly portfolio and pending operational effects against immutable canonical evidence; do not alter science, approve proposals, or restart workers.",
+      "success": "Append-only operational REPORT/RESULT with exact evidence, confirmed receipts and unresolved effects.",
+      "stop": "Missing proof of external effect: record as pending, never invent delivery.",
+      "due_at": "2026-11-21T22:50:00Z"
     }
   ],
   "processed_intake_ids": [
@@ -7274,6 +7294,52 @@
         "payload_hash": "2cb6993e483378e1184562cf1260e30b7b20611a629b3a1aa00d5d921a472945",
         "previous_hash": "b9b97db5060fdce7d958a59704f6355e26e93e87f192c4e40e544079f6b8893a",
         "hash": "fb68db126a8c7943d888adc86b7e5e643bf6f94120789410fb2a2469cf0d3170"
+      },
+      {
+        "id": "HEALTH-open-weekly-20261124T0445Z",
+        "type": "open_reconcile",
+        "actor": "HEALTH",
+        "role": "health",
+        "authority_ref": "2a078b1a1f13095b8aa0ef6c5e2c16200689cf9c:lab/factory/commands/2026-11-24/HEALTH-open-weekly-20261124T0445Z.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "HEALTH-open-weekly-20261124T0445Z",
+          "type": "open_reconcile",
+          "expected_revision": 84,
+          "run_id": "HEALTH-reconcile-20261124",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T04:40:36.667401Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "15a1419891a8f72fabdec16c1bd9b5a1a9700a50",
+          "command_ref": {
+            "branch": "research/commands-health",
+            "commit": "2a078b1a1f13095b8aa0ef6c5e2c16200689cf9c",
+            "path": "lab/factory/commands/2026-11-24/HEALTH-open-weekly-20261124T0445Z.json",
+            "blob_sha": "9f8b04d42c4c875a1f7c4590a435cd12ce120137",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-health",
+          "commit": "2a078b1a1f13095b8aa0ef6c5e2c16200689cf9c",
+          "path": "lab/factory/commands/2026-11-24/HEALTH-open-weekly-20261124T0445Z.json",
+          "blob_sha": "9f8b04d42c4c875a1f7c4590a435cd12ce120137",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "awaiting_approval",
+        "to": "awaiting_approval",
+        "revision": 85,
+        "recorded_at": "2026-11-24T04:40:36.667401Z",
+        "payload_hash": "2cddc7af31e2de155ee3a4b43157651edff4555c1b477cd122a5c79ac12b6c2e",
+        "previous_hash": "fb68db126a8c7943d888adc86b7e5e643bf6f94120789410fb2a2469cf0d3170",
+        "hash": "8519dcd10365b7d616ff2c8da837d6b9b516c031801c6afd107a1fdf5ecd3b5f"
       }
     ],
     "receipts": {
@@ -8845,6 +8911,20 @@
         "revision": 84,
         "recorded_at": "2026-11-19T13:35:33.645665Z",
         "response": {}
+      },
+      "HEALTH-open-weekly-20261124T0445Z": {
+        "schema": "lab-command-receipt-v1",
+        "id": "HEALTH-open-weekly-20261124T0445Z",
+        "fingerprint": "dcf374c0004f8b8bb0794144f84db6c7f4e9c72e7a9b8b590bf702da255bedce",
+        "status": "accepted",
+        "type": "open_reconcile",
+        "worker_id": "HEALTH",
+        "revision": 85,
+        "recorded_at": "2026-11-24T04:40:36.667401Z",
+        "response": {
+          "task_id": "reconcile:weekly:20261121225000",
+          "due_at": "2026-11-21T22:50:00Z"
+        }
       }
     },
     "outbox": [

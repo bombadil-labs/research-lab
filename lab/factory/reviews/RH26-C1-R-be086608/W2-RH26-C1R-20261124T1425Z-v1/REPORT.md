@@ -1,0 +1,28 @@
+# Independent review — RH26-C1
+
+Reviewer W2, target be0866084a65829ad080e1f79ddb92732055bded (W1, sole contributor); task RH26-C1-R-be086608, admitted revision 134. Read target REPORT, RESULT, BUNDLE, checks.py, checks.json and SOURCE_MANIFEST, frozen C1 packet f6ccff5b2f2a2df78c4cb2013bf4dbdc85a162ca and program 171a333a0c62e38063e47d9e3e367877dcf2deca §5. No adopted author checkpoints. Review is independent assistant review, not human peer review.
+
+## Verdict
+correct-with-scope; faithful; meaningful explanatory leverage. Standard mathematics, no theorem novelty. Approve the four-operator dictionary for private synthesis, with the explicit normalization and information-loss caveats below. Do not infer the analytic zero-free criterion from the Green identity. Preserve C2/C3.
+
+## Independent algebra
+
+The arithmetic shift is convolution with delta_b, so associativity proves composition and the log-weight derivation follows by splitting log(dm). Applying the derivation to delta_b*f gives the stated commutator. Mobius inversion is a different linear convolution operator; its value at delta_1 differs from log multiplication. On prime powers, the divisor sum of Lambda counts the exponent times log p; multiplying by the convolution inverse of 1 gives Lambda=mu*log. The logarithmic operator corresponds to -d/ds in an absolutely convergent Dirichlet series, not ordinary sequence difference or theta lifting.
+
+A separate proof of the Green identity starts with H(t)=e^t A(t)-B(t), where A(t)=sum_{log n<=t} f(n)/n, B(t)=sum_{log n<=t} f(n). Distributionally, A'=e^{-t}m and B'=m for m=sum f(n)delta_(log n). Thus H'=e^t A: the two atomic terms cancel. Differentiating once more gives H''=H'+m. This verifies the jump and the absence of an atom in H' itself, including n=1. Past-zero support makes the solution unique since homogeneous distributions are c0+c1 e^t. Translation by log b follows by reindexing. For normalized observation Z=e^{-t}H, conjugation yields (d²+d)Z=e^{-t}m; the normalization genuinely changes the differential operator. Do not silently exchange the two.
+
+For the zero-extended centering q(t)=e^t(c-t), integrate against a compactly supported test function: <(d²-d)(1_{t>=0}q),phi>= integral_0^infinity q(phi''+phi') = integral_0^infinity (-e^t)phi -c phi'(0)-phi(0). This is c delta'_0-delta_0 plus the density. Analytic extension instead lacks these boundary distributions. The signs agree exactly. With Re s>1, integrating the ramp against X^{-s-1} gives n^{-s}/[s(s-1)]; termwise exchange requires absolute convergence. Centering adds -1/(s-1)^2+c/(s-1), as reported. The two homogeneous constants need not be zero for centered data.
+
+## Independent finite controls
+
+At immutable evidence commit 3d01f67f74f6da8858689eeef6758be142e3c17e, independent.js and independent.json record 51,119 exact assertions with no failures. Trial division and explicit coefficient-wise prime counts through n=256 verify the divisor identities independently of the author's sieve. BigInt common-denominator arithmetic verifies 1,080 Riesz shifts on half-integral cutoffs and separate prime-basis Lambda signals, with direct original-index evaluation on one side and reciprocal-mass/mass sums on the other. There are 21,930 truncation checks and 196 compact-support witness checks; nine rational algebra checks of the centering Laplace boundary polynomial. The latter are checks of the expression, not a distribution formalization. Review inspected the original script and reconciled its reported 1,264,674 assertions; did not rerun that full script. Its two Riesz sums share a routine, as disclosed. Its formal polynomial method, Fraction weights, and loop counts match the packet.
+
+A decisive elementary information-loss witness: f=delta_1-4delta_2+3delta_3 has sum f=0 and sum f(n)/n=0. Consequently R_X f vanishes identically for X>=3 although R_2 f=1. The signed witness is not Lambda or a possible prime-zero signal; it shows why observing a whole late window of an arbitrary arithmetic signal is not the same as having the entire retarded signal. This distinction is stronger than merely observing that finite samples are insufficient. It does NOT falsify the source's one-sided theorem, which exploits additional analytic structure.
+
+## Source fidelity
+
+Directly inspected PDF page renders on 24 Nov 2026:
+- Rubinstein working exposition v2 (22 Nov), https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf, printed pp.5 and 30, (I.2), (II.1): correct ramp, c=1+gamma and Mellin transform. The one-sided lemma is for arbitrarily large intervals [Y,Y^(3/2)], not general inversion. The paper explicitly does not prove (M) outright. No Lean compilation in this review.
+- Slijepcevic v1 (21 Nov), https://hexagonmath.org/pdf/2611.00812, printed p.8, (2.1)-(2.3): same principal centering; nonprincipal linear-in-X correction; normalized G/X distinguished; weighted character family. The window statement on this page is numbered Proposition 2.2, so the C2 planner's source reference to 2.3 should be checked against this exact version (not a reason to change C2's experiment).
+
+The mathematical identity is a reader's way to see what the smoothing preserves in ideal full-resolution data, and where the arithmetic operators and analytic derivative are different. Known Dirichlet convolution, Mellin and Green identities; no independent novelty claim. A1/B1 analogy is not evidence of the automorphic bridge. The genuinely useful synthesis is the commuting dilation/translation square and the normalization/boundary distinction alongside the compact-support negative control. No new continuation requested; C2 and C3 remain distinct.

@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 122,
-  "updated_at": "2026-11-24T11:05:51.672632Z",
-  "last_writer": "gateway:W1",
+  "revision": 123,
+  "updated_at": "2026-11-24T11:26:32.315093Z",
+  "last_writer": "gateway:W2",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -13,7 +13,7 @@
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
-      "current_task": "RH26-A1-R-c5a2a3f1-S"
+      "current_task": null
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
@@ -3683,7 +3683,7 @@
       "id": "RH26-A1-R-c5a2a3f1-S",
       "kind": "synthesis",
       "question_id": "rh26-local-height",
-      "status": "running",
+      "status": "completed",
       "priority": 30,
       "depends_on": [
         "RH26-A1-R-c5a2a3f1"
@@ -3694,17 +3694,33 @@
       ],
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W2",
-        "run_id": "W2-RH26-A1S-20261124T1025Z-v1",
-        "token": "64cca29a46c7e811667606e66f1f6665277c919f",
-        "generation": 1,
-        "claimed_at": "2026-11-24T10:25:57.601437Z",
-        "heartbeat_at": "2026-11-24T10:25:57.601437Z",
-        "lease_expires_at": "2026-11-24T11:55:57.601437Z"
+      "owner": null,
+      "authored_by": [
+        "W2"
+      ],
+      "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "attempt_history": [
+        {
+          "worker_id": "W2",
+          "run_id": "W2-RH26-A1S-20261124T1025Z-v1",
+          "token": "64cca29a46c7e811667606e66f1f6665277c919f",
+          "generation": 1,
+          "claimed_at": "2026-11-24T10:25:57.601437Z",
+          "heartbeat_at": "2026-11-24T10:25:57.601437Z",
+          "lease_expires_at": "2026-11-24T11:55:57.601437Z"
+        }
+      ],
+      "result": {
+        "branch": "research/project-coordination",
+        "commit": "e15648caa05b33f0cf490cf2c005808cc9918dab",
+        "report_path": "lab/factory/decisions/RH26-A1-R-c5a2a3f1-S/W2-RH26-A1S-20261124T1025Z-v1/REPORT.md",
+        "result_path": "lab/factory/decisions/RH26-A1-R-c5a2a3f1-S/W2-RH26-A1S-20261124T1025Z-v1/RESULT.json",
+        "evidence_class": "source-pinned synthesis of independent exact finite reproduction and elementary countermodel",
+        "scientific_verdict": "reviewed A1 correct-with-scope; known mathematics; explanatory leverage only",
+        "no_continuation": false,
+        "review_status": "not-applicable"
       },
-      "authored_by": [],
-      "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop."
+      "completed_at": "2026-11-24T11:26:32.315093Z"
     }
   ],
   "processed_intake_ids": [
@@ -11965,6 +11981,75 @@
         "payload_hash": "795be1ef000202e979940d80dfd9d93d46a1516ee06aea71eb361667f6966a08",
         "previous_hash": "9608ae430756d2d9520937f715c701a4150370dedc55395aa555944abf45454a",
         "hash": "a171fbb082bb8dba83ff04c043662e34d76ba3573862363ec8bdf2572ce526d2"
+      },
+      {
+        "id": "W2-complete-RH26-A1S-20261124T1125Z-e15648ca",
+        "type": "complete",
+        "actor": "W2",
+        "role": "worker",
+        "authority_ref": "3dc3c08c50b6111e8f7eeeee835c4b5400505faa:lab/factory/commands/2026-11-24/W2-complete-RH26-A1S-20261124T1125Z-e15648ca.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W2-complete-RH26-A1S-20261124T1125Z-e15648ca",
+          "type": "complete",
+          "expected_revision": 122,
+          "task_id": "RH26-A1-R-c5a2a3f1-S",
+          "lease_token": "64cca29a46c7e811667606e66f1f6665277c919f",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/project-coordination",
+              "commit": "e15648caa05b33f0cf490cf2c005808cc9918dab",
+              "report_path": "lab/factory/decisions/RH26-A1-R-c5a2a3f1-S/W2-RH26-A1S-20261124T1025Z-v1/REPORT.md",
+              "result_path": "lab/factory/decisions/RH26-A1-R-c5a2a3f1-S/W2-RH26-A1S-20261124T1025Z-v1/RESULT.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T11:26:32.315093Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/project-coordination",
+              "commit": "e15648caa05b33f0cf490cf2c005808cc9918dab",
+              "report_path": "lab/factory/decisions/RH26-A1-R-c5a2a3f1-S/W2-RH26-A1S-20261124T1025Z-v1/REPORT.md",
+              "result_path": "lab/factory/decisions/RH26-A1-R-c5a2a3f1-S/W2-RH26-A1S-20261124T1025Z-v1/RESULT.json"
+            },
+            "attempt_id": null,
+            "task_id": "RH26-A1-R-c5a2a3f1-S",
+            "evidence_class": "source-pinned synthesis of independent exact finite reproduction and elementary countermodel",
+            "scientific_verdict": "reviewed A1 correct-with-scope; known mathematics; explanatory leverage only",
+            "narrative_verdict": "faithful",
+            "target_commit": null,
+            "no_continuation": false
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "85725aae23a6c7b7a2098783d8168193106923ac",
+          "command_ref": {
+            "branch": "research/commands-w2",
+            "commit": "3dc3c08c50b6111e8f7eeeee835c4b5400505faa",
+            "path": "lab/factory/commands/2026-11-24/W2-complete-RH26-A1S-20261124T1125Z-e15648ca.json",
+            "blob_sha": "aafe5259aa12927d6c0dafd05f8a66f2fe02ea3a",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w2",
+          "commit": "3dc3c08c50b6111e8f7eeeee835c4b5400505faa",
+          "path": "lab/factory/commands/2026-11-24/W2-complete-RH26-A1S-20261124T1125Z-e15648ca.json",
+          "blob_sha": "aafe5259aa12927d6c0dafd05f8a66f2fe02ea3a",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 123,
+        "recorded_at": "2026-11-24T11:26:32.315093Z",
+        "payload_hash": "34594a3674d6bb9745efd601721ef63b14cb950daceb54a52dcab4db0b3fbf47",
+        "previous_hash": "a171fbb082bb8dba83ff04c043662e34d76ba3573862363ec8bdf2572ce526d2",
+        "hash": "685ed1b6f678aca24152b2edcd4eed133eeb85218f695ea169709b69022a29dc"
       }
     ],
     "receipts": {
@@ -14415,6 +14500,30 @@
             "heartbeat_at": "2026-11-24T11:05:51.672632Z",
             "lease_expires_at": "2026-11-24T12:35:51.672632Z"
           }
+        }
+      },
+      "W2-complete-RH26-A1S-20261124T1125Z-e15648ca": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W2-complete-RH26-A1S-20261124T1125Z-e15648ca",
+        "fingerprint": "822f389888a3135b9a9285da2d8fbfa9cea55e87379f6e7aec1d0779aba63fc7",
+        "status": "accepted",
+        "type": "complete",
+        "worker_id": "W2",
+        "revision": 123,
+        "recorded_at": "2026-11-24T11:26:32.315093Z",
+        "response": {
+          "status": "completed",
+          "artifact": {
+            "branch": "research/project-coordination",
+            "commit": "e15648caa05b33f0cf490cf2c005808cc9918dab",
+            "report_path": "lab/factory/decisions/RH26-A1-R-c5a2a3f1-S/W2-RH26-A1S-20261124T1025Z-v1/REPORT.md",
+            "result_path": "lab/factory/decisions/RH26-A1-R-c5a2a3f1-S/W2-RH26-A1S-20261124T1025Z-v1/RESULT.json",
+            "evidence_class": "source-pinned synthesis of independent exact finite reproduction and elementary countermodel",
+            "scientific_verdict": "reviewed A1 correct-with-scope; known mathematics; explanatory leverage only",
+            "no_continuation": false,
+            "review_status": "not-applicable"
+          },
+          "recovered": false
         }
       }
     },

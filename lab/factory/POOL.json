@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 159,
-  "updated_at": "2026-11-24T20:06:34.575007Z",
-  "last_writer": "gateway:W1",
+  "revision": 160,
+  "updated_at": "2026-11-24T20:26:01.019012Z",
+  "last_writer": "gateway:W2",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -13,7 +13,7 @@
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
-      "current_task": null
+      "current_task": "RH26-C2"
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
@@ -3969,10 +3969,18 @@
         "commit": "f6ccff5b2f2a2df78c4cb2013bf4dbdc85a162ca",
         "path": "lab/factory/decisions/plan:rh26-analytic-observers:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1/W3-RH26-C-plan-20261124T0845Z-j7n4/PACKET-RH26-C2.md"
       },
-      "status": "ready",
-      "attempt": 0,
-      "generation": 0,
-      "owner": null,
+      "status": "running",
+      "attempt": 1,
+      "generation": 1,
+      "owner": {
+        "worker_id": "W2",
+        "run_id": "W2-RH26-C2-20261124T2025Z-v1",
+        "token": "2c5b3fc54a2dad9a85ab4213bd08bbf3ba9f5a13",
+        "generation": 1,
+        "claimed_at": "2026-11-24T20:26:01.019012Z",
+        "heartbeat_at": "2026-11-24T20:26:01.019012Z",
+        "lease_expires_at": "2026-11-24T21:56:01.019012Z"
+      },
       "authored_by": [],
       "approval_required": false,
       "created_at": "2026-11-24T09:47:43.668808Z",
@@ -3985,7 +3993,24 @@
         "path": "lab/factory/commands/2026-11-24/W3-enqueue-RH26-C-finalize-r115-20261124T0945Z-k2v7.json",
         "blob_sha": "27ded2fad1c05891fb53e885ff175698c54259de",
         "github_actor": "mbilokonsky"
-      }
+      },
+      "attempts_v4": [
+        {
+          "id": "W2-claim-RH26-C2-r159-20261124T2025Z-v1",
+          "worker_id": "W2",
+          "run_id": "W2-RH26-C2-20261124T2025Z-v1",
+          "token": "2c5b3fc54a2dad9a85ab4213bd08bbf3ba9f5a13",
+          "generation": 1,
+          "state": "running",
+          "started_at": "2026-11-24T20:26:01.019012Z",
+          "progress_at": "2026-11-24T20:26:01.019012Z",
+          "heartbeat_at": "2026-11-24T20:26:01.019012Z",
+          "checkpoints": [],
+          "adopted_checkpoints": [],
+          "speculative": false,
+          "replaced_attempt_ids": []
+        }
+      ]
     },
     {
       "id": "RH26-C3",
@@ -15652,6 +15677,53 @@
         "payload_hash": "feb4879ef290f528afce82e2916fd4bc13b55261426390150b5167182347795e",
         "previous_hash": "f3d8ef4647a881adf133be3112221ee24c572421ed6d987731c986a55f344207",
         "hash": "61e13d4a420676437bdc92abcdf6b24475eac96455f8a06e584bd54c968f2f09"
+      },
+      {
+        "id": "W2-claim-RH26-C2-r159-20261124T2025Z-v1",
+        "type": "claim",
+        "actor": "W2",
+        "role": "worker",
+        "authority_ref": "e4c9267c5d59935aa733346af091c01de41bb554:lab/factory/commands/2026-11-24/W2-claim-RH26-C2-r159-20261124T2025Z-v1.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W2-claim-RH26-C2-r159-20261124T2025Z-v1",
+          "type": "claim",
+          "expected_revision": 159,
+          "task_id": "RH26-C2",
+          "run_id": "W2-RH26-C2-20261124T2025Z-v1",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T20:26:01.019012Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "2c5b3fc54a2dad9a85ab4213bd08bbf3ba9f5a13",
+          "command_ref": {
+            "branch": "research/commands-w2",
+            "commit": "e4c9267c5d59935aa733346af091c01de41bb554",
+            "path": "lab/factory/commands/2026-11-24/W2-claim-RH26-C2-r159-20261124T2025Z-v1.json",
+            "blob_sha": "f77176f9d70e660bd18ae3c97eb5fd991e4db910",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w2",
+          "commit": "e4c9267c5d59935aa733346af091c01de41bb554",
+          "path": "lab/factory/commands/2026-11-24/W2-claim-RH26-C2-r159-20261124T2025Z-v1.json",
+          "blob_sha": "f77176f9d70e660bd18ae3c97eb5fd991e4db910",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 160,
+        "recorded_at": "2026-11-24T20:26:01.019012Z",
+        "payload_hash": "9ffd723b032a13b2804bdc4545c5408ed7a58776f4eff7925d1e833d9429f0cd",
+        "previous_hash": "61e13d4a420676437bdc92abcdf6b24475eac96455f8a06e584bd54c968f2f09",
+        "hash": "97c928d166defba72abaa0fa2e9dac212f878280e01092e549187c9ac2c0a2d7"
       }
     ],
     "receipts": {
@@ -18922,6 +18994,29 @@
             "review_status": "not-applicable"
           },
           "recovered": false
+        }
+      },
+      "W2-claim-RH26-C2-r159-20261124T2025Z-v1": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W2-claim-RH26-C2-r159-20261124T2025Z-v1",
+        "fingerprint": "24be5ab90d8cde9f28f18f9a4d11e1f1bde054a02ad456881d5bd7bb46e952de",
+        "status": "accepted",
+        "type": "claim",
+        "worker_id": "W2",
+        "revision": 160,
+        "recorded_at": "2026-11-24T20:26:01.019012Z",
+        "response": {
+          "task_id": "RH26-C2",
+          "attempt_id": "W2-claim-RH26-C2-r159-20261124T2025Z-v1",
+          "owner": {
+            "worker_id": "W2",
+            "run_id": "W2-RH26-C2-20261124T2025Z-v1",
+            "token": "2c5b3fc54a2dad9a85ab4213bd08bbf3ba9f5a13",
+            "generation": 1,
+            "claimed_at": "2026-11-24T20:26:01.019012Z",
+            "heartbeat_at": "2026-11-24T20:26:01.019012Z",
+            "lease_expires_at": "2026-11-24T21:56:01.019012Z"
+          }
         }
       }
     },

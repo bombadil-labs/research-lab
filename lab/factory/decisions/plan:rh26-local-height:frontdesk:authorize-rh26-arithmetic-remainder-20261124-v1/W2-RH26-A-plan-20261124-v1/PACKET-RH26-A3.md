@@ -1,0 +1,14 @@
+# RH26-A3 — frozen first-wave research packet
+
+Source: main@171a333a0c62e38063e47d9e3e367877dcf2deca:lab/factory/research-programs/RH26-ARITHMETIC-OF-THE-REMAINDER.md; explicit portfolio authorization at revision 96. No new scientific result is claimed by planning. Read the applicable source sections listed below, and report exact evidence scope, controls, independent review and prior-art status. Preserve the frozen test; label optional explorations separately.
+
+### A3. Lift Groovy out of characteristic two — is the remainder intrinsic?
+For a Boolean ECA rule f on three input bits, construct its unique multilinear integer polynomial agreeing on {0,1}^3 by Boolean-cube Möbius inversion. Extend the same polynomial to Z/2^r. Use D=T-I and G_r(s)=D E_r(s)−E_r(Ds) mod 2^r; reduction mod 2 agrees with the corresponding binary mismatch. Choose r=1..4, rings 6,8 and at most 12; start from binary s, not the whole huge lifted space. Compute v_2 of G_r vector (minimum coordinate valuation clipped at r); tabulate conditional thickening among mod-2 zero defects. Controls E'_r=E_r+2H for predeclared small integer polynomials H preserving the binary truth table (e.g. constant, x, xy), and coordinate/gauge changes; Rules 90/150 linear controls and 54/110 nonlinear. Freeze comparisons and candidate invariants before enumerating. 
+Question: can a graded or associated-filtration feature survive the lift ambiguity? A single lift exhibiting an effect is not evidence of intrinsic structure. Compare canonical multilinear lift with H perturbations; characterize when mod-p lift ambiguity changes the first nontrivial coefficient. Derive at r=2 using G'_r−G_r=2(DH−H∘D) (pointwise under same D; verify). If all candidate higher defects vary arbitrarily with H, report that failure and seek necessary additional geometric input instead of calling the chosen lift canonical physics. 
+Success = exact counterexample or nontrivial invariant under a stated allowed lift group. This is different from the previous rank/time-history test.
+
+
+## Frozen execution constraints
+Freeze: ECA 54,90,110,150; n=6,8 (12 only if cheap); r=1..4; binary initial states only. Let D_i=s_(i+1)-s_i; E_i evaluates integer multilinear polynomial with left/center/right bit convention 4*l+2*c+r. G=D E-E(Ds), compare E'=E+2H for H in {1,left,center,left*center}; exact vector modulo 2^r, valuation clipped r. Record state-level changes conditional on G mod 2=0, including distribution and explicit witnesses; same binary rule by construction. At r=2 independently check G'-G=2(DH-H∘D). Controls linear 90/150 and same cyclic shift. Candidate invariance only under declared lift family, not arbitrary lifts. Stop if higher coefficients are lift-specific without explanatory leverage.
+
+Use exact artifact provenance, v4 checkpointing and one bounded research unit. No paid compute or archive rebuild. Independent exact-commit review required.

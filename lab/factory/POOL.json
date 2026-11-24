@@ -1,15 +1,15 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 153,
-  "updated_at": "2026-11-24T18:46:58.396782Z",
-  "last_writer": "gateway:W3",
+  "revision": 154,
+  "updated_at": "2026-11-24T19:06:16.859824Z",
+  "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": null
+      "current_task": "RH26-A2-R-7e986a08-S"
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -4424,7 +4424,7 @@
       "id": "RH26-A2-R-7e986a08-S",
       "kind": "synthesis",
       "question_id": "rh26-local-height",
-      "status": "ready",
+      "status": "running",
       "priority": 30,
       "depends_on": [
         "RH26-A2-R-7e986a08"
@@ -4433,9 +4433,17 @@
       "resource_keys": [
         "publication"
       ],
-      "attempt": 0,
-      "generation": 0,
-      "owner": null,
+      "attempt": 1,
+      "generation": 1,
+      "owner": {
+        "worker_id": "W1",
+        "run_id": "W1-RH26-A2S-20261124T1905Z-v1",
+        "token": "169d79b2061d806bdf3c9880c7140abf3a3a4189",
+        "generation": 1,
+        "claimed_at": "2026-11-24T19:06:16.859824Z",
+        "heartbeat_at": "2026-11-24T19:06:16.859824Z",
+        "lease_expires_at": "2026-11-24T20:36:16.859824Z"
+      },
       "authored_by": [],
       "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop."
     }
@@ -15078,6 +15086,53 @@
         "payload_hash": "26f436d4a2be9d0356258cb6ff0a2197f2392496fef8ed7851349b85d65a2c15",
         "previous_hash": "88a8b8cb101941be6a659eee04494539737c895a281cda92f421b762d7d39142",
         "hash": "5007a453ba57ebd9c88d007978729e17749a686a5c1f280f71f0f59c614f04fc"
+      },
+      {
+        "id": "W1-claim-RH26-A2S-r153-20261124T1905Z-v1",
+        "type": "claim",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "1fca46fb4482b90395f57cde76b0c72ae6f213f7:lab/factory/commands/2026-11-24/W1-claim-RH26-A2S-r153-20261124T1905Z-v1.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-claim-RH26-A2S-r153-20261124T1905Z-v1",
+          "type": "claim",
+          "expected_revision": 153,
+          "task_id": "RH26-A2-R-7e986a08-S",
+          "run_id": "W1-RH26-A2S-20261124T1905Z-v1",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T19:06:16.859824Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "169d79b2061d806bdf3c9880c7140abf3a3a4189",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "1fca46fb4482b90395f57cde76b0c72ae6f213f7",
+            "path": "lab/factory/commands/2026-11-24/W1-claim-RH26-A2S-r153-20261124T1905Z-v1.json",
+            "blob_sha": "c595326740c62b05c695958499b731023fd73070",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "1fca46fb4482b90395f57cde76b0c72ae6f213f7",
+          "path": "lab/factory/commands/2026-11-24/W1-claim-RH26-A2S-r153-20261124T1905Z-v1.json",
+          "blob_sha": "c595326740c62b05c695958499b731023fd73070",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 154,
+        "recorded_at": "2026-11-24T19:06:16.859824Z",
+        "payload_hash": "5be8b22d2751a62744a9d195e834b18fa9095eb4d71c784f6bbee6cb6a20d1f4",
+        "previous_hash": "5007a453ba57ebd9c88d007978729e17749a686a5c1f280f71f0f59c614f04fc",
+        "hash": "13919c2e23811872182c4a51c7f2e30d357b73420d09b111333197a88ee8457a"
       }
     ],
     "receipts": {
@@ -18218,6 +18273,28 @@
             "review_status": "not-applicable"
           },
           "recovered": false
+        }
+      },
+      "W1-claim-RH26-A2S-r153-20261124T1905Z-v1": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-claim-RH26-A2S-r153-20261124T1905Z-v1",
+        "fingerprint": "f3e2bd3341e501eaa585efdf9684094fe583c2182f1aee28a70cb0af2037c5c7",
+        "status": "accepted",
+        "type": "claim",
+        "worker_id": "W1",
+        "revision": 154,
+        "recorded_at": "2026-11-24T19:06:16.859824Z",
+        "response": {
+          "task_id": "RH26-A2-R-7e986a08-S",
+          "owner": {
+            "worker_id": "W1",
+            "run_id": "W1-RH26-A2S-20261124T1905Z-v1",
+            "token": "169d79b2061d806bdf3c9880c7140abf3a3a4189",
+            "generation": 1,
+            "claimed_at": "2026-11-24T19:06:16.859824Z",
+            "heartbeat_at": "2026-11-24T19:06:16.859824Z",
+            "lease_expires_at": "2026-11-24T20:36:16.859824Z"
+          }
         }
       }
     },

@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 101,
-  "updated_at": "2026-11-24T06:07:54.332999Z",
+  "revision": 102,
+  "updated_at": "2026-11-24T06:09:08.797834Z",
   "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
@@ -9,7 +9,7 @@
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": "LIFT26-U1-R-58eec6ea"
+      "current_task": null
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -155,7 +155,8 @@
       "status": "review_pending",
       "domain": "finite-state dynamics / multiscale operator algebra with cautious automorphic analogy",
       "round": 1,
-      "research_units_consumed": 1
+      "research_units_consumed": 1,
+      "consecutive_no_leverage": 0
     },
     {
       "id": "rh26-local-height",
@@ -2571,7 +2572,7 @@
         "evidence_class": "exact-finite-test: exhaustive ECA enumeration with fixed-seed shuffled control; source-aligned written interpretation",
         "scientific_verdict": "scoped finite negative for interpreting linear defect-rank accumulation as increasing zero-set multiplicity; invariant finite zero cores and matched-budget prediction diagnostics",
         "no_continuation": false,
-        "review_status": "pending",
+        "review_status": "correct-with-scope",
         "contributors": [
           "W2"
         ]
@@ -2582,7 +2583,7 @@
       "id": "LIFT26-U1-R-58eec6ea",
       "kind": "review",
       "question_id": "iterated-lift-multiplicity",
-      "status": "running",
+      "status": "completed",
       "priority": 20,
       "depends_on": [
         "LIFT26-U1"
@@ -2598,16 +2599,10 @@
       ],
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W1",
-        "run_id": "W1-LIFT26-U1R-20261124T0505Z-b6d2",
-        "token": "6d613e8d69f14992c900838a8c6b2f7b6e90a162",
-        "generation": 1,
-        "claimed_at": "2026-11-24T05:05:45.961957Z",
-        "heartbeat_at": "2026-11-24T05:05:45.961957Z",
-        "lease_expires_at": "2026-11-24T06:35:45.961957Z"
-      },
-      "authored_by": [],
+      "owner": null,
+      "authored_by": [
+        "W1"
+      ],
       "attempts_v4": [
         {
           "id": "W1-claim-LIFT26-U1R-20261124T0505Z-b6d2",
@@ -2615,7 +2610,7 @@
           "run_id": "W1-LIFT26-U1R-20261124T0505Z-b6d2",
           "token": "6d613e8d69f14992c900838a8c6b2f7b6e90a162",
           "generation": 1,
-          "state": "running",
+          "state": "completed",
           "started_at": "2026-11-24T05:05:45.961957Z",
           "progress_at": "2026-11-24T06:07:54.332999Z",
           "heartbeat_at": "2026-11-24T06:07:54.332999Z",
@@ -2652,9 +2647,48 @@
           ],
           "adopted_checkpoints": [],
           "speculative": false,
-          "replaced_attempt_ids": []
+          "replaced_attempt_ids": [],
+          "completed_at": "2026-11-24T06:09:08.797834Z",
+          "result": {
+            "branch": "research/new-project-review",
+            "commit": "b496fae51eb7cf18f63ba50e2385228b100a549f",
+            "report_path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/REPORT.md",
+            "result_path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/RESULT.json",
+            "task_id": "LIFT26-U1-R-58eec6ea",
+            "attempt_id": "W1-claim-LIFT26-U1R-20261124T0505Z-b6d2",
+            "host_verified": true
+          }
         }
-      ]
+      ],
+      "winning_attempt_id": "W1-claim-LIFT26-U1R-20261124T0505Z-b6d2",
+      "attempt_history": [
+        {
+          "worker_id": "W1",
+          "run_id": "W1-LIFT26-U1R-20261124T0505Z-b6d2",
+          "token": "6d613e8d69f14992c900838a8c6b2f7b6e90a162",
+          "generation": 1,
+          "claimed_at": "2026-11-24T05:05:45.961957Z",
+          "heartbeat_at": "2026-11-24T06:07:54.332999Z",
+          "lease_expires_at": "2026-11-24T06:09:08.797834Z"
+        }
+      ],
+      "result": {
+        "branch": "research/new-project-review",
+        "commit": "b496fae51eb7cf18f63ba50e2385228b100a549f",
+        "report_path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/REPORT.md",
+        "result_path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/RESULT.json",
+        "evidence_class": "independent exact-finite reproduction; elementary written survivor-set proof; source and narrative review",
+        "scientific_verdict": "correct-with-scope",
+        "no_continuation": false,
+        "review_status": "not-applicable",
+        "contributors": [
+          "W1"
+        ],
+        "target_commit": "58eec6eae2877b3a49e02677a6631362729f8161",
+        "narrative_verdict": "faithful",
+        "decision_leverage": "meaningful"
+      },
+      "completed_at": "2026-11-24T06:09:08.797834Z"
     },
     {
       "id": "plan:rh26-local-height:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1",
@@ -2934,6 +2968,25 @@
         "blob_sha": "d7367221209f2161d7d251f35d25840e00e8b60a",
         "github_actor": "mbilokonsky"
       }
+    },
+    {
+      "id": "LIFT26-U1-R-58eec6ea-S",
+      "kind": "synthesis",
+      "question_id": "iterated-lift-multiplicity",
+      "status": "ready",
+      "priority": 30,
+      "depends_on": [
+        "LIFT26-U1-R-58eec6ea"
+      ],
+      "dedupe_key": "synthesis:b496fae51eb7cf18f63ba50e2385228b100a549f",
+      "resource_keys": [
+        "publication"
+      ],
+      "attempt": 0,
+      "generation": 0,
+      "owner": null,
+      "authored_by": [],
+      "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop."
     }
   ],
   "processed_intake_ids": [
@@ -9502,6 +9555,77 @@
         "payload_hash": "49b1914f61931bb4750650185fb2325e1b40c0b91c61283a0559ec2f96457d9d",
         "previous_hash": "edf2fb828b8c0ab594898b98e964d828d3380c875d8132d9307c4e29c9f57c16",
         "hash": "2294330974fedea344b73b565c02497e8685481de7de15b2a6c557df613cd23a"
+      },
+      {
+        "id": "W1-complete-LIFT26-U1R-20261124T0605Z-v1",
+        "type": "complete",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "844d8d65821612f45fc0f30fe1e02063924feb28:lab/factory/commands/2026-11-24/W1-complete-LIFT26-U1R-20261124T0605Z-v1.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-complete-LIFT26-U1R-20261124T0605Z-v1",
+          "type": "complete",
+          "expected_revision": 101,
+          "task_id": "LIFT26-U1-R-58eec6ea",
+          "attempt_id": "W1-claim-LIFT26-U1R-20261124T0505Z-b6d2",
+          "lease_token": "6d613e8d69f14992c900838a8c6b2f7b6e90a162",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/new-project-review",
+              "commit": "b496fae51eb7cf18f63ba50e2385228b100a549f",
+              "report_path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/REPORT.md",
+              "result_path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/RESULT.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T06:09:08.797834Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/new-project-review",
+              "commit": "b496fae51eb7cf18f63ba50e2385228b100a549f",
+              "report_path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/REPORT.md",
+              "result_path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/RESULT.json"
+            },
+            "attempt_id": "W1-claim-LIFT26-U1R-20261124T0505Z-b6d2",
+            "task_id": "LIFT26-U1-R-58eec6ea",
+            "evidence_class": "independent exact-finite reproduction; elementary written survivor-set proof; source and narrative review",
+            "scientific_verdict": "correct-with-scope",
+            "narrative_verdict": "faithful",
+            "target_commit": "58eec6eae2877b3a49e02677a6631362729f8161",
+            "no_continuation": false,
+            "decision_leverage": "meaningful"
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "e0165aa409f2a816f676f9a03ea3c13d7b2a5ecc",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "844d8d65821612f45fc0f30fe1e02063924feb28",
+            "path": "lab/factory/commands/2026-11-24/W1-complete-LIFT26-U1R-20261124T0605Z-v1.json",
+            "blob_sha": "de9c696026af1944a405aaecd371e9c865423706",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "844d8d65821612f45fc0f30fe1e02063924feb28",
+          "path": "lab/factory/commands/2026-11-24/W1-complete-LIFT26-U1R-20261124T0605Z-v1.json",
+          "blob_sha": "de9c696026af1944a405aaecd371e9c865423706",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 102,
+        "recorded_at": "2026-11-24T06:09:08.797834Z",
+        "payload_hash": "907ef7c366cf7d649461fc2458a4c802126a4e386676baf9ca211c55e83c0a4d",
+        "previous_hash": "2294330974fedea344b73b565c02497e8685481de7de15b2a6c557df613cd23a",
+        "hash": "bbd3202db003f76331242d66bbb7fc989fa185f52485e490367cc55530878265"
       }
     ],
     "receipts": {
@@ -11471,6 +11595,36 @@
           "stage": 1,
           "progress_at": "2026-11-24T06:07:54.332999Z"
         }
+      },
+      "W1-complete-LIFT26-U1R-20261124T0605Z-v1": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-complete-LIFT26-U1R-20261124T0605Z-v1",
+        "fingerprint": "b32c3f8b93c5d89ac3111091a7675113cacad6895c6bbf94fb3015fff73ca526",
+        "status": "accepted",
+        "type": "complete",
+        "worker_id": "W1",
+        "revision": 102,
+        "recorded_at": "2026-11-24T06:09:08.797834Z",
+        "response": {
+          "status": "completed",
+          "artifact": {
+            "branch": "research/new-project-review",
+            "commit": "b496fae51eb7cf18f63ba50e2385228b100a549f",
+            "report_path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/REPORT.md",
+            "result_path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/RESULT.json",
+            "evidence_class": "independent exact-finite reproduction; elementary written survivor-set proof; source and narrative review",
+            "scientific_verdict": "correct-with-scope",
+            "no_continuation": false,
+            "review_status": "not-applicable",
+            "contributors": [
+              "W1"
+            ],
+            "target_commit": "58eec6eae2877b3a49e02677a6631362729f8161",
+            "narrative_verdict": "faithful",
+            "decision_leverage": "meaningful"
+          },
+          "recovered": false
+        }
       }
     },
     "outbox": [
@@ -12444,6 +12598,34 @@
           "authority": "trusted-gateway"
         },
         "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
+      },
+      {
+        "id": "W1-complete-LIFT26-U1R-20261124T0605Z-v1:0",
+        "kind": "ProjectReview",
+        "payload": {
+          "artifact": {
+            "branch": "research/new-project-review",
+            "commit": "b496fae51eb7cf18f63ba50e2385228b100a549f",
+            "report_path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/REPORT.md",
+            "result_path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/RESULT.json"
+          },
+          "target_ref": {
+            "branch": "research/factory-work",
+            "commit": "58eec6eae2877b3a49e02677a6631362729f8161",
+            "report_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/REPORT.md",
+            "result_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/RESULT.json",
+            "bundle_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/BUNDLE.json",
+            "evidence_class": "exact-finite-test: exhaustive ECA enumeration with fixed-seed shuffled control; source-aligned written interpretation",
+            "scientific_verdict": "scoped finite negative for interpreting linear defect-rank accumulation as increasing zero-set multiplicity; invariant finite zero cores and matched-budget prediction diagnostics",
+            "no_continuation": false,
+            "review_status": "correct-with-scope",
+            "contributors": [
+              "W2"
+            ]
+          },
+          "worker_id": "W1"
+        },
+        "status": "pending"
       }
     ],
     "health": "unknown",

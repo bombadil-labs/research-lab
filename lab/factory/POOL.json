@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 86,
-  "updated_at": "2026-11-24T04:41:00.799327Z",
+  "revision": 87,
+  "updated_at": "2026-11-24T04:42:02.026132Z",
   "last_writer": "gateway:HEALTH",
   "status": "awaiting_approval",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
@@ -21,7 +21,7 @@
     },
     "HEALTH": {
       "automation_id": "Automation_6671aff3269081919b1815c32a757238",
-      "current_task": "reconcile:weekly:20261121225000",
+      "current_task": null,
       "allowed_kinds": [
         "reconcile"
       ],
@@ -2311,29 +2311,45 @@
       "id": "reconcile:weekly:20261121225000",
       "kind": "reconcile",
       "question_id": null,
-      "status": "running",
+      "status": "completed",
       "priority": 10,
       "depends_on": [],
       "dedupe_key": "reconcile:weekly:20261121225000",
       "resource_keys": [
         "publication"
       ],
-      "owner": {
-        "worker_id": "HEALTH",
-        "run_id": "HEALTH-weekly-20261124T0441Z",
-        "token": "fffd8193a9f4baa34de8400c781d2ca0168cec28",
-        "generation": 1,
-        "claimed_at": "2026-11-24T04:41:00.799327Z",
-        "heartbeat_at": "2026-11-24T04:41:00.799327Z",
-        "lease_expires_at": "2026-11-24T06:11:00.799327Z"
-      },
+      "owner": null,
       "attempt": 1,
       "generation": 1,
-      "authored_by": [],
+      "authored_by": [
+        "HEALTH"
+      ],
       "task": "Reconcile the weekly portfolio and pending operational effects against immutable canonical evidence; do not alter science, approve proposals, or restart workers.",
       "success": "Append-only operational REPORT/RESULT with exact evidence, confirmed receipts and unresolved effects.",
       "stop": "Missing proof of external effect: record as pending, never invent delivery.",
-      "due_at": "2026-11-21T22:50:00Z"
+      "due_at": "2026-11-21T22:50:00Z",
+      "attempt_history": [
+        {
+          "worker_id": "HEALTH",
+          "run_id": "HEALTH-weekly-20261124T0441Z",
+          "token": "fffd8193a9f4baa34de8400c781d2ca0168cec28",
+          "generation": 1,
+          "claimed_at": "2026-11-24T04:41:00.799327Z",
+          "heartbeat_at": "2026-11-24T04:41:00.799327Z",
+          "lease_expires_at": "2026-11-24T06:11:00.799327Z"
+        }
+      ],
+      "result": {
+        "branch": "research/project-coordination",
+        "commit": "1e63dfdb5086c78f2b3bfd0203821e2a3a39393d",
+        "report_path": "lab/factory/health/reconcile-weekly-20261121/HEALTH-weekly-20261124T0441Z/REPORT.md",
+        "result_path": "lab/factory/health/reconcile-weekly-20261121/HEALTH-weekly-20261124T0441Z/RESULT.json",
+        "evidence_class": "operational",
+        "scientific_verdict": "not-applicable",
+        "no_continuation": false,
+        "review_status": "not-applicable"
+      },
+      "completed_at": "2026-11-24T04:42:02.026132Z"
     }
   ],
   "processed_intake_ids": [
@@ -2388,8 +2404,8 @@
       "detail": "Independent S3 transfer and matrix energy reconstruction corroborate bare Wilson negative uniform acceptance. No selected-law physical rate or automatic U3."
     }
   ],
-  "last_daily_scan": null,
-  "weekly_review_due_at": "2026-11-21T22:50:00Z",
+  "last_daily_scan": "2026-11-24T04:42:02.026132Z",
+  "weekly_review_due_at": "2026-11-28T22:50:00Z",
   "scientific_status": "No new source Lean proof, selected-law physical exponential rate, or mass-gap result.",
   "_engine": {
     "schema": "research-admission-v3",
@@ -7395,6 +7411,76 @@
         "payload_hash": "c13f8699a7d58a2cbee041349e45a3f58f73a0454701d675de21c852e7132402",
         "previous_hash": "8519dcd10365b7d616ff2c8da837d6b9b516c031801c6afd107a1fdf5ecd3b5f",
         "hash": "61b3eac4a36825c0a5c07f959d35d812564d2320c6da0416bee2bd547fb28a60"
+      },
+      {
+        "id": "HEALTH-complete-weekly-20261124T0446Z",
+        "type": "complete",
+        "actor": "HEALTH",
+        "role": "health",
+        "authority_ref": "ff3254a61386076a757bde7aae03e25aa79be3ae:lab/factory/commands/2026-11-24/HEALTH-complete-weekly-20261124T0446Z.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "HEALTH-complete-weekly-20261124T0446Z",
+          "type": "complete",
+          "expected_revision": 86,
+          "task_id": "reconcile:weekly:20261121225000",
+          "run_id": "HEALTH-weekly-20261124T0441Z",
+          "lease_token": "fffd8193a9f4baa34de8400c781d2ca0168cec28",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/project-coordination",
+              "commit": "1e63dfdb5086c78f2b3bfd0203821e2a3a39393d",
+              "report_path": "lab/factory/health/reconcile-weekly-20261121/HEALTH-weekly-20261124T0441Z/REPORT.md",
+              "result_path": "lab/factory/health/reconcile-weekly-20261121/HEALTH-weekly-20261124T0441Z/RESULT.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T04:42:02.026132Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/project-coordination",
+              "commit": "1e63dfdb5086c78f2b3bfd0203821e2a3a39393d",
+              "report_path": "lab/factory/health/reconcile-weekly-20261121/HEALTH-weekly-20261124T0441Z/REPORT.md",
+              "result_path": "lab/factory/health/reconcile-weekly-20261121/HEALTH-weekly-20261124T0441Z/RESULT.json"
+            },
+            "attempt_id": null,
+            "task_id": "reconcile:weekly:20261121225000",
+            "evidence_class": "operational",
+            "scientific_verdict": "not-applicable",
+            "narrative_verdict": "not-applicable",
+            "target_commit": null,
+            "no_continuation": false
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "ff12fa78cb8322ba6875836d18905fa44cbf8474",
+          "command_ref": {
+            "branch": "research/commands-health",
+            "commit": "ff3254a61386076a757bde7aae03e25aa79be3ae",
+            "path": "lab/factory/commands/2026-11-24/HEALTH-complete-weekly-20261124T0446Z.json",
+            "blob_sha": "129207be589afedac5675ab93e083ca5d6f1ae05",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-health",
+          "commit": "ff3254a61386076a757bde7aae03e25aa79be3ae",
+          "path": "lab/factory/commands/2026-11-24/HEALTH-complete-weekly-20261124T0446Z.json",
+          "blob_sha": "129207be589afedac5675ab93e083ca5d6f1ae05",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "awaiting_approval",
+        "to": "awaiting_approval",
+        "revision": 87,
+        "recorded_at": "2026-11-24T04:42:02.026132Z",
+        "payload_hash": "761f6217c8cc0a51c7d65a782acf8dd8c02dca4648326b4bc563116235f33f6f",
+        "previous_hash": "61b3eac4a36825c0a5c07f959d35d812564d2320c6da0416bee2bd547fb28a60",
+        "hash": "55d692c929b4093f8abbc67a29cac077664885d133310aff7af859f6b712295e"
       }
     ],
     "receipts": {
@@ -9001,6 +9087,30 @@
             "heartbeat_at": "2026-11-24T04:41:00.799327Z",
             "lease_expires_at": "2026-11-24T06:11:00.799327Z"
           }
+        }
+      },
+      "HEALTH-complete-weekly-20261124T0446Z": {
+        "schema": "lab-command-receipt-v1",
+        "id": "HEALTH-complete-weekly-20261124T0446Z",
+        "fingerprint": "66dd5cf57d1160b955f2dd895b310d94b09a0bd02018115065aed2a2afdb2dab",
+        "status": "accepted",
+        "type": "complete",
+        "worker_id": "HEALTH",
+        "revision": 87,
+        "recorded_at": "2026-11-24T04:42:02.026132Z",
+        "response": {
+          "status": "completed",
+          "artifact": {
+            "branch": "research/project-coordination",
+            "commit": "1e63dfdb5086c78f2b3bfd0203821e2a3a39393d",
+            "report_path": "lab/factory/health/reconcile-weekly-20261121/HEALTH-weekly-20261124T0441Z/REPORT.md",
+            "result_path": "lab/factory/health/reconcile-weekly-20261121/HEALTH-weekly-20261124T0441Z/RESULT.json",
+            "evidence_class": "operational",
+            "scientific_verdict": "not-applicable",
+            "no_continuation": false,
+            "review_status": "not-applicable"
+          },
+          "recovered": false
         }
       }
     },

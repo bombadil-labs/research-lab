@@ -93,6 +93,15 @@
       }
     },
     {
+      "id": "artifact:58d553841a5e7fb552eeec0026bce31818c5984bda00cf7c250468114408010c",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "7e986a087b1edffd8605bdac0af8f8f3c9d6a504",
+        "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:7fdf0bacdb1e51741dfcd6f6d5c79280ef36ccee9aabcd5b3192eade0a07e65f",
       "kind": "ArtifactRevision",
       "ref": {
@@ -514,6 +523,44 @@
       ]
     },
     {
+      "id": "claim:2e3f3874bc56e90c67f318bfa482925dac0373077292c718e468f9813b782815",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-A2-index-rank",
+      "statement": "For cyclic integer difference powers, saturation index is N^(m-1) while mod-p rank is N-min(m,p^v_p(N)); these are distinct invariants.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "integer cyclic group ring",
+        "operator": "D=T-I",
+        "N": "N>=2",
+        "m": "m>=1",
+        "prime": "p prime"
+      },
+      "assumptions": [
+        "Fixed cyclic permutation T on Z^N",
+        "m>=1"
+      ],
+      "limitations": [
+        "Known group-ring algebra; no automorphic or RH implication"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "3a4ee791ce5ac18946a994016713dcbde5f42dd6",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/checks.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "3a4ee791ce5ac18946a994016713dcbde5f42dd6",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/experiment.js"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "1041059773cd968af41c0bb77a6ca34a339b21ed",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
       "id": "claim:30ac047943c7da6eaf285e4bd22f40e556b1614c9a7a45bf6c5a5dd0ac5d1e39",
       "kind": "ClaimRevision",
       "logical_id": "RH26-B1:transported-index:v1",
@@ -920,6 +967,45 @@
       ]
     },
     {
+      "id": "claim:6152d0f004693ecd5d0b134c2009c3bc7c1e3294097d8b67ab7f9162a4fc8a70",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-A2-cyclotomic-slopes",
+      "statement": "On primitive p^j cyclotomic directions the eigenvalue valuation is 1/phi(p^j); sorted nonzero Smith valuations have these asymptotic slopes up to bounded offsets, not necessarily equal finite exponents. Primitive p-cycle valuations are explicitly determined by the quotient and remainder of (m-1)/(p-1).",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "integer cyclic group ring",
+        "operator": "D=T-I",
+        "N": "N>=2",
+        "m": "m>=1",
+        "prime": "p prime"
+      },
+      "assumptions": [
+        "Fixed N and p",
+        "Comparison to eigenbasis after finite splitting extension"
+      ],
+      "limitations": [
+        "No integral diagonalization asserted",
+        "Different from the height-two CM rate p/(p\u00b2-1)"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "3a4ee791ce5ac18946a994016713dcbde5f42dd6",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/checks.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "3a4ee791ce5ac18946a994016713dcbde5f42dd6",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/experiment.js"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "1041059773cd968af41c0bb77a6ca34a339b21ed",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
       "id": "claim:6b6fb31bf66e7fd050cdd3262b1d3cf5127abe2fb09ccd9854c66c59f3e294a1",
       "kind": "ClaimRevision",
       "logical_id": "RH26-C1:arithmetic-dictionary:v1",
@@ -1166,6 +1252,60 @@
       ]
     },
     {
+      "id": "claim:86437ad5166793706a8f7d4a232f98f0ee616a21ad69b68860a37b1ace3b381c",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-A2-smith-controls",
+      "statement": "498 frozen exact local Smith cases agree with the truncated triangular presentation, including N=6,p=2 rank plateau with index growth and N=8,p=2 zero mod-p rank with heterogeneous higher valuations.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "frozen A2 finite grid",
+        "N": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          12,
+          16,
+          25
+        ],
+        "p": [
+          2,
+          3,
+          5
+        ],
+        "m": "1..min(24,2N)"
+      },
+      "assumptions": [
+        "Integer cyclic lattice",
+        "Checkpointed executable BigInt calculation"
+      ],
+      "limitations": [
+        "Same local Smith algorithm applied to two presentations; only tiny cases independently enumerated",
+        "Not independent peer review"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "3a4ee791ce5ac18946a994016713dcbde5f42dd6",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/checks.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "3a4ee791ce5ac18946a994016713dcbde5f42dd6",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/experiment.js"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "1041059773cd968af41c0bb77a6ca34a339b21ed",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
       "id": "claim:89a6e447d79e8815f3f268f761cdf90646f9c424a81687578c29bfbb079e4958",
       "kind": "ClaimRevision",
       "logical_id": "IG26-A-U1:enumeration:v1",
@@ -1243,6 +1383,40 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "a86869c79e32fcce3644045accf0a6fb8db8c767",
           "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:92d1cb99093bf43a15add61e855cd24cbcf3fe3f3dd63a3eb9c80fa38986cc41",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-A2-coarse-fine",
+      "statement": "D^p and T^p-I agree mod p but need not have equal rational rank: for N=p the coarse difference vanishes over Z while D^p retains rank p-1 and minimum valuation 1.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "integer cyclic shift",
+        "N": "N=p prime"
+      },
+      "assumptions": [
+        "D=T-I"
+      ],
+      "limitations": [
+        "Not a theta lift or claim about arbitrary nonlinear rules"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "3a4ee791ce5ac18946a994016713dcbde5f42dd6",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/checks.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "3a4ee791ce5ac18946a994016713dcbde5f42dd6",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/experiment.js"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "1041059773cd968af41c0bb77a6ca34a339b21ed",
+          "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/REPORT.md"
         }
       ]
     },
@@ -1985,6 +2159,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:16f3c7031052b2c2aec20d24125a737d7f503a7476860c81dfb3904608c69ea0",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:6152d0f004693ecd5d0b134c2009c3bc7c1e3294097d8b67ab7f9162a4fc8a70"
+        ],
+        "artifact": [
+          "artifact:58d553841a5e7fb552eeec0026bce31818c5984bda00cf7c250468114408010c"
+        ],
+        "question": [
+          "question:rh26-local-height"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "7e986a087b1edffd8605bdac0af8f8f3c9d6a504",
+        "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-24T14:47:35.227292Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:171d6becad01be219c79e65029b64f769105cafc364fc6612de1efe940c17637",
       "predicate": "reported_in",
       "roles": {
@@ -2054,6 +2252,30 @@
       },
       "asserted_by": "W2",
       "recorded_at": "2026-11-19T11:35:38.885293Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:202f3cbbc63077e49ddc71710ef97aeea701c6bf6e5d20cc36f41523670d20c7",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:2e3f3874bc56e90c67f318bfa482925dac0373077292c718e468f9813b782815"
+        ],
+        "artifact": [
+          "artifact:58d553841a5e7fb552eeec0026bce31818c5984bda00cf7c250468114408010c"
+        ],
+        "question": [
+          "question:rh26-local-height"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "7e986a087b1edffd8605bdac0af8f8f3c9d6a504",
+        "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-24T14:47:35.227292Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -2394,6 +2616,30 @@
       },
       "asserted_by": "W1",
       "recorded_at": "2026-11-24T13:07:25.436868Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:7e3b10435c9875ed11570b85adbd6f096c96e3f4173e75cf22b7affa7583ab0d",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:86437ad5166793706a8f7d4a232f98f0ee616a21ad69b68860a37b1ace3b381c"
+        ],
+        "artifact": [
+          "artifact:58d553841a5e7fb552eeec0026bce31818c5984bda00cf7c250468114408010c"
+        ],
+        "question": [
+          "question:rh26-local-height"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "7e986a087b1edffd8605bdac0af8f8f3c9d6a504",
+        "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-24T14:47:35.227292Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -2869,6 +3115,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:c7e1a936f26f59d5f3184652257394cfd8b94aa7501f0a7169f371b9ac3d0c6f",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:92d1cb99093bf43a15add61e855cd24cbcf3fe3f3dd63a3eb9c80fa38986cc41"
+        ],
+        "artifact": [
+          "artifact:58d553841a5e7fb552eeec0026bce31818c5984bda00cf7c250468114408010c"
+        ],
+        "question": [
+          "question:rh26-local-height"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "7e986a087b1edffd8605bdac0af8f8f3c9d6a504",
+        "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-24T14:47:35.227292Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:c807069e5ba8f955d87af1c14979bfc04d5d9d911c6c962d37db82075649df74",
       "predicate": "reported_in",
       "roles": {
@@ -3044,5 +3314,5 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "content_sha256": "5fd04cb9ffbddd969ee3e0b74aa1d086fe1cc49313fac452aa5bad204cba534d"
+  "content_sha256": "a4fe9995c161250f9ccd8d599681eb09f5fbbe0b29617b010ea469d7224d3967"
 }

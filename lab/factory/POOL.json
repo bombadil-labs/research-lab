@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 94,
-  "updated_at": "2026-11-24T05:05:45.961957Z",
-  "last_writer": "gateway:W1",
+  "revision": 95,
+  "updated_at": "2026-11-24T05:14:12.354945Z",
+  "last_writer": "gateway:GATEWAY",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -8175,6 +8175,515 @@
         "payload_hash": "43a12159fec33c01b08656cb3cf61272e6463c00f4b6e3d2ca95f6eeefe79298",
         "previous_hash": "641fb8cdac17af25a047ed5c6aa0e37b6f624abe47762ef1c4173ed3986d4028",
         "hash": "569da667a40ec310f71ff9eba33f2bdfa4c26d1907fc1dc050fa0c67748a7ed8"
+      },
+      {
+        "id": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+        "type": "reconcile_outbox",
+        "actor": "GATEWAY",
+        "role": "projector",
+        "authority_ref": "trusted-gateway:graph-readback",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "type": "reconcile_outbox",
+          "expected_revision": 94,
+          "data": {
+            "graph_ref": {
+              "branch": "research/project-coordination",
+              "path": "lab/factory/knowledge/GRAPH.json",
+              "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+              "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a",
+              "covered_effect_ids": [
+                "W1-complete-IG26A-U1-20261117T0505Z-66eec7:0",
+                "W1-complete-IG26B-U1-20261117T1405Z-2411bc:0",
+                "W1-v4-U3R-complete-20261115T1828Z:0",
+                "W2-complete-IG26B-U1R-r53-20261117T1536Z-f1a2fc:0",
+                "W2-complete-IG26D-U1-r63-02cdfb85:0",
+                "W2-complete-IG26F-U1-r76-4dd9143c:0",
+                "W2-complete-LIFT26-U1-20261124T0500Z:0",
+                "W3-20261115T055650857Z-pwpbzpfeso:0",
+                "W3-complete-IG26A-U1R-20261117T0958Z-a2007394:0",
+                "W3-complete-IG26D-U1R-r66-20261119T0601Z-v9k2p4:0",
+                "W3-complete-IG26F-U1R-r79-20261119T1301Z-n4r8q2:0"
+              ]
+            },
+            "updates": [
+              {
+                "effect_id": "W1-complete-IG26A-U1-20261117T0505Z-66eec7:0",
+                "status": "verified",
+                "delivery_verification": "not-applicable",
+                "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+                "evidence": {
+                  "kind": "graph-readback",
+                  "graph": {
+                    "branch": "research/project-coordination",
+                    "path": "lab/factory/knowledge/GRAPH.json",
+                    "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+                    "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+                  },
+                  "artifact": {
+                    "branch": "research/factory-work",
+                    "commit": "66eec7540fc167afd4424c956d320aae8b91b785",
+                    "report_path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/REPORT.md",
+                    "result_path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/RESULT.json",
+                    "bundle_path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/BUNDLE.json"
+                  },
+                  "emitting_event": "W1-complete-IG26A-U1-20261117T0505Z-66eec7"
+                }
+              },
+              {
+                "effect_id": "W1-complete-IG26B-U1-20261117T1405Z-2411bc:0",
+                "status": "verified",
+                "delivery_verification": "not-applicable",
+                "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+                "evidence": {
+                  "kind": "graph-readback",
+                  "graph": {
+                    "branch": "research/project-coordination",
+                    "path": "lab/factory/knowledge/GRAPH.json",
+                    "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+                    "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+                  },
+                  "artifact": {
+                    "branch": "research/factory-work",
+                    "commit": "2411bc6db6be390d0dadfaa123d76178da383735",
+                    "report_path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/REPORT.md",
+                    "result_path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/RESULT.json",
+                    "bundle_path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/BUNDLE.json"
+                  },
+                  "emitting_event": "W1-complete-IG26B-U1-20261117T1405Z-2411bc"
+                }
+              },
+              {
+                "effect_id": "W1-propose-post-IG26B-r57-20261117T1715Z-d3t8q4:0",
+                "status": "superseded",
+                "delivery_verification": "unknown",
+                "reason": "Original hold ended; old notification/suspension no longer actionable",
+                "evidence": {
+                  "kind": "accepted-mode-transition",
+                  "emitting_event": "W1-propose-post-IG26B-r57-20261117T1715Z-d3t8q4",
+                  "superseding_event": "frontdesk:approve-ig26-d-20261119",
+                  "superseding_revision": 59
+                }
+              },
+              {
+                "effect_id": "W1-propose-post-IG26B-r57-20261117T1715Z-d3t8q4:1",
+                "status": "superseded",
+                "delivery_verification": "unknown",
+                "reason": "Original hold ended; old notification/suspension no longer actionable",
+                "evidence": {
+                  "kind": "accepted-mode-transition",
+                  "emitting_event": "W1-propose-post-IG26B-r57-20261117T1715Z-d3t8q4",
+                  "superseding_event": "frontdesk:approve-ig26-d-20261119",
+                  "superseding_revision": 59
+                }
+              },
+              {
+                "effect_id": "W1-v4-U3R-complete-20261115T1828Z:0",
+                "status": "verified",
+                "delivery_verification": "not-applicable",
+                "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+                "evidence": {
+                  "kind": "graph-readback",
+                  "graph": {
+                    "branch": "research/project-coordination",
+                    "path": "lab/factory/knowledge/GRAPH.json",
+                    "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+                    "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+                  },
+                  "artifact": {
+                    "branch": "research/new-project-review",
+                    "commit": "224a29aec95afe0780afd7f462787b0193d5301c",
+                    "report_path": "lab/factory/reviews/F001-U3-R-ac06ff8b/W1-v4-U3R-20261115T1807Z-r21/REVIEW.md",
+                    "result_path": "lab/factory/reviews/F001-U3-R-ac06ff8b/W1-v4-U3R-20261115T1807Z-r21/RESULT.json"
+                  },
+                  "emitting_event": "W1-v4-U3R-complete-20261115T1828Z"
+                }
+              },
+              {
+                "effect_id": "W2-complete-IG26B-U1R-r53-20261117T1536Z-f1a2fc:0",
+                "status": "verified",
+                "delivery_verification": "not-applicable",
+                "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+                "evidence": {
+                  "kind": "graph-readback",
+                  "graph": {
+                    "branch": "research/project-coordination",
+                    "path": "lab/factory/knowledge/GRAPH.json",
+                    "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+                    "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+                  },
+                  "artifact": {
+                    "branch": "research/new-project-review",
+                    "commit": "f1a2fc0361793fa620d66b8b3bde3e10f13cf542",
+                    "report_path": "lab/factory/reviews/IG26-B-U1-R-2411bc6d/W2-IG26B-U1R-r50-n7k4t2/REVIEW.md",
+                    "result_path": "lab/factory/reviews/IG26-B-U1-R-2411bc6d/W2-IG26B-U1R-r50-n7k4t2/RESULT.json"
+                  },
+                  "emitting_event": "W2-complete-IG26B-U1R-r53-20261117T1536Z-f1a2fc"
+                }
+              },
+              {
+                "effect_id": "W2-complete-IG26D-U1-r63-02cdfb85:0",
+                "status": "verified",
+                "delivery_verification": "not-applicable",
+                "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+                "evidence": {
+                  "kind": "graph-readback",
+                  "graph": {
+                    "branch": "research/project-coordination",
+                    "path": "lab/factory/knowledge/GRAPH.json",
+                    "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+                    "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+                  },
+                  "artifact": {
+                    "branch": "research/factory-work",
+                    "commit": "02cdfb8547ccb3fadb9a944f5103c5d84c7b38e1",
+                    "report_path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md",
+                    "result_path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/RESULT.json",
+                    "bundle_path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/BUNDLE.json"
+                  },
+                  "emitting_event": "W2-complete-IG26D-U1-r63-02cdfb85"
+                }
+              },
+              {
+                "effect_id": "W2-complete-IG26F-U1-r76-4dd9143c:0",
+                "status": "verified",
+                "delivery_verification": "not-applicable",
+                "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+                "evidence": {
+                  "kind": "graph-readback",
+                  "graph": {
+                    "branch": "research/project-coordination",
+                    "path": "lab/factory/knowledge/GRAPH.json",
+                    "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+                    "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+                  },
+                  "artifact": {
+                    "branch": "research/factory-work",
+                    "commit": "4dd9143cc029af422bfc2b423d5fc069b996c505",
+                    "report_path": "lab/factory/work/IG26-F-U1/W2-IG26F-U1-20261119T1125Z-q8v2m6/REPORT.md",
+                    "result_path": "lab/factory/work/IG26-F-U1/W2-IG26F-U1-20261119T1125Z-q8v2m6/RESULT.json",
+                    "bundle_path": "lab/factory/work/IG26-F-U1/W2-IG26F-U1-20261119T1125Z-q8v2m6/BUNDLE.json"
+                  },
+                  "emitting_event": "W2-complete-IG26F-U1-r76-4dd9143c"
+                }
+              },
+              {
+                "effect_id": "W2-complete-LIFT26-U1-20261124T0500Z:0",
+                "status": "verified",
+                "delivery_verification": "not-applicable",
+                "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+                "evidence": {
+                  "kind": "graph-readback",
+                  "graph": {
+                    "branch": "research/project-coordination",
+                    "path": "lab/factory/knowledge/GRAPH.json",
+                    "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+                    "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+                  },
+                  "artifact": {
+                    "branch": "research/factory-work",
+                    "commit": "58eec6eae2877b3a49e02677a6631362729f8161",
+                    "report_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/REPORT.md",
+                    "result_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/RESULT.json",
+                    "bundle_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/BUNDLE.json"
+                  },
+                  "emitting_event": "W2-complete-LIFT26-U1-20261124T0500Z"
+                }
+              },
+              {
+                "effect_id": "W2-propose-post-IG26D-r70-20261119T0825Z-f3c8p6:0",
+                "status": "superseded",
+                "delivery_verification": "unknown",
+                "reason": "Original hold ended; old notification/suspension no longer actionable",
+                "evidence": {
+                  "kind": "accepted-mode-transition",
+                  "emitting_event": "W2-propose-post-IG26D-r70-20261119T0825Z-f3c8p6",
+                  "superseding_event": "frontdesk:approve-ig26-f-20261119",
+                  "superseding_revision": 72
+                }
+              },
+              {
+                "effect_id": "W2-propose-post-IG26D-r70-20261119T0825Z-f3c8p6:1",
+                "status": "superseded",
+                "delivery_verification": "unknown",
+                "reason": "Original hold ended; old notification/suspension no longer actionable",
+                "evidence": {
+                  "kind": "accepted-mode-transition",
+                  "emitting_event": "W2-propose-post-IG26D-r70-20261119T0825Z-f3c8p6",
+                  "superseding_event": "frontdesk:approve-ig26-f-20261119",
+                  "superseding_revision": 72
+                }
+              },
+              {
+                "effect_id": "W2-propose-post-IG26F-r83-20261119T1337Z-z6q4p8:0",
+                "status": "superseded",
+                "delivery_verification": "unknown",
+                "reason": "Original hold ended; old notification/suspension no longer actionable",
+                "evidence": {
+                  "kind": "accepted-mode-transition",
+                  "emitting_event": "W2-propose-post-IG26F-r83-20261119T1337Z-z6q4p8",
+                  "superseding_event": "frontdesk:authorize-iterated-lift-multiplicity-20261124-v1",
+                  "superseding_revision": 88
+                }
+              },
+              {
+                "effect_id": "W2-propose-post-IG26F-r83-20261119T1337Z-z6q4p8:1",
+                "status": "superseded",
+                "delivery_verification": "unknown",
+                "reason": "Original hold ended; old notification/suspension no longer actionable",
+                "evidence": {
+                  "kind": "accepted-mode-transition",
+                  "emitting_event": "W2-propose-post-IG26F-r83-20261119T1337Z-z6q4p8",
+                  "superseding_event": "frontdesk:authorize-iterated-lift-multiplicity-20261124-v1",
+                  "superseding_revision": 88
+                }
+              },
+              {
+                "effect_id": "W3-20261115T055650857Z-pwpbzpfeso:0",
+                "status": "verified",
+                "delivery_verification": "not-applicable",
+                "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+                "evidence": {
+                  "kind": "graph-readback",
+                  "graph": {
+                    "branch": "research/project-coordination",
+                    "path": "lab/factory/knowledge/GRAPH.json",
+                    "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+                    "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+                  },
+                  "artifact": {
+                    "branch": "research/factory-work",
+                    "commit": "ac06ff8ba06d75344dc288dc4aae7d6b65374ac6",
+                    "report_path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/REPORT.md",
+                    "result_path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/RESULT.json",
+                    "bundle_path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/BUNDLE.json"
+                  },
+                  "emitting_event": "W3-20261115T055650857Z-pwpbzpfeso"
+                }
+              },
+              {
+                "effect_id": "W3-complete-IG26A-U1R-20261117T0958Z-a2007394:0",
+                "status": "verified",
+                "delivery_verification": "not-applicable",
+                "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+                "evidence": {
+                  "kind": "graph-readback",
+                  "graph": {
+                    "branch": "research/project-coordination",
+                    "path": "lab/factory/knowledge/GRAPH.json",
+                    "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+                    "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+                  },
+                  "artifact": {
+                    "branch": "research/new-project-review",
+                    "commit": "a2007394fce62d7caabab68682f61fa364586fb6",
+                    "report_path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/REVIEW.md",
+                    "result_path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/RESULT.json"
+                  },
+                  "emitting_event": "W3-complete-IG26A-U1R-20261117T0958Z-a2007394"
+                }
+              },
+              {
+                "effect_id": "W3-complete-IG26D-U1R-r66-20261119T0601Z-v9k2p4:0",
+                "status": "verified",
+                "delivery_verification": "not-applicable",
+                "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+                "evidence": {
+                  "kind": "graph-readback",
+                  "graph": {
+                    "branch": "research/project-coordination",
+                    "path": "lab/factory/knowledge/GRAPH.json",
+                    "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+                    "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+                  },
+                  "artifact": {
+                    "branch": "research/new-project-review",
+                    "commit": "5df8c5d5f814b7384c6e84f35e328b1a55f01b87",
+                    "report_path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/REVIEW.md",
+                    "result_path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/RESULT.json"
+                  },
+                  "emitting_event": "W3-complete-IG26D-U1R-r66-20261119T0601Z-v9k2p4"
+                }
+              },
+              {
+                "effect_id": "W3-complete-IG26F-U1R-r79-20261119T1301Z-n4r8q2:0",
+                "status": "verified",
+                "delivery_verification": "not-applicable",
+                "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+                "evidence": {
+                  "kind": "graph-readback",
+                  "graph": {
+                    "branch": "research/project-coordination",
+                    "path": "lab/factory/knowledge/GRAPH.json",
+                    "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+                    "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+                  },
+                  "artifact": {
+                    "branch": "research/new-project-review",
+                    "commit": "44a419ca6aa3f15bd5acf6799032e403ef79f503",
+                    "report_path": "lab/factory/reviews/IG26-F-U1-R-4dd9143c/W3-IG26F-U1R-20261119T1141Z-5p8k2q/REVIEW.md",
+                    "result_path": "lab/factory/reviews/IG26-F-U1-R-4dd9143c/W3-IG26F-U1R-20261119T1141Z-5p8k2q/RESULT.json"
+                  },
+                  "emitting_event": "W3-complete-IG26F-U1R-r79-20261119T1301Z-n4r8q2"
+                }
+              },
+              {
+                "effect_id": "W3-v4-propose-20261115T1900Z-avctipwe:0",
+                "status": "superseded",
+                "delivery_verification": "unknown",
+                "reason": "Original hold ended; old notification/suspension no longer actionable",
+                "evidence": {
+                  "kind": "accepted-mode-transition",
+                  "emitting_event": "W3-v4-propose-20261115T1900Z-avctipwe",
+                  "superseding_event": "frontdesk:approve-ig26-a-20261116",
+                  "superseding_revision": 30
+                }
+              },
+              {
+                "effect_id": "W3-v4-propose-20261115T1900Z-avctipwe:1",
+                "status": "superseded",
+                "delivery_verification": "unknown",
+                "reason": "Original hold ended; old notification/suspension no longer actionable",
+                "evidence": {
+                  "kind": "accepted-mode-transition",
+                  "emitting_event": "W3-v4-propose-20261115T1900Z-avctipwe",
+                  "superseding_event": "frontdesk:approve-ig26-a-20261116",
+                  "superseding_revision": 30
+                }
+              },
+              {
+                "effect_id": "frontdesk:approve-ig26-a-20261116:0",
+                "status": "verified",
+                "delivery_verification": "not-applicable",
+                "reason": "Authorized question plans exist in canonical state",
+                "evidence": {
+                  "kind": "accepted-approval-and-plan",
+                  "emitting_event": "frontdesk:approve-ig26-a-20261116",
+                  "question_ids": [
+                    "gluing-adequacy"
+                  ],
+                  "proposal_commit": "9c6e2eb8d7260a444b433e507b314e48f93469a5"
+                }
+              },
+              {
+                "effect_id": "frontdesk:approve-ig26-a-20261116:1",
+                "status": "not-required",
+                "delivery_verification": "not-requested",
+                "reason": "No worker IDs requested by this effect; no assertion about actual schedules",
+                "evidence": {
+                  "kind": "empty-intent",
+                  "emitting_event": "frontdesk:approve-ig26-a-20261116"
+                }
+              },
+              {
+                "effect_id": "frontdesk:approve-ig26-d-20261119:0",
+                "status": "verified",
+                "delivery_verification": "not-applicable",
+                "reason": "Authorized question plans exist in canonical state",
+                "evidence": {
+                  "kind": "accepted-approval-and-plan",
+                  "emitting_event": "frontdesk:approve-ig26-d-20261119",
+                  "question_ids": [
+                    "contextual-continuation-deficiency"
+                  ],
+                  "proposal_commit": "4262934461c2e1da828c2deedd71d8e34d442eec"
+                }
+              },
+              {
+                "effect_id": "frontdesk:approve-ig26-d-20261119:1",
+                "status": "not-required",
+                "delivery_verification": "not-requested",
+                "reason": "No worker IDs requested by this effect; no assertion about actual schedules",
+                "evidence": {
+                  "kind": "empty-intent",
+                  "emitting_event": "frontdesk:approve-ig26-d-20261119"
+                }
+              },
+              {
+                "effect_id": "frontdesk:approve-ig26-f-20261119:0",
+                "status": "verified",
+                "delivery_verification": "not-applicable",
+                "reason": "Authorized question plans exist in canonical state",
+                "evidence": {
+                  "kind": "accepted-approval-and-plan",
+                  "emitting_event": "frontdesk:approve-ig26-f-20261119",
+                  "question_ids": [
+                    "selected-law-gap-cutset"
+                  ],
+                  "proposal_commit": "b85abe766b4c9dd1a37abf267eafbd08fd153c9c"
+                }
+              },
+              {
+                "effect_id": "frontdesk:approve-ig26-f-20261119:1",
+                "status": "not-required",
+                "delivery_verification": "not-requested",
+                "reason": "No worker IDs requested by this effect; no assertion about actual schedules",
+                "evidence": {
+                  "kind": "empty-intent",
+                  "emitting_event": "frontdesk:approve-ig26-f-20261119"
+                }
+              },
+              {
+                "effect_id": "frontdesk:authorize-iterated-lift-multiplicity-20261124-v1:0",
+                "status": "not-required",
+                "delivery_verification": "not-requested",
+                "reason": "No worker IDs requested by this effect; no assertion about actual schedules",
+                "evidence": {
+                  "kind": "empty-intent",
+                  "emitting_event": "frontdesk:authorize-iterated-lift-multiplicity-20261124-v1"
+                }
+              }
+            ]
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T05:14:12.354945Z",
+          "artifact": {
+            "graph_ref": {
+              "branch": "research/project-coordination",
+              "path": "lab/factory/knowledge/GRAPH.json",
+              "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+              "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a",
+              "covered_effect_ids": [
+                "W1-complete-IG26A-U1-20261117T0505Z-66eec7:0",
+                "W1-complete-IG26B-U1-20261117T1405Z-2411bc:0",
+                "W1-v4-U3R-complete-20261115T1828Z:0",
+                "W2-complete-IG26B-U1R-r53-20261117T1536Z-f1a2fc:0",
+                "W2-complete-IG26D-U1-r63-02cdfb85:0",
+                "W2-complete-IG26F-U1-r76-4dd9143c:0",
+                "W2-complete-LIFT26-U1-20261124T0500Z:0",
+                "W3-20261115T055650857Z-pwpbzpfeso:0",
+                "W3-complete-IG26A-U1R-20261117T0958Z-a2007394:0",
+                "W3-complete-IG26D-U1R-r66-20261119T0601Z-v9k2p4:0",
+                "W3-complete-IG26F-U1R-r79-20261119T1301Z-n4r8q2:0"
+              ]
+            }
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "",
+          "command_ref": {
+            "kind": "trusted-projector-readback",
+            "graph_blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+            "graph_digest": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "kind": "trusted-projector-readback",
+          "graph_blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+          "graph_digest": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 95,
+        "recorded_at": "2026-11-24T05:14:12.354945Z",
+        "payload_hash": "6c3f102a223ec3f812c5f0f4044fda2ff8516856a0b1a5282eb04e276661ba7e",
+        "previous_hash": "569da667a40ec310f71ff9eba33f2bdfa4c26d1907fc1dc050fa0c67748a7ed8",
+        "hash": "f95d2e451a5daf01b2afa942f60844a3e7e6c760e19f680e523248785a408860"
       }
     ],
     "receipts": {
@@ -9961,6 +10470,51 @@
             "lease_expires_at": "2026-11-24T06:35:45.961957Z"
           }
         }
+      },
+      "gateway-reconcile-outbox-r94-d8027d04ba7f2448": {
+        "schema": "lab-command-receipt-v1",
+        "id": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+        "fingerprint": "52a435642de446073ce25326c5336a59a7e31e072a92841b73728bc2cd4184bc",
+        "status": "accepted",
+        "type": "reconcile_outbox",
+        "worker_id": "GATEWAY",
+        "revision": 95,
+        "recorded_at": "2026-11-24T05:14:12.354945Z",
+        "response": {
+          "reconciled_effect_ids": [
+            "W1-complete-IG26A-U1-20261117T0505Z-66eec7:0",
+            "W1-complete-IG26B-U1-20261117T1405Z-2411bc:0",
+            "W1-propose-post-IG26B-r57-20261117T1715Z-d3t8q4:0",
+            "W1-propose-post-IG26B-r57-20261117T1715Z-d3t8q4:1",
+            "W1-v4-U3R-complete-20261115T1828Z:0",
+            "W2-complete-IG26B-U1R-r53-20261117T1536Z-f1a2fc:0",
+            "W2-complete-IG26D-U1-r63-02cdfb85:0",
+            "W2-complete-IG26F-U1-r76-4dd9143c:0",
+            "W2-complete-LIFT26-U1-20261124T0500Z:0",
+            "W2-propose-post-IG26D-r70-20261119T0825Z-f3c8p6:0",
+            "W2-propose-post-IG26D-r70-20261119T0825Z-f3c8p6:1",
+            "W2-propose-post-IG26F-r83-20261119T1337Z-z6q4p8:0",
+            "W2-propose-post-IG26F-r83-20261119T1337Z-z6q4p8:1",
+            "W3-20261115T055650857Z-pwpbzpfeso:0",
+            "W3-complete-IG26A-U1R-20261117T0958Z-a2007394:0",
+            "W3-complete-IG26D-U1R-r66-20261119T0601Z-v9k2p4:0",
+            "W3-complete-IG26F-U1R-r79-20261119T1301Z-n4r8q2:0",
+            "W3-v4-propose-20261115T1900Z-avctipwe:0",
+            "W3-v4-propose-20261115T1900Z-avctipwe:1",
+            "frontdesk:approve-ig26-a-20261116:0",
+            "frontdesk:approve-ig26-a-20261116:1",
+            "frontdesk:approve-ig26-d-20261119:0",
+            "frontdesk:approve-ig26-d-20261119:1",
+            "frontdesk:approve-ig26-f-20261119:0",
+            "frontdesk:approve-ig26-f-20261119:1",
+            "frontdesk:authorize-iterated-lift-multiplicity-20261124-v1:0"
+          ],
+          "counts": {
+            "not-required": 4,
+            "superseded": 8,
+            "verified": 14
+          }
+        }
       }
     },
     "outbox": [
@@ -9978,7 +10532,34 @@
           "task_id": "F001-U3",
           "worker_id": "W3"
         },
-        "status": "pending"
+        "status": "verified",
+        "resolution": {
+          "effect_id": "W3-20261115T055650857Z-pwpbzpfeso:0",
+          "status": "verified",
+          "delivery_verification": "not-applicable",
+          "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+          "evidence": {
+            "kind": "graph-readback",
+            "graph": {
+              "branch": "research/project-coordination",
+              "path": "lab/factory/knowledge/GRAPH.json",
+              "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+              "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+            },
+            "artifact": {
+              "branch": "research/factory-work",
+              "commit": "ac06ff8ba06d75344dc288dc4aae7d6b65374ac6",
+              "report_path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/REPORT.md",
+              "result_path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/RESULT.json",
+              "bundle_path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/BUNDLE.json"
+            },
+            "emitting_event": "W3-20261115T055650857Z-pwpbzpfeso"
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "W1-v4-U3R-complete-20261115T1828Z:0",
@@ -10003,7 +10584,33 @@
           },
           "worker_id": "W1"
         },
-        "status": "pending"
+        "status": "verified",
+        "resolution": {
+          "effect_id": "W1-v4-U3R-complete-20261115T1828Z:0",
+          "status": "verified",
+          "delivery_verification": "not-applicable",
+          "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+          "evidence": {
+            "kind": "graph-readback",
+            "graph": {
+              "branch": "research/project-coordination",
+              "path": "lab/factory/knowledge/GRAPH.json",
+              "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+              "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+            },
+            "artifact": {
+              "branch": "research/new-project-review",
+              "commit": "224a29aec95afe0780afd7f462787b0193d5301c",
+              "report_path": "lab/factory/reviews/F001-U3-R-ac06ff8b/W1-v4-U3R-20261115T1807Z-r21/REVIEW.md",
+              "result_path": "lab/factory/reviews/F001-U3-R-ac06ff8b/W1-v4-U3R-20261115T1807Z-r21/RESULT.json"
+            },
+            "emitting_event": "W1-v4-U3R-complete-20261115T1828Z"
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "W3-v4-propose-20261115T1900Z-avctipwe:0",
@@ -10021,7 +10628,23 @@
             "IG26-C"
           ]
         },
-        "status": "pending"
+        "status": "superseded",
+        "resolution": {
+          "effect_id": "W3-v4-propose-20261115T1900Z-avctipwe:0",
+          "status": "superseded",
+          "delivery_verification": "unknown",
+          "reason": "Original hold ended; old notification/suspension no longer actionable",
+          "evidence": {
+            "kind": "accepted-mode-transition",
+            "emitting_event": "W3-v4-propose-20261115T1900Z-avctipwe",
+            "superseding_event": "frontdesk:approve-ig26-a-20261116",
+            "superseding_revision": 30
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "W3-v4-propose-20261115T1900Z-avctipwe:1",
@@ -10033,7 +10656,23 @@
             "W3"
           ]
         },
-        "status": "pending"
+        "status": "superseded",
+        "resolution": {
+          "effect_id": "W3-v4-propose-20261115T1900Z-avctipwe:1",
+          "status": "superseded",
+          "delivery_verification": "unknown",
+          "reason": "Original hold ended; old notification/suspension no longer actionable",
+          "evidence": {
+            "kind": "accepted-mode-transition",
+            "emitting_event": "W3-v4-propose-20261115T1900Z-avctipwe",
+            "superseding_event": "frontdesk:approve-ig26-a-20261116",
+            "superseding_revision": 30
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "frontdesk:approve-ig26-a-20261116:0",
@@ -10047,7 +10686,25 @@
             ]
           }
         },
-        "status": "pending"
+        "status": "verified",
+        "resolution": {
+          "effect_id": "frontdesk:approve-ig26-a-20261116:0",
+          "status": "verified",
+          "delivery_verification": "not-applicable",
+          "reason": "Authorized question plans exist in canonical state",
+          "evidence": {
+            "kind": "accepted-approval-and-plan",
+            "emitting_event": "frontdesk:approve-ig26-a-20261116",
+            "question_ids": [
+              "gluing-adequacy"
+            ],
+            "proposal_commit": "9c6e2eb8d7260a444b433e507b314e48f93469a5"
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "frontdesk:approve-ig26-a-20261116:1",
@@ -10055,7 +10712,21 @@
         "payload": {
           "worker_ids": []
         },
-        "status": "pending"
+        "status": "not-required",
+        "resolution": {
+          "effect_id": "frontdesk:approve-ig26-a-20261116:1",
+          "status": "not-required",
+          "delivery_verification": "not-requested",
+          "reason": "No worker IDs requested by this effect; no assertion about actual schedules",
+          "evidence": {
+            "kind": "empty-intent",
+            "emitting_event": "frontdesk:approve-ig26-a-20261116"
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "W1-complete-IG26A-U1-20261117T0505Z-66eec7:0",
@@ -10074,7 +10745,34 @@
             "W1"
           ]
         },
-        "status": "pending"
+        "status": "verified",
+        "resolution": {
+          "effect_id": "W1-complete-IG26A-U1-20261117T0505Z-66eec7:0",
+          "status": "verified",
+          "delivery_verification": "not-applicable",
+          "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+          "evidence": {
+            "kind": "graph-readback",
+            "graph": {
+              "branch": "research/project-coordination",
+              "path": "lab/factory/knowledge/GRAPH.json",
+              "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+              "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+            },
+            "artifact": {
+              "branch": "research/factory-work",
+              "commit": "66eec7540fc167afd4424c956d320aae8b91b785",
+              "report_path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/REPORT.md",
+              "result_path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/RESULT.json",
+              "bundle_path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/BUNDLE.json"
+            },
+            "emitting_event": "W1-complete-IG26A-U1-20261117T0505Z-66eec7"
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "W3-complete-IG26A-U1R-20261117T0958Z-a2007394:0",
@@ -10102,7 +10800,33 @@
           },
           "worker_id": "W3"
         },
-        "status": "pending"
+        "status": "verified",
+        "resolution": {
+          "effect_id": "W3-complete-IG26A-U1R-20261117T0958Z-a2007394:0",
+          "status": "verified",
+          "delivery_verification": "not-applicable",
+          "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+          "evidence": {
+            "kind": "graph-readback",
+            "graph": {
+              "branch": "research/project-coordination",
+              "path": "lab/factory/knowledge/GRAPH.json",
+              "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+              "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+            },
+            "artifact": {
+              "branch": "research/new-project-review",
+              "commit": "a2007394fce62d7caabab68682f61fa364586fb6",
+              "report_path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/REVIEW.md",
+              "result_path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/RESULT.json"
+            },
+            "emitting_event": "W3-complete-IG26A-U1R-20261117T0958Z-a2007394"
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "W1-complete-IG26B-U1-20261117T1405Z-2411bc:0",
@@ -10121,7 +10845,34 @@
             "W1"
           ]
         },
-        "status": "pending"
+        "status": "verified",
+        "resolution": {
+          "effect_id": "W1-complete-IG26B-U1-20261117T1405Z-2411bc:0",
+          "status": "verified",
+          "delivery_verification": "not-applicable",
+          "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+          "evidence": {
+            "kind": "graph-readback",
+            "graph": {
+              "branch": "research/project-coordination",
+              "path": "lab/factory/knowledge/GRAPH.json",
+              "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+              "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+            },
+            "artifact": {
+              "branch": "research/factory-work",
+              "commit": "2411bc6db6be390d0dadfaa123d76178da383735",
+              "report_path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/REPORT.md",
+              "result_path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/RESULT.json",
+              "bundle_path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/BUNDLE.json"
+            },
+            "emitting_event": "W1-complete-IG26B-U1-20261117T1405Z-2411bc"
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "W2-complete-IG26B-U1R-r53-20261117T1536Z-f1a2fc:0",
@@ -10149,7 +10900,33 @@
           },
           "worker_id": "W2"
         },
-        "status": "pending"
+        "status": "verified",
+        "resolution": {
+          "effect_id": "W2-complete-IG26B-U1R-r53-20261117T1536Z-f1a2fc:0",
+          "status": "verified",
+          "delivery_verification": "not-applicable",
+          "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+          "evidence": {
+            "kind": "graph-readback",
+            "graph": {
+              "branch": "research/project-coordination",
+              "path": "lab/factory/knowledge/GRAPH.json",
+              "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+              "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+            },
+            "artifact": {
+              "branch": "research/new-project-review",
+              "commit": "f1a2fc0361793fa620d66b8b3bde3e10f13cf542",
+              "report_path": "lab/factory/reviews/IG26-B-U1-R-2411bc6d/W2-IG26B-U1R-r50-n7k4t2/REVIEW.md",
+              "result_path": "lab/factory/reviews/IG26-B-U1-R-2411bc6d/W2-IG26B-U1R-r50-n7k4t2/RESULT.json"
+            },
+            "emitting_event": "W2-complete-IG26B-U1R-r53-20261117T1536Z-f1a2fc"
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "W1-propose-post-IG26B-r57-20261117T1715Z-d3t8q4:0",
@@ -10167,7 +10944,23 @@
             "IG26-E"
           ]
         },
-        "status": "pending"
+        "status": "superseded",
+        "resolution": {
+          "effect_id": "W1-propose-post-IG26B-r57-20261117T1715Z-d3t8q4:0",
+          "status": "superseded",
+          "delivery_verification": "unknown",
+          "reason": "Original hold ended; old notification/suspension no longer actionable",
+          "evidence": {
+            "kind": "accepted-mode-transition",
+            "emitting_event": "W1-propose-post-IG26B-r57-20261117T1715Z-d3t8q4",
+            "superseding_event": "frontdesk:approve-ig26-d-20261119",
+            "superseding_revision": 59
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "W1-propose-post-IG26B-r57-20261117T1715Z-d3t8q4:1",
@@ -10179,7 +10972,23 @@
             "W3"
           ]
         },
-        "status": "pending"
+        "status": "superseded",
+        "resolution": {
+          "effect_id": "W1-propose-post-IG26B-r57-20261117T1715Z-d3t8q4:1",
+          "status": "superseded",
+          "delivery_verification": "unknown",
+          "reason": "Original hold ended; old notification/suspension no longer actionable",
+          "evidence": {
+            "kind": "accepted-mode-transition",
+            "emitting_event": "W1-propose-post-IG26B-r57-20261117T1715Z-d3t8q4",
+            "superseding_event": "frontdesk:approve-ig26-d-20261119",
+            "superseding_revision": 59
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "frontdesk:approve-ig26-d-20261119:0",
@@ -10193,7 +11002,25 @@
             ]
           }
         },
-        "status": "pending"
+        "status": "verified",
+        "resolution": {
+          "effect_id": "frontdesk:approve-ig26-d-20261119:0",
+          "status": "verified",
+          "delivery_verification": "not-applicable",
+          "reason": "Authorized question plans exist in canonical state",
+          "evidence": {
+            "kind": "accepted-approval-and-plan",
+            "emitting_event": "frontdesk:approve-ig26-d-20261119",
+            "question_ids": [
+              "contextual-continuation-deficiency"
+            ],
+            "proposal_commit": "4262934461c2e1da828c2deedd71d8e34d442eec"
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "frontdesk:approve-ig26-d-20261119:1",
@@ -10201,7 +11028,21 @@
         "payload": {
           "worker_ids": []
         },
-        "status": "pending"
+        "status": "not-required",
+        "resolution": {
+          "effect_id": "frontdesk:approve-ig26-d-20261119:1",
+          "status": "not-required",
+          "delivery_verification": "not-requested",
+          "reason": "No worker IDs requested by this effect; no assertion about actual schedules",
+          "evidence": {
+            "kind": "empty-intent",
+            "emitting_event": "frontdesk:approve-ig26-d-20261119"
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "W2-complete-IG26D-U1-r63-02cdfb85:0",
@@ -10220,7 +11061,34 @@
             "W2"
           ]
         },
-        "status": "pending"
+        "status": "verified",
+        "resolution": {
+          "effect_id": "W2-complete-IG26D-U1-r63-02cdfb85:0",
+          "status": "verified",
+          "delivery_verification": "not-applicable",
+          "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+          "evidence": {
+            "kind": "graph-readback",
+            "graph": {
+              "branch": "research/project-coordination",
+              "path": "lab/factory/knowledge/GRAPH.json",
+              "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+              "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+            },
+            "artifact": {
+              "branch": "research/factory-work",
+              "commit": "02cdfb8547ccb3fadb9a944f5103c5d84c7b38e1",
+              "report_path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md",
+              "result_path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/RESULT.json",
+              "bundle_path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/BUNDLE.json"
+            },
+            "emitting_event": "W2-complete-IG26D-U1-r63-02cdfb85"
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "W3-complete-IG26D-U1R-r66-20261119T0601Z-v9k2p4:0",
@@ -10248,7 +11116,33 @@
           },
           "worker_id": "W3"
         },
-        "status": "pending"
+        "status": "verified",
+        "resolution": {
+          "effect_id": "W3-complete-IG26D-U1R-r66-20261119T0601Z-v9k2p4:0",
+          "status": "verified",
+          "delivery_verification": "not-applicable",
+          "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+          "evidence": {
+            "kind": "graph-readback",
+            "graph": {
+              "branch": "research/project-coordination",
+              "path": "lab/factory/knowledge/GRAPH.json",
+              "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+              "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+            },
+            "artifact": {
+              "branch": "research/new-project-review",
+              "commit": "5df8c5d5f814b7384c6e84f35e328b1a55f01b87",
+              "report_path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/REVIEW.md",
+              "result_path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/RESULT.json"
+            },
+            "emitting_event": "W3-complete-IG26D-U1R-r66-20261119T0601Z-v9k2p4"
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "W2-propose-post-IG26D-r70-20261119T0825Z-f3c8p6:0",
@@ -10266,7 +11160,23 @@
             "IG26-E"
           ]
         },
-        "status": "pending"
+        "status": "superseded",
+        "resolution": {
+          "effect_id": "W2-propose-post-IG26D-r70-20261119T0825Z-f3c8p6:0",
+          "status": "superseded",
+          "delivery_verification": "unknown",
+          "reason": "Original hold ended; old notification/suspension no longer actionable",
+          "evidence": {
+            "kind": "accepted-mode-transition",
+            "emitting_event": "W2-propose-post-IG26D-r70-20261119T0825Z-f3c8p6",
+            "superseding_event": "frontdesk:approve-ig26-f-20261119",
+            "superseding_revision": 72
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "W2-propose-post-IG26D-r70-20261119T0825Z-f3c8p6:1",
@@ -10278,7 +11188,23 @@
             "W3"
           ]
         },
-        "status": "pending"
+        "status": "superseded",
+        "resolution": {
+          "effect_id": "W2-propose-post-IG26D-r70-20261119T0825Z-f3c8p6:1",
+          "status": "superseded",
+          "delivery_verification": "unknown",
+          "reason": "Original hold ended; old notification/suspension no longer actionable",
+          "evidence": {
+            "kind": "accepted-mode-transition",
+            "emitting_event": "W2-propose-post-IG26D-r70-20261119T0825Z-f3c8p6",
+            "superseding_event": "frontdesk:approve-ig26-f-20261119",
+            "superseding_revision": 72
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "frontdesk:approve-ig26-f-20261119:0",
@@ -10292,7 +11218,25 @@
             ]
           }
         },
-        "status": "pending"
+        "status": "verified",
+        "resolution": {
+          "effect_id": "frontdesk:approve-ig26-f-20261119:0",
+          "status": "verified",
+          "delivery_verification": "not-applicable",
+          "reason": "Authorized question plans exist in canonical state",
+          "evidence": {
+            "kind": "accepted-approval-and-plan",
+            "emitting_event": "frontdesk:approve-ig26-f-20261119",
+            "question_ids": [
+              "selected-law-gap-cutset"
+            ],
+            "proposal_commit": "b85abe766b4c9dd1a37abf267eafbd08fd153c9c"
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "frontdesk:approve-ig26-f-20261119:1",
@@ -10300,7 +11244,21 @@
         "payload": {
           "worker_ids": []
         },
-        "status": "pending"
+        "status": "not-required",
+        "resolution": {
+          "effect_id": "frontdesk:approve-ig26-f-20261119:1",
+          "status": "not-required",
+          "delivery_verification": "not-requested",
+          "reason": "No worker IDs requested by this effect; no assertion about actual schedules",
+          "evidence": {
+            "kind": "empty-intent",
+            "emitting_event": "frontdesk:approve-ig26-f-20261119"
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "W2-complete-IG26F-U1-r76-4dd9143c:0",
@@ -10319,7 +11277,34 @@
             "W2"
           ]
         },
-        "status": "pending"
+        "status": "verified",
+        "resolution": {
+          "effect_id": "W2-complete-IG26F-U1-r76-4dd9143c:0",
+          "status": "verified",
+          "delivery_verification": "not-applicable",
+          "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+          "evidence": {
+            "kind": "graph-readback",
+            "graph": {
+              "branch": "research/project-coordination",
+              "path": "lab/factory/knowledge/GRAPH.json",
+              "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+              "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+            },
+            "artifact": {
+              "branch": "research/factory-work",
+              "commit": "4dd9143cc029af422bfc2b423d5fc069b996c505",
+              "report_path": "lab/factory/work/IG26-F-U1/W2-IG26F-U1-20261119T1125Z-q8v2m6/REPORT.md",
+              "result_path": "lab/factory/work/IG26-F-U1/W2-IG26F-U1-20261119T1125Z-q8v2m6/RESULT.json",
+              "bundle_path": "lab/factory/work/IG26-F-U1/W2-IG26F-U1-20261119T1125Z-q8v2m6/BUNDLE.json"
+            },
+            "emitting_event": "W2-complete-IG26F-U1-r76-4dd9143c"
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "W3-complete-IG26F-U1R-r79-20261119T1301Z-n4r8q2:0",
@@ -10347,7 +11332,33 @@
           },
           "worker_id": "W3"
         },
-        "status": "pending"
+        "status": "verified",
+        "resolution": {
+          "effect_id": "W3-complete-IG26F-U1R-r79-20261119T1301Z-n4r8q2:0",
+          "status": "verified",
+          "delivery_verification": "not-applicable",
+          "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+          "evidence": {
+            "kind": "graph-readback",
+            "graph": {
+              "branch": "research/project-coordination",
+              "path": "lab/factory/knowledge/GRAPH.json",
+              "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+              "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+            },
+            "artifact": {
+              "branch": "research/new-project-review",
+              "commit": "44a419ca6aa3f15bd5acf6799032e403ef79f503",
+              "report_path": "lab/factory/reviews/IG26-F-U1-R-4dd9143c/W3-IG26F-U1R-20261119T1141Z-5p8k2q/REVIEW.md",
+              "result_path": "lab/factory/reviews/IG26-F-U1-R-4dd9143c/W3-IG26F-U1R-20261119T1141Z-5p8k2q/RESULT.json"
+            },
+            "emitting_event": "W3-complete-IG26F-U1R-r79-20261119T1301Z-n4r8q2"
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "W2-propose-post-IG26F-r83-20261119T1337Z-z6q4p8:0",
@@ -10364,7 +11375,23 @@
             "IG26-E"
           ]
         },
-        "status": "pending"
+        "status": "superseded",
+        "resolution": {
+          "effect_id": "W2-propose-post-IG26F-r83-20261119T1337Z-z6q4p8:0",
+          "status": "superseded",
+          "delivery_verification": "unknown",
+          "reason": "Original hold ended; old notification/suspension no longer actionable",
+          "evidence": {
+            "kind": "accepted-mode-transition",
+            "emitting_event": "W2-propose-post-IG26F-r83-20261119T1337Z-z6q4p8",
+            "superseding_event": "frontdesk:authorize-iterated-lift-multiplicity-20261124-v1",
+            "superseding_revision": 88
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "W2-propose-post-IG26F-r83-20261119T1337Z-z6q4p8:1",
@@ -10376,7 +11403,23 @@
             "W3"
           ]
         },
-        "status": "pending"
+        "status": "superseded",
+        "resolution": {
+          "effect_id": "W2-propose-post-IG26F-r83-20261119T1337Z-z6q4p8:1",
+          "status": "superseded",
+          "delivery_verification": "unknown",
+          "reason": "Original hold ended; old notification/suspension no longer actionable",
+          "evidence": {
+            "kind": "accepted-mode-transition",
+            "emitting_event": "W2-propose-post-IG26F-r83-20261119T1337Z-z6q4p8",
+            "superseding_event": "frontdesk:authorize-iterated-lift-multiplicity-20261124-v1",
+            "superseding_revision": 88
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "frontdesk:authorize-iterated-lift-multiplicity-20261124-v1:0",
@@ -10384,7 +11427,21 @@
         "payload": {
           "worker_ids": []
         },
-        "status": "pending"
+        "status": "not-required",
+        "resolution": {
+          "effect_id": "frontdesk:authorize-iterated-lift-multiplicity-20261124-v1:0",
+          "status": "not-required",
+          "delivery_verification": "not-requested",
+          "reason": "No worker IDs requested by this effect; no assertion about actual schedules",
+          "evidence": {
+            "kind": "empty-intent",
+            "emitting_event": "frontdesk:authorize-iterated-lift-multiplicity-20261124-v1"
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       },
       {
         "id": "W2-complete-LIFT26-U1-20261124T0500Z:0",
@@ -10403,7 +11460,34 @@
             "W2"
           ]
         },
-        "status": "pending"
+        "status": "verified",
+        "resolution": {
+          "effect_id": "W2-complete-LIFT26-U1-20261124T0500Z:0",
+          "status": "verified",
+          "delivery_verification": "not-applicable",
+          "reason": "Included in deterministic graph, identical readback; no scientific promotion",
+          "evidence": {
+            "kind": "graph-readback",
+            "graph": {
+              "branch": "research/project-coordination",
+              "path": "lab/factory/knowledge/GRAPH.json",
+              "blob_sha": "28fa334dc0cc419d9f58d2dff950e8e2f47043d1",
+              "content_sha256": "38837196039713f4654597424293f034252c158e430dc76d355f08f574ddff1a"
+            },
+            "artifact": {
+              "branch": "research/factory-work",
+              "commit": "58eec6eae2877b3a49e02677a6631362729f8161",
+              "report_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/REPORT.md",
+              "result_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/RESULT.json",
+              "bundle_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/BUNDLE.json"
+            },
+            "emitting_event": "W2-complete-LIFT26-U1-20261124T0500Z"
+          },
+          "recorded_at": "2026-11-24T05:14:12.354945Z",
+          "reconciliation_command": "gateway-reconcile-outbox-r94-d8027d04ba7f2448",
+          "authority": "trusted-gateway"
+        },
+        "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r94-d8027d04ba7f2448"
       }
     ],
     "health": "unknown",

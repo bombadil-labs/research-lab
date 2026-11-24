@@ -138,6 +138,15 @@
       }
     },
     {
+      "id": "artifact:c0c16fb6175f01128e3e5493ab0e65cc74482ac5e1f26be9e6cb0c239bcecad5",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c6e9adbd16459b21d5b19311eb130f3cdf413a62",
+        "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:c31af76df81e23055bb0779c67464ea9d8238731052f3f7550088e91c7ae6648",
       "kind": "ArtifactRevision",
       "ref": {
@@ -460,6 +469,39 @@
       ]
     },
     {
+      "id": "claim:30ac047943c7da6eaf285e4bd22f40e556b1614c9a7a45bf6c5a5dd0ac5d1e39",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-B1:transported-index:v1",
+      "statement": "For integral A_i injective on the transported rational image of rank r, the saturation-index valuation increases exactly by v_p([S_(i+1):A_i S_i]); the accumulated height is the sum of these increments plus the initial height.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "model": "free integer lattices with fixed ambient integral structures",
+        "rank": "preserved positive finite rank",
+        "prime": "any prime"
+      },
+      "assumptions": [
+        "S_i is saturation in the declared ambient lattice.",
+        "A_i is integral and injective on Q J_i."
+      ],
+      "limitations": [
+        "Standard subgroup-index multiplicativity, no novelty claim.",
+        "Rank loss, changing lattice or denominator debt requires separate bookkeeping.",
+        "No automorphic or RH implication."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "dcbb23c662aefe762420beee4b5feb0b81e04281",
+          "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "5f7ce4336a639a485c71ade61ffeafdfcced77f6",
+          "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/SOURCE_MANIFEST.json"
+        }
+      ]
+    },
+    {
       "id": "claim:3b714f73478452aed85553eefc6065113737a98fd6fd24c960ddab7c62a8f70a",
       "kind": "ClaimRevision",
       "logical_id": "RH26-A1:height-floor-witness:v1",
@@ -547,6 +589,43 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "6e541de4cb2381f8f130cf3543861766c872fc72",
           "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/SOURCE_MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:4d42d148270c9957142a23288698cb8932621dca076cc722481c24029c0b6050",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-B1:directional-falsifier:v1",
+      "statement": "The two maps diag(1,p^a) and diag(p^a,1) have the same ambient determinant but contribute respectively 0 and a to the transported line Ze1. Uniform entry divisibility by p^e instead ensures an increment at least r e in the fixed rank-preserved model.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "model": "integer matrices on transported sublattices",
+        "rank": "positive preserved rank"
+      },
+      "assumptions": [
+        "Fixed compatible ambient lattices.",
+        "p prime, a\u22651, e\u22650."
+      ],
+      "limitations": [
+        "Index valuation is not a uniform divisibility exponent.",
+        "No control of mean slope from one image.",
+        "No proof of corrected local gains in theta lift construction."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "dcbb23c662aefe762420beee4b5feb0b81e04281",
+          "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "e79500896276574a508c7f5b1ad77d69a268b22b",
+          "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/b1.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "deeb7f300abd997352748cc5ba249ab63a7f8ae7",
+          "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/RUN.json"
         }
       ]
     },
@@ -1356,6 +1435,53 @@
       ]
     },
     {
+      "id": "claim:f9e008a48b0874dbd33796fff4fe4a903dbdb04be123822f6607081fda9b8382",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-B1:finite-controls:v1",
+      "statement": "The frozen seed-2601 experiment passed 1626 prime-specific equality and uniform-bound checks at 542 rank-preserving random steps; 17 rank-loss stops and 11 rejected starts were recorded, and the 41 structured cases passed. In nonsingular square cases the ambient determinant overstated the transported increment on 124 prime-step comparisons.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "ranks": [
+          1,
+          2
+        ],
+        "primes": [
+          2,
+          3,
+          5
+        ],
+        "seed": 2601,
+        "chains_attempted": 200,
+        "max_depth": 5,
+        "max_dimension": 4
+      },
+      "assumptions": [
+        "Pinned exact integer algorithm, saturation computed separately using modular column relations."
+      ],
+      "limitations": [
+        "Finite controls are not proof of general identity.",
+        "Counts are not independent statistical observations.",
+        "No independent review yet."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "e79500896276574a508c7f5b1ad77d69a268b22b",
+          "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/b1.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "deeb7f300abd997352748cc5ba249ab63a7f8ae7",
+          "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/RUN.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "dcbb23c662aefe762420beee4b5feb0b81e04281",
+          "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
       "id": "intuition:IP-09",
       "kind": "UnresolvedReference",
       "status": "not silently merged"
@@ -1379,6 +1505,11 @@
       "id": "question:residual-memory-closure",
       "kind": "Question",
       "question_id": "residual-memory-closure"
+    },
+    {
+      "id": "question:rh26-lattice-transport",
+      "kind": "Question",
+      "question_id": "rh26-lattice-transport"
     },
     {
       "id": "question:rh26-local-height",
@@ -1658,6 +1789,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:1e3798a8bd05936272aaf97e8927d37c780fa2159ba722cf4e2e7216726ad9ad",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:30ac047943c7da6eaf285e4bd22f40e556b1614c9a7a45bf6c5a5dd0ac5d1e39"
+        ],
+        "artifact": [
+          "artifact:c0c16fb6175f01128e3e5493ab0e65cc74482ac5e1f26be9e6cb0c239bcecad5"
+        ],
+        "question": [
+          "question:rh26-lattice-transport"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c6e9adbd16459b21d5b19311eb130f3cdf413a62",
+        "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-24T09:28:06.072268Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:1f16d50af33c85b168b9236b185bf92f7a9f85c343b25b8e6035d88ab4f3e7b7",
       "predicate": "reported_in",
       "roles": {
@@ -1799,6 +1954,30 @@
       },
       "asserted_by": "W1",
       "recorded_at": "2026-11-17T05:10:44.977592Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:499eed56169c6bb79f1b05f7aa5956ca4816811b031fcc1e459dc62a141cf143",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:4d42d148270c9957142a23288698cb8932621dca076cc722481c24029c0b6050"
+        ],
+        "artifact": [
+          "artifact:c0c16fb6175f01128e3e5493ab0e65cc74482ac5e1f26be9e6cb0c239bcecad5"
+        ],
+        "question": [
+          "question:rh26-lattice-transport"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c6e9adbd16459b21d5b19311eb130f3cdf413a62",
+        "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-24T09:28:06.072268Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -2498,6 +2677,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:f713c3e356959d3241d253b08130a573042b830a8bc8977176f602bbd0d8daa4",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:f9e008a48b0874dbd33796fff4fe4a903dbdb04be123822f6607081fda9b8382"
+        ],
+        "artifact": [
+          "artifact:c0c16fb6175f01128e3e5493ab0e65cc74482ac5e1f26be9e6cb0c239bcecad5"
+        ],
+        "question": [
+          "question:rh26-lattice-transport"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c6e9adbd16459b21d5b19311eb130f3cdf413a62",
+        "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-24T09:28:06.072268Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:f857b1a0f9fe50e00da42d0464fc1e26b06b9f1808c9bc17c065445117d8d909",
       "predicate": "reported_in",
       "roles": {
@@ -2525,5 +2728,5 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "content_sha256": "bc635644a565313bc2af413f507089d1b6ca15e04b4a12d006a585412a2bae43"
+  "content_sha256": "202d4408b2683e6028219078e2b9d4fdfa8c7e507fde4851b9b3b82a6a131973"
 }

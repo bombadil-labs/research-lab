@@ -4,6 +4,7 @@ Shared account/repository write access is NOT adversarial worker isolation.
 """
 from __future__ import annotations
 import base64
+import hashlib
 from copy import deepcopy
 from dataclasses import replace
 import json
@@ -18,6 +19,7 @@ from urllib.parse import quote
 from datetime import datetime,timezone
 from machine import Principal,Facts,Rejected,bootstrap,apply,require,digest,canonical,SHA,ID
 from knowledge import validate_bundle,project
+from state_store import pack,unpack,archive_paths,PREFIX as STORAGE_PREFIX,MAX_OBJECT_BYTES
 
 REPO='bombadil-labs/ym-frontier-lab'
 COORD='research/project-coordination'
@@ -27,7 +29,9 @@ LANES={'research/commands-w1':'W1','research/commands-w2':'W2',
        'research/commands-w3':'W3','research/commands-health':'HEALTH'}
 
 class API:
-    def __init__(self,token): self.token=token
+    def __init__(self,token):
+        self.token=token
+        self._archive_cache={}
     def request(self,method,path,body=None):
         req=Request('https://api.github.com/repos/'+REPO+'/'+path,
                     data=None if body is None else json.dumps(body).encode(),method=method,
@@ -45,7 +49,7 @@ class API:
                 and SHA.fullmatch(r.get('sha','')) is not None,'Expected UTF8 file, not directory/symlink')
         size=r.get('size')
         limit=8_000_000 if path in {POOL,'lab/factory/knowledge/GRAPH.json',
-                                   'lab/factory/receipts/INDEX.json'} else 2_000_000
+                                   'lab/factory/receipts/INDEX.json'} or path.startswith(STORAGE_PREFIX) else 2_000_000
         require(type(size) is int and 0<=size<limit,'Oversized artifact or invalid size')
         source=r
         # GitHub Contents returns encoding=none and empty content for files >1 MiB.
@@ -59,16 +63,104 @@ class API:
         try:
             raw=base64.b64decode(''.join(source['content'].split()),validate=True)
             require(len(raw)==size,'Blob byte length mismatch')
-            import hashlib
             require(hashlib.sha1(('blob '+str(size)).encode()+bytes([0])+raw).hexdigest()==r['sha'],
                     'Git blob content hash mismatch')
             return raw.decode('utf-8'),r['sha']
         except (ValueError,UnicodeError) as exc:
             raise Rejected('Invalid UTF8/base64 blob') from exc
+    def head(self,branch):
+        result=self.request('GET','git/ref/heads/'+quote(branch,safe='/'))
+        head=(result or {}).get('object',{}).get('sha')
+        require(isinstance(head,str) and SHA.fullmatch(head),'Branch head unavailable')
+        return head
+    def raw_pool(self,ref=None):
+        pinned=ref or self.head(COORD)
+        text,sha=self.read(pinned,POOL)
+        return (None if text is None else json.loads(text)),sha,pinned
+    def hydrate(self,manifest,pinned):
+        # Cache by immutable content-addressed path for this invocation.
+        # unpack verifies every object digest and the complete logical state.
+        # New tree commits explicitly retain every referenced object.
+        cache=getattr(self,'_archive_cache',None)
+        if cache is None:
+            cache=self._archive_cache={}
+        def read_archive(path):
+            if path not in cache:
+                text,_=self.read(pinned,path)
+                require(text is not None,'Referenced archive is missing')
+                cache[path]=json.loads(text)
+            return cache[path]
+        return unpack(manifest,read_archive)
     def json(self,ref,path):
+        if path==POOL:
+            raw,sha,pinned=self.raw_pool(None if ref==COORD else ref)
+            return (None if raw is None else self.hydrate(raw,pinned)),sha
         text,sha=self.read(ref,path)
         return (None if text is None else json.loads(text)),sha
+    @staticmethod
+    def blob_sha(content):
+        raw=content.encode('utf-8')
+        return hashlib.sha1(('blob '+str(len(raw))).encode()+bytes([0])+raw).hexdigest()
+    def put_pool(self,data,sha,message):
+        # Expected-blob CAS against an exact current branch-head snapshot.
+        # Non-forced ref update of a child of that head protects against all
+        # intervening commits, including other writers of unrelated artifacts.
+        old,current_sha,head=self.raw_pool()
+        if current_sha!=sha:
+            raise HTTPError('POOL',409,'Stale POOL blob',None,None)
+        require(old is not None,'Canonical pool missing')
+        manifest,objects=pack(data)
+        require(unpack(manifest,lambda path:objects[path])==data,
+                'Lossless storage preflight failed')
+        body=canonical(manifest)+'\n'
+        require(len(body.encode())<MAX_OBJECT_BYTES,'Working snapshot exceeds bounded size')
+        prior_paths=archive_paths(old)
+        entries=[{'path':POOL,'mode':'100644','type':'blob','content':body}]
+        for path,obj in sorted(objects.items()):
+            content=canonical(obj)+'\n'
+            entry={'path':path,'mode':'100644','type':'blob'}
+            # Existing objects were content-addressed and emitted canonically.
+            # Reassert their blob refs in the new tree, not their full contents.
+            # Newly sealed or revised archive objects are immutable additions.
+            if path in prior_paths:
+                entry['sha']=self.blob_sha(content)
+            else:
+                entry['content']=content
+            entries.append(entry)
+        parent=self.request('GET','git/commits/'+head)
+        base_tree=(parent or {}).get('tree',{}).get('sha')
+        require(isinstance(base_tree,str) and SHA.fullmatch(base_tree),'Commit tree unavailable')
+        tree=self.request('POST','git/trees',{'base_tree':base_tree,'tree':entries})
+        tree_sha=(tree or {}).get('sha')
+        require(isinstance(tree_sha,str) and SHA.fullmatch(tree_sha),'Atomic tree creation failed')
+        commit=self.request('POST','git/commits',{'message':message,'tree':tree_sha,'parents':[head]})
+        commit_sha=(commit or {}).get('sha')
+        require(isinstance(commit_sha,str) and SHA.fullmatch(commit_sha),'Atomic commit creation failed')
+        # No force, no direct POOL contents write. New archives + manifest
+        # become reachable in a single Git ref transition.
+        moved=self.request('PATCH','git/refs/heads/'+quote(COORD,safe='/'),
+                           {'sha':commit_sha,'force':False})
+        if (moved or {}).get('object',{}).get('sha')!=commit_sha:
+            # Publication may be ambiguous: fail operationally, never emit
+            # a rejected scientific receipt for a possibly accepted commit.
+            raise RuntimeError('Atomic ref update not confirmed')
+        try:
+            persisted,persisted_sha,pinned=self.raw_pool(commit_sha)
+            if persisted!=manifest or persisted_sha!=self.blob_sha(body):
+                raise RuntimeError('Committed storage manifest differs from preflight')
+            # Use the exact new commit; don't mistake our in-memory objects
+            # for readback. Drop the cache for newly written archive files.
+            cache=getattr(self,'_archive_cache',{})
+            for path in objects:
+                if path not in prior_paths:cache.pop(path,None)
+            if self.hydrate(persisted,pinned)!=data:
+                raise RuntimeError('Committed logical state differs from preflight')
+        except Exception as exc:
+            raise RuntimeError('Atomic commit published; readback uncertain; recover from embedded receipt') from exc
+        return {'commit':{'sha':commit_sha},'content':{'sha':persisted_sha}}
     def put(self,branch,path,data,sha=None,message='lab: admitted state transition'):
+        if branch==COORD and path==POOL and '_engine' in data:
+            return self.put_pool(data,sha,message)
         body={'branch':branch,'message':message,'content':base64.b64encode(((canonical(data) if branch==COORD and path==POOL else json.dumps(data,indent=2))+'\n').encode()).decode()}
         if sha:body['sha']=sha
         result=self.request('PUT','contents/'+quote(path,safe='/'),body)
@@ -467,6 +559,16 @@ def main():
             live=bootstrap(live,{'branch':COORD,'blob':lsha,'imported_at':now()})
             api.put(COORD,POOL,live,lsha,'lab: guarded migration of drained pool; no research replay')
     if config.get('enabled'):
+        # User-authorized storage-only migration. No new command, lease,
+        # revision, scientific status, or approval transition. Preflight and
+        # exact commit readback are performed by the same atomic writer.
+        raw,raw_sha,pinned=api.raw_pool()
+        control,_=api.json('main','lab/factory/CONTROL.json')
+        if (control.get('enabled') and raw and '_engine' in raw and '_storage' not in raw
+                and raw['_engine']['mode'] in {'running','awaiting_approval'}):
+            api.put(COORD,POOL,raw,raw_sha,
+                    'lab: migrate revision '+str(raw['revision'])+' to lossless segmented storage')
+            print('Storage migration verified at logical revision',raw['revision'])
         from frontdesk import run as apply_frontdesk_authorizations
         admin_receipts=apply_frontdesk_authorizations(api)
         if admin_receipts:print('Front-desk receipts:',json.dumps(admin_receipts))

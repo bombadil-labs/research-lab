@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 111,
-  "updated_at": "2026-11-24T08:26:51.826143Z",
-  "last_writer": "gateway:W2",
+  "revision": 112,
+  "updated_at": "2026-11-24T08:45:50.012805Z",
+  "last_writer": "gateway:W3",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -17,7 +17,7 @@
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
-      "current_task": null
+      "current_task": "plan:rh26-analytic-observers:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1"
     },
     "HEALTH": {
       "automation_id": "Automation_6671aff3269081919b1815c32a757238",
@@ -2814,16 +2814,24 @@
       "id": "plan:rh26-analytic-observers:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1",
       "kind": "plan",
       "question_id": "rh26-analytic-observers",
-      "status": "ready",
+      "status": "running",
       "priority": 30,
       "depends_on": [],
       "dedupe_key": "portfolio:RH26-arithmetic-of-the-remainder:rh26-analytic-observers",
       "resource_keys": [
         "publication"
       ],
-      "owner": null,
-      "attempt": 0,
-      "generation": 0,
+      "owner": {
+        "worker_id": "W3",
+        "run_id": "W3-RH26-C-plan-20261124T0845Z-j7n4",
+        "token": "3f72099d674ab48ef5fc40a6e0765ae8b1056b7d",
+        "generation": 1,
+        "claimed_at": "2026-11-24T08:45:50.012805Z",
+        "heartbeat_at": "2026-11-24T08:45:50.012805Z",
+        "lease_expires_at": "2026-11-24T10:15:50.012805Z"
+      },
+      "attempt": 1,
+      "generation": 1,
       "authored_by": [],
       "task": "Why does the particular one-sided smoothed arithmetic observer retain the decisive spectral information, and how do endpoint/step losses generate square-root balance? Use actual source and construct sharp exact toy explanations. Read RH26 packet \u00a75 C1\u2013C4.",
       "success": "Freeze C1 exact arithmetic shift/derivative and Riesz Green operator dictionary; C2 synthetic finite-frequency positive-window adversaries and correct source comparison; C3 four-error source ledger and independently derived toy cost only if meaningful, as separate bounded packets. C4 early finite Fourier positivity is exploratory, not a claimed proof dependency. Exact identities, finite control, independent review.",
@@ -10736,6 +10744,53 @@
         "payload_hash": "41afc5ff82fa10755da6522ccf475ad0a920d1490371bdc2def23981542aa5f4",
         "previous_hash": "57dbe4a8e8ce36ee9fb25152468affb83414d507f292f2492ad530f97b1bff79",
         "hash": "008e950cd431f31e9acb6f4735b1a8bdc38a017f3a05f957eb323b5e36d7cb3e"
+      },
+      {
+        "id": "W3-claim-RH26-C-plan-r111-20261124T0845Z-j7n4",
+        "type": "claim",
+        "actor": "W3",
+        "role": "worker",
+        "authority_ref": "ba7aa06e202d4e83b8f3634ec24cf3a31a465ea4:lab/factory/commands/2026-11-24/W3-claim-RH26-C-plan-r111-20261124T0845Z-j7n4.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W3-claim-RH26-C-plan-r111-20261124T0845Z-j7n4",
+          "type": "claim",
+          "expected_revision": 111,
+          "task_id": "plan:rh26-analytic-observers:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1",
+          "run_id": "W3-RH26-C-plan-20261124T0845Z-j7n4",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T08:45:50.012805Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "3f72099d674ab48ef5fc40a6e0765ae8b1056b7d",
+          "command_ref": {
+            "branch": "research/commands-w3",
+            "commit": "ba7aa06e202d4e83b8f3634ec24cf3a31a465ea4",
+            "path": "lab/factory/commands/2026-11-24/W3-claim-RH26-C-plan-r111-20261124T0845Z-j7n4.json",
+            "blob_sha": "b4b870056c5c8c7589e9af5dbb871dda6defbece",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w3",
+          "commit": "ba7aa06e202d4e83b8f3634ec24cf3a31a465ea4",
+          "path": "lab/factory/commands/2026-11-24/W3-claim-RH26-C-plan-r111-20261124T0845Z-j7n4.json",
+          "blob_sha": "b4b870056c5c8c7589e9af5dbb871dda6defbece",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 112,
+        "recorded_at": "2026-11-24T08:45:50.012805Z",
+        "payload_hash": "992dd85b097d8b427fea43dc81568aab60f13bd3d0126a3091332f6da6295de2",
+        "previous_hash": "008e950cd431f31e9acb6f4735b1a8bdc38a017f3a05f957eb323b5e36d7cb3e",
+        "hash": "eeb620be2bc1e8707e6e20b26a8be8ecbd612486734355873aa2903c43667eb9"
       }
     ],
     "receipts": {
@@ -12932,6 +12987,28 @@
           "attempt_id": "W2-claim-RH26-B1-20261124T0725Z-v1",
           "stage": 1,
           "progress_at": "2026-11-24T08:26:51.826143Z"
+        }
+      },
+      "W3-claim-RH26-C-plan-r111-20261124T0845Z-j7n4": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W3-claim-RH26-C-plan-r111-20261124T0845Z-j7n4",
+        "fingerprint": "c5c4dff62c91a04bb41cc3f3435367d5aebdc339c772e4c17726dbf4b21d9fd6",
+        "status": "accepted",
+        "type": "claim",
+        "worker_id": "W3",
+        "revision": 112,
+        "recorded_at": "2026-11-24T08:45:50.012805Z",
+        "response": {
+          "task_id": "plan:rh26-analytic-observers:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1",
+          "owner": {
+            "worker_id": "W3",
+            "run_id": "W3-RH26-C-plan-20261124T0845Z-j7n4",
+            "token": "3f72099d674ab48ef5fc40a6e0765ae8b1056b7d",
+            "generation": 1,
+            "claimed_at": "2026-11-24T08:45:50.012805Z",
+            "heartbeat_at": "2026-11-24T08:45:50.012805Z",
+            "lease_expires_at": "2026-11-24T10:15:50.012805Z"
+          }
         }
       }
     },

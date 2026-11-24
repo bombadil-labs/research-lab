@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 155,
-  "updated_at": "2026-11-24T19:26:54.918117Z",
+  "revision": 156,
+  "updated_at": "2026-11-24T19:28:23.799618Z",
   "last_writer": "gateway:W2",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
@@ -13,7 +13,7 @@
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
-      "current_task": "RH26-A3"
+      "current_task": null
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
@@ -175,7 +175,7 @@
       "status": "review_pending",
       "domain": "finite arithmetic, p-adic filtrations, dynamical operators; source-anchored CM examples",
       "round": 1,
-      "research_units_consumed": 2,
+      "research_units_consumed": 3,
       "program_id": "RH26-arithmetic-of-the-remainder",
       "program_packet_ref": {
         "branch": "main",
@@ -3161,19 +3161,13 @@
         "commit": "2bbc5269a27b151c71396991c887bfd316dd1522",
         "path": "lab/factory/decisions/plan:rh26-local-height:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1/W2-RH26-A-plan-20261124-v1/PACKET-RH26-A3.md"
       },
-      "status": "running",
+      "status": "completed",
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W2",
-        "run_id": "W2-RH26-A3-20261124T1825Z-v1",
-        "token": "0fcd33fa483e6480c5c6e626d335ba56459bc153",
-        "generation": 1,
-        "claimed_at": "2026-11-24T18:26:10.351772Z",
-        "heartbeat_at": "2026-11-24T18:26:10.351772Z",
-        "lease_expires_at": "2026-11-24T19:56:10.351772Z"
-      },
-      "authored_by": [],
+      "owner": null,
+      "authored_by": [
+        "W2"
+      ],
       "approval_required": false,
       "created_at": "2026-11-24T05:22:17.595426Z",
       "depends_on": [
@@ -3193,7 +3187,7 @@
           "run_id": "W2-RH26-A3-20261124T1825Z-v1",
           "token": "0fcd33fa483e6480c5c6e626d335ba56459bc153",
           "generation": 1,
-          "state": "running",
+          "state": "completed",
           "started_at": "2026-11-24T18:26:10.351772Z",
           "progress_at": "2026-11-24T19:26:54.918117Z",
           "heartbeat_at": "2026-11-24T19:26:54.918117Z",
@@ -3226,9 +3220,47 @@
           ],
           "adopted_checkpoints": [],
           "speculative": false,
-          "replaced_attempt_ids": []
+          "replaced_attempt_ids": [],
+          "completed_at": "2026-11-24T19:28:23.799618Z",
+          "result": {
+            "branch": "research/factory-work",
+            "commit": "aa06d2d65c0957958e3419a1d5621706ba72b18c",
+            "report_path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/REPORT.md",
+            "result_path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/RESULT.json",
+            "bundle_path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/BUNDLE.json",
+            "task_id": "RH26-A3",
+            "attempt_id": "W2-claim-RH26-A3-r151-20261124T1825Z-v1",
+            "host_verified": true
+          }
         }
-      ]
+      ],
+      "winning_attempt_id": "W2-claim-RH26-A3-r151-20261124T1825Z-v1",
+      "attempt_history": [
+        {
+          "worker_id": "W2",
+          "run_id": "W2-RH26-A3-20261124T1825Z-v1",
+          "token": "0fcd33fa483e6480c5c6e626d335ba56459bc153",
+          "generation": 1,
+          "claimed_at": "2026-11-24T18:26:10.351772Z",
+          "heartbeat_at": "2026-11-24T19:26:54.918117Z",
+          "lease_expires_at": "2026-11-24T19:28:23.799618Z"
+        }
+      ],
+      "result": {
+        "branch": "research/factory-work",
+        "commit": "aa06d2d65c0957958e3419a1d5621706ba72b18c",
+        "report_path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/REPORT.md",
+        "result_path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/RESULT.json",
+        "bundle_path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/BUNDLE.json",
+        "evidence_class": "written-argument and exact-finite-test",
+        "scientific_verdict": "lift dependence verified; conditional first-coefficient quotient obstruction, unrestricted polynomial extension falsified",
+        "no_continuation": true,
+        "review_status": "pending",
+        "contributors": [
+          "W2"
+        ]
+      },
+      "completed_at": "2026-11-24T19:28:23.799618Z"
     },
     {
       "id": "LIFT26-U1-R-58eec6ea-S",
@@ -4472,6 +4504,29 @@
       },
       "authored_by": [],
       "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop."
+    },
+    {
+      "id": "RH26-A3-R-aa06d2d6",
+      "kind": "review",
+      "question_id": "rh26-local-height",
+      "status": "ready",
+      "priority": 20,
+      "depends_on": [
+        "RH26-A3"
+      ],
+      "dedupe_key": "review:aa06d2d65c0957958e3419a1d5621706ba72b18c",
+      "target_task": "RH26-A3",
+      "target_commit": "aa06d2d65c0957958e3419a1d5621706ba72b18c",
+      "target_authors": [
+        "W2"
+      ],
+      "resource_keys": [
+        "review:RH26-A3"
+      ],
+      "attempt": 0,
+      "generation": 0,
+      "owner": null,
+      "authored_by": []
     }
   ],
   "processed_intake_ids": [
@@ -15237,6 +15292,79 @@
         "payload_hash": "b499e1bf78be8386fb72aa0705c597057b26fc90a51faab43edaa9675c17b1fc",
         "previous_hash": "13919c2e23811872182c4a51c7f2e30d357b73420d09b111333197a88ee8457a",
         "hash": "2a37ab007dde2fa3165b9687c7fc00eedd25e560e4cb0a3ebee02d5aee5313f0"
+      },
+      {
+        "id": "W2-complete-RH26-A3-20261124T1925Z-aa06d2d6",
+        "type": "complete",
+        "actor": "W2",
+        "role": "worker",
+        "authority_ref": "91fb869e0bda635e3d171955a6b8c5414072cc46:lab/factory/commands/2026-11-24/W2-complete-RH26-A3-20261124T1925Z-aa06d2d6.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W2-complete-RH26-A3-20261124T1925Z-aa06d2d6",
+          "type": "complete",
+          "expected_revision": 155,
+          "task_id": "RH26-A3",
+          "attempt_id": "W2-claim-RH26-A3-r151-20261124T1825Z-v1",
+          "lease_token": "0fcd33fa483e6480c5c6e626d335ba56459bc153",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/factory-work",
+              "commit": "aa06d2d65c0957958e3419a1d5621706ba72b18c",
+              "report_path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/REPORT.md",
+              "result_path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/RESULT.json",
+              "bundle_path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/BUNDLE.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T19:28:23.799618Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/factory-work",
+              "commit": "aa06d2d65c0957958e3419a1d5621706ba72b18c",
+              "report_path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/REPORT.md",
+              "result_path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/RESULT.json",
+              "bundle_path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/BUNDLE.json"
+            },
+            "attempt_id": "W2-claim-RH26-A3-r151-20261124T1825Z-v1",
+            "task_id": "RH26-A3",
+            "evidence_class": "written-argument and exact-finite-test",
+            "scientific_verdict": "lift dependence verified; conditional first-coefficient quotient obstruction, unrestricted polynomial extension falsified",
+            "narrative_verdict": "faithful with explicit lift group restriction",
+            "target_commit": null,
+            "no_continuation": true,
+            "bundle_validated": true
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "f75ce139c69d97204687ab744657e5a42243480f",
+          "command_ref": {
+            "branch": "research/commands-w2",
+            "commit": "91fb869e0bda635e3d171955a6b8c5414072cc46",
+            "path": "lab/factory/commands/2026-11-24/W2-complete-RH26-A3-20261124T1925Z-aa06d2d6.json",
+            "blob_sha": "acb5e3dfac972fc563260d8c6fad3e2446ab02c8",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w2",
+          "commit": "91fb869e0bda635e3d171955a6b8c5414072cc46",
+          "path": "lab/factory/commands/2026-11-24/W2-complete-RH26-A3-20261124T1925Z-aa06d2d6.json",
+          "blob_sha": "acb5e3dfac972fc563260d8c6fad3e2446ab02c8",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 156,
+        "recorded_at": "2026-11-24T19:28:23.799618Z",
+        "payload_hash": "cb07e88c804b2d6b35a63f674e47f8623768ec22e6c76dc9e21d0bdc677c4b27",
+        "previous_hash": "2a37ab007dde2fa3165b9687c7fc00eedd25e560e4cb0a3ebee02d5aee5313f0",
+        "hash": "c2eb9db52e7fe49e58edd937e38af4738f1dfccdcec25b0a63d1caf1c3efa630"
       }
     ],
     "receipts": {
@@ -18415,6 +18543,34 @@
           "stage": 1,
           "progress_at": "2026-11-24T19:26:54.918117Z"
         }
+      },
+      "W2-complete-RH26-A3-20261124T1925Z-aa06d2d6": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W2-complete-RH26-A3-20261124T1925Z-aa06d2d6",
+        "fingerprint": "5babd1c25d1ef89efc50ab5fef58355baac4184032a05141f6893f62d7a090f3",
+        "status": "accepted",
+        "type": "complete",
+        "worker_id": "W2",
+        "revision": 156,
+        "recorded_at": "2026-11-24T19:28:23.799618Z",
+        "response": {
+          "status": "completed",
+          "artifact": {
+            "branch": "research/factory-work",
+            "commit": "aa06d2d65c0957958e3419a1d5621706ba72b18c",
+            "report_path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/REPORT.md",
+            "result_path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/RESULT.json",
+            "bundle_path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/BUNDLE.json",
+            "evidence_class": "written-argument and exact-finite-test",
+            "scientific_verdict": "lift dependence verified; conditional first-coefficient quotient obstruction, unrestricted polynomial extension falsified",
+            "no_continuation": true,
+            "review_status": "pending",
+            "contributors": [
+              "W2"
+            ]
+          },
+          "recovered": false
+        }
       }
     },
     "outbox": [
@@ -19942,6 +20098,25 @@
           "authority": "trusted-gateway"
         },
         "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r150-e54d45064a58d54e"
+      },
+      {
+        "id": "W2-complete-RH26-A3-20261124T1925Z-aa06d2d6:0",
+        "kind": "ProjectFindingBundle",
+        "payload": {
+          "artifact": {
+            "branch": "research/factory-work",
+            "commit": "aa06d2d65c0957958e3419a1d5621706ba72b18c",
+            "report_path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/REPORT.md",
+            "result_path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/RESULT.json",
+            "bundle_path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/BUNDLE.json"
+          },
+          "task_id": "RH26-A3",
+          "worker_id": "W2",
+          "contributors": [
+            "W2"
+          ]
+        },
+        "status": "pending"
       }
     ],
     "health": "unknown",

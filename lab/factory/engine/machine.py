@@ -253,6 +253,11 @@ def apply(old,c,p,f):
         t.update(status='completed',owner=None,result=result,completed_at=f.now)
         t['authored_by']=sorted(set(t.get('authored_by',[]))|
                               ({p.worker} if credit_current_worker else set()))
+        if t['kind']=='reconcile':
+            s['last_daily_scan']=f.now
+            due=s.get('weekly_review_due_at')
+            if due and dt(due)<=now:
+                s['weekly_review_due_at']=iso(dt(due)+timedelta(days=7))
         if p.worker in s['workers']: s['workers'][p.worker]['current_task']=None
     def add(t):
         require(ID.fullmatch(t.get('id','')) is not None and t.get('kind') in KINDS,'Invalid new task')
@@ -260,7 +265,56 @@ def apply(old,c,p,f):
                 'Duplicate task/dedupe key')
         s['tasks'].append(t)
 
-    if typ=='inspect':
+    if typ=='open_reconcile':
+        # Health can create one genuine, due reconciliation obligation, including
+        # during an intentional approval hold. It cannot claim research or clear it.
+        require(p.role=='health' and m['mode'] in {'running','awaiting_approval'},
+                'Only HEALTH may open a due reconciliation')
+        due=s.get('weekly_review_due_at')
+        require(isinstance(due,str) and dt(due)<=now,'Weekly review not due')
+        require(not any(t['kind']=='reconcile' and t['status'] in ACTIVE for t in s['tasks']),
+                'Reconciliation already pending')
+        tid='reconcile:weekly:'+''.join(ch for ch in due if ch.isdigit())
+        require(not any(t['id']==tid for t in s['tasks']),'Due review already admitted')
+        add({'id':tid,'kind':'reconcile','question_id':None,'status':'ready',
+             'priority':10,'depends_on':[],'dedupe_key':tid,
+             'resource_keys':['publication'],'owner':None,'attempt':0,
+             'generation':0,'authored_by':[],
+             'task':'Reconcile the weekly portfolio and pending operational effects against immutable canonical evidence; do not alter science, approve proposals, or restart workers.',
+             'success':'Append-only operational REPORT/RESULT with exact evidence, confirmed receipts and unresolved effects.',
+             'stop':'Missing proof of external effect: record as pending, never invent delivery.',
+             'due_at':due})
+        response={'task_id':tid,'due_at':due}
+    elif typ=='authorize_intake':
+        human()
+        require(m['mode']=='awaiting_approval','Explicit new intake requires an approval hold')
+        require(isinstance(data.get('question_id'),str) and ID.fullmatch(data['question_id']),
+                'Valid question ID required')
+        qid=data['question_id']
+        require(not any(q['id']==qid for q in s['questions']),'Duplicate question')
+        for k in ('question','first_test','stop','domain'):
+            require(isinstance(data.get(k),str) and data[k].strip(),'Explicit bounded '+k+' required')
+        require(f.user_decision.get('question_id')==qid,'User decision must bind question')
+        require(sum(q.get('status') not in {'fallow','hold','retired','stopped','cancelled','paused'} for q in s['questions'])
+                <f.control['budgets']['max_active_questions'],'Active question capacity')
+        s['questions'].append({'id':qid,'status':'ready','domain':data['domain'],
+                               'round':1,'research_units_consumed':0})
+        add({'id':'plan:'+qid+':'+c['id'],'kind':'plan','question_id':qid,
+             'status':'ready','priority':30,'depends_on':[],
+             'dedupe_key':'explicit-intake:'+c['id'],'resource_keys':['publication'],
+             'owner':None,'attempt':0,'generation':0,'authored_by':[],
+             'task':data['question'],'success':data['first_test'],'stop':data['stop'],
+             'origin':'user-explicit-intake','user_decision_ref':f.user_decision['decision_ref']})
+        m['authorizations'].append({'decision_ref':f.user_decision['decision_ref'],
+                                    'question_ids':[qid],'kind':'explicit-intake'})
+        m['mode']='running';s['status']='ready'
+        gate=s.get('approval_gate') or {}
+        gate['status']='superseded-by-explicit-intake'
+        # The old options stay unapproved. An explicit new question is not
+        # approval of any proposal from the previous exhaustion epoch.
+        emit('ResumeGateSuspendedWorkers',worker_ids=gate.get('suspended_worker_ids',[]))
+        response={'question_id':qid,'task_id':'plan:'+qid+':'+c['id']}
+    elif typ=='inspect':
         response={'mode':m['mode'],'revision_before':s['revision'],'task_count':len(s['tasks'])}
     elif typ=='migrate_v4':
         human()
@@ -629,6 +683,12 @@ def apply(old,c,p,f):
         require(isinstance(data.get('receipt_ref'),str) and data['receipt_ref'],'External tool receipt locator required')
         observation={'worker':p.worker,'status':data['status'],'receipt_ref':data['receipt_ref'],'at':f.now,'trust':'reported by chat adapter; not verified by GitHub host'}
         effect.setdefault('observations',[]).append(observation)
+        # An adapter observation is not a host-verified delivery receipt.
+        # Do not silently erase the pending intent or set resolution_ref.
+        if data['status']=='reported-success':
+            effect['status']='reported'
+        elif data['status']=='failed':
+            effect['status']='failed'
         if effect['kind']=='SuspendRegisteredWorkers' and data['status']=='reported-success':
             workers=data.get('worker_ids',[])
             require(set(workers)<=set(effect['payload']['worker_ids']),'Cannot alter unrelated schedules')

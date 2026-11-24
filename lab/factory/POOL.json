@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 116,
-  "updated_at": "2026-11-24T09:47:43.668808Z",
-  "last_writer": "gateway:W3",
+  "revision": 117,
+  "updated_at": "2026-11-24T10:06:34.694528Z",
+  "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -3395,9 +3395,39 @@
           "generation": 1,
           "state": "running",
           "started_at": "2026-11-24T09:05:50.163209Z",
-          "progress_at": "2026-11-24T09:05:50.163209Z",
-          "heartbeat_at": "2026-11-24T09:05:50.163209Z",
-          "checkpoints": [],
+          "progress_at": "2026-11-24T10:06:34.694528Z",
+          "heartbeat_at": "2026-11-24T10:06:34.694528Z",
+          "checkpoints": [
+            {
+              "ref": {
+                "branch": "research/new-project-review",
+                "commit": "b40ec9f1fcf6efc46539eeef88f557e3c88241f0",
+                "path": "lab/factory/reviews/RH26-A1-R-c5a2a3f1/W1-RH26-A1R-20261124T0905Z-h3m7/checkpoints/1.json"
+              },
+              "branch": "research/new-project-review",
+              "path": "lab/factory/reviews/RH26-A1-R-c5a2a3f1/W1-RH26-A1R-20261124T0905Z-h3m7/checkpoints/1.json",
+              "commit": "b40ec9f1fcf6efc46539eeef88f557e3c88241f0",
+              "task_id": "RH26-A1-R-c5a2a3f1",
+              "attempt_id": "W1-claim-RH26-A1R-20261124T0905Z-h3m7",
+              "stage": 1,
+              "progress_summary": "Independent exact BigInt second-derivation method reproduces all 297 valuation rows' required bounds, both generator congruences at nine primes, all inert summary counts and both separating witnesses. Reopened S1 Le18 and Le20a and confirmed normalization and scope.",
+              "remaining_work": "Write final review, flag that the source already contains the separation and exact onset formula, and submit complete.",
+              "contributors": [
+                "W1"
+              ],
+              "evidence": [
+                {
+                  "commit": "f8c0832c616cfe8cb5dc323442f38e134f453818",
+                  "path": "lab/factory/reviews/RH26-A1-R-c5a2a3f1/W1-RH26-A1R-20261124T0905Z-h3m7/independent.mjs"
+                },
+                {
+                  "commit": "f13db8280e10aa17799780d51bc22fdc18b81102",
+                  "path": "lab/factory/reviews/RH26-A1-R-c5a2a3f1/W1-RH26-A1R-20261124T0905Z-h3m7/INDEPENDENT.json"
+                }
+              ],
+              "host_verified": true
+            }
+          ],
           "adopted_checkpoints": [],
           "speculative": false,
           "replaced_attempt_ids": []
@@ -11417,6 +11447,88 @@
         "payload_hash": "f722c7c44818d45dfa5c3f6f0620695b7bd279c0cc04be5b8d4e51e8c6e3ea5c",
         "previous_hash": "fde15dc6d6f7d7b9018c10445d69756422785e4cea4ce581423239023c992770",
         "hash": "6111fa0c0574d63655a50217c418bef4056df6c6dbf1cf60e20102a1ad770654"
+      },
+      {
+        "id": "W1-checkpoint-RH26-A1R-20261124T1005Z-h3m7-1",
+        "type": "checkpoint",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "4ff1a9204a58b7bc1f334d31a95e9980427db7af:lab/factory/commands/2026-11-24/W1-checkpoint-RH26-A1R-20261124T1005Z-h3m7-1.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-checkpoint-RH26-A1R-20261124T1005Z-h3m7-1",
+          "type": "checkpoint",
+          "expected_revision": 116,
+          "task_id": "RH26-A1-R-c5a2a3f1",
+          "attempt_id": "W1-claim-RH26-A1R-20261124T0905Z-h3m7",
+          "lease_token": "205ceb7b2f990c6da9a89bac2cd1a07c7eab10f9",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/new-project-review",
+              "commit": "b40ec9f1fcf6efc46539eeef88f557e3c88241f0",
+              "path": "lab/factory/reviews/RH26-A1-R-c5a2a3f1/W1-RH26-A1R-20261124T0905Z-h3m7/checkpoints/1.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T10:06:34.694528Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "49a619cf3b769a4cadcc313641534ecdf2896479",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "4ff1a9204a58b7bc1f334d31a95e9980427db7af",
+            "path": "lab/factory/commands/2026-11-24/W1-checkpoint-RH26-A1R-20261124T1005Z-h3m7-1.json",
+            "blob_sha": "db0b91f146d97d6f9c298046f5c90cccc58ab4f2",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": {
+            "ref": {
+              "branch": "research/new-project-review",
+              "commit": "b40ec9f1fcf6efc46539eeef88f557e3c88241f0",
+              "path": "lab/factory/reviews/RH26-A1-R-c5a2a3f1/W1-RH26-A1R-20261124T0905Z-h3m7/checkpoints/1.json"
+            },
+            "branch": "research/new-project-review",
+            "path": "lab/factory/reviews/RH26-A1-R-c5a2a3f1/W1-RH26-A1R-20261124T0905Z-h3m7/checkpoints/1.json",
+            "commit": "b40ec9f1fcf6efc46539eeef88f557e3c88241f0",
+            "task_id": "RH26-A1-R-c5a2a3f1",
+            "attempt_id": "W1-claim-RH26-A1R-20261124T0905Z-h3m7",
+            "stage": 1,
+            "progress_summary": "Independent exact BigInt second-derivation method reproduces all 297 valuation rows' required bounds, both generator congruences at nine primes, all inert summary counts and both separating witnesses. Reopened S1 Le18 and Le20a and confirmed normalization and scope.",
+            "remaining_work": "Write final review, flag that the source already contains the separation and exact onset formula, and submit complete.",
+            "contributors": [
+              "W1"
+            ],
+            "evidence": [
+              {
+                "commit": "f8c0832c616cfe8cb5dc323442f38e134f453818",
+                "path": "lab/factory/reviews/RH26-A1-R-c5a2a3f1/W1-RH26-A1R-20261124T0905Z-h3m7/independent.mjs"
+              },
+              {
+                "commit": "f13db8280e10aa17799780d51bc22fdc18b81102",
+                "path": "lab/factory/reviews/RH26-A1-R-c5a2a3f1/W1-RH26-A1R-20261124T0905Z-h3m7/INDEPENDENT.json"
+              }
+            ]
+          }
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "4ff1a9204a58b7bc1f334d31a95e9980427db7af",
+          "path": "lab/factory/commands/2026-11-24/W1-checkpoint-RH26-A1R-20261124T1005Z-h3m7-1.json",
+          "blob_sha": "db0b91f146d97d6f9c298046f5c90cccc58ab4f2",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 117,
+        "recorded_at": "2026-11-24T10:06:34.694528Z",
+        "payload_hash": "a3d652a972c917c5a31135921bff6a0cf466eab5640686afcf3c3e37525cb4ea",
+        "previous_hash": "6111fa0c0574d63655a50217c418bef4056df6c6dbf1cf60e20102a1ad770654",
+        "hash": "da67f5502805cf5e25ede4fe23fcec8dd4191398b9eb66148661f9a3ef9b7652"
       }
     ],
     "receipts": {
@@ -13736,6 +13848,21 @@
             "RH26-C2",
             "RH26-C3"
           ]
+        }
+      },
+      "W1-checkpoint-RH26-A1R-20261124T1005Z-h3m7-1": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-checkpoint-RH26-A1R-20261124T1005Z-h3m7-1",
+        "fingerprint": "7a477e70deddce62b00d26856f0f02f87503f00f225860c41f923faec58db583",
+        "status": "accepted",
+        "type": "checkpoint",
+        "worker_id": "W1",
+        "revision": 117,
+        "recorded_at": "2026-11-24T10:06:34.694528Z",
+        "response": {
+          "attempt_id": "W1-claim-RH26-A1R-20261124T0905Z-h3m7",
+          "stage": 1,
+          "progress_at": "2026-11-24T10:06:34.694528Z"
         }
       }
     },

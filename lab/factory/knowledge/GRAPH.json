@@ -102,6 +102,15 @@
       }
     },
     {
+      "id": "artifact:81fa4cd4ab19e83e14a180a22aa35256f0fe853aa950ce9d97b9c9c21ff3b979",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c5a2a3f169771163014ec943dec950dccee4c97c",
+        "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:8efc58bb4ef4b5d39857a12b17966dd787a029991c5adebecd94764f68fdadc2",
       "kind": "ArtifactRevision",
       "ref": {
@@ -447,6 +456,97 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "a87f1a8a2678923695ddb8ed0d9576935e1f6686",
           "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/eca54_output.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:3b714f73478452aed85553eefc6065113737a98fd6fd24c960ddab7c62a8f70a",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-A1:height-floor-witness:v1",
+      "statement": "At p=3,n=17 and p=7,n=69, the exact lemniscate derivative valuations are 6 and 10, respectively, one above the first-order guaranteed floors and equal to the stronger height-two floors.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "orders": "n\u2264129, n\u22611 mod 4",
+        "inert_prime_count": 6,
+        "nonzero_order_count": 33
+      },
+      "assumptions": [
+        "A_n is nth derivative, not Taylor coefficient."
+      ],
+      "limitations": [
+        "Known bounds reproduced; no new theorem or general equality.",
+        "Does not establish proof-equivalence, automorphic multiplicity or the RH inequality."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7f72b26e9cadac2565169ecde81b967b67c99264",
+          "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/rh26a1.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7f72b26e9cadac2565169ecde81b967b67c99264",
+          "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/RUN.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "550167c0496ae694bdd95ccf2a642db6ea2ed694",
+          "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "6e541de4cb2381f8f130cf3543861766c872fc72",
+          "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/SOURCE_MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:4004dc8dd9cacc3aeb5f3a052b36e96ad1e0777b5d8de00c94cb94497f1ba9d0",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-A1:generator-controls:v1",
+      "statement": "For the nine frozen odd primes the reduced p-th lemniscate derivation agrees on both generators with A_p times the original derivation; the six inert primes give zero, the three split controls give nonzero scalars.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "ring": "Z[x,y]/(y\u00b2-1+x\u2074) reduced modulo p",
+        "primes": [
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          31
+        ]
+      },
+      "assumptions": [
+        "Frozen polynomial derivation and base-point evaluation."
+      ],
+      "limitations": [
+        "Finite reproduction of known Proposition Le20a, not proof of its general statement.",
+        "No inference about arbitrary theta lifts."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7f72b26e9cadac2565169ecde81b967b67c99264",
+          "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/rh26a1.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7f72b26e9cadac2565169ecde81b967b67c99264",
+          "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/RUN.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "550167c0496ae694bdd95ccf2a642db6ea2ed694",
+          "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "6e541de4cb2381f8f130cf3543861766c872fc72",
+          "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/SOURCE_MANIFEST.json"
         }
       ]
     },
@@ -1020,6 +1120,29 @@
       ]
     },
     {
+      "id": "claim:b98ca0e1a8920f7f2609ceca0dab9b04cdb57b3ef61f52b296797ff5e8730188",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-A1:first-order-budget:v1",
+      "statement": "For a Z-linear endomorphism \u03b4 preserving L, \u03b4^p(L)\u2282pL implies \u03b4^n(L)\u2282p^floor(n/p)L by iterated inclusion.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "model": "integral \u03b4-stable module"
+      },
+      "assumptions": [
+        "The inclusion \u03b4^p(L)\u2282pL holds."
+      ],
+      "limitations": [
+        "Provides only a lower bound; does not by itself give the stronger formal-group height-two bound."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "550167c0496ae694bdd95ccf2a642db6ea2ed694",
+          "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/REPORT.md"
+        }
+      ]
+    },
+    {
       "id": "claim:dd3136e5e8a9768f0ae9986e03003936c09947c484f1e652239aa55940de7f83",
       "kind": "ClaimRevision",
       "logical_id": "IG26-A-U1:constant-row-limitation:v1",
@@ -1256,6 +1379,11 @@
       "id": "question:residual-memory-closure",
       "kind": "Question",
       "question_id": "residual-memory-closure"
+    },
+    {
+      "id": "question:rh26-local-height",
+      "kind": "Question",
+      "question_id": "rh26-local-height"
     },
     {
       "id": "question:selected-law-gap-cutset",
@@ -1503,6 +1631,30 @@
       },
       "asserted_by": "W2",
       "recorded_at": "2026-11-19T11:35:38.885293Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:171d6becad01be219c79e65029b64f769105cafc364fc6612de1efe940c17637",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:4004dc8dd9cacc3aeb5f3a052b36e96ad1e0777b5d8de00c94cb94497f1ba9d0"
+        ],
+        "artifact": [
+          "artifact:81fa4cd4ab19e83e14a180a22aa35256f0fe853aa950ce9d97b9c9c21ff3b979"
+        ],
+        "question": [
+          "question:rh26-local-height"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c5a2a3f169771163014ec943dec950dccee4c97c",
+        "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-24T07:47:04.252089Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -1955,6 +2107,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:98cb856cc575ebdea2174868854f93dd032adaafa88566e5f9880f4b522b4912",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:b98ca0e1a8920f7f2609ceca0dab9b04cdb57b3ef61f52b296797ff5e8730188"
+        ],
+        "artifact": [
+          "artifact:81fa4cd4ab19e83e14a180a22aa35256f0fe853aa950ce9d97b9c9c21ff3b979"
+        ],
+        "question": [
+          "question:rh26-local-height"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c5a2a3f169771163014ec943dec950dccee4c97c",
+        "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-24T07:47:04.252089Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:9e777506127730466e9822b1a165ff46fc2148caf287b283a0b012c9c2ec6dc4",
       "predicate": "reported_in",
       "roles": {
@@ -2028,6 +2204,49 @@
       },
       "asserted_by": "W3",
       "recorded_at": "2026-11-15T05:57:06.464920Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:a73987d4ae79f365ba1ed5d029dadcf5b1b1352dd5d48946798741c3b7b19e0e",
+      "predicate": "narrows",
+      "roles": {
+        "qualification": [
+          "claim:3b714f73478452aed85553eefc6065113737a98fd6fd24c960ddab7c62a8f70a"
+        ],
+        "target": [
+          "claim:b98ca0e1a8920f7f2609ceca0dab9b04cdb57b3ef61f52b296797ff5e8730188"
+        ]
+      },
+      "scope": "The exact witnesses distinguish the first-order guaranteed lower bound from a stronger source theorem; they do not contradict the weaker bound.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7f72b26e9cadac2565169ecde81b967b67c99264",
+          "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/rh26a1.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7f72b26e9cadac2565169ecde81b967b67c99264",
+          "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/RUN.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "550167c0496ae694bdd95ccf2a642db6ea2ed694",
+          "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "6e541de4cb2381f8f130cf3543861766c872fc72",
+          "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/SOURCE_MANIFEST.json"
+        }
+      ],
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c5a2a3f169771163014ec943dec950dccee4c97c",
+        "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-24T07:47:04.252089Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -2128,6 +2347,30 @@
       },
       "asserted_by": "W1",
       "recorded_at": "2026-11-17T14:12:49.216680Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:b4c40c859ac9ade6edbcafcfd9a9bf3799e2d1a7e6afcd9f34372801e38322f1",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:3b714f73478452aed85553eefc6065113737a98fd6fd24c960ddab7c62a8f70a"
+        ],
+        "artifact": [
+          "artifact:81fa4cd4ab19e83e14a180a22aa35256f0fe853aa950ce9d97b9c9c21ff3b979"
+        ],
+        "question": [
+          "question:rh26-local-height"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c5a2a3f169771163014ec943dec950dccee4c97c",
+        "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-24T07:47:04.252089Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -2282,5 +2525,5 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "content_sha256": "0df1ef49dd045e71175104290fbfb5e109f90dab05232e30480e285e2522643f"
+  "content_sha256": "bc635644a565313bc2af413f507089d1b6ca15e04b4a12d006a585412a2bae43"
 }

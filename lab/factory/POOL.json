@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 85,
-  "updated_at": "2026-11-24T04:40:36.667401Z",
+  "revision": 86,
+  "updated_at": "2026-11-24T04:41:00.799327Z",
   "last_writer": "gateway:HEALTH",
   "status": "awaiting_approval",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
@@ -21,7 +21,7 @@
     },
     "HEALTH": {
       "automation_id": "Automation_6671aff3269081919b1815c32a757238",
-      "current_task": null,
+      "current_task": "reconcile:weekly:20261121225000",
       "allowed_kinds": [
         "reconcile"
       ],
@@ -2311,16 +2311,24 @@
       "id": "reconcile:weekly:20261121225000",
       "kind": "reconcile",
       "question_id": null,
-      "status": "ready",
+      "status": "running",
       "priority": 10,
       "depends_on": [],
       "dedupe_key": "reconcile:weekly:20261121225000",
       "resource_keys": [
         "publication"
       ],
-      "owner": null,
-      "attempt": 0,
-      "generation": 0,
+      "owner": {
+        "worker_id": "HEALTH",
+        "run_id": "HEALTH-weekly-20261124T0441Z",
+        "token": "fffd8193a9f4baa34de8400c781d2ca0168cec28",
+        "generation": 1,
+        "claimed_at": "2026-11-24T04:41:00.799327Z",
+        "heartbeat_at": "2026-11-24T04:41:00.799327Z",
+        "lease_expires_at": "2026-11-24T06:11:00.799327Z"
+      },
+      "attempt": 1,
+      "generation": 1,
       "authored_by": [],
       "task": "Reconcile the weekly portfolio and pending operational effects against immutable canonical evidence; do not alter science, approve proposals, or restart workers.",
       "success": "Append-only operational REPORT/RESULT with exact evidence, confirmed receipts and unresolved effects.",
@@ -7340,6 +7348,53 @@
         "payload_hash": "2cddc7af31e2de155ee3a4b43157651edff4555c1b477cd122a5c79ac12b6c2e",
         "previous_hash": "fb68db126a8c7943d888adc86b7e5e643bf6f94120789410fb2a2469cf0d3170",
         "hash": "8519dcd10365b7d616ff2c8da837d6b9b516c031801c6afd107a1fdf5ecd3b5f"
+      },
+      {
+        "id": "HEALTH-claim-weekly-20261124T0441Z",
+        "type": "claim",
+        "actor": "HEALTH",
+        "role": "health",
+        "authority_ref": "2aad0e218810713b56351bff3b73db5461acb3e1:lab/factory/commands/2026-11-24/HEALTH-claim-weekly-20261124T0441Z.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "HEALTH-claim-weekly-20261124T0441Z",
+          "type": "claim",
+          "expected_revision": 85,
+          "task_id": "reconcile:weekly:20261121225000",
+          "run_id": "HEALTH-weekly-20261124T0441Z",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T04:41:00.799327Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "fffd8193a9f4baa34de8400c781d2ca0168cec28",
+          "command_ref": {
+            "branch": "research/commands-health",
+            "commit": "2aad0e218810713b56351bff3b73db5461acb3e1",
+            "path": "lab/factory/commands/2026-11-24/HEALTH-claim-weekly-20261124T0441Z.json",
+            "blob_sha": "ae676ff608d58a1447a8652726abaf9920d6f98e",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-health",
+          "commit": "2aad0e218810713b56351bff3b73db5461acb3e1",
+          "path": "lab/factory/commands/2026-11-24/HEALTH-claim-weekly-20261124T0441Z.json",
+          "blob_sha": "ae676ff608d58a1447a8652726abaf9920d6f98e",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "awaiting_approval",
+        "to": "awaiting_approval",
+        "revision": 86,
+        "recorded_at": "2026-11-24T04:41:00.799327Z",
+        "payload_hash": "c13f8699a7d58a2cbee041349e45a3f58f73a0454701d675de21c852e7132402",
+        "previous_hash": "8519dcd10365b7d616ff2c8da837d6b9b516c031801c6afd107a1fdf5ecd3b5f",
+        "hash": "61b3eac4a36825c0a5c07f959d35d812564d2320c6da0416bee2bd547fb28a60"
       }
     ],
     "receipts": {
@@ -8924,6 +8979,28 @@
         "response": {
           "task_id": "reconcile:weekly:20261121225000",
           "due_at": "2026-11-21T22:50:00Z"
+        }
+      },
+      "HEALTH-claim-weekly-20261124T0441Z": {
+        "schema": "lab-command-receipt-v1",
+        "id": "HEALTH-claim-weekly-20261124T0441Z",
+        "fingerprint": "db391acd40d6a6fc7a4a0bf1abc018b70802554e82a8e29e41ae9fde3e60f87d",
+        "status": "accepted",
+        "type": "claim",
+        "worker_id": "HEALTH",
+        "revision": 86,
+        "recorded_at": "2026-11-24T04:41:00.799327Z",
+        "response": {
+          "task_id": "reconcile:weekly:20261121225000",
+          "owner": {
+            "worker_id": "HEALTH",
+            "run_id": "HEALTH-weekly-20261124T0441Z",
+            "token": "fffd8193a9f4baa34de8400c781d2ca0168cec28",
+            "generation": 1,
+            "claimed_at": "2026-11-24T04:41:00.799327Z",
+            "heartbeat_at": "2026-11-24T04:41:00.799327Z",
+            "lease_expires_at": "2026-11-24T06:11:00.799327Z"
+          }
         }
       }
     },

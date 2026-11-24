@@ -1,15 +1,15 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 88,
-  "updated_at": "2026-11-24T04:42:41.777093Z",
-  "last_writer": "gateway:FRONT_DESK",
+  "revision": 89,
+  "updated_at": "2026-11-24T04:43:55.026877Z",
+  "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": null
+      "current_task": "plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1"
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -2362,16 +2362,24 @@
       "id": "plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1",
       "kind": "plan",
       "question_id": "iterated-lift-multiplicity",
-      "status": "ready",
+      "status": "running",
       "priority": 30,
       "depends_on": [],
       "dedupe_key": "explicit-intake:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1",
       "resource_keys": [
         "publication"
       ],
-      "owner": null,
-      "attempt": 0,
-      "generation": 0,
+      "owner": {
+        "worker_id": "W1",
+        "run_id": "W1-lift-plan-20261124T0449Z",
+        "token": "ab437b66d909608c95919d54914f70f49499c7b6",
+        "generation": 1,
+        "claimed_at": "2026-11-24T04:43:55.026877Z",
+        "heartbeat_at": "2026-11-24T04:43:55.026877Z",
+        "lease_expires_at": "2026-11-24T06:13:55.026877Z"
+      },
+      "attempt": 1,
+      "generation": 1,
       "authored_by": [],
       "task": "Investigate the user's scale-operator intuition: whether iterated coarse-graining or lift-like operators can play a D-like role relative to evolution E and produce accumulating independent obstruction or memory constraints, compared carefully with theta-lift multiplicity in Alp\u00f6ge's claimed RH/GRH argument. Distinguish literal automorphic theta correspondence from a finite dynamical toy analogy; do not assert equivalence or new RH proof.",
       "success": "Freeze a finite exact experiment: ECA rules 54, 90 and 110 on rings of size 8 and 12; define one explicit scale/coarse-graining operator D and a compatible coarse evolution Ebar, then compute ranks/independence of iterated noncommutation constraints across depths, controlled by standard finite differences, random transformations, and equal-description-budget memory predictors. Source-pin Alp\u00f6ge remark and 2026 outline; independent review exact commit before synthesis.",
@@ -7564,6 +7572,53 @@
         "payload_hash": "122bc3529ddd47e06f78a24d22c22ae5b98bf76ceea03d6da94df2decbadf706",
         "previous_hash": "55d692c929b4093f8abbc67a29cac077664885d133310aff7af859f6b712295e",
         "hash": "f5ff69deaaa9e13916cf9d10d451b8d9037c468f0331880cbced8e09cd29e46f"
+      },
+      {
+        "id": "W1-claim-lift-plan-20261124T0449Z",
+        "type": "claim",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "13d9b94fefe72329f71477dd05eb342a0e917214:lab/factory/commands/2026-11-24/W1-claim-lift-plan-20261124T0449Z.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-claim-lift-plan-20261124T0449Z",
+          "type": "claim",
+          "expected_revision": 88,
+          "task_id": "plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1",
+          "run_id": "W1-lift-plan-20261124T0449Z",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T04:43:55.026877Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "ab437b66d909608c95919d54914f70f49499c7b6",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "13d9b94fefe72329f71477dd05eb342a0e917214",
+            "path": "lab/factory/commands/2026-11-24/W1-claim-lift-plan-20261124T0449Z.json",
+            "blob_sha": "9be2df10f5d3103c176f7449e69b5222f3dc9c60",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "13d9b94fefe72329f71477dd05eb342a0e917214",
+          "path": "lab/factory/commands/2026-11-24/W1-claim-lift-plan-20261124T0449Z.json",
+          "blob_sha": "9be2df10f5d3103c176f7449e69b5222f3dc9c60",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 89,
+        "recorded_at": "2026-11-24T04:43:55.026877Z",
+        "payload_hash": "c5913aefd1d6dabaf99a7fd99803a1726356d8b4989e9f18ef538337e01ea6d3",
+        "previous_hash": "f5ff69deaaa9e13916cf9d10d451b8d9037c468f0331880cbced8e09cd29e46f",
+        "hash": "0bae115963b9ad8ba45d1e084b8018a4f47325775452a572a0f775793e0cca3f"
       }
     ],
     "receipts": {
@@ -9208,6 +9263,28 @@
         "response": {
           "question_id": "iterated-lift-multiplicity",
           "task_id": "plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1"
+        }
+      },
+      "W1-claim-lift-plan-20261124T0449Z": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-claim-lift-plan-20261124T0449Z",
+        "fingerprint": "fda1080698927e0dfb62a16ec719375a7e4564eeeb3ebd397f7bab852ec22b87",
+        "status": "accepted",
+        "type": "claim",
+        "worker_id": "W1",
+        "revision": 89,
+        "recorded_at": "2026-11-24T04:43:55.026877Z",
+        "response": {
+          "task_id": "plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1",
+          "owner": {
+            "worker_id": "W1",
+            "run_id": "W1-lift-plan-20261124T0449Z",
+            "token": "ab437b66d909608c95919d54914f70f49499c7b6",
+            "generation": 1,
+            "claimed_at": "2026-11-24T04:43:55.026877Z",
+            "heartbeat_at": "2026-11-24T04:43:55.026877Z",
+            "lease_expires_at": "2026-11-24T06:13:55.026877Z"
+          }
         }
       }
     },

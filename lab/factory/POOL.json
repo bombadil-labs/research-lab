@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 134,
-  "updated_at": "2026-11-24T14:25:57.771702Z",
-  "last_writer": "gateway:W2",
+  "revision": 135,
+  "updated_at": "2026-11-24T14:47:35.227292Z",
+  "last_writer": "gateway:W3",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -17,7 +17,7 @@
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
-      "current_task": "RH26-A2"
+      "current_task": null
     },
     "HEALTH": {
       "automation_id": "Automation_6671aff3269081919b1815c32a757238",
@@ -175,7 +175,7 @@
       "status": "review_pending",
       "domain": "finite arithmetic, p-adic filtrations, dynamical operators; source-anchored CM examples",
       "round": 1,
-      "research_units_consumed": 1,
+      "research_units_consumed": 2,
       "program_id": "RH26-arithmetic-of-the-remainder",
       "program_packet_ref": {
         "branch": "main",
@@ -3027,19 +3027,13 @@
         "commit": "2bbc5269a27b151c71396991c887bfd316dd1522",
         "path": "lab/factory/decisions/plan:rh26-local-height:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1/W2-RH26-A-plan-20261124-v1/PACKET-RH26-A2.md"
       },
-      "status": "running",
+      "status": "completed",
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W3",
-        "run_id": "W3-RH26-A2-20261124T1245Z-v1",
-        "token": "675b92045d789ac8e0a72b2f8b931955eed7a0e0",
-        "generation": 1,
-        "claimed_at": "2026-11-24T12:46:19.667558Z",
-        "heartbeat_at": "2026-11-24T12:46:19.667558Z",
-        "lease_expires_at": "2026-11-24T14:16:19.667558Z"
-      },
-      "authored_by": [],
+      "owner": null,
+      "authored_by": [
+        "W3"
+      ],
       "approval_required": false,
       "created_at": "2026-11-24T05:22:17.595426Z",
       "depends_on": [
@@ -3059,7 +3053,7 @@
           "run_id": "W3-RH26-A2-20261124T1245Z-v1",
           "token": "675b92045d789ac8e0a72b2f8b931955eed7a0e0",
           "generation": 1,
-          "state": "running",
+          "state": "completed",
           "started_at": "2026-11-24T12:46:19.667558Z",
           "progress_at": "2026-11-24T13:46:53.826793Z",
           "heartbeat_at": "2026-11-24T13:46:53.826793Z",
@@ -3096,9 +3090,47 @@
           ],
           "adopted_checkpoints": [],
           "speculative": false,
-          "replaced_attempt_ids": []
+          "replaced_attempt_ids": [],
+          "completed_at": "2026-11-24T14:47:35.227292Z",
+          "result": {
+            "branch": "research/factory-work",
+            "commit": "7e986a087b1edffd8605bdac0af8f8f3c9d6a504",
+            "report_path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/REPORT.md",
+            "result_path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/RESULT.json",
+            "bundle_path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/BUNDLE.json",
+            "task_id": "RH26-A2",
+            "attempt_id": "W3-claim-RH26-A2-r127-20261124T1245Z-v1",
+            "host_verified": true
+          }
         }
-      ]
+      ],
+      "winning_attempt_id": "W3-claim-RH26-A2-r127-20261124T1245Z-v1",
+      "attempt_history": [
+        {
+          "worker_id": "W3",
+          "run_id": "W3-RH26-A2-20261124T1245Z-v1",
+          "token": "675b92045d789ac8e0a72b2f8b931955eed7a0e0",
+          "generation": 1,
+          "claimed_at": "2026-11-24T12:46:19.667558Z",
+          "heartbeat_at": "2026-11-24T13:46:53.826793Z",
+          "lease_expires_at": "2026-11-24T14:47:35.227292Z"
+        }
+      ],
+      "result": {
+        "branch": "research/factory-work",
+        "commit": "7e986a087b1edffd8605bdac0af8f8f3c9d6a504",
+        "report_path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/REPORT.md",
+        "result_path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/RESULT.json",
+        "bundle_path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/BUNDLE.json",
+        "evidence_class": "exact-finite-test and elementary written argument; source comparison; no Lean verification",
+        "scientific_verdict": "frozen finite tests passed; known cyclotomic structure explains multiplicity, no novel theorem",
+        "no_continuation": false,
+        "review_status": "pending",
+        "contributors": [
+          "W3"
+        ]
+      },
+      "completed_at": "2026-11-24T14:47:35.227292Z"
     },
     {
       "id": "RH26-A3",
@@ -3988,6 +4020,29 @@
           "replaced_attempt_ids": []
         }
       ]
+    },
+    {
+      "id": "RH26-A2-R-7e986a08",
+      "kind": "review",
+      "question_id": "rh26-local-height",
+      "status": "ready",
+      "priority": 20,
+      "depends_on": [
+        "RH26-A2"
+      ],
+      "dedupe_key": "review:7e986a087b1edffd8605bdac0af8f8f3c9d6a504",
+      "target_task": "RH26-A2",
+      "target_commit": "7e986a087b1edffd8605bdac0af8f8f3c9d6a504",
+      "target_authors": [
+        "W3"
+      ],
+      "resource_keys": [
+        "review:RH26-A2"
+      ],
+      "attempt": 0,
+      "generation": 0,
+      "owner": null,
+      "authored_by": []
     }
   ],
   "processed_intake_ids": [
@@ -13115,6 +13170,79 @@
         "payload_hash": "60bd610c028619cc43c0a15636e20404b4165647e0627c33dd8508d9653dc077",
         "previous_hash": "1258a9c2bed12a1a48833cfaa145c35a7b9e6af3bf849125b383a3be01fc3e28",
         "hash": "4214e25de75ee4273090a41709bdcdb1654a53719ec29b5d0237e0a0a44010bc"
+      },
+      {
+        "id": "W3-complete-RH26-A2-r134-20261124T1445Z-v1",
+        "type": "complete",
+        "actor": "W3",
+        "role": "worker",
+        "authority_ref": "8f1d4f9bd194ae35da1c65f273c7b5a8732435df:lab/factory/commands/2026-11-24/W3-complete-RH26-A2-r134-20261124T1445Z-v1.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W3-complete-RH26-A2-r134-20261124T1445Z-v1",
+          "type": "complete",
+          "expected_revision": 134,
+          "task_id": "RH26-A2",
+          "attempt_id": "W3-claim-RH26-A2-r127-20261124T1245Z-v1",
+          "lease_token": "675b92045d789ac8e0a72b2f8b931955eed7a0e0",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/factory-work",
+              "commit": "7e986a087b1edffd8605bdac0af8f8f3c9d6a504",
+              "report_path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/REPORT.md",
+              "result_path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/RESULT.json",
+              "bundle_path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/BUNDLE.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T14:47:35.227292Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/factory-work",
+              "commit": "7e986a087b1edffd8605bdac0af8f8f3c9d6a504",
+              "report_path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/REPORT.md",
+              "result_path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/RESULT.json",
+              "bundle_path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/BUNDLE.json"
+            },
+            "attempt_id": "W3-claim-RH26-A2-r127-20261124T1245Z-v1",
+            "task_id": "RH26-A2",
+            "evidence_class": "exact-finite-test and elementary written argument; source comparison; no Lean verification",
+            "scientific_verdict": "frozen finite tests passed; known cyclotomic structure explains multiplicity, no novel theorem",
+            "narrative_verdict": "faithful; support, uniform divisibility, total arithmetic length separated",
+            "target_commit": null,
+            "no_continuation": false,
+            "bundle_validated": true
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "f983720b004d3ae3c5ab9fa95c89926a5b419322",
+          "command_ref": {
+            "branch": "research/commands-w3",
+            "commit": "8f1d4f9bd194ae35da1c65f273c7b5a8732435df",
+            "path": "lab/factory/commands/2026-11-24/W3-complete-RH26-A2-r134-20261124T1445Z-v1.json",
+            "blob_sha": "fe28e11d8a1500d6199bda15ac791b7d31645035",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w3",
+          "commit": "8f1d4f9bd194ae35da1c65f273c7b5a8732435df",
+          "path": "lab/factory/commands/2026-11-24/W3-complete-RH26-A2-r134-20261124T1445Z-v1.json",
+          "blob_sha": "fe28e11d8a1500d6199bda15ac791b7d31645035",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 135,
+        "recorded_at": "2026-11-24T14:47:35.227292Z",
+        "payload_hash": "7efd325fe8a2bf33cfcdc332e55157f7698d5995a69a5a28f89550c3a9d9e234",
+        "previous_hash": "4214e25de75ee4273090a41709bdcdb1654a53719ec29b5d0237e0a0a44010bc",
+        "hash": "64cd5adbe7ad7b2e236894ae6fed847700813af25c2529310632c2639fe6475b"
       }
     ],
     "receipts": {
@@ -15829,6 +15957,34 @@
             "lease_expires_at": "2026-11-24T15:55:57.771702Z"
           }
         }
+      },
+      "W3-complete-RH26-A2-r134-20261124T1445Z-v1": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W3-complete-RH26-A2-r134-20261124T1445Z-v1",
+        "fingerprint": "e82f68f4e3dbd99d08dc6638c443a41b275b035614f97637f65fcb87ff802d34",
+        "status": "accepted",
+        "type": "complete",
+        "worker_id": "W3",
+        "revision": 135,
+        "recorded_at": "2026-11-24T14:47:35.227292Z",
+        "response": {
+          "status": "completed",
+          "artifact": {
+            "branch": "research/factory-work",
+            "commit": "7e986a087b1edffd8605bdac0af8f8f3c9d6a504",
+            "report_path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/REPORT.md",
+            "result_path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/RESULT.json",
+            "bundle_path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/BUNDLE.json",
+            "evidence_class": "exact-finite-test and elementary written argument; source comparison; no Lean verification",
+            "scientific_verdict": "frozen finite tests passed; known cyclotomic structure explains multiplicity, no novel theorem",
+            "no_continuation": false,
+            "review_status": "pending",
+            "contributors": [
+              "W3"
+            ]
+          },
+          "recovered": false
+        }
       }
     },
     "outbox": [
@@ -17102,6 +17258,25 @@
           "authority": "trusted-gateway"
         },
         "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r129-dd69a136ae55c08c"
+      },
+      {
+        "id": "W3-complete-RH26-A2-r134-20261124T1445Z-v1:0",
+        "kind": "ProjectFindingBundle",
+        "payload": {
+          "artifact": {
+            "branch": "research/factory-work",
+            "commit": "7e986a087b1edffd8605bdac0af8f8f3c9d6a504",
+            "report_path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/REPORT.md",
+            "result_path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/RESULT.json",
+            "bundle_path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/BUNDLE.json"
+          },
+          "task_id": "RH26-A2",
+          "worker_id": "W3",
+          "contributors": [
+            "W3"
+          ]
+        },
+        "status": "pending"
       }
     ],
     "health": "unknown",

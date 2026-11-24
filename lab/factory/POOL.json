@@ -1,7 +1,7 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 89,
-  "updated_at": "2026-11-24T04:43:55.026877Z",
+  "revision": 90,
+  "updated_at": "2026-11-24T04:45:16.745567Z",
   "last_writer": "gateway:W1",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
@@ -9,7 +9,7 @@
   "workers": {
     "W1": {
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
-      "current_task": "plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1"
+      "current_task": null
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
@@ -2362,30 +2362,95 @@
       "id": "plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1",
       "kind": "plan",
       "question_id": "iterated-lift-multiplicity",
-      "status": "running",
+      "status": "completed",
       "priority": 30,
       "depends_on": [],
       "dedupe_key": "explicit-intake:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1",
       "resource_keys": [
         "publication"
       ],
-      "owner": {
-        "worker_id": "W1",
-        "run_id": "W1-lift-plan-20261124T0449Z",
-        "token": "ab437b66d909608c95919d54914f70f49499c7b6",
-        "generation": 1,
-        "claimed_at": "2026-11-24T04:43:55.026877Z",
-        "heartbeat_at": "2026-11-24T04:43:55.026877Z",
-        "lease_expires_at": "2026-11-24T06:13:55.026877Z"
-      },
+      "owner": null,
       "attempt": 1,
       "generation": 1,
-      "authored_by": [],
+      "authored_by": [
+        "W1"
+      ],
       "task": "Investigate the user's scale-operator intuition: whether iterated coarse-graining or lift-like operators can play a D-like role relative to evolution E and produce accumulating independent obstruction or memory constraints, compared carefully with theta-lift multiplicity in Alp\u00f6ge's claimed RH/GRH argument. Distinguish literal automorphic theta correspondence from a finite dynamical toy analogy; do not assert equivalence or new RH proof.",
       "success": "Freeze a finite exact experiment: ECA rules 54, 90 and 110 on rings of size 8 and 12; define one explicit scale/coarse-graining operator D and a compatible coarse evolution Ebar, then compute ranks/independence of iterated noncommutation constraints across depths, controlled by standard finite differences, random transformations, and equal-description-budget memory predictors. Source-pin Alp\u00f6ge remark and 2026 outline; independent review exact commit before synthesis.",
       "stop": "Stop if accumulation is entirely explained by finite-dimensional rank saturation, ordinary nonlumpability, trivial parity linearity or matched random controls, or if the theta-lift analogy cannot be made into an explicit structure-preserving correspondence. No unsupported RH, Yang-Mills or holographic theorem claim; report negative findings.",
       "origin": "user-explicit-intake",
-      "user_decision_ref": "current-chat:2026-11-23T23:38-05:00:explicit-research-request-iterated-lifts"
+      "user_decision_ref": "current-chat:2026-11-23T23:38-05:00:explicit-research-request-iterated-lifts",
+      "attempt_history": [
+        {
+          "worker_id": "W1",
+          "run_id": "W1-lift-plan-20261124T0449Z",
+          "token": "ab437b66d909608c95919d54914f70f49499c7b6",
+          "generation": 1,
+          "claimed_at": "2026-11-24T04:43:55.026877Z",
+          "heartbeat_at": "2026-11-24T04:43:55.026877Z",
+          "lease_expires_at": "2026-11-24T06:13:55.026877Z",
+          "disposition": "handoff-finalized",
+          "finalized_at": "2026-11-24T04:45:16.745567Z"
+        }
+      ],
+      "result": {
+        "branch": "research/project-coordination",
+        "commit": "1d7551ddcdba2a0b092508d59fd2ce8c5c88a27c",
+        "report_path": "lab/factory/decisions/plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1/W1-lift-plan-20261124T0449Z/REPORT.md",
+        "result_path": "lab/factory/decisions/plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1/W1-lift-plan-20261124T0449Z/RESULT.json",
+        "evidence_class": "source-grounded bounded experimental planning; mathematical analogy not established",
+        "scientific_verdict": "hypothesis frozen for exact finite test; no new theorem claimed",
+        "narrative_verdict": "faithful",
+        "no_continuation": false,
+        "review_status": "not-applicable"
+      },
+      "completed_at": "2026-11-24T04:45:16.745567Z"
+    },
+    {
+      "id": "LIFT26-U1",
+      "kind": "research",
+      "question_id": "iterated-lift-multiplicity",
+      "priority": 40,
+      "origin": "continuation",
+      "round": 1,
+      "unit_number": 1,
+      "budget_family": "iterated-lift-multiplicity",
+      "parent_task_ids": [
+        "plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1"
+      ],
+      "parent_result_commits": [
+        "1d7551ddcdba2a0b092508d59fd2ce8c5c88a27c"
+      ],
+      "lineage_reason": "First user-authorized experiment, frozen by W1's accepted source-grounded planner; tests whether a scale-operator D analogue produces independent multi-depth evolution defects rather than ordinary rank saturation/nonlumpability.",
+      "dedupe_key": "iterated-lift-multiplicity:finite-scale-defect-v1",
+      "resource_keys": [
+        "research:iterated-lift-multiplicity"
+      ],
+      "task": "Run the exact finite multiscale scale-defect experiment in the pinned PACKET-LIFT26-U1.md. Keep P distinct from existing D_w; enumerate rules 54/90/110 on n=8 and 12, time depth 1..4; compute exact GF2 Boolean-function rank increments, common-zero sets, matched finite-difference/random controls, optional two-scale comparison. Preserve negative and textbook outcomes; source-read the theta-lift analogy without claiming an automorphic equivalence.",
+      "success": "Reproducible source-code, exact counts, tests and typed BUNDLE showing a scoped separation from matched controls OR a decisive negative result; explicit finite source/narrative scope and label-budget accounting; independent later review.",
+      "stop": "Stop after this one research unit if rank gains are generic/saturated, zero sets explained by controls or standard nonlumpability, coarse/fine codomains are conflated, or no falsifiable structural bridge survives. No RH, YM, holographic or physical claim.",
+      "packet_ref": {
+        "branch": "research/project-coordination",
+        "commit": "1d7551ddcdba2a0b092508d59fd2ce8c5c88a27c",
+        "path": "lab/factory/decisions/plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1/W1-lift-plan-20261124T0449Z/PACKET-LIFT26-U1.md"
+      },
+      "status": "ready",
+      "attempt": 0,
+      "generation": 0,
+      "owner": null,
+      "authored_by": [],
+      "approval_required": false,
+      "created_at": "2026-11-24T04:45:16.745567Z",
+      "depends_on": [
+        "plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1"
+      ],
+      "intake_authorization_ref": {
+        "branch": "research/commands-w1",
+        "commit": "f1b17503f87879802cebfea3d20653cd2b2c207c",
+        "path": "lab/factory/commands/2026-11-24/W1-enqueue-lift-U1-finalize-20261124T0450Z.json",
+        "blob_sha": "564c7bf3200b20ddecd5de25c6e5b3801abf9cef",
+        "github_actor": "mbilokonsky"
+      }
     }
   ],
   "processed_intake_ids": [
@@ -7619,6 +7684,111 @@
         "payload_hash": "c5913aefd1d6dabaf99a7fd99803a1726356d8b4989e9f18ef538337e01ea6d3",
         "previous_hash": "f5ff69deaaa9e13916cf9d10d451b8d9037c468f0331880cbced8e09cd29e46f",
         "hash": "0bae115963b9ad8ba45d1e084b8018a4f47325775452a572a0f775793e0cca3f"
+      },
+      {
+        "id": "W1-enqueue-lift-U1-finalize-20261124T0450Z",
+        "type": "enqueue",
+        "actor": "W1",
+        "role": "worker",
+        "authority_ref": "f1b17503f87879802cebfea3d20653cd2b2c207c:lab/factory/commands/2026-11-24/W1-enqueue-lift-U1-finalize-20261124T0450Z.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W1-enqueue-lift-U1-finalize-20261124T0450Z",
+          "type": "enqueue",
+          "expected_revision": 89,
+          "task_id": "plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1",
+          "run_id": "W1-lift-plan-20261124T0449Z",
+          "lease_token": "ab437b66d909608c95919d54914f70f49499c7b6",
+          "generation": 1,
+          "data": {
+            "tasks": [
+              {
+                "id": "LIFT26-U1",
+                "kind": "research",
+                "question_id": "iterated-lift-multiplicity",
+                "priority": 40,
+                "origin": "continuation",
+                "round": 1,
+                "unit_number": 1,
+                "budget_family": "iterated-lift-multiplicity",
+                "parent_task_ids": [],
+                "parent_result_commits": [],
+                "lineage_reason": "First user-authorized experiment, frozen by W1's accepted source-grounded planner; tests whether a scale-operator D analogue produces independent multi-depth evolution defects rather than ordinary rank saturation/nonlumpability.",
+                "dedupe_key": "iterated-lift-multiplicity:finite-scale-defect-v1",
+                "resource_keys": [
+                  "research:iterated-lift-multiplicity"
+                ],
+                "task": "Run the exact finite multiscale scale-defect experiment in the pinned PACKET-LIFT26-U1.md. Keep P distinct from existing D_w; enumerate rules 54/90/110 on n=8 and 12, time depth 1..4; compute exact GF2 Boolean-function rank increments, common-zero sets, matched finite-difference/random controls, optional two-scale comparison. Preserve negative and textbook outcomes; source-read the theta-lift analogy without claiming an automorphic equivalence.",
+                "success": "Reproducible source-code, exact counts, tests and typed BUNDLE showing a scoped separation from matched controls OR a decisive negative result; explicit finite source/narrative scope and label-budget accounting; independent later review.",
+                "stop": "Stop after this one research unit if rank gains are generic/saturated, zero sets explained by controls or standard nonlumpability, coarse/fine codomains are conflated, or no falsifiable structural bridge survives. No RH, YM, holographic or physical claim.",
+                "packet_ref": {
+                  "branch": "research/project-coordination",
+                  "commit": "1d7551ddcdba2a0b092508d59fd2ce8c5c88a27c",
+                  "path": "lab/factory/decisions/plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1/W1-lift-plan-20261124T0449Z/PACKET-LIFT26-U1.md"
+                }
+              }
+            ],
+            "finalize": true,
+            "artifact": {
+              "branch": "research/project-coordination",
+              "commit": "1d7551ddcdba2a0b092508d59fd2ce8c5c88a27c",
+              "report_path": "lab/factory/decisions/plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1/W1-lift-plan-20261124T0449Z/REPORT.md",
+              "result_path": "lab/factory/decisions/plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1/W1-lift-plan-20261124T0449Z/RESULT.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T04:45:16.745567Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/project-coordination",
+              "commit": "1d7551ddcdba2a0b092508d59fd2ce8c5c88a27c",
+              "report_path": "lab/factory/decisions/plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1/W1-lift-plan-20261124T0449Z/REPORT.md",
+              "result_path": "lab/factory/decisions/plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1/W1-lift-plan-20261124T0449Z/RESULT.json"
+            },
+            "attempt_id": null,
+            "task_id": "plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1",
+            "evidence_class": "source-grounded bounded experimental planning; mathematical analogy not established",
+            "scientific_verdict": "hypothesis frozen for exact finite test; no new theorem claimed",
+            "narrative_verdict": "faithful",
+            "target_commit": null,
+            "no_continuation": false,
+            "question_id": "iterated-lift-multiplicity",
+            "worker_id": "W1",
+            "run_id": "W1-lift-plan-20261124T0449Z",
+            "packet_paths": [
+              "lab/factory/decisions/plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1/W1-lift-plan-20261124T0449Z/PACKET-LIFT26-U1.md"
+            ],
+            "planner_identity_verified": true
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "6c1c7e99124e9cc0210969248ed45014b2448b39",
+          "command_ref": {
+            "branch": "research/commands-w1",
+            "commit": "f1b17503f87879802cebfea3d20653cd2b2c207c",
+            "path": "lab/factory/commands/2026-11-24/W1-enqueue-lift-U1-finalize-20261124T0450Z.json",
+            "blob_sha": "564c7bf3200b20ddecd5de25c6e5b3801abf9cef",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w1",
+          "commit": "f1b17503f87879802cebfea3d20653cd2b2c207c",
+          "path": "lab/factory/commands/2026-11-24/W1-enqueue-lift-U1-finalize-20261124T0450Z.json",
+          "blob_sha": "564c7bf3200b20ddecd5de25c6e5b3801abf9cef",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 90,
+        "recorded_at": "2026-11-24T04:45:16.745567Z",
+        "payload_hash": "74f3e9394f0991e6eb4c933adea59020d1ceafe408d564423fb2286042db5f95",
+        "previous_hash": "0bae115963b9ad8ba45d1e084b8018a4f47325775452a572a0f775793e0cca3f",
+        "hash": "df30157e4d8eded243e12fd85a79a1f35261a19bda51ee00c8068a3a83535d26"
       }
     ],
     "receipts": {
@@ -9285,6 +9455,36 @@
             "heartbeat_at": "2026-11-24T04:43:55.026877Z",
             "lease_expires_at": "2026-11-24T06:13:55.026877Z"
           }
+        }
+      },
+      "W1-enqueue-lift-U1-finalize-20261124T0450Z": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W1-enqueue-lift-U1-finalize-20261124T0450Z",
+        "fingerprint": "a4170251c60866e9007f57da9d75d5da3a651143dccfbc2e3e54f3c3aff2fbfc",
+        "status": "accepted",
+        "type": "enqueue",
+        "worker_id": "W1",
+        "revision": 90,
+        "recorded_at": "2026-11-24T04:45:16.745567Z",
+        "response": {
+          "status": "completed",
+          "task_id": "plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1",
+          "artifact": {
+            "branch": "research/project-coordination",
+            "commit": "1d7551ddcdba2a0b092508d59fd2ce8c5c88a27c",
+            "report_path": "lab/factory/decisions/plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1/W1-lift-plan-20261124T0449Z/REPORT.md",
+            "result_path": "lab/factory/decisions/plan:iterated-lift-multiplicity:frontdesk:authorize-iterated-lift-multiplicity-20261124-v1/W1-lift-plan-20261124T0449Z/RESULT.json",
+            "evidence_class": "source-grounded bounded experimental planning; mathematical analogy not established",
+            "scientific_verdict": "hypothesis frozen for exact finite test; no new theorem claimed",
+            "narrative_verdict": "faithful",
+            "no_continuation": false,
+            "review_status": "not-applicable"
+          },
+          "recovered": false,
+          "credited_worker": "W1",
+          "enqueued_task_ids": [
+            "LIFT26-U1"
+          ]
         }
       }
     },

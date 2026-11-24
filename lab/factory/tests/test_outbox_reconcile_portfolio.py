@@ -9,7 +9,7 @@ from outbox_reconcile import plan,GRAPH_PATH,COORD
 from runner import reconcile_projected_outbox,POOL
 
 NOW='2026-11-24T05:00:00Z'
-CONTROL={'enabled':True,'budgets':{'max_active_questions':4,'max_running_tasks':3,
+CONTROL={'enabled':True,'workers':{'W1':'a','W2':'b','W3':'c'},'budgets':{'max_active_questions':4,'max_running_tasks':3,
          'max_concurrent_research_tasks':2,'max_execution_retries':2,'lease_minutes':90}}
 FRONT=Principal('FRONT_DESK','front_desk','main:auth')
 PROJECTOR=Principal('GATEWAY','projector','trusted-gateway:graph-readback')
@@ -28,7 +28,9 @@ def empty(mode='running'):
 def fixture():
     s=empty();m=s['_engine']
     def event(id,typ,rev,old,new):
-        m['journal'].append({'id':id,'type':typ,'revision':rev,'from':old,'to':new})
+        entry={'id':id,'type':typ,'revision':rev,'from':old,'to':new}
+        entry['hash']=digest(entry)
+        m['journal'].append(entry)
         m['receipts'][id]={'status':'accepted'}
     def effect(id,kind,payload):
         m['outbox'].append({'id':id,'kind':kind,'payload':payload,'status':'pending'})
@@ -106,6 +108,17 @@ class ReconciliationTests(unittest.TestCase):
         with self.assertRaises(Rejected):plan(s,bad)
         with self.assertRaises(Rejected):
             apply(s,cmd(s,'reconcile_outbox',graph_ref=ref,updates=[]),PROJECTOR,facts({'graph_ref':ref}))
+    def test_full_journal_replay_of_superseded_hold(self):
+        anchor=empty()
+        f=facts(decision={'decision_ref':'actual user decision'})
+        s,_=apply(anchor,cmd(anchor,'pause',id='test-pause'),FRONT,f)
+        s,_=apply(s,cmd(s,'resume',id='test-resume'),FRONT,f)
+        ref=gref(s);updates=plan(s,ref)
+        self.assertEqual(len(updates),1)
+        out,_=apply(s,cmd(s,'reconcile_outbox',id='gateway-test',graph_ref=ref,updates=updates),
+                    PROJECTOR,facts({'graph_ref':ref}))
+        self.assertEqual(replay(anchor,out['_engine']['journal'],out['_engine']['contexts']),out)
+
     def test_verified_projection_receipt_is_not_downgraded(self):
         s=fixture();ref=gref(s);s,_=apply(s,cmd(s,'reconcile_outbox',graph_ref=ref,updates=plan(s,ref)),
                                          PROJECTOR,facts({'graph_ref':ref}))

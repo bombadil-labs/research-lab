@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 154,
-  "updated_at": "2026-11-24T19:06:16.859824Z",
-  "last_writer": "gateway:W1",
+  "revision": 155,
+  "updated_at": "2026-11-24T19:26:54.918117Z",
+  "last_writer": "gateway:W2",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -3195,9 +3195,35 @@
           "generation": 1,
           "state": "running",
           "started_at": "2026-11-24T18:26:10.351772Z",
-          "progress_at": "2026-11-24T18:26:10.351772Z",
-          "heartbeat_at": "2026-11-24T18:26:10.351772Z",
-          "checkpoints": [],
+          "progress_at": "2026-11-24T19:26:54.918117Z",
+          "heartbeat_at": "2026-11-24T19:26:54.918117Z",
+          "checkpoints": [
+            {
+              "ref": {
+                "branch": "research/factory-work",
+                "commit": "b28f30d7af6902490c78bd8e729c5e3e45bcfba3",
+                "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/checkpoints/1.json"
+              },
+              "branch": "research/factory-work",
+              "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/checkpoints/1.json",
+              "commit": "b28f30d7af6902490c78bd8e729c5e3e45bcfba3",
+              "task_id": "RH26-A3",
+              "attempt_id": "W2-claim-RH26-A3-r151-20261124T1825Z-v1",
+              "stage": 1,
+              "progress_summary": "Executed exact Python enumeration of 17,664 binary rule/state pairs over rings 6,8,12, with 243,796 assertions. Rule 90 single pulse canonical defect zero becomes nonzero under same Boolean lift +2lc. Rule 110 alternating ring has a nonzero first coefficient modulo the span of all radius-one translation-equivariant polynomial perturbations. Frozen comparisons and quotient diagnostic computed.",
+              "remaining_work": "Write scoped proof, source manifest, exact counts, result and typed bundle; seek independent review.",
+              "contributors": [
+                "W2"
+              ],
+              "evidence": [
+                {
+                  "commit": "4446dc9ac60334173977d59b6b8ef416066f51dc",
+                  "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/a3.py"
+                }
+              ],
+              "host_verified": true
+            }
+          ],
           "adopted_checkpoints": [],
           "speculative": false,
           "replaced_attempt_ids": []
@@ -15133,6 +15159,84 @@
         "payload_hash": "5be8b22d2751a62744a9d195e834b18fa9095eb4d71c784f6bbee6cb6a20d1f4",
         "previous_hash": "5007a453ba57ebd9c88d007978729e17749a686a5c1f280f71f0f59c614f04fc",
         "hash": "13919c2e23811872182c4a51c7f2e30d357b73420d09b111333197a88ee8457a"
+      },
+      {
+        "id": "W2-checkpoint-RH26-A3-20261124T1925Z-stage1",
+        "type": "checkpoint",
+        "actor": "W2",
+        "role": "worker",
+        "authority_ref": "8514c71461f7477b21259e325f4b1b620af60261:lab/factory/commands/2026-11-24/W2-checkpoint-RH26-A3-20261124T1925Z-stage1.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W2-checkpoint-RH26-A3-20261124T1925Z-stage1",
+          "type": "checkpoint",
+          "expected_revision": 154,
+          "task_id": "RH26-A3",
+          "attempt_id": "W2-claim-RH26-A3-r151-20261124T1825Z-v1",
+          "lease_token": "0fcd33fa483e6480c5c6e626d335ba56459bc153",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/factory-work",
+              "commit": "b28f30d7af6902490c78bd8e729c5e3e45bcfba3",
+              "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/checkpoints/1.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T19:26:54.918117Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "355489ed4793bfb822351ce38c390b457d2fe9c6",
+          "command_ref": {
+            "branch": "research/commands-w2",
+            "commit": "8514c71461f7477b21259e325f4b1b620af60261",
+            "path": "lab/factory/commands/2026-11-24/W2-checkpoint-RH26-A3-20261124T1925Z-stage1.json",
+            "blob_sha": "185a1f02abcfb8e35aeb4e9216aef7e314c0ed94",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": {
+            "ref": {
+              "branch": "research/factory-work",
+              "commit": "b28f30d7af6902490c78bd8e729c5e3e45bcfba3",
+              "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/checkpoints/1.json"
+            },
+            "branch": "research/factory-work",
+            "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/checkpoints/1.json",
+            "commit": "b28f30d7af6902490c78bd8e729c5e3e45bcfba3",
+            "task_id": "RH26-A3",
+            "attempt_id": "W2-claim-RH26-A3-r151-20261124T1825Z-v1",
+            "stage": 1,
+            "progress_summary": "Executed exact Python enumeration of 17,664 binary rule/state pairs over rings 6,8,12, with 243,796 assertions. Rule 90 single pulse canonical defect zero becomes nonzero under same Boolean lift +2lc. Rule 110 alternating ring has a nonzero first coefficient modulo the span of all radius-one translation-equivariant polynomial perturbations. Frozen comparisons and quotient diagnostic computed.",
+            "remaining_work": "Write scoped proof, source manifest, exact counts, result and typed bundle; seek independent review.",
+            "contributors": [
+              "W2"
+            ],
+            "evidence": [
+              {
+                "commit": "4446dc9ac60334173977d59b6b8ef416066f51dc",
+                "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/a3.py"
+              }
+            ]
+          }
+        },
+        "command_ref": {
+          "branch": "research/commands-w2",
+          "commit": "8514c71461f7477b21259e325f4b1b620af60261",
+          "path": "lab/factory/commands/2026-11-24/W2-checkpoint-RH26-A3-20261124T1925Z-stage1.json",
+          "blob_sha": "185a1f02abcfb8e35aeb4e9216aef7e314c0ed94",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 155,
+        "recorded_at": "2026-11-24T19:26:54.918117Z",
+        "payload_hash": "b499e1bf78be8386fb72aa0705c597057b26fc90a51faab43edaa9675c17b1fc",
+        "previous_hash": "13919c2e23811872182c4a51c7f2e30d357b73420d09b111333197a88ee8457a",
+        "hash": "2a37ab007dde2fa3165b9687c7fc00eedd25e560e4cb0a3ebee02d5aee5313f0"
       }
     ],
     "receipts": {
@@ -18295,6 +18399,21 @@
             "heartbeat_at": "2026-11-24T19:06:16.859824Z",
             "lease_expires_at": "2026-11-24T20:36:16.859824Z"
           }
+        }
+      },
+      "W2-checkpoint-RH26-A3-20261124T1925Z-stage1": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W2-checkpoint-RH26-A3-20261124T1925Z-stage1",
+        "fingerprint": "758a3854c9cd5d5cfd266ba19afbc76a33063f8330747c63fd57121ede153d10",
+        "status": "accepted",
+        "type": "checkpoint",
+        "worker_id": "W2",
+        "revision": 155,
+        "recorded_at": "2026-11-24T19:26:54.918117Z",
+        "response": {
+          "attempt_id": "W2-claim-RH26-A3-r151-20261124T1825Z-v1",
+          "stage": 1,
+          "progress_at": "2026-11-24T19:26:54.918117Z"
         }
       }
     },

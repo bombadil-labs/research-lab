@@ -21,6 +21,8 @@ class MemoryAPI(API):
                    'content':self.blob['content'] if inline else ''}
     def request(self,method,path,body=None):
         self.requests.append((method,path,body))
+        if method=='GET' and path.startswith('git/ref/heads/'):
+            return {'object':{'sha':'a'*40}}
         if method=='GET':
             return self.blob if path.startswith('git/blobs/') else self.meta
         return {'commit':{'sha':'a'*40}}

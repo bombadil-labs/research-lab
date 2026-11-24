@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 104,
-  "updated_at": "2026-11-24T06:27:11.336310Z",
-  "last_writer": "gateway:W2",
+  "revision": 105,
+  "updated_at": "2026-11-24T06:46:44.231645Z",
+  "last_writer": "gateway:W3",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -2887,9 +2887,39 @@
           "generation": 1,
           "state": "running",
           "started_at": "2026-11-24T05:45:45.245067Z",
-          "progress_at": "2026-11-24T05:45:45.245067Z",
-          "heartbeat_at": "2026-11-24T05:45:45.245067Z",
-          "checkpoints": [],
+          "progress_at": "2026-11-24T06:46:44.231645Z",
+          "heartbeat_at": "2026-11-24T06:46:44.231645Z",
+          "checkpoints": [
+            {
+              "ref": {
+                "branch": "research/factory-work",
+                "commit": "c107fc1903add9198bb449c30012ea366d8df844",
+                "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/checkpoints/1.json"
+              },
+              "branch": "research/factory-work",
+              "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/checkpoints/1.json",
+              "commit": "c107fc1903add9198bb449c30012ea366d8df844",
+              "task_id": "RH26-A1",
+              "attempt_id": "W3-claim-RH26-A1-r99-20261124T0545Z-k8s4",
+              "stage": 1,
+              "progress_summary": "Exact frozen Python recurrence and independent sparse polynomial generator checks passed all 297 prime/order pairs, 18 crosschecks, inert/split controls; p=3,n=17 and p=7,n=69 isolate height-two improvement over first-order p-nilpotence. Source Le18 and Le20a checked, including odd-function restriction.",
+              "remaining_work": "Finish scoped source interpretation and typed result bundle; independently review after canonical completion.",
+              "contributors": [
+                "W3"
+              ],
+              "evidence": [
+                {
+                  "commit": "7f72b26e9cadac2565169ecde81b967b67c99264",
+                  "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/rh26a1.py"
+                },
+                {
+                  "commit": "7f72b26e9cadac2565169ecde81b967b67c99264",
+                  "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/RUN.json"
+                }
+              ],
+              "host_verified": true
+            }
+          ],
           "adopted_checkpoints": [],
           "speculative": false,
           "replaced_attempt_ids": []
@@ -10047,6 +10077,88 @@
         "payload_hash": "e496ebce7db2fca35d295ed1b9302cb4ab4d865452144f40daef6b1fa11dd505",
         "previous_hash": "de10a9fbd51a006a77180cf0c14323179f0d5b4378842df4fc1907ddee05468b",
         "hash": "0d76b7f3b5b122261dbb6c34badac89980aacbece390cc24142b1aa7d94be856"
+      },
+      {
+        "id": "W3-checkpoint-RH26A1-r104-20261124T0650Z-q4h8",
+        "type": "checkpoint",
+        "actor": "W3",
+        "role": "worker",
+        "authority_ref": "d1ec35711dedd74c88d583292ce22d5489495b80:lab/factory/commands/2026-11-24/W3-checkpoint-RH26A1-r104-20261124T0650Z-q4h8.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W3-checkpoint-RH26A1-r104-20261124T0650Z-q4h8",
+          "type": "checkpoint",
+          "expected_revision": 104,
+          "task_id": "RH26-A1",
+          "attempt_id": "W3-claim-RH26-A1-r99-20261124T0545Z-k8s4",
+          "lease_token": "819f1e51cebfcc8b060387710f441f67bdfeeae0",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/factory-work",
+              "commit": "c107fc1903add9198bb449c30012ea366d8df844",
+              "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/checkpoints/1.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T06:46:44.231645Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "15c0f51e6fa84070409dd543a073c1c6ed1a2fdc",
+          "command_ref": {
+            "branch": "research/commands-w3",
+            "commit": "d1ec35711dedd74c88d583292ce22d5489495b80",
+            "path": "lab/factory/commands/2026-11-24/W3-checkpoint-RH26A1-r104-20261124T0650Z-q4h8.json",
+            "blob_sha": "4b9607adf65458b2224cfa44145be1dfc2ce3f84",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": {
+            "ref": {
+              "branch": "research/factory-work",
+              "commit": "c107fc1903add9198bb449c30012ea366d8df844",
+              "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/checkpoints/1.json"
+            },
+            "branch": "research/factory-work",
+            "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/checkpoints/1.json",
+            "commit": "c107fc1903add9198bb449c30012ea366d8df844",
+            "task_id": "RH26-A1",
+            "attempt_id": "W3-claim-RH26-A1-r99-20261124T0545Z-k8s4",
+            "stage": 1,
+            "progress_summary": "Exact frozen Python recurrence and independent sparse polynomial generator checks passed all 297 prime/order pairs, 18 crosschecks, inert/split controls; p=3,n=17 and p=7,n=69 isolate height-two improvement over first-order p-nilpotence. Source Le18 and Le20a checked, including odd-function restriction.",
+            "remaining_work": "Finish scoped source interpretation and typed result bundle; independently review after canonical completion.",
+            "contributors": [
+              "W3"
+            ],
+            "evidence": [
+              {
+                "commit": "7f72b26e9cadac2565169ecde81b967b67c99264",
+                "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/rh26a1.py"
+              },
+              {
+                "commit": "7f72b26e9cadac2565169ecde81b967b67c99264",
+                "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/RUN.json"
+              }
+            ]
+          }
+        },
+        "command_ref": {
+          "branch": "research/commands-w3",
+          "commit": "d1ec35711dedd74c88d583292ce22d5489495b80",
+          "path": "lab/factory/commands/2026-11-24/W3-checkpoint-RH26A1-r104-20261124T0650Z-q4h8.json",
+          "blob_sha": "4b9607adf65458b2224cfa44145be1dfc2ce3f84",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 105,
+        "recorded_at": "2026-11-24T06:46:44.231645Z",
+        "payload_hash": "667b56c44242740958f959be70214048f0dd6a4df9872f16a4a2f33405e6b30a",
+        "previous_hash": "0d76b7f3b5b122261dbb6c34badac89980aacbece390cc24142b1aa7d94be856",
+        "hash": "9fbe0569c9c56eadeb5080dd4a1540c90aac4f01afd29f3144f94f8c81a00743"
       }
     ],
     "receipts": {
@@ -12095,6 +12207,21 @@
             "RH26-B2",
             "RH26-B3"
           ]
+        }
+      },
+      "W3-checkpoint-RH26A1-r104-20261124T0650Z-q4h8": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W3-checkpoint-RH26A1-r104-20261124T0650Z-q4h8",
+        "fingerprint": "f775bccb6d3ea29873fe435b6b33c347fb50c82724293648a6ec96af3a16860a",
+        "status": "accepted",
+        "type": "checkpoint",
+        "worker_id": "W3",
+        "revision": 105,
+        "recorded_at": "2026-11-24T06:46:44.231645Z",
+        "response": {
+          "attempt_id": "W3-claim-RH26-A1-r99-20261124T0545Z-k8s4",
+          "stage": 1,
+          "progress_at": "2026-11-24T06:46:44.231645Z"
         }
       }
     },

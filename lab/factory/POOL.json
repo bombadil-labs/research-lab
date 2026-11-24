@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 152,
-  "updated_at": "2026-11-24T18:26:10.351772Z",
-  "last_writer": "gateway:W2",
+  "revision": 153,
+  "updated_at": "2026-11-24T18:46:58.396782Z",
+  "last_writer": "gateway:W3",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -17,7 +17,7 @@
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
-      "current_task": "RH26-B2-R-bac17d47-S"
+      "current_task": null
     },
     "HEALTH": {
       "automation_id": "Automation_6671aff3269081919b1815c32a757238",
@@ -4381,7 +4381,7 @@
       "id": "RH26-B2-R-bac17d47-S",
       "kind": "synthesis",
       "question_id": "rh26-lattice-transport",
-      "status": "running",
+      "status": "completed",
       "priority": 30,
       "depends_on": [
         "RH26-B2-R-bac17d47"
@@ -4392,17 +4392,33 @@
       ],
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W3",
-        "run_id": "W3-RH26-B2S-20261124T1745Z-v1",
-        "token": "abc1a7899ad3877ae72e788998337e5ef5b60004",
-        "generation": 1,
-        "claimed_at": "2026-11-24T17:45:59.167732Z",
-        "heartbeat_at": "2026-11-24T17:45:59.167732Z",
-        "lease_expires_at": "2026-11-24T19:15:59.167732Z"
+      "owner": null,
+      "authored_by": [
+        "W3"
+      ],
+      "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "attempt_history": [
+        {
+          "worker_id": "W3",
+          "run_id": "W3-RH26-B2S-20261124T1745Z-v1",
+          "token": "abc1a7899ad3877ae72e788998337e5ef5b60004",
+          "generation": 1,
+          "claimed_at": "2026-11-24T17:45:59.167732Z",
+          "heartbeat_at": "2026-11-24T17:45:59.167732Z",
+          "lease_expires_at": "2026-11-24T19:15:59.167732Z"
+        }
+      ],
+      "result": {
+        "branch": "research/project-coordination",
+        "commit": "7ef6fa9f59bf2f87b4de9c3e5bc48f86bcf0e072",
+        "report_path": "lab/factory/decisions/RH26-B2-R-bac17d47-S/W3-RH26-B2S-20261124T1745Z-v1/REPORT.md",
+        "result_path": "lab/factory/decisions/RH26-B2-R-bac17d47-S/W3-RH26-B2S-20261124T1745Z-v1/RESULT.json",
+        "evidence_class": "source-pinned synthesis of independently reviewed written argument and exact finite tests",
+        "scientific_verdict": "B2 reviewed correct-with-scope; standard exact quotient and compatible fixed-map localization null control; no source-specific matching quotient established",
+        "no_continuation": false,
+        "review_status": "not-applicable"
       },
-      "authored_by": [],
-      "task": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop."
+      "completed_at": "2026-11-24T18:46:58.396782Z"
     },
     {
       "id": "RH26-A2-R-7e986a08-S",
@@ -14993,6 +15009,75 @@
         "payload_hash": "54f97bd70fe273138d0f385ac757b8d50fc72246927dd6c7364b0519d0614010",
         "previous_hash": "ce65f94a5d4bca530a51a2daf39469547e20c72129a081cb7fe721246f966b1d",
         "hash": "88a8b8cb101941be6a659eee04494539737c895a281cda92f421b762d7d39142"
+      },
+      {
+        "id": "W3-complete-RH26-B2S-r152-20261124T1845Z-v1",
+        "type": "complete",
+        "actor": "W3",
+        "role": "worker",
+        "authority_ref": "358497c7aba1edb74a68c1f9df79491c0a619a42:lab/factory/commands/2026-11-24/W3-complete-RH26-B2S-r152-20261124T1845Z-v1.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W3-complete-RH26-B2S-r152-20261124T1845Z-v1",
+          "type": "complete",
+          "expected_revision": 152,
+          "task_id": "RH26-B2-R-bac17d47-S",
+          "lease_token": "abc1a7899ad3877ae72e788998337e5ef5b60004",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/project-coordination",
+              "commit": "7ef6fa9f59bf2f87b4de9c3e5bc48f86bcf0e072",
+              "report_path": "lab/factory/decisions/RH26-B2-R-bac17d47-S/W3-RH26-B2S-20261124T1745Z-v1/REPORT.md",
+              "result_path": "lab/factory/decisions/RH26-B2-R-bac17d47-S/W3-RH26-B2S-20261124T1745Z-v1/RESULT.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T18:46:58.396782Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/project-coordination",
+              "commit": "7ef6fa9f59bf2f87b4de9c3e5bc48f86bcf0e072",
+              "report_path": "lab/factory/decisions/RH26-B2-R-bac17d47-S/W3-RH26-B2S-20261124T1745Z-v1/REPORT.md",
+              "result_path": "lab/factory/decisions/RH26-B2-R-bac17d47-S/W3-RH26-B2S-20261124T1745Z-v1/RESULT.json"
+            },
+            "attempt_id": null,
+            "task_id": "RH26-B2-R-bac17d47-S",
+            "evidence_class": "source-pinned synthesis of independently reviewed written argument and exact finite tests",
+            "scientific_verdict": "B2 reviewed correct-with-scope; standard exact quotient and compatible fixed-map localization null control; no source-specific matching quotient established",
+            "narrative_verdict": "faithful",
+            "target_commit": null,
+            "no_continuation": false
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "6c8591c15e4cd5396b39a7b9f5ab95791e886886",
+          "command_ref": {
+            "branch": "research/commands-w3",
+            "commit": "358497c7aba1edb74a68c1f9df79491c0a619a42",
+            "path": "lab/factory/commands/2026-11-24/W3-complete-RH26-B2S-r152-20261124T1845Z-v1.json",
+            "blob_sha": "a19c345f4366628a41a6dc71763a8ea8f9f1e62b",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w3",
+          "commit": "358497c7aba1edb74a68c1f9df79491c0a619a42",
+          "path": "lab/factory/commands/2026-11-24/W3-complete-RH26-B2S-r152-20261124T1845Z-v1.json",
+          "blob_sha": "a19c345f4366628a41a6dc71763a8ea8f9f1e62b",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 153,
+        "recorded_at": "2026-11-24T18:46:58.396782Z",
+        "payload_hash": "26f436d4a2be9d0356258cb6ff0a2197f2392496fef8ed7851349b85d65a2c15",
+        "previous_hash": "88a8b8cb101941be6a659eee04494539737c895a281cda92f421b762d7d39142",
+        "hash": "5007a453ba57ebd9c88d007978729e17749a686a5c1f280f71f0f59c614f04fc"
       }
     ],
     "receipts": {
@@ -18109,6 +18194,30 @@
             "heartbeat_at": "2026-11-24T18:26:10.351772Z",
             "lease_expires_at": "2026-11-24T19:56:10.351772Z"
           }
+        }
+      },
+      "W3-complete-RH26-B2S-r152-20261124T1845Z-v1": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W3-complete-RH26-B2S-r152-20261124T1845Z-v1",
+        "fingerprint": "e595f7aa50655f90564c88830d930b4f9f03b1486351aee8354f44698f3a54f9",
+        "status": "accepted",
+        "type": "complete",
+        "worker_id": "W3",
+        "revision": 153,
+        "recorded_at": "2026-11-24T18:46:58.396782Z",
+        "response": {
+          "status": "completed",
+          "artifact": {
+            "branch": "research/project-coordination",
+            "commit": "7ef6fa9f59bf2f87b4de9c3e5bc48f86bcf0e072",
+            "report_path": "lab/factory/decisions/RH26-B2-R-bac17d47-S/W3-RH26-B2S-20261124T1745Z-v1/REPORT.md",
+            "result_path": "lab/factory/decisions/RH26-B2-R-bac17d47-S/W3-RH26-B2S-20261124T1745Z-v1/RESULT.json",
+            "evidence_class": "source-pinned synthesis of independently reviewed written argument and exact finite tests",
+            "scientific_verdict": "B2 reviewed correct-with-scope; standard exact quotient and compatible fixed-map localization null control; no source-specific matching quotient established",
+            "no_continuation": false,
+            "review_status": "not-applicable"
+          },
+          "recovered": false
         }
       }
     },

@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 107,
-  "updated_at": "2026-11-24T07:25:58.065413Z",
-  "last_writer": "gateway:W2",
+  "revision": 108,
+  "updated_at": "2026-11-24T07:47:04.252089Z",
+  "last_writer": "gateway:W3",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -17,7 +17,7 @@
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
-      "current_task": "RH26-A1"
+      "current_task": null
     },
     "HEALTH": {
       "automation_id": "Automation_6671aff3269081919b1815c32a757238",
@@ -160,10 +160,10 @@
     },
     {
       "id": "rh26-local-height",
-      "status": "ready",
+      "status": "review_pending",
       "domain": "finite arithmetic, p-adic filtrations, dynamical operators; source-anchored CM examples",
       "round": 1,
-      "research_units_consumed": 0,
+      "research_units_consumed": 1,
       "program_id": "RH26-arithmetic-of-the-remainder",
       "program_packet_ref": {
         "branch": "main",
@@ -2853,19 +2853,13 @@
         "commit": "2bbc5269a27b151c71396991c887bfd316dd1522",
         "path": "lab/factory/decisions/plan:rh26-local-height:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1/W2-RH26-A-plan-20261124-v1/PACKET-RH26-A1.md"
       },
-      "status": "running",
+      "status": "completed",
       "attempt": 1,
       "generation": 1,
-      "owner": {
-        "worker_id": "W3",
-        "run_id": "W3-RH26-A1-20261124T0545Z-k8s4",
-        "token": "819f1e51cebfcc8b060387710f441f67bdfeeae0",
-        "generation": 1,
-        "claimed_at": "2026-11-24T05:45:45.245067Z",
-        "heartbeat_at": "2026-11-24T05:45:45.245067Z",
-        "lease_expires_at": "2026-11-24T07:15:45.245067Z"
-      },
-      "authored_by": [],
+      "owner": null,
+      "authored_by": [
+        "W3"
+      ],
       "approval_required": false,
       "created_at": "2026-11-24T05:22:17.595426Z",
       "depends_on": [
@@ -2885,7 +2879,7 @@
           "run_id": "W3-RH26-A1-20261124T0545Z-k8s4",
           "token": "819f1e51cebfcc8b060387710f441f67bdfeeae0",
           "generation": 1,
-          "state": "running",
+          "state": "completed",
           "started_at": "2026-11-24T05:45:45.245067Z",
           "progress_at": "2026-11-24T06:46:44.231645Z",
           "heartbeat_at": "2026-11-24T06:46:44.231645Z",
@@ -2922,9 +2916,47 @@
           ],
           "adopted_checkpoints": [],
           "speculative": false,
-          "replaced_attempt_ids": []
+          "replaced_attempt_ids": [],
+          "completed_at": "2026-11-24T07:47:04.252089Z",
+          "result": {
+            "branch": "research/factory-work",
+            "commit": "c5a2a3f169771163014ec943dec950dccee4c97c",
+            "report_path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/REPORT.md",
+            "result_path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/RESULT.json",
+            "bundle_path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/BUNDLE.json",
+            "task_id": "RH26-A1",
+            "attempt_id": "W3-claim-RH26-A1-r99-20261124T0545Z-k8s4",
+            "host_verified": true
+          }
         }
-      ]
+      ],
+      "winning_attempt_id": "W3-claim-RH26-A1-r99-20261124T0545Z-k8s4",
+      "attempt_history": [
+        {
+          "worker_id": "W3",
+          "run_id": "W3-RH26-A1-20261124T0545Z-k8s4",
+          "token": "819f1e51cebfcc8b060387710f441f67bdfeeae0",
+          "generation": 1,
+          "claimed_at": "2026-11-24T05:45:45.245067Z",
+          "heartbeat_at": "2026-11-24T06:46:44.231645Z",
+          "lease_expires_at": "2026-11-24T07:47:04.252089Z"
+        }
+      ],
+      "result": {
+        "branch": "research/factory-work",
+        "commit": "c5a2a3f169771163014ec943dec950dccee4c97c",
+        "report_path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/REPORT.md",
+        "result_path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/RESULT.json",
+        "bundle_path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/BUNDLE.json",
+        "evidence_class": "exact-finite-test with elementary written derivation and source-normalized literature interpretation; no Lean compilation",
+        "scientific_verdict": "frozen finite tests passed; known inert/split distinction and height-two gain reproduced, no novelty asserted",
+        "no_continuation": false,
+        "review_status": "pending",
+        "contributors": [
+          "W3"
+        ]
+      },
+      "completed_at": "2026-11-24T07:47:04.252089Z"
     },
     {
       "id": "RH26-A2",
@@ -3207,6 +3239,29 @@
         "blob_sha": "142d746135f1e823f55cd84cd03ec0b9cbd864ae",
         "github_actor": "mbilokonsky"
       }
+    },
+    {
+      "id": "RH26-A1-R-c5a2a3f1",
+      "kind": "review",
+      "question_id": "rh26-local-height",
+      "status": "ready",
+      "priority": 20,
+      "depends_on": [
+        "RH26-A1"
+      ],
+      "dedupe_key": "review:c5a2a3f169771163014ec943dec950dccee4c97c",
+      "target_task": "RH26-A1",
+      "target_commit": "c5a2a3f169771163014ec943dec950dccee4c97c",
+      "target_authors": [
+        "W3"
+      ],
+      "resource_keys": [
+        "review:RH26-A1"
+      ],
+      "attempt": 0,
+      "generation": 0,
+      "owner": null,
+      "authored_by": []
     }
   ],
   "processed_intake_ids": [
@@ -10286,6 +10341,79 @@
         "payload_hash": "06d0ae694efd5b62e596b16e9f341b0edfce655af788bfe99695e6ff3a9b89e2",
         "previous_hash": "177cda7345bba7dcbab7466e2e2489dc86fa4adba5bb421947ac7fafa1ca3df3",
         "hash": "42a3cc5f58db1b52fd0f2e7f9712c4eb717d5351293be718e0385b0f909f54a8"
+      },
+      {
+        "id": "W3-complete-RH26A1-r107-20261124T0745Z-h6v2",
+        "type": "complete",
+        "actor": "W3",
+        "role": "worker",
+        "authority_ref": "ee29800499d9884a0ca3fa7a438c5b4b6bcbb3fb:lab/factory/commands/2026-11-24/W3-complete-RH26A1-r107-20261124T0745Z-h6v2.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W3-complete-RH26A1-r107-20261124T0745Z-h6v2",
+          "type": "complete",
+          "expected_revision": 107,
+          "task_id": "RH26-A1",
+          "attempt_id": "W3-claim-RH26-A1-r99-20261124T0545Z-k8s4",
+          "lease_token": "819f1e51cebfcc8b060387710f441f67bdfeeae0",
+          "generation": 1,
+          "data": {
+            "artifact": {
+              "branch": "research/factory-work",
+              "commit": "c5a2a3f169771163014ec943dec950dccee4c97c",
+              "report_path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/REPORT.md",
+              "result_path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/RESULT.json",
+              "bundle_path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/BUNDLE.json"
+            }
+          }
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T07:47:04.252089Z",
+          "artifact": {
+            "ref": {
+              "branch": "research/factory-work",
+              "commit": "c5a2a3f169771163014ec943dec950dccee4c97c",
+              "report_path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/REPORT.md",
+              "result_path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/RESULT.json",
+              "bundle_path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/BUNDLE.json"
+            },
+            "attempt_id": "W3-claim-RH26-A1-r99-20261124T0545Z-k8s4",
+            "task_id": "RH26-A1",
+            "evidence_class": "exact-finite-test with elementary written derivation and source-normalized literature interpretation; no Lean compilation",
+            "scientific_verdict": "frozen finite tests passed; known inert/split distinction and height-two gain reproduced, no novelty asserted",
+            "narrative_verdict": "faithful; coefficient-ring thickness separated from binary support and theta lifting",
+            "target_commit": null,
+            "no_continuation": false,
+            "bundle_validated": true
+          },
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "266e4907dbb0dc866ddd5381041c552fc4df105a",
+          "command_ref": {
+            "branch": "research/commands-w3",
+            "commit": "ee29800499d9884a0ca3fa7a438c5b4b6bcbb3fb",
+            "path": "lab/factory/commands/2026-11-24/W3-complete-RH26A1-r107-20261124T0745Z-h6v2.json",
+            "blob_sha": "7848b25e65d6a2cd611715bec857de29690a2e3e",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w3",
+          "commit": "ee29800499d9884a0ca3fa7a438c5b4b6bcbb3fb",
+          "path": "lab/factory/commands/2026-11-24/W3-complete-RH26A1-r107-20261124T0745Z-h6v2.json",
+          "blob_sha": "7848b25e65d6a2cd611715bec857de29690a2e3e",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 108,
+        "recorded_at": "2026-11-24T07:47:04.252089Z",
+        "payload_hash": "af66bee32e6a28572fb21fbd5d0eacd28da91e84929849aae8ce5ec23c1ddb3b",
+        "previous_hash": "42a3cc5f58db1b52fd0f2e7f9712c4eb717d5351293be718e0385b0f909f54a8",
+        "hash": "6688e63a00c58d7e8865e1480ba1454a174127a1445c76875f53e0bbf9fb5bba"
       }
     ],
     "receipts": {
@@ -12395,6 +12523,34 @@
             "lease_expires_at": "2026-11-24T08:55:58.065413Z"
           }
         }
+      },
+      "W3-complete-RH26A1-r107-20261124T0745Z-h6v2": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W3-complete-RH26A1-r107-20261124T0745Z-h6v2",
+        "fingerprint": "f846a72cfd08de6992885a4ebb641d975ae445e9dbee5d902f26e03628460a4a",
+        "status": "accepted",
+        "type": "complete",
+        "worker_id": "W3",
+        "revision": 108,
+        "recorded_at": "2026-11-24T07:47:04.252089Z",
+        "response": {
+          "status": "completed",
+          "artifact": {
+            "branch": "research/factory-work",
+            "commit": "c5a2a3f169771163014ec943dec950dccee4c97c",
+            "report_path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/REPORT.md",
+            "result_path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/RESULT.json",
+            "bundle_path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/BUNDLE.json",
+            "evidence_class": "exact-finite-test with elementary written derivation and source-normalized literature interpretation; no Lean compilation",
+            "scientific_verdict": "frozen finite tests passed; known inert/split distinction and height-two gain reproduced, no novelty asserted",
+            "no_continuation": false,
+            "review_status": "pending",
+            "contributors": [
+              "W3"
+            ]
+          },
+          "recovered": false
+        }
       }
     },
     "outbox": [
@@ -13422,6 +13578,25 @@
           "authority": "trusted-gateway"
         },
         "resolution_ref": "GATEWAY/gateway-reconcile-outbox-r102-69c7093b0c400f82"
+      },
+      {
+        "id": "W3-complete-RH26A1-r107-20261124T0745Z-h6v2:0",
+        "kind": "ProjectFindingBundle",
+        "payload": {
+          "artifact": {
+            "branch": "research/factory-work",
+            "commit": "c5a2a3f169771163014ec943dec950dccee4c97c",
+            "report_path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/REPORT.md",
+            "result_path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/RESULT.json",
+            "bundle_path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/BUNDLE.json"
+          },
+          "task_id": "RH26-A1",
+          "worker_id": "W3",
+          "contributors": [
+            "W3"
+          ]
+        },
+        "status": "pending"
       }
     ],
     "health": "unknown",

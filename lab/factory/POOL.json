@@ -1,8 +1,8 @@
 {
   "schema": "research-worker-pool-v2",
-  "revision": 96,
-  "updated_at": "2026-11-24T05:18:25.798720Z",
-  "last_writer": "gateway:FRONT_DESK",
+  "revision": 97,
+  "updated_at": "2026-11-24T05:20:07.982419Z",
+  "last_writer": "gateway:W2",
   "status": "ready",
   "summary": "F001-U2 independent review complete (correct-with-scope/faithful). F001-S2 synthesis ready; no selected-law YM physical rate.",
   "policy_ref": "main:lab/factory/CONTROL.json",
@@ -13,7 +13,7 @@
     },
     "W2": {
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
-      "current_task": null
+      "current_task": "plan:rh26-local-height:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1"
     },
     "W3": {
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
@@ -2630,16 +2630,24 @@
       "id": "plan:rh26-local-height:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1",
       "kind": "plan",
       "question_id": "rh26-local-height",
-      "status": "ready",
+      "status": "running",
       "priority": 30,
       "depends_on": [],
       "dedupe_key": "portfolio:RH26-arithmetic-of-the-remainder:rh26-local-height",
       "resource_keys": [
         "publication"
       ],
-      "owner": null,
-      "attempt": 0,
-      "generation": 0,
+      "owner": {
+        "worker_id": "W2",
+        "run_id": "W2-RH26-A-plan-20261124-v1",
+        "token": "d1f0da6f3ea954a0c31bc0dcfc6537b010344b2e",
+        "generation": 1,
+        "claimed_at": "2026-11-24T05:20:07.982419Z",
+        "heartbeat_at": "2026-11-24T05:20:07.982419Z",
+        "lease_expires_at": "2026-11-24T06:50:07.982419Z"
+      },
+      "attempt": 1,
+      "generation": 1,
       "authored_by": [],
       "task": "How can iteration increase arithmetic divisibility while support-level observations plateau? Compare the actual CM invariant-derivation example with cyclic integer differences and lift-ambiguity controls. Read exact RH26 packet \u00a73, especially A1\u2013A3, not a general claim about automorphic correspondence.",
       "success": "Freeze distinct A1 lemniscate exact recurrence/inert-vs-split prime test, A2 cyclic integer difference/Smith valuation test, and A3 integer-lift ambiguity of Groovy ECA mismatch as separate bounded packets where tractable. Each requires source pins, independent reproducer, explicit known-math vs explanatory leverage, and stop/falsifier. A4 only as a genuinely evidence-derived followup. Preserve LIFT26 independent review.",
@@ -8894,6 +8902,53 @@
         "payload_hash": "e32ffde3b5fe5053a5ce832bd1dd8fac74ce812274600ba5eeff8b7000b15ab4",
         "previous_hash": "f95d2e451a5daf01b2afa942f60844a3e7e6c760e19f680e523248785a408860",
         "hash": "7a29b4648fdc74aac3a2260518cd9693da74ec70e3d6cca42e6c2ca8a2afa40d"
+      },
+      {
+        "id": "W2-claim-RH26-A-plan-20261124-v1",
+        "type": "claim",
+        "actor": "W2",
+        "role": "worker",
+        "authority_ref": "df8cf0dd0a33107b32cdf626b77df9327ff324ff:lab/factory/commands/2026-11-24/W2-claim-RH26-A-plan-20261124-v1.json",
+        "command": {
+          "schema": "lab-command-v1",
+          "id": "W2-claim-RH26-A-plan-20261124-v1",
+          "type": "claim",
+          "expected_revision": 96,
+          "task_id": "plan:rh26-local-height:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1",
+          "run_id": "W2-RH26-A-plan-20261124-v1",
+          "data": {}
+        },
+        "context_hash": "4ff2061e1b2778362a83007a409baf82a2ddcd6b07e136d103919edf017eb8c0",
+        "verified_inputs": {
+          "now": "2026-11-24T05:20:07.982419Z",
+          "artifact": null,
+          "proposal": null,
+          "terminal_run_ref": null,
+          "user_decision": null,
+          "lease_token": "d1f0da6f3ea954a0c31bc0dcfc6537b010344b2e",
+          "command_ref": {
+            "branch": "research/commands-w2",
+            "commit": "df8cf0dd0a33107b32cdf626b77df9327ff324ff",
+            "path": "lab/factory/commands/2026-11-24/W2-claim-RH26-A-plan-20261124-v1.json",
+            "blob_sha": "da9432807a074c2697665a23d08c650e44db3a1c",
+            "github_actor": "mbilokonsky"
+          },
+          "checkpoint": null
+        },
+        "command_ref": {
+          "branch": "research/commands-w2",
+          "commit": "df8cf0dd0a33107b32cdf626b77df9327ff324ff",
+          "path": "lab/factory/commands/2026-11-24/W2-claim-RH26-A-plan-20261124-v1.json",
+          "blob_sha": "da9432807a074c2697665a23d08c650e44db3a1c",
+          "github_actor": "mbilokonsky"
+        },
+        "from": "running",
+        "to": "running",
+        "revision": 97,
+        "recorded_at": "2026-11-24T05:20:07.982419Z",
+        "payload_hash": "8f601e3c32b7211023d31132a24bf8542952b6e3034d0d5b0e0cd4523728ecf8",
+        "previous_hash": "7a29b4648fdc74aac3a2260518cd9693da74ec70e3d6cca42e6c2ca8a2afa40d",
+        "hash": "e3ba0d1528b0b94a362201dcc9882f9b2efbdba0a052493235ddb349f0c354d4"
       }
     ],
     "receipts": {
@@ -10748,6 +10803,28 @@
           ],
           "program_id": "RH26-arithmetic-of-the-remainder",
           "review_target_at": "2026-11-27T05:18:25.798720Z"
+        }
+      },
+      "W2-claim-RH26-A-plan-20261124-v1": {
+        "schema": "lab-command-receipt-v1",
+        "id": "W2-claim-RH26-A-plan-20261124-v1",
+        "fingerprint": "41037e50c0606b42b6b85062d3c1b9c2c5b9d744c635661321d12765300389d5",
+        "status": "accepted",
+        "type": "claim",
+        "worker_id": "W2",
+        "revision": 97,
+        "recorded_at": "2026-11-24T05:20:07.982419Z",
+        "response": {
+          "task_id": "plan:rh26-local-height:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1",
+          "owner": {
+            "worker_id": "W2",
+            "run_id": "W2-RH26-A-plan-20261124-v1",
+            "token": "d1f0da6f3ea954a0c31bc0dcfc6537b010344b2e",
+            "generation": 1,
+            "claimed_at": "2026-11-24T05:20:07.982419Z",
+            "heartbeat_at": "2026-11-24T05:20:07.982419Z",
+            "lease_expires_at": "2026-11-24T06:50:07.982419Z"
+          }
         }
       }
     },

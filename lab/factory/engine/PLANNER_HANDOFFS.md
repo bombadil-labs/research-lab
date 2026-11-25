@@ -108,3 +108,22 @@ C remains unapproved. Publication/ideation external effects are not replayable h
 `python3 -m unittest discover -s lab/factory/tests -v` includes pure reducer and
 fake-API crash tests. These are operational tests, not a formal proof, live scheduler
 canary, independent scientific review, or new research finding.
+
+
+## Empty expired planner (November 25, user-authorized)
+
+When recovery is impossible because no original handoff or artifact was
+committed, HEALTH alone may issue `fence_empty_planner` in v4 running mode.
+Use the current revision, actual task ID, unique command ID and
+`data: {source_run_id, source_generation}`. Require an expired lease,
+three hours without heartbeat, active authorization, no accepted handoff,
+no existing descendants or result, and remaining execution retry capacity.
+The trusted host checks absence of the entire original run namespace at a
+pinned coordination commit; any present artifact blocks automatic fencing.
+This is a point-in-time observation, not proof the old process has stopped.
+Late immutable orphan files do not confer publication rights; flag them
+for assessment. The reducer retains the original owner and observation in
+attempt history, increments generation, releases that owner's slot and
+returns the same task to ready. The ordinary claim path applies the current
+method policy to the next execution. No scientific or external effect is
+replayed. An accepted receipt is required; no direct POOL changes.

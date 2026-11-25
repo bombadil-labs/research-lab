@@ -15,7 +15,10 @@
     "content_sha256": "96dbfbef452db62edcb2feab3a6966e6348da24de28c768401af7a050c46aa4d"
   },
   "proposed_scheduler_count": 1,
-  "proposed_modes": ["audit", "explore"],
+  "proposed_modes": [
+    "audit",
+    "prospect"
+  ],
   "independence": "different-stable-reviewer-with-full-contributor-and-adoption-exclusions",
   "interchanges": {
     "input": "task-state-and-goal-with-literal-carried-facts",
@@ -29,23 +32,61 @@
     "sparse_bridge_lane_required": true,
     "duplicate_support_deduplication_required": true
   },
-  "proposed_cadence_hours": [1, 3, 6, 12],
+  "proposed_cadence_hours": [
+    1,
+    3,
+    6,
+    12
+  ],
   "cadence_rules": [
-    {"condition": "eligible-at-least-six-and-recent-useful-progress", "hours": 1},
-    {"condition": "eligible-at-least-six-without-recent-useful-progress", "hours": 3, "qualification": "epoch-effort-and-low-yield-stop-gates-still-apply"},
-    {"condition": "eligible-two-through-five", "hours": 3},
-    {"condition": "eligible-one", "hours": 6},
-    {"condition": "no-eligible-unit-but-other-work-or-resolvable-blocker", "hours": 12},
-    {"condition": "first-complete-empty-pass-with-verified-quiet", "hours": 6},
-    {"condition": "second-complete-empty-pass-same-epoch-both-modes-covered-and-quiescence-verified", "action": "disable-only-this-maintenance-job"}
+    {
+      "condition": "eligible-at-least-six-and-recent-useful-progress",
+      "hours": 1
+    },
+    {
+      "condition": "eligible-at-least-six-without-recent-useful-progress",
+      "hours": 3,
+      "qualification": "epoch-effort-and-low-yield-stop-gates-still-apply"
+    },
+    {
+      "condition": "eligible-two-through-five",
+      "hours": 3
+    },
+    {
+      "condition": "eligible-one",
+      "hours": 6
+    },
+    {
+      "condition": "no-eligible-unit-but-other-work-or-resolvable-blocker",
+      "hours": 12
+    },
+    {
+      "condition": "first-complete-empty-pass-with-verified-quiet",
+      "hours": 6
+    },
+    {
+      "condition": "second-complete-empty-pass-same-epoch-both-modes-covered-and-quiescence-verified",
+      "action": "disable-only-this-maintenance-job"
+    }
   ],
   "non_noop_outcomes": [
-    "busy", "gate-blocked", "capacity-blocked", "self-review-ineligible",
-    "source-unavailable", "rate-limited", "interrupted", "partial-scan",
-    "budget-exhausted", "pending-command", "pending-review", "liveness-unknown"
+    "busy",
+    "gate-blocked",
+    "capacity-blocked",
+    "self-review-ineligible",
+    "source-unavailable",
+    "rate-limited",
+    "interrupted",
+    "partial-scan",
+    "budget-exhausted",
+    "pending-command",
+    "pending-review",
+    "liveness-unknown",
+    "waiting-for-research"
   ],
   "epoch_inputs": [
-    "semantic-catalog-digest", "relevant-accepted-evidence-and-assessment-identities",
+    "semantic-catalog-digest",
+    "relevant-accepted-evidence-and-assessment-identities",
     "maintenance-scope-and-candidate-generation-policy"
   ],
   "noop_rule": {
@@ -56,7 +97,8 @@
     "no_outstanding_in_scope_assessments_or_admissions": true,
     "authoritative_pool_and_scheduler_quiescence_verified": true,
     "unknown_is_quiet": false,
-    "meaning": "no-work-in-declared-inventory-not-global-mathematical-exhaustion"
+    "meaning": "no-work-in-declared-inventory-not-global-mathematical-exhaustion",
+    "no_outstanding_validation_experiments_or_reviews": true
   },
   "rearm_proposal": {
     "actor": "existing-HEALTH-after-explicit-installation-of-narrow-permission",
@@ -67,13 +109,93 @@
   },
   "activation_requirements": [
     "standalone-exact-method-review-admission-including-registered-seeds",
-    "separate-bounded-exploration-admission-within-authorized-scope",
-    "gateway-persisted-inventory-coverage-epoch-cursor-and-cadence",
+    "enforced-nonexperimental-maintenance-role",
+    "standing-graph-validation-project-with-bounded-experiment-request-admission",
+    "separate-experiment-execution-and-independent-review-by-existing-workers",
+    "gateway-persisted-separated-inventories-coverage-epoch-cursor-and-cadence",
     "independent-review-and-dependency-reassessment-evaluations",
     "scheduler-acknowledgement-and-registry",
     "verified-ordinary-admission-for-first-run"
   ],
   "scientific_evaluations_executed": 0,
   "operational_evaluations_executed": 0,
-  "evaluation_specification": "GRAPH-CULTIVATION.md#6-evaluations-before-activation"
+  "evaluation_specification": "GRAPH-CULTIVATION.md#6-evaluations-before-activation",
+  "design_revision": 2,
+  "maintenance_execution_policy": {
+    "experiments_allowed": false,
+    "allowed_basis": "existing-evidence-and-nonexperimental-record-checks",
+    "allowed_operations": [
+      "inspect-existing-evidence",
+      "correct-tags-and-provenance",
+      "record-uncertainty-and-candidates",
+      "review-existing-evidence-with-independence",
+      "apply-source-supported-amendments-through-gateway",
+      "schema-reference-hash-and-duplicate-checks",
+      "graph-queries-and-declared-contract-checks",
+      "submit-bounded-experiment-requests",
+      "integrate-independently-reviewed-results"
+    ],
+    "prohibited_operations": [
+      "numerical-or-symbolic-scientific-trials",
+      "parameter-sweeps",
+      "counterexample-search-experiments",
+      "empirical-reproduction-runs",
+      "benchmarks-and-new-cost-measurements",
+      "synthetic-controls",
+      "experimental-review-reproductions"
+    ],
+    "decision_rule": "new-experimental-outcome-needed-for-justification-means-request-research-and-retain-unresolved-status",
+    "tiny_experiment_exception": false,
+    "new_derivation_promotion": "requires-research-review-not-editorial-relabeling",
+    "existing_review_requirements": "unchanged",
+    "enforcement_required": [
+      "role-and-task-admission",
+      "tool-permissions",
+      "worker-instructions"
+    ]
+  },
+  "validation_project": {
+    "proposed_project_id": "graph-validation",
+    "title": "Graph Validation",
+    "status": "proposed-not-created",
+    "lifetime": "ongoing-project-with-bounded-individually-admitted-tasks",
+    "scope": "validate-exact-existing-or-proposed-graph-claims-transports-applicability-compositions-and-cost-comparisons",
+    "requester": "maintenance",
+    "experiment_executor": "existing-eligible-research-worker",
+    "reviewer": "different-eligible-stable-worker-with-contributor-exclusions",
+    "graph_writer": "trusted-projector-from-admitted-evidence-and-review",
+    "per_task_human_reapproval": "not-required-for-within-scope-tasks-after-project-installation",
+    "new_unrelated_agendas": "require-separate-legitimate-authorization",
+    "request_fields": [
+      "exact-target-revisions",
+      "source-evidence",
+      "uncertainty-or-competing-hypotheses",
+      "bounded-procedure-and-domain",
+      "controls",
+      "falsifier",
+      "effort-and-stop-bound",
+      "measurements-or-proof-obligations",
+      "positive-negative-inconclusive-graph-dispositions",
+      "contributors-and-review-exclusions",
+      "dedupe-key",
+      "dependencies"
+    ],
+    "lifecycle": [
+      "observation",
+      "immutable-request",
+      "gateway-admission",
+      "research-execution",
+      "independent-review",
+      "attributed-graph-update"
+    ],
+    "candidate_before_validation": "permitted-if-explicitly-unresolved-with-no-support-promotion",
+    "successful_execution_implies_true_edge": false,
+    "negative_and_inconclusive_results_preserved": true
+  },
+  "inventory_partition": {
+    "maintenance": "nonexperimental-eligible-units",
+    "research": "separate-validation-experiments-and-reviews",
+    "waiting_policy": "waiting-for-research-at-slower-cadence-not-noop",
+    "experimental_backlog_increases_maintenance_urgency": false
+  }
 }

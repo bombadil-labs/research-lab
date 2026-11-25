@@ -207,3 +207,59 @@ def fence_empty_planner(state, command, principal, facts):
     worker['current_task'] = None
     return {'task_id':t['id'], 'status':'ready', 'source_generation':o['generation'],
             'generation':t['generation'], 'source_run_id':o['run_id']}
+
+def fence_empty_ideation(state, command, principal, facts):
+    """Fence only a silent ideation attempt with a host-verified empty proposal namespace.
+
+    This revokes the old publication token without asserting scheduler death.
+    A partial or completed proposal blocks automatic fencing: its contents must
+    be assessed rather than silently thrown away.
+    """
+    from machine import require, task as get_task, dt, SHA
+    m = state['_engine']
+    require(m.get('attempt_mode') == 'v4' and m.get('mode') == 'ideating'
+            and facts.control.get('enabled') is True
+            and principal.role in {'worker', 'health'}, 'Ideation recovery requires an active worker or HEALTH')
+    t = get_task(state, command.get('task_id'))
+    gate = state.get('approval_gate') or {}
+    require(t.get('kind') == 'ideate' and t.get('status') == 'running'
+            and gate.get('status') == 'ideating' and gate.get('task_id') == t['id']
+            and not t.get('result'), 'Not the sole unfinished ideation task')
+    o = t.get('owner') or {}
+    d = command.get('data', {})
+    require(o.get('run_id') and d.get('source_run_id') == o['run_id']
+            and type(d.get('source_generation')) is int
+            and d['source_generation'] == o.get('generation') == t.get('generation'),
+            'Stale ideation owner identity')
+    require(dt(o['lease_expires_at']) <= dt(facts.now)
+            and (dt(facts.now) - dt(o['heartbeat_at'])).total_seconds() >= 10800,
+            'Ideation must be expired and silent for three hours')
+    require(not any(e.get('type') == 'propose'
+                    and e.get('command', {}).get('task_id') == t['id']
+                    for e in m['journal']), 'Accepted proposal already exists')
+    require(not any(e.get('kind') in {'NotifyProposal', 'SuspendRegisteredWorkers'}
+                    and not e.get('resolution_ref') for e in m.get('outbox', [])),
+            'Unresolved proposal effects require assessment')
+    require(not any(x['id'] != t['id'] and x['status'] in {'ready', 'running', 'blocked', 'needs_recovery'}
+                    for x in state['tasks']), 'New work requires assessing the ideation gate')
+    evidence = facts.artifact or {}
+    observed = evidence.get('empty_ideation_namespace')
+    require(observed == {'task_id': t['id'], 'run_id': o['run_id'],
+                         'generation': o['generation']}
+            and SHA.fullmatch(evidence.get('observed_commit', '')) is not None,
+            'Trusted pinned absence of all original proposal files required')
+    require(t.get('attempt', 0) <= facts.control['budgets']['max_execution_retries'],
+            'Ideation retries exhausted; assess or divide the task')
+    worker = state['workers'].get(o['worker_id'])
+    require(worker is not None and worker.get('current_task') == t['id'],
+            'Original ideator worker slot mismatch')
+    old = deepcopy(o)
+    old.update(disposition='empty-ideation-fenced', fenced_at=facts.now,
+               fenced_by=principal.worker, observed_commit=evidence['observed_commit'],
+               scheduler_liveness='not asserted')
+    t.setdefault('attempt_history', []).append(old)
+    t.update(status='ready', owner=None, generation=t['generation'] + 1)
+    worker['current_task'] = None
+    return {'task_id': t['id'], 'status': 'ready', 'source_run_id': o['run_id'],
+            'source_generation': o['generation'], 'generation': t['generation'],
+            'prior_findings': 'none found at pinned proposal namespace'}

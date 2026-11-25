@@ -75,3 +75,16 @@ After approval, ordinary evidence-derived follow-ups are automatic again. Human 
 ## 6. Failure boundaries
 
 The worker must not enter ideation merely because it cannot review its own work, capacity is occupied, a lease expired, or a synthesis has not yet replenished the queue. No endless proposal generation while waiting. Health may recover an already written proposal after a failed final pointer write; it must not invent an approval or run the proposed tests. All writes remain fenced and append-only where appropriate. These are cooperative orchestration rules, not an exactly-once platform guarantee.
+
+## Recovery of a silent ideator (November 25, user-authorized)
+
+A claimed ideation task remains the exclusive gate even if its lease expires.
+Do not create another epoch or discard the first worker's findings.
+Follow `engine/PLANNER_HANDOFFS.md` for `fence_empty_ideation` and
+`resume_ideation`: the host searches the original proposal run namespace at
+a pinned coordination commit; **any saved partial or complete file blocks
+automatic empty fencing and requires evidence-based assessment**. After
+accepted empty fencing, re-claim the same task with a fresh token and a
+180-minute lease, keeping the earlier attempt in immutable history. A second
+failure consumes the existing retry budget; decompose the next slate rather
+than silently extending it. No approval hold or schedule change is implied.

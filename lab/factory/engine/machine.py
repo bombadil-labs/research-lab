@@ -581,6 +581,9 @@ def apply(old,c,p,f):
     elif typ=='fence_empty_planner':
         from handoffs import fence_empty_planner
         response=fence_empty_planner(s,c,p,f)
+    elif typ=='fence_empty_ideation':
+        from handoffs import fence_empty_ideation
+        response=fence_empty_ideation(s,c,p,f)
     elif typ=='recover_handoff':
         from handoffs import recover_handoff
         response=recover_handoff(s,c,p,f)
@@ -814,6 +817,33 @@ def apply(old,c,p,f):
              'attempt':0,'generation':0,'authored_by':[],'task':seed['original_words'],
              'success':'Freeze one bounded source-grounded task for this actual user request, not a substituted question.',
              'stop':'Missing permission, ambiguous goal or no discriminating test: report rather than invent.'})
+    elif typ=='resume_ideation':
+        require(m['mode']=='ideating' and p.role=='worker','Only an admitted worker can resume ideation')
+        t=task(s,c.get('task_id'))
+        gate=s.get('approval_gate') or {}
+        require(t['kind']=='ideate' and t['status']=='ready'
+                and gate.get('status')=='ideating' and gate.get('task_id')==t['id'],
+                'The original exhaustion task must remain the sole ideation gate')
+        require(t.get('attempt_history') and
+                t['attempt_history'][-1].get('disposition')=='empty-ideation-fenced',
+                'Missing verified silent-attempt fencing')
+        require(t.get('attempt',0)<=f.control['budgets']['max_execution_retries'],
+                'Retry budget exhausted; break down the ideation pass')
+        exhaustible(s,f,exclude=t['id'])
+        require(f.lease_token and c.get('run_id'),'Host token and new run required')
+        require(not any(a.get('worker_id')==p.worker for _,a in live_owners(s))
+                and not any(x['status']=='running' for x in s['tasks']),
+                'Another task or worker still owns the publication lane')
+        t['attempt']=t.get('attempt',0)+1
+        t['generation']=t.get('generation',0)+1
+        t['owner']={'worker_id':p.worker,'run_id':c['run_id'],'token':f.lease_token,
+                    'generation':t['generation'],'claimed_at':f.now,'heartbeat_at':f.now,
+                    'lease_expires_at':iso(now+timedelta(minutes=180))}
+        t['status']='running'
+        s['workers'][p.worker]['current_task']=t['id']
+        response={'task_id':t['id'],'owner':deepcopy(t['owner']),
+                  'previous_attempts':len(t['attempt_history']),
+                  'same_exhaustion_epoch':True}
     elif typ=='ideate':
         require(m['mode']=='running' and p.role=='worker','Wrong mode/actor')
         exhaustible(s,f);require(f.lease_token,'Host lease token required')
@@ -822,7 +852,7 @@ def apply(old,c,p,f):
              'resource_keys':['publication','ideation'],'attempt':1,'generation':1,'authored_by':[],
              'owner':{'worker_id':p.worker,'run_id':c.get('run_id',c['id']),'token':f.lease_token,
                       'generation':1,'claimed_at':f.now,'heartbeat_at':f.now,
-                      'lease_expires_at':iso(now+timedelta(minutes=90))}})
+                      'lease_expires_at':iso(now+timedelta(minutes=180))}})
         s['workers'][p.worker]['current_task']=tid;m['mode']='ideating'
         s['approval_gate']={'status':'ideating','task_id':tid}
         response={'task_id':tid,'owner':deepcopy(task(s,tid)['owner'])}

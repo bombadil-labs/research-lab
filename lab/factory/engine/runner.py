@@ -481,6 +481,31 @@ def host_facts(api,command,state,control,source):
                     (is_legacy and verified.get('attempt_id') is None),
                     'RESULT attempt_id does not match its source')
         f=replace(f,artifact=verified)
+    elif kind=='fence_empty_ideation':
+        # Never infer missing proposals from the queue alone. Search every
+        # exhaustion-epoch directory at the pinned coordination commit.
+        t=next((x for x in state['tasks'] if x['id']==command.get('task_id')),None)
+        require(t and t.get('kind')=='ideate','Ideation task missing')
+        o=t.get('owner') or {}
+        require(ID.fullmatch(t['id']) and ID.fullmatch(o.get('run_id','')),
+                'Invalid original ideation namespace')
+        pinned=api.head(COORD)
+        root=api.request('GET','contents/lab/factory/proposals?ref='+quote(pinned,safe=''))
+        require(isinstance(root,list),'Cannot attest proposal namespace absence')
+        for epoch in root:
+            require(isinstance(epoch,dict) and epoch.get('type') in {'dir','file'},
+                    'Unexpected proposal root entry')
+            if epoch.get('type')=='file':
+                require(o['run_id'] not in epoch.get('path',''),
+                        'Original proposal evidence exists outside a run directory')
+                continue
+            path=epoch['path'].rstrip('/')+'/'+o['run_id']
+            observed=api.request('GET','contents/'+quote(path,safe='/')+
+                                 '?ref='+quote(pinned,safe=''))
+            require(observed is None,'Original ideator has proposal or partial evidence; assess it before fencing')
+        f=replace(f,artifact={'empty_ideation_namespace':{
+            'task_id':t['id'],'run_id':o['run_id'],'generation':o['generation']},
+            'observed_commit':pinned})
     elif kind=='fence_empty_planner':
         t=next((x for x in state['tasks'] if x['id']==command.get('task_id')),None)
         require(t and t.get('kind') in {'plan','synthesis'},'Planner missing')

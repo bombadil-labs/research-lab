@@ -1,5 +1,18 @@
 # A reusable-method memory for the lab
 
+## Situated route refinement
+
+[METHOD_CARTOGRAPHY.md](../../engine/METHOD_CARTOGRAPHY.md) adds explicit carried
+facts, bounded route checking/search, scoped composition candidates, and records
+of changed salience, breakdown constraints, unvisited frontiers and honest
+encounters (including partial overlap and none). New policy-v2 claims must
+record a useful change or `no-change`; existing v1 runs keep their contract.
+The original historical backfill below is preserved. Two additional unassessed
+operational adapters in `seeds/20261125-transports.json` distinguish a Gram-only
+summary from the same summary with its original integer matrix retained, and
+enable a separate index calculation only in the latter case. Their exact
+registered revisions appear alongside the original 27 definitions.
+
 The lab now returns a scientific result together with any useful method,
 applicability boundary, counterexample or cost observation discovered while
 obtaining it. Future admitted runs retrieve those records, test whether they

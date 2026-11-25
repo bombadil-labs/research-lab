@@ -121,7 +121,20 @@ def validate_method(method):
             text(anchor.get(key), 'Algorithm ' + key)
         strings(anchor.get('aliases', []), 'Algorithm aliases')
         require(anchor.get('relationship') in ANCHORS, 'Algorithm relationship must distinguish use from resemblance')
+    from method_routes import validate_method as validate_transport_method
+    validate_transport_method(method)
     return method
+
+
+def validate_costs(costs):
+    require(isinstance(costs, dict) and set(costs) <= set(PHASES), 'Separate cost phases')
+    for phase in costs.values():
+        require(isinstance(phase, dict), 'Cost phase must be an object')
+        for name, value in phase.items():
+            text(name, 'Cost metric name')
+            require(value is None or (type(value) in {int, float} and math.isfinite(value) and value >= 0),
+                    'Measured nonnegative costs or explicit null required')
+    return costs
 
 
 def validate_use(use):
@@ -135,14 +148,7 @@ def validate_use(use):
     text(use.get('scope'), 'Use scope')
     require(isinstance(use.get('context'), dict), 'Observed preconditions required')
     refs(use.get('evidence'))
-    costs = use.get('costs')
-    require(isinstance(costs, dict) and set(costs) <= set(PHASES), 'Separate cost phases')
-    for phase in costs.values():
-        require(isinstance(phase, dict), 'Cost phase must be an object')
-        for name, value in phase.items():
-            text(name, 'Cost metric name')
-            require(value is None or (type(value) in {int, float} and math.isfinite(value) and value >= 0),
-                    'Measured nonnegative costs or explicit null required')
+    validate_costs(use.get('costs'))
     if use.get('baseline') is not None:
         baseline = use['baseline']
         require(isinstance(baseline, dict), 'Baseline object')
@@ -174,6 +180,9 @@ def validate_bundle(bundle):
         text(assessment.get('scope'), 'Assessment scope')
         text(assessment.get('rationale'), 'Assessment rationale')
         refs(assessment.get('evidence'))
+    if 'cartography' in bundle:
+        from method_cartography import validate
+        validate(bundle['cartography'], uses)
     return bundle
 
 
@@ -226,6 +235,7 @@ def method_key(ref):
 
 
 def project(records, concepts):
+    records = list(records)
     validate_concepts(concepts)
     methods, uses, assessments = {}, {}, {}
     concept_ids = {c['id'] for c in concepts['concepts']}
@@ -237,6 +247,8 @@ def project(records, concepts):
             require(set(method['concepts']) <= concept_ids, 'Unknown method concepts')
             require(all(m['from'] in concept_ids and m['to'] in concept_ids for m in method.get('mappings', [])),
                     'Unknown mapping endpoint concept')
+            require(all(t['from'] in concept_ids and t['to'] in concept_ids for t in method.get('transports', [])),
+                    'Unknown transport endpoint concept')
             ref = {**artifact, 'method_id': method['id'], 'method_sha256': digest(method)}
             key = method_key(ref)
             entry = {'revision_id': key, 'definition_ref': ref, 'method': method, 'origin': origin,
@@ -271,11 +283,18 @@ def project(records, concepts):
             unresolved.append({'id': key, 'kind': 'use-target', 'ref': entry['use']['method_ref']})
         else:
             entry['precondition_check'] = preconditions(target['method'], entry['use']['context'])
+    for method in methods.values():
+        for step in method['method'].get('composition', {}).get('steps', []):
+            if method_key(step['method_ref']) not in methods:
+                unresolved.append({'id': method['revision_id'], 'kind': 'composition-component',
+                                   'ref': step['method_ref']})
+    from method_cartography import project as project_cartography
     result = {'schema': CATALOG_SCHEMA, 'authority': 'none', 'inference': 'none',
               'concepts': concepts['concepts'], 'methods': [methods[k] for k in sorted(methods)],
               'uses': [{'id': k, **uses[k]} for k in sorted(uses)],
               'assessments': [{'id': k, **assessments[k]} for k in sorted(assessments)],
               'unresolved_references': unresolved,
+              'cartography': project_cartography(records),
               'cost_warning': 'Historical unmeasured costs are unknown. No aggregate improvement is inferred.'}
     result['content_sha256'] = digest(result)
     return result
@@ -343,6 +362,8 @@ def search(catalog, query='', *, context=None, concepts=(), source=None, target=
                        'preconditions': check, 'matching_concepts': sorted(query_concepts.intersection(expanded)),
                        'algorithm_anchors': matched_anchors, 'mappings': mappings if source or target or relation else method.get('mappings', []),
                        'authority': 'advisory-only', 'limitations': method['limitations']})
+        output[-1]['transports'] = method.get('transports', [])
+        output[-1]['composition'] = method.get('composition')
     return sorted(output, key=lambda x: (-x['score'], x['title'], x['revision_id']))[:limit]
 
 
@@ -370,6 +391,19 @@ def extend_graph(graph, catalog):
                  'from': ['concept:' + mapping['from']], 'to': ['concept:' + mapping['to']]},
                  'scope': method['scope'], 'mapping': mapping, 'evidence': [entry['definition_ref']]}
             aid = 'assertion:' + digest(a); assertions[aid] = {'id': aid, **a}
+        for transport in method.get('transports', []):
+            a = {'predicate': 'transport_contract', 'roles': {'method': [mid],
+                 'from': ['concept:' + transport['from']], 'to': ['concept:' + transport['to']]},
+                 'scope': method['scope'], 'transport': transport, 'evidence': [entry['definition_ref']],
+                 'authority': 'advisory-only'}
+            aid = 'assertion:' + digest(a); assertions[aid] = {'id': aid, **a}
+        for i, step in enumerate(method.get('composition', {}).get('steps', [])):
+            target = method_key(step['method_ref'])
+            nodes.setdefault(target, {'id': target, 'kind': 'UnresolvedMethod', 'ref': step['method_ref']})
+            a = {'predicate': 'composed_from', 'roles': {'method': [mid], 'component': [target]},
+                 'step': i + 1, 'transport_id': step['transport_id'], 'scope': method['scope'],
+                 'evidence': [entry['definition_ref']], 'authority': 'none'}
+            aid = 'assertion:' + digest(a); assertions[aid] = {'id': aid, **a}
         for anchor in method.get('algorithm_anchors', []):
             algid = 'algorithm:' + anchor['id']
             existing = nodes.get(algid, {})
@@ -393,6 +427,8 @@ def extend_graph(graph, catalog):
             a = {'predicate': predicate, 'roles': {'record': [entry['id']], 'method': [target]},
                  'scope': entry[field]['scope'], 'evidence': entry[field]['evidence']}
             aid = 'assertion:' + digest(a); assertions[aid] = {'id': aid, **a}
+    from method_cartography import extend_graph as extend_cartography
+    extend_cartography(nodes, assertions, catalog)
     graph.update(nodes=[nodes[k] for k in sorted(nodes)], assertions=[assertions[k] for k in sorted(assertions)],
                  methods_digest=catalog['content_sha256'])
     graph.pop('content_sha256', None)
@@ -408,7 +444,22 @@ if __name__ == '__main__':
     parser.add_argument('--relation', choices=sorted(MAPPINGS))
     parser.add_argument('--context', default='{}', help='JSON observed applicability facts')
     parser.add_argument('--reviewed-only', action='store_true'); parser.add_argument('--limit', type=int, default=5)
+    actions = parser.add_mutually_exclusive_group()
+    actions.add_argument('--check-route', help='JSON file with an explicit pinned route')
+    actions.add_argument('--compose-route', help='Return an unregistered candidate with its full expansion')
+    actions.add_argument('--find-routes', help='JSON file with initial/goal states and optional bounded budgets')
     args = parser.parse_args()
-    print(json.dumps(search(json.loads(Path(args.catalog).read_text()), args.query,
-          context=json.loads(args.context), concepts=args.concept, source=args.source, target=args.target,
-          relation=args.relation, reviewed_only=args.reviewed_only, limit=args.limit), indent=2))
+    catalog = json.loads(Path(args.catalog).read_text())
+    if args.check_route or args.compose_route or args.find_routes:
+        import method_routes as routes
+        request = json.loads(Path(args.check_route or args.compose_route or args.find_routes).read_text())
+        if args.find_routes:
+            output = routes.find_routes(catalog, **request, reviewed_only=args.reviewed_only)
+        else:
+            action = routes.candidate if args.compose_route else routes.check_route
+            output = action(request, routes.catalog_resolver(catalog), reviewed_only=args.reviewed_only)
+    else:
+        output = search(catalog, args.query, context=json.loads(args.context), concepts=args.concept,
+                        source=args.source, target=args.target, relation=args.relation,
+                        reviewed_only=args.reviewed_only, limit=args.limit)
+    print(json.dumps(output, indent=2))

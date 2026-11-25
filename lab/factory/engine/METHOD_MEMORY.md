@@ -8,10 +8,17 @@ route. Existing schedules, models, budgets and scientific review rules apply.
 ## What changes in an admitted run
 
 For new research, discovery, review, plan and synthesis claims, and new v4
-speculative attempts, the trusted gateway records `method_policy_version: 1`
+speculative attempts, the trusted gateway records the current `method_policy_version`
 on the admitted owner/attempt. Those runs include an immutable `METHODS.json`
 beside their `RESULT.json`. The final artifact reference includes `methods_path`.
 An empty extraction is valid. A new method is never mandatory.
+
+Version 2 adds [METHOD_CARTOGRAPHY.md](METHOD_CARTOGRAPHY.md): explicit carried
+information, bounded transport-route checks, candidate composition and attributed
+inquiry records. New v2 bundles also include a `cartography` object with either
+a useful bounded record or an honest `no-change` disposition. Existing v1 runs
+remain v1 through completion/recovery. Exact contracts and partial overlaps do
+not imply a universal isomorphism or a measured latent-space geometry.
 
 Existing attempts retain their original contract, including orphan recovery.
 The policy does not retroactively demand a new file from an old completed run.
@@ -121,6 +128,7 @@ A method definition includes:
 | `evidence_level`, `evidence` | Evidence class and already committed private-lab artifacts |
 | `mappings` | Direction, exact relation, preserved/lost information |
 | `algorithm_anchors` | Named method/theorem, aliases, relationship and explanatory note |
+| Optional `transports`, `composition` | Explicit fact-carrying contracts and an exact component path; see the cartography guide |
 
 Use one of the actual seed definitions under
 `knowledge/methods/seeds/20261125.json` as a complete schema example. A larger

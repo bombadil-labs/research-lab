@@ -14,8 +14,10 @@ import unicodedata
 from pathlib import PurePosixPath, Path
 
 from machine import require, digest, SHA
+from repository_identity import PROVENANCE_REPOSITORY, is_lab_repository, identity_ref
 
-REPO = 'bombadil-labs/ym-frontier-lab'
+# Stable identity namespace for existing derived evidence; not the API locator.
+REPO = PROVENANCE_REPOSITORY
 BUNDLE_SCHEMA = 'research-method-bundle-v1'
 CATALOG_SCHEMA = 'research-method-catalog-v1'
 SEED_INDEX = 'lab/factory/knowledge/methods/seed-index.json'
@@ -40,7 +42,7 @@ def strings(value, label, nonempty=False, limit=64):
 
 
 def validate_ref(ref, method=False):
-    require(isinstance(ref, dict) and ref.get('repository') == REPO, 'Private lab evidence required')
+    require(isinstance(ref, dict) and is_lab_repository(ref.get('repository')), 'Private lab evidence required')
     require(isinstance(ref.get('commit'), str) and SHA.fullmatch(ref['commit']), 'Immutable commit required')
     path = ref.get('path', '')
     require(isinstance(path, str) and path.startswith(('lab/', 'runs/')) and
@@ -231,7 +233,7 @@ def cost_totals(use):
 
 
 def method_key(ref):
-    return 'method:' + digest(ref)
+    return 'method:' + digest(identity_ref(ref))
 
 
 def project(records, concepts):

@@ -1,4 +1,9 @@
 # Research Workshop v2 — hourly worker pool
+
+Canonical repository: `bombadil-labs/research-lab` (GitHub ID `1457475334`).
+Read [repository rename compatibility](engine/REPOSITORY_RENAME.md) before
+resolving historical `ym-frontier-lab` evidence references.
+
 **v3 implementation note:** The underlying lifecycle and evidence standards below remain in force, but direct worker `GitHub.update_file` operations against `POOL.json` are superseded by the [trusted admission gateway](engine/PROTOCOL.md) while `ADMISSION.enabled=true`. Each worker submits a command on its own lane and waits for the gateway's accepted receipt. Manual proposal approval requires a recorded front-desk authorization, not a workflow-dispatch payload. The reducer and Actions host own the canonical queue; standalone `pool_rules.py` remains a historical test helper.
 
 

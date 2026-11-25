@@ -102,7 +102,7 @@ There are at most 24 entries in each array. A required new-run bundle also has:
     "queries": ["the concept or procedure actually searched"],
     "rationale": "Why the retrieved methods did not satisfy this task's contract.",
     "catalog_ref": {
-      "repository": "bombadil-labs/ym-frontier-lab",
+      "repository": "bombadil-labs/research-lab",
       "commit": "<exact 40-character coordination commit>",
       "path": "lab/factory/knowledge/METHODS.json"
     }

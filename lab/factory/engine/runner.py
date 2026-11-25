@@ -158,11 +158,57 @@ class API:
         except Exception as exc:
             raise RuntimeError('Atomic commit published; readback uncertain; recover from embedded receipt') from exc
         return {'commit':{'sha':commit_sha},'content':{'sha':persisted_sha}}
+    def put_existing_file(self,branch,path,content,sha,message):
+        # Use the Git data path for updates, as the segmented POOL writer does.
+        # The Contents endpoint has returned 500 for catalog and receipt-index
+        # updates while new-file creation and Git data publication still work.
+        head=self.head(branch)
+        old,current_sha=self.read(head,path)
+        if current_sha!=sha:
+            raise HTTPError(path,409,'Stale file blob',None,None)
+        if old==content:
+            return {'commit':{'sha':head},'content':{'sha':current_sha}}
+        parent=self.request('GET','git/commits/'+head)
+        base_tree=(parent or {}).get('tree',{}).get('sha')
+        require(isinstance(base_tree,str) and SHA.fullmatch(base_tree),'Commit tree unavailable')
+        tree=self.request('POST','git/trees',{'base_tree':base_tree,'tree':[
+            {'path':path,'mode':'100644','type':'blob','content':content}]})
+        tree_sha=(tree or {}).get('sha')
+        require(isinstance(tree_sha,str) and SHA.fullmatch(tree_sha),'File tree creation failed')
+        commit=self.request('POST','git/commits',{'message':message,'tree':tree_sha,'parents':[head]})
+        commit_sha=(commit or {}).get('sha')
+        require(isinstance(commit_sha,str) and SHA.fullmatch(commit_sha),'File commit creation failed')
+        try:
+            moved=self.request('PATCH','git/refs/heads/'+quote(branch,safe='/'),
+                               {'sha':commit_sha,'force':False})
+        except HTTPError as exc:
+            if exc.code<500:raise
+            # A failed response may follow a successful ref update. Confirm
+            # the exact commit; never retry or force an ambiguous publication.
+            try:
+                observed_head=self.head(branch)
+            except Exception as read_error:
+                raise RuntimeError('File publication uncertain; branch readback unavailable') from read_error
+            if observed_head!=commit_sha:
+                raise RuntimeError('File publication uncertain; reconcile before retry') from exc
+            moved={'object':{'sha':commit_sha}}
+        if (moved or {}).get('object',{}).get('sha')!=commit_sha:
+            raise RuntimeError('File ref update not confirmed')
+        try:
+            persisted,persisted_sha=self.read(commit_sha,path)
+            if persisted!=content or persisted_sha!=self.blob_sha(content):
+                raise RuntimeError('Committed file differs from preflight')
+        except Exception as exc:
+            raise RuntimeError('File commit published; readback uncertain; reconcile before retry') from exc
+        return {'commit':{'sha':commit_sha},'content':{'sha':persisted_sha}}
     def put(self,branch,path,data,sha=None,message='lab: admitted state transition'):
         if branch==COORD and path==POOL and '_engine' in data:
             return self.put_pool(data,sha,message)
-        body={'branch':branch,'message':message,'content':base64.b64encode(((canonical(data) if branch==COORD and path==POOL else json.dumps(data,indent=2))+'\n').encode()).decode()}
-        if sha:body['sha']=sha
+        content=(canonical(data) if branch==COORD and path==POOL else json.dumps(data,indent=2))+'\n'
+        if sha is not None and not (branch==COORD and path==POOL):
+            return self.put_existing_file(branch,path,content,sha,message)
+        body={'branch':branch,'message':message,'content':base64.b64encode(content.encode()).decode()}
+        if sha:body['sha']=sha  # Preserve the pre-engine legacy POOL path.
         result=self.request('PUT','contents/'+quote(path,safe='/'),body)
         require(result and result.get('commit',{}).get('sha'),'Git write did not return commit receipt')
         return result

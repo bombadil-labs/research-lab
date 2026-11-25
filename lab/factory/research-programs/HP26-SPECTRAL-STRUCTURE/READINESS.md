@@ -8,7 +8,7 @@ Myk's current-chat wording motivating the packet is:
 
 > ok, once that's in place, this may be a fruitful direction to turn for our next research spike? Like before, we should first have you here in pro mode come up with a broad plan that takes creative leaps, and then let the lab execute. As you make your plans, you may also want to start considering items not only for their findings but for what they may be able to contribute back to our graph, you know?
 
-The packet develops that Hilbert–Pólya/Connes direction into three scoped questions, three initial units and two conditional continuations. It pins the prior terminal RH26 syntheses, original mathematical sources, and eight existing method definitions. It includes eight proposed claim/contract evaluations. Those scientific evaluations have not been run; plan consistency checks, when recorded, check the packet rather than the mathematics.
+The packet develops that Hilbert–Pólya/Connes direction into three scoped questions, three initial units and two conditional continuations. It pins the prior terminal RH26 syntheses, original mathematical sources, and eight existing method definitions. After branch review it includes eleven proposed claim/contract evaluations. Those scientific evaluations have not been run; plan consistency checks, when recorded, check the packet rather than the mathematics.
 
 No worker scientific task was claimed for this front-desk planning pass. No canonical task IDs, result commits, exact independent reviews or accepted authorization receipt for HP26 are fabricated.
 
@@ -43,7 +43,7 @@ Consequently, HP26 is **prepared but not admitted or executing**. There is no re
 
 1. Re-read current main controls and canonical POOL. Preserve segmented-record provenance. If the old ideation task has finished or been reconciled through an existing authorized path, verify its exact receipt.
 2. If it remains unresolved, report that operational blocker; do not alter POOL, imitate the W3 owner, fabricate terminal-run evidence, or modify the admission guard merely to make this packet run.
-3. Land the reviewed planning packet on main through the normal front-desk repository workflow, retaining its immutable commit. Prepare a genuine front-desk portfolio record for exactly the three question IDs in `DESIGNS.json`, using current revision and the main packet commit. The current user request authorizes this planning direction; do not represent it as approval of any old proposal slate.
+3. Land the reviewed planning packet on main through the normal front-desk repository workflow, retaining its immutable commit. Merging this design does not itself submit a front-desk authorization, activate the proposed Graph Validation project, or enable a maintenance schedule. At the actual admission step, prepare a genuine front-desk portfolio record for exactly the three question IDs in `DESIGNS.json`, using current revision and the main packet commit. The current user request authorizes this planning direction; do not represent it as approval of any old proposal slate.
 4. Verify the accepted standalone FRONT_DESK receipt before calling the portfolio active. Fresh authorization must use the actual then-current revision and accepted mode; do not replay a stale revision from this readiness note.
 5. Existing workers claim the resulting planning tasks through their own lanes, freeze source-defined unit packets, and enqueue with actual parent task IDs, immutable result/review commits and lineage reasons. The present design handles are not substitute task IDs.
 6. Every new claim follows method policy v2, substantive checkpoint admission, attempt identity and exact-commit independent review. Shared graph/catalog projections remain gateway-managed.
@@ -51,3 +51,30 @@ Consequently, HP26 is **prepared but not admitted or executing**. There is no re
 The recorded horizon remains `2026-11-27T05:18:25.798720Z`. A proposed 24-hour initial decision window is conditional on fitting inside it with time for reviews/synthesis. Do not silently move the horizon, increase resources, or automatically start a new full window after a delay.
 
 This packet deliberately contains no live `lab-frontdesk-authorization-v1` record under the consumed authorization directory, no `lab-command-v1` admission command, and no canonical POOL/archive edits.
+
+## Branch review refinement
+
+The user explicitly requested review, ordinary improvements, rereview and merge
+of the planning branch on 25 November 2026. The review started at branch commit
+`612d7c0f5fc34cd990912779e838994dfabf6897` against main
+`1c1a8ba6dbf33ddd23f6ac1213a12fff01f8bb1c`. Its diff contained only the nine
+planning/document files. This is an author review of a proposed design, not the
+independent scientific review required for future results.
+
+The refinement retains the five-unit cap and existing horizon. It makes the
+quotient-plus-tail spectral selection explicit, binds numerical validation to a
+complete parameter/convention setting, charges for gap/reference information in
+cost comparisons, and keeps cross-question prerequisites separate from the
+gateway's same-question continuation lineage. It adds three corresponding
+planned evaluation cases.
+
+The graph-cultivation companion preserves the no-experiment maintenance role
+and standing validation-project design. It explicitly protects manual job
+pauses, ties scheduler effects to semantic epochs/generations, and describes the
+current shared-account enforcement honestly. No isolated credentials or runtime
+permissions are claimed. The plan checks cover these fields and exact source
+references; they do not validate the future implementation or its experiments.
+
+Re-read live state before any subsequent activation. The ideation observation
+above is an immutable readiness snapshot and must not be treated as a current
+diagnosis forever.

@@ -105,7 +105,15 @@
     "trigger": "new-accepted-semantic-graph-delta",
     "scope": "only-the-maintenance-job",
     "global_pause_precedence": true,
-    "otherwise": "front-desk-restart-required"
+    "otherwise": "front-desk-restart-required",
+    "eligible_disabled_reason": "acknowledged-maintenance-owned-idle-exhausted",
+    "ineligible_disabled_reasons": [
+      "manual-user-pause",
+      "fault",
+      "unknown"
+    ],
+    "exact_registered_identity_and_disable_provenance_required": true,
+    "unknown_or_changed_scheduler_configuration": "front-desk-reconciliation"
   },
   "activation_requirements": [
     "standalone-exact-method-review-admission-including-registered-seeds",
@@ -120,7 +128,7 @@
   "scientific_evaluations_executed": 0,
   "operational_evaluations_executed": 0,
   "evaluation_specification": "GRAPH-CULTIVATION.md#6-evaluations-before-activation",
-  "design_revision": 2,
+  "design_revision": 3,
   "maintenance_execution_policy": {
     "experiments_allowed": false,
     "allowed_basis": "existing-evidence-and-nonexperimental-record-checks",
@@ -150,9 +158,12 @@
     "existing_review_requirements": "unchanged",
     "enforcement_required": [
       "role-and-task-admission",
-      "tool-permissions",
-      "worker-instructions"
-    ]
+      "worker-instructions",
+      "tool-use-restrictions-where-supported",
+      "adversarial-policy-evaluations"
+    ],
+    "enforcement_model": "cooperative-identities-with-shared-GitHub-account-authentication",
+    "credential_or_execution_isolation_claim": false
   },
   "validation_project": {
     "proposed_project_id": "graph-validation",
@@ -197,5 +208,19 @@
     "research": "separate-validation-experiments-and-reviews",
     "waiting_policy": "waiting-for-research-at-slower-cadence-not-noop",
     "experimental_backlog_increases_maintenance_urgency": false
+  },
+  "merge_effect": "canonical-design-only-no-runtime-authorization-activation-or-schedule-change",
+  "scheduler_effect_protocol": {
+    "intent_identity": [
+      "automation_id",
+      "semantic_epoch",
+      "effect_generation"
+    ],
+    "fresh_state_check_before_disable": true,
+    "acknowledgement_verified_after_action": true,
+    "new_work_invalidates_stale_quiet_decision": true,
+    "older_ack_cannot_override_newer_intent": true,
+    "user_pause_precedence": true,
+    "missing_observation": "unresolved-not-delivered"
   }
 }

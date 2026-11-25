@@ -85,7 +85,8 @@
           80,
           160
         ],
-        "held_out_target_count": 5
+        "held_out_target_count": 5,
+        "spectrum_selection": "finite-quotient-plus-unchanged-tail-n*pi/log(lambda)-for-abs(n)>N-with-component-labels-and-multiplicities"
       },
       "primary_yield": "Reproducible finite implementation or precise blocker",
       "potential_reusable_yield": "Metric-aware spectral validation and target-blind builder/evaluator split",
@@ -142,7 +143,7 @@
         "CCM25",
         "CC21"
       ],
-      "extra_gate": "Explain added leverage beyond CC21 prime-positivity interventions; skip if duplicate.",
+      "extra_gate": "Explain added leverage beyond CC21 prime-positivity interventions; skip if duplicate. Repeat P1 construction and precision checks for every new lambda; keep the quotient-plus-tail spectrum convention.",
       "parameters": {
         "lambda_squared_source_family": [
           12,
@@ -184,7 +185,7 @@
         "CCM25",
         "CC21"
       ],
-      "extra_gate": "L1 freezes the actual source construction; new lambda cases repeat the P1 implementation checks.",
+      "extra_gate": "L1 freezes the actual source construction; validate each exact lambda/N/precision/convention setting with P1 checks within the existing L2 bound, or reuse a matching independently reviewed P2 check; omit unsupported pairs without increasing caps.",
       "parameters": {
         "lambda_squared": [
           9,
@@ -199,6 +200,12 @@
         "controls": [
           "projected constant",
           "projected fixed Gaussian"
+        ],
+        "validated_setting_key": [
+          "lambda",
+          "N",
+          "decimal_precision",
+          "conventions"
         ]
       },
       "primary_yield": "Finite alignment/residual/gap/cost assessment",
@@ -213,7 +220,8 @@
         "residual gap angle ledger",
         "cost ledger"
       ],
-      "status": "not-admitted"
+      "status": "not-admitted",
+      "cost_gate": "Full-spectrum reference mode and gap are benchmark information; obtain and charge a deployable gap bound before claiming a cheaper certificate."
     }
   ],
   "admission_note": "These unit names are design handles, not canonical task IDs. An admitted owner freezes actual enqueue records with exact parent result/review commits. Do not copy this file into a worker command without constructing the protocol-required lineage.",
@@ -226,5 +234,13 @@
     "schedule_changes": false,
     "cost_increase": false,
     "external_or_public_writes": false
+  },
+  "design_revision": 2,
+  "merge_effect": "canonical-plan-only-not-portfolio-admission",
+  "cross_question_dependency_policy": {
+    "continuation_parents": "completed-same-question-tasks-only",
+    "other_question_results": "additional-exact-prerequisite-evidence-and-real-review-task-depends_on",
+    "missing_task_or_review": "retain-unadmitted-conditional-obligation-and-report-waiting",
+    "waiting_implies_no_continuation": false
   }
 }

@@ -4,7 +4,9 @@
 planning packet. This document is not an admitted research task, a method
 assessment, a live scheduler configuration, or authorization to bypass a hold.
 The associated `GRAPH-CULTIVATION.json` is a design contract, not a gateway
-command. No new job has been activated by this planning addendum.
+command. Merging these files makes the design canonical; activation still
+requires its implementation and ordinary admission. No new job or validation
+project is created or activated by this planning addendum or its merge.
 
 ## User intent
 
@@ -262,8 +264,9 @@ Proposed initial cadence policy, to calibrate after actual use:
 
 Useful maintenance progress means an evidence-backed correction or adjudication,
 a completed bounded experiment handoff, or integration of a reviewed finding,
-including a negative result. An increased candidate count alone is not progress. Persist the
-chosen cadence and reason, add hysteresis, and never run more often than hourly.
+including a negative result. An increased candidate count alone is not progress.
+Persist the chosen cadence and reason, add hysteresis, and never run more often
+than hourly.
 Use actual scheduler updates rather than waking an expensive worker hourly just
 to discover that it is not due. Record the tool acknowledgement separately from
 the scheduling intent; a Git intent is not confirmation of scheduler delivery.
@@ -271,13 +274,13 @@ the scheduling intent; a Git intent is not confirmation of scheduler delivery.
 A no-op is admissible only after the bounded inventory has been inspected with
 complete coverage, no eligible work or pending assessment remains within the
 maintenance scope, sources are readable, and no relevant blocker exists. Busy,
-rate-limited, gate-blocked, interrupted, unreadable, budget-exhausted and
+rate-limited, gate-blocked, interrupted, unreadable, budget-exhausted,
 self-review-ineligible and waiting-for-research runs have distinct outcomes and
 never increment no-ops.
 
 The two no-ops must be separate runs on the same semantic epoch, with both audit
-and nonexperimental prospecting coverage recorded. If a pass needs several wakes, persist its
-cursor; a partial scan is not a no-op. Any relevant new accepted result, changed
+and nonexperimental prospecting coverage recorded. If a pass needs several wakes,
+persist its cursor; a partial scan is not a no-op. Any relevant new accepted result, changed
 method revision, independent assessment, contradiction or changed maintenance
 scope resets the streak. A heartbeat or unrelated Git commit does not reset it.
 
@@ -296,6 +299,21 @@ ordinary workers, change their schedules, approve a proposal, or override a
 global pause. Without an installed re-arm rule, dormancy requires a new explicit
 front-desk restart; do not promise automatic event-driven behavior.
 
+**Re-arm ownership and races:** distinguish a verified maintenance-owned
+`idle-exhausted` disable from a manual/user pause, a fault disable, or an unknown
+state. HEALTH may re-arm only the first, with the exact registered job identity
+and its acknowledged disable provenance. It must not undo an individual manual
+pause just because the lab-wide CONTROL remains enabled. Unknown or changed
+scheduler configuration requires front-desk reconciliation.
+
+Bind every sleep/reschedule intent to the job ID, semantic epoch and effect
+generation. Re-read relevant graph and task state immediately before disabling
+and verify the acknowledgement afterward. If new accepted work appears during
+that interval, treat the old quiet decision as stale and reconcile only this
+job through the installed rule. An old disable acknowledgement cannot override a
+newer wake intent or any user pause. Missing scheduler observations remain
+unresolved effects, not successful dormancy or permission to invent delivery.
+
 ## 5. Admission and implementation sequence
 
 The inspected gateway has no standalone method-audit path. Simply scheduling a
@@ -303,10 +321,11 @@ prompt would not make the intended reviews admissible. Implement the following
 as a reviewed lab increment before activating the maintenance schedule:
 
 1. Add a bounded maintenance intake and stable scheduler identity with a narrow
-   nonexperimental role. Enforce the experiment prohibition in admission and
-   tool/task permissions as well as instructions. Its proposals are immutable,
-   deduplicated and independently admitted;
-   it cannot mutate POOL, shared projections, scientific authorization or source
+   nonexperimental role. Reject experimental task claims by that identity in the
+   gateway and forbid experimental execution in its instructions. Apply tool-use
+   restrictions where the platform supports them. Its proposals are immutable,
+   deduplicated and independently admitted; it cannot mutate POOL, shared
+   projections, scientific authorization or source
    evidence. Preserve existing worker caps and accepted modes.
 2. Add exact method-revision review targets, including registered historical
    seeds, with existing contributor and adoption exclusions. Do not manufacture
@@ -329,6 +348,14 @@ as a reviewed lab increment before activating the maintenance schedule:
 Current mode `ideating` is an admission blocker, not a reason to override the
 existing singleton. Read live state again at implementation time. This design
 does not make the HP26 packet active or extend the recorded research horizon.
+
+The inspected gateway is authenticated by a shared GitHub account; worker lanes
+are cooperative identities, not isolated credentials. Its admission checks can
+reject unauthorized claims and canonical publications. They do not prove that
+an agent physically cannot run arbitrary local code or use the shared account
+outside the protocol. Keep the no-experiment instruction strict while describing
+the actual enforcement honestly. Credential or execution sandbox changes would
+be a separate implementation decision, not an implicit part of this merge.
 
 ## 6. Evaluations before activation
 
@@ -359,10 +386,12 @@ the scheduled maintenance agent never executes them.
 | Two empty complete passes are separated by relevant new evidence | The streak resets; the schedule remains active. |
 | Two complete empty passes share an epoch, both modes were covered, and lab quiescence is verified | Only the maintenance job is disabled; HEALTH is unchanged. |
 | A new accepted semantic delta arrives after dormancy | Only an explicitly installed re-arm rule may restart this job; a user pause still wins. |
+| A user manually pauses only the maintenance job while CONTROL stays enabled | HEALTH leaves it paused; only an acknowledged maintenance-owned idle disable is eligible for automatic re-arm. |
+| New accepted work appears between the quiet scan and scheduler disable | The stale sleep intent is reconciled using its epoch/generation; no old acknowledgement overrides newer work or a user pause. |
 | Prospecting keeps inventing near-duplicate candidates | The deduplication and epoch effort bound stop an endless maintenance loop. |
 
-For utility, the research project compares the same bounded tasks with ordinary retrieval and with
-interchange guidance. Hold input facts, outputs, evidence standards and total
+For utility, the research project compares the same bounded tasks with ordinary
+retrieval and with interchange guidance. Hold input facts, outputs, evidence standards and total
 search budget fixed. Record route validity, precondition failures avoided,
 decision-relevant negative results, independently useful transfers, and all cost
 phases. A useful failure of the hub heuristic is retained. No benchmark win is

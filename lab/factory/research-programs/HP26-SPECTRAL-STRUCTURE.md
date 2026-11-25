@@ -1,6 +1,6 @@
 # HP26 — What makes a spectral construction explanatory?
 
-**Version:** 2026-11-25-v1. **Status:** source-pinned front-desk planning packet; not an admitted research result or an accepted portfolio authorization.
+**Version:** 2026-11-25-v2. **Status:** source-pinned front-desk planning packet; not an admitted research result or an accepted portfolio authorization.
 
 **Repository:** `bombadil-labs/research-lab`, repository ID `1457475334`.
 
@@ -117,7 +117,7 @@ Here “held out” means withheld from this implementation's construction stage
 2. Build the finite Weil matrix from its arithmetic and archimedean terms. Use the source's explicit convolution/basis formulas for the primary implementation. Independently evaluate a fixed cross-check set of entries from the defining integrals, handling the removable endpoint singularity before quadrature. Cross-check indices are `(0,0), (0,1), (1,1), (1,-1), (N,N), (N,N-1)` in the signed basis; deduplicate if needed.
 3. Compute the bottom eigenpair, the next eigenvalue, parity error, and endpoint-normalization denominator. Apply the source construction only when its prerequisites resolve at the available precision. No replacement eigenvector is chosen to improve target agreement.
 4. Represent the quotient explicitly. Record the induced operator `A` and positive quotient metric `G`. Verify the identity `G A = A* G` at increased precision, and independently inspect the Hermitian representative obtained from `G^(1/2) A G^(-1/2)`. Keep the ordinary Euclidean residual as a separate diagnostic. Do not silently replace an operator with its Hermitian part.
-5. Freeze matrix files, conventions, source hashes and implementation commit. Only then compare the five lowest positive candidate values, where available, with held-out zero ordinates. Label missing candidates and unpaired/tail modes. The target lookup is an evaluation operation with its own provenance.
+5. Freeze matrix files, conventions, source hashes and implementation commit. The source operator includes both the finite quotient and the unchanged complementary scaling modes. Include the tail values `n*pi/log(lambda)` for `|n| > N` when selecting its five lowest positive values; retain component labels and multiplicities. Do not silently compare the quotient spectrum alone with the full operator. Only then compare with held-out zero ordinates, labeling missing or unresolved candidates. The target lookup is an evaluation operation with its own provenance.
 6. Report entry discrepancies, matrix/eigenpair/metric residuals, minimum positive metric eigenvalue, condition estimates, parity, precision stability, error by target index, and costs by phase. Store enough data to rerun without target files present.
 
 **Controls:** independent integral versus closed-form entries; 80 versus 160 digits; a nontrivial basis change with metric transformed accordingly; a known small positive-metric matrix pair to check the implementation; the S1 diagonal-input warning. Basis changes are implementation controls, not different scientific attempts.
@@ -142,7 +142,7 @@ Here “held out” means withheld from this implementation's construction stage
 - At the fixed endpoint lambda squared = 14, compare the full matrix with a matrix omitting only the p = 13 contribution, and with a matrix omitting all finite-prime contributions. The latter two are controlled modifications; they are not the original arithmetic model and inherit no unverified theorem assumptions.
 - Include a sham intervention that reorders summation without changing terms. It should agree within the independently estimated numerical error.
 
-For each condition recompute every object that actually depends on the matrix, including the quotient metric and its prerequisites. Compare the first five positive candidates using a fixed ordered comparison, report any unresolved crossings, and also compare matrix norms and bottom-eigenvector angles. If a modified model fails the source prerequisites, that is an intervention outcome; do not force its spectrum into the same interpretation.
+For each condition recompute every object that actually depends on the matrix, including the quotient metric and its prerequisites. Repeat P1's construction and precision checks at each new lambda; validation at lambda = 3 does not validate another parameter setting. Compare the first five positive candidates using the same quotient-plus-tail rule and a fixed ordered comparison, report any unresolved crossings, and also compare matrix norms and bottom-eigenvector angles. If a modified model fails the source prerequisites, that is an intervention outcome; do not force its spectrum into the same interpretation.
 
 **Interpretation:** differences resolved above numerical error identify sensitivity within this finite family. They do not establish that a prime uniquely “causes” a particular zero, that prime effects are additive, or that more primes alone explain a simultaneous observer change. Report no resolved effect when that is the result. Do not convert matching digits into an invented probability of coincidence.
 
@@ -173,7 +173,7 @@ Do not treat a familiar method name as applicability. For example, the existing 
 
 **Falsifier:** an alleged gap disappears under an actual source theorem, or an alleged proved arrow has an unmet condition. Correct the map in either case; a tidy graph is not a reason to preserve an erroneous distinction.
 
-**Decision:** determine whether L2 can compute a source-faithful finite comparison within the existing limits. If it cannot, preserve the exact obstruction and close this route. Do not replace the hard bridge with an arbitrary lookalike kernel.
+**Decision:** determine whether L2 can compute a source-faithful finite comparison within the existing limits. If it cannot, preserve the exact obstruction and close this route. A prerequisite result or review that has not yet arrived is a waiting dependency, not a scientific obstruction or no-leverage verdict. Preserve that conditional obligation. Do not replace the hard bridge with an arbitrary lookalike kernel.
 
 **Reusable candidate:** a convergence-obligation cutset with explicit state carriers; a rule preventing “each approximant has property P” from becoming an unsupported claim about a different limit object. No generic theorem is renamed as a new result.
 
@@ -181,7 +181,7 @@ Do not treat a familiar method name as applicability. For example, the existing 
 
 **Conditional continuation:** requires accepted exact reviews of P1 and L1 and a source-faithful construction frozen by L1. This is the most exploratory unit. Its purpose is to distinguish a useful finite approximation from a picture that hides instability.
 
-**Frozen domain:** lambda in `{3, sqrt(14)}`; N in `{16,32}`, using only values P1 has actually validated. At most four pairs. If only N = 16 passed, use it alone. No new infinite-limit claim.
+**Frozen domain:** lambda in `{3, sqrt(14)}`; N in `{16,32}`, with N restricted to values P1 actually validated. At most four pairs. Every exact `(lambda, N, precision, conventions)` setting requires P1's construction, metric and stability checks; an N validated at lambda = 3 does not validate the sqrt(14) setting. Reuse an independently reviewed P2 check only when the whole setting matches, or perform the already required setting checks inside L2's existing effort bound. Otherwise omit that pair with a reason; do not increase the pair, precision or unit cap. If only N = 16 passed, use it alone. No new infinite-limit claim.
 
 **Algorithm:**
 
@@ -189,7 +189,7 @@ Do not treat a familiar method name as applicability. For example, the existing 
 2. Apply the source arithmetic summation map to the compactly supported approximation and project it into the *same* finite Fourier space used by P1. Split numerical integration at support-induced breakpoints. Account separately for prolate discretization, arithmetic-sum truncation (if any), projection, and floating-point errors.
 3. For a normalized projected candidate v, compute its angle to the true finite bottom mode, its Rayleigh quotient mu, residual `r = ||W v - mu v||`, and separation `d = min_(j>0) |epsilon_j - mu|`. Where d is resolved and positive, compare the elementary finite eigenbasis residual/angle estimate with the directly measured angle. Floating estimates are not rigorous enclosures unless the error bounds justify them.
 4. Compare with a normalized constant vector and a fixed Gaussian projected into the same space. Keep all three controls independent of the target zeros. If the source candidate is nearly zero after projection, record a failed normalization gate.
-5. Measure the costs of building the approximation and evaluating the residual separately from the full eigensolve. Any reuse claim must include the retained arithmetic matrix/action, projection data, accuracy target and validation work. A vector that takes longer to build and validate may still be explanatory but has not demonstrated an algorithmic saving.
+5. Measure the costs of building the approximation and evaluating the residual separately from the full eigensolve. The reference bottom mode and separation computed from the full spectrum are benchmark information; they cannot be treated as free inputs to a claimed cheaper algorithm. Any deployable certificate needs an independently available gap bound or must charge for obtaining it. Any reuse claim must include the retained arithmetic matrix/action, projection data, accuracy target and validation work. A vector that takes longer to build and validate may still be explanatory but has not demonstrated an algorithmic saving.
 
 **Falsifiers:** unresolved discretization errors; no gap allowing a useful residual bound; alignment no better than controls at the chosen accuracy; sensitivity to normalization not accounted for; cost exceeding the direct method without another demonstrated use. An uninformative bound is a result, not permission for an unlimited search.
 
@@ -228,6 +228,8 @@ This is a maximum of **three initial scientific units plus two conditional conti
 
 S1 and P1 can start independently after ordinary planning/admission. L1 is the third initial unit, subject to the existing two-scientific-task limit. P2 requires P1's accepted review; L2 requires P1's and L1's accepted reviews and the frozen source mapping. The scientific cap remains five even if tasks are renamed or divided for execution recovery.
 
+**Cross-question handoff:** L2 belongs to `hp26-spectral-transfer`. Its continuation parents remain completed tasks in that question, as the gateway requires. Record P1's exact result/review as an additional prerequisite, using real admitted review task IDs in `depends_on` when available; do not forge a cross-question `parent_task_ids` lineage. If those task IDs or reviews are not available yet, retain the unadmitted conditional obligation and report the waiting dependency. Do not declare `no_continuation=true` merely because another approved sibling is still working.
+
 Use existing workers, cadence, models, locks, checkpoint requirements and independent-review rules. Planning is not permission for W2 to independently review an adapter or written argument W2 contributed here. Reviewers must inspect exact original sources and immutable target commits. An assistant review is not human mathematical peer review.
 
 No new agents, paid compute, costly Actions, public publication, contact, schedule/model/cost changes, or new shared-state writer are authorized by this packet. Local CPU work must fit the existing wake/lease limits; checkpoint substantive progress through the gateway. The numerical design is intentionally small. Stop/decompose under the existing repeated-failure rules rather than escalating resources.
@@ -242,6 +244,6 @@ Berry–Keating models, de Branges spaces, stochastic-process reconstructions, g
 
 ## 9. Operational handoff
 
-This planning packet is intended for the existing front-desk `authorize_portfolio` path, which pins a packet on main and creates bounded planning tasks. Do not submit a worker command pretending to be FRONT_DESK. The present gate and artifact-readiness state are recorded in `READINESS.md`.
+This planning packet is intended for the existing front-desk `authorize_portfolio` path, which pins a packet on main and creates bounded planning tasks. Merging the packet only makes its reviewed design available on main; it does not submit an authorization or start research. The graph-cultivation companion likewise remains a proposed implementation design after merge. Do not submit a worker command pretending to be FRONT_DESK. The observed gate and artifact-readiness snapshot are recorded in `READINESS.md`.
 
 As of revision 197, the older W3 ideation task is still running in canonical state. The gateway's current portfolio transition accepts `running` or `awaiting_approval`, not `ideating`. An elapsed lease does not establish terminal scheduler status. A valid ordinary reconciliation or owner finalization is required before admission; no POOL edit or protocol bypass is part of this packet. Retain this plan without starting its science until an accepted authorization receipt exists.

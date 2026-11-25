@@ -1,0 +1,246 @@
+{
+  "schema": "hp26-bounded-designs-v1",
+  "program_id": "HP26-spectral-structure",
+  "status": "planned-not-admitted",
+  "is_gateway_command": false,
+  "packet_path": "lab/factory/research-programs/HP26-SPECTRAL-STRUCTURE.md",
+  "planning_contributors": [
+    "W2"
+  ],
+  "accepted_authorization_receipt": null,
+  "unit_cap": 5,
+  "initial_units": 3,
+  "conditional_units": 2,
+  "proposed_initial_decision_window_hours": 24,
+  "existing_review_target_utc": "2026-11-27T05:18:25.798720Z",
+  "target_policy": "Do not extend the existing horizon automatically; allow time for final reviews and synthesis. Admission requires a fresh revision and accepted front-desk receipt.",
+  "questions": [
+    {
+      "question_id": "hp26-spectral-carriers",
+      "domain": "source-defined spectral realizations, operator algebras and exact finite information-loss controls",
+      "question": "What information does each of the five specified spectral realizations preserve, and which observables require a retained metric, domain, multiplicity convention or marked functional? Execute only S1 from the exact HP26 packet.",
+      "first_test": "Freeze S1's five declaration cards, input provenance audit and two exact controls. Produce at most three candidate method/obstruction records. Read the original source declarations and compare them without promoting one object category to another.",
+      "stop": "One atlas and two controls, independently reviewed. Close if only already-indexed textbook distinctions remain with no concrete explanatory or reusable leverage. No additional survey or unapproved spectral family."
+    },
+    {
+      "question_id": "hp26-prime-spectral-model",
+      "domain": "bounded numerical analysis of the Connes-Consani-Moscovici finite Weil-form spectral construction",
+      "question": "Can the specified finite construction be reproduced with its quotient metric and boundary data, and can a matched-observer intervention distinguish arithmetic input effects from representation changes? Execute P1, then P2 only after accepted review and its prior-art gate.",
+      "first_test": "Freeze P1 at lambda=3, N=4,8,16 with optional 32, and 80/160 decimal working precision. Independently compare selected defining-integral and source-formula entries; separate construction from held-out-zero evaluation; check weighted adjointness and numerical stability.",
+      "stop": "Stop on unresolved source prerequisites, unstable metric/normalization, target leakage or repeated implementation failure. P2 is one six-condition intervention panel only if not a redundant replay of earlier Connes-Consani controls. No extra sweep."
+    },
+    {
+      "question_id": "hp26-spectral-transfer",
+      "domain": "source-pinned convergence obligations and bounded prolate/Weil finite eigenvector comparison",
+      "question": "Which missing obligations block the source's finite-to-limit and prolate-to-Weil routes, and can the finite approximation carry a useful residual/gap/cost certificate? Execute L1 and conditionally L2 within the exact packet.",
+      "first_test": "Freeze L1's at-most-twelve-node dependency map with exact spaces, parameter quantifiers, comparison maps and topology. L2 requires accepted P1/L1 reviews and the source-defined construction; otherwise preserve the obstruction and close.",
+      "stop": "Stop when the required comparison is not source-faithful, discretization/gaps remain unresolved, the certificate is uninformative or only existing numerical pictures are reproduced. No proof claim or unbounded convergence experiment."
+    }
+  ],
+  "units": [
+    {
+      "id": "HP26-S1",
+      "question_id": "hp26-spectral-carriers",
+      "packet_section": "4/S1",
+      "stage": "initial",
+      "depends_on_reviewed_units": [],
+      "sources": [
+        "BC95",
+        "CON98",
+        "MEY04",
+        "CCM25",
+        "BUR98"
+      ],
+      "primary_yield": "Source-audited distinctions and exact information-loss controls",
+      "potential_reusable_yield": "Spectral declaration card, input-dependence check, marked-functional guard",
+      "mandatory_output": [
+        "REPORT.md",
+        "RESULT.json",
+        "BUNDLE.json",
+        "METHODS.json",
+        "ATLAS.json",
+        "source-manifest",
+        "control scripts and outputs"
+      ],
+      "status": "not-admitted"
+    },
+    {
+      "id": "HP26-P1",
+      "question_id": "hp26-prime-spectral-model",
+      "packet_section": "5/P1",
+      "stage": "initial",
+      "depends_on_reviewed_units": [],
+      "sources": [
+        "CCM25"
+      ],
+      "parameters": {
+        "lambda": 3,
+        "N": [
+          4,
+          8,
+          16
+        ],
+        "optional_max_N": 32,
+        "decimal_precision": [
+          80,
+          160
+        ],
+        "held_out_target_count": 5,
+        "spectrum_selection": "finite-quotient-plus-unchanged-tail-n*pi/log(lambda)-for-abs(n)>N-with-component-labels-and-multiplicities"
+      },
+      "primary_yield": "Reproducible finite implementation or precise blocker",
+      "potential_reusable_yield": "Metric-aware spectral validation and target-blind builder/evaluator split",
+      "mandatory_output": [
+        "REPORT.md",
+        "RESULT.json",
+        "BUNDLE.json",
+        "METHODS.json",
+        "source-manifest",
+        "implementation",
+        "independent-entry-check",
+        "matrix files",
+        "precision and residual logs"
+      ],
+      "status": "not-admitted"
+    },
+    {
+      "id": "HP26-L1",
+      "question_id": "hp26-spectral-transfer",
+      "packet_section": "6/L1",
+      "stage": "initial",
+      "depends_on_reviewed_units": [],
+      "sources": [
+        "CCM25",
+        "CC21",
+        "CON98"
+      ],
+      "parameters": {
+        "max_dependency_nodes": 12,
+        "candidate_routes": 2
+      },
+      "primary_yield": "Exact convergence and representation obligations",
+      "potential_reusable_yield": "State-aware missing-obligation cutset",
+      "mandatory_output": [
+        "REPORT.md",
+        "RESULT.json",
+        "BUNDLE.json",
+        "METHODS.json",
+        "source-manifest",
+        "DEPENDENCIES.json",
+        "finite explanatory controls"
+      ],
+      "status": "not-admitted"
+    },
+    {
+      "id": "HP26-P2",
+      "question_id": "hp26-prime-spectral-model",
+      "packet_section": "5/P2",
+      "stage": "conditional",
+      "depends_on_reviewed_units": [
+        "HP26-P1"
+      ],
+      "sources": [
+        "CCM25",
+        "CC21"
+      ],
+      "extra_gate": "Explain added leverage beyond CC21 prime-positivity interventions; skip if duplicate. Repeat P1 construction and precision checks for every new lambda; keep the quotient-plus-tail spectrum convention.",
+      "parameters": {
+        "lambda_squared_source_family": [
+          12,
+          13,
+          14
+        ],
+        "fixed_lambda_squared": 14,
+        "modifications": [
+          "remove p=13",
+          "remove all finite-prime terms"
+        ],
+        "sham": "reorder identical summation terms",
+        "N": "largest previously validated, at most 32",
+        "total_conditions": 6
+      },
+      "primary_yield": "Finite matched-observer sensitivity result",
+      "potential_reusable_yield": "Intervention protocol with explicit observer/input split",
+      "mandatory_output": [
+        "REPORT.md",
+        "RESULT.json",
+        "BUNDLE.json",
+        "METHODS.json",
+        "source-manifest",
+        "frozen condition table",
+        "raw and validated comparisons"
+      ],
+      "status": "not-admitted"
+    },
+    {
+      "id": "HP26-L2",
+      "question_id": "hp26-spectral-transfer",
+      "packet_section": "6/L2",
+      "stage": "conditional",
+      "depends_on_reviewed_units": [
+        "HP26-P1",
+        "HP26-L1"
+      ],
+      "sources": [
+        "CCM25",
+        "CC21"
+      ],
+      "extra_gate": "L1 freezes the actual source construction; validate each exact lambda/N/precision/convention setting with P1 checks within the existing L2 bound, or reuse a matching independently reviewed P2 check; omit unsupported pairs without increasing caps.",
+      "parameters": {
+        "lambda_squared": [
+          9,
+          14
+        ],
+        "N": "only validated members of {16,32}",
+        "even_Legendre_basis_sizes": [
+          32,
+          64
+        ],
+        "max_pairs": 4,
+        "controls": [
+          "projected constant",
+          "projected fixed Gaussian"
+        ],
+        "validated_setting_key": [
+          "lambda",
+          "N",
+          "decimal_precision",
+          "conventions"
+        ]
+      },
+      "primary_yield": "Finite alignment/residual/gap/cost assessment",
+      "potential_reusable_yield": "Approximate-route certificate with error and cost obligations",
+      "mandatory_output": [
+        "REPORT.md",
+        "RESULT.json",
+        "BUNDLE.json",
+        "METHODS.json",
+        "source-manifest",
+        "projection and discretization receipts",
+        "residual gap angle ledger",
+        "cost ledger"
+      ],
+      "status": "not-admitted",
+      "cost_gate": "Full-spectrum reference mode and gap are benchmark information; obtain and charge a deployable gap bound before claiming a cheaper certificate."
+    }
+  ],
+  "admission_note": "These unit names are design handles, not canonical task IDs. An admitted owner freezes actual enqueue records with exact parent result/review commits. Do not copy this file into a worker command without constructing the protocol-required lineage.",
+  "stop_policy": {
+    "consecutive_no_leverage": 2,
+    "preserve_pending_distinct_siblings": true,
+    "new_agents": false,
+    "paid_compute": false,
+    "model_changes": false,
+    "schedule_changes": false,
+    "cost_increase": false,
+    "external_or_public_writes": false
+  },
+  "design_revision": 2,
+  "merge_effect": "canonical-plan-only-not-portfolio-admission",
+  "cross_question_dependency_policy": {
+    "continuation_parents": "completed-same-question-tasks-only",
+    "other_question_results": "additional-exact-prerequisite-evidence-and-real-review-task-depends_on",
+    "missing_task_or_review": "retain-unadmitted-conditional-obligation-and-report-waiting",
+    "waiting_implies_no_continuation": false
+  }
+}

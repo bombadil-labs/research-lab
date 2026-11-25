@@ -5,6 +5,8 @@ Reads immutable data only. The admission gateway never runs contributed methods.
 from pathlib import PurePosixPath
 from machine import require, digest
 import methods
+import method_routes
+import method_cartography
 
 POLICY_PATH = 'lab/factory/knowledge/methods/POLICY.json'
 
@@ -15,18 +17,23 @@ def rollout_source(api, source, command_type):
     policy, blob = api.json('main', POLICY_PATH)
     if not policy or not policy.get('enabled'):
         return source
-    require(policy.get('schema') == 'research-method-policy-v1' and policy.get('version') == 1,
+    require(policy.get('schema') == 'research-method-policy-v1' and type(policy.get('version')) is int
+            and policy['version'] in {1, 2},
             'Unsupported method policy')
-    return {**source, 'method_policy_version': 1, 'method_policy_blob': blob}
+    return {**source, 'method_policy_version': policy['version'], 'method_policy_blob': blob}
+
+
+def policy_version_for(task, result):
+    if task.get('kind') not in {'research', 'discovery', 'review', 'plan', 'synthesis'}:
+        return None
+    if task.get('attempts_v4'):
+        attempt = next((a for a in task['attempts_v4'] if a['id'] == result.get('attempt_id')), {})
+        return attempt.get('method_policy_version')
+    return (task.get('owner') or {}).get('method_policy_version')
 
 
 def required_for(task, result):
-    if task.get('kind') not in {'research', 'discovery', 'review', 'plan', 'synthesis'}:
-        return False
-    if task.get('attempts_v4'):
-        attempt = next((a for a in task['attempts_v4'] if a['id'] == result.get('attempt_id')), {})
-        return attempt.get('method_policy_version') == 1
-    return (task.get('owner') or {}).get('method_policy_version') == 1
+    return policy_version_for(task, result) in {1, 2}
 
 
 def source_method(api, ref, state):
@@ -77,15 +84,47 @@ def verify(api, artifact, task, result, state=None):
     ids = {c['id'] for c in vocabulary['concepts']}
     for method in bundle.get('methods', []):
         require(set(method['concepts']) <= ids and all(x['from'] in ids and x['to'] in ids
-                for x in method.get('mappings', [])), 'Unknown concepts: request a vocabulary change rather than silently merging names')
+                for x in method.get('mappings', []) + method.get('transports', [])),
+                'Unknown concepts: request a vocabulary change rather than silently merging names')
     for section in ('methods', 'uses', 'assessments'):
         for entry in bundle.get(section, []):
             for ref in entry['evidence']:
                 content, _ = api.read(ref['commit'], ref['path'])
                 require(isinstance(content, str) and content.strip(), 'Missing pinned method evidence')
     adopted = set()
+    definitions = {}
+    assessment_cache = None
+    def review_state(ref, definition):
+        nonlocal assessment_cache
+        if assessment_cache is None:
+            assessment_cache = []
+            for reviewed in (state or {}).get('tasks', []):
+                accepted = reviewed.get('result') or {}
+                if (reviewed.get('status') == 'completed' and reviewed.get('kind') == 'review' and
+                        accepted.get('method_assessments_verified') is True and accepted.get('methods_path')):
+                    assessed_bundle, _ = api.json(accepted['commit'], accepted['methods_path'])
+                    methods.validate_bundle(assessed_bundle)
+                    assessment_cache.extend(assessed_bundle.get('assessments', []))
+        verdicts = {a['verdict'] for a in assessment_cache if a['method_ref'] == ref and
+                    (a['verdict'] != 'supported-within-scope' or a['scope'] == definition['scope'])}
+        return ('conflicting-assessments' if len(verdicts) > 1 else
+                next(iter(verdicts)) if verdicts else 'unassessed-extraction')
+    def resolve(ref):
+        key = methods.method_key(ref)
+        if key not in definitions:
+            definitions[key] = source_method(api, ref, state)
+        return definitions[key]
+    for method in bundle.get('methods', []):
+        for transport in method.get('transports', []):
+            method_routes.combined_requirements(method, transport)
+        if method.get('composition'):
+            def resolve_component(ref):
+                definition, authors = resolve(ref)
+                adopted.update(authors)
+                return definition, review_state(ref, definition)
+            method_routes.verify_composition(method, resolve_component)
     for use in bundle.get('uses', []):
-        definition, authors = source_method(api, use['method_ref'], state)
+        definition, authors = resolve(use['method_ref'])
         check = methods.preconditions(definition, use['context'])
         if use['selection'] == 'selected':
             require(check['state'] != 'inapplicable', 'Selected method violates a declared precondition')
@@ -93,6 +132,39 @@ def verify(api, artifact, task, result, state=None):
                     'Unknown preconditions cannot support a successful method-use claim')
             if use['use_mode'] == 'adopted':
                 adopted.update(authors)
+    cartography = bundle.get('cartography')
+    if policy_version_for(task, result) == 2:
+        require(cartography is not None, 'This new run requires an explicit cartography disposition; no-change is valid')
+    if cartography is not None:
+        for ref in method_cartography.evidence(cartography):
+            content, _ = api.read(ref['commit'], ref['path'])
+            require(isinstance(content, str) and content.strip(), 'Missing pinned cartographic evidence')
+        uses = {u['id']: u for u in bundle.get('uses', [])}
+        for transition in cartography['transitions']:
+            require(transition['before']['representation'] in ids and
+                    ('after' not in transition or transition['after']['representation'] in ids),
+                    'Unknown cartographic representation')
+            if transition['kind'] != 'application':
+                continue
+            use = uses[transition['use_id']]
+            definition, _ = resolve(use['method_ref'])
+            tid = transition.get('transport_id')
+            if tid is not None or definition.get('transports'):
+                require(any(t['id'] == tid for t in definition.get('transports', [])),
+                        'Application must name its exact declared transport')
+                # This validates a claimed compatible application, not the truth of
+                # the observations. A counterexample is a blocked application with
+                # an immutable receipt and a revealed constraint.
+                if transition['status'] == 'observed':
+                    facts = transition['before']['facts']
+                    for key in set(facts) & set(use['context']):
+                        require(type(facts[key]) is type(use['context'][key]) and facts[key] == use['context'][key],
+                                'Application contradicts its method-use context')
+                    route = {'schema': method_routes.ROUTE_SCHEMA, 'initial': transition['before'],
+                             'goal': transition['after'], 'steps': [{'method_ref': use['method_ref'], 'transport_id': tid}]}
+                    checked = method_routes.check_route(route, lambda _: (definition, 'unassessed-extraction'))
+                    require(checked['status'] == 'compatible' and digest(checked['final']) == digest(transition['after']),
+                            'Reported application contradicts declared transport; retain a breakdown and constraint')
     if task['kind'] == 'review' and adopted:
         target = next((t for t in (state or {}).get('tasks', []) if t['id'] == task['target_task']), {})
         target_authors = set(target.get('authored_by', [])) | set(task.get('target_authors', []))
@@ -138,8 +210,11 @@ def verify(api, artifact, task, result, state=None):
             require(reviewer not in authors, 'Independent method assessment cannot be self review')
             if assessment['verdict'] == 'supported-within-scope':
                 require(assessment['scope'] == definition['scope'], 'Support must explicitly cover the exact declared scope; narrow the method in a new version')
-    return {'methods_validated': True, 'method_assessments_verified': bool(assessments),
-            'method_contributors': sorted(adopted)}
+    verified = {'methods_validated': True, 'method_assessments_verified': bool(assessments),
+                'method_contributors': sorted(adopted)}
+    if cartography is not None:
+        verified['method_cartography_validated'] = True
+    return verified
 
 
 def project(api, state):
@@ -165,6 +240,9 @@ def project(api, state):
             continue
         require(result.get('methods_validated') is True, 'Unverified method sidecar in accepted state')
         bundle, _ = api.json(result['commit'], result['methods_path'])
+        if bundle.get('cartography') is not None:
+            require(result.get('method_cartography_validated') is True,
+                    'Unverified cartography in accepted state')
         records.append({'artifact': {'repository': methods.REPO, 'commit': result['commit'], 'path': result['methods_path']},
                         'task_id': task['id'], 'contributors': task.get('authored_by', []),
                         'attribution': 'accepted task artifact; assessment remains a separate scoped assertion',

@@ -5,9 +5,14 @@ admission, follow [METHOD_MEMORY.md](METHOD_MEMORY.md). Retrieve by concepts,
 named algorithms or directional representation mappings; check preconditions,
 record selected/declined use and full cost phases, and extract only useful
 scoped procedures. New claims/speculative attempts with
-`method_policy_version: 1` require `METHODS.json` beside RESULT and
+`method_policy_version: 1` or `2` require `METHODS.json` beside RESULT and
 `data.artifact.methods_path`; existing attempts/recovery stay compatible. A
 search hit is advisory. Original reviews do not assess a new generalization.
+Version 2 also follows [METHOD_CARTOGRAPHY.md](METHOD_CARTOGRAPHY.md): include
+`cartography` with bounded reported changes or `no-change`. Preserve lost inputs,
+breakdown constraints, unvisited possibilities and partial/negative encounters.
+Only explicit transport contracts compose; retain their full immutable expansion
+and contributors. A new method or unvisited record never creates authorization.
 
 Read the live canonical mode before using v4 behavior. This policy is active only
 when `POOL._engine.attempt_mode == "v4"`; absent that flag, retain the v3 workflow.

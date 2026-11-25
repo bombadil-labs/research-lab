@@ -1,0 +1,130 @@
+{
+  "schema": "research-cartography-validation-v1",
+  "date": "2026-11-25",
+  "baseline_main_commit": "361b6f30792e8f66b23ece574c2aaabc67813da5",
+  "engineering_only": true,
+  "tests": {
+    "command": "python3 -m unittest discover -s lab/factory/tests -q",
+    "tests": 236,
+    "passed": true
+  },
+  "evals": {
+    "existing_method_checks": 114,
+    "cartography_checks": 21,
+    "passed": true,
+    "new_results_path": "lab/factory/knowledge/methods/CARTOGRAPHY_EVAL_RESULTS.json"
+  },
+  "source_verification": {
+    "distinct_source_files": 5,
+    "all_exact_git_blob_hashes": true,
+    "manifest_path": "lab/factory/maintenance/cartography-20261125/SOURCES.json"
+  },
+  "historical_compatibility": {
+    "coordination_commit": "826124caa4c35e597eb4811631815a31ca4dafb2",
+    "revision": 193,
+    "events": 184,
+    "receipts": 184,
+    "hydrated_logical_digest_verified": true,
+    "baseline_and_proposed_command_results_identical": true,
+    "result_digest": "a123d65ffe15e1c257ca90d869396de2732c219cac6e5d24ff977a3beb8f1662",
+    "strict_original_event_hash_replay": {
+      "passed": false,
+      "preexisting_on_baseline": true,
+      "first_difference_revision": 10,
+      "difference": "The original inspect event lacks verified_inputs.checkpoint; current Facts serialization includes its default. This PR does not alter that historical format. Both engines produce the same comparison result.",
+      "claim_limit": "The 184-command compatibility comparison is not successful strict replay of the original event hashes."
+    }
+  },
+  "projection_preflight": {
+    "uses_real_projector": true,
+    "method_revisions": 29,
+    "transport_contracts": 3,
+    "unresolved_references": 0,
+    "nodes": 259,
+    "assertions": 326,
+    "idempotent_second_pass": true,
+    "state_unchanged": true,
+    "existing_active_contracts": [
+      {
+        "task_id": "RH26-C3-R-a9994ab9-S",
+        "status": "running",
+        "method_policy_version": 1
+      }
+    ],
+    "recorded_historical_transitions": 0,
+    "note": "Staged registry tested locally; immutable seed registration and live projection will be verified separately after commit."
+  },
+  "rollout_checks": [
+    "New claim and speculative attempt policy version 2",
+    "Existing v1 attempts and orphan recovery remain v1",
+    "Planner atomic finalization enforces the admitted version",
+    "No-change is valid; novelty is optional",
+    "Exact component references, guards and derived composition contract",
+    "Nested component reviews and canonical verified assessments cannot be hidden",
+    "Component contributors inherited; no self/adopted-target review",
+    "Counterexample constraints and none/partial-overlap encounters preserved",
+    "Unvisited frontiers never become arrivals or tasks",
+    "Unknown costs never become free zeros",
+    "Existing empty-planner recovery retained"
+  ],
+  "changed_code_and_guide_sha256": [
+    {
+      "path": "lab/factory/engine/METHOD_CARTOGRAPHY.md",
+      "sha256": "a7a3f789302b5512b6c9f3d6e1783a0c96a1292500015566d2003d7007fd8ad1"
+    },
+    {
+      "path": "lab/factory/engine/METHOD_MEMORY.md",
+      "sha256": "0b3610c8d6e8c27a83d897f9f80b9c70a16890d182038eeb6c2f1afdc6ecf3fe"
+    },
+    {
+      "path": "lab/factory/engine/PROTOCOL.md",
+      "sha256": "b918b1e31c1baebcac2d3eb5c43220fce98c7706bfbe75d68fd05ea37b37b8ab"
+    },
+    {
+      "path": "lab/factory/engine/V4_WORKER_WAKE.md",
+      "sha256": "c0bdc389b76ef751fdbb5a3a744dbb924553c4323cf3b55c0182bec1175f8e86"
+    },
+    {
+      "path": "lab/factory/engine/cartography_evals.py",
+      "sha256": "dc0b91e96a500810f068203300916037d00908280e22b1bcc38e61005a512d28"
+    },
+    {
+      "path": "lab/factory/engine/handoffs.py",
+      "sha256": "ccf3fd2b70dbffd3ce0b375e63e1cb01e0cf567ab4a15994402d30ad9549d143"
+    },
+    {
+      "path": "lab/factory/engine/machine.py",
+      "sha256": "cbccaf33dc5aef88346699a43445a39faa7283163e3c2f32f04c7f697f19a266"
+    },
+    {
+      "path": "lab/factory/engine/method_cartography.py",
+      "sha256": "8f5ccfa60364f2b2375ab1e526e3952abbf332f8f27bfc02dfd016820a9aa05d"
+    },
+    {
+      "path": "lab/factory/engine/method_host.py",
+      "sha256": "5a781c5992c4bf295ddda03e6e210c721ba42f7a240d04cfecaa926d9310d87b"
+    },
+    {
+      "path": "lab/factory/engine/method_routes.py",
+      "sha256": "16295ee8bc74cf5dc13872e09bc80794da07ad6dbf38d242d96085e68bfbab6b"
+    },
+    {
+      "path": "lab/factory/engine/methods.py",
+      "sha256": "cedbc4f641048ac12f82e33211520eba36b7eb986c042f62768d9dcca77c23af"
+    },
+    {
+      "path": "lab/factory/tests/test_method_cartography.py",
+      "sha256": "6e905010ae4f37227fccc11bc525d4953cbba6056f1336f31fd7a54fe7577b4e"
+    },
+    {
+      "path": "lab/factory/tests/test_method_routes.py",
+      "sha256": "de0a8b832e2a5874e851a21b2bef9b9a6b099bfa95c349a8262eac46df35be10"
+    }
+  ],
+  "limitations": [
+    "Contracts express declared compatibility; they are not mathematical proofs or execution receipts.",
+    "Operational adapters and composed candidates remain unassessed until exact independent review.",
+    "No current mathematical result, RH proof, global shortest path, end-to-end speedup or latent-state measurement is claimed.",
+    "No v2 scientific run is fabricated for deployment validation."
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "schema": "research-cartography-evals-v1",
+  "passed": true,
+  "checks": 21,
+  "results": [
+    {
+      "name": "independent-index:(5, 0)",
+      "passed": true,
+      "detail": {
+        "expected_index": 5,
+        "actual_index": 5
+      }
+    },
+    {
+      "name": "independent-index:(3, 4)",
+      "passed": true,
+      "detail": {
+        "expected_index": 1,
+        "actual_index": 1
+      }
+    },
+    {
+      "name": "independent-index:(0, 5)",
+      "passed": true,
+      "detail": {
+        "expected_index": 5,
+        "actual_index": 5
+      }
+    },
+    {
+      "name": "independent-index:(4, 3)",
+      "passed": true,
+      "detail": {
+        "expected_index": 1,
+        "actual_index": 1
+      }
+    },
+    {
+      "name": "independent-index:(-3, 4)",
+      "passed": true,
+      "detail": {
+        "expected_index": 1,
+        "actual_index": 1
+      }
+    },
+    {
+      "name": "same-column-gram-different-index",
+      "passed": true,
+      "detail": [
+        {
+          "vector": [
+            5,
+            0
+          ],
+          "column_gram": 25,
+          "index": 5
+        },
+        {
+          "vector": [
+            3,
+            4
+          ],
+          "column_gram": 25,
+          "index": 1
+        },
+        {
+          "vector": [
+            0,
+            5
+          ],
+          "column_gram": 25,
+          "index": 5
+        },
+        {
+          "vector": [
+            4,
+            3
+          ],
+          "column_gram": 25,
+          "index": 1
+        },
+        {
+          "vector": [
+            -3,
+            4
+          ],
+          "column_gram": 25,
+          "index": 1
+        }
+      ]
+    },
+    {
+      "name": "same-endpoint-label",
+      "passed": true,
+      "detail": "Both first steps reach gram-matrix."
+    },
+    {
+      "name": "different-carried-information",
+      "passed": true,
+      "detail": "The endpoint label does not determine available operations."
+    },
+    {
+      "name": "discarded-input-blocks-next-step",
+      "passed": true,
+      "detail": {
+        "step": 2,
+        "reason": "requirements",
+        "missing": [
+          "integer_matrix_retained"
+        ],
+        "mismatched": [],
+        "previously_discarded": [
+          "integer_matrix_retained"
+        ]
+      }
+    },
+    {
+      "name": "carried-input-enables-declared-route",
+      "passed": true,
+      "detail": "Compatibility of declared contracts, not a proof or execution receipt."
+    },
+    {
+      "name": "bounded-search-finds-carried-route",
+      "passed": true,
+      "detail": {
+        "routes": 1,
+        "expansions": 4
+      }
+    },
+    {
+      "name": "search-keeps-breakdown-frontier",
+      "passed": true,
+      "detail": [
+        {
+          "steps": [
+            {
+              "method_ref": {
+                "repository": "bombadil-labs/ym-frontier-lab",
+                "commit": "0000000000000000000000000000000000000000",
+                "path": "lab/factory/knowledge/methods/seeds/20261125-transports.json",
+                "method_id": "integer-matrix-gram-transport",
+                "method_sha256": "11464c72247a008def43e0746bec91768972c7e8480a9f2c3b257f81414cd7a8"
+              },
+              "transport_id": "gram-only"
+            },
+            {
+              "method_ref": {
+                "repository": "bombadil-labs/ym-frontier-lab",
+                "commit": "0000000000000000000000000000000000000000",
+                "path": "lab/factory/knowledge/methods/seeds/20261125-transports.json",
+                "method_id": "retained-lattice-index",
+                "method_sha256": "c61cb43618d72ce758b35d80d14e3012fe0fe722fc44020f4dcb458f2029a3e3"
+              },
+              "transport_id": "index-from-retained-matrix"
+            }
+          ],
+          "status": "blocked",
+          "issue": {
+            "step": 2,
+            "reason": "requirements",
+            "missing": [
+              "integer_matrix_retained"
+            ],
+            "mismatched": [],
+            "previously_discarded": [
+              "integer_matrix_retained"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "no-global-optimum-claim",
+      "passed": true,
+      "detail": "Deterministic bounded enumeration; neither cost ranking nor global optimality."
+    },
+    {
+      "name": "route-can-be-packaged-with-expansion",
+      "passed": true,
+      "detail": "unassessed-composition-candidate"
+    },
+    {
+      "name": "composition-does-not-promote-review",
+      "passed": true,
+      "detail": "No speedup, scientific endorsement, new task, or automatic method registration."
+    },
+    {
+      "name": "execution-alone-is-not-total-cost",
+      "passed": true,
+      "detail": "Discovery, retrieval, adaptation and validation costs remain unknown."
+    },
+    {
+      "name": "breakdown-retains-constraint",
+      "passed": true,
+      "detail": "Reciprocal provenance retained."
+    },
+    {
+      "name": "unvisited-stays-unvisited",
+      "passed": true,
+      "detail": "No arrival or task admission inferred."
+    },
+    {
+      "name": "honest-none-stays-none",
+      "passed": true,
+      "detail": "No connection manufactured by synthesis."
+    },
+    {
+      "name": "reports-not-hidden-state-measurements",
+      "passed": true,
+      "detail": "worker-report"
+    },
+    {
+      "name": "no-change-is-valid",
+      "passed": true,
+      "detail": "An explicit empty outcome satisfies v2; novelty is optional."
+    }
+  ],
+  "input_method_definitions_sha256": "5600e611706c1a9c084d112f1367caaf153ad66e83a00a894664b65d9d36d408",
+  "scope": "Deterministic local engineering controls; synthetic refs are fixtures, not live provenance. No mathematical novelty, scientific review, latent-state measurement, runtime speedup or global shortest-path claim."
+}

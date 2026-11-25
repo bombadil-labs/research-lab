@@ -48,12 +48,16 @@ def finish_handoff(state, task, command, principal, facts, *, recovered=False):
                   narrative_verdict=artifact.get('narrative_verdict', 'unclear'),
                   no_continuation=artifact.get('no_continuation', False),
                   review_status='not-applicable')
-    if owner.get('method_policy_version') == 1:
+    if owner.get('method_policy_version') in {1, 2}:
         require(artifact.get('methods_validated') is True, 'Verified method artifact required')
+    if owner.get('method_policy_version') == 2:
+        require(artifact.get('method_cartography_validated') is True, 'Verified cartography disposition required')
     inherited = set()
     if artifact.get('methods_validated'):
         result['methods_validated'] = True
         result['method_assessments_verified'] = artifact.get('method_assessments_verified') is True
+        if artifact.get('method_cartography_validated') is True:
+            result['method_cartography_validated'] = True
         inherited = set(artifact.get('method_contributors', []))
         result['contributors'] = sorted(inherited | {owner['worker_id']})
     history = deepcopy(owner)

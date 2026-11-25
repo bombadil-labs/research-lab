@@ -7,6 +7,11 @@ and include a pinned `METHODS.json` sidecar with retrieval disposition, any uses
 and useful scoped extractions. Empty extraction is valid. Historical attempts
 retain their completion/recovery contract. Method/concept/algorithm projections
 are gateway-managed and never authorize work or promote a scientific claim.
+Policy version 2 also follows [METHOD_CARTOGRAPHY.md](METHOD_CARTOGRAPHY.md):
+record a bounded inquiry change or `no-change`, preserve revealed constraints
+and honest encounter outcomes, and check carried information across any declared
+transport route. Composition creates an unassessed candidate with exact component
+provenance. Old attempts retain their original version; no automatic new agenda.
 
 **Storage repair (November 24, 2026):** read [SEGMENTED_STORAGE.md](SEGMENTED_STORAGE.md) when `POOL._storage.schema == "lab-pool-storage-v1"`. POOL retains all current obligations and compact historical indexes; archived journal/receipts and terminal details are referenced at immutable paths. The gateway hydrates the exact full logical state before admission. Never treat the recent journal/receipt tail as the entire history, or edit POOL/archives directly. Schedules and scientific authorization are unchanged.
 

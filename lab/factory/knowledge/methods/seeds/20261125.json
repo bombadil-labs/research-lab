@@ -1,0 +1,2208 @@
+{
+  "schema": "research-method-seeds-v1",
+  "extraction_date": "2026-11-25",
+  "source_snapshot": {
+    "main_commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+    "coordination_commit": "07ac34ad4b7538e86638d5d9454a78717991e678",
+    "pool_revision": 191
+  },
+  "status": "unassessed-extractions",
+  "interpretation": "These are reusable procedures extracted from historical evidence, not new mathematical theorems. Original-result reviews are preserved as evidence and do not independently assess these newly written method definitions. No historical discovery, retrieval or adaptation costs were measured by this extraction.",
+  "records": [
+    {
+      "method": {
+        "id": "source-contract-cutset",
+        "title": "Trace the target to exact source obligations",
+        "kind": "diagnostic",
+        "purpose": "Separate a reusable identity from the hypothesis still needed to obtain the requested conclusion.",
+        "scope": "A source-pinned dependency audit of a specified observable, phase, domain and quantifier order; it establishes what the inspected declarations supply, not the truth of an absent theorem.",
+        "procedure": "Freeze the target and normalization. Read the actual declarations and their hypotheses. Walk backward from the target, recording established edges and unresolved obligations. Try the smallest countermodel to each tempting missing implication. Preserve an unresolved edge instead of turning it into an assumption of the final theorem.",
+        "inputs": "Exact source revisions, target statement, observable and domain.",
+        "outputs": "An attributed dependency graph with established edges, missing premises and falsifiers.",
+        "concepts": [
+          "source-dependency",
+          "verification",
+          "prior-art",
+          "negative-knowledge"
+        ],
+        "preconditions": [
+          {
+            "key": "source_pinned",
+            "equals": true,
+            "meaning": "Declarations are available at exact immutable revisions."
+          }
+        ],
+        "assumptions": [
+          "An audit is bounded by the inspected declarations."
+        ],
+        "limitations": [
+          "Absence of a proof is not a proof of negation.",
+          "Written derivations and compiled Lean are separate evidence classes."
+        ],
+        "failure_modes": [
+          "Replacing the missing estimate by its desired conclusion.",
+          "Rebranding an already known spectral gap requirement as a new mechanism."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "4dd9143cc029af422bfc2b423d5fc069b996c505",
+            "path": "lab/factory/work/IG26-F-U1/W2-IG26F-U1-20261119T1125Z-q8v2m6/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "44a419ca6aa3f15bd5acf6799032e403ef79f503",
+            "path": "lab/factory/reviews/IG26-F-U1-R-4dd9143c/W3-IG26F-U1R-20261119T1141Z-5p8k2q/REVIEW.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "runs/ym_phase_ii_synthesis/SYNTHESIS.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "backward-chaining",
+            "name": "Backward chaining",
+            "relationship": "uses",
+            "note": "The reusable procedure follows hypotheses backward; it is not a mathematical minimum-cut theorem.",
+            "aliases": [
+              "dependency analysis"
+            ]
+          }
+        ],
+        "mappings": [],
+        "evidence_level": "literature-synthesis",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "normalization-ledger",
+        "title": "Keep numerator, denominator and comparison law together",
+        "kind": "proof-technique",
+        "purpose": "Check whether an absolute estimate survives normalization or a change of measure.",
+        "scope": "Positive normalized finite laws and source-defined signed decompositions with an explicitly positive total partition function.",
+        "procedure": "Write the full law as an unnormalized weight divided by Z. For every comparison retain the exact numerator and denominator, event, base measure and conditioning. Test a small denominator, extensive background, dormant label and signed cancellation. Weighted marked quantities remove zero-label padding, but opposite nonzero labels can still change a raw absolute tail: compress by exact compatibility shape before taking absolute values where the source theorem permits it.",
+        "inputs": "Two fully specified weights and their normalizers, or an exact-cover decomposition.",
+        "outputs": "A valid normalized identity, a conditional bound with its missing ratio, or a denominator counterexample.",
+        "concepts": [
+          "normalized-law",
+          "density-change",
+          "connected-cover",
+          "counterexample"
+        ],
+        "preconditions": [
+          {
+            "key": "normalizer_positive",
+            "equals": true,
+            "meaning": "Each claimed probability law has a positive finite normalizer."
+          }
+        ],
+        "assumptions": [
+          "The same event and reference measure are used on both sides."
+        ],
+        "limitations": [
+          "Small activity or an unnormalized numerator does not establish physical clustering."
+        ],
+        "failure_modes": [
+          "Discarded cavity multiplier.",
+          "Boundary-dependent events compared as if identical.",
+          "An inactive zero-weight label changes a purported physical bound."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "runs/ym_night_2026-11-13_0357/RESEARCH.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "runs/ym_phase2_cavity_selected_2026-11-13/RESEARCH_CHECKPOINT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "runs/ym_phase2_flux_repair_2026-11-13/RESEARCH_CHECKPOINT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "326f15e29812a3668394d57075fc17d8ea6e4ced",
+            "path": "lab/iterations/2026-11-14T102628Z-B/CHECKPOINT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "radon-nikodym",
+            "name": "Radon–Nikodym change of measure",
+            "relationship": "uses",
+            "note": "Retains the full density ratio and its normalization.",
+            "aliases": [
+              "Radon Nikodym"
+            ]
+          },
+          {
+            "id": "cluster-expansion",
+            "name": "Cluster expansion",
+            "relationship": "contrast",
+            "note": "Absolute support budgets alone do not provide the needed normalized relative estimate.",
+            "aliases": []
+          }
+        ],
+        "mappings": [
+          {
+            "from": "connected-cover",
+            "to": "normalized-law",
+            "relation": "one-way-reduction",
+            "meaning": "A full signed representation and positive partition function define the law; an absolute activity bound alone does not.",
+            "preserves": [
+              "The exact law when all terms and Z are retained"
+            ],
+            "loses": [
+              "Control of relative errors if the denominator is omitted"
+            ]
+          }
+        ],
+        "evidence_level": "written-argument",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "shared-latent-response",
+        "title": "Preserve shared latent variables in joint response",
+        "kind": "diagnostic",
+        "purpose": "Prevent marginal or conditionally independent calculations from silently changing the joint observable.",
+        "scope": "Finite or integrable latent-variable laws with a specified common conditioning sigma algebra and joint target.",
+        "procedure": "Write one joint law for hidden variables and outputs. Keep every shared tag once. Derive conditional expectations or score/covariance identities using that law. Compare against a deliberately cloned-tag control and a retained-conditional-mean term; check at the derivative order actually used by the target.",
+        "inputs": "Joint law, observables and common latent variables.",
+        "outputs": "A joint response identity and a witness if independent marginals or cloned tags change it.",
+        "concepts": [
+          "joint-law",
+          "conditional-independence",
+          "normalized-law",
+          "adequacy"
+        ],
+        "preconditions": [
+          {
+            "key": "joint_law_specified",
+            "equals": true,
+            "meaning": "Shared latent variables and conditioning are fixed."
+          }
+        ],
+        "assumptions": [
+          "Differentiation under the integral requires its own domination hypotheses."
+        ],
+        "limitations": [
+          "An exact covariance identity supplies no distance decay rate."
+        ],
+        "failure_modes": [
+          "Replacing shared tags by independent copies.",
+          "Omitting covariance of conditional means.",
+          "Inferring second-order agreement from matching first derivatives."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "runs/ym_phase2_2026_11_13/PHASE_II_PLAN.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "3a942246b27df51fb1176826f80587b974e9324a",
+            "path": "lab/iterations/2026-11-14T1112Z-D/REVIEW.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "fe2c41d6a3344fd4c1a622e70692f6e6c50a426e",
+            "path": "lab/iterations/2026-11-14T082806Z-C/CHECKPOINT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "total-covariance",
+            "name": "Law of total covariance",
+            "relationship": "uses",
+            "note": "Retains both conditional covariance and covariance of conditional means.",
+            "aliases": []
+          },
+          {
+            "id": "louis-identity",
+            "name": "Louis / score covariance identity",
+            "relationship": "uses",
+            "note": "The score identity is established prior art; the missing decay estimate remains separate.",
+            "aliases": [
+              "Fisher identity"
+            ]
+          }
+        ],
+        "mappings": [],
+        "evidence_level": "written-argument",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "complete-read-footprint",
+        "title": "Propagate the complete read footprint",
+        "kind": "diagnostic",
+        "purpose": "Translate an operation into the geometric region it actually inspects.",
+        "scope": "Source-defined finite-support operations including branch predicates, masks, routes, tags and normalization dependencies.",
+        "procedure": "Enumerate every read, including decision predicates and fallback branches. Compose read sets under the operation. Convert site radii to physical units only after the full halo is included. Verify disjointness on the enlarged sets, and retain any wrapping or fixed-physical-size exceptions.",
+        "inputs": "Pinned operation definitions, supports and scale schedule.",
+        "outputs": "A support certificate or a missing-read counterexample.",
+        "concepts": [
+          "graph-support",
+          "geometry",
+          "composition",
+          "physical-scaling"
+        ],
+        "preconditions": [
+          {
+            "key": "read_sets_complete",
+            "equals": true,
+            "meaning": "All data-dependent branches and masks are part of the inspected program."
+          }
+        ],
+        "assumptions": [
+          "A support bound is a geometric fact about the specified map."
+        ],
+        "limitations": [
+          "Local dependence does not establish statistical independence or a contraction rate."
+        ],
+        "failure_modes": [
+          "Dropping mask reads.",
+          "Using forward support locality as reverse posterior locality."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "runs/ym_night_2026-11-13_0800/RESEARCH.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "runs/ym_phase2_locality_audit_2026-11-13/PR_READINESS_AUDIT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "fe2c41d6a3344fd4c1a622e70692f6e6c50a426e",
+            "path": "lab/iterations/2026-11-14T0823-C/CHECKPOINT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "program-slicing",
+            "name": "Program slicing",
+            "relationship": "related",
+            "note": "Read-set propagation resembles dependency slicing; no source-code slicer was implemented by these runs.",
+            "aliases": []
+          }
+        ],
+        "mappings": [
+          {
+            "from": "source-dependency",
+            "to": "graph-support",
+            "relation": "one-way-reduction",
+            "meaning": "Extract the region read by a specified operation.",
+            "preserves": [
+              "A sound support upper bound if every read is included"
+            ],
+            "loses": [
+              "Values of the law and any spatial response rate"
+            ]
+          }
+        ],
+        "evidence_level": "written-argument",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "scale-quantifier-budget",
+        "title": "Audit every scale, terminal term and physical unit",
+        "kind": "diagnostic",
+        "purpose": "Determine whether local or stagewise statements compose into the desired uniform bound.",
+        "scope": "A fixed multiscale schedule and explicitly normalized observables, with all terminal and increment terms retained.",
+        "procedure": "Write the exact telescope first. Record the quantifiers and unit conversion on every term. Substitute cutoff-dependent observable size before taking limits. Sum the actual constants and rates; test a schedule that violates the claimed uniformity. Separate support shrinkage, algebraic covariance transport and dynamical contraction.",
+        "inputs": "Scale schedule, observable dimensions, terminal term and increment bounds.",
+        "outputs": "A finite or conditional total budget, or an explicit failed uniformity gate.",
+        "concepts": [
+          "physical-scaling",
+          "composition",
+          "complexity",
+          "normalized-law"
+        ],
+        "preconditions": [
+          {
+            "key": "scale_schedule_fixed",
+            "equals": true,
+            "meaning": "The same schedule and observable normalization are used throughout."
+          }
+        ],
+        "assumptions": [
+          "Only proved bounds may enter the final budget."
+        ],
+        "limitations": [
+          "Transport of covariance to a finer law does not bound that covariance."
+        ],
+        "failure_modes": [
+          "Omitting the terminal term.",
+          "Holding a native radius fixed while claiming fixed physical size.",
+          "Changing a lattice rate into a physical rate without the spacing factor."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "runs/ym_phase2_multiscale_2026-11-13_2022/RESEARCH_CHECKPOINT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "0d24a3860a39816a9c14e0853554f5b1717d2fdc",
+            "path": "lab/iterations/2026-11-14T0818Z-A/CHECKPOINT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "fe2c41d6a3344fd4c1a622e70692f6e6c50a426e",
+            "path": "lab/iterations/2026-11-14T0823-C/CHECKPOINT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "total-covariance",
+            "name": "Law of total covariance",
+            "relationship": "uses",
+            "note": "Repeated conditioning yields a terminal-plus-increments identity; the estimates are additional obligations.",
+            "aliases": []
+          }
+        ],
+        "mappings": [],
+        "evidence_level": "written-argument",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "weighted-cover-accounting",
+        "title": "Separate combinatorial support prices from probability tails",
+        "kind": "proof-technique",
+        "purpose": "Translate connected support and read multiplicity into a transparent bound with its entropy and probability costs.",
+        "scope": "A finite connected-cover or read-k model with verified incidence counts and a source-defined underlying law.",
+        "procedure": "Count inspected supports and maximum read multiplicity. Apply the appropriate cover or read-k inequality with its actual constants. Keep activity weights and bad-event probabilities as different quantities. Compare the resulting rate to entropy and evaluate how it scales with the source parameters.",
+        "inputs": "Support family, read incidence, per-anchor weights and the probability law.",
+        "outputs": "A scoped tail or support budget and a rate-versus-entropy check.",
+        "concepts": [
+          "connected-cover",
+          "concentration",
+          "graph-support",
+          "physical-scaling"
+        ],
+        "preconditions": [
+          {
+            "key": "incidence_verified",
+            "equals": true,
+            "meaning": "Read multiplicity and cover geometry have been checked."
+          }
+        ],
+        "assumptions": [
+          "Independence conditions needed by the selected inequality hold."
+        ],
+        "limitations": [
+          "A weak finite-energy minorization may deteriorate at fine scales."
+        ],
+        "failure_modes": [
+          "Using absolute long-support decay as a normalized correlation bound.",
+          "Claiming a Peierls estimate before paying contour entropy."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "runs/ym_night_2026-11-13_0600/RESEARCH.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "runs/ym_night_2026-11-13_0333/RESEARCH.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "326f15e29812a3668394d57075fc17d8ea6e4ced",
+            "path": "lab/iterations/2026-11-14T083100Z-B/CHECKPOINT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "finner",
+            "name": "Finner inequality / read-k bound",
+            "relationship": "uses",
+            "note": "The historical run uses a read-14 counting certificate; the inequality itself is prior art.",
+            "aliases": [
+              "Finner",
+              "read-k"
+            ]
+          },
+          {
+            "id": "peierls",
+            "name": "Peierls contour argument",
+            "relationship": "contrast",
+            "note": "The resulting rate must actually beat entropy; that was not established.",
+            "aliases": []
+          }
+        ],
+        "mappings": [],
+        "evidence_level": "written-argument",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "representation-interface-gate",
+        "title": "Check continuity across representation interfaces",
+        "kind": "diagnostic",
+        "purpose": "Derive necessary matching constraints when a smooth object is represented by pieces with jumps.",
+        "scope": "A specified positive smooth density and an exact piecewise representation of that same density.",
+        "procedure": "Establish the regularity of the complete object independently. Approach each interface from both sides. Write the exact cancellation or matching identity among representation terms. Bound the required jump with source constants and test feasibility; keep necessity distinct from construction.",
+        "inputs": "Smooth target, piecewise factors and interface definitions.",
+        "outputs": "Necessary matching equations and a quantitative feasibility gate.",
+        "concepts": [
+          "analysis",
+          "normalized-law",
+          "counterexample",
+          "source-dependency"
+        ],
+        "preconditions": [
+          {
+            "key": "same_object_representation",
+            "equals": true,
+            "meaning": "Both formulas describe the same object, not merely similar models."
+          }
+        ],
+        "assumptions": [
+          "The full normalizer is positive and the limiting operations are justified."
+        ],
+        "limitations": [
+          "Passing a necessary interface condition does not construct a selected history or prove decay."
+        ],
+        "failure_modes": [
+          "Extending a good-sector derivative bound across a discontinuity without cancellation."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "runs/ym_night_2026-11-13_0700/RESEARCH.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "runs/ym_night_lab_2026_11_13/RESEARCH.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "matching-conditions",
+            "name": "Interface matching conditions",
+            "relationship": "uses",
+            "note": "A general consistency technique instantiated in the source-specific written calculation.",
+            "aliases": []
+          }
+        ],
+        "mappings": [],
+        "evidence_level": "written-argument",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "equivariance-uniqueness-gate",
+        "title": "Use uniqueness to transport a chosen minimizer",
+        "kind": "proof-technique",
+        "purpose": "Check when a selected optimizer, rather than just its objective, respects a symmetry.",
+        "scope": "A specified group action, invariant optimization problem, admissible branch and a proved unique minimizer in the claimed parameter range.",
+        "procedure": "Prove the action transports feasible sets and objective values. Establish uniqueness or expose the tie set. Only then identify transported chosen labels. Treat fallback branches, zero-mass tags and positivity of normalized slices separately.",
+        "inputs": "Objective, group action, admissibility threshold and selection rule.",
+        "outputs": "An equivariance statement on its uniqueness domain or an admissible counterexample.",
+        "concepts": [
+          "gauge-orbit",
+          "geometry",
+          "optimization",
+          "verification"
+        ],
+        "preconditions": [
+          {
+            "key": "unique_optimizer",
+            "equals": true,
+            "meaning": "Uniqueness holds on the exact domain where the chosen minimizer is transported."
+          }
+        ],
+        "assumptions": [
+          "The transformation preserves feasibility."
+        ],
+        "limitations": [
+          "Equivariance of an algebraic slice does not imply it has positive posterior mass."
+        ],
+        "failure_modes": [
+          "A counterexample outside the admissible threshold.",
+          "Reproving an existential result already present in the source."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "3a942246b27df51fb1176826f80587b974e9324a",
+            "path": "lab/iterations/2026-11-14T1514Z-D/REVIEW.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "a768468f69b71979380fdd30f9f363130a735f48",
+            "path": "lab/projects/branches-formalization/runs/2026-11-14T1718Z/CHECKPOINT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "a768468f69b71979380fdd30f9f363130a735f48",
+            "path": "lab/projects/branches-formalization/runs/2026-11-14T2018Z/CHECKPOINT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "procrustes",
+            "name": "Orthogonal Procrustes problem",
+            "relationship": "related",
+            "note": "Quaternion mean alignment has an optimization resemblance; this is not a new Procrustes algorithm.",
+            "aliases": []
+          }
+        ],
+        "mappings": [
+          {
+            "from": "algebra",
+            "to": "gauge-orbit",
+            "relation": "one-way-reduction",
+            "meaning": "Objective invariance plus uniqueness transports the selected geometric representative.",
+            "preserves": [
+              "The selected optimizer on the proved uniqueness domain"
+            ],
+            "loses": [
+              "Any guarantee at ties or zero-mass normalized slices"
+            ]
+          }
+        ],
+        "evidence_level": "written-argument",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "weighted-aligned-proposal",
+        "title": "Separate reversible proposal correctness from proposal quality",
+        "kind": "algorithm",
+        "purpose": "Construct a density-correct finite proposal and diagnose whether frame mismatch destroys acceptance.",
+        "scope": "An explicitly defined involution or reversible proposal on a fixed target law, with its exact density ratio.",
+        "procedure": "Check the proposal map and inverse, base measure and Jacobian. Compute the full energy/density ratio. Use Barker or Metropolis acceptance for balance. Test geometric alignment separately, using flat/end-point controls and actual target samples only when available. Record the law under which an acceptance asymptotic was derived.",
+        "inputs": "Target density, proposal and alignment rule.",
+        "outputs": "A detailed-balance check, scoped acceptance data and the failed unweighted or unaligned control.",
+        "concepts": [
+          "reversibility",
+          "density-change",
+          "gauge-orbit",
+          "complexity"
+        ],
+        "preconditions": [
+          {
+            "key": "target_density_known",
+            "equals": true,
+            "meaning": "The target and proposal density ratio are explicit."
+          }
+        ],
+        "assumptions": [
+          "Acceptance is computed from the actual law."
+        ],
+        "limitations": [
+          "A flat-pair Haar asymptotic is not an equilibrium mixing result.",
+          "Finite frame-alignment feasibility is not selected-history physical decay."
+        ],
+        "failure_modes": [
+          "A free partial swap changes the action.",
+          "Gauge equivariance is mistaken for a necessary condition of a weighted change of variables.",
+          "Balance is mistaken for efficient mixing."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "6dc8f358a967c38c72f9152e07b3a0ae94a35d09",
+            "path": "lab/factory/work/F001-U1/1b35d27a-9e04-4ae1-b13c-11d8c1127e8b/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "59053b4f032b416dc1fd5808f0962ea77d126c8b",
+            "path": "lab/factory/reviews/F001-U1/2026-11-15T0130Z/REVIEW.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "0b1223639f01405a3961a289e7d3810e24d7600b",
+            "path": "lab/factory/work/F001-U2/W2-20261115032511020-w4q1b1gjeg/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "c138777918f29aaef8874ec2da1dfcb8e1c20c66",
+            "path": "lab/factory/reviews/F001-U2-R-0b122363/W3-20261115T03481529-12cjg2cjytw/REVIEW.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "ac06ff8ba06d75344dc288dc4aae7d6b65374ac6",
+            "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "224a29aec95afe0780afd7f462787b0193d5301c",
+            "path": "lab/factory/reviews/F001-U3-R-ac06ff8b/W1-v4-U3R-20261115T1807Z-r21/REVIEW.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "barker",
+            "name": "Barker acceptance rule",
+            "relationship": "uses",
+            "note": "Exact logistic acceptance supplies reversibility, not a rate.",
+            "aliases": [
+              "Barker"
+            ]
+          },
+          {
+            "id": "metropolis-hastings",
+            "name": "Metropolis–Hastings",
+            "relationship": "related",
+            "note": "Alternative density-correct acceptance; not what every historical control implemented.",
+            "aliases": [
+              "MH"
+            ]
+          },
+          {
+            "id": "spanning-tree-gauge",
+            "name": "Spanning-tree gauge fixing",
+            "relationship": "uses",
+            "note": "Alignment is tied to an explicit tree and root; resulting diagnostics inherit that choice.",
+            "aliases": []
+          }
+        ],
+        "mappings": [],
+        "evidence_level": "written-argument",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "summary-collision",
+        "title": "Find a same-summary, different-answer witness",
+        "kind": "algorithm",
+        "purpose": "Decide whether a proposed summary preserves the chosen answer on a finite domain.",
+        "scope": "A supplied finite state collection with deterministic exact summaries and deterministic exact target answers. Exhaustive adequacy applies only if the collection exhausts the declared domain.",
+        "procedure": "Evaluate summary and answer for each state. Hash states by summary. Compare each answer with the first answer stored for its summary. Return the first conflicting pair, or the induced answer table. Label absence of a collision exhaustive only when domain coverage is certified. The reusable implementation is engine/method_tools.py:summary_collision.",
+        "inputs": "Finite iterable, hashable summary function, exact target function and coverage flag.",
+        "outputs": "An explicit collision witness or a scoped answer table, with evaluation and lookup counters.",
+        "concepts": [
+          "boundary-summary",
+          "adequacy",
+          "information-loss",
+          "counterexample",
+          "exact-arithmetic"
+        ],
+        "preconditions": [
+          {
+            "key": "finite_domain",
+            "equals": true,
+            "meaning": "The supplied collection is finite."
+          },
+          {
+            "key": "exact_target",
+            "equals": true,
+            "meaning": "Target equality is exact and deterministic."
+          }
+        ],
+        "assumptions": [
+          "Equal summaries compare by exact equality.",
+          "A hash table provides expected lookup performance; no worst-case hash bound is claimed."
+        ],
+        "limitations": [
+          "A sampled collision-free set is not a proof for unseen states.",
+          "Adequacy is relative to the chosen answer and context, not universal information preservation."
+        ],
+        "failure_modes": [
+          "Checking marginal outputs while the real target is joint.",
+          "Testing one step and claiming closure under composition."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "02cdfb8547ccb3fadb9a944f5103c5d84c7b38e1",
+            "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "5df8c5d5f814b7384c6e84f35e328b1a55f01b87",
+            "path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/REVIEW.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "66eec7540fc167afd4424c956d320aae8b91b785",
+            "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "a2007394fce62d7caabab68682f61fa364586fb6",
+            "path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/REVIEW.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "9d0807ae5acc201d2a2069a97f7494dbd688c0b5",
+            "path": "lab/factory/work/RH26-B3/W2-RH26-B3-20261124T2225Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "c9a0cf4e3a96cb9a972f5a8455ebeeb6db3f4f7d",
+            "path": "lab/factory/reviews/RH26-B3-R-9d0807ae/W3-RH26-B3R-20261124T2345Z-v1/REVIEW.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "sufficient-statistic",
+            "name": "Sufficient statistic",
+            "relationship": "related",
+            "note": "The finite deterministic answer-factorization criterion is analogous to sufficiency; a statistical family requires a separate specification.",
+            "aliases": []
+          },
+          {
+            "id": "partition-refinement",
+            "name": "Partition refinement",
+            "relationship": "related",
+            "note": "Grouping by summaries detects an inadequate partition; it is not a full bisimulation minimizer.",
+            "aliases": []
+          }
+        ],
+        "mappings": [
+          {
+            "from": "finite-state",
+            "to": "boundary-summary",
+            "relation": "lossy-summary",
+            "meaning": "Identify states with the same proposed summary, then test the exact observable.",
+            "preserves": [
+              "The target answer only if it is constant on every summary fiber"
+            ],
+            "loses": [
+              "All distinctions inside a fiber, including answers in a failed witness"
+            ]
+          }
+        ],
+        "evidence_level": "exact-finite-test",
+        "aliases": [
+          "same-summary different-answer",
+          "collision witness"
+        ]
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "two-join-pareto",
+        "title": "Measure adequacy and compression over two compositions",
+        "kind": "diagnostic",
+        "purpose": "Test whether a compressed intermediate representation remains useful after another join.",
+        "scope": "A frozen finite family of candidate summaries and source-defined two-join kernels.",
+        "procedure": "Compute the full reference at each join. For every candidate record occupied states, reconstruction error and the two-stage joint error. Include an exact orbit/full-state control and a deliberately insufficient summary. Check whether row sums make the proposed back-reweighting test degenerate. Report a Pareto frontier within the tested family.",
+        "inputs": "Exact finite kernels, summary candidates, error metric and state budget.",
+        "outputs": "A scoped compression/error frontier and a list of untested mechanisms.",
+        "concepts": [
+          "boundary-summary",
+          "compression",
+          "composition",
+          "adequacy",
+          "optimization"
+        ],
+        "preconditions": [
+          {
+            "key": "two_joins_defined",
+            "equals": true,
+            "meaning": "Both joins and their reference distributions are fixed."
+          }
+        ],
+        "assumptions": [
+          "The candidate family is frozen before evaluating the tradeoff."
+        ],
+        "limitations": [
+          "A Pareto optimum in the chosen family is not universal optimality.",
+          "An exact gauge-orbit control does not establish holographic quantum error correction."
+        ],
+        "failure_modes": [
+          "Counting gauge redundancy removal as strict new compression.",
+          "A constant-row-sum kernel prevents the claimed reweighting test."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "66eec7540fc167afd4424c956d320aae8b91b785",
+            "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "a2007394fce62d7caabab68682f61fa364586fb6",
+            "path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/REVIEW.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "pareto-frontier",
+            "name": "Pareto frontier",
+            "relationship": "uses",
+            "note": "Compares occupied summary count and observable error within a finite family.",
+            "aliases": []
+          },
+          {
+            "id": "holographic-qec",
+            "name": "Holographic quantum error correction",
+            "relationship": "contrast",
+            "note": "Motivating rhyme only; no bulk-boundary or quantum code correspondence established.",
+            "aliases": []
+          }
+        ],
+        "mappings": [],
+        "evidence_level": "exact-finite-test",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "memory-capacity-control",
+        "title": "Price history augmentation against actual state capacity",
+        "kind": "diagnostic",
+        "purpose": "Determine whether a finite memory feature improves a joint forecast and what representation capacity it costs.",
+        "scope": "A fixed finite dynamical system, prior, time horizons, observed history feature and proper prediction score.",
+        "procedure": "Enumerate the joint history/current/future law. Compute optimal conditional predictions for the specified score. Count occupied augmented labels, not nominal added bits. Compare equal-capacity, forbidden-fine-information and shuffled/history controls. Preserve dependence in the evaluation split and inspect more than one-step marginals.",
+        "inputs": "Dynamics, prior, observable, history bit, horizons and frozen score.",
+        "outputs": "Exact score differences, occupied-state counts and a conclusion scoped to that finite model.",
+        "concepts": [
+          "memory",
+          "finite-state",
+          "compression",
+          "joint-law",
+          "adequacy"
+        ],
+        "preconditions": [
+          {
+            "key": "observed_history_only",
+            "equals": true,
+            "meaning": "Features use only the permitted observed history, not forbidden fine-state information."
+          }
+        ],
+        "assumptions": [
+          "The prior and target horizon remain fixed."
+        ],
+        "limitations": [
+          "Known causal-state and memory-closure principles already explain many gains.",
+          "A deterministic overlapping split is not iid generalization evidence."
+        ],
+        "failure_modes": [
+          "Calling a proper-loss improvement a Bayes-TV improvement without checking the decision problem.",
+          "A nominal bit doubles more occupied states than the comparison budget allows."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "2411bc6db6be390d0dadfaa123d76178da383735",
+            "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "f1a2fc0361793fa620d66b8b3bde3e10f13cf542",
+            "path": "lab/factory/reviews/IG26-B-U1-R-2411bc6d/W2-IG26B-U1R-r50-n7k4t2/REVIEW.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "02cdfb8547ccb3fadb9a944f5103c5d84c7b38e1",
+            "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "5df8c5d5f814b7384c6e84f35e328b1a55f01b87",
+            "path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/REVIEW.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "causal-states",
+            "name": "Causal-state reconstruction",
+            "relationship": "related",
+            "note": "The finite history experiment illustrates predictive state ideas; it is not a new reconstruction theorem.",
+            "aliases": [
+              "computational mechanics"
+            ]
+          },
+          {
+            "id": "mori-zwanzig",
+            "name": "Mori–Zwanzig projection",
+            "relationship": "related",
+            "note": "Memory after projection is prior art; no Mori–Zwanzig kernel was derived here.",
+            "aliases": [
+              "Mori Zwanzig"
+            ]
+          },
+          {
+            "id": "lumpability",
+            "name": "Markov-chain lumpability",
+            "relationship": "uses",
+            "note": "Transition compatibility is the relevant test when composing coarse states.",
+            "aliases": []
+          }
+        ],
+        "mappings": [],
+        "evidence_level": "exact-finite-test",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "survivor-obstruction-recursion",
+        "title": "Track survivor sets separately from equation rank",
+        "kind": "algorithm",
+        "purpose": "Test whether iterated compatibility equations genuinely eliminate states or only add independent functions.",
+        "scope": "A fixed finite state space, dynamics E and first obstruction set K1.",
+        "procedure": "Compute K1 exactly, then K(t+1)=K1 intersect E^-1(Kt). Track survivor count, actual states, orbit structure and equation rank separately. Stop at a fixed survivor set. Use a vanishing-on-core control to show that function-rank growth can coexist with a permanent zero-set plateau.",
+        "inputs": "Fixed dynamics and exact first-stage defect predicate.",
+        "outputs": "A monotone survivor sequence, stabilized core and an independent rank ledger.",
+        "concepts": [
+          "finite-state",
+          "rank",
+          "composition",
+          "counterexample"
+        ],
+        "preconditions": [
+          {
+            "key": "observer_fixed",
+            "equals": true,
+            "meaning": "Dynamics and observer do not change between stages."
+          }
+        ],
+        "assumptions": [
+          "The finite state census is exhaustive."
+        ],
+        "limitations": [
+          "Equation independence is not arithmetic vanishing multiplicity."
+        ],
+        "failure_modes": [
+          "Changing the observer to force fresh eliminations.",
+          "Relabeling a Boolean survivor plateau as p-adic height."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "58eec6eae2877b3a49e02677a6631362729f8161",
+            "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "b496fae51eb7cf18f63ba50e2385228b100a549f",
+            "path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/REPORT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "greatest-fixed-point",
+            "name": "Greatest fixed-point iteration",
+            "relationship": "uses",
+            "note": "The recursion computes the largest forward-invariant survivor subset inside K1 on the finite system.",
+            "aliases": []
+          }
+        ],
+        "mappings": [],
+        "evidence_level": "exact-finite-test",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "fixed-lattice-prime-filtration",
+        "title": "Keep support, divisibility and local image length separate",
+        "kind": "diagnostic",
+        "purpose": "Measure arithmetic depth in a fixed integral object instead of inferring it from a Boolean support test.",
+        "scope": "A fixed integer matrix or source-defined integral recurrence, a specified prime and bounded iteration range.",
+        "procedure": "Fix the integral model before reducing modulo p. Compute rational rank, mod-p rank, uniform divisibility and Smith/determinantal-divisor data independently. Compare repeated powers or derivations on the same lattice. Include split/inert or distinct-prime controls only where the source defines them.",
+        "inputs": "Integral recurrence or matrix, primes and iteration bounds.",
+        "outputs": "Separate support, valuation and local-length tables with exact controls.",
+        "concepts": [
+          "local-filtration",
+          "integer-lattice",
+          "rank",
+          "exact-arithmetic"
+        ],
+        "preconditions": [
+          {
+            "key": "integral_model_fixed",
+            "equals": true,
+            "meaning": "The lattice or integral recurrence stays fixed across comparisons."
+          }
+        ],
+        "assumptions": [
+          "A finite prime census is labeled as finite evidence."
+        ],
+        "limitations": [
+          "Cyclotomic matrix rates and CM height phenomena are distinct source-defined mechanisms.",
+          "No all-primes theorem follows from a finite check."
+        ],
+        "failure_modes": [
+          "Using mod-p kernel stabilization as a proxy for p-adic multiplicity."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "c5a2a3f169771163014ec943dec950dccee4c97c",
+            "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "5f54e68dcc13be0068d8970c51324dde37ae8c0d",
+            "path": "lab/factory/reviews/RH26-A1-R-c5a2a3f1/W1-RH26-A1R-20261124T0905Z-h3m7/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "7e986a087b1edffd8605bdac0af8f8f3c9d6a504",
+            "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "d829b6e40aed0dbba07c666af2d4525e3f516495",
+            "path": "lab/factory/reviews/RH26-A2-R-7e986a08/W1-RH26-A2R-20261124T1605Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "58eec6eae2877b3a49e02677a6631362729f8161",
+            "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "b496fae51eb7cf18f63ba50e2385228b100a549f",
+            "path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/REPORT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "smith-normal-form",
+            "name": "Smith normal form",
+            "relationship": "uses",
+            "note": "Invariant factors distinguish rational support from integral depth.",
+            "aliases": [
+              "SNF"
+            ]
+          },
+          {
+            "id": "hasse-invariant",
+            "name": "Hasse invariant",
+            "relationship": "uses",
+            "note": "Used only in the source-defined elliptic local-height comparison, not as a synonym for every rank defect.",
+            "aliases": []
+          }
+        ],
+        "mappings": [
+          {
+            "from": "integer-lattice",
+            "to": "rational-span",
+            "relation": "lossy-summary",
+            "meaning": "Tensor with Q to retain rational support.",
+            "preserves": [
+              "Rational rank and linear span"
+            ],
+            "loses": [
+              "Torsion, saturation index and prime-adic depth"
+            ]
+          }
+        ],
+        "evidence_level": "exact-finite-test",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "lift-class-quotient",
+        "title": "Test invariance against the allowed class of lifts",
+        "kind": "diagnostic",
+        "purpose": "Determine whether a defect is intrinsic or depends on the chosen extension/lift convention.",
+        "scope": "A specified base function, one lift and an explicitly bounded perturbation class.",
+        "procedure": "Write a canonical lift using the chosen interpolation basis. Add every allowed perturbation invisible in the base reduction. Compute the induced defect changes, span their image and project the defect to the quotient. Test a perturbation outside the restricted class as a falsifier of any broader invariance claim.",
+        "inputs": "Base function, lift convention and allowed perturbation space.",
+        "outputs": "A class-relative quotient obstruction or a witness that the proposed intrinsic invariant changes.",
+        "concepts": [
+          "boolean-lift",
+          "local-filtration",
+          "rank",
+          "counterexample",
+          "algebra"
+        ],
+        "preconditions": [
+          {
+            "key": "lift_class_declared",
+            "equals": true,
+            "meaning": "The allowed lift perturbations are explicit and fixed."
+          }
+        ],
+        "assumptions": [
+          "The quotient uses exactly the declared perturbation space."
+        ],
+        "limitations": [
+          "Restricted radius-one equivariance does not cover unrestricted polynomial extensions."
+        ],
+        "failure_modes": [
+          "Calling a canonical convention an intrinsic arithmetic invariant."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "aa06d2d65c0957958e3419a1d5621706ba72b18c",
+            "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "c5e9ead4fd367a80e8d560bbb3309a0e8e4136fc",
+            "path": "lab/factory/reviews/RH26-A3-R-aa06d2d6/W3-RH26-A3R-20261124T1945Z-v1/REVIEW.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "boolean-mobius",
+            "name": "Boolean-lattice Möbius inversion",
+            "relationship": "uses",
+            "note": "Computes the multilinear polynomial coefficients on the Boolean cube.",
+            "aliases": [
+              "Boolean Mobius inversion"
+            ]
+          },
+          {
+            "id": "quotient-obstruction",
+            "name": "Quotient obstruction",
+            "relationship": "uses",
+            "note": "Remove changes generated by the declared lift perturbations; larger classes require a new quotient.",
+            "aliases": []
+          }
+        ],
+        "mappings": [],
+        "evidence_level": "exact-finite-test",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "transported-lattice-index",
+        "title": "Compute index growth on the transported lattice",
+        "kind": "algorithm",
+        "purpose": "Separate arithmetic image saturation from an ambient determinant or a real-volume picture.",
+        "scope": "An integer matrix acting injectively on the rational span of the current lattice; bounded exact minor enumeration is supplied for matrices of size at most 6 by 6.",
+        "procedure": "Transport a lattice basis through the actual map. Compute rank and the gcd of all maximal nonzero minors, or use certified Smith invariants. Compare saturation indices on the transported image and compose the ratios only while rank is preserved. Stop and rebase the statement at rank drop. The bounded helper method_tools.py:lattice_signature returns rank, determinantal divisors and invariant factors.",
+        "inputs": "Integer generator matrix, integer map and rank-preservation certificate.",
+        "outputs": "Saturation index and invariant factors, plus an exact scoped multiplicative transport comparison.",
+        "concepts": [
+          "integer-lattice",
+          "saturation",
+          "exact-arithmetic",
+          "rank",
+          "composition"
+        ],
+        "preconditions": [
+          {
+            "key": "integer_entries",
+            "equals": true,
+            "meaning": "Matrices have exact integer entries."
+          },
+          {
+            "key": "rank_preserved",
+            "equals": true,
+            "meaning": "Transport is injective on the current rational span for the cocycle claim."
+          }
+        ],
+        "assumptions": [
+          "The basis describes the intended lattice, not an arbitrary rescaling."
+        ],
+        "limitations": [
+          "The helper enumerates minors and is intended only for small matrices; it is not an efficient general Smith-basis implementation."
+        ],
+        "failure_modes": [
+          "Replacing the transported-image index by the ambient determinant.",
+          "Multiplying across rank drop without redefining the invariant."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "c6e9adbd16459b21d5b19311eb130f3cdf413a62",
+            "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "c66112e9fe74ca813934d09b4147d9bbfe5e4d8d",
+            "path": "lab/factory/reviews/RH26-B1-R-c6e9adbd/W3-RH26-B1-review-20261124T1045Z-v1/REVIEW.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "7e986a087b1edffd8605bdac0af8f8f3c9d6a504",
+            "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "d829b6e40aed0dbba07c666af2d4525e3f516495",
+            "path": "lab/factory/reviews/RH26-A2-R-7e986a08/W1-RH26-A2R-20261124T1605Z-v1/REPORT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "smith-normal-form",
+            "name": "Smith normal form",
+            "relationship": "uses",
+            "note": "Determinantal divisors recover Smith invariant factors. The helper does not compute unimodular basis transformations.",
+            "aliases": [
+              "SNF"
+            ]
+          },
+          {
+            "id": "euclidean-algorithm",
+            "name": "Euclidean algorithm",
+            "relationship": "uses",
+            "note": "gcd accumulation over exact minors is the bounded implementation.",
+            "aliases": []
+          }
+        ],
+        "mappings": [
+          {
+            "from": "integer-lattice",
+            "to": "real-frame",
+            "relation": "lossy-summary",
+            "meaning": "Pass from an integral lattice to its real span and geometric frame.",
+            "preserves": [
+              "Real linear relations and geometric coverage"
+            ],
+            "loses": [
+              "Integral saturation and index unless carried as a separate certificate"
+            ]
+          }
+        ],
+        "evidence_level": "exact-finite-test",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "joint-liftability-quotient",
+        "title": "Measure the failure of image to commute with intersection",
+        "kind": "proof-technique",
+        "purpose": "Isolate compatibility information hidden by separate image calculations.",
+        "scope": "A fixed homomorphism and two specified submodules/lattices, with quotient groups defined on the actual common image.",
+        "procedure": "Compute the image of the intersection and the intersection of the images separately. Form the quotient that measures their difference and identify the kernel obstruction. Use the same map for all localizations. Include a distinct-prime CRT null control, then a same-prime overlap control; do not substitute the latter for a source-specific obstruction.",
+        "inputs": "One fixed map and two subobjects with exact presentations.",
+        "outputs": "A joint-liftability obstruction quotient and compatible local/global controls.",
+        "concepts": [
+          "intersection",
+          "integer-lattice",
+          "algebra",
+          "arithmetic"
+        ],
+        "preconditions": [
+          {
+            "key": "map_fixed",
+            "equals": true,
+            "meaning": "The map is the same for both subobjects and localizations."
+          }
+        ],
+        "assumptions": [
+          "All maps and quotient identifications are explicitly defined."
+        ],
+        "limitations": [
+          "A toy same-prime obstruction does not identify the obstruction in an uninstantiated source family."
+        ],
+        "failure_modes": [
+          "Different maps masquerade as a failure of localization.",
+          "Separate solvability is mistaken for simultaneous solvability."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "bac17d4791113f733a5a082630959c12cc6347f3",
+            "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "e3da1e90fcd693906d9a18abc190955f2b5af70a",
+            "path": "lab/factory/reviews/RH26-B2-R-bac17d47/W3-RH26-B2R-20261124T1545Z-v1/REVIEW.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "chinese-remainder",
+            "name": "Chinese remainder theorem",
+            "relationship": "uses",
+            "note": "Compatible distinct-prime constraints supply the null control.",
+            "aliases": [
+              "CRT"
+            ]
+          },
+          {
+            "id": "snake-lemma",
+            "name": "Snake lemma",
+            "relationship": "related",
+            "note": "Exact-sequence language organizes the kernel obstruction; the report does not claim a new snake lemma.",
+            "aliases": []
+          }
+        ],
+        "mappings": [],
+        "evidence_level": "exact-finite-test",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "gram-versus-index",
+        "title": "Challenge geometric summaries with equal-Gram arithmetic controls",
+        "kind": "diagnostic",
+        "purpose": "Identify exactly what a geometric representation preserves and what arithmetic it discards.",
+        "scope": "Explicit finite integer frames with a fixed ambient lattice and comparable real Gram/frame data.",
+        "procedure": "Compute raw and normalized Gram matrices, frame rank and spectral coverage. Independently compute the integral image saturation index. Search for equal-Gram pairs with different indices and include uniform-rescaling controls. Carry two certificates when the target needs both coverage and arithmetic.",
+        "inputs": "Integer frames, ambient lattice and geometric normalization.",
+        "outputs": "An equal-summary counterexample or separate geometric and arithmetic certificates.",
+        "concepts": [
+          "gram-matrix",
+          "real-frame",
+          "integer-lattice",
+          "information-loss",
+          "counterexample"
+        ],
+        "preconditions": [
+          {
+            "key": "ambient_lattice_fixed",
+            "equals": true,
+            "meaning": "The integral ambient lattice remains part of the input."
+          }
+        ],
+        "assumptions": [
+          "Exact equality is used for the decisive Gram comparison."
+        ],
+        "limitations": [
+          "No geometric-to-arithmetic reconstruction follows from a positive frame bound alone."
+        ],
+        "failure_modes": [
+          "A scaling witness is treated as the only obstruction when equal raw Gram examples already exist."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "9d0807ae5acc201d2a2069a97f7494dbd688c0b5",
+            "path": "lab/factory/work/RH26-B3/W2-RH26-B3-20261124T2225Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "c9a0cf4e3a96cb9a972f5a8455ebeeb6db3f4f7d",
+            "path": "lab/factory/reviews/RH26-B3-R-9d0807ae/W3-RH26-B3R-20261124T2345Z-v1/REVIEW.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "frame-operator",
+            "name": "Frame operator",
+            "relationship": "uses",
+            "note": "The positive-semidefinite rank/coverage certificate is geometric.",
+            "aliases": []
+          },
+          {
+            "id": "smith-normal-form",
+            "name": "Smith normal form",
+            "relationship": "uses",
+            "note": "Saturation index is the independent arithmetic certificate.",
+            "aliases": [
+              "SNF"
+            ]
+          }
+        ],
+        "mappings": [
+          {
+            "from": "integer-lattice",
+            "to": "gram-matrix",
+            "relation": "lossy-summary",
+            "meaning": "Form the real Gram/frame data of integer generators.",
+            "preserves": [
+              "Pairwise inner products and the specified real frame geometry"
+            ],
+            "loses": [
+              "Integral embedding and saturation index; equal Gram data can hide different indices"
+            ]
+          }
+        ],
+        "evidence_level": "exact-finite-test",
+        "aliases": [
+          "algebra to geometry",
+          "equal Gram different index"
+        ]
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "operator-change-of-representation",
+        "title": "Transport an operator with its kernel and boundary data",
+        "kind": "proof-technique",
+        "purpose": "Find the exact operator in a new representation without losing constants or discarded boundary information.",
+        "scope": "The source-defined arithmetic transform, logarithmic coordinate and smoothing operator, with explicit domain and truncation.",
+        "procedure": "Write the transform and apply it to a symbolic basis or exact finite sequence. Derive the conjugated/intertwining operator. Identify its kernel, integration constants and boundary terms. Test reconstruction on the full data and a deliberately truncated late window. Keep detection and inversion as different tasks.",
+        "inputs": "Transform, original operator, domain and boundary conventions.",
+        "outputs": "An exact operator identity with its inverse conditions or a truncation information-loss witness.",
+        "concepts": [
+          "operator",
+          "arithmetic-function",
+          "smooth-observer",
+          "information-loss",
+          "analysis"
+        ],
+        "preconditions": [
+          {
+            "key": "operator_domain_fixed",
+            "equals": true,
+            "meaning": "The domain, kernel and boundary conventions are explicit."
+          }
+        ],
+        "assumptions": [
+          "All inverse claims retain the required kernel/boundary data."
+        ],
+        "limitations": [
+          "A logarithmic derivation is not the same operator as an ordinary derivative.",
+          "A smoothed observable can detect a feature without reconstructing it."
+        ],
+        "failure_modes": [
+          "Dropping integration constants or the early part of a convolution window."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "be0866084a65829ad080e1f79ddb92732055bded",
+            "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "16ea2f4cb2d78dc8e1d8ff9d3c2336ae99591ef3",
+            "path": "lab/factory/reviews/RH26-C1-R-be086608/W2-RH26-C1R-20261124T1425Z-v1/REPORT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "dirichlet-convolution",
+            "name": "Dirichlet convolution",
+            "relationship": "uses",
+            "note": "The arithmetic identities are standard convolution algebra.",
+            "aliases": []
+          },
+          {
+            "id": "arithmetic-mobius",
+            "name": "Möbius inversion",
+            "relationship": "uses",
+            "note": "Arithmetic convolution inverse, distinct from the Boolean-cube instance.",
+            "aliases": [
+              "Mobius inversion"
+            ]
+          },
+          {
+            "id": "green-function",
+            "name": "Green function / Riesz mean",
+            "relationship": "uses",
+            "note": "The source-defined differential operator restores the atomic measure under stated conventions.",
+            "aliases": [
+              "Riesz mean"
+            ]
+          }
+        ],
+        "mappings": [
+          {
+            "from": "arithmetic-function",
+            "to": "smooth-observer",
+            "relation": "one-way-reduction",
+            "meaning": "Encode arithmetic coefficients in the specified smoothed/logarithmic observer.",
+            "preserves": [
+              "The exact operator identity with full domain and boundary data"
+            ],
+            "loses": [
+              "Reconstruction when kernel information or the required window is discarded"
+            ]
+          }
+        ],
+        "evidence_level": "exact-finite-test",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "recurrence-window-control",
+        "title": "Separate eventual recurrence from a uniform observation window",
+        "kind": "diagnostic",
+        "purpose": "Test what a positive recurrence statement actually lets a bounded computation detect.",
+        "scope": "A fixed nonzero finite zero-mean trigonometric signal and its compact torus representation.",
+        "procedure": "Establish positive values and recurrence on the orbit closure for the fixed signal. Track the dependence of window constants on frequencies and amplitudes. Test a very small frequency, a negative constant shift and exact cancellation. Treat grid sampling as a diagnostic only.",
+        "inputs": "Finite frequencies, coefficients, mean and chosen observation window.",
+        "outputs": "A signal-specific recurrence statement and explicit failed uniform-window controls.",
+        "concepts": [
+          "torus-flow",
+          "recurrence",
+          "analysis",
+          "counterexample"
+        ],
+        "preconditions": [
+          {
+            "key": "fixed_nonzero_zero_mean_signal",
+            "equals": true,
+            "meaning": "The signal is fixed, nonzero and zero mean for the recurrence statement."
+          }
+        ],
+        "assumptions": [
+          "The orbit closure and continuity hypotheses are identified."
+        ],
+        "limitations": [
+          "A finite trigonometric model is not an actual zeta-zero model.",
+          "Recurrence gives no source-independent uniform finite window."
+        ],
+        "failure_modes": [
+          "Grid evidence is promoted to proof.",
+          "A constant shift violates the zero-mean premise."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "cd6ebc141203dd628a9c30f23208e54a35a02ecd",
+            "path": "lab/factory/work/RH26-C2/W2-RH26-C2-20261124T2025Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "d5cb44acac8ff23d004c80c2f3a440313e75f91c",
+            "path": "lab/factory/reviews/RH26-C2-R-cd6ebc14/W3-RH26-C2R-20261124T2145Z-v1/REVIEW.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "bohr-almost-periodic",
+            "name": "Bohr almost periodicity",
+            "relationship": "uses",
+            "note": "Compact torus recurrence is established prior art.",
+            "aliases": [
+              "almost periodicity"
+            ]
+          },
+          {
+            "id": "kronecker",
+            "name": "Kronecker approximation theorem",
+            "relationship": "related",
+            "note": "Torus-flow recurrence is nearby prior art; no stronger quantitative approximation rate is claimed.",
+            "aliases": []
+          }
+        ],
+        "mappings": [],
+        "evidence_level": "exact-finite-test",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "explicit-cost-minimax",
+        "title": "Optimize the actual error and route budget",
+        "kind": "algorithm",
+        "purpose": "Derive the best bound inside a stated cost model and falsify an apparent universal exponent.",
+        "scope": "A frozen finite search over error exponents or transport configurations, with endpoint, step, alignment and aggregate costs specified.",
+        "procedure": "List each error term and each cost before optimizing. Search the bounded admissible parameter set and minimize the maximum error exponent or stated total. Compare linear, quadratic and alternating/cancelling controls. Include retrieval, discovery, adaptation and validation in any end-to-end reuse claim; leave unmeasured phases unknown.",
+        "inputs": "Explicit error formula, constraints, cost aggregation and finite parameter domain.",
+        "outputs": "An optimizer within that domain, the resulting bound and model-sensitivity countercontrols.",
+        "concepts": [
+          "complexity",
+          "optimization",
+          "composition",
+          "counterexample"
+        ],
+        "preconditions": [
+          {
+            "key": "cost_model_explicit",
+            "equals": true,
+            "meaning": "Every claimed optimum identifies its cost model and admissible domain."
+          }
+        ],
+        "assumptions": [
+          "Finite optimization covers the declared candidate set."
+        ],
+        "limitations": [
+          "No universal square-root law follows from one quadratic aggregation rule.",
+          "No P versus NP or asymptotic speedup conclusion follows from these finite comparisons."
+        ],
+        "failure_modes": [
+          "Endpoint or alignment cost omitted.",
+          "Discovery effort silently counted as zero."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "a9994ab944b10f0d03b86f5a069e546912421945",
+            "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "3e7ed10e879fdd42a52684a007fac1b1b0b7df6e",
+            "path": "lab/factory/reviews/RH26-C3-R-a9994ab9/W1-RH26-C3R-20261125T0205Z-v1/REPORT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "minimax",
+            "name": "Minimax optimization",
+            "relationship": "implements",
+            "note": "The bounded search minimizes the maximum of the specified error exponents.",
+            "aliases": [
+              "bottleneck optimization"
+            ]
+          },
+          {
+            "id": "shortest-path",
+            "name": "Shortest-path search",
+            "relationship": "related",
+            "note": "Method routing motivates a future costed search; this release retrieves candidates and does not claim a globally shortest mathematical proof.",
+            "aliases": []
+          }
+        ],
+        "mappings": [],
+        "evidence_level": "exact-finite-test",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "falsifier-ladder",
+        "title": "Use increasingly source-faithful controls",
+        "kind": "search-heuristic",
+        "purpose": "Find the cheapest decisive test while keeping its evidential domain explicit.",
+        "scope": "A bounded hypothesis with a fixed target domain and a declared sequence of increasingly faithful test models.",
+        "procedure": "Freeze the falsifier before running it. Start with exact algebra or a finite toy if it tests a generic implication. Move to the actual source-defined endpoint before claiming a source-specific failure. Check all admissibility predicates and retain rejected controls. Stop escalating when the scoped question is already decided.",
+        "inputs": "Hypothesis, source contract, test ladder and resource bound.",
+        "outputs": "A domain-labeled witness or a list of remaining obligations, with prior failed controls preserved.",
+        "concepts": [
+          "counterexample",
+          "verification",
+          "research-process",
+          "prior-art"
+        ],
+        "preconditions": [
+          {
+            "key": "falsifier_predeclared",
+            "equals": true,
+            "meaning": "The intended implication and domain are stated before observing the test."
+          }
+        ],
+        "assumptions": [
+          "A toy falsifies only an implication valid in that toy domain."
+        ],
+        "limitations": [
+          "Independent assistant review is not human peer review.",
+          "Finite tests do not become proofs for an infinite or physical model."
+        ],
+        "failure_modes": [
+          "An inadmissible Q8 fixture is called a source counterexample.",
+          "A valid endpoint failure is generalized to every possible mixing method."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "3a942246b27df51fb1176826f80587b974e9324a",
+            "path": "lab/iterations/2026-11-14T1514Z-D/REVIEW.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "573405d7336868cc4b7e536aaf5f00b894e6f0e1",
+            "path": "lab/projects/selected-response/runs/2026-11-14T2016Z/CHECKPOINT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "6dc8f358a967c38c72f9152e07b3a0ae94a35d09",
+            "path": "lab/factory/work/F001-U1/1b35d27a-9e04-4ae1-b13c-11d8c1127e8b/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "59053b4f032b416dc1fd5808f0962ea77d126c8b",
+            "path": "lab/factory/reviews/F001-U1/2026-11-15T0130Z/REVIEW.md"
+          }
+        ],
+        "algorithm_anchors": [],
+        "mappings": [],
+        "evidence_level": "operational",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "immutable-run-reconciliation",
+        "title": "Reconcile immutable runs before restarting work",
+        "kind": "workflow",
+        "purpose": "Recover substantive prior work and prevent duplicate computation or loss of attribution.",
+        "scope": "The lab gateway with segmented state, exact artifact commits, stable worker identities and accepted receipts.",
+        "procedure": "Pin coordination state and hydrate the referenced archive segments. Inspect original attempt namespaces and accepted checkpoints before repeating work. Separate an artifact existing in Git from accepted canonical completion. Recover only through the permitted gateway transition, preserve transitive contributors, and bind every review to its exact target commit.",
+        "inputs": "Pinned POOL, archives, attempts, receipts and artifact inventory.",
+        "outputs": "A complete coverage/disposition ledger and an authorized recovery or explicit unresolved record.",
+        "concepts": [
+          "run-ledger",
+          "independent-review",
+          "verification",
+          "research-process"
+        ],
+        "preconditions": [
+          {
+            "key": "canonical_state_pinned",
+            "equals": true,
+            "meaning": "All archive references are read at the same immutable coordination revision."
+          }
+        ],
+        "assumptions": [
+          "Gateway receipts determine canonical effects."
+        ],
+        "limitations": [
+          "Revoking admission rights is not proof of scheduler death.",
+          "A recent journal tail is not complete history."
+        ],
+        "failure_modes": [
+          "Repeating a recoverable orphan.",
+          "Reviewing an adopted contributor’s work as independent.",
+          "Calling a committed command an accepted claim."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "lab/factory/engine/SEGMENTED_STORAGE.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "lab/factory/engine/SPECULATIVE_V4.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "1e63dfdb5086c78f2b3bfd0203821e2a3a39393d",
+            "path": "lab/factory/health/reconcile-weekly-20261121/HEALTH-weekly-20261124T0441Z/REPORT.md"
+          }
+        ],
+        "algorithm_anchors": [],
+        "mappings": [],
+        "evidence_level": "operational",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "scoped-negative-memory",
+        "title": "Retain the exact failed route and its surviving alternatives",
+        "kind": "workflow",
+        "purpose": "Make negative results reusable without turning a local failure into a universal impossibility.",
+        "scope": "A reviewed bounded result and the exact hypothesis family, controls and stop criteria that produced it.",
+        "procedure": "Record what failed, under which assumptions, the cheapest witness, and what remains logically open. Distinguish scientific correctness, explanatory value and novelty. Stop a route at its actual no-leverage gate, while preserving distinct pending siblings. Index the failed method so retrieval can rule it out under matching conditions.",
+        "inputs": "Exact result/review pair and frozen research scope.",
+        "outputs": "A scoped exclusion with surviving alternatives and a justified stop/continue disposition.",
+        "concepts": [
+          "negative-knowledge",
+          "prior-art",
+          "independent-review",
+          "research-process"
+        ],
+        "preconditions": [
+          {
+            "key": "review_qualified",
+            "equals": true,
+            "meaning": "The exact result has its independent review or is explicitly labeled unreviewed."
+          }
+        ],
+        "assumptions": [
+          "A renamed task does not create a new mechanism."
+        ],
+        "limitations": [
+          "No-leverage is a research allocation judgment, not a proof of universal impossibility."
+        ],
+        "failure_modes": [
+          "Discarding the weighted proposal when only a free swap failed.",
+          "Cancelling distinct admitted siblings after one negative result."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "6dc8f358a967c38c72f9152e07b3a0ae94a35d09",
+            "path": "lab/factory/work/F001-U1/1b35d27a-9e04-4ae1-b13c-11d8c1127e8b/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "59053b4f032b416dc1fd5808f0962ea77d126c8b",
+            "path": "lab/factory/reviews/F001-U1/2026-11-15T0130Z/REVIEW.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "02cdfb8547ccb3fadb9a944f5103c5d84c7b38e1",
+            "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "5df8c5d5f814b7384c6e84f35e328b1a55f01b87",
+            "path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/REVIEW.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "4dd9143cc029af422bfc2b423d5fc069b996c505",
+            "path": "lab/factory/work/IG26-F-U1/W2-IG26F-U1-20261119T1125Z-q8v2m6/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "44a419ca6aa3f15bd5acf6799032e403ef79f503",
+            "path": "lab/factory/reviews/IG26-F-U1-R-4dd9143c/W3-IG26F-U1R-20261119T1141Z-5p8k2q/REVIEW.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "aa06d2d65c0957958e3419a1d5621706ba72b18c",
+            "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "c5e9ead4fd367a80e8d560bbb3309a0e8e4136fc",
+            "path": "lab/factory/reviews/RH26-A3-R-aa06d2d6/W3-RH26-A3R-20261124T1945Z-v1/REVIEW.md"
+          }
+        ],
+        "algorithm_anchors": [],
+        "mappings": [],
+        "evidence_level": "literature-synthesis",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "gram-convex-feasibility",
+        "title": "Turn joint trace constraints into a convex-hull certificate",
+        "kind": "algorithm",
+        "purpose": "Map a source-defined algebraic repair question to a small geometric optimization with the same feasibility answer.",
+        "scope": "The six incident SU(2) plaquettes of one variable link with fixed exterior staples, threshold 0<t<=1, and correctly oriented quaternion vectors q_a.",
+        "procedure": "Rotate/invert each plaquette word so the variable link appears with positive orientation. Form q_a and C_ab=q_a dot q_b. Solve rho squared=min(lambda^T C lambda) on the probability simplex. Feasibility of all six chord constraints is exactly rho>=1-t^2/2. If rho>0, the normalized closest hull point gives a repair. Require strict slack before claiming positive repair volume; separately check frozen plaquettes if the target is a site flag.",
+        "inputs": "Oriented fixed staples and threshold, or their exact Gram matrix.",
+        "outputs": "An exact feasibility certificate and, with vectors, a repair direction; a margin certificate is additional.",
+        "concepts": [
+          "gauge-orbit",
+          "gram-matrix",
+          "convex-geometry",
+          "quadratic-program",
+          "adequacy"
+        ],
+        "preconditions": [
+          {
+            "key": "fixed_exterior_staples",
+            "equals": true,
+            "meaning": "Only the selected link varies; exterior staple data are fixed."
+          },
+          {
+            "key": "positive_cap_threshold",
+            "equals": true,
+            "meaning": "The required dot-product threshold c is positive."
+          }
+        ],
+        "assumptions": [
+          "Quaternion trace/chord conventions and all six orientations are checked."
+        ],
+        "limitations": [
+          "The elementary convex projection theorem is known mathematics.",
+          "Weak feasibility can have zero Haar volume.",
+          "Repair of incident plaquettes does not automatically repair a site or prove mixing."
+        ],
+        "failure_modes": [
+          "Discarding joint Gram entries.",
+          "Claiming max-min sphere equality at rho=0 beyond the positive-threshold criterion.",
+          "Ignoring exterior boundary-flux obstruction."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "runs/ym_phase2_flux_repair_2026-11-13/RESEARCH_CHECKPOINT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "convex-quadratic-programming",
+            "name": "Convex quadratic programming",
+            "relationship": "uses",
+            "note": "A simplex-constrained positive-semidefinite quadratic form computes squared distance to the convex hull.",
+            "aliases": [
+              "QP"
+            ]
+          },
+          {
+            "id": "euclidean-projection",
+            "name": "Euclidean projection onto a convex set",
+            "relationship": "uses",
+            "note": "The closest-point inequality supplies the repair direction.",
+            "aliases": []
+          }
+        ],
+        "mappings": [
+          {
+            "from": "gauge-orbit",
+            "to": "quadratic-program",
+            "relation": "one-way-reduction",
+            "meaning": "Encode the one-link joint chord feasibility question by its six-staple Gram matrix.",
+            "preserves": [
+              "The specified feasibility answer for positive cap threshold"
+            ],
+            "loses": [
+              "Full boundary orbit and probabilistic mass unless additional data and margin are retained"
+            ]
+          }
+        ],
+        "evidence_level": "written-argument",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "observable-law-quotient",
+        "title": "Use the representation exact for the chosen response algebra",
+        "kind": "proof-technique",
+        "purpose": "Identify a sufficient and, within a fixed family, complete representation of a particular joint response law.",
+        "scope": "The actual bare SU(2) Wilson one-link conditional at fixed beta>=0, for the labelled vector of six incident plaquette traces, with realizable exterior staple data.",
+        "procedure": "Express the joint moment-generating function through the staple Gram quadratic form and the normalized single-link integral. At fixed beta, compare complete joint transforms, not marginal means. Use transform uniqueness to identify equality of the chosen joint law with equality of Gram data. Test an improper-orthogonal/gauge-orbit countercontrol. For a generated coarse law restore its full hidden posterior instead of reusing the bare formula.",
+        "inputs": "Fixed beta and labelled exterior staple vectors, or the complete joint incident-trace law within that bare endpoint family.",
+        "outputs": "An observable-relative quotient represented exactly by Gram data, with explicit forbidden transfers to other observables or laws.",
+        "concepts": [
+          "response-quotient",
+          "gram-matrix",
+          "joint-law",
+          "adequacy",
+          "information-loss"
+        ],
+        "preconditions": [
+          {
+            "key": "bare_wilson_endpoint",
+            "equals": true,
+            "meaning": "The law is the stated bare endpoint, not an interacting generated coarse law."
+          },
+          {
+            "key": "coupling_fixed",
+            "equals": true,
+            "meaning": "The compared conditional laws use the same fixed beta."
+          }
+        ],
+        "assumptions": [
+          "The labelled joint transform is known, with bounded-support uniqueness."
+        ],
+        "limitations": [
+          "Written source-aligned classification was not freshly Lean-compiled.",
+          "The quotient is weaker than full boundary gauge equivalence.",
+          "Special exterior conditionals do not establish typical annealed behavior."
+        ],
+        "failure_modes": [
+          "All marginal laws agree but a product/cumulant differs.",
+          "Using Gram alone after blocking, where a posterior distribution is needed."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "runs/ym_phase3_response_equivalence_2026-11-14/RESEARCH_CHECKPOINT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "moment-generating-uniqueness",
+            "name": "Uniqueness of moment-generating functions",
+            "relationship": "uses",
+            "note": "Bounded support permits the complete joint transform to identify the chosen probability law.",
+            "aliases": []
+          },
+          {
+            "id": "sufficient-statistic",
+            "name": "Sufficient statistic",
+            "relationship": "related",
+            "note": "The method supplies an observable-specific predictive quotient, not a universal statistic of the full boundary.",
+            "aliases": []
+          }
+        ],
+        "mappings": [
+          {
+            "from": "gram-matrix",
+            "to": "joint-law",
+            "relation": "exact-representation",
+            "meaning": "Within the fixed-beta bare endpoint family, Gram data and the chosen labelled joint incident-trace law determine each other.",
+            "preserves": [
+              "The full specified joint conditional response law"
+            ],
+            "loses": [
+              "Full boundary gauge orbit, other boundary words and generated-law posterior data"
+            ]
+          },
+          {
+            "from": "joint-law",
+            "to": "gram-matrix",
+            "relation": "exact-representation",
+            "meaning": "The complete joint transform at fixed beta recovers the Gram quadratic form within the specified bare family.",
+            "preserves": [
+              "The Gram matrix of that labelled response family"
+            ],
+            "loses": [
+              "Any conclusion about exterior frequency or a different family of observables"
+            ]
+          }
+        ],
+        "evidence_level": "written-argument",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    },
+    {
+      "method": {
+        "id": "compatibility-bucket-compression",
+        "title": "Combine equivalent compatibility labels before bounding them",
+        "kind": "proof-technique",
+        "purpose": "Remove representational cancellation artifacts while preserving the exact observable or partition expression.",
+        "scope": "An exact-cover family whose same-shape labels share complete compatibility support and inventory and cannot coexist, with eligibility predicates and summability retained.",
+        "procedure": "Define shape using compatibility support and inventory, not a convenient read footprint. Sum the original eligible signed payloads inside each bucket. Rewrite the exact-cover expression using bucket weights. Only then form absolute tails or bounds. Test dormant labels and an opposite-payload pair that leaves the original gas unchanged.",
+        "inputs": "Original signed labels, eligibility predicates and compatibility relation.",
+        "outputs": "An exact compressed gas representation and bounds insensitive to cancellation within a legitimate bucket.",
+        "concepts": [
+          "compatibility-bucket",
+          "connected-cover",
+          "algebra",
+          "compression",
+          "information-loss"
+        ],
+        "preconditions": [
+          {
+            "key": "compatibility_shape_exact",
+            "equals": true,
+            "meaning": "All data affecting compatibility and eligibility are retained in the bucket construction."
+          }
+        ],
+        "assumptions": [
+          "Same-shape labels cannot coexist in a cover and required series converge."
+        ],
+        "limitations": [
+          "The relevant WardBin compression already exists in upstream source; the historical run inspected rather than recompiled it.",
+          "Arbitrary relabeling can violate fixed activity budgets or symmetry constraints."
+        ],
+        "failure_modes": [
+          "Taking absolute values before summing cancelling labels.",
+          "Replacing compatibility support by enlarged read support and thereby changing the gas."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "runs/ym_phase2_flux_repair_2026-11-13/RESEARCH_CHECKPOINT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "wardbin-compression",
+            "name": "WardBin shape compression",
+            "relationship": "uses",
+            "note": "The upstream Gas.value/series declarations provide the source-specific exact compression.",
+            "aliases": [
+              "WardBin"
+            ]
+          },
+          {
+            "id": "lumpability",
+            "name": "Markov-chain lumpability",
+            "relationship": "related",
+            "note": "Compatibility of a quotient is a useful analogy, not a Markov theorem about this gas.",
+            "aliases": []
+          }
+        ],
+        "mappings": [
+          {
+            "from": "connected-cover",
+            "to": "compatibility-bucket",
+            "relation": "one-way-reduction",
+            "meaning": "Aggregate labels equivalent for the exact cover expression.",
+            "preserves": [
+              "The exact gas value under the source hypotheses"
+            ],
+            "loses": [
+              "Individual labels and raw per-label absolute tail information"
+            ]
+          }
+        ],
+        "evidence_level": "existing-source-proof",
+        "aliases": []
+      },
+      "extracted_by": [
+        "W2"
+      ]
+    }
+  ]
+}

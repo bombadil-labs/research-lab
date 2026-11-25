@@ -24,12 +24,14 @@ TASK_INDEX_FIELDS=(
     'result','winning_attempt_id','packet_ref','proposal_commit','approval_required',
     'program_id','decomposition_requested','failure_kind','cancelled_by_decision',
     'approved_option_id','parent_question_id','due_at','user_decision_ref',
+    'method_policy_version',
 )
 ATTEMPT_INDEX_FIELDS=(
     'id','attempt_id','worker_id','run_id','automation_id','generation','state',
     'status','started_at','claimed_at','progress_at','heartbeat_at',
     'lease_expires_at','completed_at','fenced_at','interrupted_at',
     'speculative','contributors','replaced_attempt_ids',
+    'method_policy_version',
 )
 EFFECT_INDEX_FIELDS=('id','kind','status','resolution_ref')
 RESOLUTION_INDEX_FIELDS=('status','delivery_verification','recorded_at',

@@ -409,6 +409,8 @@ def apply(old,c,p,f):
             require(p.worker not in set(source.get('authored_by',[]))|set(t.get('target_authors',[])),'Self review')
             require(source.get('result',{}).get('commit')==t['target_commit'],'Stale review target')
         require(f.lease_token and c.get('run_id'),'Run/host token required')
+        method_policy=(f.command_ref.get('method_policy_version')==1 and
+                       t['kind'] in {'research','discovery','review','plan','synthesis'})
         if v4_task(s,t):
             authors=(set(source.get('authored_by',[]))|set(t.get('target_authors',[]))) if t['kind']=='review' else ()
             record=checked_attempt(begin_attempt,t,attempt_id=c.get('attempt_id',c['id']),
@@ -419,6 +421,11 @@ def apply(old,c,p,f):
                 'generation':record['generation'],'claimed_at':f.now,'heartbeat_at':f.now,
                 'lease_expires_at':iso(now+timedelta(minutes=budget['lease_minutes']))}
             s['workers'][p.worker]['current_task']=t['id']
+            if method_policy:
+                record['method_policy_version']=1
+                next(a for a in t['attempts_v4'] if a['id']==record['id'])['method_policy_version']=1
+                t['owner']['method_policy_version']=1
+                t['method_policy_version']=1
             response={'task_id':t['id'],'attempt_id':record['id'],'owner':deepcopy(t['owner'])}
         else:
             t['generation']=t.get('generation',0)+1; t['attempt']=t.get('attempt',0)+1
@@ -427,6 +434,9 @@ def apply(old,c,p,f):
                         'generation':t['generation'],'claimed_at':f.now,'heartbeat_at':f.now,
                         'lease_expires_at':iso(now+timedelta(minutes=budget['lease_minutes']))}
             t['resource_keys']=sorted(resources(t));t['status']='running'
+            if method_policy:
+                t['owner']['method_policy_version']=1
+                t['method_policy_version']=1
             s['workers'][p.worker]['current_task']=t['id']
             response={'task_id':t['id'],'owner':deepcopy(t['owner'])}
     elif typ=='speculate':
@@ -468,6 +478,12 @@ def apply(old,c,p,f):
                            'generation':record['generation'],'claimed_at':f.now,
                            'heartbeat_at':f.now,'lease_expires_at':iso(now+timedelta(minutes=budget['lease_minutes']))},
                   'fenced_attempts':record['replaced_attempt_ids']}
+        if f.command_ref.get('method_policy_version') == 1:
+            record['method_policy_version']=1
+            next(a for a in t['attempts_v4'] if a['id']==record['id'])['method_policy_version']=1
+            t['owner']['method_policy_version']=1
+            t['method_policy_version']=1
+            response['owner']['method_policy_version']=1
     elif typ=='fence_stalled':
         require(attempt_mode(s) and m['mode']=='running' and p.role in {'worker','health'},'Fencing not admitted')
         t=task(s,c.get('task_id'))
@@ -634,6 +650,14 @@ def apply(old,c,p,f):
                     'generation':record['generation'],'claimed_at':record['started_at'],
                     'heartbeat_at':record['heartbeat_at'],'lease_expires_at':f.now}
         if not (v4 and typ=='fail'):
+            if (record if v4 else (t.get('owner') or {})).get('method_policy_version') == 1:
+                require(a.get('methods_validated') is True, 'Verified method artifact required')
+            if a.get('methods_validated'):
+                result['methods_validated']=True
+                result['method_assessments_verified']=a.get('method_assessments_verified') is True
+                inherited=set(a.get('method_contributors',[]))
+                t['authored_by']=sorted(set(t.get('authored_by',[]))|inherited)
+                result['contributors']=sorted(set(result.get('contributors',[]))|inherited)
             if typ=='fail':
                 done(t,result);t['status']='blocked';t['failure_kind']='execution';response={'status':'blocked'}
             else:

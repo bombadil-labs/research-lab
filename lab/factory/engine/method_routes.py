@@ -272,3 +272,64 @@ def find_routes(catalog, initial, goal, *, max_steps=4, max_expansions=200, limi
             'budget_exhausted': expansions >= max_expansions or len(found) >= limit,
             'ordering': 'Deterministic bounded enumeration; neither cost ranking nor global optimality.',
             'empty_meaning': 'No route found within this catalog, input facts, filters and budget; not impossibility.'}
+
+
+def interchanges(catalog, initial, goal, *, max_steps=3, max_expansions=200, limit=8, reviewed_only=False):
+    """State-sensitive interchange hints plus an untouched sparse-route lane.
+
+    Inspect declared contracts only. An unknown measured cost stays unknown.
+    A non-dominated step/fan-out vector is not a cheapest mathematical route.
+    """
+    state(initial); state(goal)
+    require(type(max_expansions) is int and 2 <= max_expansions <= 500, 'Combined expansion budget is 2..500')
+    require(type(max_steps) is int and 1 <= max_steps <= 6, 'Search depth is 1..6')
+    require(type(limit) is int and 1 <= limit <= 20, 'Bounded interchange results')
+    resolve = catalog_resolver(catalog)
+    # Keep the same ordinary bounded search even when no dense interchange exists.
+    sparse = find_routes(catalog,initial,goal,max_steps=max_steps,
+                         max_expansions=max_expansions//2,limit=limit,reviewed_only=reviewed_only)
+    edges = []
+    for entry in catalog['methods']:
+        for edge in entry['method'].get('transports',[]):
+            if edge['relation'] != 'analogy':
+                edges.append((entry,edge))
+    edges.sort(key=lambda x:digest([x[0]['definition_ref'],x[1]]))
+    queue = [([],initial,{digest(initial)})]; hints = []; expansions = 0
+    budget = max_expansions - max_expansions//2
+    while queue and expansions < budget:
+        path,current,visited = queue.pop(0)
+        usable=[]; blocked=[]
+        for entry,edge in edges:
+            if edge['from'] != current['representation']: continue
+            if expansions >= budget: break
+            expansions += 1
+            step={'method_ref':entry['definition_ref'],'transport_id':edge['id']}
+            route={'schema':ROUTE_SCHEMA,'initial':initial,'goal':goal,'steps':path+[step]}
+            checked=check_route(route,resolve,reviewed_only=reviewed_only)
+            if checked['status'] in {'compatible','goal-not-established'}:
+                signature=digest({'guards':combined_requirements(entry['method'],edge),
+                                  **{k:edge[k] for k in ('from','to','relation','preserves','produces','forgets')}})
+                usable.append((signature,step,checked,edge['to']))
+            else:
+                blocked.append({'step':step,'status':checked['status'],'issue':checked.get('issue')})
+        unique={sig for sig,_,_,_ in usable}; families={to for _,_,_,to in usable}
+        if path:
+            hints.append({'state':current,'arrival_steps':path,'conversion_steps':len(path),
+                          'distinct_usable_contracts':len(unique),'destination_families':sorted(families),
+                          'onward_steps':[u[1] for u in usable], 'blocked_onward':blocked[:8],
+                          'total_measured_cost':None,'cost_status':'unknown; inspect phase-specific use evidence'})
+        if len(path)<max_steps:
+            for _,step,checked,_ in usable:
+                final=checked['final']; marker=digest(final)
+                if marker not in visited:queue.append((path+[step],final,visited|{marker}))
+    def dominates(a,b):
+        av=(a['conversion_steps'],len(a['destination_families']))
+        bv=(b['conversion_steps'],len(b['destination_families']))
+        return av[0]<=bv[0] and av[1]>=bv[1] and av!=bv
+    for hint in hints:hint['nondominated']=not any(dominates(other,hint) for other in hints)
+    hints.sort(key=lambda h:(not h['nondominated'],h['conversion_steps'],-len(h['destination_families']),digest(h['state'])))
+    return {'schema':'research-interchange-query-v1','authority':'advisory-only',
+            'interchanges':hints[:limit],'sparse_routes':sparse,
+            'expansions':expansions+sparse['expansions'],'complete':False,
+            'ranking':'Non-dominated step-count/destination-diversity hints; no cost optimum or scientific support inferred.',
+            'scope':'Explicit directed transports at the exact carried state; concept and provenance degree excluded.'}

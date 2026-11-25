@@ -1,0 +1,250 @@
+# Graph cultivation: operating contract
+
+This implements the user-approved `research-programs/GRAPH-CULTIVATION.md` design.
+The **CURATOR** automation maintains the graph using existing evidence. **Graph
+Validation** is the standing research project for obtaining new evidence. Neither
+one authorizes an unrelated scientific agenda or activates the HP26 packet.
+
+## Identities and permissions
+
+Read CONTROL, ADMISSION, PROTOCOL, SEGMENTED_STORAGE, this document, the immutable
+installation receipt, and the whole canonical POOL before acting. The installed
+configuration is `engine/CULTIVATION.json`; its exact commit and automation ID
+are copied into `POOL._engine.cultivation` by the gateway. A file on main alone
+does not constitute accepted installation.
+
+| Actor | Permitted work |
+|---|---|
+| CURATOR / research/commands-curator | One bounded maintenance task per recorded automation run; existing-evidence audits, source-supported amendments, prospective connections, review/experiment requests; narrowly acknowledged scheduling of itself |
+| W1–W3 / existing lanes | Normal science and exact independent reviews; Graph Validation experiments; standalone exact method reviews |
+| HEALTH / existing lane | Existing duties plus recovery of completed/empty abandoned maintenance runs and narrow re-arm of acknowledged maintenance-owned idle dormancy |
+| Front desk | Genuine user authorization, installation, changed/unknown scheduler configuration reconciliation |
+
+The maintenance role cannot claim research, discovery, ordinary review, planning,
+synthesis, publication or reconciliation tasks. It cannot enqueue arbitrary work,
+approve proposals, alter budgets, change models, change existing worker cadence,
+or clear a global hold. Its own maintenance tasks count against the existing
+three-running-task cap. Experimental work retains the two-science-task cap.
+
+**No maintenance experiments, including tiny ones.** No new numerical/symbolic
+trials, counterexample searches, reproduction runs, benchmarks, cost measurements,
+synthetic controls or new mathematical derivations needing validation. Reading
+stored results, comparing source declarations, schema/hash/reference checks,
+duplicate detection, graph queries and declared-contract compatibility checks
+are allowed. They do not produce scientific evidence about the underlying claims.
+
+These are enforced admission rules and cooperative instructions under a shared
+GitHub account. There is no claim of separate credentials or a physical tool
+sandbox. The gateway never executes contributed research code.
+
+## A maintenance wake
+
+1. Inspect pending commands and accepted receipts first. If a maintenance task is
+   unfinished, inspect its original unique run namespace before repeating work.
+   Recover as below, or retain the blocker. A missing receipt is pending; check
+   at most three times, then exit. Use a fresh ID only after an actual rejection.
+2. Reconcile `pending_effect` before opening another pass. Do not interpret an
+   intent as delivered. A manual/global pause prevails over a due schedule.
+3. Privately read this automation with `automations.peek(jawbone_id=...)`. Save an
+   immutable scheduler observation on `research/project-coordination` under
+   `lab/factory/cultivation/observations/<unique-id>.json`. Bind its actual
+   `run_details.last_run.id` as `own_run_id`; do not invent a run ID or infer
+   liveness from `last_run_time`. Read each other registered lab job separately
+   when quiescence matters. Unknown runtime state is not quiet.
+4. Submit `cultivation_open` on the CURATOR lane with current `expected_revision`
+   and `data:{scheduler_run_id, scheduler_ref}`. `scheduler_ref` is a repository,
+   exact commit and path. The host derives the current inventory from all admitted
+   method records, not a worker-supplied count. Wait for the accepted receipt.
+5. Claim the returned maintenance task with the ordinary `claim` command and a
+   fresh artifact `run_id`. Wait for the accepted owner token/generation. Tokens
+   are private operational values; never put them in user messages. The task
+   carries its audit/prospect mode, exact targets, evidence, scope and stop rule.
+   The gateway allows only one maintenance unit for each scheduler run ID.
+6. Read the exact original definitions and evidence. Audit and prospect alternate
+   across scheduled executions. Reviewers must reconstruct the argument, retain
+   contrary findings, and distinguish known mathematics, finite evidence,
+   explanatory usefulness and speculation. A fresh prompt is not a new identity.
+7. Append REPORT.md, RESULT.json, METHODS.json and CULTIVATION.json under
+   `lab/factory/cultivation/runs/<task-id>/<run-id>/` on the coordination branch.
+   Verify the exact artifact commit before ordinary `complete`. Use heartbeat
+   at phase boundaries if needed; no heartbeat counts as inventory progress.
+8. Verify completion acceptance, then deliver the scheduling intent as below.
+   Ordinary idle/claim events stay in Git. Report meaningful reviewed outcomes or
+   actionable blockers without claiming independent human peer review.
+
+RESULT identifies task_id, question_id=`graph-validation`, worker_id=`CURATOR`,
+run_id, evidence_class=`existing-evidence-audit`, scientific_verdict, and
+`experiments_performed:false`, `new_derivations_performed:false`.
+METHODS follows the current method-policy retrieval/cartography contract. An
+empty extraction and `cartography.disposition:no-change` are valid. Maintenance
+does not report method uses, execution costs or observed applications.
+
+CULTIVATION uses schema `lab-cultivation-pass-v1` with task_id, mode, admitted
+epoch, basis=`existing-evidence-only`, experiments_performed=false,
+new_derivations_performed=false, coverage=`complete|partial`, outcome,
+dispositions[], amendments[], review_requests[], experiment_requests[], and an
+optional fresh scheduler_ref. Each disposition has the exact inventory item_id,
+status=`disposed|blocked|waiting-for-research|pending-review`, and reason. Partial
+coverage preserves the remaining items; it is never an empty scan. An audit item
+can be disposed only with an independent exact method assessment. If CURATOR is
+an excluded contributor, request an eligible W1–W3 review instead.
+
+An amendment identifies method_id, target method reference, reason,
+basis=`existing-evidence-only`, validation_status=`unassessed`, and
+relation=`qualifies|corrects-summary|candidate-transfer`. The new definition
+carries identical revision_of and revision_relation. Original definitions and
+conflicting assessments remain. Replacements receive a separate exact review;
+their original and transitive contributors cannot approve them. A candidate
+transfer alone does not count as useful progress.
+
+The initial policy is a two-item batch, at most two new definitions and two
+experiment requests per pass, 64 maintenance units and 16 candidates per accepted
+research-evidence epoch. Two low-yield expansion passes prevent more speculative
+expansion until new research evidence arrives. The existing inventory may still
+be inspected. Hitting an effort bound is an explicit blocker, not a no-op.
+
+## Standalone exact method review
+
+Review tasks with `target_methods` bind actual immutable definitions, including
+registered historical seeds. They have no fabricated target research task.
+W1–W3 use normal claims, v4 checkpoints and exact completion. Respect
+target_authors plus all checkpoint/adopted-definition contributors. This review
+is nonexperimental: RESULT explicitly says no experiments/new derivations, and
+METHODS assesses every target. `supported-within-scope` must cover the exact
+declared scope; proposed narrower/wider replacements are separate versions.
+
+CURATOR's admitted audit task may assess its exact inspected targets when
+independent. Prospect mode cannot assess. Neither a supported component nor an
+unchanged title automatically supports a composite/replacement. The trusted
+projector ingests accepted assessments, retaining conflicts and failed scopes.
+Standalone review does not create a fictitious research unit or automatically
+stop the entire standing project.
+
+## Experiment requests and the standing project
+
+Use `lab-graph-experiment-request-v1` inside CULTIVATION. Required fields:
+
+- id, dedupe_key, scope=`graph-validation`, reopens_stopped_question=false;
+- targets[] of exact registered/admitted method references and evidence[];
+- question, hypotheses, procedure, domain, controls, falsifier, stop,
+  measurements, lineage_reason; effort_minutes in 1..90;
+- graph_dispositions with positive, negative and inconclusive outcomes;
+- contributors[] and depends_on[] of actual tasks.
+
+At least one target must be part of the admitted inspection. Freeze all procedure
+and parameter bounds here. The gateway reads sources, deduplicates immutable
+requests and creates a research task whose packet points to that exact request.
+The semantic connection to the graph is still a scientific review obligation:
+encoding an unrelated agenda as an edge cannot grant it authorization.
+
+W1–W3 execute admitted requests under the original source/algorithm/control/
+falsifier/checkpoint/finding-bundle rules. Independent review excludes the
+executor, adopted contributors and request contributors. Negative results
+complete normally and preserve obstructions; inconclusive results preserve
+uncertainty. Completion does not prove the requested edge. Research completion,
+review and synthesis retain the exact request → result → review lineage. The
+normal six-unit round and two-consecutive-no-leverage gate remain. A standing
+project does not confer endless automatic budget renewal. Distinct pending
+siblings survive unless an actual stop gate requires cancellation.
+
+## Scheduling, observations and races
+
+All schedule changes affect **only the exact installed CURATOR automation**.
+The allowed recurrence is `RRULE:FREQ=HOURLY;INTERVAL=1|3|6|12`, with an explicit
+America/New_York DTSTART. Preserve prompt, timing mode, timezone and all existing
+jobs. Never change models, effort settings or notification destinations.
+
+The reducer proposes 1h for at least six eligible items plus useful progress;
+3h for a large low-yield backlog or two–five items; 6h for one item or the first
+genuine quiet no-op; 12h for waiting/blockage. Positive-backlog slowdowns have
+one-pass hysteresis. Waiting/quiet slowdowns are immediate. Experiment/review
+queue size does not inflate maintenance urgency.
+
+Scheduler observation schema `lab-cultivation-scheduler-observation-v1` contains
+automation_id, enabled, hours, exact schedule string, SHA256 of the exact prompt,
+timing_mode, timezone, observed_at, updated_at, receipt_ref, own_run_id, runs[],
+and pending_commands[]. An enabled job's hours must match its actual recurrence;
+for a disabled job hours is null while its saved recurrence is preserved.
+Capture the actual tool readback. For each W1/W2/W3/HEALTH entry in runs, retain
+automation_id, state=`terminal|running|unknown`, run_id and receipt_ref. Only a
+recorded completed/failed/no_update run is terminal; in_progress or missing
+history is not proof of quiescence. The host independently inspects pending
+commands in all lanes and does not trust a reported empty pending list.
+
+After an accepted pass:
+
+1. Read the latest POOL, the registered automation, and relevant runtime records.
+   Append a fresh observation. Submit `cultivation_schedule_prepare` with
+   `data:{generation,scheduler_ref}`. Wait for acceptance.
+2. Re-read the live POOL and automation immediately before changing anything.
+   The prepared generation and mode must still match. Observed configuration
+   must match the preparation; if it changed, stop and report reconciliation.
+   Use `automations.update` only on the registered ID, with the intended cadence
+   or is_enabled=false for an accepted idle-exhausted disable.
+3. Read the actual scheduler back. Save a fresh immutable observation containing
+   its tool acknowledgement locator. Submit `cultivation_schedule_ack` with the
+   same generation and that scheduler_ref. Verify the receipt. An intent, Git
+   commit or tool call without readback is not delivery.
+
+Only two separate complete empty passes, both modes covered on the same semantic
+epoch, with no eligible/pending assessment, unresolved references, active lab
+obligations, pending commands, liveness uncertainty or missing sources, may
+disable CURATOR. A different result/review/method revision resets this streak;
+unrelated Git commits and heartbeats do not. Manual/global holds are not no-ops.
+
+HEALTH may submit `cultivation_rearm` only when the disabled state is an
+acknowledged maintenance-owned `idle-exhausted`, a new accepted semantic epoch
+exists, the lab permits work, and exact configuration still matches the disable
+receipt. A changed update timestamp on an already disabled job is treated as
+unknown/manual ownership. Re-arm then follows the same prepare/update/readback/
+ack path for this one job. It does not resume ordinary worker schedules.
+
+An old acknowledgement cannot overwrite a newer generation. If new work arrives
+after preparation but before disable acknowledgement, record the acknowledgement
+as stale, preserve its evidence, and reconcile through the narrow HEALTH rule.
+An unprepared stale intent can be superseded with `cultivation_cancel_intent`;
+a prepared/possibly delivered effect requires actual external reconciliation.
+The scheduler exposes no atomic compare-and-swap with Git: freshness checks and
+recorded acknowledgements narrow races but do not claim impossible isolation.
+
+After an explicit user change, the front desk can record the actual scheduler
+state through `cultivation_register_scheduler`, using a normal immutable main
+authorization with automation_id and scheduler_ref. It preserves the global lab
+mode, labels a disabled job as manual-user-pause, resets stale scheduling intents,
+and advances the effect generation. Neither CURATOR nor HEALTH can grant itself
+this authority.
+
+## Interrupted runs
+
+When an original maintenance admission has expired and is at least 180 minutes
+old, inspect its exact run namespace. If complete immutable artifacts exist,
+CURATOR or HEALTH may submit `cultivation_recover` with task_id and
+data `{source_generation,artifact}`. The host verifies the original owner/run
+and full pass. Credit stays with CURATOR; the rescuer is recorded separately.
+Old scheduler observations cannot count as fresh quiet evidence during recovery.
+
+If the original namespace is genuinely empty, `cultivation_fence_empty` with
+task_id and data `{source_generation}` cancels that admission, preserving its
+history and consuming an operational effort unit. It does not assert scheduler
+death. Existing partial artifacts/checkpoints prohibit empty fencing: preserve
+and report them for bounded recovery/decomposition rather than retry blindly.
+Two consecutive empty interruptions block further maintenance admission until
+the front desk resolves the concrete operational/decomposition problem.
+
+## Advisory interchange query and projections
+
+`python lab/factory/engine/methods.py METHODS.json --interchanges REQUEST.json`
+takes literal initial/goal states and bounded max_steps/max_expansions/limit.
+It reports reachable states with usable explicit outgoing contracts, distinct
+destination families, dropped guards and unknown costs. It keeps different
+carried facts at the same representation distinct and retains a separate ordinary
+route-search lane for sparse bridges. It deduplicates identical contract shapes;
+concept tags, citations and provenance links do not inflate transport degree.
+The returned non-dominated step/fan-out hints are not a measured cost optimum.
+
+The trusted projector maintains `knowledge/CULTIVATION.json` as a readable view
+of inventory, pass coverage, request lineage and scheduler effects. METHODS and
+GRAPH retain exact definitions, attributed assessments and revision relations.
+Only the gateway writes canonical POOL/archives/shared projections. Software
+contract tests validate this orchestration; they are not scientific validations
+of the graph's mathematical claims.

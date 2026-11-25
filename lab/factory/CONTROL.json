@@ -17,10 +17,12 @@
     "W3": "Automation_5013205b8ee48191a48e3f4b9f44220c"
   },
   "reconciler": {
-    "worker_id":"HEALTH",
-    "automation_id":"Automation_6671aff3269081919b1815c32a757238",
-    "allowed_kinds":["reconcile"],
-    "daily_approximate_time":"08:00 America/New_York"
+    "worker_id": "HEALTH",
+    "automation_id": "Automation_6671aff3269081919b1815c32a757238",
+    "allowed_kinds": [
+      "reconcile"
+    ],
+    "daily_approximate_time": "08:00 America/New_York"
   },
   "budgets": {
     "worker_slots": 3,
@@ -67,7 +69,10 @@
     "assignment": "Any existing pool worker; exclusive one-shot task, no additional schedule",
     "trigger": "No executable authorized work across pool, no running work, unfinished review/synthesis, unprocessed research intake or unresolved operational dependency; reviewed continuations exhausted",
     "deduplicate": "One slate per exhaustion epoch, claimed in POOL before ideating",
-    "resource_keys": ["publication", "ideation"],
+    "resource_keys": [
+      "publication",
+      "ideation"
+    ],
     "usual_proposal_count": "2-4; fewer when justified",
     "output": "Immutable proposal slate, explicit recommendation, first bounded tests, prior-art uncertainty, effort and stop gates",
     "completion_state": "awaiting_approval",
@@ -90,5 +95,13 @@
     "p2_generic_symmetry_formalization": "retired upstream duplicate",
     "prediction_watch": "untouched"
   },
-  "enforcement_note": "Cooperative optimistic Git concurrency and recorded budgets; not a hard scheduler/token/spend quota or guaranteed fresh conversation per wake. User/front desk alone changes this file. Final ideation exception permits only suspension of registered worker jobs after verified awaiting_approval, never autonomous restart."
+  "enforcement_note": "Cooperative optimistic Git concurrency and recorded budgets; not a hard scheduler/token/spend quota or guaranteed fresh conversation per wake. User/front desk alone changes this file. Final ideation exception permits only suspension of registered worker jobs after verified awaiting_approval, never autonomous restart. The explicit November 25 cultivation authorization adds one separately registered maintenance automation with only the narrow scheduling authority in engine/CULTIVATION.md.",
+  "cultivation": {
+    "worker_id": "CURATOR",
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "command_branch": "research/commands-curator",
+    "configuration": "main:lab/factory/engine/CULTIVATION.json",
+    "experiments_allowed": false,
+    "scheduling_authority": "Only the installed maintenance job, through admitted prepare/readback/ack; HEALTH re-arm only acknowledged maintenance-owned idle dormancy after a semantic delta."
+  }
 }

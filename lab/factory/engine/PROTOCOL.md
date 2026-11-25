@@ -1,5 +1,17 @@
 # Admission v3/v4 — operational protocol
 
+**Graph cultivation (November 25, 2026, explicit user installation request):**
+read [CULTIVATION.md](CULTIVATION.md) when `_engine.cultivation` is present.
+CURATOR is a separately registered, nonexperimental maintenance identity. Its
+standing Graph Validation project sends experiments to the existing workers;
+ordinary caps, exact reviews and stop gates remain. `target_methods` reviews
+bind real immutable method definitions, including historical seeds, without a
+fictitious research target. Global/manual pauses prevail. Only an acknowledged
+maintenance-owned idle disable can be narrowly re-armed by HEALTH after new
+accepted graph evidence. Installation and supersession of an exact obsolete
+ideation claim require a genuine main-branch front-desk authorization; workers
+cannot perform either transition. This does not activate the HP26 plan.
+
 **Repository identity (November 25, 2026):** the canonical private repository is
 `bombadil-labs/research-lab`, GitHub repository ID `1457475334`. During the rename,
 `bombadil-labs/ym-frontier-lab` is accepted only as the previous name of that same
@@ -78,6 +90,7 @@ Append one immutable command to your own lane:
 | W2 | research/commands-w2 |
 | W3 | research/commands-w3 |
 | HEALTH | research/commands-health |
+| CURATOR (installed maintenance only) | research/commands-curator |
 
 Path: lab/factory/commands/<unique-command-id>.json. Date subdirectories are allowed. The filename stem must equal id. Never change or delete a submitted command; a revised request has a new ID. The Actions job derives the worker lane from the branch, reads trusted configuration and current state, validates artifacts at exact commits, and calls the deterministic reducer.
 

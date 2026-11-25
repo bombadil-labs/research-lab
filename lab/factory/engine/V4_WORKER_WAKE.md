@@ -89,3 +89,16 @@ Daily HEALTH reads all attempts, expired planner handoffs, emitted
 it can issue admitted `fence_stalled`, `recover_complete` and `recover_handoff`
 while in running mode. Health does not fabricate scheduler terminal facts and
 does not resume an approval hold. Routine steady-state reports remain compact.
+
+## Empty ideation recovery (November 25, user-authorized)
+
+Before an idle wake submits a new ideation request, inspect an existing
+`ideating` task and its owner. An expired ideator must not be duplicated.
+After 180 minutes without heartbeat, a worker or HEALTH may submit the
+host-verified `fence_empty_ideation` command. If **any** original proposal
+file exists, do not fence it as empty: preserve and assess the late evidence.
+On accepted empty fencing, `resume_ideation` admits one worker to the
+**same** exhaustion task with a new token and a 180-minute lease. Do not
+use `claim`, `speculate`, or a new `ideate` ID to bypass the hold.
+Use phased source inventory, bounded options and regular heartbeat, while
+the final proposal still requires an accepted `propose` receipt.

@@ -127,3 +127,34 @@ attempt history, increments generation, releases that owner's slot and
 returns the same task to ready. The ordinary claim path applies the current
 method policy to the next execution. No scientific or external effect is
 replayed. An accepted receipt is required; no direct POOL changes.
+
+## Expired empty ideation — same-epoch recovery (November 25, user-authorized)
+
+Ideation is an exclusive publication gate, not speculative scientific work.
+After a silent ideator has an expired lease and **at least 180 minutes without
+heartbeat**, an existing W1/W2/W3 or HEALTH may submit `fence_empty_ideation`
+with `task_id`, `expected_revision`, and
+`data:{source_run_id,source_generation}`. The trusted host scans **every**
+proposal epoch under `lab/factory/proposals/` at a pinned coordination commit
+for the original run directory. A partial note, a complete proposal slate,
+a missing/unreadable root, an already accepted `propose`, or unresolved proposal
+effects blocks automatic fencing. **Never discard late work; inspect it and
+escalate before another attempt.** Fencing revokes publication authority, not
+proof of scheduler death.
+
+On accepted fencing, the same `ideate:<epoch>` task becomes ready, remains
+the one ideation gate, and preserves original owner/run in `attempt_history`.
+An eligible worker may submit `resume_ideation` with that exact task ID,
+fresh `run_id` and current revision. Its accepted receipt carries new owner
+token/generation. No new task, new epoch, research authorization, or duplicate
+proposal is created. An expired prior token cannot publish. The initial
+ideation lease and resumed leases are 180 minutes; two execution retries
+are allowed under the existing retry cap. If attempts repeatedly fail,
+escalate to a *smaller ideation pass* rather than retrying indefinitely.
+
+To reduce the scope of a single wake, ideators should first pin the source
+inventory and negative/positive result summaries, then draft 2–4 options,
+and only then submit the final immutable slate. They should heartbeat at
+phase boundaries; partial files survive and must be evaluated if the lease
+expires. Neither a partial draft nor a fence constitutes a published proposal,
+and only an accepted `propose` can enter `awaiting_approval`.

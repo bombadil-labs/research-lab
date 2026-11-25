@@ -6,6 +6,7 @@ import json
 import sqlite3
 from pathlib import Path
 from machine import Rejected, require, digest, canonical, SHA
+from repository_identity import is_lab_repository
 
 LEVELS={'existing-source-proof','verified-formal-proof','written-argument','exact-finite-test',
         'numeric-diagnostic','literature-synthesis','hypothesis','operational'}
@@ -14,7 +15,7 @@ PREDICATES={'motivated_by','tested_by','reported_support_within_scope','challeng
 
 def validate_ref(ref):
     require(isinstance(ref,dict),'Artifact ref object required')
-    require(ref.get('repository')=='bombadil-labs/ym-frontier-lab','This pilot imports only the private lab')
+    require(is_lab_repository(ref.get('repository')),'This pilot imports only the private lab')
     require(SHA.fullmatch(ref.get('commit','')) is not None,'Immutable commit required')
     path=ref.get('path','')
     require(isinstance(path,str) and path.startswith('lab/') and '..' not in Path(path).parts and '\\' not in path,'Unsafe artifact path')

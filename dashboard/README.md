@@ -1,6 +1,6 @@
 # Live research dashboard
 
-**URL:** https://ym-frontier-dashboard.vercel.app — private Vercel SSO protection enabled on all deployments. Project: `ym-frontier-dashboard` in the authenticated Vercel account; GitHub source `bombadil-labs/ym-frontier-lab`, root directory `dashboard/`.
+**URL:** https://ym-frontier-dashboard.vercel.app — private Vercel SSO protection enabled on all deployments. Project: `ym-frontier-dashboard` in the authenticated Vercel account; GitHub source `bombadil-labs/research-lab`, root directory `dashboard/`.
 
 The dashboard is a static HTML + JSON site with **no client-side GitHub credential**. The payload `dashboard/data.json` contains only curated claim text and evidence links; it is deployed from a private repo. Never expose GitHub tokens, private credentials, connector data, or unredacted sensitive files.
 
@@ -37,14 +37,14 @@ An individual project branch maintains `lab/projects/<project-id>/LATEST.json`:
   "next_gate": "Next bounded falsifier",
   "evidence": "Written source proof / Lean replay / exact finite test / etc.",
   "limitations": "No full selected-law physical rate, if still true",
-  "checkpoint_url": "https://github.com/bombadil-labs/ym-frontier-lab/blob/<immutable-commit>/lab/projects/selected-response/runs/<timestamp>/CHECKPOINT.md",
+  "checkpoint_url": "https://github.com/bombadil-labs/research-lab/blob/<immutable-commit>/lab/projects/selected-response/runs/<timestamp>/CHECKPOINT.md",
   "commit": "<40-digit-actual-artifact-commit>",
   "findings": [{
     "title": "Novel observation",
     "summary": "Scope and reason it matters",
     "type": "written",
     "label": "Source-specific · unreviewed",
-    "url": "https://github.com/bombadil-labs/ym-frontier-lab/blob/<immutable-commit>/lab/projects/selected-response/runs/<timestamp>/CHECKPOINT.md",
+    "url": "https://github.com/bombadil-labs/research-lab/blob/<immutable-commit>/lab/projects/selected-response/runs/<timestamp>/CHECKPOINT.md",
     "date": "2026-11-14T17:00:00Z"
   }]
 }

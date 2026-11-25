@@ -20,8 +20,9 @@ from datetime import datetime,timezone
 from machine import Principal,Facts,Rejected,bootstrap,apply,require,digest,canonical,SHA,ID
 from knowledge import validate_bundle,project
 from state_store import pack,unpack,archive_paths,PREFIX as STORAGE_PREFIX,MAX_OBJECT_BYTES
+from repository_identity import CANONICAL_REPOSITORY,PROVENANCE_REPOSITORY,is_lab_repository,runtime_repository
 
-REPO='bombadil-labs/ym-frontier-lab'
+REPO=CANONICAL_REPOSITORY
 COORD='research/project-coordination'
 POOL='lab/factory/POOL.json'
 INBOX='lab/factory/commands'
@@ -29,14 +30,16 @@ LANES={'research/commands-w1':'W1','research/commands-w2':'W2',
        'research/commands-w3':'W3','research/commands-health':'HEALTH'}
 
 class API:
-    def __init__(self,token):
+    def __init__(self,token,repository=REPO):
+        require(is_lab_repository(repository),'Wrong repository')
         self.token=token
+        self.repository=repository
         self._archive_cache={}
     def request(self,method,path,body=None):
-        req=Request('https://api.github.com/repos/'+REPO+'/'+path,
+        req=Request('https://api.github.com/repos/'+self.repository+'/'+path,
                     data=None if body is None else json.dumps(body).encode(),method=method,
                     headers={'Authorization':'Bearer '+self.token,'Accept':'application/vnd.github+json',
-                             'X-GitHub-Api-Version':'2022-11-28','User-Agent':'ym-lab-admission-v3'})
+                             'X-GitHub-Api-Version':'2022-11-28','User-Agent':'research-lab-admission-v3'})
         try:
             with urlopen(req,timeout=30) as r:return json.load(r)
         except HTTPError as e:
@@ -303,13 +306,13 @@ def project_outbox(api,state):
         if effect['kind']=='ProjectFindingBundle':require(bundle is not None,'Missing committed finding bundle')
         result,_=api.json(a['commit'],a['result_path'])
         if bundle is None:bundle={'schema':'research-finding-bundle-v1','question_id':result.get('question_id','unknown'),'claims':[],'relations':[]}
-        record={'artifact':{'repository':REPO,'commit':a['commit'],'path':a.get('bundle_path',a['result_path'])},
+        record={'artifact':{'repository':PROVENANCE_REPOSITORY,'commit':a['commit'],'path':a.get('bundle_path',a['result_path'])},
                 'bundle':bundle,'asserted_by':effect['payload']['worker_id'],
                 'contributors':effect['payload'].get('contributors',[effect['payload']['worker_id']]),
                 'recorded_at':next(e['recorded_at'] for e in state['_engine']['journal'] if effect['id'].startswith(e['id']+':'))}
         if effect['kind']=='ProjectReview':
             target=effect['payload']['target_ref']
-            record['review']={'target':{'repository':REPO,'commit':target['commit'],'path':target['result_path']},
+            record['review']={'target':{'repository':PROVENANCE_REPOSITORY,'commit':target['commit'],'path':target['result_path']},
                               'scientific_verdict':result['scientific_verdict'],'narrative_verdict':result['narrative_verdict'],
                               'novelty':result.get('novelty','uncertain')}
         records.append(record)
@@ -554,8 +557,8 @@ def process(api,command,worker,source,config):
 
 
 def main():
-    require(os.environ.get('GITHUB_REPOSITORY')==REPO,'Wrong repository')
-    api=API(os.environ['GH_TOKEN'])
+    repository=runtime_repository(os.environ)
+    api=API(os.environ['GH_TOKEN'],repository=repository)
     config,_=api.json('main','lab/factory/ADMISSION.json');require(config,'Admission config missing')
     event_name=os.environ.get('GITHUB_EVENT_NAME');event=json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
     require(os.environ.get('GITHUB_ACTOR') in config['allowed_github_actors'],'Untrusted GitHub invocation')

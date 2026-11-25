@@ -8,8 +8,9 @@ main-branch provenance, not a human's physical click or the meaning of a quote.
 from machine import Principal,Facts,apply,require,digest,ID
 from datetime import datetime,timezone
 from pathlib import Path
+from repository_identity import CANONICAL_REPOSITORY
 
-REPO='bombadil-labs/ym-frontier-lab'
+REPO=CANONICAL_REPOSITORY
 COORD='research/project-coordination'
 POOL='lab/factory/POOL.json'
 PREFIX='lab/factory/authorizations/'

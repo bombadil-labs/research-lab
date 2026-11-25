@@ -8,7 +8,7 @@ Myk's chat is the front desk, private Git is canonical, and the dashboard is an 
 
 ## Start here
 
-- [Authoritative task queue and active leases](https://github.com/bombadil-labs/ym-frontier-lab/blob/research/project-coordination/lab/factory/POOL.json)
+- [Authoritative task queue and active leases](https://github.com/bombadil-labs/research-lab/blob/research/project-coordination/lab/factory/POOL.json)
 - [Three hourly workers plus daily scan](POOL_TASKS.json)
 - [Question inbox](INBOX.json), preserving research/fallow/hold intent and original words
 - [Narrative intuition atlas](../../INTUITION_PUMPS.md)

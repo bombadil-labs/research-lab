@@ -4,6 +4,7 @@ Reads immutable data only. The admission gateway never runs contributed methods.
 """
 from pathlib import PurePosixPath
 from machine import require, digest
+from repository_identity import same_ref
 import methods
 import method_routes
 import method_cartography
@@ -51,7 +52,7 @@ def source_method(api, ref, state):
     require(isinstance(index, dict) and index.get('schema') == 'research-method-seed-index-v1',
             'Method is not an admitted result or registered historical extraction')
     base = {k: ref[k] for k in ('repository', 'commit', 'path')}
-    require(base in index.get('artifacts', []), 'Unregistered method definition')
+    require(any(same_ref(base, registered) for registered in index.get('artifacts', [])), 'Unregistered method definition')
     matches = [r for r in document.get('records', []) if r['method']['id'] == ref['method_id']]
     require(len(matches) == 1, 'Seed method identity')
     return definition, matches[0]['extracted_by']
@@ -105,7 +106,7 @@ def verify(api, artifact, task, result, state=None):
                     assessed_bundle, _ = api.json(accepted['commit'], accepted['methods_path'])
                     methods.validate_bundle(assessed_bundle)
                     assessment_cache.extend(assessed_bundle.get('assessments', []))
-        verdicts = {a['verdict'] for a in assessment_cache if a['method_ref'] == ref and
+        verdicts = {a['verdict'] for a in assessment_cache if same_ref(a['method_ref'], ref) and
                     (a['verdict'] != 'supported-within-scope' or a['scope'] == definition['scope'])}
         return ('conflicting-assessments' if len(verdicts) > 1 else
                 next(iter(verdicts)) if verdicts else 'unassessed-extraction')
@@ -183,7 +184,7 @@ def verify(api, artifact, task, result, state=None):
             expected = [{'repository': methods.REPO, 'commit': task['target_commit'],
                          'path': target_result['methods_path'], 'method_id': m['id'],
                          'method_sha256': digest(m)} for m in target_bundle.get('methods', [])]
-            require(all(ref in [a['method_ref'] for a in assessments] for ref in expected),
+            require(all(any(same_ref(ref, a['method_ref']) for a in assessments) for ref in expected),
                     'Every new target method needs an explicit review disposition; needs-revision is valid')
     if assessments:
         require(task['kind'] == 'review' and state, 'Only an admitted review may assess a method')
@@ -205,7 +206,7 @@ def verify(api, artifact, task, result, state=None):
         require(reviewer, 'Reviewer identity unavailable')
         for assessment in assessments:
             ref = assessment['method_ref']
-            require(ref in defined + used, 'Assessment escapes the exact reviewed artifact and its used methods')
+            require(any(same_ref(ref, allowed) for allowed in defined + used), 'Assessment escapes the exact reviewed artifact and its used methods')
             definition, authors = source_method(api, ref, state)
             require(reviewer not in authors, 'Independent method assessment cannot be self review')
             if assessment['verdict'] == 'supported-within-scope':

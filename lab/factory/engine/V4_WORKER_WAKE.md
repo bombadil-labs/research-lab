@@ -1,5 +1,13 @@
 # Dual-mode wake policy for hourly W1/W2/W3
 
+**Repository identity (November 25, 2026):** the canonical private repository is
+`bombadil-labs/research-lab`, GitHub repository ID `1457475334`. During the rename,
+`bombadil-labs/ym-frontier-lab` is accepted only as the previous name of that same
+repository. The gateway checks both the Actions repository name and numeric ID.
+Historical commit pins, source records, receipts and method digests are retained;
+new references may use the current name. See
+[REPOSITORY_RENAME.md](REPOSITORY_RENAME.md) for locator/identity compatibility.
+
 **Method memory:** after reading the frozen scientific packet and receiving
 admission, follow [METHOD_MEMORY.md](METHOD_MEMORY.md). Retrieve by concepts,
 named algorithms or directional representation mappings; check preconditions,

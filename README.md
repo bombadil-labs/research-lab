@@ -1,16 +1,16 @@
-# Yang–Mills Frontier Lab / Research Workshop
+# Bombadil Research Lab
 **Production admission gateway:** Worker claims and completions now pass through the tested GitHub Actions gateway, not direct edits to `POOL.json`. Workers write immutable commands on their own `research/commands-w*` branches and act only on accepted receipts. See [the gateway protocol](lab/factory/engine/PROTOCOL.md) and [admission status](lab/factory/ADMISSION.json). The three hourly schedules are enabled; the first newly scheduled research handoff after cutover remains to be observed. The standalone 87-test runtime is preserved on `research/runtime-publication-v1` as a reference implementation, not installed over the newer gateway.
 
 
 A private research notebook and semi-autonomous workshop, with Yang–Mills as its first program. Myk's chat is the primary interface. Unrelated questions enter with their own purpose, evidence standard and research/fallow/hold intent.
 
-**Scientific status: no mass-gap proof, no verified physical exponential clustering estimate.** Research infrastructure is not mathematical progress.
+**Scientific status belongs to each source-pinned question and its reviews.** The original Yang–Mills program has no established mass-gap proof or verified physical exponential clustering estimate. Research infrastructure is not mathematical progress.
 
 ## Start here
 
 - **[Live protected dashboard](https://ym-frontier-dashboard.vercel.app)** — project evidence, review verdicts and timestamps.
 - **[Hourly worker-pool protocol](lab/factory/WORKER_POOL.md)** — state-driven workers, immediate Git claims, independent review, daily reconciliation.
-- **[Live queue / who is working on what](https://github.com/bombadil-labs/ym-frontier-lab/blob/research/project-coordination/lab/factory/POOL.json)** — authoritative task state, leases, dependencies and immutable result references.
+- **[Live queue / who is working on what](https://github.com/bombadil-labs/research-lab/blob/research/project-coordination/lab/factory/POOL.json)** — authoritative task state, leases, dependencies and immutable result references.
 - [Question inbox](lab/factory/INBOX.json) · [Control / pause](lab/factory/CONTROL.json) · [Current schedule registry](lab/factory/POOL_TASKS.json).
 - [Intuition Pumps](INTUITION_PUMPS.md) · [Research contract](RESEARCH_CONTRACT.md) · [Claim archive](CLAIMS.json).
 

@@ -4,13 +4,13 @@ import {execFileSync} from "node:child_process";
 import {readFileSync,writeFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {workshopProjects} from "./factory-portfolio.mjs";
+import {validLink} from "./repository-links.mjs";
 const ROOT=process.cwd();
 const portfolio=JSON.parse(readFileSync(resolve(ROOT,"lab/projects/PORTFOLIO.json"),"utf8"));
 const target=resolve(ROOT,"dashboard/data.json");
 const parsedOld=JSON.parse(readFileSync(target,"utf8"));
 const permittedStatus=new Set(["ready","active","working","paused","complete","completed","reviewed","blocked","stopped","failed"]);
 function str(x,max=1200){return typeof x==="string"?x.slice(0,max):""}
-function validLink(x){try{const u=new URL(x);return u.protocol==="https:" && u.hostname==="github.com" && /^\/(bombadil-labs\/ym-frontier-lab|yang-mills-group\/OpenAI-YM-20261028|rohanarun\/yang-mills-mass-gap-auto-research)(\/|$)/.test(u.pathname)?u.toString():null}catch{return null}}
 function readBranch(branch,path){
  if(!/^research\/[a-z0-9-/]+$/.test(branch)) throw Error("Invalid branch "+branch);
  if(!/^lab\/projects\/[a-z0-9-/]+\/LATEST\.json$/.test(path)) throw Error("Invalid checkpoint path "+path);

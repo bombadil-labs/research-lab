@@ -90,6 +90,28 @@ it can issue admitted `fence_stalled`, `recover_complete` and `recover_handoff`
 while in running mode. Health does not fabricate scheduler terminal facts and
 does not resume an approval hold. Routine steady-state reports remain compact.
 
+## Installed graph cultivation
+
+When `_engine.cultivation` exists, read `CULTIVATION.md`. W1–W3 can claim ordinary
+Graph Validation research and exact method-review tasks. `target_methods` binds
+immutable method definitions rather than a `target_task`; enforce every target
+contributor exclusion. These standalone reviews are existing-evidence-only:
+do not run experimental reproductions inside them. RESULT must explicitly set
+experiments_performed=false and new_derivations_performed=false, and METHODS
+assesses each exact target. New scope versions remain unassessed independently.
+Graph Validation research does execute the frozen experiment request, followed
+by normal independent review and synthesis. A candidate edge cannot revive a
+stopped scientific agenda. Neither type authorizes HP26 before its own admission.
+
+The installed cultivation inventory must reach acknowledged idle dormancy before
+ordinary ideation; an empty W1–W3 queue alone does not establish exhaustion.
+HEALTH additionally inspects pending cultivation scheduler effects and abandoned
+maintenance namespaces. It may recover complete or fence genuinely empty expired
+maintenance admissions using the specific CULTIVATION.md commands. Its only new
+scheduling permission is re-arming the exact CURATOR job after an acknowledged
+maintenance-owned idle disable and new accepted semantic evidence. Manual,
+unknown and global pauses remain binding. Existing worker cadence/models and
+the HEALTH schedule do not change.
 ## Empty ideation recovery (November 25, user-authorized)
 
 Before an idle wake submits a new ideation request, inspect an existing

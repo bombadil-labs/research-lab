@@ -162,5 +162,34 @@ class MethodRoutes(unittest.TestCase):
         self.route['costs']['execution']['seconds'] = -1
         with self.assertRaises(Rejected): routes.check_route(self.route, self.resolve)
 
+    def test_interchanges_keep_carried_states_sparse_bridges_and_unknown_costs(self):
+        out=routes.interchanges(self.catalog,self.route['initial'],self.route['goal'])
+        self.assertTrue(out['sparse_routes']['routes'])
+        self.assertLessEqual(out['expansions'],200)
+        labels={h['state']['representation'] for h in out['interchanges']}
+        ambiguous=[label for label in labels if len({digest(h['state']['facts']) for h in out['interchanges']
+                                                   if h['state']['representation']==label})>1]
+        self.assertTrue(ambiguous)
+        variants=[h for h in out['interchanges'] if h['state']['representation']==ambiguous[0]]
+        self.assertGreater(len({h['distinct_usable_contracts'] for h in variants}),1)
+        self.assertTrue(all(h['total_measured_cost'] is None for h in out['interchanges']))
+
+    def test_interchange_degree_deduplicates_contracts_and_ignores_tags(self):
+        base=routes.interchanges(self.catalog,self.route['initial'],self.route['goal'],max_expansions=500,limit=20)
+        doubled=deepcopy(self.catalog);doubled['methods']*=2
+        more=routes.interchanges(doubled,self.route['initial'],self.route['goal'],max_expansions=500,limit=20)
+        counts=lambda out:{digest(h['state']):h['distinct_usable_contracts'] for h in out['interchanges']}
+        self.assertEqual(counts(base),counts(more))
+        empty=deepcopy(self.catalog)
+        for row in empty['methods']:row['method']['transports']=[]
+        empty['concepts']*=100
+        self.assertEqual(routes.interchanges(empty,self.route['initial'],self.route['goal'])['interchanges'],[])
+
+    def test_interchange_review_rejection_blocks_both_lanes(self):
+        for row in self.catalog['methods']:row['review_state']='rejected'
+        out=routes.interchanges(self.catalog,self.route['initial'],self.route['goal'])
+        self.assertEqual(out['sparse_routes']['routes'],[])
+        self.assertEqual(out['interchanges'],[])
+
 
 if __name__ == '__main__': unittest.main()

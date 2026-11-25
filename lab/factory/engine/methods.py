@@ -94,6 +94,10 @@ def validate_method(method):
         strings(method.get(name), name, nonempty=True)
     strings(method.get('aliases', []), 'Method aliases')
     refs(method.get('evidence'))
+    if 'revision_of' in method:
+        validate_ref(method['revision_of'], method=True)
+        require(method.get('revision_relation') in {'qualifies','corrects-summary','candidate-transfer'},
+                'Explicit immutable revision relation')
     require(method.get('evidence_level') in {'existing-source-proof', 'written-argument',
             'exact-finite-test', 'numeric-diagnostic', 'literature-synthesis', 'hypothesis', 'operational'},
             'Method evidence classification required')
@@ -384,6 +388,14 @@ def extend_graph(graph, catalog):
     for entry in catalog['methods']:
         mid = entry['revision_id']; method = entry['method']
         nodes[mid] = {'id': mid, 'kind': 'MethodRevision', **entry}
+        if method.get('revision_of'):
+            prior=method_key(method['revision_of'])
+            nodes.setdefault(prior,{'id':prior,'kind':'UnresolvedMethod','ref':method['revision_of']})
+            a={'predicate':'method_revision_relation','roles':{'revision':[mid],'prior':[prior]},
+               'relationship':method['revision_relation'],'scope':method['scope'],
+               'evidence':[entry['definition_ref']],
+               'authority':'attributed revision relation; no automatic replacement or support'}
+            aid='assertion:'+digest(a);assertions[aid]={'id':aid,**a}
         for cid in method['concepts']:
             a = {'predicate': 'indexed_by', 'roles': {'method': [mid], 'concept': ['concept:' + cid]},
                  'scope': 'Retrieval index, not mathematical equivalence', 'evidence': [entry['definition_ref']]}
@@ -450,13 +462,15 @@ if __name__ == '__main__':
     actions.add_argument('--check-route', help='JSON file with an explicit pinned route')
     actions.add_argument('--compose-route', help='Return an unregistered candidate with its full expansion')
     actions.add_argument('--find-routes', help='JSON file with initial/goal states and optional bounded budgets')
+    actions.add_argument('--interchanges', help='State-sensitive interchange hints with a separate sparse-route lane')
     args = parser.parse_args()
     catalog = json.loads(Path(args.catalog).read_text())
-    if args.check_route or args.compose_route or args.find_routes:
+    if args.check_route or args.compose_route or args.find_routes or args.interchanges:
         import method_routes as routes
-        request = json.loads(Path(args.check_route or args.compose_route or args.find_routes).read_text())
-        if args.find_routes:
-            output = routes.find_routes(catalog, **request, reviewed_only=args.reviewed_only)
+        request = json.loads(Path(args.check_route or args.compose_route or args.find_routes or args.interchanges).read_text())
+        if args.find_routes or args.interchanges:
+            action = routes.interchanges if args.interchanges else routes.find_routes
+            output = action(catalog, **request, reviewed_only=args.reviewed_only)
         else:
             action = routes.candidate if args.compose_route else routes.check_route
             output = action(request, routes.catalog_resolver(catalog), reviewed_only=args.reviewed_only)

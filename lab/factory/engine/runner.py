@@ -27,7 +27,8 @@ COORD='research/project-coordination'
 POOL='lab/factory/POOL.json'
 INBOX='lab/factory/commands'
 LANES={'research/commands-w1':'W1','research/commands-w2':'W2',
-       'research/commands-w3':'W3','research/commands-health':'HEALTH'}
+       'research/commands-w3':'W3','research/commands-health':'HEALTH',
+       'research/commands-curator':'CURATOR'}
 
 class API:
     def __init__(self,token,repository=REPO):
@@ -46,6 +47,10 @@ class API:
             if e.code==404:return None
             raise
     def read(self,ref,path):
+        immutable=isinstance(ref,str) and SHA.fullmatch(ref) is not None
+        cache=getattr(self,'_immutable_reads',None)
+        if cache is None: cache=self._immutable_reads={}
+        if immutable and (ref,path) in cache:return cache[(ref,path)]
         r=self.request('GET','contents/'+quote(path,safe='/')+'?ref='+quote(ref,safe=''))
         if r is None:return None,None
         require(isinstance(r,dict) and r.get('type')=='file'
@@ -68,7 +73,9 @@ class API:
             require(len(raw)==size,'Blob byte length mismatch')
             require(hashlib.sha1(('blob '+str(size)).encode()+bytes([0])+raw).hexdigest()==r['sha'],
                     'Git blob content hash mismatch')
-            return raw.decode('utf-8'),r['sha']
+            result=(raw.decode('utf-8'),r['sha'])
+            if immutable:cache[(ref,path)]=result
+            return result
         except (ValueError,UnicodeError) as exc:
             raise Rejected('Invalid UTF8/base64 blob') from exc
     def head(self,branch):
@@ -185,6 +192,9 @@ def verified_artifact(api,ref,task,state=None):
     require(comparison and comparison.get('status') in {'ahead','identical'},'Artifact not on authorized branch')
     report,_=api.read(ref['commit'],ref['report_path']);result,_=api.json(ref['commit'],ref['result_path'])
     require(report and isinstance(result,dict),'Missing report/result')
+    if task.get('nonexperimental'):
+        require(result.get('experiments_performed') is False and result.get('new_derivations_performed') is False,
+                'Existing-evidence task cannot contain experimental validation')
     rid=result.get('task_id',result.get('assignment_id'))
     require(rid==task['id'],'Result belongs to another task')
     out={'ref':ref,'attempt_id':result.get('attempt_id'),'task_id':rid,
@@ -387,6 +397,14 @@ def refresh_views(api,state):
     def put_changed(branch,path,body):
         old,sha=api.json(branch,path)
         if old!=body:api.put(branch,path,body,sha,'lab: project accepted state; no scientific promotion')
+    if state['_engine'].get('cultivation'):
+        c=state['_engine']['cultivation']
+        body={'schema':'lab-cultivation-view-v1','authority':'projection-only',
+              'revision':state['revision'],'project_id':'graph-validation','automation_id':c['config']['automation_id'],
+              'scheduler':c['scheduler'],'pending_effect':c.get('pending_effect'),
+              'inventory':c.get('inventory'),'recent_passes':c.get('passes',[])[-12:],
+              'request_lineage':c.get('requests',{}),'noops':c['noop_runs']}
+        put_changed(COORD,'lab/factory/knowledge/CULTIVATION.json',body)
     reviews,review_sha=api.json('research/new-project-review','lab/reviews/LATEST.json')
     reviews=reviews or {'schema':'ym-project-review-v1','assessments':{}}
     for q in state['questions']:
@@ -448,7 +466,7 @@ def host_facts(api,command,state,control,source):
     f=Facts(now=now(),control=control,intake=tuple((seeds or {}).get('seeds',[])),
             lease_token=secrets.token_hex(20),command_ref=source)
     kind=command.get('type');data=command.get('data',{})
-    if (kind in {'complete','fail','decision','late_evidence','recover_complete','recover_handoff'}
+    if (kind in {'complete','fail','decision','late_evidence','recover_complete','recover_handoff','cultivation_recover'}
             or (kind=='enqueue' and data.get('finalize') is True)):
         t=next((x for x in state['tasks'] if x['id']==command.get('task_id')),None)
         require(t,'Task missing')
@@ -539,13 +557,46 @@ def host_facts(api,command,state,control,source):
         options=result.get('options',[])
         require(isinstance(options,list) and all(isinstance(o,dict) and o.get('id') and o.get('question_id') and o.get('question') and o.get('first_test') and o.get('stop') for o in options),'Frozen proposal options required')
         f=replace(f,proposal={'ref':ref,'option_ids':[o['id'] for o in options],'options':options})
+    if kind in {'complete','cultivation_recover'} and t.get('kind')=='maintenance':
+        from cultivation_host import verify_pass
+        result,_=api.json(data['artifact']['commit'],data['artifact']['result_path'])
+        f=replace(f,cultivation=verify_pass(api,data['artifact'],t,result,state,f.now,recovery=kind=='cultivation_recover'))
+        f.cultivation['contributors']=f.artifact.get('method_contributors',[])
+        if f.cultivation.get('scheduler'):
+            from cultivation_host import pending_commands
+            f.cultivation['scheduler']['pending_commands']=pending_commands(api,state,command['id'])
+    elif kind=='cultivation_open':
+        from cultivation_host import current_snapshot,scheduler_observation
+        require(state['_engine'].get('cultivation'),'Cultivation is not installed')
+        observed=scheduler_observation(api,data.get('scheduler_ref'),f.now,
+                  expected_id=state['_engine']['cultivation']['config']['automation_id'])
+        f=replace(f,cultivation={'snapshot':current_snapshot(api,state),'scheduler':observed})
+    elif kind=='cultivation_fence_empty':
+        from cultivation import recoverable
+        # Pure transition verifies the actor and elapsed time. The host only
+        # proves this exact namespace has no artifacts; an existing checkpoint
+        # or partial result is a blocker, never permission to repeat it.
+        t=next((x for x in state['tasks'] if x['id']==command.get('task_id')),None)
+        require(t and t.get('kind')=='maintenance' and t.get('owner'),'Maintenance owner missing')
+        owner=t['owner']; pinned=api.head(COORD)
+        path='lab/factory/cultivation/runs/'+t['id']+'/'+owner['run_id']
+        observed=api.request('GET','contents/'+quote(path,safe='/')+'?ref='+pinned)
+        require(observed is None,'Original maintenance artifacts exist; inspect for recovery')
+        f=replace(f,cultivation={'empty_namespace':{'commit':pinned,'path':path,'run_id':owner['run_id'],'generation':owner['generation']}})
+    elif kind in {'cultivation_schedule_prepare','cultivation_schedule_ack','cultivation_rearm','cultivation_cancel_intent'}:
+        from cultivation_host import current_snapshot,scheduler_observation,pending_commands
+        require(state['_engine'].get('cultivation'),'Cultivation is not installed')
+        observed=scheduler_observation(api,data.get('scheduler_ref'),f.now,
+                  expected_id=state['_engine']['cultivation']['config']['automation_id'])
+        observed['pending_commands']=pending_commands(api,state,command['id'])
+        f=replace(f,cultivation={'snapshot':current_snapshot(api,state),'scheduler':observed})
     return f
 
 
 def process(api,command,worker,source,config):
     from machine import ID
     require(ID.fullmatch(command.get('id','')) is not None,'Invalid command ID')
-    role='health' if worker=='HEALTH' else 'worker'
+    role='health' if worker=='HEALTH' else 'maintenance' if worker=='CURATOR' else 'worker'
     p=Principal(worker,role,source['commit']+':'+source['path'])
     receipt_path='lab/factory/receipts/'+worker+'/'+command['id']+'.json'
     previous,_=api.json(COORD,receipt_path)

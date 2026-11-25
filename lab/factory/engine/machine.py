@@ -28,7 +28,7 @@ class Rejected(ValueError):
 
 ID = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.:-]{0,150}$')
 SHA = re.compile(r'^[0-9a-f]{40}$')
-KINDS = {'research','discovery','review','synthesis','plan','publish','reconcile','ideate'}
+KINDS = {'research','discovery','review','synthesis','plan','publish','reconcile','ideate','maintenance'}
 SCIENCE = {'research','discovery'}
 ACTIVE = {'ready','running','blocked','needs_recovery'}
 
@@ -69,6 +69,7 @@ class Facts:
     lease_token: str = ''
     command_ref: dict = field(default_factory=dict)
     checkpoint: dict | None = None  # adapter verified immutable checkpoint at exact commit
+    cultivation: dict | None = None  # bounded graph/scheduler readbacks, never command-supplied authority
 
 
 def bootstrap(old, anchor):
@@ -202,6 +203,12 @@ def resources(t):
 
 
 def exhaustible(s,f,exclude=None):
+    cultivation=s['_engine'].get('cultivation')
+    if cultivation:
+        require(cultivation.get('scheduler',{}).get('state')=='idle-exhausted'
+                and not cultivation.get('pending_effect')
+                and not cultivation.get('scheduler',{}).get('reconciliation_required'),
+                'Installed cultivation must finish its bounded inventory before ideation')
     require(not any(t['id']!=exclude and t['status'] in ACTIVE for t in s['tasks']),
             'Pending, running or blocked work is not exhaustion')
     seen=set(s.get('processed_intake_ids',[]))
@@ -227,7 +234,7 @@ def apply(old,c,p,f):
     require(ID.fullmatch(c.get('id','')) is not None,'Invalid command ID')
     require(not any(k in c for k in ('actor','principal','role','facts','control','user_decision')),
             'Command cannot supply authority/facts')
-    require(p.role in {'worker','health','front_desk','projector'},'Invalid host principal')
+    require(p.role in {'worker','health','front_desk','projector','maintenance'},'Invalid host principal')
     if p.role=='projector':
         require(p.worker=='GATEWAY' and c.get('type')=='reconcile_outbox',
                 'Projector can only reconcile effects')
@@ -241,6 +248,8 @@ def apply(old,c,p,f):
     require(type(c.get('expected_revision')) is int and c['expected_revision']==old['revision'],
             'Stale expected revision')
     require(f.control.get('enabled') or p.role=='front_desk','Lab disabled')
+    from cultivation import identity_gate
+    identity_gate(old,c,p)
     s=deepcopy(old); m=s['_engine']; typ=c.get('type'); now=dt(f.now)
     before=m['mode']; data=c.get('data',{})
     require(isinstance(data,dict),'Data must be object')
@@ -269,7 +278,35 @@ def apply(old,c,p,f):
                 'Duplicate task/dedupe key')
         s['tasks'].append(t)
 
-    if typ=='reconcile_outbox':
+    if typ=='install_cultivation':
+        from cultivation import install
+        human()
+        response=install(s,c,p,f)
+        suspended=(s.get('approval_gate') or {}).get('suspended_worker_ids',[])
+        if suspended: emit('ResumeGateSuspendedWorkers',worker_ids=suspended)
+    elif typ=='cultivation_open':
+        from cultivation import open_pass
+        response=open_pass(s,c,p,f)
+    elif typ=='cultivation_schedule_prepare':
+        from cultivation import schedule_prepare
+        response=schedule_prepare(s,c,p,f)
+    elif typ=='cultivation_schedule_ack':
+        from cultivation import schedule_ack
+        response=schedule_ack(s,c,p,f)
+    elif typ=='cultivation_rearm':
+        from cultivation import rearm
+        response=rearm(s,c,p,f)
+    elif typ=='cultivation_cancel_intent':
+        from cultivation import cancel_intent
+        response=cancel_intent(s,c,p,f)
+    elif typ=='cultivation_fence_empty':
+        from cultivation import fence_empty
+        response=fence_empty(s,c,p,f)
+    elif typ=='cultivation_register_scheduler':
+        from cultivation import register_scheduler
+        human()
+        response=register_scheduler(s,c,p,f)
+    elif typ=='reconcile_outbox':
         from outbox_reconcile import plan as reconciliation_plan, apply_plan
         require(p.role=='projector' and p.worker=='GATEWAY','Trusted projector authority required')
         require(f.artifact and f.artifact.get('graph_ref')==data.get('graph_ref'),
@@ -389,7 +426,7 @@ def apply(old,c,p,f):
         require(p.role!='front_desk','Front desk does not masquerade as worker')
         require(p.role!='health' or t['kind']=='reconcile','Health cannot run science')
         require(t['status']=='ready','Task is not ready')
-        if t['kind'] not in {'reconcile','review','publish','synthesis'}: admitted_question(s,t['question_id'],f)
+        if t['kind'] not in {'reconcile','review','publish','synthesis','maintenance'}: admitted_question(s,t['question_id'],f)
         running=[x for x in s['tasks'] if x['status']=='running']
         occupants=live_owners(s)
         budget=f.control['budgets']
@@ -405,12 +442,12 @@ def apply(old,c,p,f):
             require(n<budget['research_units_per_checkpoint_round'],'Question round needs reviewed renewal')
         for dep in t.get('depends_on',[]): require(task(s,dep)['status']=='completed','Unfinished dependency')
         if t['kind']=='review':
-            source=task(s,t['target_task'])
+            source={} if t.get('target_methods') else task(s,t['target_task'])
             require(p.worker not in set(source.get('authored_by',[]))|set(t.get('target_authors',[])),'Self review')
-            require(source.get('result',{}).get('commit')==t['target_commit'],'Stale review target')
+            require(t.get('target_methods') or source.get('result',{}).get('commit')==t['target_commit'],'Stale review target')
         require(f.lease_token and c.get('run_id'),'Run/host token required')
         method_policy=f.command_ref.get('method_policy_version')
-        method_policy=method_policy if method_policy in {1,2} and t['kind'] in {'research','discovery','review','plan','synthesis'} else None
+        method_policy=method_policy if method_policy in {1,2} and t['kind'] in {'research','discovery','review','plan','synthesis','maintenance'} else None
         if v4_task(s,t):
             authors=(set(source.get('authored_by',[]))|set(t.get('target_authors',[]))) if t['kind']=='review' else ()
             record=checked_attempt(begin_attempt,t,attempt_id=c.get('attempt_id',c['id']),
@@ -448,9 +485,9 @@ def apply(old,c,p,f):
         for dep in t.get('depends_on',[]):require(task(s,dep)['status']=='completed','Unfinished dependency')
         authors=()
         if t['kind']=='review':
-            source=task(s,t['target_task'])
+            source={} if t.get('target_methods') else task(s,t['target_task'])
             authors=set(source.get('authored_by',[]))|set(t.get('target_authors',[]))
-            require(source.get('result',{}).get('commit')==t['target_commit'],'Stale review target')
+            require(t.get('target_methods') or source.get('result',{}).get('commit')==t['target_commit'],'Stale review target')
         require(not any(a.get('worker_id')==p.worker for _,a in live_owners(s)),'Worker busy')
         require(not any(x['id']!=t['id'] and x['status']=='running' and resources(x)&resources(t) for x in s['tasks']),'Resource already leased')
         require(c.get('run_id') and f.lease_token,'Missing run identity')
@@ -587,8 +624,12 @@ def apply(old,c,p,f):
     elif typ=='recover_handoff':
         from handoffs import recover_handoff
         response=recover_handoff(s,c,p,f)
-    elif typ in {'complete','fail','recover_complete'}:
-        t=task(s,c.get('task_id')) if typ=='recover_complete' else owned(s,c,p,f)
+    elif typ in {'complete','fail','recover_complete','cultivation_recover'}:
+        if typ=='cultivation_recover':
+            from cultivation import recoverable
+            t=recoverable(s,c,p,f)
+        else:
+            t=task(s,c.get('task_id')) if typ=='recover_complete' else owned(s,c,p,f)
         require(m['mode']=='running' or (t['kind']=='reconcile' and m['mode']=='awaiting_approval'), 'Mode blocks completion')
         require(t['kind']!='ideate','Use proposal transition for ideation')
         if typ=='recover_complete':
@@ -678,8 +719,9 @@ def apply(old,c,p,f):
                     require(a.get('scientific_verdict') in {'correct-with-scope','approve-with-scope','narrow','fail','blocked'},'Invalid review verdict')
                     require(a.get('narrative_verdict') in {'faithful','changed-question','unclear'},'Narrative review required')
                     result.update(target_commit=t['target_commit'],narrative_verdict=a['narrative_verdict'])
-                    source=task(s,t['target_task']);source['result']['review_status']=a['scientific_verdict']
-                    if a.get('decision_leverage') in {'meaningful','none'}:
+                    source=None if t.get('target_methods') else task(s,t['target_task'])
+                    if source: source['result']['review_status']=a['scientific_verdict']
+                    if not t.get('target_methods') and a.get('decision_leverage') in {'meaningful','none'}:
                         result['decision_leverage']=a['decision_leverage']
                         q=question(s,t['question_id'])
                         q['consecutive_no_leverage']=0 if a['decision_leverage']=='meaningful' else q.get('consecutive_no_leverage',0)+1
@@ -689,7 +731,15 @@ def apply(old,c,p,f):
                     require(a.get('bundle_validated') is True,'Typed findings bundle required')
                     emit('ProjectFindingBundle',artifact=deepcopy(a['ref']),task_id=t['id'],worker_id=original_worker,
                          contributors=t.get('authored_by',[original_worker]))
-                done(t,result,credit_current_worker=(typ!='recover_complete'))
+                if t['kind']=='maintenance':
+                    from cultivation import complete_pass
+                    credited=Principal(t['owner']['worker_id'],'maintenance',p.authority_ref)
+                    result['cultivation']=complete_pass(s,c,credited,f,t)
+                    t['authored_by']=sorted(set(t.get('authored_by',[]))|{credited.worker})
+                    if typ=='cultivation_recover':
+                        result['recovered_by']=p.worker
+                        s['workers'][credited.worker]['current_task']=None
+                done(t,result,credit_current_worker=(typ not in {'recover_complete','cultivation_recover'}))
                 if v4:
                     # All competing attempts lost their admission privileges; clear
                     # logical worker slots. Physical sessions must observe fencing.
@@ -700,17 +750,17 @@ def apply(old,c,p,f):
                 if t['kind'] in SCIENCE:
                     add({'id':t['id']+'-R-'+result['commit'][:8],'kind':'review','question_id':t['question_id'],
                          'status':'ready','priority':20,'depends_on':[t['id']],'dedupe_key':'review:'+result['commit'],
-                         'target_task':t['id'],'target_commit':result['commit'],'target_authors':t['authored_by'],
+                         'target_task':t['id'],'target_commit':result['commit'],'target_authors':sorted(set(t['authored_by'])|set(t.get('contributor_exclusions',[]))),
                          'resource_keys':['review:'+t['id']],'attempt':0,'generation':0,'owner':None,'authored_by':[]})
                     q=question(s,t['question_id']);q['status']='review_pending'
                     q['research_units_consumed']=q.get('research_units_consumed',0)+1
-                elif t['kind']=='review':
+                elif t['kind']=='review' and not t.get('target_methods'):
                     add({'id':t['id']+'-S','kind':'synthesis','question_id':t['question_id'],
                          'status':'ready','priority':30,'depends_on':[t['id']],'dedupe_key':'synthesis:'+result['commit'],
                          'resource_keys':['publication'],'attempt':0,'generation':0,'owner':None,'authored_by':[],
                          'task':'Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.'})
                     emit('ProjectReview',artifact=deepcopy(a['ref']),target_ref=deepcopy(source['result']),worker_id=original_worker)
-                response={'status':'completed','artifact':result,'recovered':typ=='recover_complete'}
+                response={'status':'completed','artifact':result,'recovered':typ in {'recover_complete','cultivation_recover'}}
     elif typ=='enqueue':
         parent=owned(s,c,p,f)
         require(m['mode']=='running' and parent['kind'] in {'synthesis','plan'},'Only running planner may enqueue')
@@ -976,6 +1026,7 @@ def apply(old,c,p,f):
     context={'control':f.control,'intake':list(f.intake)}
     context_id=digest(context);m.setdefault('contexts',{})[context_id]=deepcopy(context)
     fact_record=asdict(f);fact_record.pop('control');fact_record.pop('intake')
+    if fact_record.get('cultivation') is None: fact_record.pop('cultivation',None)
     entry={'id':c['id'],'type':typ,'actor':p.worker,'role':p.role,'authority_ref':p.authority_ref,
            'command':deepcopy(c),'context_hash':context_id,'verified_inputs':fact_record,
            'command_ref':f.command_ref,'from':before,'to':m['mode'],'revision':s['revision'],

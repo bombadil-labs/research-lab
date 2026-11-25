@@ -1,0 +1,441 @@
+"""Bounded graph upkeep, separate from experimental science.
+
+Pure admission decisions. Immutable source/scheduler observations are supplied by
+the host; scheduler observations remain cooperative adapter attestations, never
+claims that GitHub authenticated an external scheduler or isolated credentials.
+"""
+from copy import deepcopy
+from datetime import timedelta
+from machine import require, digest, dt, iso, ID, ACTIVE, task, question
+from repository_identity import same_ref
+import methods
+
+WORKER = 'CURATOR'
+PROJECT = 'graph-validation'
+CONFIG_PATH = 'lab/factory/engine/CULTIVATION.json'
+SCHEMA = 'lab-cultivation-pass-v1'
+MODES = {'audit', 'prospect'}
+ALLOWED = {'inspect', 'cultivation_open', 'claim', 'heartbeat', 'complete', 'fail',
+           'cultivation_schedule_prepare', 'cultivation_schedule_ack', 'cultivation_cancel_intent',
+           'cultivation_recover', 'cultivation_fence_empty'}
+NON_NOOP = {'busy', 'gate-blocked', 'capacity-blocked', 'self-review-ineligible',
+           'source-unavailable', 'rate-limited', 'interrupted', 'partial-scan',
+           'budget-exhausted', 'pending-command', 'pending-review',
+           'liveness-unknown', 'waiting-for-research'}
+
+
+def identity_gate(state, command, principal):
+    if principal.role == 'maintenance':
+        require(principal.worker == WORKER and state['_engine'].get('cultivation'),
+                'Maintenance identity is not installed')
+        require(command.get('type') in ALLOWED, 'Maintenance cannot execute science or control the lab')
+        if command.get('type') in {'claim', 'heartbeat', 'complete', 'fail'}:
+            require(task(state, command.get('task_id')).get('kind') == 'maintenance',
+                    'Maintenance may only execute nonexperimental upkeep')
+    elif command.get('type') == 'claim':
+        require(task(state, command.get('task_id')).get('kind') != 'maintenance',
+                'Maintenance uses its registered identity')
+
+
+def new_task(tid, kind, **fields):
+    return {'id': tid, 'kind': kind, 'question_id': PROJECT, 'status': 'ready',
+            'dedupe_key': tid, 'depends_on': [], 'resource_keys': [],
+            'attempt': 0, 'generation': 0, 'owner': None, 'authored_by': [], **fields}
+
+
+def install(state, command, principal, facts):
+    require(principal.role == 'front_desk' and principal.authority_ref and facts.user_decision,
+            'Explicit front-desk installation required')
+    require(facts.control.get('enabled') is True, 'Disabled lab must remain untouched')
+    m = state['_engine']; data = command['data']; verified = facts.cultivation or {}
+    require(not m.get('cultivation'), 'Cultivation is already installed')
+    require(WORKER not in state['workers'], 'Maintenance identity already exists')
+    require(m['mode'] in {'running', 'ideating', 'awaiting_approval'}, 'Cannot override a user pause')
+    config = verified.get('config')
+    require(config and verified.get('config_ref') == data.get('config_ref'), 'Verified installation configuration required')
+    require(config.get('worker_id') == WORKER and config.get('project_id') == PROJECT
+            and config.get('experiments_allowed') is False, 'Wrong maintenance identity/scope')
+    require(config.get('automation_id') == facts.user_decision.get('automation_id'), 'Exact registered automation required')
+    require(PROJECT not in {q['id'] for q in state['questions']}, 'Standing project already exists')
+    require(sum(q.get('status') not in {'fallow','hold','retired','stopped','cancelled','paused','completed','complete'}
+                for q in state['questions']) < facts.control['budgets']['max_active_questions'], 'Active question capacity')
+    # Explicit new user intake may supersede the obsolete ideation obligation.
+    # Preserve its owner, generation and original run artifacts. This revokes
+    # admission rights and says nothing about physical scheduler death.
+    if m['mode'] == 'ideating':
+        gate = state.get('approval_gate') or {}
+        require(gate.get('task_id') == data.get('supersede_ideation_task'), 'Bind the exact live ideation gate')
+        old = task(state, gate['task_id'])
+        require(old['kind'] == 'ideate' and old['status'] == 'running', 'Exact running ideator required')
+        require(verified.get('ideation_namespace') is not None, 'Original proposal namespace must be inspected')
+        owner = deepcopy(old.get('owner'))
+        old.setdefault('attempt_history', []).append(owner)
+        old.update(status='cancelled', owner=None, generation=old['generation'] + 1,
+                   cancellation_reason='superseded-by-explicit-user-cultivation-intake',
+                   cancelled_at=facts.now, deferred_namespace=verified['ideation_namespace'])
+        if owner and state['workers'][owner['worker_id']].get('current_task') == old['id']:
+            state['workers'][owner['worker_id']]['current_task'] = None
+        gate.update(status='superseded-by-explicit-intake', superseded_by=command['id'])
+    elif m['mode'] == 'awaiting_approval':
+        (state.get('approval_gate') or {}).update(status='superseded-by-explicit-intake', superseded_by=command['id'])
+    m['mode'] = 'running'; state['status'] = 'ready'
+    state['workers'][WORKER] = {'current_task': None, 'role': 'maintenance', 'automation_id': config['automation_id']}
+    state['questions'].append({'id': PROJECT, 'status': 'ready', 'round': 1, 'research_units_consumed': 0,
+                              'domain': config['scope'], 'standing_project': True,
+                              'authorization_ref': deepcopy(verified['config_ref'])})
+    m['authorizations'].append({'kind': 'explicit-cultivation-installation', 'question_ids': [PROJECT],
+                               'decision_ref': facts.user_decision['decision_ref'], 'config_ref': verified['config_ref']})
+    m['cultivation'] = {'schema': 'lab-cultivation-state-v1', 'config': deepcopy(config),
+                       'config_ref': deepcopy(verified['config_ref']), 'installed_at': facts.now,
+                       'next_mode': 'audit', 'dispositions': {}, 'requests': {}, 'passes': [],
+                       'semantic_epoch': None, 'evidence_epoch': None, 'epoch_units': 0,
+                       'epoch_candidates': 0, 'noop_runs': [], 'effect_generation': 0,
+                       'scheduler': {'state': 'registered', 'last_observation': verified.get('scheduler')},
+                       'pending_effect': None}
+    return {'project_id': PROJECT, 'worker_id': WORKER, 'automation_id': config['automation_id'],
+            'superseded_ideation_task': data.get('supersede_ideation_task'), 'experiments_allowed': False}
+
+
+def snapshot(catalog, state, config):
+    """Finite revision inventory. Degree counts explicit transports, never tags."""
+    evidence = sorted((t['id'], t.get('result', {}).get('commit')) for t in state['tasks']
+                      if t['status'] == 'completed' and t['kind'] in {'research', 'discovery', 'review'}
+                      and not t.get('target_methods'))
+    epoch = digest({'catalog': catalog['content_sha256'], 'evidence': evidence, 'policy': config['policy_version']})
+    effort_epoch = digest({'evidence': evidence, 'seed_revision': config['seed_epoch']})
+    rows = []; existing = state['_engine'].get('cultivation', {})
+    dispositions = existing.get('dispositions', {})
+    pending_refs = [r for t in state['tasks'] if t['status'] in ACTIVE for r in t.get('target_methods', [])]
+    for entry in catalog['methods']:
+        ref = entry['definition_ref']; method = entry['method']; rev = entry['revision_id']
+        for mode in ('audit', 'prospect'):
+            item_id = mode + ':' + rev
+            prior = dispositions.get(item_id)
+            if prior and prior.get('evidence_epoch') == effort_epoch and prior.get('status') == 'disposed':
+                continue
+            if mode == 'audit' and entry['review_state'] != 'unassessed-extraction' and entry['review_state'] != 'conflicting-assessments':
+                continue
+            pending = any(same_ref(ref, p) for p in pending_refs)
+            used = sum(same_ref(ref, x['use']['method_ref']) for x in catalog.get('uses', []))
+            rows.append({'id': item_id, 'mode': mode, 'method_ref': ref, 'scope': method['scope'],
+                         'review_state': entry['review_state'], 'contributors': entry['origin']['contributors'],
+                         'evidence': method['evidence'], 'priority': 10 * used + len(method.get('transports', [])),
+                         'status': 'pending-review' if pending else 'eligible',
+                         'falsifier': 'Contrary existing evidence or an unstated guard invalidates the stated scope.',
+                         'stop': 'No trials. New evidence needed -> bounded Graph Validation request.'})
+    rows.sort(key=lambda r: (-r['priority'], r['id']))
+    obligations = [t['id'] for t in state['tasks'] if t['status'] in ACTIVE and t['kind'] != 'maintenance']
+    return {'epoch': epoch, 'evidence_epoch': effort_epoch, 'catalog_digest': catalog['content_sha256'],
+            'items': rows, 'research_obligations': obligations,
+            'unresolved_references': len(catalog.get('unresolved_references', []))}
+
+
+def open_pass(state, command, principal, facts):
+    require(principal.role == 'maintenance' and state['_engine']['mode'] == 'running', 'Maintenance requires running mode')
+    c = state['_engine']['cultivation']; view = (facts.cultivation or {}).get('snapshot')
+    require(view, 'Host-derived inventory required')
+    observation = (facts.cultivation or {}).get('scheduler')
+    run_id = command['data'].get('scheduler_run_id')
+    require(isinstance(run_id,str) and run_id and observation and observation.get('own_run_id') == run_id
+            and observation.get('enabled') is True, 'Fresh enabled scheduler run identity required')
+    require(not any(t.get('scheduler_run_id') == run_id for t in state['tasks']), 'One maintenance unit per recorded scheduler run')
+    require(not any(t['kind'] == 'maintenance' and t['status'] in ACTIVE for t in state['tasks']),
+            'Unfinished maintenance: inspect original artifacts before repeating')
+    require(not c.get('pending_effect'), 'Reconcile the prior scheduler intent before a new pass')
+    require(not c.get('recovery_blocker'), 'Repeated interrupted maintenance requires decomposition')
+    if view['evidence_epoch'] != c.get('evidence_epoch'):
+        c.update(evidence_epoch=view['evidence_epoch'], epoch_units=0, epoch_candidates=0, low_yield_expansions=0)
+    require(c['epoch_units'] < c['config']['max_units_per_evidence_epoch'], 'Maintenance effort exhausted; report blocker')
+    if c.get('semantic_epoch') != view['epoch']:
+        c['noop_runs'] = []
+    c['semantic_epoch'] = view['epoch']
+    mode = c['next_mode']; eligible = [i for i in view['items'] if i['status'] == 'eligible' and i['mode'] == mode]
+    batch = eligible[:c['config']['batch_size']]
+    tid = 'maint:' + command['id']
+    require(ID.fullmatch(tid), 'Maintenance task ID too long')
+    state['tasks'].append(new_task(tid, 'maintenance', priority=40, resource_keys=['cultivation'],
+        nonexperimental=True, mode=mode, inventory=deepcopy(batch),
+        scheduler_run_id=run_id,
+        target_methods=[i['method_ref'] for i in batch], snapshot=deepcopy(view),
+        task='Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation.',
+        success='Immutable REPORT, RESULT, METHODS and CULTIVATION dispositions; all uncertainty and contrary evidence retained.',
+        stop='Missing evidence, new experiment, incomplete scan or permission issue is not a no-op.'))
+    c['inventory'] = deepcopy(view)
+    return {'task_id': tid, 'mode': mode, 'items': batch, 'epoch': view['epoch']}
+
+
+def validate_request(request):
+    require(isinstance(request, dict) and request.get('schema') == 'lab-graph-experiment-request-v1', 'Experiment request schema')
+    for field in ('id', 'dedupe_key'):
+        require(isinstance(request.get(field), str) and ID.fullmatch(request[field]), 'Bounded request ' + field)
+    for field in ('question', 'hypotheses', 'procedure', 'domain', 'controls', 'falsifier', 'stop', 'measurements', 'lineage_reason'):
+        methods.text(request.get(field), 'Request ' + field)
+    require(request.get('scope') == 'graph-validation' and request.get('reopens_stopped_question') is False,
+            'Graph request cannot authorize an unrelated or stopped research agenda')
+    require(type(request.get('effort_minutes')) is int and 1 <= request['effort_minutes'] <= 90, 'One bounded research unit')
+    require(isinstance(request.get('targets'), list) and 1 <= len(request['targets']) <= 4, 'Exact graph targets required')
+    for ref in request['targets']: methods.validate_ref(ref, method=True)
+    require(isinstance(request.get('evidence'), list) and 1 <= len(request['evidence']) <= 16, 'Request evidence required')
+    for ref in request['evidence']: methods.validate_ref(ref)
+    require(isinstance(request.get('graph_dispositions'),dict)
+            and set(request['graph_dispositions']) == {'positive', 'negative', 'inconclusive'}, 'All outcome dispositions required')
+    for value in request['graph_dispositions'].values(): methods.text(value, 'Outcome disposition')
+    methods.strings(request.get('contributors'), 'Request contributors', limit=16)
+    methods.strings(request.get('depends_on'), 'Request dependencies', limit=16)
+
+
+def add_review(state, ref, authors, origin, now):
+    tid = 'method-review:' + methods.method_key(ref).removeprefix('method:')[:24]
+    old = next((t for t in state['tasks'] if t['id'] == tid), None)
+    if old:
+        return old['id']
+    state['tasks'].append(new_task(tid, 'review', target_methods=[deepcopy(ref)],
+        target_commit=ref['commit'], target_authors=sorted(set(authors)),
+        priority=20, nonexperimental=True, resource_keys=['review:' + tid],
+        origin='cultivation-exact-method-review', request_ref=deepcopy(origin), created_at=now,
+        task='Independently assess this exact method revision against original evidence. No experimental reproduction; unknown boundaries need a Graph Validation request.',
+        success='Exact method assessment with scope, contrary evidence and faithful narrative; no automatic support for replacements.',
+        stop='Missing original evidence or required experiment -> blocked/needs-revision, never manufacture support.'))
+    return tid
+
+
+def quiet(state, observation, control, *, exclude=None):
+    if any(t['status'] in ACTIVE and t['id'] != exclude for t in state['tasks']): return False
+    if state['_engine'].get('health') == 'needs_attention': return False
+    if any(e.get('kind') in {'ReviewLateEvidence', 'DecompositionNeeded'} and not e.get('resolution_ref')
+           for e in state['_engine'].get('outbox', [])): return False
+    if not observation or observation.get('pending_commands') != []: return False
+    ids = set(control['workers'].values())
+    reconciler = control.get('reconciler', {}).get('automation_id')
+    if reconciler: ids.add(reconciler)
+    runs = observation.get('runs', [])
+    if len(runs) != len(ids) or {r.get('automation_id') for r in runs} != ids: return False
+    return all(r.get('state') == 'terminal' and r.get('run_id') and r.get('receipt_ref') for r in runs)
+
+
+def cadence(eligible, useful, quiet_now, noops):
+    if eligible >= 6: return 1 if useful else 3
+    if eligible >= 2: return 3
+    if eligible == 1: return 6
+    if quiet_now and noops >= 2: return None
+    return 6 if quiet_now else 12
+
+
+def schedule_intent(state, hours, reason, epoch, now):
+    c = state['_engine']['cultivation']
+    require(not c.get('pending_effect'), 'Unacknowledged schedule effect')
+    c['effect_generation'] += 1
+    c['pending_effect'] = {'generation': c['effect_generation'], 'automation_id': c['config']['automation_id'],
+        'epoch': epoch, 'hours': hours, 'enabled': hours is not None, 'reason': reason,
+        'created_at': now, 'status': 'intent', 'trust': 'intent-only-not-scheduler-delivery'}
+
+
+def complete_pass(state, command, principal, facts, current):
+    verified = facts.cultivation or {}; c = state['_engine']['cultivation']
+    data = verified.get('pass'); view = verified.get('snapshot')
+    require(data and view and verified.get('pass_ref') == command['data'].get('artifact'), 'Verified maintenance pass required')
+    require(principal.role == 'maintenance' and current['kind'] == 'maintenance', 'Maintenance owner required')
+    require(data['epoch'] == current['snapshot']['epoch'], 'Pass must bind its admitted snapshot')
+    records = data['dispositions']; covered = {i['id'] for i in current['inventory']}
+    require({r['item_id'] for r in records} <= covered and len({r['item_id'] for r in records}) == len(records), 'Disposition escapes admitted inventory')
+    full = {r['item_id'] for r in records} == covered and data['coverage'] == 'complete'
+    corrections = [a for a in verified.get('amendments', []) if a.get('relation') in {'qualifies','corrects-summary'}]
+    useful = bool(verified.get('assessments')) or bool(corrections)
+    expansions = [a for a in verified.get('amendments', []) if a.get('relation') == 'candidate-transfer']
+    require(not expansions or c.get('low_yield_expansions',0) < 2, 'Repeated low-yield expansion: wait for new research evidence')
+    review_tasks = []; experiment_tasks = []
+    for ref, authors in verified.get('review_requests', []):
+        review_tasks.append(add_review(state, ref, authors, verified['pass_ref'], facts.now))
+    for ref in verified.get('new_methods', []):
+        review_tasks.append(add_review(state, ref, [principal.worker] + verified.get('contributors', []), verified['pass_ref'], facts.now))
+    require(c['epoch_candidates'] + len(verified.get('new_methods', [])) <= c['config']['max_candidates_per_evidence_epoch'], 'Candidate budget exhausted')
+    for request in data.get('experiment_requests', []):
+        validate_request(request)
+        q = question(state, PROJECT)
+        require(q['status'] not in {'paused','stopped','cancelled','fallow','hold'}, 'Graph Validation stop gate')
+        require(q.get('consecutive_no_leverage', 0) < facts.control['budgets']['pause_after_consecutive_no_leverage_units'], 'Graph Validation no-leverage gate')
+        existing = c['requests'].get(request['dedupe_key'])
+        if existing:
+            require(existing['request_digest'] == digest(request), 'Changed experiment under a used dedupe key')
+            continue
+        for dep in request['depends_on']: task(state, dep)
+        tid = 'gv:' + request['id']
+        require(ID.fullmatch(tid) and all(t['id'] != tid for t in state['tasks']), 'Experiment identity collision')
+        ref = {'branch': verified['pass_ref']['branch'], 'commit': verified['pass_ref']['commit'],
+               'path': verified['pass_path'], 'request_id': request['id']}
+        state['tasks'].append(new_task(tid, 'research', priority=35, round=q.get('round',1),
+            task=request['question'], success=request['measurements'], stop=request['stop'],
+            graph_validation_request=deepcopy(request), packet_ref=ref,
+            origin='authorized-graph-validation-request', parent_task_ids=[current['id']],
+            parent_result_commits=[verified['pass_ref']['commit']], lineage_reason=request['lineage_reason'],
+            depends_on=sorted(set(request['depends_on']) | {current['id']}),
+            contributor_exclusions=sorted(set(request['contributors']) | {principal.worker})))
+        c['requests'][request['dedupe_key']] = {'request_digest': digest(request), 'task_id': tid, 'request_ref': ref}
+        experiment_tasks.append(tid); useful = True
+    for record in records:
+        c['dispositions'][record['item_id']] = {**deepcopy(record), 'evidence_epoch': current['snapshot']['evidence_epoch'],
+                                               'artifact': verified['pass_ref'], 'at': facts.now}
+    # A partial, blocked, waiting, stale or unreadable pass never increments no-ops.
+    remaining = [i for i in view['items'] if i['status'] == 'eligible'
+                 and not (c['dispositions'].get(i['id'], {}).get('status') == 'disposed'
+                          and c['dispositions'][i['id']].get('evidence_epoch') == view['evidence_epoch'])]
+    pending = bool(view['unresolved_references'] or any(i['status'] != 'eligible' for i in view['items']))
+    blocked = any(r['status'] != 'disposed' for r in records)
+    quiet_now = quiet(state, verified.get('scheduler'), facts.control, exclude=current['id'])
+    unchanged = view['epoch'] == current['snapshot']['epoch']
+    noop = (full and not covered and not remaining and not pending and not blocked and quiet_now
+            and unchanged and data['outcome'] == 'no-op' and not useful and not review_tasks and not experiment_tasks)
+    if c.get('semantic_epoch') != view['epoch'] or not noop: c['noop_runs'] = []
+    if noop:
+        c['noop_runs'].append({'task_id': current['id'], 'mode': current['mode'], 'epoch': view['epoch'],
+                              'scheduler_run_id':current['scheduler_run_id']})
+        c['noop_runs'] = c['noop_runs'][-2:]
+    modes = {r['mode'] for r in c['noop_runs']}
+    hours = cadence(len(remaining), useful, noop, len(c['noop_runs']) if modes == MODES else 0)
+    # Hysteresis only for a nonempty eligible backlog. Waiting and quiet states
+    # slow immediately; an hourly loop is never retained just to poll science.
+    previous_hours = c.get('passes',[])[-1].get('hours') if c.get('passes') else None
+    candidate_count = c.get('cadence_candidate_count',0) + 1 if c.get('cadence_candidate') == hours else 1
+    c.update(cadence_candidate=hours,cadence_candidate_count=candidate_count)
+    if remaining and previous_hours and hours and hours > previous_hours and candidate_count < 2:
+        hours = previous_hours
+    outcome = ('progress' if useful else 'no-op' if noop else 'waiting-for-research' if experiment_tasks or view['research_obligations']
+               else 'partial-scan' if not full else 'blocked' if blocked or pending else 'inspected')
+    c['epoch_units'] += 1; c['epoch_candidates'] += len(verified.get('new_methods', []))
+    c['empty_failures'] = 0
+    if expansions:
+        c['low_yield_expansions'] = 0 if useful else c.get('low_yield_expansions',0) + 1
+    c['next_mode'] = 'prospect' if current['mode'] == 'audit' else 'audit'
+    c['semantic_epoch'] = view['epoch']; c['inventory'] = deepcopy(view)
+    c['passes'].append({'task_id': current['id'], 'artifact': verified['pass_ref'], 'mode': current['mode'],
+                       'epoch': view['epoch'], 'outcome': outcome, 'useful': useful,
+                       'coverage_complete': full, 'remaining_eligible': len(remaining), 'hours': hours,
+                       'experiment_tasks': experiment_tasks, 'review_tasks': review_tasks})
+    # Effect is delivered separately, with fresh preflight and exact external acknowledgement.
+    schedule_intent(state, hours, 'idle-exhausted' if hours is None else outcome, view['epoch'], facts.now)
+    return c['passes'][-1]
+
+
+def scheduler_fingerprint(observation):
+    # updated_at is deliberately excluded: the scheduler updates it when a run
+    # starts. External changes of configuration are checked on their values.
+    body = {k: observation.get(k) for k in ('automation_id','enabled','schedule','prompt_sha256','timing_mode','timezone')}
+    if observation.get('enabled') is False:
+        # A dormant job has no scheduled starts. Any update to an already paused
+        # job has unknown/manual ownership and must not be silently undone.
+        body['updated_at'] = observation.get('updated_at')
+    return digest(body)
+
+
+def cancel_intent(state, command, principal, facts):
+    require(principal.role in {'maintenance','health'}, 'Narrow scheduler actor required')
+    c = state['_engine']['cultivation']; effect = c.get('pending_effect')
+    view = (facts.cultivation or {}).get('snapshot')
+    require(effect and effect['status'] == 'intent' and effect['generation'] == command['data'].get('generation'),
+            'Only an unprepared intent can be cancelled without external reconciliation')
+    require(view and (view['epoch'] != effect['epoch'] or state['_engine']['mode'] != 'running'
+                     or not quiet(state,(facts.cultivation or {}).get('scheduler'),facts.control)), 'Intent is not stale')
+    c.setdefault('schedule_history', []).append({**effect,'status':'superseded-before-delivery','at':facts.now})
+    c['pending_effect'] = None; c['noop_runs'] = []
+    return {'superseded_generation': effect['generation'], 'external_delivery': False}
+
+
+def schedule_prepare(state, command, principal, facts):
+    require(principal.role in {'maintenance','health'}, 'Narrow scheduler actor required')
+    require(state['_engine']['mode'] == 'running', 'Lab hold overrides maintenance scheduling')
+    c = state['_engine']['cultivation']; v = facts.cultivation or {}; observed = v.get('scheduler')
+    effect = c.get('pending_effect'); view = v.get('snapshot')
+    require(effect and observed and view, 'Scheduler effect and fresh readback required')
+    require(effect['generation'] == command['data'].get('generation'), 'Stale scheduler generation')
+    require(observed['automation_id'] == c['config']['automation_id'], 'Wrong automation')
+    prior = c['scheduler'].get('last_observation')
+    require(prior and scheduler_fingerprint(prior) == scheduler_fingerprint(observed), 'Scheduler configuration changed: front-desk reconciliation required')
+    require(observed['enabled'] is True or (principal.role == 'health' and c['scheduler'].get('state') == 'idle-exhausted'),
+            'Manual, fault or unknown pause cannot be overridden')
+    if effect['hours'] is None:
+        require(effect['epoch'] == view['epoch'] and quiet(state, observed, facts.control), 'Quiet decision is stale')
+        require(len(c['noop_runs']) == 2 and {r['mode'] for r in c['noop_runs']} == MODES, 'Two covered no-ops required')
+    effect.update(status='prepared', prepared_at=facts.now, before=deepcopy(observed), prepared_revision=state['revision'] + 1)
+    return deepcopy(effect)
+
+
+def schedule_ack(state, command, principal, facts):
+    require(principal.role in {'maintenance','health'}, 'Scheduler acknowledgement actor required')
+    c = state['_engine']['cultivation']; v = facts.cultivation or {}; observed = v.get('scheduler')
+    effect = c.get('pending_effect'); view = v.get('snapshot')
+    require(effect and effect['status'] == 'prepared' and effect['generation'] == command['data'].get('generation'), 'Wrong or unprepared schedule effect')
+    require(observed and observed.get('receipt_ref') and observed['automation_id'] == effect['automation_id'], 'Exact scheduler acknowledgement required')
+    require(observed['enabled'] == effect['enabled'] and observed.get('hours') == effect['hours'], 'Scheduler result differs from intent')
+    require(observed['prompt_sha256'] == effect['before']['prompt_sha256']
+            and observed['timezone'] == effect['before']['timezone']
+            and observed['timing_mode'] == effect['before']['timing_mode'], 'Scheduler update changed unrelated configuration')
+    stale = state['_engine']['mode'] != 'running' or (effect['hours'] is None and
+            (view['epoch'] != effect['epoch'] or not quiet(state, observed, facts.control)))
+    ack = {**deepcopy(effect), 'status': 'adapter-acknowledged', 'observation': observed,
+           'acknowledged_at': facts.now, 'stale': stale,
+           'trust': 'immutable cooperative adapter receipt; GitHub does not authenticate the scheduler'}
+    c.setdefault('schedule_history', []).append(ack)
+    c['scheduler'] = {'state': 'idle-exhausted' if effect['hours'] is None else 'enabled',
+                      'last_observation': observed, 'generation': effect['generation'],
+                      'dormant_epoch': effect['epoch'] if effect['hours'] is None else None,
+                      'reconciliation_required': stale}
+    c['pending_effect'] = None
+    return {'acknowledged': True, 'generation': effect['generation'], 'stale': stale,
+            'reconciliation_required': stale}
+
+
+def rearm(state, command, principal, facts):
+    require(principal.role == 'health' and state['_engine']['mode'] == 'running', 'Only HEALTH may re-arm in running mode')
+    c = state['_engine']['cultivation']; v = facts.cultivation or {}; observed = v.get('scheduler'); view = v.get('snapshot')
+    require(c['scheduler'].get('state') == 'idle-exhausted' and observed and observed.get('enabled') is False,
+            'Only acknowledged maintenance-owned idle dormancy may be re-armed')
+    require(view and view['epoch'] != c['scheduler'].get('dormant_epoch'), 'No new accepted semantic evidence')
+    require(scheduler_fingerprint(observed) == scheduler_fingerprint(c['scheduler']['last_observation']),
+            'Manual or unknown scheduler change requires front desk')
+    c['noop_runs'] = []
+    schedule_intent(state, 1, 'new-accepted-semantic-evidence', view['epoch'], facts.now)
+    return deepcopy(c['pending_effect'])
+
+
+def recoverable(state, command, principal, facts):
+    require(principal.role in {'maintenance','health'} and state['_engine']['mode'] == 'running', 'Maintenance recovery actor/mode')
+    t=task(state,command.get('task_id'));owner=t.get('owner') or {}
+    require(t.get('kind') == 'maintenance' and t['status'] == 'running'
+            and owner.get('worker_id') == WORKER, 'Original maintenance owner required')
+    require(command['data'].get('source_generation') == owner.get('generation'), 'Stale maintenance source generation')
+    require((dt(facts.now)-dt(owner['claimed_at'])).total_seconds() >= 180*60
+            and dt(owner['lease_expires_at']) <= dt(facts.now), 'Do not recover a live maintenance admission')
+    return t
+
+
+def fence_empty(state, command, principal, facts):
+    t=recoverable(state,command,principal,facts)
+    observed=(facts.cultivation or {}).get('empty_namespace')
+    require(observed and observed.get('run_id') == t['owner']['run_id']
+            and observed.get('generation') == t['owner']['generation'], 'Host-verified original empty namespace required')
+    owner=deepcopy(t['owner']);t.setdefault('attempt_history',[]).append(owner)
+    t.update(status='cancelled',owner=None,generation=t['generation']+1,
+             cancellation_reason='expired-empty-maintenance-admission',empty_namespace=observed,cancelled_at=facts.now)
+    state['workers'][WORKER]['current_task']=None
+    # Empty interruption is an operational failure, never an inventory no-op.
+    state['_engine']['cultivation']['noop_runs']=[]
+    state['_engine']['cultivation']['epoch_units']+=1
+    c=state['_engine']['cultivation'];c['empty_failures']=c.get('empty_failures',0)+1
+    if c['empty_failures']>=2:c['recovery_blocker']='Two empty interrupted admissions; bounded operational decomposition required.'
+    return {'task_id':t['id'],'status':'cancelled','scheduler_liveness':'not asserted'}
+
+
+def register_scheduler(state, command, principal, facts):
+    require(principal.role == 'front_desk' and principal.authority_ref and facts.user_decision,
+            'Explicit front-desk scheduler reconciliation required')
+    c=state['_engine'].get('cultivation');observed=(facts.cultivation or {}).get('scheduler')
+    require(c and observed and observed['automation_id']==c['config']['automation_id']
+            and facts.user_decision.get('automation_id')==observed['automation_id'], 'Exact installed scheduler identity')
+    if c.get('pending_effect'):
+        c.setdefault('schedule_history',[]).append({**c['pending_effect'], 'status':'superseded-by-user-reconciliation',
+                                                  'decision_ref':facts.user_decision['decision_ref']})
+    c['pending_effect']=None;c['noop_runs']=[];c['effect_generation']+=1
+    c['scheduler']={'state':'enabled' if observed['enabled'] else 'manual-user-pause',
+                    'last_observation':observed,'generation':c['effect_generation'],
+                    'decision_ref':facts.user_decision['decision_ref'],'reconciliation_required':False}
+    return {'registered':True,'automation_id':observed['automation_id'],'mode_unchanged':state['_engine']['mode']}

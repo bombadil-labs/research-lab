@@ -1,24 +1,63 @@
 {
   "schema": "research-pool-schedules-v2",
-  "updated_at": "2026-11-15T02:42:00Z",
+  "updated_at": "2026-11-25T20:12:00Z",
   "receipt_not_live_status": true,
   "timezone": "America/New_York",
   "queue": "research/project-coordination:lab/factory/POOL.json",
   "workers": [
-    {"worker_id":"W1","title":"Research Pool · Worker 1","automation_id":"Automation_594defb8a7dc81919677dc3ca4429a1b","recurrence":"FREQ=HOURLY","first_slot":"2026-11-14T22:05:00-05:00","replaces":"Research Workshop · Curator"},
-    {"worker_id":"W2","title":"Research Pool · Worker 2","automation_id":"Automation_4ff2a1d5a758819192619cf9e9ec9585","recurrence":"FREQ=HOURLY","first_slot":"2026-11-14T22:25:00-05:00","replaces":"Research Workshop · Investigator"},
-    {"worker_id":"W3","title":"Research Pool · Worker 3","automation_id":"Automation_5013205b8ee48191a48e3f4b9f44220c","recurrence":"FREQ=HOURLY","first_slot":"2026-11-14T22:45:00-05:00","replaces":"Research Workshop · Reviewer"}
+    {
+      "worker_id": "W1",
+      "title": "Research Pool · Worker 1",
+      "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
+      "recurrence": "FREQ=HOURLY",
+      "first_slot": "2026-11-14T22:05:00-05:00",
+      "replaces": "Research Workshop · Curator"
+    },
+    {
+      "worker_id": "W2",
+      "title": "Research Pool · Worker 2",
+      "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
+      "recurrence": "FREQ=HOURLY",
+      "first_slot": "2026-11-14T22:25:00-05:00",
+      "replaces": "Research Workshop · Investigator"
+    },
+    {
+      "worker_id": "W3",
+      "title": "Research Pool · Worker 3",
+      "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
+      "recurrence": "FREQ=HOURLY",
+      "first_slot": "2026-11-14T22:45:00-05:00",
+      "replaces": "Research Workshop · Reviewer"
+    }
   ],
   "daily_reconciler": {
-    "worker_id":"HEALTH",
-    "title":"Research Pool · Daily Health",
-    "automation_id":"Automation_6671aff3269081919b1815c32a757238",
-    "recurrence":"FREQ=DAILY;BYHOUR=8;BYMINUTE=0;BYSECOND=0",
-    "timing_mode":"flexible_schedule",
-    "first_slot":"2026-11-15T08:00:00-05:00"
+    "worker_id": "HEALTH",
+    "title": "Research Pool · Daily Health",
+    "automation_id": "Automation_6671aff3269081919b1815c32a757238",
+    "recurrence": "FREQ=DAILY;BYHOUR=8;BYMINUTE=0;BYSECOND=0",
+    "timing_mode": "flexible_schedule",
+    "first_slot": "2026-11-15T08:00:00-05:00"
   },
   "model_effort_fields_changed": false,
-  "scope":"Existing jobs rescheduled/reassigned, not duplicated. Unrelated prediction watch and disabled legacy research jobs unchanged.",
-  "capacity":"Up to 72 hourly task opportunities/day plus one daily scan. No guaranteed parallelism, fresh chat, exactly-once execution or minimum output count.",
-  "pause":"Front desk disables these four registered jobs and sets CONTROL enabled=false. Workers may not resume or reschedule themselves."
+  "scope": "Existing W1–W3 and HEALTH schedules remain unchanged. One separately user-authorized graph cultivation job is registered. Unrelated prediction watch and disabled legacy jobs are unchanged.",
+  "capacity": "Existing maximum of three running tasks and two scientific tasks is unchanged. Maintenance counts toward the three-task cap. Its adaptive cadence adds only the authorized maintenance job; no guarantee of parallelism or scheduler delivery.",
+  "pause": "Global front-desk pause includes the registered cultivation job. Ordinary workers cannot reschedule themselves. Only the installed cultivation/HEALTH prepare-readback-ack rules permit changes to the exact cultivation automation; manual/global pauses remain binding.",
+  "graph_cultivation": {
+    "worker_id": "CURATOR",
+    "title": "Research Lab · Graph Cultivation",
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "initial_recurrence": "FREQ=HOURLY;INTERVAL=3",
+    "allowed_intervals_hours": [
+      1,
+      3,
+      6,
+      12
+    ],
+    "timing_mode": "exact_schedule",
+    "first_slot": "2026-11-25T15:25:00-05:00",
+    "dormancy": "Two covered empty runs, both modes, same semantic epoch and verified lab quiescence; disable only this job.",
+    "health_rearm": "Acknowledged maintenance-owned idle dormancy and new accepted semantic evidence only.",
+    "experiments_allowed": false,
+    "protocol": "main:lab/factory/engine/CULTIVATION.md"
+  }
 }

@@ -25,7 +25,7 @@ def rollout_source(api, source, command_type):
 
 
 def policy_version_for(task, result):
-    if task.get('kind') not in {'research', 'discovery', 'review', 'plan', 'synthesis'}:
+    if task.get('kind') not in {'research', 'discovery', 'review', 'plan', 'synthesis', 'maintenance'}:
         return None
     if task.get('attempts_v4'):
         attempt = next((a for a in task['attempts_v4'] if a['id'] == result.get('attempt_id')), {})
@@ -93,6 +93,7 @@ def verify(api, artifact, task, result, state=None):
                 content, _ = api.read(ref['commit'], ref['path'])
                 require(isinstance(content, str) and content.strip(), 'Missing pinned method evidence')
     adopted = set()
+    derived_contributors = set()
     definitions = {}
     assessment_cache = None
     def review_state(ref, definition):
@@ -101,7 +102,7 @@ def verify(api, artifact, task, result, state=None):
             assessment_cache = []
             for reviewed in (state or {}).get('tasks', []):
                 accepted = reviewed.get('result') or {}
-                if (reviewed.get('status') == 'completed' and reviewed.get('kind') == 'review' and
+                if (reviewed.get('status') == 'completed' and reviewed.get('kind') in {'review','maintenance'} and
                         accepted.get('method_assessments_verified') is True and accepted.get('methods_path')):
                     assessed_bundle, _ = api.json(accepted['commit'], accepted['methods_path'])
                     methods.validate_bundle(assessed_bundle)
@@ -118,6 +119,9 @@ def verify(api, artifact, task, result, state=None):
     for method in bundle.get('methods', []):
         for transport in method.get('transports', []):
             method_routes.combined_requirements(method, transport)
+        if method.get('revision_of'):
+            _, authors = resolve(method['revision_of'])
+            derived_contributors.update(authors)
         if method.get('composition'):
             def resolve_component(ref):
                 definition, authors = resolve(ref)
@@ -166,39 +170,39 @@ def verify(api, artifact, task, result, state=None):
                     checked = method_routes.check_route(route, lambda _: (definition, 'unassessed-extraction'))
                     require(checked['status'] == 'compatible' and digest(checked['final']) == digest(transition['after']),
                             'Reported application contradicts declared transport; retain a breakdown and constraint')
-    if task['kind'] == 'review' and adopted:
-        target = next((t for t in (state or {}).get('tasks', []) if t['id'] == task['target_task']), {})
-        target_authors = set(target.get('authored_by', [])) | set(task.get('target_authors', []))
+    exact_refs = task.get('target_methods')
+    is_audit = task['kind'] == 'maintenance' and task.get('mode') == 'audit'
+    target = next((t for t in (state or {}).get('tasks', []) if t['id'] == task.get('target_task')), None)
+    target_authors = set((target or {}).get('authored_by', [])) | set(task.get('target_authors', []))
+    if exact_refs:
+        for ref in exact_refs:
+            _, authors = source_method(api, ref, state)
+            target_authors.update(authors)
+    if (task['kind'] == 'review' or is_audit) and adopted:
         require(not adopted.intersection(target_authors),
                 'Independent review cannot adopt implementation/derivation from a target contributor')
     assessments = bundle.get('assessments', [])
-    if task['kind'] == 'review' and required_for(task, result):
-        require(state, 'Review target state required')
-        target = next((t for t in state['tasks'] if t['id'] == task['target_task']), None)
-        require(target and target.get('result', {}).get('commit') == task['target_commit'],
+    defined = []; used = []
+    if exact_refs:
+        defined = exact_refs
+    elif task['kind'] == 'review' and (required_for(task, result) or assessments):
+        require(state and target and target.get('result', {}).get('commit') == task['target_commit'],
                 'Exact review target required')
         target_result = target['result']
         if target_result.get('methods_path'):
             target_bundle, _ = api.json(task['target_commit'], target_result['methods_path'])
             methods.validate_bundle(target_bundle)
-            expected = [{'repository': methods.REPO, 'commit': task['target_commit'],
-                         'path': target_result['methods_path'], 'method_id': m['id'],
-                         'method_sha256': digest(m)} for m in target_bundle.get('methods', [])]
-            require(all(any(same_ref(ref, a['method_ref']) for a in assessments) for ref in expected),
-                    'Every new target method needs an explicit review disposition; needs-revision is valid')
+            defined = [{'repository': methods.REPO, 'commit': task['target_commit'],
+                        'path': target_result['methods_path'], 'method_id': m['id'],
+                        'method_sha256': digest(m)} for m in target_bundle.get('methods', [])]
+            used = [u['method_ref'] for u in target_bundle.get('uses', []) if u['selection'] == 'selected']
+    if task['kind'] == 'review' and (required_for(task, result) or exact_refs):
+        require(all(any(same_ref(ref, a['method_ref']) for a in assessments) for ref in defined),
+                'Every new target method needs an explicit review disposition; needs-revision is valid')
     if assessments:
-        require(task['kind'] == 'review' and state, 'Only an admitted review may assess a method')
-        target = next((t for t in state['tasks'] if t['id'] == task['target_task']), None)
-        require(target and target['result']['commit'] == task['target_commit'], 'Exact review target required')
-        target_result = target['result']
-        require(target_result.get('methods_path'), 'Reviewed result contains no method artifact')
-        target_bundle, _ = api.json(task['target_commit'], target_result['methods_path'])
-        methods.validate_bundle(target_bundle)
-        defined = [{ 'repository': methods.REPO, 'commit': task['target_commit'],
-                    'path': target_result['methods_path'], 'method_id': m['id'], 'method_sha256': digest(m)}
-                   for m in target_bundle.get('methods', [])]
-        used = [u['method_ref'] for u in target_bundle.get('uses', []) if u['selection'] == 'selected']
-        # Recovery uses the actual original attempt, not the worker claiming recovery.
+        require((task['kind'] == 'review' or is_audit) and state,
+                'Only an admitted exact review or existing-evidence audit may assess a method')
+        # Recovery uses the actual original attempt, not the operational rescuer.
         reviewer = (task.get('owner') or {}).get('worker_id')
         if result.get('attempt_id'):
             reviewer = next((a['worker_id'] for a in task.get('attempts_v4', [])
@@ -206,19 +210,22 @@ def verify(api, artifact, task, result, state=None):
         require(reviewer, 'Reviewer identity unavailable')
         for assessment in assessments:
             ref = assessment['method_ref']
-            require(any(same_ref(ref, allowed) for allowed in defined + used), 'Assessment escapes the exact reviewed artifact and its used methods')
+            require(any(same_ref(ref, allowed) for allowed in defined + used),
+                    'Assessment escapes the exact reviewed artifact and its used methods')
             definition, authors = source_method(api, ref, state)
-            require(reviewer not in authors, 'Independent method assessment cannot be self review')
+            require(reviewer not in authors and reviewer not in task.get('target_authors', []),
+                    'Independent method assessment cannot be self review')
             if assessment['verdict'] == 'supported-within-scope':
-                require(assessment['scope'] == definition['scope'], 'Support must explicitly cover the exact declared scope; narrow the method in a new version')
+                require(assessment['scope'] == definition['scope'],
+                        'Support must explicitly cover the exact declared scope; narrow the method in a new version')
     verified = {'methods_validated': True, 'method_assessments_verified': bool(assessments),
-                'method_contributors': sorted(adopted)}
+                'method_contributors': sorted(adopted | derived_contributors)}
     if cartography is not None:
         verified['method_cartography_validated'] = True
     return verified
 
 
-def project(api, state):
+def project(api, state, *, write=True):
     index, _ = api.json('main', methods.SEED_INDEX)
     if not index:
         return None
@@ -250,7 +257,7 @@ def project(api, state):
                         'assessments_verified': result.get('method_assessments_verified') is True, 'bundle': bundle})
     catalog = methods.project(records, vocabulary)
     old, sha = api.json('research/project-coordination', methods.CATALOG_PATH)
-    if old != catalog:
+    if write and old != catalog:
         api.put('research/project-coordination', methods.CATALOG_PATH, catalog, sha,
                 'knowledge: project methods, concepts and attributed use evidence')
     return catalog

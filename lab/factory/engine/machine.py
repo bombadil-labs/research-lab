@@ -577,6 +577,9 @@ def apply(old,c,p,f):
              scientific_verdict=f.artifact.get('scientific_verdict'),evidence_class=f.artifact.get('evidence_class'),
              canonical_winner=t.get('winning_attempt_id'))
         response={'recorded':True,'canonical':False,'artifact':evidence}
+    elif typ=='fence_empty_planner':
+        from handoffs import fence_empty_planner
+        response=fence_empty_planner(s,c,p,f)
     elif typ=='recover_handoff':
         from handoffs import recover_handoff
         response=recover_handoff(s,c,p,f)

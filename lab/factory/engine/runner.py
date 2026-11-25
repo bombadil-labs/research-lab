@@ -478,6 +478,16 @@ def host_facts(api,command,state,control,source):
                     (is_legacy and verified.get('attempt_id') is None),
                     'RESULT attempt_id does not match its source')
         f=replace(f,artifact=verified)
+    elif kind=='fence_empty_planner':
+        t=next((x for x in state['tasks'] if x['id']==command.get('task_id')),None)
+        require(t and t.get('kind') in {'plan','synthesis'},'Planner missing')
+        o=t.get('owner') or {}
+        require(ID.fullmatch(t['id']) and ID.fullmatch(o.get('run_id','')),'Invalid planner namespace')
+        pinned=api.head(COORD)
+        path='lab/factory/decisions/'+t['id']+'/'+o['run_id']
+        observed=api.request('GET','contents/'+quote(path,safe='/')+'?ref='+quote(pinned,safe=''))
+        require(observed is None,'Original planner namespace exists; inspect for recovery')
+        f=replace(f,artifact={'empty_planner_namespace':{'task_id':t['id'],'run_id':o['run_id'],'generation':o['generation']},'observed_commit':pinned})
     elif kind in {'checkpoint','adopt_checkpoint'}:
         t=next((x for x in state['tasks'] if x['id']==command.get('task_id')),None)
         require(t and t.get('kind') in {'research','discovery','review'},

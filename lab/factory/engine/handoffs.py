@@ -153,3 +153,53 @@ def recover_handoff(state, command, principal, facts):
                     and d.get('at') == event['recorded_at'] for d in decisions),
                 'Accepted decision effect missing')
     return finish_handoff(state, task, command, principal, facts, recovered=True)
+
+
+def fence_empty_planner(state, command, principal, facts):
+    """Requeue an expired, silent planner without asserting scheduler death."""
+    from machine import require, task as get_task, admitted_question, dt, SHA
+    require(state['_engine'].get('attempt_mode') == 'v4'
+            and state['_engine']['mode'] == 'running'
+            and facts.control.get('enabled') is True
+            and principal.role == 'health', 'Empty planner fencing requires active HEALTH')
+    require((state.get('approval_gate') or {}).get('status') not in
+            {'paused', 'awaiting_approval', 'ideating'}, 'Approval gate blocks fencing')
+    t = get_task(state, command.get('task_id'))
+    o = t.get('owner') or {}
+    d = command.get('data', {})
+    require(t['kind'] in PLANNERS and t['status'] == 'running'
+            and not t.get('result') and not t.get('attempts_v4'), 'Not an empty running planner')
+    require(o.get('run_id') and d.get('source_run_id') == o['run_id']
+            and type(d.get('source_generation')) is int
+            and d['source_generation'] == o.get('generation') == t.get('generation'),
+            'Stale planner identity')
+    require(dt(o['lease_expires_at']) <= dt(facts.now)
+            and (dt(facts.now)-dt(o['heartbeat_at'])).total_seconds() >= 10800,
+            'Planner not expired and silent for three hours')
+    admitted_question(state, t['question_id'], facts)
+    require(not any(e.get('command', {}).get('task_id') == t['id']
+                    and e.get('command', {}).get('generation') == o['generation']
+                    and e.get('type') in {'enqueue','decision','complete','fail'}
+                    for e in state['_engine']['journal']), 'Accepted handoff/result requires recovery')
+    require(not any(t['id'] in x.get('depends_on', []) for x in state['tasks']),
+            'Existing descendant requires assessment')
+    a = facts.artifact or {}
+    require(a.get('empty_planner_namespace') == {
+        'task_id':t['id'], 'run_id':o['run_id'], 'generation':o['generation']}
+        and SHA.fullmatch(a.get('observed_commit','')) is not None,
+        'Trusted pinned namespace absence required')
+    require(t.get('attempt',0) <= facts.control['budgets']['max_execution_retries'],
+            'Planner retry budget exhausted; needs assessment')
+    worker = state['workers'].get(o['worker_id'])
+    require(worker is not None and worker.get('current_task') == t['id'],
+            'Original worker slot mismatch')
+    history = deepcopy(o)
+    history.update(disposition='empty-planner-fenced', fenced_at=facts.now,
+                   fenced_by=principal.worker, observed_commit=a['observed_commit'],
+                   scheduler_liveness='not asserted')
+    t.setdefault('attempt_history', []).append(history)
+    t.update(status='ready', owner=None, generation=t['generation']+1)
+    t.pop('method_policy_version', None)
+    worker['current_task'] = None
+    return {'task_id':t['id'], 'status':'ready', 'source_generation':o['generation'],
+            'generation':t['generation'], 'source_run_id':o['run_id']}

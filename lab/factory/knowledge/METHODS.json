@@ -739,6 +739,163 @@
       "assessments": []
     },
     {
+      "revision_id": "method:08ebffe7ff5272c770e66573ec79a9c0e5b09d8d12377c6d8bb836eff45465b0",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "476c69529041663d901384ba968f04acf590a9aa",
+        "path": "lab/factory/knowledge/methods/seeds/20261125-transports.json",
+        "method_id": "retained-lattice-index",
+        "method_sha256": "c61cb43618d72ce758b35d80d14e3012fe0fe722fc44020f4dcb458f2029a3e3"
+      },
+      "method": {
+        "id": "retained-lattice-index",
+        "title": "Compute saturation index from retained integer data after geometric summarization",
+        "purpose": "Recover a separate arithmetic certificate only when the required integer input survived the earlier route.",
+        "kind": "algorithm",
+        "scope": "The retained exact integer matrix B, at most six by six, in its fixed standard ambient integer lattice. The output index is in the rational-span saturation, including deficient-rank cases; zero rank has index one by convention.",
+        "inputs": "The original integer matrix B retained alongside its column Gram, with the same fixed lattice identification.",
+        "outputs": "Exact rational rank, determinantal divisors, Smith invariant factors and saturation index; the prior geometric certificate remains available.",
+        "procedure": "Read the retained B, not a reconstructed matrix inferred from its Gram. Run the bounded lattice_signature helper from the immutable source. It enumerates exact minors, takes their gcd by rank and returns rank, Smith factors and saturation index. Record the actual input, output and minor count. If B was discarded, report the missing input and stop this route.",
+        "concepts": [
+          "integer-lattice",
+          "saturation",
+          "gram-matrix",
+          "exact-arithmetic",
+          "information-loss"
+        ],
+        "aliases": [
+          "SNF after geometric summary",
+          "carry the arithmetic witness"
+        ],
+        "preconditions": [
+          {
+            "key": "integer_entries",
+            "equals": true,
+            "meaning": "The retained matrix has exact integer entries."
+          },
+          {
+            "key": "integer_matrix_retained",
+            "equals": true,
+            "meaning": "The complete original matrix is still available."
+          },
+          {
+            "key": "ambient_lattice_fixed",
+            "equals": true,
+            "meaning": "The same ambient integer lattice is used."
+          },
+          {
+            "key": "matrix_within_bound",
+            "equals": true,
+            "meaning": "The input is nonempty rectangular and at most six by six."
+          },
+          {
+            "key": "exact_arithmetic",
+            "equals": true,
+            "meaning": "Rational elimination and integer gcd are exact."
+          },
+          {
+            "key": "gram_computed",
+            "equals": true,
+            "meaning": "The geometric summary was already produced and remains a separate certificate."
+          }
+        ],
+        "assumptions": [
+          "The retained input is the actual matrix from the preceding step.",
+          "The route's reported facts must be checked against immutable input/output evidence during scientific review."
+        ],
+        "limitations": [
+          "This helper enumerates minors and is deliberately bounded; it is not a scalable Smith-basis solver.",
+          "A deficient-rank saturation index is not a finite index in the whole ambient lattice.",
+          "Having both certificates does not establish the additional height, map-identification or analytic hypotheses of the RH source."
+        ],
+        "failure_modes": [
+          "A Gram-only predecessor cannot supply the original integer matrix.",
+          "A floating approximation or changed ambient lattice invalidates this arithmetic certificate.",
+          "The route checker does not execute this algorithm or verify the reported arithmetic input."
+        ],
+        "evidence_level": "exact-finite-test",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "361b6f30792e8f66b23ece574c2aaabc67813da5",
+            "path": "lab/factory/engine/method_tools.py"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "361b6f30792e8f66b23ece574c2aaabc67813da5",
+            "path": "lab/factory/knowledge/methods/EVAL_RESULTS.json"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "9d0807ae5acc201d2a2069a97f7494dbd688c0b5",
+            "path": "lab/factory/work/RH26-B3/W2-RH26-B3-20261124T2225Z-v1/REPORT.md"
+          }
+        ],
+        "mappings": [
+          {
+            "from": "gram-matrix",
+            "to": "saturation",
+            "relation": "one-way-reduction",
+            "preserves": [
+              "Separate geometric and arithmetic certificates for the same retained input"
+            ],
+            "loses": [],
+            "meaning": "An additional computation on the retained matrix, not inversion of Gram-only data."
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "smith-normal-form",
+            "name": "Smith normal form",
+            "aliases": [
+              "SNF",
+              "determinantal divisors"
+            ],
+            "relationship": "uses",
+            "note": "Returns factors through gcd of exact minors, not a Smith basis."
+          }
+        ],
+        "transports": [
+          {
+            "schema": "research-transport-contract-v1",
+            "id": "index-from-retained-matrix",
+            "from": "gram-matrix",
+            "to": "saturation",
+            "relation": "one-way-reduction",
+            "requires": {},
+            "preserves": [
+              "ambient_lattice_fixed",
+              "integer_entries",
+              "matrix_within_bound",
+              "exact_arithmetic",
+              "integer_matrix_retained",
+              "gram_computed"
+            ],
+            "produces": {
+              "saturation_index_computed": true,
+              "rank_computed": true
+            },
+            "forgets": [],
+            "meaning": "Compute exact rank and saturation index from B which was explicitly carried, retaining both certificates and B."
+          }
+        ]
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "476c69529041663d901384ba968f04acf590a9aa",
+          "path": "lab/factory/knowledge/methods/seeds/20261125-transports.json"
+        },
+        "task_id": "retrospective:prior-runs",
+        "contributors": [
+          "W2"
+        ],
+        "attribution": "historical extraction; original-result reviews do not assess this method definition"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "revision_id": "method:13d029ed1202b329d81532a2035680b5ad69ea8bed8a17e0fd19bd85504df5c9",
       "definition_ref": {
         "repository": "bombadil-labs/ym-frontier-lab",
@@ -1432,6 +1589,177 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
           "path": "lab/factory/knowledge/methods/seeds/20261125.json"
+        },
+        "task_id": "retrospective:prior-runs",
+        "contributors": [
+          "W2"
+        ],
+        "attribution": "historical extraction; original-result reviews do not assess this method definition"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
+      "revision_id": "method:38dd5510d183f19ece315824e1daf0ed89137ed1fb1af026084d326da2a3a20d",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "476c69529041663d901384ba968f04acf590a9aa",
+        "path": "lab/factory/knowledge/methods/seeds/20261125-transports.json",
+        "method_id": "integer-matrix-gram-transport",
+        "method_sha256": "11464c72247a008def43e0746bec91768972c7e8480a9f2c3b257f81414cd7a8"
+      },
+      "method": {
+        "id": "integer-matrix-gram-transport",
+        "title": "Form a column Gram matrix, with an explicit choice of retained integer data",
+        "purpose": "Expose the difference between a geometric summary alone and the same summary accompanied by the original arithmetic input.",
+        "kind": "diagnostic",
+        "scope": "Nonempty rectangular integer matrices with at most six rows and six columns in a fixed standard ambient integer lattice. The Gram matrix here is B-transpose times B; arithmetic recovery uses an explicitly retained copy of B.",
+        "inputs": "An exact integer matrix B, its fixed ambient lattice, and a decision whether to retain B as a sidecar.",
+        "outputs": "Exact column Gram matrix G=B-transpose B; optionally the unchanged integer matrix B and its ambient-lattice identification.",
+        "procedure": "Check nonempty rectangular integer input and the six-by-six helper bound. Compute every G_ij as the integer sum over rows of B_ri B_rj. Choose gram-only to release the original matrix, or gram-with-matrix to retain it unchanged. Never infer integral generation from G alone. Record the choice, exact input/output artifacts and arithmetic context.",
+        "concepts": [
+          "integer-lattice",
+          "gram-matrix",
+          "information-loss",
+          "exact-arithmetic"
+        ],
+        "aliases": [
+          "Gram with arithmetic sidecar",
+          "algebra to geometry with retained witness"
+        ],
+        "preconditions": [
+          {
+            "key": "integer_entries",
+            "equals": true,
+            "meaning": "Every original matrix entry is an exact integer."
+          },
+          {
+            "key": "integer_matrix_retained",
+            "equals": true,
+            "meaning": "The original matrix is available at the input of this operation."
+          },
+          {
+            "key": "ambient_lattice_fixed",
+            "equals": true,
+            "meaning": "The ambient integer lattice and its basis identification are fixed."
+          },
+          {
+            "key": "matrix_within_bound",
+            "equals": true,
+            "meaning": "Nonempty rectangular matrix of at most six by six."
+          },
+          {
+            "key": "exact_arithmetic",
+            "equals": true,
+            "meaning": "Integer arithmetic, not a floating approximation, is used."
+          }
+        ],
+        "assumptions": [
+          "Reported guards refer to the same exact input artifact.",
+          "The standard Euclidean metric used for the column Gram is fixed."
+        ],
+        "limitations": [
+          "A checked symbolic contract is not an execution receipt or proof.",
+          "The exact-representation label for gram-with-matrix depends on retaining the entire original matrix; it is not an isomorphism between Gram matrices and integer lattices.",
+          "No reduction in storage, runtime, or general proof complexity is claimed."
+        ],
+        "failure_modes": [
+          "Discarding B can leave equal-Gram examples with different saturation indices.",
+          "Changing the ambient lattice invalidates the arithmetic comparison.",
+          "A normalized or row-Gram convention is a different representation and must be named explicitly."
+        ],
+        "evidence_level": "exact-finite-test",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "361b6f30792e8f66b23ece574c2aaabc67813da5",
+            "path": "lab/factory/engine/method_evals.py"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "361b6f30792e8f66b23ece574c2aaabc67813da5",
+            "path": "lab/factory/knowledge/methods/EVAL_RESULTS.json"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "c9a0cf4e3a96cb9a972f5a8455ebeeb6db3f4f7d",
+            "path": "lab/factory/reviews/RH26-B3-R-9d0807ae/W3-RH26-B3R-20261124T2345Z-v1/REVIEW.md"
+          }
+        ],
+        "mappings": [
+          {
+            "from": "integer-lattice",
+            "to": "gram-matrix",
+            "relation": "lossy-summary",
+            "preserves": [
+              "Exact column inner products"
+            ],
+            "loses": [
+              "Original embedding and integral generation when B is discarded"
+            ],
+            "meaning": "The gram-only transport discards B. The separately declared with-matrix variant retains it as additional data; G alone does not gain that information."
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "gram-matrix",
+            "name": "Gram matrix",
+            "aliases": [
+              "B transpose B"
+            ],
+            "relationship": "uses",
+            "note": "Exact column inner products; no automatic lattice reconstruction."
+          }
+        ],
+        "transports": [
+          {
+            "schema": "research-transport-contract-v1",
+            "id": "gram-only",
+            "from": "integer-lattice",
+            "to": "gram-matrix",
+            "relation": "lossy-summary",
+            "requires": {},
+            "preserves": [
+              "ambient_lattice_fixed",
+              "integer_entries",
+              "matrix_within_bound",
+              "exact_arithmetic"
+            ],
+            "produces": {
+              "gram_computed": true
+            },
+            "forgets": [
+              "integer_matrix_retained"
+            ],
+            "meaning": "Compute the column Gram and discard the original matrix. Its integer index is not certified by the summary."
+          },
+          {
+            "schema": "research-transport-contract-v1",
+            "id": "gram-with-matrix",
+            "from": "integer-lattice",
+            "to": "gram-matrix",
+            "relation": "exact-representation",
+            "requires": {},
+            "preserves": [
+              "ambient_lattice_fixed",
+              "integer_entries",
+              "matrix_within_bound",
+              "exact_arithmetic",
+              "integer_matrix_retained"
+            ],
+            "produces": {
+              "gram_computed": true
+            },
+            "forgets": [],
+            "meaning": "Compute the same column Gram while retaining the complete original matrix and fixed lattice identification as a sidecar. Exactness is relative to this augmented output."
+          }
+        ]
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "476c69529041663d901384ba968f04acf590a9aa",
+          "path": "lab/factory/knowledge/methods/seeds/20261125-transports.json"
         },
         "task_id": "retrospective:prior-runs",
         "contributors": [
@@ -3571,6 +3899,14 @@
   ],
   "assessments": [],
   "unresolved_references": [],
+  "cartography": {
+    "schema": "research-cartography-index-v1",
+    "authority": "none",
+    "constraints": [],
+    "encounters": [],
+    "frontier": [],
+    "transitions": []
+  },
   "cost_warning": "Historical unmeasured costs are unknown. No aggregate improvement is inferred.",
-  "content_sha256": "30b70720983fbe6d4261b32b903910125890d4644be761a56bd6c3daacfc45b4"
+  "content_sha256": "96dbfbef452db62edcb2feab3a6966e6348da24de28c768401af7a050c46aa4d"
 }

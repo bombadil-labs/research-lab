@@ -48,12 +48,20 @@ def finish_handoff(state, task, command, principal, facts, *, recovered=False):
                   narrative_verdict=artifact.get('narrative_verdict', 'unclear'),
                   no_continuation=artifact.get('no_continuation', False),
                   review_status='not-applicable')
+    if owner.get('method_policy_version') == 1:
+        require(artifact.get('methods_validated') is True, 'Verified method artifact required')
+    inherited = set()
+    if artifact.get('methods_validated'):
+        result['methods_validated'] = True
+        result['method_assessments_verified'] = artifact.get('method_assessments_verified') is True
+        inherited = set(artifact.get('method_contributors', []))
+        result['contributors'] = sorted(inherited | {owner['worker_id']})
     history = deepcopy(owner)
     history['disposition'] = 'handoff-recovered' if recovered else 'handoff-finalized'
     history['finalized_at'] = facts.now
     task.setdefault('attempt_history', []).append(history)
     task.update(status='completed', owner=None, result=result, completed_at=facts.now)
-    task['authored_by'] = sorted(set(task.get('authored_by', [])) | {owner['worker_id']})
+    task['authored_by'] = sorted(set(task.get('authored_by', [])) | {owner['worker_id']} | inherited)
     worker = state['workers'].get(owner['worker_id'])
     if worker and worker.get('current_task') == task['id']:
         worker['current_task'] = None

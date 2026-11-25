@@ -1,5 +1,13 @@
 # Admission v3/v4 — operational protocol
 
+**Method-memory augmentation (November 25, 2026, explicit user request):** read
+[METHOD_MEMORY.md](METHOD_MEMORY.md) after the original task packet and ordinary
+admission checks. New claims/speculative attempts record a method-policy version
+and include a pinned `METHODS.json` sidecar with retrieval disposition, any uses,
+and useful scoped extractions. Empty extraction is valid. Historical attempts
+retain their completion/recovery contract. Method/concept/algorithm projections
+are gateway-managed and never authorize work or promote a scientific claim.
+
 **Storage repair (November 24, 2026):** read [SEGMENTED_STORAGE.md](SEGMENTED_STORAGE.md) when `POOL._storage.schema == "lab-pool-storage-v1"`. POOL retains all current obligations and compact historical indexes; archived journal/receipts and terminal details are referenced at immutable paths. The gateway hydrates the exact full logical state before admission. Never treat the recent journal/receipt tail as the entire history, or edit POOL/archives directly. Schedules and scientific authorization are unchanged.
 
 ## Planner handoffs: user-authorized repair (November 16, 2026)

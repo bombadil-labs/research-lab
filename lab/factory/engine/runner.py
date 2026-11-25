@@ -170,7 +170,7 @@ class API:
 
 def now(): return datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
 
-def verified_artifact(api,ref,task):
+def verified_artifact(api,ref,task,state=None):
     require(isinstance(ref,dict) and SHA.fullmatch(ref.get('commit','')),'Exact artifact ref required')
     expected={'review':'research/new-project-review'}.get(task['kind'],'research/factory-work' if task['kind'] in {'research','discovery'} else COORD)
     require(ref.get('branch')==expected,'Wrong evidence branch')
@@ -202,6 +202,8 @@ def verified_artifact(api,ref,task):
             for ev in claim['evidence']:
                 text,_=api.read(ev['commit'],ev['path']);require(text is not None,'Missing pinned evidence')
         out['bundle_validated']=True
+    from method_host import verify as verify_methods
+    out.update(verify_methods(api,ref,task,result,state))
     return out
 
 
@@ -315,6 +317,11 @@ def project_outbox(api,state):
     seed,_=api.json('main','lab/factory/knowledge/seed-records.json')
     records=(seed or [])+records
     graph=project(records)
+    from method_host import project as project_methods
+    catalog=project_methods(api,state)
+    if catalog is not None:
+        from methods import extend_graph
+        graph=extend_graph(graph,catalog)
     path='lab/factory/knowledge/GRAPH.json';old,sha=api.json(COORD,path)
     if old!=graph:api.put(COORD,path,graph,sha,'knowledge: rebuild attributed finding projection')
     return {'nodes':len(graph['nodes']),'assertions':len(graph['assertions']),'digest':graph['content_sha256']}
@@ -433,6 +440,8 @@ def refresh_views(api,state):
 
 def host_facts(api,command,state,control,source):
     seeds,_=api.json('main','lab/factory/INBOX.json')
+    from method_host import rollout_source
+    source=rollout_source(api,source,command.get('type'))
     f=Facts(now=now(),control=control,intake=tuple((seeds or {}).get('seeds',[])),
             lease_token=secrets.token_hex(20),command_ref=source)
     kind=command.get('type');data=command.get('data',{})
@@ -440,7 +449,7 @@ def host_facts(api,command,state,control,source):
             or (kind=='enqueue' and data.get('finalize') is True)):
         t=next((x for x in state['tasks'] if x['id']==command.get('task_id')),None)
         require(t,'Task missing')
-        verified=verified_artifact(api,data.get('artifact'),t)
+        verified=verified_artifact(api,data.get('artifact'),t,state)
         if kind=='recover_handoff' or (kind in {'enqueue','decision'} and data.get('finalize') is True):
             verified=verified_planner_artifact(api,data.get('artifact'),t,verified)
         # For v4, every new attempt's result resides in that exact run's

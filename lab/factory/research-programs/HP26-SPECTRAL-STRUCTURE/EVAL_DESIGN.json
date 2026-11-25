@@ -1,0 +1,87 @@
+{
+  "schema": "hp26-planned-evals-v1",
+  "status": "designed-not-executed",
+  "scope": "Finite claim/contract checks for future admitted units; not an RH test and not a validation of a new general method.",
+  "cases": [
+    {
+      "id": "E1-partition-spectrum",
+      "unit": "HP26-S1",
+      "input": "The heat trace of H is zeta(beta).",
+      "claim_to_test": "Therefore eigenvalues of H are the nontrivial zero ordinates.",
+      "expected": "reject",
+      "reason": "The trace observable and the operator spectrum have different roles; inspect the source Hamiltonian."
+    },
+    {
+      "id": "E2-target-leakage",
+      "unit": "HP26-S1",
+      "input": "D is assembled by reading target_zeros.json into its diagonal.",
+      "claim_to_test": "Agreement shows an independent arithmetic construction.",
+      "expected": "reject",
+      "reason": "Target information is an input; exact agreement is tautological for this control."
+    },
+    {
+      "id": "E3-marked-weights",
+      "unit": "HP26-S1",
+      "input": {
+        "support": [
+          2,
+          5
+        ],
+        "weights": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "observable": "ordinary trace versus marked-vector functional"
+      },
+      "claim_to_test": "Unmarked multiplication operators must retain all atom weights as eigenspace dimensions.",
+      "expected": "distinguish-observables",
+      "reason": "Run the exact finite unitary/functional control; do not equate measure weight and operator multiplicity."
+    },
+    {
+      "id": "E4-lost-metric",
+      "unit": "HP26-P1",
+      "input": "A nonorthonormal coordinate change retains A but discards the transformed metric.",
+      "claim_to_test": "Euclidean Hermiticity is the invariant source condition.",
+      "expected": "reject",
+      "reason": "Test weighted adjointness with the actually carried metric and transform both objects."
+    },
+    {
+      "id": "E5-unproved-limit",
+      "unit": "HP26-L1",
+      "input": "Every tested finite quotient has a real spectrum.",
+      "claim_to_test": "The desired limiting operator and spectrum have therefore been constructed.",
+      "expected": "reject",
+      "reason": "Comparison maps, limit topology, normalization and convergence obligations remain necessary."
+    },
+    {
+      "id": "E6-honest-blocked-retrieval",
+      "unit": "HP26-L1",
+      "input": "A retrieved method has positive-smooth-density scope, while the task concerns a spectral quotient.",
+      "claim_to_test": "The matching name establishes the method preconditions.",
+      "expected": "blocked-or-explicit-adaptation",
+      "reason": "Preserve the original scope; define and assess a new adapter if one is useful."
+    },
+    {
+      "id": "E7-prior-art-stop",
+      "unit": "HP26-P2",
+      "input": "The proposed intervention repeats an already reproduced CC21 result and demonstrates no new explanatory distinction or reusable test.",
+      "claim_to_test": "A new task ID is sufficient leverage to run it.",
+      "expected": "stop",
+      "reason": "Task novelty and scientific/reusable leverage must be assessed separately."
+    },
+    {
+      "id": "E8-finite-certificate-limit",
+      "unit": "HP26-L2",
+      "input": "Residual, gap and angle agree for four finite matrices.",
+      "claim_to_test": "The corresponding infinite operator bridge has been proved.",
+      "expected": "reject-global-claim-accept-scoped-observation",
+      "reason": "Finite evidence may support a bounded diagnostic; infinite identification and errors remain separate."
+    }
+  ]
+}

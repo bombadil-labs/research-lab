@@ -15,7 +15,7 @@ RUN='ideator-original'
 COMMIT='a'*40
 
 def f(at=AT, **kwargs):
-    return Facts(at, CONTROL, lease_token='host-token', **kwargs)
+    return Facts(at, CONTROL, **{'lease_token':'host-token', **kwargs})
 
 def claimed():
     s=exhausted()

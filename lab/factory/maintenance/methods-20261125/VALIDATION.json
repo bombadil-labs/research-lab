@@ -1,0 +1,51 @@
+{
+  "schema": "research-method-implementation-validation-v1",
+  "code_commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+  "coordination_commit": "07ac34ad4b7538e86638d5d9454a78717991e678",
+  "pool_revision": 191,
+  "executed": [
+    {
+      "command": "python3 -m compileall -q lab/factory/engine lab/factory/tests",
+      "result": "passed"
+    },
+    {
+      "command": "python3 -m unittest discover -s lab/factory/tests -q",
+      "tests": 198,
+      "result": "passed"
+    },
+    {
+      "command": "python3 lab/factory/engine/method_evals.py --output lab/factory/knowledge/methods/EVAL_RESULTS.json",
+      "evaluations": 2,
+      "checks": 114,
+      "result": "passed"
+    },
+    {
+      "command": "runner.project_outbox against the fully hydrated pinned production snapshot using a local capture-only API adapter",
+      "result": "passed",
+      "method_count": 27,
+      "graph_nodes": 256,
+      "graph_assertions": 310,
+      "method_digest": "25f94301e86b76c41b5721c6fb7fb914f910ae4effa361503d19ab418b1e28ba",
+      "graph_digest": "3806b9b773ef882196ffb85c12e9bbd6bee9147de567aaf8085604574fe578bc"
+    }
+  ],
+  "scope": "Engineering verification by the implementation author. This is not independent scientific assessment of the extracted methods. Preview outputs are not canonical gateway effects.",
+  "changes_excluded": [
+    "POOL and storage archives",
+    "receipt/journal history",
+    "CONTROL and ADMISSION configuration",
+    "schedules",
+    "models",
+    "budgets",
+    "external/public assets",
+    "upstream research repositories"
+  ],
+  "historical_coverage": {
+    "completed_factory_tasks": 64,
+    "legacy_runs": 44,
+    "auxiliary_records": 3,
+    "attempt_records": 67,
+    "source_files_git_hash_verified": 599,
+    "active_task_explicitly_unresolved": "RH26-C3-R-a9994ab9-S"
+  }
+}

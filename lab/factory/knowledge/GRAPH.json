@@ -21,6 +21,15 @@
       }
     },
     {
+      "id": "artifact:12f3266a7a3ba52f30c5c14a7f05c5eece2133524eb7cd9e6c965e9256c7f782",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "a9994ab944b10f0d03b86f5a069e546912421945",
+        "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:14eab993eacc3d8b0d07634ee7c7cbcb7680fe920815d6be53e63fd1a726ab9f",
       "kind": "ArtifactRevision",
       "ref": {
@@ -1418,6 +1427,37 @@
       ]
     },
     {
+      "id": "claim:627130284a93a1288f4e303ef5ea5054589a1930d842893d18d553fb77ffe3b1",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-C3:source-cost-balance:v1",
+      "statement": "For the conditional four-cost upper-bound ledger x/m+xm/k+m+k/n\u00b2, the optimal schematic maximum exponent is 1/2. The actual epsilon-shifted source parameters obey the displayed SizeKRel exponent margin and keep costs at most x^(1/2+O(\u03b5)); rounded leading parameters fail SizeKRel.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "source": "S1 v2 (I.35), III.8, III.10, III.11",
+        "model": "conditional upper-bound ledger"
+      },
+      "assumptions": [
+        "Fixed small positive epsilon; source parameter sizes and rounding.",
+        "Other source hypotheses are not supplied by minimax."
+      ],
+      "limitations": [
+        "Not a lower bound on actual error; no proof of M or RH.",
+        "Underlying Lean declarations not independently inspected."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "794a121afb1f1fe15dd2c0a5e771f0a9a46ada60",
+          "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ef8e3049d07daa3d8a10093e02f04491c954a3f9",
+          "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/SOURCE_MANIFEST.json"
+        }
+      ]
+    },
+    {
       "id": "claim:6b6fb31bf66e7fd050cdd3262b1d3cf5127abe2fb09ccd9854c66c59f3e294a1",
       "kind": "ClaimRevision",
       "logical_id": "RH26-C1:arithmetic-dictionary:v1",
@@ -2163,6 +2203,53 @@
       ]
     },
     {
+      "id": "claim:d8a746a0d28622ae9bb04b87a14ffdee73735fde65bd283f11c6dab10cd7d605",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-C3:directional-ledger:v1",
+      "statement": "For the frozen rank-two diagonal chain, the normalized endpoint norm excess over uniform divisibility is (x+|U\u2212V|)/m. Aligned and alternating directional schedules have identical per-step determinants, norms and minimal divisibility, yet alternating linear spread yields bounded uncapped cost instead of \u0398(sqrt(x)); alternating quadratic spread exactly matches aligned linear cost.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "model": "fixed Z\u00b2, diagonal p-power maps, scalar endpoint metric",
+        "schedules": [
+          "zero",
+          "constant",
+          "linear",
+          "quadratic"
+        ],
+        "normalization": "step count m"
+      },
+      "assumptions": [
+        "p prime; fixed endpoint metric p^x; nonnegative integer spread; m\u2264x in uncapped comparison."
+      ],
+      "limitations": [
+        "Known elementary algebra; h_i chosen by construction.",
+        "Endpoint metric offset cancels in slope-corrected inequality; not a universal invariant or actual source loss.",
+        "No automorphic or RH conclusion."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "794a121afb1f1fe15dd2c0a5e771f0a9a46ada60",
+          "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ef8e3049d07daa3d8a10093e02f04491c954a3f9",
+          "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/SOURCE_MANIFEST.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ce13155f6edff5bf6482899f4794376a8b5483e6",
+          "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/experiment.js"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c6301799189e4dcda43edafed7f544a0fa1cb88b",
+          "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/checks.json"
+        }
+      ]
+    },
+    {
       "id": "claim:dd3136e5e8a9768f0ae9986e03003936c09947c484f1e652239aa55940de7f83",
       "kind": "ClaimRevision",
       "logical_id": "IG26-A-U1:constant-row-limitation:v1",
@@ -2335,6 +2422,46 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "5d49ff958a5c0fbb6a59bfac73c6af5fed93542a",
           "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostic.py"
+        }
+      ]
+    },
+    {
+      "id": "claim:ec8dd3547a6f1d44a2002198153546b0acf7d23046b292a8680917df6d074fa0",
+      "kind": "ClaimRevision",
+      "logical_id": "RH26-C3:exact-controls:v1",
+      "statement": "The frozen grid of 14848 rational costs and 120 BigInt matrix witnesses passed 75801 assertions; the recorded minimizers distinguish cap-limited schedules, aligned linear/quadratic and alternating controls.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "scales": [
+          64,
+          256,
+          1024,
+          4096,
+          16384
+        ],
+        "max_depth": 512,
+        "small_primes": [
+          2,
+          3,
+          5
+        ]
+      },
+      "assumptions": [
+        "Committed algorithm and fixed test set."
+      ],
+      "limitations": [
+        "Finite test not general proof; independent review pending."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ce13155f6edff5bf6482899f4794376a8b5483e6",
+          "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/experiment.js"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c6301799189e4dcda43edafed7f544a0fa1cb88b",
+          "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/checks.json"
         }
       ]
     },
@@ -3842,6 +3969,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:9970cf4ad070921b9fb01274b9b33b3bdf71b078c6bdc8f6d84120821133bf5c",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:ec8dd3547a6f1d44a2002198153546b0acf7d23046b292a8680917df6d074fa0"
+        ],
+        "artifact": [
+          "artifact:12f3266a7a3ba52f30c5c14a7f05c5eece2133524eb7cd9e6c965e9256c7f782"
+        ],
+        "question": [
+          "question:rh26-analytic-observers"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "a9994ab944b10f0d03b86f5a069e546912421945",
+        "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-25T01:27:45.943695Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:9e777506127730466e9822b1a165ff46fc2148caf287b283a0b012c9c2ec6dc4",
       "predicate": "reported_in",
       "roles": {
@@ -4229,6 +4380,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:c83816eb49e66a2bb0d45c2830dc35f484fa056294bb8b667a3e22e064395a24",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:627130284a93a1288f4e303ef5ea5054589a1930d842893d18d553fb77ffe3b1"
+        ],
+        "artifact": [
+          "artifact:12f3266a7a3ba52f30c5c14a7f05c5eece2133524eb7cd9e6c965e9256c7f782"
+        ],
+        "question": [
+          "question:rh26-analytic-observers"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "a9994ab944b10f0d03b86f5a069e546912421945",
+        "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-25T01:27:45.943695Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:ccfc4f0aead2a302f967bb3b3c6114be20c1133758b909569f593cf4c729b9cc",
       "predicate": "reported_in",
       "roles": {
@@ -4326,6 +4501,30 @@
       },
       "asserted_by": "W2",
       "recorded_at": "2026-11-24T23:28:15.210735Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:f17435c668c9fa98fc89f0c8a8d67cc5c58a7c3b3a56b00e9b4ac02b8b1012f9",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:d8a746a0d28622ae9bb04b87a14ffdee73735fde65bd283f11c6dab10cd7d605"
+        ],
+        "artifact": [
+          "artifact:12f3266a7a3ba52f30c5c14a7f05c5eece2133524eb7cd9e6c965e9256c7f782"
+        ],
+        "question": [
+          "question:rh26-analytic-observers"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "a9994ab944b10f0d03b86f5a069e546912421945",
+        "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-25T01:27:45.943695Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -4476,5 +4675,5 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "content_sha256": "81ba9e19ae330bca81d8d3000577266695a281eb4b473f8b60f7bbe4308e5897"
+  "content_sha256": "6f2da61720989fd55989e0fc7d34d2e22e787633eba0b66c96a1f2c7c6c1658e"
 }

@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 346,
+  "revision": 347,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -68,7 +68,17 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-11-26T16:27:16.018144Z",
+    "enabled": true,
+    "epoch": "af288d0d3b870092359c4ef8f649002135e8f771b6ce648e4e1381d1013d5065",
+    "generation": 16,
+    "hours": 1,
+    "reason": "progress",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "catalog_digest": "08fd5a96fc0832efb661a3ba9d2a5d250254007f985a0ed351e122ebba560979",
     "epoch": "af288d0d3b870092359c4ef8f649002135e8f771b6ce648e4e1381d1013d5065",
@@ -629,7 +639,7 @@
         "priority": 0,
         "review_state": "unassessed-extraction",
         "scope": "Explicit finite integer frames with a fixed ambient lattice and comparable real Gram/frame data.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -671,7 +681,7 @@
         "priority": 0,
         "review_state": "unassessed-extraction",
         "scope": "An integer matrix acting injectively on the rational span of the current lattice; bounded exact minor enumeration is supplied for matrices of size at most 6 by 6.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -1385,7 +1395,7 @@
         "priority": 0,
         "review_state": "unassessed-extraction",
         "scope": "Explicit finite integer frames with a fixed ambient lattice and comparable real Gram/frame data.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -1427,7 +1437,7 @@
         "priority": 0,
         "review_state": "unassessed-extraction",
         "scope": "An integer matrix acting injectively on the rational span of the current lattice; bounded exact minor enumeration is supplied for matrices of size at most 6 by 6.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -1955,26 +1965,6 @@
     {
       "artifact": {
         "branch": "research/project-coordination",
-        "commit": "4dfeee27af3ce95732cf49023edacfb7bf3f8797",
-        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-366919d2-36c8-8333-be30-b7c19581acfb/366919d2-36c8-8333-be30-b7c19581acfb/CULTIVATION.json",
-        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-366919d2-36c8-8333-be30-b7c19581acfb/366919d2-36c8-8333-be30-b7c19581acfb/METHODS.json",
-        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-366919d2-36c8-8333-be30-b7c19581acfb/366919d2-36c8-8333-be30-b7c19581acfb/REPORT.md",
-        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-366919d2-36c8-8333-be30-b7c19581acfb/366919d2-36c8-8333-be30-b7c19581acfb/RESULT.json"
-      },
-      "coverage_complete": true,
-      "epoch": "1af7ee16abe4844cd5371ce1462c8fbb2685e9ee94357f69e9ffc04d406e24f6",
-      "experiment_tasks": [],
-      "hours": 1,
-      "mode": "audit",
-      "outcome": "progress",
-      "remaining_eligible": 48,
-      "review_tasks": [],
-      "task_id": "maint:CURATOR-open-366919d2-36c8-8333-be30-b7c19581acfb",
-      "useful": true
-    },
-    {
-      "artifact": {
-        "branch": "research/project-coordination",
         "commit": "17043d89667ba5c3d1ee00bd982c5e1792762e69",
         "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-0601f8cb-e56c-8333-aad9-a7210ed66f0a/0601f8cb-e56c-8333-aad9-a7210ed66f0a/CULTIVATION.json",
         "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-0601f8cb-e56c-8333-aad9-a7210ed66f0a/0601f8cb-e56c-8333-aad9-a7210ed66f0a/METHODS.json",
@@ -2195,20 +2185,29 @@
       "review_tasks": [],
       "task_id": "maint:CURATOR-open-f642f6fb-4c00-832f-a9e1-68d024cde4e7",
       "useful": false
+    },
+    {
+      "artifact": {
+        "branch": "research/project-coordination",
+        "commit": "ce53711df17b7f6c01a65306461ecab979547792",
+        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-9d2e4965-7f98-832f-8cf3-262b4871a7b1/9d2e4965-7f98-832f-8cf3-262b4871a7b1/CULTIVATION.json",
+        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-9d2e4965-7f98-832f-8cf3-262b4871a7b1/9d2e4965-7f98-832f-8cf3-262b4871a7b1/METHODS.json",
+        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-9d2e4965-7f98-832f-8cf3-262b4871a7b1/9d2e4965-7f98-832f-8cf3-262b4871a7b1/REPORT.md",
+        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-9d2e4965-7f98-832f-8cf3-262b4871a7b1/9d2e4965-7f98-832f-8cf3-262b4871a7b1/RESULT.json"
+      },
+      "coverage_complete": true,
+      "epoch": "af288d0d3b870092359c4ef8f649002135e8f771b6ce648e4e1381d1013d5065",
+      "experiment_tasks": [],
+      "hours": 1,
+      "mode": "audit",
+      "outcome": "progress",
+      "remaining_eligible": 37,
+      "review_tasks": [],
+      "task_id": "maint:CURATOR-open-9d2e4965-7f98-832f-8cf3-262b4871a7b1",
+      "useful": true
     }
   ],
   "request_lineage": {},
   "noops": [],
-  "admissions": [
-    {
-      "task_id": "maint:CURATOR-open-9d2e4965-7f98-832f-8cf3-262b4871a7b1",
-      "worker_id": "CURATOR",
-      "pool": "maintenance",
-      "kind": "maintenance",
-      "admission_status": "held",
-      "accepted_checkpoints": 0,
-      "progress_status": "no-checkpoint-recorded",
-      "runtime_status": "not-established-by-admission"
-    }
-  ]
+  "admissions": []
 }

@@ -1,0 +1,118 @@
+{
+  "schema": "research-method-bundle-v1",
+  "task_id": "HP26-P1",
+  "question_id": "hp26-prime-spectral-model",
+  "retrieval": {
+    "outcome": "no-applicable-method",
+    "queries": [
+      "operator change of representation",
+      "metric quotient normalization",
+      "representation interface"
+    ],
+    "rationale": "Inspected operator-change-of-representation (specific arithmetic smoothing), normalization-ledger (positive normalized laws), representation-interface-gate (positive density); none directly applies to signed spectral quotient; no adopted code or promoted definition. Elementary shift invariant retained as scoped finding.",
+    "catalog_ref": {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "4dda4315833d6864ae492662b7471ce942d0a8b8",
+      "path": "lab/factory/knowledge/METHODS.json"
+    }
+  },
+  "methods": [],
+  "uses": [],
+  "assessments": [],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "recorded",
+    "rationale": "Raw source matrix and shifted quotient preserve different information.",
+    "transitions": [
+      {
+        "id": "P1-raw-to-shifted-metric-reframe",
+        "kind": "reframe",
+        "status": "observed",
+        "before": {
+          "representation": "operator",
+          "facts": {
+            "raw_weil_matrix_retained": true,
+            "absolute_diagonal_agreement": false
+          }
+        },
+        "after": {
+          "representation": "operator",
+          "facts": {
+            "raw_weil_matrix_retained": true,
+            "absolute_diagonal_agreement": false,
+            "scalar_shift_identified": true,
+            "minimum_subtracted_metric_preserved": true
+          }
+        },
+        "shift": {
+          "provenance": "worker-report",
+          "summary": "Source constant discrepancy need not propagate to the minimum-subtracted quotient.",
+          "newly_salient": [
+            "minimum subtraction",
+            "scalar shift",
+            "normalized null direction",
+            "quotient metric"
+          ],
+          "receded": [
+            "absolute raw spectrum as quotient diagnostic"
+          ],
+          "preserved": [
+            "raw discrepancy",
+            "same D and delta",
+            "source provenance"
+          ],
+          "new_affordances": [
+            "compare quotient retaining raw discrepancy separately"
+          ]
+        },
+        "basis": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "fa2307fe01216fa405863ead076fddfe489c8ce1",
+            "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/SOURCE-CHECK.md"
+          }
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "972e0267c8c4340068ce832f8c8c3f03c3c634b1",
+            "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/FROZEN-CANDIDATES.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "972e0267c8c4340068ce832f8c8c3f03c3c634b1",
+            "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/build.py"
+          }
+        ],
+        "revealed_constraints": [
+          "P1-shift-forgets-absolute-minimum"
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "P1-shift-forgets-absolute-minimum",
+        "statement": "A minimum-subtracted form cannot by itself determine absolute raw Weil positivity: scalar shift cancels.",
+        "scope": "Finite real symmetric Weil form, scalar shift, same normalization, resolved simple even bottom.",
+        "status": "observed-counterexample",
+        "revealed_by": [
+          "P1-raw-to-shifted-metric-reframe"
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "fa2307fe01216fa405863ead076fddfe489c8ce1",
+            "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/SOURCE-CHECK.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "972e0267c8c4340068ce832f8c8c3f03c3c634b1",
+            "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/FROZEN-CANDIDATES.json"
+          }
+        ]
+      }
+    ],
+    "frontier": [],
+    "encounters": []
+  }
+}

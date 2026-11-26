@@ -842,6 +842,15 @@
       }
     },
     {
+      "id": "artifact:d2d5ac6e13d280a48f1fb2430eb86a58fc01bc8c4620b2f553fbe8205e56ca4c",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "442a2609edaeb8b6bb965ac712660ce1b9cd3ca0",
+        "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:d2f1a290c3baae4d9083e6f7a941c67f39e64c5503d2619b7b1c17b8c1558c50",
       "kind": "EvidenceReference",
       "ref": {
@@ -2439,6 +2448,47 @@
       ]
     },
     {
+      "id": "claim:393d4421a131ef5be433ec0e6eedfc4fb75bcc8bee583e6b577bceb0a5ba0864",
+      "kind": "ClaimRevision",
+      "logical_id": "HP26-L2-certificate-negative",
+      "statement": "Despite close angular alignment and residual 2.51467e-12, separation from other raw eigenvalues at the Rayleigh value is 1.67409e-22, making residual/separation about 1.50211e10 and the standard angle bound vacuous. Both controls and 32-mode candidate also have vacuous bounds.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "lambda": 3,
+        "N": 16,
+        "decimal_precision": [
+          80,
+          160
+        ],
+        "even_legendre_counts": [
+          32,
+          64
+        ],
+        "quadrature_orders": [
+          96,
+          128
+        ]
+      },
+      "assumptions": [
+        "Hermitian finite raw matrix; normalized vectors; reference eigenvalues used for separation"
+      ],
+      "limitations": [
+        "does not rule out a different certificate; no claim about infinite Weil ground"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a902e9cd8c4b8149a4a7273486b762d281134bc6",
+          "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/NUMERICAL-RECEIPT.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a902e9cd8c4b8149a4a7273486b762d281134bc6",
+          "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/projection.py"
+        }
+      ]
+    },
+    {
       "id": "claim:3b714f73478452aed85553eefc6065113737a98fd6fd24c960ddab7c62a8f70a",
       "kind": "ClaimRevision",
       "logical_id": "RH26-A1:height-floor-witness:v1",
@@ -2672,6 +2722,88 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "e27bf061cb6d7a02be59098cc839d6605a5a7532",
           "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/SOURCE_MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:4852ddd3f9b4569c985f503e1d046268506068f19c9b5da8021c33a674244c1d",
+      "kind": "ClaimRevision",
+      "logical_id": "HP26-L2-cost-negative",
+      "statement": "Measured finite candidate construction and projection cost exceed the reference eigensolve in this setting; the separation diagnostic itself uses that eigensolve. No cheaper certified route or end-to-end speedup is demonstrated.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "lambda": 3,
+        "N": 16,
+        "decimal_precision": [
+          80,
+          160
+        ],
+        "even_legendre_counts": [
+          32,
+          64
+        ],
+        "quadrature_orders": [
+          96,
+          128
+        ]
+      },
+      "assumptions": [
+        "same local execution environment; phase wall seconds"
+      ],
+      "limitations": [
+        "not an asymptotic benchmark; some discovery/adaptation/retrieval and interrupted work unmeasured"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a902e9cd8c4b8149a4a7273486b762d281134bc6",
+          "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/NUMERICAL-RECEIPT.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a902e9cd8c4b8149a4a7273486b762d281134bc6",
+          "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/SOURCE-MANIFEST.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:4a8480bcae3a609d75cd7710ac02f159e4f91fc98c96b262f42aea276f0a3f20",
+      "kind": "ClaimRevision",
+      "logical_id": "HP26-L2-setting-validation",
+      "statement": "The exact lambda=3, N=16 frozen finite setting passes P1 numerical gates at both precisions. The raw bottom gap is approximately 1.7193e-26; metric condition approximately 1.7569e26.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "lambda": 3,
+        "N": 16,
+        "decimal_precision": [
+          80,
+          160
+        ],
+        "even_legendre_counts": [
+          32,
+          64
+        ],
+        "quadrature_orders": [
+          96,
+          128
+        ]
+      },
+      "assumptions": [
+        "source P1 matrix/metric conventions"
+      ],
+      "limitations": [
+        "not an interval enclosure; no additional setting validated"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a902e9cd8c4b8149a4a7273486b762d281134bc6",
+          "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/NUMERICAL-RECEIPT.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a902e9cd8c4b8149a4a7273486b762d281134bc6",
+          "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/baseline.py"
         }
       ]
     },
@@ -3397,6 +3529,53 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "a86869c79e32fcce3644045accf0a6fb8db8c767",
           "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:82bbea229593159074388a46dceca5ff80a9bf43851e44832375b04ef333081e",
+      "kind": "ClaimRevision",
+      "logical_id": "HP26-L2-alignment",
+      "statement": "The source-defined zero-integral prolate arithmetic projection at 64 even modes has overlap amplitude 0.99986214557082 with the raw finite bottom eigenvector (angle 0.016604673835962 radians), versus 0.5858833 and 0.7313330 for projected constant and Gaussian. This is a finite comparison, not novel prolate proximity in general.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "lambda": 3,
+        "N": 16,
+        "decimal_precision": [
+          80,
+          160
+        ],
+        "even_legendre_counts": [
+          32,
+          64
+        ],
+        "quadrature_orders": [
+          96,
+          128
+        ]
+      },
+      "assumptions": [
+        "source h4-(I4/I0)h0 regular prolate combination",
+        "full signed projection and fixed controls"
+      ],
+      "limitations": [
+        "no limit inference; truncation not rigorously enclosed"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a902e9cd8c4b8149a4a7273486b762d281134bc6",
+          "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/NUMERICAL-RECEIPT.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a902e9cd8c4b8149a4a7273486b762d281134bc6",
+          "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/projection.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a902e9cd8c4b8149a4a7273486b762d281134bc6",
+          "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/SOURCE-MANIFEST.md"
         }
       ]
     },
@@ -10709,6 +10888,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:0fc8ebea065007c3876c7343413d0f23035b7803e685dc2761d8ff96c779847d",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:393d4421a131ef5be433ec0e6eedfc4fb75bcc8bee583e6b577bceb0a5ba0864"
+        ],
+        "artifact": [
+          "artifact:d2d5ac6e13d280a48f1fb2430eb86a58fc01bc8c4620b2f553fbe8205e56ca4c"
+        ],
+        "question": [
+          "question:hp26-spectral-transfer"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "442a2609edaeb8b6bb965ac712660ce1b9cd3ca0",
+        "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-26T09:35:35.244614Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:0fdaf483670872453cc3ef1f1e06d765da2e805adce8f611a2a701a375181a7a",
       "predicate": "indexed_by",
       "roles": {
@@ -13228,6 +13431,30 @@
       ]
     },
     {
+      "id": "assertion:54e539f3e52be54a50c93f32d875ae02bae185b4084a7618eb16883a44771b51",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:82bbea229593159074388a46dceca5ff80a9bf43851e44832375b04ef333081e"
+        ],
+        "artifact": [
+          "artifact:d2d5ac6e13d280a48f1fb2430eb86a58fc01bc8c4620b2f553fbe8205e56ca4c"
+        ],
+        "question": [
+          "question:hp26-spectral-transfer"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "442a2609edaeb8b6bb965ac712660ce1b9cd3ca0",
+        "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-26T09:35:35.244614Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:55ad07c7cb4ed8f064ede2f202c3ce19d37ad7f8bbc4378de3e7ea1f3d22425e",
       "predicate": "indexed_by",
       "roles": {
@@ -13248,6 +13475,30 @@
           "method_sha256": "a27ca21534f83562586fefc7e2aa7abe2b01da040f56d5addca83cecd30aed5e"
         }
       ]
+    },
+    {
+      "id": "assertion:56325adc454b427b17acc30b46102460fc99aacae770a85257ba8f07641d6092",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:4852ddd3f9b4569c985f503e1d046268506068f19c9b5da8021c33a674244c1d"
+        ],
+        "artifact": [
+          "artifact:d2d5ac6e13d280a48f1fb2430eb86a58fc01bc8c4620b2f553fbe8205e56ca4c"
+        ],
+        "question": [
+          "question:hp26-spectral-transfer"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "442a2609edaeb8b6bb965ac712660ce1b9cd3ca0",
+        "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-26T09:35:35.244614Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:5653b250f64c6fe0ab4181f5fe6f51c1415adb53b9e274adde5c49ada4d021f8",
@@ -15328,6 +15579,30 @@
           "method_sha256": "fc228e6366a9c20f0f20336f02369c98cfd6256bb612b10284f045dddd9de02d"
         }
       ]
+    },
+    {
+      "id": "assertion:8e7c517370a224ba3ab27618b7e4cc101b403b4b48296e9e3efac20d41f01aed",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:4a8480bcae3a609d75cd7710ac02f159e4f91fc98c96b262f42aea276f0a3f20"
+        ],
+        "artifact": [
+          "artifact:d2d5ac6e13d280a48f1fb2430eb86a58fc01bc8c4620b2f553fbe8205e56ca4c"
+        ],
+        "question": [
+          "question:hp26-spectral-transfer"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "442a2609edaeb8b6bb965ac712660ce1b9cd3ca0",
+        "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-26T09:35:35.244614Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:9163a75d69a9fdbe98c04fa9849298035815f8f38eefeef7d062563af2f53ea6",
@@ -19194,5 +19469,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "10833e56432b8dc5f8e0e81e2fa62945c4111be8ecf2e3c1c93824c7447b3b58",
-  "content_sha256": "443eacb0ec98e77afc2f819938cad72136eb798632ed2c443633db32c775aa64"
+  "content_sha256": "5ec64bc5beaba8fca0ea9cc4ab727448e5f3a4a30c856b867f730b8983ebd9cf"
 }

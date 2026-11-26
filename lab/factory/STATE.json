@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 236,
-  "updated_at": "2026-11-26T03:31:30.184728Z",
+  "revision": 237,
+  "updated_at": "2026-11-26T03:32:28.996509Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Admissions: 2 ordinary, 0 maintenance; 3 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
+  "summary": "Admissions: 2 ordinary, 1 maintenance; 2 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
   "active_assignment": null,
   "questions": [
     {
@@ -339,9 +339,9 @@
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
     "ordinary": 2,
-    "maintenance": 0,
+    "maintenance": 1,
     "with_accepted_checkpoints": 0,
-    "ready_tasks": 3,
+    "ready_tasks": 2,
     "admissions": [
       {
         "task_id": "plan:hp26-spectral-transfer:frontdesk:authorize-hp26-spectral-structure-20261125-v1",
@@ -358,6 +358,16 @@
         "worker_id": "W2",
         "pool": "ordinary",
         "kind": "research",
+        "admission_status": "held",
+        "accepted_checkpoints": 0,
+        "progress_status": "no-checkpoint-recorded",
+        "runtime_status": "not-established-by-admission"
+      },
+      {
+        "task_id": "maint:CURATOR-open-366919d2-36c8-8333-be30-b7c19581acfb",
+        "worker_id": "CURATOR",
+        "pool": "maintenance",
+        "kind": "maintenance",
         "admission_status": "held",
         "accepted_checkpoints": 0,
         "progress_status": "no-checkpoint-recorded",

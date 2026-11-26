@@ -1,94 +1,50 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 230,
+  "revision": 231,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
     "dormant_epoch": null,
-    "generation": 2,
+    "generation": 3,
     "last_observation": {
-      "adapter_readback": {
-        "default_timezone": "America/New_York",
-        "id": "Automation_9f9266668fa8819182d7bc2512642bf6",
-        "is_enabled": true,
-        "next_run_time": "2026-11-25T21:25:00-05:00",
-        "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/New_York:20261125T152500\nRRULE:FREQ=HOURLY;INTERVAL=3\nEND:VEVENT",
-        "timing_mode": "exact_schedule",
-        "updated_at": "2026-11-26T00:35:37.746579+00:00"
-      },
-      "artifact_ref": {
-        "commit": "46892b99c6043a022f39a4b42fa862139a9e97fd",
-        "path": "lab/factory/cultivation/observations/after-pass-ack-20261126T0101Z.json",
-        "repository": "bombadil-labs/research-lab"
-      },
-      "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
-      "enabled": true,
-      "hours": 3,
-      "observed_at": "2026-11-26T01:01:35Z",
-      "own_run_id": "9164c291-2880-8333-984e-b7964d84148d",
-      "pending_commands": [],
-      "prompt_sha256": "73e8d26671f03732796962fba9da154f69101357e8ead6211f327af7bdcc921b",
-      "purpose": "Post-preparation actual readback: generation-2 intent already matches the enabled three-hour schedule exactly. No external scheduler update was necessary or performed. Acknowledge observed configuration, not an invented external change or delivery. This makes no quiescence claim.",
-      "receipt_ref": "automations.peek:Automation_9f9266668fa8819182d7bc2512642bf6:2026-11-26T01:01:35Z:already-matching",
-      "runs": [],
-      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/New_York:20261125T152500\nRRULE:FREQ=HOURLY;INTERVAL=3\nEND:VEVENT",
-      "schema": "lab-cultivation-scheduler-observation-v1",
-      "timezone": "America/New_York",
-      "timing_mode": "exact_schedule",
-      "trust": "cooperative adapter snapshot; external runtime not independently authenticated by GitHub",
-      "updated_at": "2026-11-26T00:35:37.746579+00:00"
-    },
-    "reconciliation_required": false,
-    "state": "enabled"
-  },
-  "pending_effect": {
-    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
-    "before": {
       "adapter_readback": {
         "default_timezone": "America/New_York",
         "environment_selection": "inherited",
         "environments": null,
         "id": "Automation_9f9266668fa8819182d7bc2512642bf6",
         "is_enabled": true,
-        "next_run_time": "2026-11-25T21:25:00-05:00",
-        "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/New_York:20261125T152500\nRRULE:FREQ=HOURLY;INTERVAL=3\nEND:VEVENT",
+        "next_run_time": "2026-11-25T22:25:00-05:00",
+        "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/New_York:20261125T152500\nRRULE:FREQ=HOURLY;INTERVAL=1\nEND:VEVENT",
         "timing_mode": "exact_schedule",
-        "updated_at": "2026-11-26T00:35:37.746579+00:00"
+        "updated_at": "2026-11-26T02:32:32.243532+00:00"
       },
       "artifact_ref": {
-        "commit": "2911cbd95305d71358e175abc501a129251a7c00",
-        "path": "lab/factory/cultivation/observations/prepare-g3-640a5205-44fc-8333-99ad-a2ff3785f51a.json",
+        "commit": "14e549163bb045a37410be33a825634612f25a50",
+        "path": "lab/factory/cultivation/observations/ack-g3-640a5205-44fc-8333-99ad-a2ff3785f51a.json",
         "repository": "bombadil-labs/research-lab"
       },
       "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
       "enabled": true,
-      "hours": 3,
-      "observed_at": "2026-11-26T02:31:05.206Z",
+      "hours": 1,
+      "observed_at": "2026-11-26T02:32:43.880Z",
       "own_run_id": "640a5205-44fc-8333-99ad-a2ff3785f51a",
       "pending_commands": [],
       "prompt_sha256": "73e8d26671f03732796962fba9da154f69101357e8ead6211f327af7bdcc921b",
-      "purpose": "Actual configuration before authorized cadence change; no quiescence claim.",
-      "receipt_ref": "automations.peek:Automation_9f9266668fa8819182d7bc2512642bf6:2026-11-26T02:31:05.206Z",
+      "purpose": "Actual post-update scheduler readback; only recurrence changed, no quiescence claim.",
+      "receipt_ref": "automations.update-success:Automation_9f9266668fa8819182d7bc2512642bf6:2026-11-26T02:32:32.243532Z;automations.peek:2026-11-26T02:32:43.880Z",
       "runs": [],
-      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/New_York:20261125T152500\nRRULE:FREQ=HOURLY;INTERVAL=3\nEND:VEVENT",
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/New_York:20261125T152500\nRRULE:FREQ=HOURLY;INTERVAL=1\nEND:VEVENT",
       "schema": "lab-cultivation-scheduler-observation-v1",
       "timezone": "America/New_York",
       "timing_mode": "exact_schedule",
       "trust": "cooperative adapter snapshot; external runtime not independently authenticated by GitHub",
-      "updated_at": "2026-11-26T00:35:37.746579+00:00"
+      "updated_at": "2026-11-26T02:32:32.243532+00:00"
     },
-    "created_at": "2026-11-26T02:30:09.998316Z",
-    "enabled": true,
-    "epoch": "707479b2629914a807b4e87ecca3f6eed7e8343d9fc5cd4dd808880298b8b3df",
-    "generation": 3,
-    "hours": 1,
-    "prepared_at": "2026-11-26T02:31:44.167240Z",
-    "prepared_revision": 230,
-    "reason": "progress",
-    "status": "prepared",
-    "trust": "intent-only-not-scheduler-delivery"
+    "reconciliation_required": false,
+    "state": "enabled"
   },
+  "pending_effect": null,
   "inventory": {
     "catalog_digest": "0275e7772880b995b5a96685895a965cfe8c2a7240233e45a42987d42519c5a5",
     "epoch": "707479b2629914a807b4e87ecca3f6eed7e8343d9fc5cd4dd808880298b8b3df",

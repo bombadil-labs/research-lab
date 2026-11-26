@@ -4355,6 +4355,139 @@
       "assessments": []
     },
     {
+      "id": "method:16581569ae68d0b1d152873da26a14de25b2025a474adcbb143c154949d89c51",
+      "kind": "MethodRevision",
+      "revision_id": "method:16581569ae68d0b1d152873da26a14de25b2025a474adcbb143c154949d89c51",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "a50b86ad5d2fc389d5374de92b732f696ead22de",
+        "path": "lab/factory/cultivation/runs/maint:CURATOR-open-640a5205-44fc-8333-99ad-a2ff3785f51a/640a5205-44fc-8333-99ad-a2ff3785f51a/METHODS.json",
+        "method_id": "recurrence-window-control",
+        "method_sha256": "4d612d4ab8e66c64b9cd8ce14afd6dd030ccb9fb541da0a4e8786f45544072a6"
+      },
+      "method": {
+        "id": "recurrence-window-control",
+        "title": "Separate eventual recurrence from a uniform observation window",
+        "kind": "diagnostic",
+        "purpose": "Test what a positive recurrence statement actually lets a bounded computation detect.",
+        "scope": "A fixed real-valued finite trigonometric polynomial, represented continuously on its actual compact torus orbit closure, nonzero as a realized function after merging coincident modes and cancellation, with Haar mean zero on that closure.",
+        "procedure": "Verify fixed frequencies, the real-valued observed function after merging/cancellation, its continuous torus representation and the zero mean on the actual orbit closure. Use the source's compact finite-cover argument (or its independent finite-frequency interval-moment argument within the stated hypotheses) to establish a positive threshold and signal-specific bounded return gaps. Retain the small-frequency, varying-frequency, negative DC and cancellation controls from the source. Grid sampling is diagnostic only. A further exponential threshold comparison is separate and requires beta>theta and a uniformly lower-order remainder.",
+        "inputs": "Fixed finite frequencies and coefficients, identified continuous real signal on its actual compact orbit closure, verified nonzero realized function and zero Haar mean there, and the chosen observation window.",
+        "outputs": "A signal-specific positive-excursion recurrence statement or a failed applicability guard; a numerical window length only when separately certified for that signal. Preserve the source countercontrols to signal-uniform bounds.",
+        "concepts": [
+          "torus-flow",
+          "recurrence",
+          "analysis",
+          "counterexample"
+        ],
+        "preconditions": [
+          {
+            "key": "fixed_nonzero_zero_mean_signal",
+            "equals": true,
+            "meaning": "The signal is fixed, nonzero and zero mean for the recurrence statement."
+          },
+          {
+            "key": "real_valued_observed_signal",
+            "equals": true,
+            "meaning": "The realized function is real-valued, so positive excursions are defined."
+          },
+          {
+            "key": "nonzero_after_mode_cancellation",
+            "equals": true,
+            "meaning": "Coincident frequencies are merged and exact cancellation has been accounted for; the actual observed function is not identically zero."
+          },
+          {
+            "key": "zero_haar_mean_actual_orbit_closure",
+            "equals": true,
+            "meaning": "The mean is zero on the actual compact orbit closure, not merely an ambient torus or raw coefficient list."
+          },
+          {
+            "key": "continuous_compact_orbit_representation",
+            "equals": true,
+            "meaning": "The continuous representation on the actual compact torus orbit closure is identified."
+          }
+        ],
+        "assumptions": [
+          "The signal is fixed across all claimed recurrence windows. The continuous representation and Haar measure on its actual compact group closure are identified; rational independence is not required."
+        ],
+        "limitations": [
+          "A finite trigonometric model is not an actual zeta-zero model.",
+          "Recurrence gives no source-independent uniform finite window.",
+          "Positive recurrence alone does not certify detection above a separate exponential threshold; the source comparison additionally requires beta>theta and a uniformly lower-order remainder.",
+          "A numerical gap bound must be justified for the particular signal, not inferred from a grid or treated as optimal."
+        ],
+        "failure_modes": [
+          "Grid evidence is promoted to proof.",
+          "A constant shift violates the zero-mean premise.",
+          "Complex-valued signal treated as ordered.",
+          "Raw nonzero coefficients cancel to an identically zero observed function.",
+          "Mean computed on an ambient torus rather than the actual orbit closure.",
+          "A changing frequency family is substituted for one fixed signal, or a higher-order remainder is treated as negligible."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "cd6ebc141203dd628a9c30f23208e54a35a02ecd",
+            "path": "lab/factory/work/RH26-C2/W2-RH26-C2-20261124T2025Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "d5cb44acac8ff23d004c80c2f3a440313e75f91c",
+            "path": "lab/factory/reviews/RH26-C2-R-cd6ebc14/W3-RH26-C2R-20261124T2145Z-v1/REVIEW.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "9a519c250840efa6f00e69e7f360d7db4c94c5cd",
+            "path": "lab/factory/reviews/method-review:4025e96aa9db35bfbc7564f3/W1-recurrence-review-20261126T0108Z-v1/REPORT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "bohr-almost-periodic",
+            "name": "Bohr almost periodicity",
+            "relationship": "uses",
+            "note": "Compact torus recurrence is established prior art.",
+            "aliases": [
+              "almost periodicity"
+            ]
+          },
+          {
+            "id": "kronecker",
+            "name": "Kronecker approximation theorem",
+            "relationship": "related",
+            "note": "Torus-flow recurrence is nearby prior art; no stronger quantitative approximation rate is claimed.",
+            "aliases": []
+          }
+        ],
+        "mappings": [],
+        "evidence_level": "exact-finite-test",
+        "aliases": [],
+        "revision_of": {
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "method_id": "recurrence-window-control",
+          "method_sha256": "d43f162651b6f607ad56451e9fa302c1d35f21eb984e2c2dbd8d61c72ef6ea90",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "repository": "bombadil-labs/ym-frontier-lab"
+        },
+        "revision_relation": "qualifies"
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a50b86ad5d2fc389d5374de92b732f696ead22de",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-640a5205-44fc-8333-99ad-a2ff3785f51a/640a5205-44fc-8333-99ad-a2ff3785f51a/METHODS.json"
+        },
+        "task_id": "maint:CURATOR-open-640a5205-44fc-8333-99ad-a2ff3785f51a",
+        "contributors": [
+          "CURATOR",
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "id": "method:19dffc0b8accd59712af53a01804cc0d27f6d3520abaadb4f42a363184f947aa",
       "kind": "MethodRevision",
       "revision_id": "method:19dffc0b8accd59712af53a01804cc0d27f6d3520abaadb4f42a363184f947aa",
@@ -9809,6 +9942,30 @@
       ]
     },
     {
+      "id": "assertion:4662f6841b6d2521a82e3dedbf8dc4944543d407ead308aa1ef9404caac96025",
+      "predicate": "algorithm_anchor",
+      "roles": {
+        "method": [
+          "method:16581569ae68d0b1d152873da26a14de25b2025a474adcbb143c154949d89c51"
+        ],
+        "algorithm": [
+          "algorithm:bohr-almost-periodic"
+        ]
+      },
+      "relationship": "uses",
+      "scope": "A fixed real-valued finite trigonometric polynomial, represented continuously on its actual compact torus orbit closure, nonzero as a realized function after merging coincident modes and cancellation, with Haar mean zero on that closure.",
+      "note": "Compact torus recurrence is established prior art.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a50b86ad5d2fc389d5374de92b732f696ead22de",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-640a5205-44fc-8333-99ad-a2ff3785f51a/640a5205-44fc-8333-99ad-a2ff3785f51a/METHODS.json",
+          "method_id": "recurrence-window-control",
+          "method_sha256": "4d612d4ab8e66c64b9cd8ce14afd6dd030ccb9fb541da0a4e8786f45544072a6"
+        }
+      ]
+    },
+    {
       "id": "assertion:48a9e3e030b452b16b85b1726e2c922c9d38799c02fc026fa9193d5eb727fc52",
       "predicate": "algorithm_anchor",
       "roles": {
@@ -10775,6 +10932,28 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:659335ea2fa798b82e7c1b0cdf6abeb3a9e95fe01346f53cccf8b3769f578c17",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:16581569ae68d0b1d152873da26a14de25b2025a474adcbb143c154949d89c51"
+        ],
+        "concept": [
+          "concept:analysis"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a50b86ad5d2fc389d5374de92b732f696ead22de",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-640a5205-44fc-8333-99ad-a2ff3785f51a/640a5205-44fc-8333-99ad-a2ff3785f51a/METHODS.json",
+          "method_id": "recurrence-window-control",
+          "method_sha256": "4d612d4ab8e66c64b9cd8ce14afd6dd030ccb9fb541da0a4e8786f45544072a6"
+        }
+      ]
+    },
+    {
       "id": "assertion:65d0816bd24ead572aa0d2cc75f6eaf49262597302a02fc62605ad3545372d5a",
       "predicate": "indexed_by",
       "roles": {
@@ -10976,6 +11155,28 @@
       "scope": "Retrieval vocabulary hierarchy"
     },
     {
+      "id": "assertion:6e98db03a4a2fb18f7bac76e5c56f42c505e2b56354960ea9b2338efa5e3489b",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:16581569ae68d0b1d152873da26a14de25b2025a474adcbb143c154949d89c51"
+        ],
+        "concept": [
+          "concept:recurrence"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a50b86ad5d2fc389d5374de92b732f696ead22de",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-640a5205-44fc-8333-99ad-a2ff3785f51a/640a5205-44fc-8333-99ad-a2ff3785f51a/METHODS.json",
+          "method_id": "recurrence-window-control",
+          "method_sha256": "4d612d4ab8e66c64b9cd8ce14afd6dd030ccb9fb541da0a4e8786f45544072a6"
+        }
+      ]
+    },
+    {
       "id": "assertion:6f221ce0b2507f70252ce342dd3201aff18e2f7127c1ad59999ee69ecd7e8c99",
       "predicate": "indexed_by",
       "roles": {
@@ -11142,6 +11343,30 @@
           "path": "lab/factory/knowledge/methods/seeds/20261125.json",
           "method_id": "gram-versus-index",
           "method_sha256": "6c94fec651ea20991573d0b0c71895af55b39435630a3cd468c2e2276d8406d4"
+        }
+      ]
+    },
+    {
+      "id": "assertion:74134c7d3a5dfe9099d6452128d727bf0d627092c3ad07dac6a582c0091175bd",
+      "predicate": "algorithm_anchor",
+      "roles": {
+        "method": [
+          "method:16581569ae68d0b1d152873da26a14de25b2025a474adcbb143c154949d89c51"
+        ],
+        "algorithm": [
+          "algorithm:kronecker"
+        ]
+      },
+      "relationship": "related",
+      "scope": "A fixed real-valued finite trigonometric polynomial, represented continuously on its actual compact torus orbit closure, nonzero as a realized function after merging coincident modes and cancellation, with Haar mean zero on that closure.",
+      "note": "Torus-flow recurrence is nearby prior art; no stronger quantitative approximation rate is claimed.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a50b86ad5d2fc389d5374de92b732f696ead22de",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-640a5205-44fc-8333-99ad-a2ff3785f51a/640a5205-44fc-8333-99ad-a2ff3785f51a/METHODS.json",
+          "method_id": "recurrence-window-control",
+          "method_sha256": "4d612d4ab8e66c64b9cd8ce14afd6dd030ccb9fb541da0a4e8786f45544072a6"
         }
       ]
     },
@@ -11688,6 +11913,28 @@
           "path": "lab/factory/knowledge/methods/seeds/20261125.json",
           "method_id": "scoped-negative-memory",
           "method_sha256": "817cac156ed2e57f53e067a3126ca3cd0d404934ee66686d3cb9e712b918ef13"
+        }
+      ]
+    },
+    {
+      "id": "assertion:87ebd07aa4a4116e2cca2d2051917251fe3ac5e96366b00efc8e6810c34464f8",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:16581569ae68d0b1d152873da26a14de25b2025a474adcbb143c154949d89c51"
+        ],
+        "concept": [
+          "concept:torus-flow"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a50b86ad5d2fc389d5374de92b732f696ead22de",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-640a5205-44fc-8333-99ad-a2ff3785f51a/640a5205-44fc-8333-99ad-a2ff3785f51a/METHODS.json",
+          "method_id": "recurrence-window-control",
+          "method_sha256": "4d612d4ab8e66c64b9cd8ce14afd6dd030ccb9fb541da0a4e8786f45544072a6"
         }
       ]
     },
@@ -13766,6 +14013,30 @@
       "scope": "Retrieval vocabulary hierarchy"
     },
     {
+      "id": "assertion:c85b48079f2d6721bebafbfc1db60d510ac232eb5ebaaa93cd1beecfb773f490",
+      "predicate": "method_revision_relation",
+      "roles": {
+        "revision": [
+          "method:16581569ae68d0b1d152873da26a14de25b2025a474adcbb143c154949d89c51"
+        ],
+        "prior": [
+          "method:4025e96aa9db35bfbc7564f31de1171627eee3dff8acc88e7009ed10a76be4b1"
+        ]
+      },
+      "relationship": "qualifies",
+      "scope": "A fixed real-valued finite trigonometric polynomial, represented continuously on its actual compact torus orbit closure, nonzero as a realized function after merging coincident modes and cancellation, with Haar mean zero on that closure.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a50b86ad5d2fc389d5374de92b732f696ead22de",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-640a5205-44fc-8333-99ad-a2ff3785f51a/640a5205-44fc-8333-99ad-a2ff3785f51a/METHODS.json",
+          "method_id": "recurrence-window-control",
+          "method_sha256": "4d612d4ab8e66c64b9cd8ce14afd6dd030ccb9fb541da0a4e8786f45544072a6"
+        }
+      ],
+      "authority": "attributed revision relation; no automatic replacement or support"
+    },
+    {
       "id": "assertion:c912fbaca6e5e89bf620c223c2d488bcee9f5833ce8feb17ed37cd5e31686b1f",
       "predicate": "algorithm_anchor",
       "roles": {
@@ -15169,6 +15440,28 @@
       "scope": "Retrieval vocabulary hierarchy"
     },
     {
+      "id": "assertion:fdc174fd552029e7bc3a0db3c288eb942b3ed616e3d1de2f17434ceab7df98fd",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:16581569ae68d0b1d152873da26a14de25b2025a474adcbb143c154949d89c51"
+        ],
+        "concept": [
+          "concept:counterexample"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a50b86ad5d2fc389d5374de92b732f696ead22de",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-640a5205-44fc-8333-99ad-a2ff3785f51a/640a5205-44fc-8333-99ad-a2ff3785f51a/METHODS.json",
+          "method_id": "recurrence-window-control",
+          "method_sha256": "4d612d4ab8e66c64b9cd8ce14afd6dd030ccb9fb541da0a4e8786f45544072a6"
+        }
+      ]
+    },
+    {
       "id": "assertion:ff959c095ed0a7076bce1ddbe2a36abdce30e221c9fd085f605bc458037ae838",
       "predicate": "broader_concept",
       "roles": {
@@ -15185,6 +15478,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "0275e7772880b995b5a96685895a965cfe8c2a7240233e45a42987d42519c5a5",
-  "content_sha256": "bf901bc78928b85290619fc42a863fd32805a5c08db08672f383162907305ee1"
+  "methods_digest": "478190fb13766bc88c05fcf6b1e378d38dc74f812638070ed5e228f31188622a",
+  "content_sha256": "3298d0b8bf351378c65c91fe112a7b4b10a088cd6e40fe85ccadb4b3290d0b4b"
 }

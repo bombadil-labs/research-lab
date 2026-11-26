@@ -1,0 +1,14 @@
+# Prospect pass — explicit source guards, no duplicate transports
+
+Inspected the two exact admitted inventory items (epoch 6e0091188a5256f0546827875621259d17312f3851febc66d64eb42e84994c80). Existing-evidence-only, no experiments, no new derivations or measured costs, no scientific assessment.
+
+## Arithmetic observer: retain pending review
+The seed operator-change-of-representation and the pinned C1 report/review distinguish full retarded observation and late-only restriction. The independent signed witness delta_1-4delta_2+3delta_3 has zero total and reciprocal mass, and vanishes throughout X>=3 despite a nonzero early observation. The normalized signal uses a different Green operator; centering introduces boundary distributions depending on extension. This is not a counterexample to the one-sided RH criterion. Catalog at b88af19dd740c9ac513186e0dd5629fd1fe014c2 confirms the exact full/late/reverse candidate (17043d89667ba5c3d1ee00bd982c5e1792762e69) remains unassessed, with its existing independent review obligation. Do not create a duplicate or certify our own prior extraction.
+
+## Interface matching: qualify the source-specific use
+The broad seed diagnostic is already supported by a prior existing-evidence assessment. The original 07:00 report at 34173bf9150df0d975347dd7edc88fd14760fa1b §§3–5 and 8 supplies a particularly concrete instance: a selected nonterminal fundamental SU(2) stage, positive smooth exact pushed density, one-link threshold in a 4D periodic lattice n>=4 with 14 flagged sites, justified finite one-sided limit of T, and exact-cover bound. Its recorded matching G_+=exp(T_+-T_t)>0 and J>=log(1/w)-13log(1+w) are necessary, not existence results. The nonempty-support charge sharpens the ceiling only with the additional source exponent/support assumptions. The separate candidate lower certificate (C) is not the necessary inequality (B+); failure of that lower certificate alone cannot establish inconsistency. The original report flags placement and signed-channel checks for formalization. Its all-continuous forced-payload no-go depends on nonempty inventories, eligibility, and absolute family summability. The earlier reference-Hessian report independently distinguishes strict all-good local derivative estimates from the full masked representation and warns against using KBound as a derivative bound.
+
+The narrow revision encodes these existing guards; no new edge between merely analogous arithmetic and physical representations is claimed. No independent assessment of this proposed definition is made. The original broad definition, evidence and assessments remain. No request for new science is warranted for this extraction.
+
+## Disposition
+One qualified definition for independent review; one existing pending review, not duplicated. No new experiment request. No global exhaustion/no-op claim.

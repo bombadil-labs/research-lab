@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 261,
+  "revision": 262,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -43,7 +43,17 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-11-26T05:25:33.083958Z",
+    "enabled": true,
+    "epoch": "d32df0b56ab0ac99dbab1751f549567639c62aadf633970b8edc94976f955880",
+    "generation": 6,
+    "hours": 1,
+    "reason": "progress",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "catalog_digest": "4e7dcf1c9f80d49a594a40210592167a53202a451d7566b986db512656584f51",
     "epoch": "d32df0b56ab0ac99dbab1751f549567639c62aadf633970b8edc94976f955880",
@@ -418,7 +428,7 @@
         "priority": 1,
         "review_state": "unassessed-extraction",
         "scope": "The retained exact integer matrix B, at most six by six, in its fixed standard ambient integer lattice. The output index is in the rational-span saturation, including deficient-rank cases; zero rank has index one by convention.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -455,7 +465,7 @@
         "priority": 1,
         "review_state": "unassessed-extraction",
         "scope": "The retained exact integer matrix B, at most six by six, in its fixed standard ambient integer lattice. The output index is in the rational-span saturation, including deficient-rank cases; zero rank has index one by convention.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -487,7 +497,7 @@
         "priority": 0,
         "review_state": "unassessed-extraction",
         "scope": "A specified base function, one lift and an explicitly bounded perturbation class.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -1391,7 +1401,7 @@
         "priority": 0,
         "review_state": "unassessed-extraction",
         "scope": "A specified base function, one lift and an explicitly bounded perturbation class.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -2365,20 +2375,29 @@
       ],
       "task_id": "maint:CURATOR-open-0601f8cb-e56c-8333-aad9-a7210ed66f0a",
       "useful": false
+    },
+    {
+      "artifact": {
+        "branch": "research/project-coordination",
+        "commit": "edd0c2809ce8206db929840a8a975ef5d72743ab",
+        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-e763a70b-5e44-8333-bbbf-c5469f9a4468/e763a70b-5e44-8333-bbbf-c5469f9a4468/CULTIVATION.json",
+        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-e763a70b-5e44-8333-bbbf-c5469f9a4468/e763a70b-5e44-8333-bbbf-c5469f9a4468/METHODS.json",
+        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-e763a70b-5e44-8333-bbbf-c5469f9a4468/e763a70b-5e44-8333-bbbf-c5469f9a4468/REPORT.md",
+        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-e763a70b-5e44-8333-bbbf-c5469f9a4468/e763a70b-5e44-8333-bbbf-c5469f9a4468/RESULT.json"
+      },
+      "coverage_complete": true,
+      "epoch": "d32df0b56ab0ac99dbab1751f549567639c62aadf633970b8edc94976f955880",
+      "experiment_tasks": [],
+      "hours": 1,
+      "mode": "audit",
+      "outcome": "progress",
+      "remaining_eligible": 47,
+      "review_tasks": [],
+      "task_id": "maint:CURATOR-open-e763a70b-5e44-8333-bbbf-c5469f9a4468",
+      "useful": true
     }
   ],
   "request_lineage": {},
   "noops": [],
-  "admissions": [
-    {
-      "task_id": "maint:CURATOR-open-e763a70b-5e44-8333-bbbf-c5469f9a4468",
-      "worker_id": "CURATOR",
-      "pool": "maintenance",
-      "kind": "maintenance",
-      "admission_status": "held",
-      "accepted_checkpoints": 0,
-      "progress_status": "no-checkpoint-recorded",
-      "runtime_status": "not-established-by-admission"
-    }
-  ]
+  "admissions": []
 }

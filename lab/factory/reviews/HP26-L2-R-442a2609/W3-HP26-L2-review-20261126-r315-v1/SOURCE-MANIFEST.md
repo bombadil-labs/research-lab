@@ -1,0 +1,5 @@
+# Source manifest
+- Exact reviewed target 442a2609edaeb8b6bb965ac712660ce1b9cd3ca0: lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/{REPORT.md,RESULT.json,NUMERICAL-RECEIPT.json,METHODS.json,BUNDLE.json,baseline.py,projection.py,boundary_fix.py,SOURCE-AUDIT.md,SOURCE-MANIFEST.md}.
+- Frozen L2 packet 2d31d4bd815deffefec264090ce576207e39a98b; original HP26 adf2032f112901b586d10582f19ea3e7e53dcf3a and companions; front-desk receipt rev203.
+- CCM25 v1 https://arxiv.org/pdf/2511.22755v1, pp28–33 including rendered pages; CC21 https://alainconnes.org/wp-content/uploads/Spectral-triples-and-zeta-cycles_2021.pdf, published p119; source declaration review only, no local PDF byte hash.
+- W3 independent code and observed output 240ce1d3b3a4aa44f342764c0432c2f00895d5e2:lab/factory/reviews/HP26-L2-R-442a2609/W3-HP26-L2-review-20261126-r315-v1/{check.py,REPRODUCTION.json}; executed 80 digit check, 160 digit timeout explicitly recorded. Prior reviews P1 930e9816521dfe6ec3719035aaa24e2f81ecf9fa, P2 f92f8c2fde88cb9013a708831aab581fedde2079, L1 d14cf580a73864ca08933d707e323d8bd7261a1c. W1/W2 are original target contributors, W3 independent review.

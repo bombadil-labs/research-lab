@@ -20,15 +20,14 @@ def review(tid):
 def setup():
     st=migrate(initial()); st['tasks'] += [review(R),review(S)]
     f=facts(T0,token='visitor-token')
-    for tid in (R,S):
-        pass
     g={'task_id':R,'target_commit':SHA,'target_methods':deepcopy(TARGET),
        'run_id':'visitor-run-1','provider':'openai','runtime_ref':{
-           'automation_id':'new-automation','conversation_id':'new-conversation'}}
+           'adapter':'chatgpt-one-shot','automation_id':'new-automation','conversation_id':'new-conversation'}}
     g2={**deepcopy(g),'task_id':S,'run_id':'visitor-run-2','runtime_ref':{
-           'automation_id':'new-automation-2','conversation_id':'new-conversation-2'}}
+           'adapter':'chatgpt-one-shot','automation_id':'new-automation-2','conversation_id':'new-conversation-2'}}
     f.control['visitor_policy']={'enabled':True,'max_concurrent':1,
         'assignments':{V:g,'VISITOR-pilot-02':g2},
+        'resident_contexts':{w:'conversation-'+w for w in ('W1','W2','W3')},
         'review_exclusions':{tid:{'task_id':tid,'target_commit':SHA,'target_methods':deepcopy(TARGET),
                 'excluded_residents':['W1','W2','W3'],'evidence_ref':'pinned-audit'} for tid in (R,S)}}
     return st,f
@@ -76,6 +75,8 @@ class Visitors(unittest.TestCase):
         with self.assertRaisesRegex(Rejected,'Visitor capacity'):
             apply(out,command(out,cid='visitor-2',tid=S,run='visitor-run-2'),principal('VISITOR-pilot-02'),f)
         st,f=setup(); f.control['visitor_policy']['assignments'][V]['runtime_ref']['automation_id']='automation-W1'
+        with self.assertRaises(Rejected): admit(st,f)
+        st,f=setup(); f.control['visitor_policy']['assignments'][V]['runtime_ref']['conversation_id']='conversation-W3'
         with self.assertRaises(Rejected): admit(st,f)
         st,f=setup(); f.control['visitor_policy']['assignments']['VISITOR-pilot-02']['runtime_ref']['conversation_id']='new-conversation'
         with self.assertRaises(Rejected): admit(st,f)

@@ -1,0 +1,23 @@
+# Graph cultivation: interface matching and normalization
+
+Existing-evidence audit only. Both exact admitted historical definitions are supported within their stated diagnostic scope; CURATOR is not in the recorded contributor sets. Neither is an independently formalized theorem or a claim of physical clustering.
+
+## representation-interface-gate
+
+Supported as an existing-evidence diagnostic, not a new or independently formalized theorem. The 07:00 report establishes continuity of the complete positive noisy-push density, assuming a selected nonterminal stage with exact representation. It justifies finite one-sided action limits by uniform summability and stable masks, then compares the two sides of R.eval=exp(const-T)G, with G=1 at the all-good threshold. The recorded necessary matching equation is G_+=exp(T_+-T_t)>0; the anchored 14-site ceiling gives J=T_t-T_+ >= log(1/w)-13 log(1+w). The same report's dominated-convergence argument excludes all forced payloads being continuous at the threshold under its specific nonempty-inventory, eligibility and summability hypotheses; the source permits discontinuity, so no contradiction of Selected is claimed. The reference-Hessian report explicitly warns against extending good-sector derivative bounds through masks. The method's same-object and justified-limit requirements preserve those distinctions; quantitative feasibility is conditional on available source bounds, not guaranteed at arbitrary interfaces. Passing the gate proves neither existence nor physical decay, and the cited written argument is not a compiled Lean result.
+
+Evidence:
+- [runs/ym_night_2026-11-13_0700/RESEARCH.md](https://github.com/bombadil-labs/research-lab/blob/34173bf9150df0d975347dd7edc88fd14760fa1b/runs/ym_night_2026-11-13_0700/RESEARCH.md)
+- [runs/ym_night_lab_2026_11_13/RESEARCH.md](https://github.com/bombadil-labs/research-lab/blob/34173bf9150df0d975347dd7edc88fd14760fa1b/runs/ym_night_lab_2026_11_13/RESEARCH.md)
+
+## normalization-ledger
+
+Supported as an accounting diagnostic within the declared positive finite-normalizer scope, not as a generic clustering or relative-error estimate. The 03:57 anchored absolute bound and stored abstract positive exact-cover countermodel show how tiny priced bridge weights coexist with large relative log interactions when local cover denominators are smaller; not a full Activities.Valid or Selected counterexample. The selected cavity checkpoint retains the weighted marked identity and records the dormant bridge control: raw per-address multiplier can grow even for independent normalized occupancies with zero bridge weight. Flux repair then preserves the contrary result that opposite nonzero same-shape labels cancel in the full gas but inflate raw absolute marked tails; it identifies the already-existing WardBin.Gas.value/series declarations under A.Valid, with full compatibility support, inventory, eligibility and summability retained. Compression is pointwise before taking absolutes; it is not an invariant of arbitrary re-encodings, and budget/symmetry slack is required for literal padding. The 10:26 checkpoint compares the same interior observable on a fixed Haar reference under distinct exterior holonomies via full positive D_eta and Z_eta, retains the complete density ratio and exact normalization, and rejects zero-free interpolation of signed buckets: positivity at physical endpoints does not ensure interpolation positivity. These sources support the method's guard and limitations, not a uniformly controlled denominator or new numerical validation. All comparisons use the specified common event/reference measure; signed components are not themselves probability laws.
+
+Evidence:
+- [runs/ym_night_2026-11-13_0357/RESEARCH.md](https://github.com/bombadil-labs/research-lab/blob/34173bf9150df0d975347dd7edc88fd14760fa1b/runs/ym_night_2026-11-13_0357/RESEARCH.md)
+- [runs/ym_phase2_cavity_selected_2026-11-13/RESEARCH_CHECKPOINT.md](https://github.com/bombadil-labs/research-lab/blob/34173bf9150df0d975347dd7edc88fd14760fa1b/runs/ym_phase2_cavity_selected_2026-11-13/RESEARCH_CHECKPOINT.md)
+- [runs/ym_phase2_flux_repair_2026-11-13/RESEARCH_CHECKPOINT.md](https://github.com/bombadil-labs/research-lab/blob/34173bf9150df0d975347dd7edc88fd14760fa1b/runs/ym_phase2_flux_repair_2026-11-13/RESEARCH_CHECKPOINT.md)
+- [lab/iterations/2026-11-14T102628Z-B/CHECKPOINT.md](https://github.com/bombadil-labs/research-lab/blob/326f15e29812a3668394d57075fc17d8ea6e4ced/lab/iterations/2026-11-14T102628Z-B/CHECKPOINT.md)
+
+No experiments, new derivations, method applications, measurements, amendments, or experiment requests. The original definitions and all limitations are retained.

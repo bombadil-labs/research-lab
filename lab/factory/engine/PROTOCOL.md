@@ -1,5 +1,14 @@
 # Admission v3/v4 — operational protocol
 
+**External discovery (November 26, 2026, explicit user request):** read
+[DISCOVERY.md](DISCOVERY.md). A separate nonexperimental SCOUT appends literature
+observations to `research/discovery-scout`; the trusted gateway maintains a
+source-backed, proposal-only backlog. These are not scientific `discovery`
+tasks, intake, review debt or experimental authority. They consume no research
+or maintenance slot and never block exhaustion. New ideators may consult a
+pinned snapshot alongside reviewed prior work. Global/manual pauses prevail;
+all existing project approval and review rules remain.
+
 **Standing questions (November 25, 2026, explicit user request):** read
 [STANDING_QUESTIONS.md](STANDING_QUESTIONS.md) before exhaustion ideation. The
 front-desk register `main:lab/factory/STANDING_QUESTIONS.json` holds durable

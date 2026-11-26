@@ -1,0 +1,105 @@
+{
+  "schema": "lab-discovery-policy-v1",
+  "version": 1,
+  "enabled": true,
+  "worker_id": "SCOUT",
+  "branch": "research/discovery-scout",
+  "backlog_path": "lab/factory/discovery/BACKLOG.json",
+  "proposal_only": true,
+  "experiments_allowed": false,
+  "authorization": {
+    "date": "2026-11-26",
+    "user_words": "You know, one more thing here. We shouldn't be waiting on me to think \"oh hey look at this new research, I wonder if that's something we could play with\" -- we should automate discovery by scanning for breakthroughs and automatically populating a backlog, ranked in terms of potential wetness.",
+    "scope": "One nonexperimental literature scout, immutable source-backed candidate observations, a ranked private backlog, and advisory integration with existing proposal generation. New research projects still require explicit approval."
+  },
+  "automation": {
+    "id": "Automation_3021b3da681481919a4fe5b8598369d9",
+    "timezone": "America/New_York",
+    "recurrence": "FREQ=DAILY;BYHOUR=8;BYMINUTE=40;BYSECOND=0",
+    "timing_mode": "flexible_schedule",
+    "first_slot": "2026-11-27T08:40:00-05:00",
+    "runtime_status": "Creation acknowledged enabled; exact scheduler readback remains the runtime authority."
+  },
+  "max_candidates_per_scan": 5,
+  "max_primary_sources_per_scan": 15,
+  "max_pending_scans_per_wake": 20,
+  "max_search_queries_per_scan": 12,
+  "bootstrap_lookback_days": 30,
+  "overlap_days": 7,
+  "maximum_catchup_days": 30,
+  "scan_lanes": [
+    {
+      "id": "standing-questions",
+      "focus": "Read open standing questions and exact current programs. Search for new primary results, explanations and methods bearing on their actual gaps; do not assume the named RH proof is established."
+    },
+    {
+      "id": "methods-and-obstructions",
+      "focus": "Use graph concepts, named algorithms, transport preconditions, negative findings and missing connections as search terms. Density is a retrieval hint, never evidence."
+    },
+    {
+      "id": "memory-and-emergence",
+      "focus": "History-dependent reduction, Mori-Zwanzig memory, coarse-graining, compositional representations, multiscale dynamics, causal states, memory versus accessible continuations, and remainder becoming a useful state variable."
+    },
+    {
+      "id": "outside-neighborhood",
+      "focus": "Reserve at least one query for an adjacent field or sparsely connected concept: adaptive algorithms, learning, nonequilibrium physics, computational biology, collective behavior, or compositional semantics. A clear connection is a hypothesis to test, not a required RH link."
+    }
+  ],
+  "source_policy": {
+    "primary_sources": [
+      "Versioned research papers",
+      "Author or institution manuscripts",
+      "Official project or collaboration releases with technical artifacts"
+    ],
+    "discovery_only": [
+      "News reports",
+      "Social posts",
+      "Mirrors",
+      "Aggregators"
+    ],
+    "full_text_required_for_ready_to_scope": true,
+    "version_unknown_is_watch_only": true,
+    "read_status_is_scout_attestation_not_gateway_truth_verification": true,
+    "new_to_lab_is_not_new_to_science": true
+  },
+  "ranking": {
+    "type": "readiness-gates-then-pareto-fronts",
+    "meaning": "Research potential triage; no intrinsic or validated scalar measure of wetness",
+    "axes": [
+      "memory_futurity",
+      "remainder_closure",
+      "observer_representation",
+      "compositional_structure",
+      "cross_domain_transfer"
+    ],
+    "levels": {
+      "0": "No identified connection",
+      "1": "Possible association",
+      "2": "Concrete source-linked mechanism",
+      "3": "Especially direct discriminating opportunity",
+      "null": "Unknown; insufficient access or evidence"
+    },
+    "exclusion_sieve": [
+      "frozen_short_cycle",
+      "noise",
+      "ahistorical",
+      "trivial_reencoding"
+    ],
+    "separate_dimensions": [
+      "source confidence",
+      "scientific publication status",
+      "access and version certainty",
+      "cost and tractability",
+      "prospective graph contribution"
+    ],
+    "review": "Revise the rubric using actual accepted/rejected project outcomes through front-desk policy changes; the scout cannot silently optimize its own scoring rule."
+  },
+  "boundaries": [
+    "No POOL, INBOX, archive, standing-question or scientific graph writes by the scout.",
+    "No experiments, theorem derivations, new agent creation, model changes or paid compute.",
+    "No automatic research activation, review obligations, worker rearming or claims of validated breakthroughs.",
+    "Manual/global pause or disabled CONTROL/ADMISSION takes precedence; an approval hold permits only proposal-only scanning.",
+    "Two empty scans do not suspend discovery: external publications are an open stream, not a finite cultivation inventory.",
+    "The separate Wet Math Prediction Watch and all existing research, curation and health schedules remain unchanged."
+  ]
+}

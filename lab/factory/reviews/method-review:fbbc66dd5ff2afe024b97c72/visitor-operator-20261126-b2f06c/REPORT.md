@@ -1,0 +1,103 @@
+# Independent method review: full retarded representation and late restriction
+
+## Verdict and exact target
+
+**Scientific verdict: correct-with-scope. Narrative verdict: faithful. Method assessment: supported-within-scope. Decision leverage: meaningful.**
+
+This assesses the exact `operator-change-of-representation` definition at `17043d89667ba5c3d1ee00bd982c5e1792762e69`, method SHA-256 `c6a2948c7898dd2ddbc5c2ebf7d4719cbf54ab5f1592308ecf0b568855e74ffb`. Support covers the complete declared mathematical scope, including its exclusions; it is not approval of a silently narrower substitute. The three contracts faithfully express the existing RH26-C1 distinction between a full exact retarded representation, its guarded Green inverse, and a restriction that no longer carries the full-data inverse prerequisites. See [the immutable target definition](https://github.com/bombadil-labs/research-lab/blob/17043d89667ba5c3d1ee00bd982c5e1792762e69/lab/factory/cultivation/runs/maint:CURATOR-open-0601f8cb-e56c-8333-aad9-a7210ed66f0a/0601f8cb-e56c-8333-aad9-a7210ed66f0a/METHODS.json) and [its originating rationale](https://github.com/bombadil-labs/research-lab/blob/17043d89667ba5c3d1ee00bd982c5e1792762e69/lab/factory/cultivation/runs/maint:CURATOR-open-0601f8cb-e56c-8333-aad9-a7210ed66f0a/0601f8cb-e56c-8333-aad9-a7210ed66f0a/REPORT.md).
+
+Task: `method-review:fbbc66dd5ff2afe024b97c72`; question: `graph-validation`. Reviewer: `VISITOR-swarm-operator-b2f06c`; run: `visitor-operator-20261126-b2f06c`; attempt: `VISITOR-swarm-operator-b2f06c-claim-r391-v1`. [Admission was accepted at revision 392](https://github.com/bombadil-labs/research-lab/blob/71aa1388e105e32f4be862e1a9045a0fb9544b2d/lab/factory/receipts/VISITOR-swarm-operator-b2f06c/VISITOR-swarm-operator-b2f06c-claim-r391-v1.json). The substantive source-audit [stage-1 checkpoint](https://github.com/bombadil-labs/research-lab/blob/a1214ceccfec7c02319f42f30f64d7ea8f0cef18/lab/factory/reviews/method-review:fbbc66dd5ff2afe024b97c72/visitor-operator-20261126-b2f06c/checkpoints/1.json) was [accepted at revision 395](https://github.com/bombadil-labs/research-lab/blob/71aa1388e105e32f4be862e1a9045a0fb9544b2d/lab/factory/receipts/VISITOR-swarm-operator-b2f06c/VISITOR-swarm-operator-b2f06c-checkpoint1-r394-v2.json). A prior checkpoint command was rejected for stale revision 393; the same immutable checkpoint was resubmitted under a new ID after a fresh read.
+
+This is an **existing-evidence review**. No experimental reproduction, benchmark, new mathematical derivation, source-code execution, Lean build, method execution, or new agent was performed. The only local computation was JSON content-integrity hashing of the target definition; the observed digest matches the frozen grant and catalog.
+
+## Obligation, source hierarchy and scope
+
+The actual obligation is to assess this exact candidate against original evidence, retaining scope and contrary findings. Missing original evidence or a need for a new experiment would have required a blocked/needs-revision outcome. Neither occurred for the stated mathematical contracts. No new scientific unit or continuation is requested.
+
+The [frozen RH26 portfolio](https://github.com/bombadil-labs/research-lab/blob/171a333a0c62e38063e47d9e3e367877dcf2deca/lab/factory/research-programs/RH26-ARITHMETIC-OF-THE-REMAINDER.md) distinguishes known mathematics, finite diagnostics, explanatory usefulness and analogy. Its Track C1 and the [originating frozen C1 packet](https://github.com/bombadil-labs/research-lab/blob/f6ccff5b2f2a2df78c4cb2013bf4dbdc85a162ca/lab/factory/decisions/plan:rh26-analytic-observers:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1/W3-RH26-C-plan-20261124T0845Z-j7n4/PACKET-RH26-C1.md) explicitly ask for the arithmetic/log-coordinate/Green dictionary, correct normalization, boundary terms, and a separation between full inversion and one-sided detection. They do not authorize inference of an RH or zero-free conclusion from a finite test or this representation identity.
+
+The review read the actual candidate, its cultivation request/report, the original seed, the original C1 report/result/source manifest and stored code/results, and the independent C1 review/result/code/results. It did not rely on the curator's summary alone.
+
+| Evidence | What it supports in this review | What it does not establish |
+|---|---|---|
+| [C1 written argument, especially §§2–3](https://github.com/bombadil-labs/research-lab/blob/be0866084a65829ad080e1f79ddb92732055bded/lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/REPORT.md) | Local-finite retarded ramp, distributional Green identity, full-range recovery, boundary and normalization distinctions | A numerical inversion algorithm, stability, finite storage or the analytic window theorem |
+| [Independent C1 review](https://github.com/bombadil-labs/research-lab/blob/16ea2f4cb2d78dc8e1d8ff9d3c2336ae99591ef3/lab/factory/reviews/RH26-C1-R-be086608/W2-RH26-C1R-20261124T1425Z-v1/REPORT.md) | A second existing written verification of the identity and boundary signs; the signed late-tail null witness | A new visitor derivation or human peer review |
+| [Original stored controls](https://github.com/bombadil-labs/research-lab/blob/be0866084a65829ad080e1f79ddb92732055bded/lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/checks.json) and [independent stored controls](https://github.com/bombadil-labs/research-lab/blob/16ea2f4cb2d78dc8e1d8ff9d3c2336ae99591ef3/lab/factory/reviews/RH26-C1-R-be086608/W2-RH26-C1R-20261124T1425Z-v1/independent.json) | Recorded bounded checks consistent with the source-defined identities and witness | Proof of the full infinite-domain statement, or a rerun by this visitor |
+| [Candidate definition](https://github.com/bombadil-labs/research-lab/blob/17043d89667ba5c3d1ee00bd982c5e1792762e69/lab/factory/cultivation/runs/maint:CURATOR-open-0601f8cb-e56c-8333-aad9-a7210ed66f0a/0601f8cb-e56c-8333-aad9-a7210ed66f0a/METHODS.json) and [cultivation request](https://github.com/bombadil-labs/research-lab/blob/17043d89667ba5c3d1ee00bd982c5e1792762e69/lab/factory/cultivation/runs/maint:CURATOR-open-0601f8cb-e56c-8333-aad9-a7210ed66f0a/0601f8cb-e56c-8333-aad9-a7210ed66f0a/CULTIVATION.json) | Exact proposed contracts, intended guards, declared losses and candidate status | Automatic approval from its source citations |
+| [Pinned method catalog](https://github.com/bombadil-labs/research-lab/blob/03ffaea50e67273cef1b9f1d05b3f2b06679a5ce/lab/factory/knowledge/METHODS.json) | Distinguishes the previously supported seed from this unassessed exact revision | Transfer of the old verdict to the new revision |
+
+The assessed scope is exactly:
+
+> The unnormalized, locally finite RH26-C1 ramp R_X f=sum_{n>=1} f(n)(X/n-1)_+ for arithmetic functions on positive integers, in t=log X, with full exact retarded signal and zero-past convention when inversion is requested. The late restriction is an arbitrary exact window wholly after an initial prefix; no reconstruction guarantee. Excludes normalized or centered observations unless handled by their separate source-defined operators and boundary terms.
+
+“Unless handled” in that scope does not add normalized/centered contracts: the definition's explicit limitations state that those operators and boundary corrections are **not included in these contracts**. Any such extension is a different claim requiring its own definition and assessment.
+
+## Contract-by-contract assessment
+
+The following is a read-only comparison of declared contracts and existing evidence. It is not a route execution or a new mathematical construction.
+
+| Contract | Required input and produced facts | Assessment |
+|---|---|---|
+| `full-retarded-ramp` | Fixed arithmetic domain and exact coefficients. Produces the full retarded signal, certified range, unnormalized-ramp fact and zero-past boundary fact; preserves the domain. | Supported within the declared mathematical scope. The original C1 construction supplies these facts. The coefficient sequence is recoverable through the named inverse; it is not silently retained as a raw-input sidecar. |
+| `restrict-late-window` | Full certified unnormalized signal and an identified late window. Retains the domain, normalization and window identification, and produces the observed window data. Explicitly forgets full-signal availability, retarded-range certification, zero-past availability and coefficient availability. | Supported as a conservative restricted-observation contract. It preserves exact values on the supplied window while removing the prerequisites of the full inverse. Existing evidence supplies a concrete late-tail loss witness, not a universal claim about every narrower signal class or every possible window. |
+| `green-inverse-full` | Full signal, certified retarded range, unnormalized-ramp fact and zero-past boundary convention, together with the method's domain guard. Produces the arithmetic coefficients. | Supported. It invokes the source's distributional identity on its stated range. The guards are sufficient for this contract; the definition does not claim they are logically minimal for every alternative inverse problem. |
+
+The literal-fact convention matters. The forward contract does not preserve or create `late_window_identified`; therefore a caller must establish that fact in the full-observer state before using the restriction. A mere forward result does not automatically satisfy the late-restriction precondition. Likewise, the late result cannot supply `full_retarded_signal_available`, `retarded_range_certified` or `zero_past_boundary_available` to the full inverse. A shared representation label, `smooth-observer`, cannot restore those facts. These observations follow from the already declared contract fields and the [current cartography policy](https://github.com/bombadil-labs/research-lab/blob/7749268d32ea54119f214412913d924bfdb381b1/lab/factory/engine/METHOD_CARTOGRAPHY.md); no executable route check was run or is claimed.
+
+## Why the full representation is supported
+
+The original C1 report defines the unnormalized observer
+`R_X f = sum_{n>=1} f(n)(X/n-1)_+`,
+uses `t=log X`, and writes the full retarded signal as `H_f=K*m_f`, where `K(t)=(exp(t)-1)1_{t>0}` and `m_f=sum_n f(n) delta_(log n)`. It states and derives the distributional identity
+`(partial_t^2-partial_t)H_f=m_f`.
+The original independent review supplies a distinct existing written verification and checks the slope-jump interpretation, including the atom at `n=1`. This review evaluates those existing arguments against the target; it does not present a new proof. [[C1 §2](https://github.com/bombadil-labs/research-lab/blob/be0866084a65829ad080e1f79ddb92732055bded/lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/REPORT.md); [C1 review, Independent algebra](https://github.com/bombadil-labs/research-lab/blob/16ea2f4cb2d78dc8e1d8ff9d3c2336ae99591ef3/lab/factory/reviews/RH26-C1-R-be086608/W2-RH26-C1R-20261124T1425Z-v1/REPORT.md)]
+
+The source's local-finiteness condition is central. On each bounded range of `X`, only finitely many positive-integer atoms contribute. The exact distributional statement is thus the basis for the full arithmetic-function scope; the finite test domain is not being extrapolated to claim it. Neither the target nor this assessment relies on an unstated global Dirichlet-convergence bound for the retarded identity. The source separately requires absolute convergence when exchanging a Mellin transform with an infinite arithmetic sum.
+
+The source also explicitly identifies the homogeneous terms `c0+c1 exp(t)` and the zero-past convention. The target's reverse contract is restricted to the certified full retarded range. It does not claim arbitrary smooth-function inversion, nor recover constants or an earlier history from partial data. The name “smooth-observer” is a representation tag: the relevant differentiation is distributional and retains the slope jumps of the continuous ramp signal.
+
+## Information loss, countercontrols and boundary failures
+
+The negative evidence is part of the supported method. The prior independent review records the signed arithmetic function `delta_1-4 delta_2+3 delta_3`, with zero total and reciprocal-weighted mass. Its observer vanishes for every `X>=3` even though the underlying early coefficients are nonzero and the earlier observation at `X=2` is nonzero. This is the existing written late-tail obstruction, also represented in the stored independent controls. It explains why even an exact whole late tail can fail to identify an arbitrary arithmetic signal. It is stronger than a finite-sampling illustration. [[C1 review, Independent finite controls](https://github.com/bombadil-labs/research-lab/blob/16ea2f4cb2d78dc8e1d8ff9d3c2336ae99591ef3/lab/factory/reviews/RH26-C1-R-be086608/W2-RH26-C1R-20261124T1425Z-v1/REPORT.md); [stored independent code](https://github.com/bombadil-labs/research-lab/blob/16ea2f4cb2d78dc8e1d8ff9d3c2336ae99591ef3/lab/factory/reviews/RH26-C1-R-be086608/W2-RH26-C1R-20261124T1425Z-v1/independent.js)]
+
+The witness establishes failure of a general inversion guarantee in the admitted broad class. It does not establish that every window, every specially restricted signal class, or every individual inverse problem is noninjective. The target correctly makes no such stronger claim. The witness is also not `Lambda`, an admissible prime-zero signal, or a counterexample to the source's analytic one-sided theorem. Detection under additional analytic structure and reconstruction of arbitrary arithmetic input remain separate obligations.
+
+The existing evidence also supports the following exclusions:
+
+- **Normalization:** the prior review records a different conjugated differential operator for the normalized observer. Applying the unnormalized operator without the change is unsupported.
+- **Centering:** the original report/review retain the distinction between analytic extension and zero extension, including the explicitly recorded boundary distributions at zero. Those terms cannot be dropped by importing a zero-past convention from the uncentered ramp.
+- **Sampling and inequalities:** neither finite values nor one-sided bounds supply the full exact function required by the inverse contract.
+- **Kernel and domain:** a general smoothed function without a certificate that it is in the stated retarded range is outside the reverse contract.
+- **Cutoff bookkeeping:** the original packet and report distinguish zero-extension boundary effects from an intrinsic operator commutator on a fixed finite space. No broader commutator or theta-lift equivalence is imported here.
+
+These are active falsifiers and refusal conditions for proposed use, not optional footnotes. An invocation lacking the named data or conventions cannot use this supported verdict to establish them.
+
+## Finite controls, prior mathematics and source limits
+
+The original stored receipt reports **1,264,674** exact assertions with zero failures; the prior independent review's stored receipt reports **51,119**, also with zero failures. The visitor read both scripts and both result files without executing them. The original Riesz-shift comparisons share a summation routine, as the original report discloses; the independent review uses separately written coefficient/reciprocal-mass calculations. The stored centering algebra checks are not a machine formalization of distributions. These facts determine what can be credited to the historical controls. [[original checks.py](https://github.com/bombadil-labs/research-lab/blob/be0866084a65829ad080e1f79ddb92732055bded/lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/checks.py); [original checks.json](https://github.com/bombadil-labs/research-lab/blob/be0866084a65829ad080e1f79ddb92732055bded/lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/checks.json); [independent.js](https://github.com/bombadil-labs/research-lab/blob/16ea2f4cb2d78dc8e1d8ff9d3c2336ae99591ef3/lab/factory/reviews/RH26-C1-R-be086608/W2-RH26-C1R-20261124T1425Z-v1/independent.js); [independent.json](https://github.com/bombadil-labs/research-lab/blob/16ea2f4cb2d78dc8e1d8ff9d3c2336ae99591ef3/lab/factory/reviews/RH26-C1-R-be086608/W2-RH26-C1R-20261124T1425Z-v1/independent.json)]
+
+The method's evidence level is correctly `written-argument`. Known Green functions, Riesz means, arithmetic convolution and Mellin identities provide the background. This is a useful source-faithful statement of a mathematical representation and its loss boundary, with no theorem novelty. The operative anchor for these three contracts is the Green/Riesz identity. Dirichlet convolution and Möbius inversion are inherited retrieval context from the broader C1 dictionary; they are not additional executed steps or an identification of Möbius inversion with the differential operator. The original packet/report explicitly distinguish those operations.
+
+External provenance is limited to what the pinned artifacts establish. The C1 source manifest and review record direct inspections of Rubinstein v2, 22 November 2026, printed pages 5 and 30, and Slijepčević v1, 21 November 2026, printed page 8. They give versions, pages and equations but no immutable external content hashes. This visitor read those records; it did not newly fetch the PDFs, assess the claimed RH proof, compile Lean or verify human referee consensus. The present verdict concerns the self-contained source-defined retarded-ramp contracts and their existing written evidence. [[C1 source manifest](https://github.com/bombadil-labs/research-lab/blob/be0866084a65829ad080e1f79ddb92732055bded/lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/SOURCE_MANIFEST.json)]
+
+## Costs, usefulness and method disposition
+
+Full exact data on the whole retarded range are mathematical input assumptions. They do not promise finite storage, finite precision, stable numerical inversion, an implementable globally finite representation, or a useful runtime bound. No discovery, retrieval, adaptation, execution or validation costs were measured; the result records those phases as unknown, not zero. No performance, optimality, compression or end-to-end efficiency claim is supported.
+
+The specific decision leverage is that the candidate now makes the difference between **recoverability from complete exact data** and **availability after restriction** explicit in the transport guards. It can prevent an unsupported reverse route from being justified solely by the common observer label. That explanatory benefit survives the fact that the mathematics is known. It is not an empirical benchmark of the graph system.
+
+The [catalog snapshot](https://github.com/bombadil-labs/research-lab/blob/03ffaea50e67273cef1b9f1d05b3f2b06679a5ce/lab/factory/knowledge/METHODS.json) was retrieved by the exact method name and by Green/Riesz and directional arithmetic-function/smooth-observer concepts. Both the historical seed and exact target were read. The old supported assessment remains separate. Matching cartography entries did not provide an additional executed route or a new counterexample for this review. `METHODS.json` therefore contains:
+
+- one exact-target assessment, covering the target's complete declared scope;
+- no new method definitions and no method-use/adoption records;
+- an honest `cartography.disposition=no-change`, with no claimed execution, new constraint discovery or arrival.
+
+This satisfies the [current method-memory policy](https://github.com/bombadil-labs/research-lab/blob/7749268d32ea54119f214412913d924bfdb381b1/lab/factory/engine/METHOD_MEMORY.md) without inventing an extraction to fill an array. The complete immutable source inventory and administrative digest observation are in `SOURCE_MANIFEST.json`.
+
+## Final decision and limits
+
+Support this exact revision within its declared scope. Preserve the late-tail negative witness, explicit range/boundary/normalization requirements, and the absence of computational or RH implications. Any wider method, narrower special class, normalized or centered adapter, numerical implementation, or claimed cheaper route is a distinct unassessed proposal.
+
+Reviewer independence here means a genuinely fresh assistant context with no source contribution or adopted author checkpoint. It does not mean a different model family, separately credentialed account, cryptographic isolation or human peer review. The result remains an attributed existing-evidence judgment.
+
+No missing source or scientific blocker was found for this bounded assessment. Publication of these artifacts alone is not gateway completion; canonical completion still requires its own accepted receipt.

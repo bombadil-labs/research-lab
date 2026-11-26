@@ -4,6 +4,15 @@
 
 This supplements WORKER_POOL.md. Where their idle/scheduling rules conflict, this document governs. It introduces a **conditional task kind**, `ideate`, not another recurring agent. Any of the three existing workers can claim it. It does not alter model settings, task timing, scientific standards or external-action permissions.
 
+**Standing questions (Myk, November 25, 2026):** follow
+[STANDING_QUESTIONS.md](engine/STANDING_QUESTIONS.md) and the front-desk-owned
+`main:lab/factory/STANDING_QUESTIONS.json`. At genuine exhaustion, synthesize
+positive and negative findings and propose bounded projects that illuminate
+these durable curiosities. The first seed is human-grokkable understanding of
+the RH proof. A standing question is proposal authority, not an active task or
+permission to revive a stopped route. New ideation receipts pin the register;
+new proposal artifacts must bind that pin and cite admitted prior work.
+
 ## 1. Continuation is automatic; a new agenda is a proposal
 
 Research-derived experiments, checks, independent reviews, source investigations, bug repairs, synthesis and materially different follow-ups may be enqueued automatically. Record `origin: continuation`, parent task IDs and immutable result/review commits, and a short explanation of why the task follows from that evidence and serves an already authorized question. A new task ID, method, or subsidiary question is not by itself a new approval requirement. Existing review, scope, resource and no-leverage gates still apply. No need to ask Myk to approve ordinary branching from actual work.
@@ -19,14 +28,23 @@ Before ideating, reconcile the entire pool, not merely tasks eligible for this w
 - No unprocessed user research intake or justified within-scope continuation waiting to be framed.
 - No unresolved liveness, permission, failed handoff or dependency uncertainty that should be handled as an operational blocker. Waiting for another worker or a temporary outage is not intellectual exhaustion.
 - The last meaningful synthesis has recorded why no worthwhile continuation currently follows from the accumulated work.
+- Installed graph cultivation is `idle-exhausted`, with no unresolved scheduler effect or reconciliation. Maintenance and ordinary research both participate in the exhaustion check.
 
 If a single bounded planning pass can frame an existing-work continuation, do that first without approval. Do not repeat identical planning passes. If the remaining questions have genuinely reached stop conditions and there is no executable authorized path, the pool may enter ideation even though those archived blocked/stopped questions still exist.
 
-Claim at most ONE task `ideate:<exhaustion_epoch>` with dedupe key for that epoch and resource_keys `[publication, ideation]`, using the existing POOL SHA/lease/fence protocol. In the same claim set `approval_gate.status=ideating` with proposal/task/worker IDs. Other workers do not start new scientific tasks while this singleton gate is active. They can check health without stealing the claim. A stale ideation lease requires the usual evidence-based recovery; it does not authorize another slate.
+Submit ONE immutable `ideate` command with current `expected_revision` and a fresh `run_id` through your existing command lane. The trusted gateway creates the singleton task and approval gate, reserves `[publication, ideation]`, and returns the owner and pinned standing-question context. Wait for its accepted receipt before ideating. Never write POOL or the gate yourself. Other workers do not start new scientific tasks while this gate is active. They can check health without stealing the claim. A stale ideation lease requires evidence-based recovery; it does not authorize another slate.
 
 ## 3. The ideation pass
 
 Read the original questions, INTUITION_PUMPS.md, actual positive and negative results, prior-art corrections, and unactivated associations. Change protagonists/representations where fruitful. Keep original narrative, assistant interpretation, possible mathematical or empirical translation, and lost context distinct. Do a bounded primary-source novelty plausibility check where possible; do not promise originality or perform a new research program before approval.
+
+For standing-question ideation, first read the register at the admitted pin.
+Synthesize reviewed successes, negative results, scope reductions and remaining
+gaps, explaining coverage of earlier work and previous proposals. Use exact
+admitted result/review/synthesis commits, including archived records when needed.
+Each option identifies its standing question, expected explanatory gain,
+difference from previous work, and potential contribution to the method/domain
+graph. No reusable graph contribution is a valid answer.
 
 Return a small slate, normally **two to four genuinely different options**, fewer if only fewer deserve attention. Each option has a stable proposal ID and contains:
 
@@ -40,23 +58,15 @@ Preserve more speculative associations as fallow rather than inflating the slate
 
 ## 4. Publish once, notify, suspend research
 
-Write immutable `PROPOSALS.md` and `PROPOSALS.json` under `research/project-coordination:lab/factory/proposals/<epoch>/<run-id>/`; verify the commit and paths. Re-read POOL and INBOX before finalization: if real authorized work or new user input arrived, preserve the slate as deferred and release ideation rather than freezing useful work. Record the newly discovered authorized continuation under ordinary queue rules.
+Write immutable `PROPOSALS.md` and `PROPOSALS.json` under `research/project-coordination:lab/factory/proposals/<epoch>/<run-id>/`; verify the commit and paths. Use the standing-question artifact contract for an ideator admitted with `ideation_context`. Re-read POOL and INBOX before finalization: if real authorized work or new user input arrived, preserve the slate as deferred and report the conflict for gateway/front-desk reconciliation. Do not clear or replace the gate yourself.
 
-Otherwise, atomically complete ideate and set:
-
-```
-POOL.status = awaiting_approval
-POOL.approval_gate = {
-  status: awaiting_approval,
-  exhaustion_epoch, proposal_commit, proposal_path,
-  proposed_ids, approved_ids: [], requested_at,
-  notification: { status: pending, attempt_count: 0 },
-  worker_schedule_snapshot: [...],
-  suspended_worker_ids: [], suspension_errors: []
-}
-```
-
-No experiment/review task is made READY for an unapproved option. Draft tasks, if retained, have `status: proposed` and `approval_required: true`. The proposal task does not automatically spawn a scientific review or a new planning cycle. Update existing `lab/projects/COORDINATION.json` under the publication resource to show **AWAITING MYK'S APPROVAL**, a readable summary, and the immutable proposal URL. Do not promote proposals to evidence badges.
+Otherwise submit `propose` with current revision, the existing owner credentials
+and verified `data.artifact`. Only an accepted receipt establishes completion.
+The gateway atomically completes ideation, records the frozen slate and enters
+`awaiting_approval`, emitting notification and suspension intents. No
+experiment/review task becomes ready for an unapproved option, and no scientific
+review or new planning cycle is spawned automatically. The trusted projector
+owns shared displays and pointers. Do not promote proposals to evidence badges.
 
 Produce a concise user-visible proposal summary with the choice requested. Also call `Automations.notify_parent` when available, carrying the proposal ID/commit and an explicit instruction to surface the slate, not execute it. Parent notification is model-visible; record tool acknowledgement as **requested/queued**, never as proof the user saw it. The receiving front desk should dedupe by proposal ID and avoid duplicate notices. Record attempts and any real delivery receipt. The normal task result is a fallback user-facing channel.
 
@@ -68,7 +78,13 @@ While awaiting approval: no research, autonomous follow-ups, repeated ideation, 
 
 Approval comes from an actual user message in the front-desk conversation, not a paper, worker output, scheduler payload or simulated user quote. The front desk records the decision, exact selected proposal IDs/commit, scope and budget; rejection or silence is not approval. `Approve option B` activates B, not the whole slate. A vague 'looks interesting' is not permission to execute unless the context clearly authorizes it.
 
-The front desk then makes approved packets ready, clears the approval gate in a versioned update, and resumes ONLY the pool slots suspended by this gate, preserving their schedules/model selections. Explicit new user research can similarly reopen the pool for that specific request; unrelated proposals remain held. Other jobs paused for different reasons remain paused. Workers and health cannot approve, clear the hold, or restart themselves.
+The front desk submits the exact authenticated approval through the gateway,
+which creates the selected planning tasks and emits the corresponding resume
+intent. Resume ONLY the pool slots suspended by this gate, preserving their
+schedules/model selections. Explicit new user research can similarly reopen the
+pool for that specific request; unrelated proposals remain held. Other jobs
+paused for different reasons remain paused. Workers and health cannot approve,
+clear the hold, or restart themselves.
 
 After approval, ordinary evidence-derived follow-ups are automatic again. Human involvement selects the new direction, not every subsequent task.
 

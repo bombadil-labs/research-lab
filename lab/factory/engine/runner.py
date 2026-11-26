@@ -476,6 +476,9 @@ def host_facts(api,command,state,control,source):
     f=Facts(now=now(),control=control,intake=tuple((seeds or {}).get('seeds',[])),
             lease_token=secrets.token_hex(20),command_ref=source)
     kind=command.get('type');data=command.get('data',{})
+    if kind=='ideate':
+        from standing_questions import capture_context
+        f=replace(f,ideation_context=capture_context(api,control))
     if (kind in {'complete','fail','decision','late_evidence','recover_complete','recover_handoff','cultivation_recover'}
             or (kind=='enqueue' and data.get('finalize') is True)):
         t=next((x for x in state['tasks'] if x['id']==command.get('task_id')),None)
@@ -566,7 +569,11 @@ def host_facts(api,command,state,control,source):
         require(text and isinstance(result,dict),'Missing proposal files')
         options=result.get('options',[])
         require(isinstance(options,list) and all(isinstance(o,dict) and o.get('id') and o.get('question_id') and o.get('question') and o.get('first_test') and o.get('stop') for o in options),'Frozen proposal options required')
-        f=replace(f,proposal={'ref':ref,'option_ids':[o['id'] for o in options],'options':options})
+        from standing_questions import verify_proposal
+        ideator=next((x for x in state['tasks'] if x['id']==command.get('task_id')),None)
+        require(ideator and ideator.get('kind')=='ideate','Ideation task missing')
+        verified=verify_proposal(api,result,ideator,state)
+        f=replace(f,proposal={'ref':ref,'option_ids':[o['id'] for o in options],'options':options,**verified})
     if kind in {'complete','cultivation_recover'} and t.get('kind')=='maintenance':
         from cultivation_host import verify_pass
         result,_=api.json(data['artifact']['commit'],data['artifact']['result_path'])

@@ -1,5 +1,14 @@
 # Dual-mode wake policy for hourly W1/W2/W3
 
+**Standing questions (November 25):** at genuine exhaustion of ordinary work
+and installed cultivation, use the existing `ideate` role and follow
+[STANDING_QUESTIONS.md](STANDING_QUESTIONS.md). Read the accepted receipt's
+immutable register pin. Synthesize reviewed successes, negatives and remaining
+gaps, then propose bounded projects linked to open standing questions with
+expected insight, difference from prior work and graph contribution (none is
+valid). Await Myk's approval. Open curiosities are not ready tasks or permission
+to restart stopped work; no extra worker, cadence or experimental authority.
+
 **November 25 handoff repair:** first follow [WORKER_HANDOFF.md](WORKER_HANDOFF.md)
 for pending receipts and your own still-valid admission before selecting new work.
 Three checks mean 30/60/120 seconds after push, not three immediate reads. Continue

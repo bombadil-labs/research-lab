@@ -1,5 +1,13 @@
 # Research Workshop v2 — hourly worker pool
 
+**Standing questions (November 25, 2026):** read
+[STANDING_QUESTIONS.md](engine/STANDING_QUESTIONS.md) for the user-owned register
+of durable curiosities. Genuine exhaustion uses the existing singleton ideator
+to synthesize reviewed findings and propose bounded projects for approval. New
+ideation tasks pin their standing-question context and validate exact prior-work
+evidence. Open questions are not active assignments or automatic renewals of
+stopped routes. Schedules, science limits and approval authority are unchanged.
+
 **Current handoff and capacity override (November 25, 2026):** follow
 [WORKER_HANDOFF.md](engine/WORKER_HANDOFF.md) for three paced receipt checks,
 same-wake continuation and verified resumption of an existing valid own claim.

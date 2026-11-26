@@ -1,5 +1,17 @@
 # Admission v3/v4 — operational protocol
 
+**Standing questions (November 25, 2026, explicit user request):** read
+[STANDING_QUESTIONS.md](STANDING_QUESTIONS.md) before exhaustion ideation. The
+front-desk register `main:lab/factory/STANDING_QUESTIONS.json` holds durable
+curiosities, initially human-grokkable understanding of the RH proof. At genuine
+exhaustion the existing singleton ideator synthesizes reviewed positive and
+negative findings, then proposes bounded projects tied to open questions and
+potential graph contributions. New ideation admission pins the register;
+proposal validation binds that pin and admitted evidence. A standing question
+does not authorize experiments, occupy research capacity, reopen a stopped
+project or bypass the exact user-approval gate. Existing admissions/recovery
+retain their original contract. No new worker or schedule is introduced.
+
 **Receipt/resumption and separate maintenance pool (November 25, 2026):**
 read [WORKER_HANDOFF.md](WORKER_HANDOFF.md). Check a newly pushed command at
 30/60/120 seconds, then retain an unknown outcome without duplicating it. Continue

@@ -70,6 +70,7 @@ class Facts:
     command_ref: dict = field(default_factory=dict)
     checkpoint: dict | None = None  # adapter verified immutable checkpoint at exact commit
     cultivation: dict | None = None  # bounded graph/scheduler readbacks, never command-supplied authority
+    ideation_context: dict | None = None  # trusted main registry pinned only on new ideation admission
 
 
 def bootstrap(old, anchor):
@@ -916,9 +917,14 @@ def apply(old,c,p,f):
         response={'task_id':t['id'],'owner':deepcopy(t['owner']),
                   'previous_attempts':len(t['attempt_history']),
                   'same_exhaustion_epoch':True}
+        if t.get('ideation_context') is not None:
+            response['ideation_context']=deepcopy(t['ideation_context'])
     elif typ=='ideate':
         require(m['mode']=='running' and p.role=='worker','Wrong mode/actor')
         exhaustible(s,f);require(f.lease_token,'Host lease token required')
+        if f.control.get('on_exhaustion',{}).get('standing_questions_path') is not None:
+            from standing_questions import validate_context
+            validate_context(f.ideation_context)
         tid='ideate:'+c['id']
         add({'id':tid,'kind':'ideate','question_id':None,'status':'running','dedupe_key':tid,
              'resource_keys':['publication','ideation'],'attempt':1,'generation':1,'authored_by':[],
@@ -928,18 +934,27 @@ def apply(old,c,p,f):
         s['workers'][p.worker]['current_task']=tid;m['mode']='ideating'
         s['approval_gate']={'status':'ideating','task_id':tid}
         response={'task_id':tid,'owner':deepcopy(task(s,tid)['owner'])}
+        if f.ideation_context is not None:
+            task(s,tid)['ideation_context']=deepcopy(f.ideation_context)
+            response['ideation_context']=deepcopy(f.ideation_context)
     elif typ=='propose':
         require(m['mode']=='ideating','Not ideating');t=owned(s,c,p,f)
         require(t['kind']=='ideate','Not ideator');exhaustible(s,f,exclude=t['id'])
         require(f.proposal and f.proposal.get('ref')==data.get('artifact'),'Proposal readback required')
         ids=f.proposal.get('option_ids',[])
         require(0<len(ids)<=4 and len(set(ids))==len(ids),'One to four distinct options')
+        if t.get('ideation_context') is not None:
+            require(f.proposal.get('standing_context_hash')==digest(t['ideation_context']),
+                    'Verified standing-question synthesis required')
         done(t,dict(f.proposal['ref']))
         m['mode']='awaiting_approval';s['status']='awaiting_approval'
         s['approval_gate']={'status':'awaiting_approval','proposal_commit':f.proposal['ref']['commit'],
                             'proposed_ids':ids,'approved_ids':[],'requested_at':f.now,
                             'notification':{'status':'pending'},'suspended_worker_ids':[],
                             'options':deepcopy(f.proposal.get('options',[]))}
+        if t.get('ideation_context') is not None:
+            s['approval_gate']['standing_questions_ref']=deepcopy(f.proposal['standing_questions_ref'])
+            s['approval_gate']['standing_synthesis']=deepcopy(f.proposal['standing_synthesis'])
         emit('NotifyProposal',proposal=deepcopy(f.proposal['ref']),option_ids=ids)
         emit('SuspendRegisteredWorkers',worker_ids=list(f.control['workers']))
     elif typ=='arm_followon':
@@ -1016,6 +1031,13 @@ def apply(old,c,p,f):
                  'resource_keys':['publication'],'owner':None,'attempt':0,'generation':0,'authored_by':[],
                  'task':option['question'],'success':option['first_test'],'stop':option['stop'],
                  'origin':'user-approved-proposal','proposal_commit':g['proposal_commit']})
+            if g.get('standing_questions_ref'):
+                lineage={'standing_question_ids':deepcopy(option['standing_question_ids']),
+                         'standing_questions_ref':deepcopy(g['standing_questions_ref'])}
+                s['questions'][-1].update(deepcopy(lineage))
+                s['tasks'][-1].update(lineage)
+                for key in ('expected_insight','difference_from_prior_work','graph_contribution'):
+                    s['tasks'][-1][key]=option[key]
         require(sum(q.get('status') not in {'fallow','hold','retired','stopped','cancelled','paused'} for q in s['questions'])<=f.control['budgets']['max_active_questions'],'Active question capacity')
         m['authorizations'].append({**deepcopy(d),'question_ids':qids});m['mode']='running';g['status']='approved';g['approved_ids']=selected;s['status']='ready'
         # Approvals authorize scope; a planning packet is separately frozen from those exact options.
@@ -1049,6 +1071,7 @@ def apply(old,c,p,f):
     context_id=digest(context);m.setdefault('contexts',{})[context_id]=deepcopy(context)
     fact_record=asdict(f);fact_record.pop('control');fact_record.pop('intake')
     if fact_record.get('cultivation') is None: fact_record.pop('cultivation',None)
+    if fact_record.get('ideation_context') is None: fact_record.pop('ideation_context',None)
     entry={'id':c['id'],'type':typ,'actor':p.worker,'role':p.role,'authority_ref':p.authority_ref,
            'command':deepcopy(c),'context_hash':context_id,'verified_inputs':fact_record,
            'command_ref':f.command_ref,'from':before,'to':m['mode'],'revision':s['revision'],

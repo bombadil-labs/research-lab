@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 306,
+  "revision": 307,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -68,7 +68,17 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-11-26T09:30:36.741670Z",
+    "enabled": true,
+    "epoch": "f9db376531f7a3b71b80142090a3be26d74046b15fea098518d9c27812c19e05",
+    "generation": 10,
+    "hours": 1,
+    "reason": "progress",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "catalog_digest": "d642c7f566895e78504a9a0960cfa26f940cc52f39a5fccdabd26b5cfd1de8fc",
     "epoch": "f9db376531f7a3b71b80142090a3be26d74046b15fea098518d9c27812c19e05",
@@ -224,7 +234,7 @@
         "priority": 10,
         "review_state": "unassessed-extraction",
         "scope": "A source-pinned dependency audit of a specified observable, phase, domain and quantifier order; it establishes what the inspected declarations supply, not the truth of an absent theorem.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -261,7 +271,7 @@
         "priority": 10,
         "review_state": "unassessed-extraction",
         "scope": "A fixed multiscale schedule and explicitly normalized observables, with all terminal and increment terms retained.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -456,7 +466,7 @@
         "priority": 10,
         "review_state": "unassessed-extraction",
         "scope": "A source-pinned dependency audit of a specified observable, phase, domain and quantifier order; it establishes what the inspected declarations supply, not the truth of an absent theorem.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -493,7 +503,7 @@
         "priority": 10,
         "review_state": "unassessed-extraction",
         "scope": "A fixed multiscale schedule and explicitly normalized observables, with all terminal and increment terms retained.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -2363,20 +2373,29 @@
       ],
       "task_id": "maint:CURATOR-open-5acad3b4-c910-8333-96b2-db0cbb226293",
       "useful": true
+    },
+    {
+      "artifact": {
+        "branch": "research/project-coordination",
+        "commit": "f464beb5fdeea679d7fbbd246f12390412161a8d",
+        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-e49a692f-5028-8333-a76f-5e708740ca23/e49a692f-5028-8333-a76f-5e708740ca23/CULTIVATION.json",
+        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-e49a692f-5028-8333-a76f-5e708740ca23/e49a692f-5028-8333-a76f-5e708740ca23/METHODS.json",
+        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-e49a692f-5028-8333-a76f-5e708740ca23/e49a692f-5028-8333-a76f-5e708740ca23/REPORT.md",
+        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-e49a692f-5028-8333-a76f-5e708740ca23/e49a692f-5028-8333-a76f-5e708740ca23/RESULT.json"
+      },
+      "coverage_complete": true,
+      "epoch": "f9db376531f7a3b71b80142090a3be26d74046b15fea098518d9c27812c19e05",
+      "experiment_tasks": [],
+      "hours": 1,
+      "mode": "audit",
+      "outcome": "progress",
+      "remaining_eligible": 42,
+      "review_tasks": [],
+      "task_id": "maint:CURATOR-open-e49a692f-5028-8333-a76f-5e708740ca23",
+      "useful": true
     }
   ],
   "request_lineage": {},
   "noops": [],
-  "admissions": [
-    {
-      "task_id": "maint:CURATOR-open-e49a692f-5028-8333-a76f-5e708740ca23",
-      "worker_id": "CURATOR",
-      "pool": "maintenance",
-      "kind": "maintenance",
-      "admission_status": "held",
-      "accepted_checkpoints": 0,
-      "progress_status": "no-checkpoint-recorded",
-      "runtime_status": "not-established-by-admission"
-    }
-  ]
+  "admissions": []
 }

@@ -11,6 +11,7 @@ Myk's chat is the front desk, private Git is canonical, and the dashboard is an 
 - [Authoritative task queue and active leases](https://github.com/bombadil-labs/research-lab/blob/research/project-coordination/lab/factory/POOL.json)
 - [Three hourly workers plus daily scan](POOL_TASKS.json)
 - [Question inbox](INBOX.json), preserving research/fallow/hold intent and original words
+- [Automatic research discovery](engine/DISCOVERY.md) and the [ranked proposal-only backlog](https://github.com/bombadil-labs/research-lab/blob/research/project-coordination/lab/factory/discovery/BACKLOG.json)
 - [Narrative intuition atlas](../../INTUITION_PUMPS.md)
 - [Pool transition helper](pool_rules.py) and [twelve local checks](test_pool_rules.py)
 

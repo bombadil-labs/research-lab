@@ -84,6 +84,18 @@ def capture_context(api, control):
                'registry_ref': {'repository': CANONICAL_REPOSITORY, 'commit': commit, 'path': path},
                'registry_version': document['version'],
                'questions': [deepcopy(q) for q in document['questions'] if q['status'] == 'open']}
+    from discovery_host import capture_context as capture_discoveries
+    try:
+        discoveries = capture_discoveries(api, commit, [q['id'] for q in context['questions']])
+    except Exception as error:
+        # External-feed availability must not hold the lab's ordinary
+        # exhaustion gate hostage. Preserve the failure as unknown coverage,
+        # never as evidence that the discovery backlog is empty.
+        discoveries = {'schema': 'lab-discovery-context-v1', 'status': 'unavailable',
+                       'proposal_only': True, 'candidates': [],
+                       'reason': type(error).__name__ + ': ' + str(error)}
+    if discoveries is not None:
+        context['discovery_context'] = discoveries
     validate_context(context)
     return context
 
@@ -158,6 +170,8 @@ def verify_proposal(api, result, ideator, state):
         sources = option.get('evidence_task_ids')
         require(texts(sources) and set(sources) <= evidence_ids,
                 'Each option must identify its verified prior-work basis')
+    from discovery_host import verify_proposal_discoveries
+    verify_proposal_discoveries(result, context, open_ids)
     return {'standing_context_hash': digest(context),
             'standing_questions_ref': deepcopy(context['registry_ref']),
             'standing_synthesis': deepcopy(synthesis)}

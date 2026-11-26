@@ -57,6 +57,7 @@ class API:
                 and SHA.fullmatch(r.get('sha','')) is not None,'Expected UTF8 file, not directory/symlink')
         size=r.get('size')
         limit=8_000_000 if path in {POOL,'lab/factory/knowledge/GRAPH.json',
+                                   'lab/factory/discovery/BACKLOG.json',
                                    'lab/factory/receipts/INDEX.json'} or path.startswith(STORAGE_PREFIX) else 2_000_000
         require(type(size) is int and 0<=size<limit,'Oversized artifact or invalid size')
         source=r
@@ -722,6 +723,15 @@ def main():
             graph=project_outbox(api,s)
             s=reconcile_projected_outbox(api,s,ssha,graph)
             refresh_views(api,s);print('Graph projection:',json.dumps(graph))
+            # Discovery is a separately authorized, proposal-only feed. It
+            # cannot consume scientific slots or mutate POOL. A broken feed
+            # must not stop the ordinary gateway from admitting useful work.
+            try:
+                from discovery_host import run as ingest_discovery
+                discovery_control,_=api.json('main','lab/factory/CONTROL.json')
+                print('Discovery:',json.dumps(ingest_discovery(api,s,discovery_control,config,now())))
+            except Exception as error:
+                print('Discovery operational blocker:',type(error).__name__,str(error))
     print(json.dumps({'receipts':receipts}))
 
 if __name__=='__main__':main()

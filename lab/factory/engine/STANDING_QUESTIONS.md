@@ -1,5 +1,15 @@
 # Standing questions and exhaustion ideation
 
+**Discovery integration (November 26):** [DISCOVERY.md](DISCOVERY.md) describes
+the separately scheduled literature scout. New ideation contexts may contain
+`discovery_context` with an immutable backlog pin. Leads are advisory and never
+count as reviewed lab evidence or unfinished work. An option citing a pinned
+candidate includes `discovery_candidate_ids` and `discovery_rationale`; its
+proposal includes the exact `discovery_backlog_ref`. Only leads explicitly
+linked to the option's open standing question can be used through this path.
+Other leads remain available to the front desk without a fabricated RH link.
+Old ideators retain their original context and contract.
+
 Myk authorized this addition on **November 25, 2026**: when the lab genuinely
 has no work, an ideation worker should synthesize its findings and propose new
 projects that shed light on long-standing questions. The initial question is

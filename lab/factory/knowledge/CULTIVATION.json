@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 351,
+  "revision": 352,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -68,7 +68,17 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-11-26T17:31:21.238007Z",
+    "enabled": true,
+    "epoch": "ec5ba744d1e3e8831f9a8edf2ca572915c3b2130c1fc2fbc53c137eef2d4e34d",
+    "generation": 17,
+    "hours": 1,
+    "reason": "waiting-for-research",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "catalog_digest": "1657083ee957e14feda43966043bff08f0dcc33b9893e506f1a6d158de8cd901",
     "epoch": "ec5ba744d1e3e8831f9a8edf2ca572915c3b2130c1fc2fbc53c137eef2d4e34d",
@@ -103,7 +113,7 @@
         "priority": 20,
         "review_state": "supported-within-scope",
         "scope": "The source-defined arithmetic transform, logarithmic coordinate and smoothing operator, with explicit domain and truncation.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -303,7 +313,7 @@
         "priority": 10,
         "review_state": "needs-revision",
         "scope": "A fixed nonzero finite zero-mean trigonometric signal and its compact torus representation.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -1881,28 +1891,6 @@
     {
       "artifact": {
         "branch": "research/project-coordination",
-        "commit": "17043d89667ba5c3d1ee00bd982c5e1792762e69",
-        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-0601f8cb-e56c-8333-aad9-a7210ed66f0a/0601f8cb-e56c-8333-aad9-a7210ed66f0a/CULTIVATION.json",
-        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-0601f8cb-e56c-8333-aad9-a7210ed66f0a/0601f8cb-e56c-8333-aad9-a7210ed66f0a/METHODS.json",
-        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-0601f8cb-e56c-8333-aad9-a7210ed66f0a/0601f8cb-e56c-8333-aad9-a7210ed66f0a/REPORT.md",
-        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-0601f8cb-e56c-8333-aad9-a7210ed66f0a/0601f8cb-e56c-8333-aad9-a7210ed66f0a/RESULT.json"
-      },
-      "coverage_complete": true,
-      "epoch": "766503bbc47c3a74dae67f64735fbc4c96589d8b8167b77467c4257fe3629268",
-      "experiment_tasks": [],
-      "hours": 1,
-      "mode": "prospect",
-      "outcome": "waiting-for-research",
-      "remaining_eligible": 49,
-      "review_tasks": [
-        "method-review:fbbc66dd5ff2afe024b97c72"
-      ],
-      "task_id": "maint:CURATOR-open-0601f8cb-e56c-8333-aad9-a7210ed66f0a",
-      "useful": false
-    },
-    {
-      "artifact": {
-        "branch": "research/project-coordination",
         "commit": "edd0c2809ce8206db929840a8a975ef5d72743ab",
         "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-e763a70b-5e44-8333-bbbf-c5469f9a4468/e763a70b-5e44-8333-bbbf-c5469f9a4468/CULTIVATION.json",
         "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-e763a70b-5e44-8333-bbbf-c5469f9a4468/e763a70b-5e44-8333-bbbf-c5469f9a4468/METHODS.json",
@@ -2121,20 +2109,29 @@
       "review_tasks": [],
       "task_id": "maint:CURATOR-open-9d2e4965-7f98-832f-8cf3-262b4871a7b1",
       "useful": true
+    },
+    {
+      "artifact": {
+        "branch": "research/project-coordination",
+        "commit": "88474b98f2dd89e42a9f145f450ac368dfb3cec2",
+        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-edbad492-7800-832f-8417-3427b7726b4a/edbad492-7800-832f-8417-3427b7726b4a/CULTIVATION.json",
+        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-edbad492-7800-832f-8417-3427b7726b4a/edbad492-7800-832f-8417-3427b7726b4a/METHODS.json",
+        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-edbad492-7800-832f-8417-3427b7726b4a/edbad492-7800-832f-8417-3427b7726b4a/REPORT.md",
+        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-edbad492-7800-832f-8417-3427b7726b4a/edbad492-7800-832f-8417-3427b7726b4a/RESULT.json"
+      },
+      "coverage_complete": true,
+      "epoch": "ec5ba744d1e3e8831f9a8edf2ca572915c3b2130c1fc2fbc53c137eef2d4e34d",
+      "experiment_tasks": [],
+      "hours": 1,
+      "mode": "prospect",
+      "outcome": "waiting-for-research",
+      "remaining_eligible": 37,
+      "review_tasks": [],
+      "task_id": "maint:CURATOR-open-edbad492-7800-832f-8417-3427b7726b4a",
+      "useful": false
     }
   ],
   "request_lineage": {},
   "noops": [],
-  "admissions": [
-    {
-      "task_id": "maint:CURATOR-open-edbad492-7800-832f-8417-3427b7726b4a",
-      "worker_id": "CURATOR",
-      "pool": "maintenance",
-      "kind": "maintenance",
-      "admission_status": "held",
-      "accepted_checkpoints": 0,
-      "progress_status": "no-checkpoint-recorded",
-      "runtime_status": "not-established-by-admission"
-    }
-  ]
+  "admissions": []
 }

@@ -48,6 +48,64 @@ class API(StateAPI):
 
 class CultivationAdapter(unittest.TestCase):
     @patch('runner.now', return_value=FACT.now)
+    def test_pending_exact_reviews_survive_actual_json_storage_and_receipt_recovery(self, _):
+        from test_segmented_storage import FakeGit
+        api = API()
+
+        def send(typ, tid=None, data=None):
+            command = cmd(api.data[(COORD, POOL)], typ, tid, data)
+            source = {'commit': 'c' * 40, 'path': 'lab/factory/commands/' + command['id'] + '.json',
+                      'branch': 'research/commands-curator', 'worker': 'CURATOR'}
+            receipt = process(api, command, 'CURATOR', source, {'enabled': True})
+            self.assertEqual(receipt['status'], 'accepted', receipt)
+            return command, source, receipt
+
+        _, _, opened = send('cultivation_open', data={'scheduler_run_id': 'actual-scheduler-run', 'scheduler_ref': OBSREF})
+        tid = opened['response']['task_id']
+        send('claim', tid)
+        before = deepcopy(api.data[(COORD, POOL)])
+        task = next(t for t in before['tasks'] if t['id'] == tid)
+        prefix = 'lab/factory/cultivation/runs/' + tid + '/run/'
+        artifact = {'branch': COORD, 'commit': 'b' * 40,
+                    **{k: prefix + name for k, name in [('report_path', 'REPORT.md'), ('result_path', 'RESULT.json'),
+                        ('methods_path', 'METHODS.json'), ('cultivation_path', 'CULTIVATION.json')]}}
+        api.data[(artifact['commit'], artifact['methods_path'])] = {
+            'schema': methods.BUNDLE_SCHEMA, 'task_id': tid, 'question_id': cv.PROJECT,
+            'retrieval': {'outcome': 'candidates-found', 'queries': ['exact admitted inventory'],
+                          'rationale': 'Read the pinned catalog.', 'catalog_ref': CATREF},
+            'methods': [], 'uses': [], 'assessments': [], 'cartography': no_change()}
+        api.data[(artifact['commit'], artifact['result_path'])] = {
+            'task_id': tid, 'question_id': cv.PROJECT, 'worker_id': 'CURATOR', 'run_id': 'run',
+            'evidence_class': 'existing-evidence-audit', 'scientific_verdict': 'pending-independent-review',
+            'experiments_performed': False, 'new_derivations_performed': False}
+        api.data[(artifact['commit'], artifact['cultivation_path'])] = {
+            'schema': cv.SCHEMA, 'task_id': tid, 'mode': task['mode'], 'epoch': task['snapshot']['epoch'],
+            'basis': 'existing-evidence-only', 'experiments_performed': False, 'new_derivations_performed': False,
+            'coverage': 'complete', 'outcome': 'self-review-ineligible',
+            'dispositions': [{'item_id': row['id'], 'status': 'pending-review', 'reason': 'Independent exact review required.'}
+                             for row in task['inventory']], 'experiment_requests': [],
+            'review_requests': deepcopy(task['target_methods']), 'amendments': []}
+        command, source, receipt = send('complete', tid, {'artifact': artifact})
+        after = api.data[(COORD, POOL)]
+        reviews = [t for t in after['tasks'] if t.get('origin') == 'cultivation-exact-method-review']
+        self.assertEqual(len(reviews), len(task['target_methods']))
+        self.assertTrue(reviews)
+
+        # Production persistence serializes both the manifest and archive blobs.
+        # In-memory deepcopy fixtures alone miss tuple -> JSON-array changes.
+        git = FakeGit(before)
+        _, sha = git.json(COORD, POOL)
+        git.put(COORD, POOL, after, sha, 'complete maintenance with exact reviews')
+        restored, _ = git.json(COORD, POOL)
+        self.assertEqual(restored, after)
+        api.data[(COORD, POOL)] = restored
+        api.data.pop((COORD, 'lab/factory/receipts/CURATOR/' + command['id'] + '.json'))
+        with patch('runner.host_facts', side_effect=AssertionError('Do not repeat accepted completion')):
+            recovered = process(api, command, 'CURATOR', source, {'enabled': True})
+        self.assertEqual(recovered, receipt)
+        self.assertEqual(api.data[(COORD, POOL)], restored)
+
+    @patch('runner.now', return_value=FACT.now)
     def test_full_open_claim_audit_complete_and_scheduler_ack(self, _):
         api = API()
 

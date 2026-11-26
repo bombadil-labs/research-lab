@@ -120,14 +120,17 @@ class API:
             raise HTTPError('POOL',409,'Stale POOL blob',None,None)
         require(old is not None,'Canonical pool missing')
         manifest,objects=pack(data)
-        require(unpack(manifest,lambda path:objects[path])==data,
-                'Lossless storage preflight failed')
         body=canonical(manifest)+'\n'
+        encoded_objects={path:canonical(obj)+'\n' for path,obj in objects.items()}
+        # Exercise the actual wire representation before publishing any object.
+        # In-memory pack/unpack preserves Python tuples; JSON does not. Reject
+        # such type loss here, never after an accepted transition is committed.
+        require(unpack(json.loads(body),lambda path:json.loads(encoded_objects[path]))==data,
+                'Lossless serialized storage preflight failed')
         require(len(body.encode())<MAX_OBJECT_BYTES,'Working snapshot exceeds bounded size')
         prior_paths=archive_paths(old)
         entries=[{'path':POOL,'mode':'100644','type':'blob','content':body}]
-        for path,obj in sorted(objects.items()):
-            content=canonical(obj)+'\n'
+        for path,content in sorted(encoded_objects.items()):
             entry={'path':path,'mode':'100644','type':'blob'}
             # Existing objects were content-addressed and emitted canonically.
             # Reassert their blob refs in the new tree, not their full contents.

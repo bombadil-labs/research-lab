@@ -1,0 +1,26 @@
+# Independent exact-commit review: DT26-T1
+
+W2; original admitted task DT26-T1-R-d81baa84, run W2-DT26-T1-review-20261126T2123Z-v1, attempt W2-claim-DT26-T1-R-r387-20261126T2123Z-v1, target d81baa84ade7a598503e3fe8586a022b11e94140. Initial reconstruction in prior invocation; this invocation resumes the same accepted identity and finishes its missing report/result, without repeating trials. The source's original design, execution and checkpoint contributors are W3; W2 copied the frozen T packet administratively and did not contribute mathematical design or scientific implementation. No adopted checkpoint. Prior runtime completion observed before current invocation; ordinary heartbeat accepted at revision 400.
+
+## Verdict
+
+**Correct-with-scope; narrative faithful; meaningful decision leverage within the frozen T1/T2 gate.** This is independent exact finite reconstruction, not human peer review or a new general theorem. The original review.js independently enumerates the synchronous rule by string-neighborhood indexing, then filters the transition list for predecessors, computes the cyclic derivative and tagged answers, and checks direct factorization against domain saturation and output constancy. The committed CHECKS.json records exact canonical-object agreement of every summary field and every fiber row: ten cases, 800 fibers, 1600 microstates. All controls agree. Evidence pinned at 61ec4178f738b94c4be52d3b6c5529f9214d2199 in this namespace (review.js and CHECKS.json).
+
+| r,n | Mixed domain | Defined unequal D output | DG labels | Safe defined microstates |
+|---|---:|---:|---:|---:|
+|30,6|15|12|47|2/41|
+|30,8|28|80|156|2/190|
+|110,6|3|12|35|0/27|
+|110,8|48|22|176|0/92|
+
+For rule30,n6, 000001 and 111110 share D=000011 yet have respectively one and zero predecessors. 000101 and 111010 share D=001111, both have exactly one predecessor, and their predecessor derivatives are 011110 and 011101. These are distinct obstructions. Rule30,n8 also has a mixed one-versus-multiple predecessor witness, retained as distinct from zero. The gate-bit refinement removes mixed fibers but not the output conflicts, whether the target output is D or DG. All four nonlinear cases need full-state fixed-width index bits (6 or 8), notwithstanding fewer occupied labels. The gate is computed from the full table; no cheap gate evaluation or economical encoding is established. The safe restriction keeps one fiber for each rule30 case, no defined fiber for either rule110 case. Rule204 is a positive identity control, whereas rules0 and90 have empty U domains and only vacuous agreement. The full-state control passes.
+
+The stated partial descent criterion is sound: domain reflection entails fibers wholly defined/undefined, single-valued induced output entails constant represented outputs, and the two conditions allow a well-defined coarse partial function by representatives. This is elementary quotient reasoning; no novelty claim. T1 does not establish compositional closure, extend to arbitrary rings, identify the original Groovy integration operator with U, or imply RH/YM results.
+
+## Source and method audit
+
+The frozen packet and exact administrative copy govern the enumeration. Target PLAN, REPORT, RESULT, BUNDLE and METHODS preserve the rule/size scope and distinguish reference from adoption. The source report records a Wolfram abstract access limitation, Hopcroft output refinement and Valmari–Lehtinen partial DFA accepted-language scope; no exhaustive novelty claim is warranted. The precise frozen rule definition, not an inferred primary-paper convention, was the computation input. The target's referenced summary-collision method is recorded in the pinned catalog and visitor assessment; its finite deterministic exact-target guards are appropriate to total tagged answers. No inherited code or derivation is evidenced. This reviewer is a historical extractor of that method and does not independently assess or promote its definition here. The direct reconstruction does not adopt its implementation. Source access is cooperative evidence, not an authenticated transcript. Target reported combined execution/validation 0.024s, other phases unknown; CHECKS records 1532ms reconstruction and 15ms comparison, not matched costs or a speed claim.
+
+## Conditional continuation
+
+The numerical gates (i) and (ii) hold at the frozen first eligible case (30,6). There is distinct finite explanatory leverage in testing whether the one-step conservative restriction or gate repair persists under the joint E,U action alphabet, what shortest distinguishing continuation exposes a split, and whether the stable representation retains compression; the exact frozen T2 procedure is ordinary partition refinement, not a new theorem. This is a review recommendation to the authorized synthesis, not an enqueue or T2 experiment. Synthesis must evaluate the added-leverage gate and deadline and preserve the existing unit cap. No T2 computation performed. No new method definition, adoption or graph promotion.

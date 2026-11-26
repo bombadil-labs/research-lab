@@ -1,0 +1,75 @@
+{
+  "schema": "research-method-bundle-v1",
+  "task_id": "method-review:288f61fa07cbe37d0e2794c1",
+  "question_id": "graph-validation",
+  "retrieval": {
+    "outcome": "candidates-found",
+    "queries": [
+      "summary-collision",
+      "same-summary different-answer"
+    ],
+    "rationale": "Located the exact historical definition and checked the catalog for cartographic records naming summary-collision. The assigned method is the review target. No separate procedure was selected or adopted.",
+    "catalog_ref": {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "013ac6bccc660f1d5c6ecf4aaba5931dfa62a4d8",
+      "path": "lab/factory/knowledge/METHODS.json"
+    }
+  },
+  "methods": [],
+  "uses": [],
+  "assessments": [
+    {
+      "method_ref": {
+        "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+        "method_id": "summary-collision",
+        "method_sha256": "f3bb97cdad000146ec72408531e4d975697535d098e3a1613c3adeeccd818928",
+        "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+        "repository": "bombadil-labs/ym-frontier-lab"
+      },
+      "verdict": "supported-within-scope",
+      "scope": "A supplied finite state collection with deterministic exact summaries and deterministic exact target answers. Exhaustive adequacy applies only if the collection exhausts the declared domain.",
+      "rationale": "The pinned implementation compares each exact answer with the first on its summary class. Its two success labels distinguish caller-certified enumeration from a sample. The four-state run log exhibits a collision for the joint continuation. The S3 census records exactly adequate and inadequate summaries for its declared laws. The lattice and marked-carrier examples illustrate target-specific information loss. Coverage is an external premise and summary_probes counts visited states, not physical dictionary probes.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/engine/method_tools.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "02cdfb8547ccb3fadb9a944f5103c5d84c7b38e1",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "758bcfc5dc75f9b2762fc4d5dda97de616d27387",
+          "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/RUN_LOG.txt"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a896f19d7153d9bfa095f1be1015f3178c00e109",
+          "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/s3_exact_stdout.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "9d0807ae5acc201d2a2069a97f7494dbd688c0b5",
+          "path": "lab/factory/work/RH26-B3/W2-RH26-B3-20261124T2225Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "cdec6a9ab9667e97ca11f1661292d7e3f71d0249",
+          "path": "lab/factory/work/HP26-S1/W3-HP26-S1-20261126T0140Z-v1/REPORT.md"
+        }
+      ]
+    }
+  ],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "no-change",
+    "rationale": "The collision witnesses and coverage boundary are already present in the reviewed method. This review adds its exact assessment.",
+    "transitions": [],
+    "constraints": [],
+    "frontier": [],
+    "encounters": []
+  }
+}

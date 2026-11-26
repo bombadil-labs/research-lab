@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 326,
+  "revision": 327,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -68,7 +68,17 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-11-26T12:32:02.919985Z",
+    "enabled": true,
+    "epoch": "6aa5ec4d369c06c0c6e869f6e3d58c2d01eb776ca231a4e9ac7026332a26ddd2",
+    "generation": 12,
+    "hours": 1,
+    "reason": "progress",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "catalog_digest": "425ffba3d72397a0634bac64b86d505ed4d36ac7288320b7266c180089e4b95c",
     "epoch": "6aa5ec4d369c06c0c6e869f6e3d58c2d01eb776ca231a4e9ac7026332a26ddd2",
@@ -666,7 +676,7 @@
         "priority": 0,
         "review_state": "unassessed-extraction",
         "scope": "Finite or integrable latent-variable laws with a specified common conditioning sigma algebra and joint target.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -698,7 +708,7 @@
         "priority": 0,
         "review_state": "unassessed-extraction",
         "scope": "A frozen finite family of candidate summaries and source-defined two-join kernels.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -1422,7 +1432,7 @@
         "priority": 0,
         "review_state": "unassessed-extraction",
         "scope": "Finite or integrable latent-variable laws with a specified common conditioning sigma algebra and joint target.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -1454,7 +1464,7 @@
         "priority": 0,
         "review_state": "unassessed-extraction",
         "scope": "A frozen finite family of candidate summaries and source-defined two-join kernels.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -2326,20 +2336,29 @@
       "review_tasks": [],
       "task_id": "maint:CURATOR-open-568803a2-9ce8-832f-a48d-de7de90f2c34",
       "useful": false
+    },
+    {
+      "artifact": {
+        "branch": "research/project-coordination",
+        "commit": "1240675d676e2c4a9b15a3e12275595959191a2e",
+        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-1457768e-6e2c-832f-aff5-cc6fec55f61d/1457768e-6e2c-832f-aff5-cc6fec55f61d/CULTIVATION.json",
+        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-1457768e-6e2c-832f-aff5-cc6fec55f61d/1457768e-6e2c-832f-aff5-cc6fec55f61d/METHODS.json",
+        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-1457768e-6e2c-832f-aff5-cc6fec55f61d/1457768e-6e2c-832f-aff5-cc6fec55f61d/REPORT.md",
+        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-1457768e-6e2c-832f-aff5-cc6fec55f61d/1457768e-6e2c-832f-aff5-cc6fec55f61d/RESULT.json"
+      },
+      "coverage_complete": true,
+      "epoch": "6aa5ec4d369c06c0c6e869f6e3d58c2d01eb776ca231a4e9ac7026332a26ddd2",
+      "experiment_tasks": [],
+      "hours": 1,
+      "mode": "audit",
+      "outcome": "progress",
+      "remaining_eligible": 42,
+      "review_tasks": [],
+      "task_id": "maint:CURATOR-open-1457768e-6e2c-832f-aff5-cc6fec55f61d",
+      "useful": true
     }
   ],
   "request_lineage": {},
   "noops": [],
-  "admissions": [
-    {
-      "task_id": "maint:CURATOR-open-1457768e-6e2c-832f-aff5-cc6fec55f61d",
-      "worker_id": "CURATOR",
-      "pool": "maintenance",
-      "kind": "maintenance",
-      "admission_status": "held",
-      "accepted_checkpoints": 0,
-      "progress_status": "no-checkpoint-recorded",
-      "runtime_status": "not-established-by-admission"
-    }
-  ]
+  "admissions": []
 }

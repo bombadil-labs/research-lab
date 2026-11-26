@@ -987,6 +987,137 @@
       "assessments": []
     },
     {
+      "revision_id": "method:16581569ae68d0b1d152873da26a14de25b2025a474adcbb143c154949d89c51",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "a50b86ad5d2fc389d5374de92b732f696ead22de",
+        "path": "lab/factory/cultivation/runs/maint:CURATOR-open-640a5205-44fc-8333-99ad-a2ff3785f51a/640a5205-44fc-8333-99ad-a2ff3785f51a/METHODS.json",
+        "method_id": "recurrence-window-control",
+        "method_sha256": "4d612d4ab8e66c64b9cd8ce14afd6dd030ccb9fb541da0a4e8786f45544072a6"
+      },
+      "method": {
+        "id": "recurrence-window-control",
+        "title": "Separate eventual recurrence from a uniform observation window",
+        "kind": "diagnostic",
+        "purpose": "Test what a positive recurrence statement actually lets a bounded computation detect.",
+        "scope": "A fixed real-valued finite trigonometric polynomial, represented continuously on its actual compact torus orbit closure, nonzero as a realized function after merging coincident modes and cancellation, with Haar mean zero on that closure.",
+        "procedure": "Verify fixed frequencies, the real-valued observed function after merging/cancellation, its continuous torus representation and the zero mean on the actual orbit closure. Use the source's compact finite-cover argument (or its independent finite-frequency interval-moment argument within the stated hypotheses) to establish a positive threshold and signal-specific bounded return gaps. Retain the small-frequency, varying-frequency, negative DC and cancellation controls from the source. Grid sampling is diagnostic only. A further exponential threshold comparison is separate and requires beta>theta and a uniformly lower-order remainder.",
+        "inputs": "Fixed finite frequencies and coefficients, identified continuous real signal on its actual compact orbit closure, verified nonzero realized function and zero Haar mean there, and the chosen observation window.",
+        "outputs": "A signal-specific positive-excursion recurrence statement or a failed applicability guard; a numerical window length only when separately certified for that signal. Preserve the source countercontrols to signal-uniform bounds.",
+        "concepts": [
+          "torus-flow",
+          "recurrence",
+          "analysis",
+          "counterexample"
+        ],
+        "preconditions": [
+          {
+            "key": "fixed_nonzero_zero_mean_signal",
+            "equals": true,
+            "meaning": "The signal is fixed, nonzero and zero mean for the recurrence statement."
+          },
+          {
+            "key": "real_valued_observed_signal",
+            "equals": true,
+            "meaning": "The realized function is real-valued, so positive excursions are defined."
+          },
+          {
+            "key": "nonzero_after_mode_cancellation",
+            "equals": true,
+            "meaning": "Coincident frequencies are merged and exact cancellation has been accounted for; the actual observed function is not identically zero."
+          },
+          {
+            "key": "zero_haar_mean_actual_orbit_closure",
+            "equals": true,
+            "meaning": "The mean is zero on the actual compact orbit closure, not merely an ambient torus or raw coefficient list."
+          },
+          {
+            "key": "continuous_compact_orbit_representation",
+            "equals": true,
+            "meaning": "The continuous representation on the actual compact torus orbit closure is identified."
+          }
+        ],
+        "assumptions": [
+          "The signal is fixed across all claimed recurrence windows. The continuous representation and Haar measure on its actual compact group closure are identified; rational independence is not required."
+        ],
+        "limitations": [
+          "A finite trigonometric model is not an actual zeta-zero model.",
+          "Recurrence gives no source-independent uniform finite window.",
+          "Positive recurrence alone does not certify detection above a separate exponential threshold; the source comparison additionally requires beta>theta and a uniformly lower-order remainder.",
+          "A numerical gap bound must be justified for the particular signal, not inferred from a grid or treated as optimal."
+        ],
+        "failure_modes": [
+          "Grid evidence is promoted to proof.",
+          "A constant shift violates the zero-mean premise.",
+          "Complex-valued signal treated as ordered.",
+          "Raw nonzero coefficients cancel to an identically zero observed function.",
+          "Mean computed on an ambient torus rather than the actual orbit closure.",
+          "A changing frequency family is substituted for one fixed signal, or a higher-order remainder is treated as negligible."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "cd6ebc141203dd628a9c30f23208e54a35a02ecd",
+            "path": "lab/factory/work/RH26-C2/W2-RH26-C2-20261124T2025Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "d5cb44acac8ff23d004c80c2f3a440313e75f91c",
+            "path": "lab/factory/reviews/RH26-C2-R-cd6ebc14/W3-RH26-C2R-20261124T2145Z-v1/REVIEW.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "9a519c250840efa6f00e69e7f360d7db4c94c5cd",
+            "path": "lab/factory/reviews/method-review:4025e96aa9db35bfbc7564f3/W1-recurrence-review-20261126T0108Z-v1/REPORT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "bohr-almost-periodic",
+            "name": "Bohr almost periodicity",
+            "relationship": "uses",
+            "note": "Compact torus recurrence is established prior art.",
+            "aliases": [
+              "almost periodicity"
+            ]
+          },
+          {
+            "id": "kronecker",
+            "name": "Kronecker approximation theorem",
+            "relationship": "related",
+            "note": "Torus-flow recurrence is nearby prior art; no stronger quantitative approximation rate is claimed.",
+            "aliases": []
+          }
+        ],
+        "mappings": [],
+        "evidence_level": "exact-finite-test",
+        "aliases": [],
+        "revision_of": {
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "method_id": "recurrence-window-control",
+          "method_sha256": "d43f162651b6f607ad56451e9fa302c1d35f21eb984e2c2dbd8d61c72ef6ea90",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "repository": "bombadil-labs/ym-frontier-lab"
+        },
+        "revision_relation": "qualifies"
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a50b86ad5d2fc389d5374de92b732f696ead22de",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-640a5205-44fc-8333-99ad-a2ff3785f51a/640a5205-44fc-8333-99ad-a2ff3785f51a/METHODS.json"
+        },
+        "task_id": "maint:CURATOR-open-640a5205-44fc-8333-99ad-a2ff3785f51a",
+        "contributors": [
+          "CURATOR",
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "revision_id": "method:19dffc0b8accd59712af53a01804cc0d27f6d3520abaadb4f42a363184f947aa",
       "definition_ref": {
         "repository": "bombadil-labs/ym-frontier-lab",
@@ -4071,5 +4202,5 @@
     "transitions": []
   },
   "cost_warning": "Historical unmeasured costs are unknown. No aggregate improvement is inferred.",
-  "content_sha256": "0275e7772880b995b5a96685895a965cfe8c2a7240233e45a42987d42519c5a5"
+  "content_sha256": "478190fb13766bc88c05fcf6b1e378d38dc74f812638070ed5e228f31188622a"
 }

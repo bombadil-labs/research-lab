@@ -1,0 +1,130 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "dt26-partial-transport",
+  "claims": [
+    {
+      "id": "DT26-T2:stable-refinement:v1",
+      "statement": "Rule30 at n=6 refines 32 D labels to 62 stable joint E,U labels in one strict round; all 30 split pairs have E as a shortest distinguishing word. Identity204 remains at 32.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "rules": [
+          30,
+          204
+        ],
+        "n": 6,
+        "actions": [
+          "E",
+          "U"
+        ],
+        "observable": "cyclic XOR D",
+        "undefined": "unique predecessor absent or nonunique"
+      },
+      "assumptions": [
+        "Exact frozen enumeration and tagged partial transition semantics."
+      ],
+      "limitations": [
+        "No extrapolation to other rules/sizes, no new minimization theorem."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/PLAN.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/refine.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/TABLES.json"
+        }
+      ]
+    },
+    {
+      "id": "DT26-T2:safe-restriction:v1",
+      "statement": "The rule30 n=6 one-step safe U subset consists of the two alternating fixed points, and is closed under both E and U; it covers only 2 of 41 defined microstates.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "rules": [
+          30,
+          204
+        ],
+        "n": 6,
+        "actions": [
+          "E",
+          "U"
+        ],
+        "observable": "cyclic XOR D",
+        "undefined": "unique predecessor absent or nonunique"
+      },
+      "assumptions": [
+        "Exact frozen enumeration and tagged partial transition semantics."
+      ],
+      "limitations": [
+        "Does not represent U outside this subset."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/PLAN.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/refine.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/TABLES.json"
+        }
+      ]
+    },
+    {
+      "id": "DT26-T2:repair-cost:v1",
+      "statement": "At rule30 n=6 the gate-bit refinement has 47 occupied labels but is not joint-action stable; stable quotient has 62 labels and six fixed-width index bits, same width as full state.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "rules": [
+          30,
+          204
+        ],
+        "n": 6,
+        "actions": [
+          "E",
+          "U"
+        ],
+        "observable": "cyclic XOR D",
+        "undefined": "unique predecessor absent or nonunique"
+      },
+      "assumptions": [
+        "Exact frozen enumeration and tagged partial transition semantics."
+      ],
+      "limitations": [
+        "No measured storage or speed advantage."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/PLAN.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/refine.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/TABLES.json"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

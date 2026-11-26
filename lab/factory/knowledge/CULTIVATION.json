@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 336,
+  "revision": 337,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -68,7 +68,17 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-11-26T14:34:59.122384Z",
+    "enabled": true,
+    "epoch": "99a8d3df4ed7998279b6a55450f98bb91ebf6aeca0a9283a5fb15198a3ff7b15",
+    "generation": 14,
+    "hours": 1,
+    "reason": "progress",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "catalog_digest": "56ccb17aca026f17fe4656e6fb74a058741d4dc2d15b1d3a42f622c14f33e64a",
     "epoch": "99a8d3df4ed7998279b6a55450f98bb91ebf6aeca0a9283a5fb15198a3ff7b15",
@@ -634,7 +644,7 @@
         "priority": 0,
         "review_state": "unassessed-extraction",
         "scope": "Source-defined finite-support operations including branch predicates, masks, routes, tags and normalization dependencies.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -661,7 +671,7 @@
         "priority": 0,
         "review_state": "unassessed-extraction",
         "scope": "The actual bare SU(2) Wilson one-link conditional at fixed beta>=0, for the labelled vector of six incident plaquette traces, with realizable exterior staple data.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -1390,7 +1400,7 @@
         "priority": 0,
         "review_state": "unassessed-extraction",
         "scope": "Source-defined finite-support operations including branch predicates, masks, routes, tags and normalization dependencies.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -1417,7 +1427,7 @@
         "priority": 0,
         "review_state": "unassessed-extraction",
         "scope": "The actual bare SU(2) Wilson one-link conditional at fixed beta>=0, for the labelled vector of six incident plaquette traces, with realizable exterior staple data.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -2019,29 +2029,6 @@
     {
       "artifact": {
         "branch": "research/project-coordination",
-        "commit": "bd7b18703165c932a3a26e6e1477bbe1b0126038",
-        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-4fd844ec-b6c8-8333-a2f9-3b0b7c8f9bdc/9164c291-2880-8333-984e-b7964d84148d/CULTIVATION.json",
-        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-4fd844ec-b6c8-8333-a2f9-3b0b7c8f9bdc/9164c291-2880-8333-984e-b7964d84148d/METHODS.json",
-        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-4fd844ec-b6c8-8333-a2f9-3b0b7c8f9bdc/9164c291-2880-8333-984e-b7964d84148d/REPORT.md",
-        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-4fd844ec-b6c8-8333-a2f9-3b0b7c8f9bdc/9164c291-2880-8333-984e-b7964d84148d/RESULT.json"
-      },
-      "coverage_complete": true,
-      "epoch": "bada6053d3aae29d6cfafde77af09ebb47a1ea8532c615dcfffeaaf5b8ba9b74",
-      "experiment_tasks": [],
-      "hours": 3,
-      "mode": "audit",
-      "outcome": "waiting-for-research",
-      "remaining_eligible": 54,
-      "review_tasks": [
-        "method-review:13d029ed1202b329d81532a2",
-        "method-review:4025e96aa9db35bfbc7564f3"
-      ],
-      "task_id": "maint:CURATOR-open-4fd844ec-b6c8-8333-a2f9-3b0b7c8f9bdc",
-      "useful": false
-    },
-    {
-      "artifact": {
-        "branch": "research/project-coordination",
         "commit": "a50b86ad5d2fc389d5374de92b732f696ead22de",
         "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-640a5205-44fc-8333-99ad-a2ff3785f51a/640a5205-44fc-8333-99ad-a2ff3785f51a/CULTIVATION.json",
         "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-640a5205-44fc-8333-99ad-a2ff3785f51a/640a5205-44fc-8333-99ad-a2ff3785f51a/METHODS.json",
@@ -2265,20 +2252,29 @@
       "review_tasks": [],
       "task_id": "maint:CURATOR-open-586a8373-db68-832f-9f21-b0bbe25ecf0c",
       "useful": false
+    },
+    {
+      "artifact": {
+        "branch": "research/project-coordination",
+        "commit": "a578639df07843f1bde727f5488055e84c257b7c",
+        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-6e8490f4-baf4-832f-af5c-aefbf251f8d4/6e8490f4-baf4-832f-af5c-aefbf251f8d4/CULTIVATION.json",
+        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-6e8490f4-baf4-832f-af5c-aefbf251f8d4/6e8490f4-baf4-832f-af5c-aefbf251f8d4/METHODS.json",
+        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-6e8490f4-baf4-832f-af5c-aefbf251f8d4/6e8490f4-baf4-832f-af5c-aefbf251f8d4/REPORT.md",
+        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-6e8490f4-baf4-832f-af5c-aefbf251f8d4/6e8490f4-baf4-832f-af5c-aefbf251f8d4/RESULT.json"
+      },
+      "coverage_complete": true,
+      "epoch": "99a8d3df4ed7998279b6a55450f98bb91ebf6aeca0a9283a5fb15198a3ff7b15",
+      "experiment_tasks": [],
+      "hours": 1,
+      "mode": "audit",
+      "outcome": "progress",
+      "remaining_eligible": 39,
+      "review_tasks": [],
+      "task_id": "maint:CURATOR-open-6e8490f4-baf4-832f-af5c-aefbf251f8d4",
+      "useful": true
     }
   ],
   "request_lineage": {},
   "noops": [],
-  "admissions": [
-    {
-      "task_id": "maint:CURATOR-open-6e8490f4-baf4-832f-af5c-aefbf251f8d4",
-      "worker_id": "CURATOR",
-      "pool": "maintenance",
-      "kind": "maintenance",
-      "admission_status": "held",
-      "accepted_checkpoints": 0,
-      "progress_status": "no-checkpoint-recorded",
-      "runtime_status": "not-established-by-admission"
-    }
-  ]
+  "admissions": []
 }

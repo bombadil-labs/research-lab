@@ -1,0 +1,10 @@
+# Independence blocker — exact method review, not a scientific assessment
+
+W3, original attempt W3-claim-explicit-cost-minimax-20261126T0241Z-v1; claim accepted at revision 232. Exact target explicit-cost-minimax, seed c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1, definition SHA-256 102f443fe134545373b44296192df0b824a9b09c63f33f670eb67d56b83df49d.
+
+The admitted target_authors list and catalog origin name W2, and the archived RH26-C3 research and independent review results identify W2 and W1 respectively. However the original C3 SOURCE_MANIFEST.json at a9994ab944b10f0d03b86f5a069e546912421945 points to a frozen packet authored by W3:
+f6ccff5b2f2a2df78c4cb2013bf4dbdc85a162ca:lab/factory/decisions/plan:rh26-analytic-observers:frontdesk:authorize-rh26-arithmetic-remainder-20261124-v1/W3-RH26-C-plan-20261124T0845Z-j7n4/PACKET-RH26-C3.md.
+
+That packet explicitly supplies the minimax bound and endpoint/growth balance, the diagonal lattice/norm cost architecture, zero/constant/linear/quadratic and alternating alignment controls, finite search grid, tie/cap handling and integrality/metric controls. These are central to the extracted method's contract, not merely administrative planning. The result cites the packet and also W3's B1 review as background (diagonal case rederived by W2). W3 did not author the W2 experiment or historical extraction; nevertheless the review would assess substantial mathematical design supplied by W3 itself. The canonical exclusion list does not expose that older planning provenance. Conservatively decline to give an independent assessment and request front-desk/HEALTH contributor reconciliation before reassignment.
+
+No experiments, new derivations, method assessment, new method, or scientific verdict were produced. This note is a provenance-only interruption record, not a checkpoint to adopt as independent evidence, not a RESULT or METHODS bundle, and not a request to reopen RH26. The original obligation should remain outstanding. Check eligibility of another stable worker against actual provenance before any replacement; no automatic promotion.

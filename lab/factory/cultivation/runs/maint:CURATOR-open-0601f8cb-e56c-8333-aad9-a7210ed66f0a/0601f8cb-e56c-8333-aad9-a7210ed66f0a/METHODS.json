@@ -1,0 +1,225 @@
+{
+  "schema": "research-method-bundle-v1",
+  "task_id": "maint:CURATOR-open-0601f8cb-e56c-8333-aad9-a7210ed66f0a",
+  "question_id": "graph-validation",
+  "retrieval": {
+    "outcome": "candidates-found",
+    "queries": [
+      "recurrence-window-control exact prior qualified revision and pending review",
+      "operator-change-of-representation full retarded versus late-window explicit directed contracts"
+    ],
+    "rationale": "Read admitted inventory, original source/review reports, archived contributor records, prior amendment and current pinned catalog. No method applied or adopted.",
+    "catalog_ref": {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "6775903bdc6123e7706eb6c542f348d9c221915b",
+      "path": "lab/factory/knowledge/METHODS.json"
+    }
+  },
+  "methods": [
+    {
+      "id": "operator-change-of-representation",
+      "title": "Retarded arithmetic observer: full representation versus late restriction",
+      "kind": "proof-technique",
+      "purpose": "Expose the source-defined distinction between exact full retarded observation and lossy late-window observation as explicit directional contracts.",
+      "scope": "The unnormalized, locally finite RH26-C1 ramp R_X f=sum_{n>=1} f(n)(X/n-1)_+ for arithmetic functions on positive integers, in t=log X, with full exact retarded signal and zero-past convention when inversion is requested. The late restriction is an arbitrary exact window wholly after an initial prefix; no reconstruction guarantee. Excludes normalized or centered observations unless handled by their separate source-defined operators and boundary terms.",
+      "procedure": "Use the source's R_X map with t=log X and K(t)=(exp(t)-1)1_{t>0}; full retarded output is K*m_f. For a full exact signal in this declared retarded range, recover m_f by the source's distributional A=partial_t^2-partial_t identity, reading f(n) as atomic weights at log n. For a late-window output, restrict the signal and explicitly discard the full-history availability needed for this inverse. Retain the independent signed compact-support witness delta_1-4delta_2+3delta_3, invisible for X>=3. Do not infer inversion from one-sided detection, samples, normalized data or centered boundary data.",
+      "inputs": "Exact arithmetic coefficients for forward mapping; full exact unnormalized retarded signal with range certificate for reverse mapping; full signal and identified late window for restriction.",
+      "outputs": "Full retarded log observer with range/boundary facts, recovered exact arithmetic coefficients when full retarded data exist, or a late restriction lacking full-data inversion guarantees.",
+      "concepts": [
+        "operator",
+        "arithmetic-function",
+        "smooth-observer",
+        "information-loss",
+        "analysis"
+      ],
+      "preconditions": [
+        {
+          "key": "operator_domain_fixed",
+          "equals": true,
+          "meaning": "Positive-integer arithmetic domain, exact locally finite unnormalized ramp, log-coordinate and applicable source boundary convention are fixed."
+        }
+      ],
+      "assumptions": [
+        "Only exact mathematical representations, not a finite sample approximation or finite precision implementation. The full signal is the actual retarded ramp output on the whole line; inverse is restricted to that range.",
+        "The signed arbitrary arithmetic-function witness establishes loss for a late window, not a claim about Lambda or actual zeta zeros."
+      ],
+      "limitations": [
+        "No general inversion of a late window, samples, inequalities, or arbitrary smoothed functions.",
+        "Normalized and centered signals require different operators or explicit boundary correction; not included in these contracts.",
+        "Exactness refers to the source-defined mathematical representation, not finite storage, computational performance or a proof of the RH analytic criterion.",
+        "No universal cost or optimal route established; no source-defined zero-free conclusion follows."
+      ],
+      "failure_modes": [
+        "Treating late-only observation as full retarded data.",
+        "Using the unnormalized operator for normalized data or dropping centering and kernel terms.",
+        "Interpreting arbitrary signed information-loss witness as a counterexample to the arithmetic one-sided theorem."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "be0866084a65829ad080e1f79ddb92732055bded",
+          "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "16ea2f4cb2d78dc8e1d8ff9d3c2336ae99591ef3",
+          "path": "lab/factory/reviews/RH26-C1-R-be086608/W2-RH26-C1R-20261124T1425Z-v1/REPORT.md"
+        }
+      ],
+      "algorithm_anchors": [
+        {
+          "id": "dirichlet-convolution",
+          "name": "Dirichlet convolution",
+          "relationship": "uses",
+          "note": "The arithmetic identities are standard convolution algebra.",
+          "aliases": []
+        },
+        {
+          "id": "arithmetic-mobius",
+          "name": "Möbius inversion",
+          "relationship": "uses",
+          "note": "Arithmetic convolution inverse, distinct from the Boolean-cube instance.",
+          "aliases": [
+            "Mobius inversion"
+          ]
+        },
+        {
+          "id": "green-function",
+          "name": "Green function / Riesz mean",
+          "relationship": "uses",
+          "note": "The source-defined differential operator restores the atomic measure under stated conventions.",
+          "aliases": [
+            "Riesz mean"
+          ]
+        }
+      ],
+      "mappings": [
+        {
+          "from": "arithmetic-function",
+          "to": "smooth-observer",
+          "relation": "exact-representation",
+          "meaning": "Full source-defined retarded ramp, with the exact signal and boundary convention.",
+          "preserves": [
+            "Arithmetic coefficients recoverable via the specified Green operator on the full exact retarded signal"
+          ],
+          "loses": []
+        },
+        {
+          "from": "smooth-observer",
+          "to": "smooth-observer",
+          "relation": "lossy-summary",
+          "meaning": "Restriction to a late window; do not carry full-history facts.",
+          "preserves": [
+            "Exact observed values on the specified window"
+          ],
+          "loses": [
+            "Full signal, original arithmetic coefficients not certified by late observation"
+          ]
+        },
+        {
+          "from": "smooth-observer",
+          "to": "arithmetic-function",
+          "relation": "exact-representation",
+          "meaning": "Explicit inverse on the complete retarded range, not arbitrary smoothing.",
+          "preserves": [
+            "Exact arithmetic coefficients through the source distributional identity"
+          ],
+          "loses": []
+        }
+      ],
+      "evidence_level": "written-argument",
+      "aliases": [],
+      "transports": [
+        {
+          "schema": "research-transport-contract-v1",
+          "id": "full-retarded-ramp",
+          "from": "arithmetic-function",
+          "to": "smooth-observer",
+          "relation": "exact-representation",
+          "requires": {
+            "arithmetic_coefficients_available": true
+          },
+          "preserves": [
+            "operator_domain_fixed"
+          ],
+          "produces": {
+            "full_retarded_signal_available": true,
+            "retarded_range_certified": true,
+            "unnormalized_ramp": true,
+            "zero_past_boundary_available": true
+          },
+          "forgets": [],
+          "meaning": "Encode the complete arithmetic function into its full exact retarded signal. Arithmetic input is recoverable by the declared inverse, not carried as an original-coefficient sidecar."
+        },
+        {
+          "schema": "research-transport-contract-v1",
+          "id": "restrict-late-window",
+          "from": "smooth-observer",
+          "to": "smooth-observer",
+          "relation": "lossy-summary",
+          "requires": {
+            "full_retarded_signal_available": true,
+            "retarded_range_certified": true,
+            "unnormalized_ramp": true,
+            "late_window_identified": true
+          },
+          "preserves": [
+            "operator_domain_fixed",
+            "unnormalized_ramp",
+            "late_window_identified"
+          ],
+          "produces": {
+            "late_window_data_available": true
+          },
+          "forgets": [
+            "full_retarded_signal_available",
+            "retarded_range_certified",
+            "zero_past_boundary_available",
+            "arithmetic_coefficients_available"
+          ],
+          "meaning": "Retain exact observed window only; the signed C1 review witness shows early arithmetic data can be invisible even over the whole late tail."
+        },
+        {
+          "schema": "research-transport-contract-v1",
+          "id": "green-inverse-full",
+          "from": "smooth-observer",
+          "to": "arithmetic-function",
+          "relation": "exact-representation",
+          "requires": {
+            "full_retarded_signal_available": true,
+            "retarded_range_certified": true,
+            "unnormalized_ramp": true,
+            "zero_past_boundary_available": true
+          },
+          "preserves": [
+            "operator_domain_fixed"
+          ],
+          "produces": {
+            "arithmetic_coefficients_available": true
+          },
+          "forgets": [],
+          "meaning": "Apply the source's distributional Green operator to the full exact retarded range and recover atomic coefficients. The late-only route lacks these required facts."
+        }
+      ],
+      "revision_of": {
+        "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+        "method_id": "operator-change-of-representation",
+        "method_sha256": "c45fac2146e75727d8ad4f166acb6fe1fb112f43c8d5cce28a915c874c368467",
+        "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+        "repository": "bombadil-labs/ym-frontier-lab"
+      },
+      "revision_relation": "candidate-transfer"
+    }
+  ],
+  "uses": [],
+  "assessments": [],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "no-change",
+    "rationale": "New proposed contract definitions encode already recorded source distinctions only; no executed route, new constraint discovery or arrival is reported.",
+    "transitions": [],
+    "constraints": [],
+    "frontier": [],
+    "encounters": []
+  }
+}

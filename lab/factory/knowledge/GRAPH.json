@@ -861,6 +861,47 @@
     },
     {
       "kind": "MethodAssessment",
+      "id": "assessment:08151f0c0b021dc74ce240998fbe87e707bcb3ff0415cefb480c64112354353c",
+      "assessment": {
+        "method_ref": {
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "method_id": "operator-change-of-representation",
+          "method_sha256": "c45fac2146e75727d8ad4f166acb6fe1fb112f43c8d5cce28a915c874c368467",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "repository": "bombadil-labs/ym-frontier-lab"
+        },
+        "verdict": "supported-within-scope",
+        "scope": "The source-defined arithmetic transform, logarithmic coordinate and smoothing operator, with explicit domain and truncation.",
+        "rationale": "Existing RH26-C1 written argument and exact-commit independent W2 review support this source-defined procedure: the unnormalized retarded ramp intertwines arithmetic dilation with log translation, and its distributional Green operator recovers atoms with the specified domain and boundary conventions. The review explicitly distinguishes normalized observation, both homogeneous constants, centered zero-extension boundary distributions, arithmetic M\u00f6bius inversion, log-weight multiplication and truncation. Its signed late-window null witness rules out reconstruction from arbitrary late observations. This is support for the declared source-defined scope, not a universal transform, a proof of the analytic window criterion, a theta-lift equivalence, or a new derivation.",
+        "evidence": [
+          {
+            "commit": "be0866084a65829ad080e1f79ddb92732055bded",
+            "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/REPORT.md",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          },
+          {
+            "commit": "16ea2f4cb2d78dc8e1d8ff9d3c2336ae99591ef3",
+            "path": "lab/factory/reviews/RH26-C1-R-be086608/W2-RH26-C1R-20261124T1425Z-v1/REPORT.md",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ]
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "4dfeee27af3ce95732cf49023edacfb7bf3f8797",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-366919d2-36c8-8333-be30-b7c19581acfb/366919d2-36c8-8333-be30-b7c19581acfb/METHODS.json"
+        },
+        "task_id": "maint:CURATOR-open-366919d2-36c8-8333-be30-b7c19581acfb",
+        "contributors": [
+          "CURATOR"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "independence_verified": true
+    },
+    {
+      "kind": "MethodAssessment",
       "id": "assessment:25d1d9e3933b7803f2c4297d463e9c8826bf6514f886250b6997c4706c845a8d",
       "assessment": {
         "method_ref": {
@@ -900,6 +941,62 @@
         "task_id": "method-review:4025e96aa9db35bfbc7564f3",
         "contributors": [
           "W1"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "independence_verified": true
+    },
+    {
+      "kind": "MethodAssessment",
+      "id": "assessment:2f8840a663d85b77610b236ba0ddce67937af5df1f2c62f62dcce8ad158b8e00",
+      "assessment": {
+        "method_ref": {
+          "commit": "476c69529041663d901384ba968f04acf590a9aa",
+          "method_id": "integer-matrix-gram-transport",
+          "method_sha256": "11464c72247a008def43e0746bec91768972c7e8480a9f2c3b257f81414cd7a8",
+          "path": "lab/factory/knowledge/methods/seeds/20261125-transports.json",
+          "repository": "bombadil-labs/ym-frontier-lab"
+        },
+        "verdict": "supported-within-scope",
+        "scope": "Nonempty rectangular integer matrices with at most six rows and six columns in a fixed standard ambient integer lattice. The Gram matrix here is B-transpose times B; arithmetic recovery uses an explicitly retained copy of B.",
+        "rationale": "The declared standard-metric column Gram construction and explicit retained-matrix sidecar are supported as the exact bounded representation contract, not as a benchmark or a novel mathematical theorem. The pinned engineering evaluation records the rank-one equal-column-Gram witness (25; indices 5 and 1), and the original B3 research and independent W3 review separate real coverage and integral generation. B3's aggregate BB^T witness is a different Gram convention, not evidence of identical B^T B for its four-column families. The rank-one fixture is directly relevant to the stated convention. The with-matrix branch is exact only because the complete input and ambient identification remain present; the Gram-only branch expressly forgets the original matrix, so it cannot certify its saturation index. The preconditions and dimensions are fixed, not new measured coverage; the older engineering eval predates these adapter definitions and does not independently exercise their transport implementations. No new trials or arithmetic derivation.",
+        "evidence": [
+          {
+            "commit": "361b6f30792e8f66b23ece574c2aaabc67813da5",
+            "path": "lab/factory/engine/method_evals.py",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          },
+          {
+            "commit": "361b6f30792e8f66b23ece574c2aaabc67813da5",
+            "path": "lab/factory/knowledge/methods/EVAL_RESULTS.json",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          },
+          {
+            "commit": "c9a0cf4e3a96cb9a972f5a8455ebeeb6db3f4f7d",
+            "path": "lab/factory/reviews/RH26-B3-R-9d0807ae/W3-RH26-B3R-20261124T2345Z-v1/REVIEW.md",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "9d0807ae5acc201d2a2069a97f7494dbd688c0b5",
+            "path": "lab/factory/work/RH26-B3/W2-RH26-B3-20261124T2225Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "280e49a9a22d1d9bc0ff12744cdc770dab66cda1",
+            "path": "lab/factory/engine/METHOD_CARTOGRAPHY.md"
+          }
+        ]
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "4dfeee27af3ce95732cf49023edacfb7bf3f8797",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-366919d2-36c8-8333-be30-b7c19581acfb/366919d2-36c8-8333-be30-b7c19581acfb/METHODS.json"
+        },
+        "task_id": "maint:CURATOR-open-366919d2-36c8-8333-be30-b7c19581acfb",
+        "contributors": [
+          "CURATOR"
         ],
         "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
       },
@@ -5282,8 +5379,64 @@
         ],
         "attribution": "historical extraction; original-result reviews do not assess this method definition"
       },
-      "review_state": "unassessed-extraction",
-      "assessments": []
+      "review_state": "supported-within-scope",
+      "assessments": [
+        {
+          "id": "assessment:2f8840a663d85b77610b236ba0ddce67937af5df1f2c62f62dcce8ad158b8e00",
+          "assessment": {
+            "method_ref": {
+              "commit": "476c69529041663d901384ba968f04acf590a9aa",
+              "method_id": "integer-matrix-gram-transport",
+              "method_sha256": "11464c72247a008def43e0746bec91768972c7e8480a9f2c3b257f81414cd7a8",
+              "path": "lab/factory/knowledge/methods/seeds/20261125-transports.json",
+              "repository": "bombadil-labs/ym-frontier-lab"
+            },
+            "verdict": "supported-within-scope",
+            "scope": "Nonempty rectangular integer matrices with at most six rows and six columns in a fixed standard ambient integer lattice. The Gram matrix here is B-transpose times B; arithmetic recovery uses an explicitly retained copy of B.",
+            "rationale": "The declared standard-metric column Gram construction and explicit retained-matrix sidecar are supported as the exact bounded representation contract, not as a benchmark or a novel mathematical theorem. The pinned engineering evaluation records the rank-one equal-column-Gram witness (25; indices 5 and 1), and the original B3 research and independent W3 review separate real coverage and integral generation. B3's aggregate BB^T witness is a different Gram convention, not evidence of identical B^T B for its four-column families. The rank-one fixture is directly relevant to the stated convention. The with-matrix branch is exact only because the complete input and ambient identification remain present; the Gram-only branch expressly forgets the original matrix, so it cannot certify its saturation index. The preconditions and dimensions are fixed, not new measured coverage; the older engineering eval predates these adapter definitions and does not independently exercise their transport implementations. No new trials or arithmetic derivation.",
+            "evidence": [
+              {
+                "commit": "361b6f30792e8f66b23ece574c2aaabc67813da5",
+                "path": "lab/factory/engine/method_evals.py",
+                "repository": "bombadil-labs/ym-frontier-lab"
+              },
+              {
+                "commit": "361b6f30792e8f66b23ece574c2aaabc67813da5",
+                "path": "lab/factory/knowledge/methods/EVAL_RESULTS.json",
+                "repository": "bombadil-labs/ym-frontier-lab"
+              },
+              {
+                "commit": "c9a0cf4e3a96cb9a972f5a8455ebeeb6db3f4f7d",
+                "path": "lab/factory/reviews/RH26-B3-R-9d0807ae/W3-RH26-B3R-20261124T2345Z-v1/REVIEW.md",
+                "repository": "bombadil-labs/ym-frontier-lab"
+              },
+              {
+                "repository": "bombadil-labs/research-lab",
+                "commit": "9d0807ae5acc201d2a2069a97f7494dbd688c0b5",
+                "path": "lab/factory/work/RH26-B3/W2-RH26-B3-20261124T2225Z-v1/REPORT.md"
+              },
+              {
+                "repository": "bombadil-labs/research-lab",
+                "commit": "280e49a9a22d1d9bc0ff12744cdc770dab66cda1",
+                "path": "lab/factory/engine/METHOD_CARTOGRAPHY.md"
+              }
+            ]
+          },
+          "origin": {
+            "artifact": {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "4dfeee27af3ce95732cf49023edacfb7bf3f8797",
+              "path": "lab/factory/cultivation/runs/maint:CURATOR-open-366919d2-36c8-8333-be30-b7c19581acfb/366919d2-36c8-8333-be30-b7c19581acfb/METHODS.json"
+            },
+            "task_id": "maint:CURATOR-open-366919d2-36c8-8333-be30-b7c19581acfb",
+            "contributors": [
+              "CURATOR"
+            ],
+            "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+          },
+          "independence_verified": true
+        }
+      ]
     },
     {
       "id": "method:3a70b487015d9304bfe4d5d3e6370f5eb32a424505b43c5a6cf6f6ef8da68d66",
@@ -6702,8 +6855,49 @@
         ],
         "attribution": "historical extraction; original-result reviews do not assess this method definition"
       },
-      "review_state": "unassessed-extraction",
-      "assessments": []
+      "review_state": "supported-within-scope",
+      "assessments": [
+        {
+          "id": "assessment:08151f0c0b021dc74ce240998fbe87e707bcb3ff0415cefb480c64112354353c",
+          "assessment": {
+            "method_ref": {
+              "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+              "method_id": "operator-change-of-representation",
+              "method_sha256": "c45fac2146e75727d8ad4f166acb6fe1fb112f43c8d5cce28a915c874c368467",
+              "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+              "repository": "bombadil-labs/ym-frontier-lab"
+            },
+            "verdict": "supported-within-scope",
+            "scope": "The source-defined arithmetic transform, logarithmic coordinate and smoothing operator, with explicit domain and truncation.",
+            "rationale": "Existing RH26-C1 written argument and exact-commit independent W2 review support this source-defined procedure: the unnormalized retarded ramp intertwines arithmetic dilation with log translation, and its distributional Green operator recovers atoms with the specified domain and boundary conventions. The review explicitly distinguishes normalized observation, both homogeneous constants, centered zero-extension boundary distributions, arithmetic M\u00f6bius inversion, log-weight multiplication and truncation. Its signed late-window null witness rules out reconstruction from arbitrary late observations. This is support for the declared source-defined scope, not a universal transform, a proof of the analytic window criterion, a theta-lift equivalence, or a new derivation.",
+            "evidence": [
+              {
+                "commit": "be0866084a65829ad080e1f79ddb92732055bded",
+                "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/REPORT.md",
+                "repository": "bombadil-labs/ym-frontier-lab"
+              },
+              {
+                "commit": "16ea2f4cb2d78dc8e1d8ff9d3c2336ae99591ef3",
+                "path": "lab/factory/reviews/RH26-C1-R-be086608/W2-RH26-C1R-20261124T1425Z-v1/REPORT.md",
+                "repository": "bombadil-labs/ym-frontier-lab"
+              }
+            ]
+          },
+          "origin": {
+            "artifact": {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "4dfeee27af3ce95732cf49023edacfb7bf3f8797",
+              "path": "lab/factory/cultivation/runs/maint:CURATOR-open-366919d2-36c8-8333-be30-b7c19581acfb/366919d2-36c8-8333-be30-b7c19581acfb/METHODS.json"
+            },
+            "task_id": "maint:CURATOR-open-366919d2-36c8-8333-be30-b7c19581acfb",
+            "contributors": [
+              "CURATOR"
+            ],
+            "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+          },
+          "independence_verified": true
+        }
+      ]
     },
     {
       "id": "method:a53a15aad8c3a54e402206034231bb0c85989c4b61396036923b775d45af884e",
@@ -13474,6 +13668,31 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:b5805455591cd10b28974ff8d2c37d443abaff6ad6128a368b68a7d4a2e1ed23",
+      "predicate": "assessed_method",
+      "roles": {
+        "record": [
+          "assessment:08151f0c0b021dc74ce240998fbe87e707bcb3ff0415cefb480c64112354353c"
+        ],
+        "method": [
+          "method:a142824cece36180c4601338e79d16ac6bbb7090ba3ebd9bef14276f12ec5911"
+        ]
+      },
+      "scope": "The source-defined arithmetic transform, logarithmic coordinate and smoothing operator, with explicit domain and truncation.",
+      "evidence": [
+        {
+          "commit": "be0866084a65829ad080e1f79ddb92732055bded",
+          "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/REPORT.md",
+          "repository": "bombadil-labs/ym-frontier-lab"
+        },
+        {
+          "commit": "16ea2f4cb2d78dc8e1d8ff9d3c2336ae99591ef3",
+          "path": "lab/factory/reviews/RH26-C1-R-be086608/W2-RH26-C1R-20261124T1425Z-v1/REPORT.md",
+          "repository": "bombadil-labs/ym-frontier-lab"
+        }
+      ]
+    },
+    {
       "id": "assertion:b6f46681c3b2554889aef03ffe7986a6018591f62af9049dc1038b09532a9942",
       "predicate": "indexed_by",
       "roles": {
@@ -13708,6 +13927,46 @@
           "path": "lab/factory/knowledge/methods/seeds/20261125.json",
           "method_id": "transported-lattice-index",
           "method_sha256": "96395721bf22905f57b977d3354171e400733bcc4bebdf5b21908d133da8aab4"
+        }
+      ]
+    },
+    {
+      "id": "assertion:c2b5d05d3351b2b11d80679b41d5f98365c938848ef86db1fca27136cf1acd90",
+      "predicate": "assessed_method",
+      "roles": {
+        "record": [
+          "assessment:2f8840a663d85b77610b236ba0ddce67937af5df1f2c62f62dcce8ad158b8e00"
+        ],
+        "method": [
+          "method:38dd5510d183f19ece315824e1daf0ed89137ed1fb1af026084d326da2a3a20d"
+        ]
+      },
+      "scope": "Nonempty rectangular integer matrices with at most six rows and six columns in a fixed standard ambient integer lattice. The Gram matrix here is B-transpose times B; arithmetic recovery uses an explicitly retained copy of B.",
+      "evidence": [
+        {
+          "commit": "361b6f30792e8f66b23ece574c2aaabc67813da5",
+          "path": "lab/factory/engine/method_evals.py",
+          "repository": "bombadil-labs/ym-frontier-lab"
+        },
+        {
+          "commit": "361b6f30792e8f66b23ece574c2aaabc67813da5",
+          "path": "lab/factory/knowledge/methods/EVAL_RESULTS.json",
+          "repository": "bombadil-labs/ym-frontier-lab"
+        },
+        {
+          "commit": "c9a0cf4e3a96cb9a972f5a8455ebeeb6db3f4f7d",
+          "path": "lab/factory/reviews/RH26-B3-R-9d0807ae/W3-RH26-B3R-20261124T2345Z-v1/REVIEW.md",
+          "repository": "bombadil-labs/ym-frontier-lab"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "9d0807ae5acc201d2a2069a97f7494dbd688c0b5",
+          "path": "lab/factory/work/RH26-B3/W2-RH26-B3-20261124T2225Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "280e49a9a22d1d9bc0ff12744cdc770dab66cda1",
+          "path": "lab/factory/engine/METHOD_CARTOGRAPHY.md"
         }
       ]
     },
@@ -15478,6 +15737,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "478190fb13766bc88c05fcf6b1e378d38dc74f812638070ed5e228f31188622a",
-  "content_sha256": "3298d0b8bf351378c65c91fe112a7b4b10a088cd6e40fe85ccadb4b3290d0b4b"
+  "methods_digest": "4706edcf61944a964d5c275ff1c20ef6828f577005f9d1bf6483180c585440c4",
+  "content_sha256": "fe68be98af8ff96f4f09a64a1d29818e33179f349aa0b7943a858fac73afd39c"
 }

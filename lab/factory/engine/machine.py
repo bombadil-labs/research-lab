@@ -260,7 +260,8 @@ def apply(old,c,p,f):
         require(p.worker=='GATEWAY' and c.get('type')=='reconcile_outbox',
                 'Projector can only reconcile effects')
     else:
-        require(p.role=='front_desk' or p.worker in old['workers'],'Unregistered worker')
+        from visitors import known as known_worker
+        require(p.role=='front_desk' or known_worker(old,f.control,p.worker),'Unregistered worker')
     fp=digest({'command':c,'principal':[p.worker,p.role]})
     prior=old['_engine']['receipts'].get(c['id'])
     if prior:
@@ -271,7 +272,10 @@ def apply(old,c,p,f):
     require(f.control.get('enabled') or p.role=='front_desk','Lab disabled')
     from cultivation import identity_gate
     identity_gate(old,c,p)
+    from visitors import gate as visitor_gate, retire as retire_visitors
+    visitor_registration=visitor_gate(old,c,p,f)
     s=deepcopy(old); m=s['_engine']; typ=c.get('type'); now=dt(f.now)
+    if visitor_registration: s['workers'][p.worker]=visitor_registration
     before=m['mode']; data=c.get('data',{})
     require(isinstance(data,dict),'Data must be object')
     effects=[]; response={}
@@ -1063,6 +1067,7 @@ def apply(old,c,p,f):
     else:
         raise Rejected('Unknown command type')
 
+    retire_visitors(s,f.now)
     s['revision']+=1;s['last_writer']='gateway:'+p.worker;s['updated_at']=f.now
     receipt={'schema':'lab-command-receipt-v1','id':c['id'],'fingerprint':fp,'status':'accepted',
              'type':typ,'worker_id':p.worker,'revision':s['revision'],'recorded_at':f.now,'response':response}

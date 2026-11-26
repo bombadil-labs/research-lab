@@ -62,7 +62,8 @@
     "external_repository_mutations": false,
     "public_publication_or_contact": false,
     "pause_registered_research_workers_after_proposal_gate": true,
-    "autonomous_resume_after_approval_gate": false
+    "autonomous_resume_after_approval_gate": false,
+    "visitor_exception": "Front desk only: bounded trusted visitor grants in visitor_policy. Resident or maintenance jobs must not create agents, schedules or grants under this exception."
   },
   "on_exhaustion": {
     "role": "ideator",
@@ -105,5 +106,130 @@
     "configuration": "main:lab/factory/engine/CULTIVATION.json",
     "experiments_allowed": false,
     "scheduling_authority": "Only the installed maintenance job, through admitted prepare/readback/ack; HEALTH re-arm only acknowledged maintenance-owned idle dormancy after a semantic delta."
+  },
+  "visitor_policy": {
+    "schema": "lab-visitor-policy-v1",
+    "enabled": true,
+    "max_concurrent": 1,
+    "authorization": {
+      "date": "2026-11-26",
+      "user_words": [
+        "Let’s enable visitors? Eventually I’ll get a Claude or Gemini running here with you.",
+        "Let’s just do it to get unblocked yeah?",
+        "Can you please finish and deploy the remaining fixes in this turn?"
+      ],
+      "scope": "Four exact deadlocked method reviews only; no new science, no paid compute, one visitor at a time within ordinary capacity."
+    },
+    "resident_contexts": {
+      "W1": "6af9230d-5e10-83ea-b205-d396150fc5b6",
+      "W2": "6b0671bc-0928-83e8-a204-70767f0e633b",
+      "W3": "6af90a3a-b2a4-83e9-be3c-dc3e58413e73",
+      "CURATOR": "6b074525-d15c-83e9-a5ce-3355778f0a3b",
+      "HEALTH": "6b06dd20-d710-83ea-aa61-ae258f9b3d10"
+    },
+    "review_exclusions": {
+      "method-review:288f61fa07cbe37d0e2794c1": {
+        "task_id": "method-review:288f61fa07cbe37d0e2794c1",
+        "target_commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+        "target_methods": [
+          {
+            "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+            "method_id": "summary-collision",
+            "method_sha256": "f3bb97cdad000146ec72408531e4d975697535d098e3a1613c3adeeccd818928",
+            "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ],
+        "excluded_residents": [
+          "W1",
+          "W2",
+          "W3"
+        ],
+        "evidence_ref": {
+          "branch": "research/project-coordination",
+          "commit": "d2f2e2d79602846b92b969e8066835d9329ad423",
+          "path": "lab/factory/POOL.json",
+          "revision": 349,
+          "decision": "Conservative contributor-independence deadlock reported by W3 at revision 339 and rechecked at 349; front-desk authorized visitors rather than waiving exclusions."
+        }
+      },
+      "method-review:13d029ed1202b329d81532a2": {
+        "task_id": "method-review:13d029ed1202b329d81532a2",
+        "target_commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+        "target_methods": [
+          {
+            "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+            "method_id": "explicit-cost-minimax",
+            "method_sha256": "102f443fe134545373b44296192df0b824a9b09c63f33f670eb67d56b83df49d",
+            "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ],
+        "excluded_residents": [
+          "W1",
+          "W2",
+          "W3"
+        ],
+        "evidence_ref": {
+          "branch": "research/project-coordination",
+          "commit": "d2f2e2d79602846b92b969e8066835d9329ad423",
+          "path": "lab/factory/POOL.json",
+          "revision": 349,
+          "decision": "Conservative contributor-independence deadlock reported by W3 at revision 339 and rechecked at 349; front-desk authorized visitors rather than waiving exclusions."
+        }
+      },
+      "method-review:16581569ae68d0b1d152873d": {
+        "task_id": "method-review:16581569ae68d0b1d152873d",
+        "target_commit": "a50b86ad5d2fc389d5374de92b732f696ead22de",
+        "target_methods": [
+          {
+            "commit": "a50b86ad5d2fc389d5374de92b732f696ead22de",
+            "method_id": "recurrence-window-control",
+            "method_sha256": "4d612d4ab8e66c64b9cd8ce14afd6dd030ccb9fb541da0a4e8786f45544072a6",
+            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-640a5205-44fc-8333-99ad-a2ff3785f51a/640a5205-44fc-8333-99ad-a2ff3785f51a/METHODS.json",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ],
+        "excluded_residents": [
+          "W1",
+          "W2",
+          "W3"
+        ],
+        "evidence_ref": {
+          "branch": "research/project-coordination",
+          "commit": "d2f2e2d79602846b92b969e8066835d9329ad423",
+          "path": "lab/factory/POOL.json",
+          "revision": 349,
+          "decision": "Conservative contributor-independence deadlock reported by W3 at revision 339 and rechecked at 349; front-desk authorized visitors rather than waiving exclusions."
+        }
+      },
+      "method-review:fbbc66dd5ff2afe024b97c72": {
+        "task_id": "method-review:fbbc66dd5ff2afe024b97c72",
+        "target_commit": "17043d89667ba5c3d1ee00bd982c5e1792762e69",
+        "target_methods": [
+          {
+            "commit": "17043d89667ba5c3d1ee00bd982c5e1792762e69",
+            "method_id": "operator-change-of-representation",
+            "method_sha256": "c6a2948c7898dd2ddbc5c2ebf7d4719cbf54ab5f1592308ecf0b568855e74ffb",
+            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-0601f8cb-e56c-8333-aad9-a7210ed66f0a/0601f8cb-e56c-8333-aad9-a7210ed66f0a/METHODS.json",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ],
+        "excluded_residents": [
+          "W1",
+          "W2",
+          "W3"
+        ],
+        "evidence_ref": {
+          "branch": "research/project-coordination",
+          "commit": "d2f2e2d79602846b92b969e8066835d9329ad423",
+          "path": "lab/factory/POOL.json",
+          "revision": 349,
+          "decision": "Conservative contributor-independence deadlock reported by W3 at revision 339 and rechecked at 349; front-desk authorized visitors rather than waiving exclusions."
+        }
+      }
+    },
+    "assignments": {},
+    "runtime_policy": "Front desk records a genuinely distinct new scheduler conversation and its automation ID, one-shot schedule and exact immutable review grant. No current resident can provision a distinct ChatGPT conversation from its existing task thread. Same-thread pilot was paused before granting authority. Separate model adapters require explicit authorization and verified runtime support."
   }
 }

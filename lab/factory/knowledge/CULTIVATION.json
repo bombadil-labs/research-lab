@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 372,
+  "revision": 373,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -68,7 +68,17 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-11-26T19:28:09.965035Z",
+    "enabled": true,
+    "epoch": "45af75e71b8a4abb095c95ef39ac777de52b35f5d1fc24a1691bea65fe08e724",
+    "generation": 18,
+    "hours": 1,
+    "reason": "progress",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "catalog_digest": "05cc8ebe29e5ffd4f9a3a4b693bcd9e2730e665bbcf6c122ec23e53e817e89d8",
     "epoch": "45af75e71b8a4abb095c95ef39ac777de52b35f5d1fc24a1691bea65fe08e724",
@@ -229,7 +239,7 @@
         "priority": 10,
         "review_state": "unassessed-extraction",
         "scope": "A fixed finite dynamical system, prior, time horizons, observed history feature and proper prediction score.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -426,7 +436,7 @@
         "priority": 10,
         "review_state": "unassessed-extraction",
         "scope": "A fixed finite dynamical system, prior, time horizons, observed history feature and proper prediction score.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -772,7 +782,7 @@
         "priority": 0,
         "review_state": "unassessed-extraction",
         "scope": "A fixed integer matrix or source-defined integral recurrence, a specified prime and bounded iteration range.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -1427,7 +1437,7 @@
         "priority": 0,
         "review_state": "unassessed-extraction",
         "scope": "A fixed integer matrix or source-defined integral recurrence, a specified prime and bounded iteration range.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -1863,26 +1873,6 @@
     {
       "artifact": {
         "branch": "research/project-coordination",
-        "commit": "edd0c2809ce8206db929840a8a975ef5d72743ab",
-        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-e763a70b-5e44-8333-bbbf-c5469f9a4468/e763a70b-5e44-8333-bbbf-c5469f9a4468/CULTIVATION.json",
-        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-e763a70b-5e44-8333-bbbf-c5469f9a4468/e763a70b-5e44-8333-bbbf-c5469f9a4468/METHODS.json",
-        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-e763a70b-5e44-8333-bbbf-c5469f9a4468/e763a70b-5e44-8333-bbbf-c5469f9a4468/REPORT.md",
-        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-e763a70b-5e44-8333-bbbf-c5469f9a4468/e763a70b-5e44-8333-bbbf-c5469f9a4468/RESULT.json"
-      },
-      "coverage_complete": true,
-      "epoch": "d32df0b56ab0ac99dbab1751f549567639c62aadf633970b8edc94976f955880",
-      "experiment_tasks": [],
-      "hours": 1,
-      "mode": "audit",
-      "outcome": "progress",
-      "remaining_eligible": 47,
-      "review_tasks": [],
-      "task_id": "maint:CURATOR-open-e763a70b-5e44-8333-bbbf-c5469f9a4468",
-      "useful": true
-    },
-    {
-      "artifact": {
-        "branch": "research/project-coordination",
         "commit": "6cd5bd8b857dc23b25fed7efa4da987eedc5e5e2",
         "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-12fd8a13-bef8-8333-b922-fcf56e343b67/12fd8a13-bef8-8333-b922-fcf56e343b67/CULTIVATION.json",
         "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-12fd8a13-bef8-8333-b922-fcf56e343b67/12fd8a13-bef8-8333-b922-fcf56e343b67/METHODS.json",
@@ -2101,20 +2091,29 @@
       "review_tasks": [],
       "task_id": "maint:CURATOR-open-edbad492-7800-832f-8417-3427b7726b4a",
       "useful": false
+    },
+    {
+      "artifact": {
+        "branch": "research/project-coordination",
+        "commit": "cdecf864692c15d31ec470f0c7b1a3a66e4e1bcb",
+        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-d723471b-ebe8-832f-a137-660bb3a5fa59-r370/d723471b-ebe8-832f-a137-660bb3a5fa59/CULTIVATION.json",
+        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-d723471b-ebe8-832f-a137-660bb3a5fa59-r370/d723471b-ebe8-832f-a137-660bb3a5fa59/METHODS.json",
+        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-d723471b-ebe8-832f-a137-660bb3a5fa59-r370/d723471b-ebe8-832f-a137-660bb3a5fa59/REPORT.md",
+        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-d723471b-ebe8-832f-a137-660bb3a5fa59-r370/d723471b-ebe8-832f-a137-660bb3a5fa59/RESULT.json"
+      },
+      "coverage_complete": true,
+      "epoch": "45af75e71b8a4abb095c95ef39ac777de52b35f5d1fc24a1691bea65fe08e724",
+      "experiment_tasks": [],
+      "hours": 1,
+      "mode": "audit",
+      "outcome": "progress",
+      "remaining_eligible": 37,
+      "review_tasks": [],
+      "task_id": "maint:CURATOR-open-d723471b-ebe8-832f-a137-660bb3a5fa59-r370",
+      "useful": true
     }
   ],
   "request_lineage": {},
   "noops": [],
-  "admissions": [
-    {
-      "task_id": "maint:CURATOR-open-d723471b-ebe8-832f-a137-660bb3a5fa59-r370",
-      "worker_id": "CURATOR",
-      "pool": "maintenance",
-      "kind": "maintenance",
-      "admission_status": "held",
-      "accepted_checkpoints": 0,
-      "progress_status": "no-checkpoint-recorded",
-      "runtime_status": "not-established-by-admission"
-    }
-  ]
+  "admissions": []
 }

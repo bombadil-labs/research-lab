@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 387,
-  "updated_at": "2026-11-26T20:47:21.384167Z",
+  "revision": 388,
+  "updated_at": "2026-11-26T21:24:40.832993Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Admissions: 0 ordinary, 0 maintenance; 3 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
+  "summary": "Admissions: 1 ordinary, 0 maintenance; 2 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
   "active_assignment": null,
   "questions": [
     {
@@ -406,10 +406,21 @@
   },
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
-    "ordinary": 0,
+    "ordinary": 1,
     "maintenance": 0,
     "with_accepted_checkpoints": 0,
-    "ready_tasks": 3,
-    "admissions": []
+    "ready_tasks": 2,
+    "admissions": [
+      {
+        "task_id": "DT26-T1-R-d81baa84",
+        "worker_id": "W2",
+        "pool": "ordinary",
+        "kind": "review",
+        "admission_status": "held",
+        "accepted_checkpoints": 0,
+        "progress_status": "no-checkpoint-recorded",
+        "runtime_status": "not-established-by-admission"
+      }
+    ]
   }
 }

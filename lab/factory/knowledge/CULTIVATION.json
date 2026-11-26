@@ -1,48 +1,117 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 204,
+  "revision": 205,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
+    "decision_ref": "current-chat:2026-11-25:handoff-repair-and-separate-graph-maintenance-pool",
+    "generation": 1,
     "last_observation": {
       "adapter_readback": {
         "default_timezone": "America/New_York",
+        "environment_selection": "inherited",
+        "environments": null,
         "id": "Automation_9f9266668fa8819182d7bc2512642bf6",
         "is_enabled": true,
-        "next_run_time": "2026-11-25T15:25:00-05:00",
+        "next_run_time": "2026-11-25T21:25:00-05:00",
         "run_details": {
           "delivery_status": "unknown",
-          "last_run": null,
-          "latest_result": null
+          "last_run": {
+            "chat_ref": {
+              "id": "6b074525-d15c-83e9-a5ce-3355778f0a3b",
+              "type": "chatgpt"
+            },
+            "completed_at": "2026-11-25T23:26:51.978776Z",
+            "id": "9164c291-2880-8333-984e-b7964d84148d",
+            "recorded_status": "completed",
+            "scheduled_for": "2026-11-25T23:25:00Z",
+            "started_at": "2026-11-25T23:26:05.753415Z"
+          },
+          "latest_result": {
+            "chat_ref": {
+              "id": "6b074525-d15c-83e9-a5ce-3355778f0a3b",
+              "type": "chatgpt"
+            },
+            "completed_at": "2026-11-25T23:26:51.978776Z",
+            "content_text": "The first audit request was accepted at revision 201. I recovered that pending handoff and submitted the claim for the two RH-derived methods rather than opening a duplicate audit. The claim receipt was not available within the three permitted checks, so ownership remains unconfirmed. No experiments, assessments, graph mutations or scheduling changes were made.\n\nOne architectural detail worth noting: CURATOR has its own scheduled job, but shares the lab's three-running-task concurrency limit. It does not consume either of the two dedicated scientific concurrency slots. Graph Validation experiments, however, compete for ordinary research capacity.",
+            "content_truncated": false,
+            "created_at": "2026-11-25T23:26:51.518123Z",
+            "is_failure_message": false,
+            "requires_user_action": false,
+            "run_id": "9164c291-2880-8333-984e-b7964d84148d",
+            "scheduled_for": "2026-11-25T23:25:00Z"
+          }
         },
         "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/New_York:20261125T152500\nRRULE:FREQ=HOURLY;INTERVAL=3\nEND:VEVENT",
         "timing_mode": "exact_schedule",
-        "updated_at": "2026-11-25T20:11:57.993674+00:00"
+        "updated_at": "2026-11-26T00:35:16.662557+00:00"
       },
       "artifact_ref": {
-        "commit": "6f24a4b109dfe843b4425c75e2262624e630248a",
-        "path": "lab/factory/cultivation/observations/install-20261125T201425Z.json",
+        "commit": "1dfc9f5bc867baff7eb63fe7971decfd1ca2be02",
+        "path": "lab/factory/cultivation/observations/handoff-prompt-20261126T003534Z.json",
         "repository": "bombadil-labs/research-lab"
       },
       "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
       "enabled": true,
       "hours": 3,
-      "observed_at": "2026-11-25T20:14:25Z",
-      "own_run_id": null,
-      "pending_commands": [],
-      "prompt_sha256": "d1c8da63d206648b4017a41c0bdf67907a1e5f3bbd4050c99d3d68177c72cd19",
-      "purpose": "Front-desk installation records actual created automation configuration. No claim of a completed run or external delivery.",
-      "receipt_ref": "automations.peek:Automation_9f9266668fa8819182d7bc2512642bf6:20261125T201425Z",
-      "runs": [],
+      "observed_at": "2026-11-26T00:35:34Z",
+      "own_run_id": "9164c291-2880-8333-984e-b7964d84148d",
+      "prompt_sha256": "73e8d26671f03732796962fba9da154f69101357e8ead6211f327af7bdcc921b",
+      "prompt_source": {
+        "commit": "57b51a0a9907f781ab2f3bdc3e7902e48c811686",
+        "path": "lab/factory/engine/CULTIVATION_PROMPT.md",
+        "repository": "bombadil-labs/research-lab"
+      },
+      "purpose": "Actual prompt-only deployment readback after merged PR #17. The saved prompt equals main CULTIVATION_PROMPT.md at commit 57b51a0a9907f781ab2f3bdc3e7902e48c811686. Schedule, enabled state, timing, timezone and environment settings were verified unchanged. Runtime fields are recorded scheduler observations, not physical-liveness or external-delivery proof. Pending command inventory was not audited in this configuration readback.",
+      "receipt_ref": "automations.peek:Automation_9f9266668fa8819182d7bc2512642bf6:20261126T003534Z",
+      "runs": [
+        {
+          "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
+          "completed_at": "2026-11-26T00:02:34.439297Z",
+          "recorded_status": "completed",
+          "run_id": "dab882df-cd68-8333-9229-f3e2192fd412",
+          "started_at": "2026-11-26T00:01:50.787221Z",
+          "state": "terminal",
+          "worker_id": "W1"
+        },
+        {
+          "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
+          "completed_at": "2026-11-26T00:25:17.506452Z",
+          "recorded_status": "completed",
+          "run_id": "8b31c740-ad58-8320-9a10-4ca888fb483b",
+          "started_at": "2026-11-26T00:24:46.818604Z",
+          "state": "terminal",
+          "worker_id": "W2"
+        },
+        {
+          "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
+          "completed_at": "2026-11-25T23:41:51.732507Z",
+          "recorded_status": "completed",
+          "run_id": "88958649-1c2c-832f-9e54-032df192e250",
+          "started_at": "2026-11-25T23:40:59.901326Z",
+          "state": "terminal",
+          "worker_id": "W3"
+        },
+        {
+          "automation_id": "Automation_6671aff3269081919b1815c32a757238",
+          "completed_at": "2026-11-25T13:05:36.094035Z",
+          "recorded_status": "completed",
+          "run_id": "4f5c6b05-5de4-832c-b515-e2c667598e3d",
+          "started_at": "2026-11-25T13:04:13.258612Z",
+          "state": "terminal",
+          "worker_id": "HEALTH"
+        }
+      ],
       "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/New_York:20261125T152500\nRRULE:FREQ=HOURLY;INTERVAL=3\nEND:VEVENT",
       "schema": "lab-cultivation-scheduler-observation-v1",
       "timezone": "America/New_York",
       "timing_mode": "exact_schedule",
       "trust": "cooperative adapter snapshot; external runtime not independently authenticated by GitHub",
-      "updated_at": "2026-11-25T20:11:57.993674+00:00"
+      "updated_at": "2026-11-26T00:35:16.662557+00:00"
     },
-    "state": "registered"
+    "reconciliation_required": false,
+    "state": "enabled"
   },
   "pending_effect": null,
   "inventory": {

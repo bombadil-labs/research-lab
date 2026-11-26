@@ -716,6 +716,15 @@
       }
     },
     {
+      "id": "artifact:685a425c59f936f4774601d3e2c76acac7f806719edcecbd8100c550687def55",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "4e7e16faf9d88e6d089b1b61338b989bf3b886a9",
+        "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:6c25c8ebda35dd6fed2343a7226c27281904ea910fdb12ab37f85b0a3f542011",
       "kind": "ArtifactRevision",
       "ref": {
@@ -2567,6 +2576,49 @@
       ]
     },
     {
+      "id": "claim:0a41768eb735719ed063abe5076ee6faeda8079b27d0ce736359444a986716a0",
+      "kind": "ClaimRevision",
+      "logical_id": "DT26-T2:repair-cost:v1",
+      "statement": "At rule30 n=6 the gate-bit refinement has 47 occupied labels but is not joint-action stable; stable quotient has 62 labels and six fixed-width index bits, same width as full state.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "rules": [
+          30,
+          204
+        ],
+        "n": 6,
+        "actions": [
+          "E",
+          "U"
+        ],
+        "observable": "cyclic XOR D",
+        "undefined": "unique predecessor absent or nonunique"
+      },
+      "assumptions": [
+        "Exact frozen enumeration and tagged partial transition semantics."
+      ],
+      "limitations": [
+        "No measured storage or speed advantage."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/PLAN.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/refine.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/TABLES.json"
+        }
+      ]
+    },
+    {
       "id": "claim:11af5766d349b7814b7d36bb234223f1c5217e15d864f3fd345114e2e4d0a59b",
       "kind": "ClaimRevision",
       "logical_id": "RH26-B3-source-separation",
@@ -4371,6 +4423,49 @@
       ]
     },
     {
+      "id": "claim:7f3353ed863785be10111d4677b36009bbae678bb248cb0844eb8d9cda8dd5ef",
+      "kind": "ClaimRevision",
+      "logical_id": "DT26-T2:safe-restriction:v1",
+      "statement": "The rule30 n=6 one-step safe U subset consists of the two alternating fixed points, and is closed under both E and U; it covers only 2 of 41 defined microstates.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "rules": [
+          30,
+          204
+        ],
+        "n": 6,
+        "actions": [
+          "E",
+          "U"
+        ],
+        "observable": "cyclic XOR D",
+        "undefined": "unique predecessor absent or nonunique"
+      },
+      "assumptions": [
+        "Exact frozen enumeration and tagged partial transition semantics."
+      ],
+      "limitations": [
+        "Does not represent U outside this subset."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/PLAN.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/refine.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/TABLES.json"
+        }
+      ]
+    },
+    {
       "id": "claim:82bbea229593159074388a46dceca5ff80a9bf43851e44832375b04ef333081e",
       "kind": "ClaimRevision",
       "logical_id": "HP26-L2-alignment",
@@ -5136,6 +5231,49 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "87cb41ed1261d11292cd5bdd0683b87a0868d9ba",
           "path": "lab/factory/research-programs/DT26-DOMAIN-TRANSPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:cad5333d05080219f8a4a33efb03f640dc35e9144dc04bd4a0d79d059dfaa9ea",
+      "kind": "ClaimRevision",
+      "logical_id": "DT26-T2:stable-refinement:v1",
+      "statement": "Rule30 at n=6 refines 32 D labels to 62 stable joint E,U labels in one strict round; all 30 split pairs have E as a shortest distinguishing word. Identity204 remains at 32.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "rules": [
+          30,
+          204
+        ],
+        "n": 6,
+        "actions": [
+          "E",
+          "U"
+        ],
+        "observable": "cyclic XOR D",
+        "undefined": "unique predecessor absent or nonunique"
+      },
+      "assumptions": [
+        "Exact frozen enumeration and tagged partial transition semantics."
+      ],
+      "limitations": [
+        "No extrapolation to other rules/sizes, no new minimization theorem."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/PLAN.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/refine.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/TABLES.json"
         }
       ]
     },
@@ -12473,6 +12611,83 @@
     },
     {
       "kind": "MethodUse",
+      "id": "use:d0dd73cc01a32858f7108a132f8215ab173b982f12429516d59d4d2ad5f18dc8",
+      "use": {
+        "id": "DT26-T2-summary-collision-reference",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "summary-collision",
+          "method_sha256": "f3bb97cdad000146ec72408531e4d975697535d098e3a1613c3adeeccd818928"
+        },
+        "selection": "selected",
+        "use_mode": "reference",
+        "outcome": "useful-positive",
+        "rationale": "Reviewed exact target/fiber criterion informed the independent signature and pairwise validation plan; no implementation adopted and no savings measured.",
+        "scope": "Only frozen two 64-state finite partial CA instances.",
+        "context": {
+          "finite_domain": true,
+          "exact_target": true
+        },
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+            "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/PLAN.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+            "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/refine.js"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+            "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/TABLES.json"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": 0.001
+          },
+          "validation": {
+            "seconds": 0.002
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "4e7e16faf9d88e6d089b1b61338b989bf3b886a9",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/METHODS.json"
+        },
+        "task_id": "DT26-T2",
+        "contributors": [
+          "W1"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "conditions-satisfied",
+        "mismatched": [],
+        "unknown": []
+      }
+    },
+    {
+      "kind": "MethodUse",
       "id": "use:dcbcb031c3a8c1f4cefa0ced598640e7b8a008e6957bd28065828d4b589121d8",
       "use": {
         "id": "DT26-E-G-decline-two-join-pareto",
@@ -18362,6 +18577,36 @@
       "scope": "Retrieval vocabulary hierarchy"
     },
     {
+      "id": "assertion:93e8e749a3029f3098da22a71bf05e1e00fac33bbedc13a997535fff8660b4d3",
+      "predicate": "used_method",
+      "roles": {
+        "record": [
+          "use:d0dd73cc01a32858f7108a132f8215ab173b982f12429516d59d4d2ad5f18dc8"
+        ],
+        "method": [
+          "method:288f61fa07cbe37d0e2794c1f3e2be34583d0401fa35824397a06cf01af4c43a"
+        ]
+      },
+      "scope": "Only frozen two 64-state finite partial CA instances.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/PLAN.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/refine.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/TABLES.json"
+        }
+      ]
+    },
+    {
       "id": "assertion:9519fc249fb3ac782b81ad0d7a1fcce20e81fd7784140c636e2d4ff353493928",
       "predicate": "reported_in",
       "roles": {
@@ -18511,6 +18756,30 @@
         ]
       },
       "scope": "Retrieval vocabulary hierarchy"
+    },
+    {
+      "id": "assertion:9867070af2f05fd83c8415a378885cb70a651617f8979b98ad6a68b6bca51a90",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:cad5333d05080219f8a4a33efb03f640dc35e9144dc04bd4a0d79d059dfaa9ea"
+        ],
+        "artifact": [
+          "artifact:685a425c59f936f4774601d3e2c76acac7f806719edcecbd8100c550687def55"
+        ],
+        "question": [
+          "question:dt26-partial-transport"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "4e7e16faf9d88e6d089b1b61338b989bf3b886a9",
+        "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-26T23:12:48.019884Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:986ab19fde64a5b99c03e98ad4253b8cb0ff6632729ad287a33024cc709d7514",
@@ -19940,6 +20209,30 @@
           "method_sha256": "ccd9de18b7059719c336997e500591b0ece9ffff197f1a86a80d18e2e88dffb6"
         }
       ]
+    },
+    {
+      "id": "assertion:b9e1e44c5abcdfc221a4016bc08f41ea0dd852b7caecd31d29f7e560f8f7de87",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:0a41768eb735719ed063abe5076ee6faeda8079b27d0ce736359444a986716a0"
+        ],
+        "artifact": [
+          "artifact:685a425c59f936f4774601d3e2c76acac7f806719edcecbd8100c550687def55"
+        ],
+        "question": [
+          "question:dt26-partial-transport"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "4e7e16faf9d88e6d089b1b61338b989bf3b886a9",
+        "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-26T23:12:48.019884Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:b9f9b6e557770a1dc00777716ec6d9c2c891cf08a1095e989c8d355cfeb215c5",
@@ -22352,6 +22645,30 @@
       "scope": "Retrieval vocabulary hierarchy"
     },
     {
+      "id": "assertion:fca8c55729b80eb4888f862ca3e5ec2d134b7ad4ebd407ddd8c1b8b8d9eef797",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:7f3353ed863785be10111d4677b36009bbae678bb248cb0844eb8d9cda8dd5ef"
+        ],
+        "artifact": [
+          "artifact:685a425c59f936f4774601d3e2c76acac7f806719edcecbd8100c550687def55"
+        ],
+        "question": [
+          "question:dt26-partial-transport"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "4e7e16faf9d88e6d089b1b61338b989bf3b886a9",
+        "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-26T23:12:48.019884Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:fcf3319c140dbe7540c043e6cf66aa339f68ef9a5fcab889843df7c58b929ad7",
       "predicate": "indexed_by",
       "roles": {
@@ -22450,6 +22767,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "4a423c98145d561b7834a3f0103bad8cc0aaeef0815a7aaf34e1041eba695183",
-  "content_sha256": "684796137daee7414a800d1602ded612b94da2503ab6598b49cd02f56e5e09c7"
+  "methods_digest": "82e128caf0f811eaebec1ccdbaa91b4ddca21ee893096a9034253d7bb84e3b9c",
+  "content_sha256": "41567ae15dc2c87d62b0af68ac04da582a00b8781abc49b5403598f7819255fe"
 }

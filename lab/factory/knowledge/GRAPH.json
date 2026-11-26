@@ -545,6 +545,15 @@
       }
     },
     {
+      "id": "artifact:3299a2cbf343aee212e2aedbcbfdd14cdf7c3e8b0e65a3c99aa6e117fd0d21d3",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "4dffe34ebff13b48c3967abe0638bcc1a38bf601",
+        "path": "lab/factory/work/DT26-E-B/W3-DT26-E-B-20261126T1845Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:32bc1c0cee20a615ef735c631f0debaf8c919aa9e879a9dbf528a178d5b73e93",
       "kind": "ArtifactRevision",
       "ref": {
@@ -4614,6 +4623,40 @@
       ]
     },
     {
+      "id": "claim:cbfb4b961ac32925ffc1466b22ce21280f4e7c92ac507608f64cc36094e69b3e",
+      "kind": "ClaimRevision",
+      "logical_id": "DT26-EB-cost-scope",
+      "statement": "The source-only arm completed the fixed finite benchmark before new method retrieval; execution and validation local times are measured but discovery/retrieval costs unknown, and resident prior graph familiarity and design authorship remain uncontrolled. No graph-utility conclusion from this arm alone.",
+      "evidence_level": "operational",
+      "scope": {
+        "domain": "W3 original source-only arm and local cost ledger"
+      },
+      "assumptions": [
+        "Actual source access ledger and freeze provenance"
+      ],
+      "limitations": [
+        "Not blind, randomized, causally identified, or a complete end-to-end cost match",
+        "No sibling result inspected"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ec505899b7a35b4cb33fc49940a82c1835033a54",
+          "path": "lab/factory/work/DT26-E-B/W3-DT26-E-B-20261126T1845Z-v1/PLAN.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ec505899b7a35b4cb33fc49940a82c1835033a54",
+          "path": "lab/factory/work/DT26-E-B/W3-DT26-E-B-20261126T1845Z-v1/COSTS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ec505899b7a35b4cb33fc49940a82c1835033a54",
+          "path": "lab/factory/work/DT26-E-B/W3-DT26-E-B-20261126T1845Z-v1/RUN-HASHES.txt"
+        }
+      ]
+    },
+    {
       "id": "claim:d8a746a0d28622ae9bb04b87a14ffdee73735fde65bd283f11c6dab10cd7d605",
       "kind": "ClaimRevision",
       "logical_id": "RH26-C3:directional-ledger:v1",
@@ -4768,6 +4811,34 @@
       ]
     },
     {
+      "id": "claim:e6366e6e1199c4277bd858ad1847b784941aaac51f8c16444d1d31e53accb9c8",
+      "kind": "ClaimRevision",
+      "logical_id": "DT26-EB-domain-collision",
+      "statement": "S3 preserves all one-action tagged outcomes yet fails the two-action CA word at both N: (1,2),(1,10) at N12 and (1,2),(1,14) at N20 share S3 but one inversion fails at position 2 and the other succeeds. S4's additional gcd of the prospective sum distinguishes these pairs and passes the frozen horizon-2 census.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "N12 and N20, exact S3/S4 and CA word from frozen benchmark"
+      },
+      "assumptions": [
+        "C adds v to u modulo N, A requires u a unit"
+      ],
+      "limitations": [
+        "No claim of arbitrary repeated composition, global minimality or novelty"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "87cb41ed1261d11292cd5bdd0683b87a0868d9ba",
+          "path": "lab/factory/research-programs/DT26-DOMAIN-TRANSPORT/EVAL-CHALLENGE.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ec505899b7a35b4cb33fc49940a82c1835033a54",
+          "path": "lab/factory/work/DT26-E-B/W3-DT26-E-B-20261126T1845Z-v1/SUMMARY.json"
+        }
+      ]
+    },
+    {
       "id": "claim:e6376b3ae978a24094b88ce2e28ff615a92854441f4f5ca254bd8544505d3011",
       "kind": "ClaimRevision",
       "logical_id": "rh26-a3:lift-difference",
@@ -4802,6 +4873,42 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "4446dc9ac60334173977d59b6b8ef416066f51dc",
           "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/a3.py"
+        }
+      ]
+    },
+    {
+      "id": "claim:e87b62162771a18b30286486afb4b7d1ba7e5807762fe21400934e32db1b622c",
+      "kind": "ClaimRevision",
+      "logical_id": "DT26-EB-horizon-adequacy",
+      "statement": "For both frozen N=12,20 modular partial-action instances, all six summaries preserve the empty-word observable, S3/S4/S5 preserve all length<=1 tagged outputs, and only S4/S5 preserve all length<=2 outputs. S4 occupies 80 labels at both N; S5 144/400. Exact finite enumeration, independent review pending.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "X_N=(Z/NZ)^2 for N=12,20 only",
+        "target": "13 frozen ordered words, tagged success or first failure; six frozen summaries"
+      },
+      "assumptions": [
+        "Source-defined actions and candidate labels, exact deterministic integer arithmetic",
+        "All ordered microstates enumerated once"
+      ],
+      "limitations": [
+        "No conclusion for longer words, untested N, arbitrary compression, or physical system",
+        "Occupied index width excludes encoder/codebook costs"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "87cb41ed1261d11292cd5bdd0683b87a0868d9ba",
+          "path": "lab/factory/research-programs/DT26-DOMAIN-TRANSPORT/EVAL-CHALLENGE.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ec505899b7a35b4cb33fc49940a82c1835033a54",
+          "path": "lab/factory/work/DT26-E-B/W3-DT26-E-B-20261126T1845Z-v1/SUMMARY.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ec505899b7a35b4cb33fc49940a82c1835033a54",
+          "path": "lab/factory/work/DT26-E-B/W3-DT26-E-B-20261126T1845Z-v1/run.py"
         }
       ]
     },
@@ -10146,6 +10253,11 @@
       "question_id": "contextual-continuation-deficiency"
     },
     {
+      "id": "question:dt26-graph-efficacy",
+      "kind": "Question",
+      "question_id": "dt26-graph-efficacy"
+    },
+    {
       "id": "question:gluing-adequacy",
       "kind": "Question",
       "question_id": "gluing-adequacy"
@@ -12868,6 +12980,30 @@
       ]
     },
     {
+      "id": "assertion:2e7748a3df6c37684c0dc7663f6e29cd0d95ad43e0296ddf33b55e78c5b5a8bc",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:e87b62162771a18b30286486afb4b7d1ba7e5807762fe21400934e32db1b622c"
+        ],
+        "artifact": [
+          "artifact:3299a2cbf343aee212e2aedbcbfdd14cdf7c3e8b0e65a3c99aa6e117fd0d21d3"
+        ],
+        "question": [
+          "question:dt26-graph-efficacy"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "4dffe34ebff13b48c3967abe0638bcc1a38bf601",
+        "path": "lab/factory/work/DT26-E-B/W3-DT26-E-B-20261126T1845Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-26T18:50:30.636993Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:2eab1137f84e091adb55524c1710cd4fa8dbeec7125ce6f6eaf7fb98d34ac2be",
       "predicate": "broader_concept",
       "roles": {
@@ -15554,6 +15690,30 @@
       ]
     },
     {
+      "id": "assertion:71b229148d3bcd3dcead56c3efe3a9a4513e7b1aa69cb66532d67ef31bcfabe4",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:cbfb4b961ac32925ffc1466b22ce21280f4e7c92ac507608f64cc36094e69b3e"
+        ],
+        "artifact": [
+          "artifact:3299a2cbf343aee212e2aedbcbfdd14cdf7c3e8b0e65a3c99aa6e117fd0d21d3"
+        ],
+        "question": [
+          "question:dt26-graph-efficacy"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "4dffe34ebff13b48c3967abe0638bcc1a38bf601",
+        "path": "lab/factory/work/DT26-E-B/W3-DT26-E-B-20261126T1845Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-26T18:50:30.636993Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:72d0d96f0f2391ac2bd3f93fefc7c9c9f4a0266ce0d1d9f49dc674ae60548526",
       "predicate": "assessed_method",
       "roles": {
@@ -17981,6 +18141,30 @@
       },
       "asserted_by": "W2",
       "recorded_at": "2026-11-24T23:28:15.210735Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:b319eef59443136df4d11e4adfba37f8be6d0e8f40196c0d2913cdaec2f8c795",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:e6366e6e1199c4277bd858ad1847b784941aaac51f8c16444d1d31e53accb9c8"
+        ],
+        "artifact": [
+          "artifact:3299a2cbf343aee212e2aedbcbfdd14cdf7c3e8b0e65a3c99aa6e117fd0d21d3"
+        ],
+        "question": [
+          "question:dt26-graph-efficacy"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "4dffe34ebff13b48c3967abe0638bcc1a38bf601",
+        "path": "lab/factory/work/DT26-E-B/W3-DT26-E-B-20261126T1845Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-26T18:50:30.636993Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -20498,5 +20682,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "e01ea3bc5efb19c596119197f0da873451046b402b0c22367b47dcf806546897",
-  "content_sha256": "011f887dfebb5afec27470bc3124f124ddf79866f0b188ff769e1ecf0429eb9e"
+  "content_sha256": "64307b2cacf94cfbc5e89f5c1f34ab53a40212720cdf534f27c46aa56c0c1c73"
 }

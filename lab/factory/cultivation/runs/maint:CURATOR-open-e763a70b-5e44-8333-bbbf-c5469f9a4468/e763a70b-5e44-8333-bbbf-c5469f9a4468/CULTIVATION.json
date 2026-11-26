@@ -1,0 +1,26 @@
+{
+  "schema": "lab-cultivation-pass-v1",
+  "task_id": "maint:CURATOR-open-e763a70b-5e44-8333-bbbf-c5469f9a4468",
+  "mode": "audit",
+  "epoch": "d32df0b56ab0ac99dbab1751f549567639c62aadf633970b8edc94976f955880",
+  "basis": "existing-evidence-only",
+  "experiments_performed": false,
+  "new_derivations_performed": false,
+  "coverage": "complete",
+  "outcome": "progress",
+  "dispositions": [
+    {
+      "item_id": "audit:method:08ebffe7ff5272c770e66573ec79a9c0e5b09d8d12377c6d8bb836eff45465b0",
+      "status": "disposed",
+      "reason": "The pinned lattice_signature implementation matches the bounded exact integer-input contract: it enforces a nonempty rectangular matrix of at most 6x6 and integer entries, enumerates exact minors with Fraction elimination and gcd, stops at the first vanishing determinantal divisor, and returns rank, divisors, Smith invariant factors and the index in rational-span saturation (zero rank convention one). The prior engineering evaluation records rectangular and zero-rank cases and the equal-column-Gram witness (25, indices 5 and 1). RH26-B3 and its independent W3 review explicitly separate geometric coverage from integral generation and the deficient-rank saturation index from ambient index. The route's empty edge-level requires is not a missing guard: combined_requirements in method_routes.py merges all six declared method preconditions, including integer_matrix_retained, ambient_lattice_fixed and gram_computed. It preserves those carried facts, not reconstructing B from Gram-only data. This supports the declared bounded algorithm and contract, not an execution receipt, general efficient SNF solver, Smith basis, actual height estimate or mathematical novelty. No new execution."
+    },
+    {
+      "item_id": "audit:method:04c125100aca22673fef3125d896ff1c7f112cb9fe1edd959ae61d68e5b0d0da",
+      "status": "disposed",
+      "reason": "The exact original definition is too broad for the evidence. RH26-A3 and its independent W3 review establish a pointwise first-coefficient quotient at modulus four for an even commutator, with a linear finite-difference D and a specified additive coefficient-even local perturbation group 2H; the image is a linear subspace over F2. Merely fixing an arbitrary bounded class of perturbations invisible under base reduction does not establish these conditions, nor the quotient construction or equivalence of vanishing with an allowed perturbation for a class not closed under addition. The original has only lift_class_declared as a guard and does not identify the even-defect restriction, first coefficient, pointwise scope, or coefficient-even versus merely even-valued perturbations. The reviewed alternating rule 110 obstruction is erased by subtracting c(c-1), preserving the exact binary values while leaving the allowed coefficient-even family. The review separately verifies unit conjugacy; this is not arbitrary extension invariance. Retain the original with needs-revision; a prospective narrower definition should state the specific affine class, linear defect action, even g, mod-4/first-coefficient and pointwise scope, plus the negative control. No new derivation or experiment."
+    }
+  ],
+  "amendments": [],
+  "review_requests": [],
+  "experiment_requests": []
+}

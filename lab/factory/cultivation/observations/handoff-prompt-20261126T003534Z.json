@@ -1,0 +1,97 @@
+{
+  "schema": "lab-cultivation-scheduler-observation-v1",
+  "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+  "enabled": true,
+  "hours": 3,
+  "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/New_York:20261125T152500\nRRULE:FREQ=HOURLY;INTERVAL=3\nEND:VEVENT",
+  "prompt_sha256": "73e8d26671f03732796962fba9da154f69101357e8ead6211f327af7bdcc921b",
+  "timing_mode": "exact_schedule",
+  "timezone": "America/New_York",
+  "updated_at": "2026-11-26T00:35:16.662557+00:00",
+  "observed_at": "2026-11-26T00:35:34Z",
+  "receipt_ref": "automations.peek:Automation_9f9266668fa8819182d7bc2512642bf6:20261126T003534Z",
+  "own_run_id": "9164c291-2880-8333-984e-b7964d84148d",
+  "runs": [
+    {
+      "worker_id": "W1",
+      "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
+      "run_id": "dab882df-cd68-8333-9229-f3e2192fd412",
+      "state": "terminal",
+      "recorded_status": "completed",
+      "started_at": "2026-11-26T00:01:50.787221Z",
+      "completed_at": "2026-11-26T00:02:34.439297Z"
+    },
+    {
+      "worker_id": "W2",
+      "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
+      "run_id": "8b31c740-ad58-8320-9a10-4ca888fb483b",
+      "state": "terminal",
+      "recorded_status": "completed",
+      "started_at": "2026-11-26T00:24:46.818604Z",
+      "completed_at": "2026-11-26T00:25:17.506452Z"
+    },
+    {
+      "worker_id": "W3",
+      "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
+      "run_id": "88958649-1c2c-832f-9e54-032df192e250",
+      "state": "terminal",
+      "recorded_status": "completed",
+      "started_at": "2026-11-25T23:40:59.901326Z",
+      "completed_at": "2026-11-25T23:41:51.732507Z"
+    },
+    {
+      "worker_id": "HEALTH",
+      "automation_id": "Automation_6671aff3269081919b1815c32a757238",
+      "run_id": "4f5c6b05-5de4-832c-b515-e2c667598e3d",
+      "state": "terminal",
+      "recorded_status": "completed",
+      "started_at": "2026-11-25T13:04:13.258612Z",
+      "completed_at": "2026-11-25T13:05:36.094035Z"
+    }
+  ],
+  "adapter_readback": {
+    "id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "is_enabled": true,
+    "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/New_York:20261125T152500\nRRULE:FREQ=HOURLY;INTERVAL=3\nEND:VEVENT",
+    "timing_mode": "exact_schedule",
+    "default_timezone": "America/New_York",
+    "updated_at": "2026-11-26T00:35:16.662557+00:00",
+    "next_run_time": "2026-11-25T21:25:00-05:00",
+    "environment_selection": "inherited",
+    "environments": null,
+    "run_details": {
+      "last_run": {
+        "id": "9164c291-2880-8333-984e-b7964d84148d",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-11-25T23:25:00Z",
+        "started_at": "2026-11-25T23:26:05.753415Z",
+        "completed_at": "2026-11-25T23:26:51.978776Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b074525-d15c-83e9-a5ce-3355778f0a3b"
+        }
+      },
+      "latest_result": {
+        "run_id": "9164c291-2880-8333-984e-b7964d84148d",
+        "created_at": "2026-11-25T23:26:51.518123Z",
+        "scheduled_for": "2026-11-25T23:25:00Z",
+        "completed_at": "2026-11-25T23:26:51.978776Z",
+        "content_text": "The first audit request was accepted at revision 201. I recovered that pending handoff and submitted the claim for the two RH-derived methods rather than opening a duplicate audit. The claim receipt was not available within the three permitted checks, so ownership remains unconfirmed. No experiments, assessments, graph mutations or scheduling changes were made.\n\nOne architectural detail worth noting: CURATOR has its own scheduled job, but shares the lab's three-running-task concurrency limit. It does not consume either of the two dedicated scientific concurrency slots. Graph Validation experiments, however, compete for ordinary research capacity.",
+        "content_truncated": false,
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b074525-d15c-83e9-a5ce-3355778f0a3b"
+        },
+        "requires_user_action": false,
+        "is_failure_message": false
+      },
+      "delivery_status": "unknown"
+    }
+  },
+  "purpose": "Actual prompt-only deployment readback after merged PR #17. The saved prompt equals main CULTIVATION_PROMPT.md at commit 57b51a0a9907f781ab2f3bdc3e7902e48c811686. Schedule, enabled state, timing, timezone and environment settings were verified unchanged. Runtime fields are recorded scheduler observations, not physical-liveness or external-delivery proof. Pending command inventory was not audited in this configuration readback.",
+  "prompt_source": {
+    "repository": "bombadil-labs/research-lab",
+    "commit": "57b51a0a9907f781ab2f3bdc3e7902e48c811686",
+    "path": "lab/factory/engine/CULTIVATION_PROMPT.md"
+  }
+}

@@ -2367,8 +2367,49 @@
         ],
         "attribution": "historical extraction; original-result reviews do not assess this method definition"
       },
-      "review_state": "unassessed-extraction",
-      "assessments": []
+      "review_state": "supported-within-scope",
+      "assessments": [
+        {
+          "id": "assessment:2794028f9ea90bdff07b6a5d76bf78ef2e6968097d86ddf4ba39f7f1479ee3db",
+          "assessment": {
+            "method_ref": {
+              "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+              "method_id": "gram-versus-index",
+              "method_sha256": "6c94fec651ea20991573d0b0c71895af55b39435630a3cd468c2e2276d8406d4",
+              "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+              "repository": "bombadil-labs/ym-frontier-lab"
+            },
+            "verdict": "supported-within-scope",
+            "scope": "Explicit finite integer frames with a fixed ambient lattice and comparable real Gram/frame data.",
+            "rationale": "Supported as a bounded existing-evidence diagnostic for fixed integer frames and a specified ambient lattice/metric. B3 and its W3 review establish geometric rank/coverage for nonempty nonzero columns with positive weights, and the finite saturation index from maximal minors, including deficient rank (not ambient index). Uniform scaling preserves normalized projection data while multiplying index by |k|^r. The review's exact four-column families have equal raw aggregate BB^T=50I and normalized sum 2I but indices 1 versus 25; this is equality of the aggregate, not every individual Gram block or full labelled column data. The aligned unimodular converse separates integral generation from spread. State the particular Gram convention and normalization, retain integer generators or an independent arithmetic certificate, and exclude zero columns from normalized projectors. No guarantee of finding a collision in every supplied family, or reconstruction from a positive frame bound, is claimed. Source slope/height, theta norm, rank-spread and corrected prime loss hypotheses are separate, and the finite experiments do not establish them. No novel theorem or execution.",
+            "evidence": [
+              {
+                "commit": "9d0807ae5acc201d2a2069a97f7494dbd688c0b5",
+                "path": "lab/factory/work/RH26-B3/W2-RH26-B3-20261124T2225Z-v1/REPORT.md",
+                "repository": "bombadil-labs/ym-frontier-lab"
+              },
+              {
+                "commit": "c9a0cf4e3a96cb9a972f5a8455ebeeb6db3f4f7d",
+                "path": "lab/factory/reviews/RH26-B3-R-9d0807ae/W3-RH26-B3R-20261124T2345Z-v1/REVIEW.md",
+                "repository": "bombadil-labs/ym-frontier-lab"
+              }
+            ]
+          },
+          "origin": {
+            "artifact": {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "ce53711df17b7f6c01a65306461ecab979547792",
+              "path": "lab/factory/cultivation/runs/maint:CURATOR-open-9d2e4965-7f98-832f-8cf3-262b4871a7b1/9d2e4965-7f98-832f-8cf3-262b4871a7b1/METHODS.json"
+            },
+            "task_id": "maint:CURATOR-open-9d2e4965-7f98-832f-8cf3-262b4871a7b1",
+            "contributors": [
+              "CURATOR"
+            ],
+            "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+          },
+          "independence_verified": true
+        }
+      ]
     },
     {
       "revision_id": "method:4025e96aa9db35bfbc7564f31de1171627eee3dff8acc88e7009ed10a76be4b1",
@@ -2623,8 +2664,59 @@
         ],
         "attribution": "historical extraction; original-result reviews do not assess this method definition"
       },
-      "review_state": "unassessed-extraction",
-      "assessments": []
+      "review_state": "supported-within-scope",
+      "assessments": [
+        {
+          "id": "assessment:f0be97b2b02fe1399d96ff399a2dabd176cafd639eeee2ea204a4bc958cca625",
+          "assessment": {
+            "method_ref": {
+              "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+              "method_id": "transported-lattice-index",
+              "method_sha256": "96395721bf22905f57b977d3354171e400733bcc4bebdf5b21908d133da8aab4",
+              "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+              "repository": "bombadil-labs/ym-frontier-lab"
+            },
+            "verdict": "supported-within-scope",
+            "scope": "An integer matrix acting injectively on the rational span of the current lattice; bounded exact minor enumeration is supplied for matrices of size at most 6 by 6.",
+            "rationale": "Supported as a scoped exact lattice-index procedure. B1's written exact sequence and W3's independent primitive exterior-wedge audit establish multiplication of saturation indices (addition of prime valuations) on the actual rank-preserving transported image, with local factor [S_next:A S_current], not the whole next index or an ambient determinant. Preserve compatible endpoint lattices and distinguish coordinate relabeling from actual lattice changes; positive rank is the source's nontrivial case (zero-rank helper convention is index one). Equal ambient determinants acting on the same line give different gains; the review's rank-drop witness loses inherited thickness. A2 and W1 review independently show fixed cyclic difference image index N^(m-1) while residue rank can plateau and uniform valuation remain zero; coarse step agreement modulo p is not integral equality. The helper's source declaration bounds nonempty exact integer matrices to 6x6, returns determinantal divisors/rank/Smith invariant factors, and does not compute a saturation basis or efficient general Smith transformations. Computing the independent local factor requires a certified saturated basis as in B1 or equivalent exact certificate; ratios of successive exact saturation indices compare only the same rank-preserving chain. No source-specific theta lift identity, height estimate, RH implication or new mathematics. No execution.",
+            "evidence": [
+              {
+                "commit": "c6e9adbd16459b21d5b19311eb130f3cdf413a62",
+                "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/REPORT.md",
+                "repository": "bombadil-labs/ym-frontier-lab"
+              },
+              {
+                "commit": "c66112e9fe74ca813934d09b4147d9bbfe5e4d8d",
+                "path": "lab/factory/reviews/RH26-B1-R-c6e9adbd/W3-RH26-B1-review-20261124T1045Z-v1/REVIEW.md",
+                "repository": "bombadil-labs/ym-frontier-lab"
+              },
+              {
+                "commit": "7e986a087b1edffd8605bdac0af8f8f3c9d6a504",
+                "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/REPORT.md",
+                "repository": "bombadil-labs/ym-frontier-lab"
+              },
+              {
+                "commit": "d829b6e40aed0dbba07c666af2d4525e3f516495",
+                "path": "lab/factory/reviews/RH26-A2-R-7e986a08/W1-RH26-A2R-20261124T1605Z-v1/REPORT.md",
+                "repository": "bombadil-labs/ym-frontier-lab"
+              }
+            ]
+          },
+          "origin": {
+            "artifact": {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "ce53711df17b7f6c01a65306461ecab979547792",
+              "path": "lab/factory/cultivation/runs/maint:CURATOR-open-9d2e4965-7f98-832f-8cf3-262b4871a7b1/9d2e4965-7f98-832f-8cf3-262b4871a7b1/METHODS.json"
+            },
+            "task_id": "maint:CURATOR-open-9d2e4965-7f98-832f-8cf3-262b4871a7b1",
+            "contributors": [
+              "CURATOR"
+            ],
+            "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+          },
+          "independence_verified": true
+        }
+      ]
     },
     {
       "revision_id": "method:58e4cf19317976a4413f7f89ae541b06d4e9c9aaf249bf6c98551f43720093de",
@@ -5654,6 +5746,46 @@
       "independence_verified": true
     },
     {
+      "id": "assessment:2794028f9ea90bdff07b6a5d76bf78ef2e6968097d86ddf4ba39f7f1479ee3db",
+      "assessment": {
+        "method_ref": {
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "method_id": "gram-versus-index",
+          "method_sha256": "6c94fec651ea20991573d0b0c71895af55b39435630a3cd468c2e2276d8406d4",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "repository": "bombadil-labs/ym-frontier-lab"
+        },
+        "verdict": "supported-within-scope",
+        "scope": "Explicit finite integer frames with a fixed ambient lattice and comparable real Gram/frame data.",
+        "rationale": "Supported as a bounded existing-evidence diagnostic for fixed integer frames and a specified ambient lattice/metric. B3 and its W3 review establish geometric rank/coverage for nonempty nonzero columns with positive weights, and the finite saturation index from maximal minors, including deficient rank (not ambient index). Uniform scaling preserves normalized projection data while multiplying index by |k|^r. The review's exact four-column families have equal raw aggregate BB^T=50I and normalized sum 2I but indices 1 versus 25; this is equality of the aggregate, not every individual Gram block or full labelled column data. The aligned unimodular converse separates integral generation from spread. State the particular Gram convention and normalization, retain integer generators or an independent arithmetic certificate, and exclude zero columns from normalized projectors. No guarantee of finding a collision in every supplied family, or reconstruction from a positive frame bound, is claimed. Source slope/height, theta norm, rank-spread and corrected prime loss hypotheses are separate, and the finite experiments do not establish them. No novel theorem or execution.",
+        "evidence": [
+          {
+            "commit": "9d0807ae5acc201d2a2069a97f7494dbd688c0b5",
+            "path": "lab/factory/work/RH26-B3/W2-RH26-B3-20261124T2225Z-v1/REPORT.md",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          },
+          {
+            "commit": "c9a0cf4e3a96cb9a972f5a8455ebeeb6db3f4f7d",
+            "path": "lab/factory/reviews/RH26-B3-R-9d0807ae/W3-RH26-B3R-20261124T2345Z-v1/REVIEW.md",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ]
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ce53711df17b7f6c01a65306461ecab979547792",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-9d2e4965-7f98-832f-8cf3-262b4871a7b1/9d2e4965-7f98-832f-8cf3-262b4871a7b1/METHODS.json"
+        },
+        "task_id": "maint:CURATOR-open-9d2e4965-7f98-832f-8cf3-262b4871a7b1",
+        "contributors": [
+          "CURATOR"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "independence_verified": true
+    },
+    {
       "id": "assessment:2f8840a663d85b77610b236ba0ddce67937af5df1f2c62f62dcce8ad158b8e00",
       "assessment": {
         "method_ref": {
@@ -6067,6 +6199,56 @@
         "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
       },
       "independence_verified": true
+    },
+    {
+      "id": "assessment:f0be97b2b02fe1399d96ff399a2dabd176cafd639eeee2ea204a4bc958cca625",
+      "assessment": {
+        "method_ref": {
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "method_id": "transported-lattice-index",
+          "method_sha256": "96395721bf22905f57b977d3354171e400733bcc4bebdf5b21908d133da8aab4",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "repository": "bombadil-labs/ym-frontier-lab"
+        },
+        "verdict": "supported-within-scope",
+        "scope": "An integer matrix acting injectively on the rational span of the current lattice; bounded exact minor enumeration is supplied for matrices of size at most 6 by 6.",
+        "rationale": "Supported as a scoped exact lattice-index procedure. B1's written exact sequence and W3's independent primitive exterior-wedge audit establish multiplication of saturation indices (addition of prime valuations) on the actual rank-preserving transported image, with local factor [S_next:A S_current], not the whole next index or an ambient determinant. Preserve compatible endpoint lattices and distinguish coordinate relabeling from actual lattice changes; positive rank is the source's nontrivial case (zero-rank helper convention is index one). Equal ambient determinants acting on the same line give different gains; the review's rank-drop witness loses inherited thickness. A2 and W1 review independently show fixed cyclic difference image index N^(m-1) while residue rank can plateau and uniform valuation remain zero; coarse step agreement modulo p is not integral equality. The helper's source declaration bounds nonempty exact integer matrices to 6x6, returns determinantal divisors/rank/Smith invariant factors, and does not compute a saturation basis or efficient general Smith transformations. Computing the independent local factor requires a certified saturated basis as in B1 or equivalent exact certificate; ratios of successive exact saturation indices compare only the same rank-preserving chain. No source-specific theta lift identity, height estimate, RH implication or new mathematics. No execution.",
+        "evidence": [
+          {
+            "commit": "c6e9adbd16459b21d5b19311eb130f3cdf413a62",
+            "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/REPORT.md",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          },
+          {
+            "commit": "c66112e9fe74ca813934d09b4147d9bbfe5e4d8d",
+            "path": "lab/factory/reviews/RH26-B1-R-c6e9adbd/W3-RH26-B1-review-20261124T1045Z-v1/REVIEW.md",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          },
+          {
+            "commit": "7e986a087b1edffd8605bdac0af8f8f3c9d6a504",
+            "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/REPORT.md",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          },
+          {
+            "commit": "d829b6e40aed0dbba07c666af2d4525e3f516495",
+            "path": "lab/factory/reviews/RH26-A2-R-7e986a08/W1-RH26-A2R-20261124T1605Z-v1/REPORT.md",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ]
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ce53711df17b7f6c01a65306461ecab979547792",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-9d2e4965-7f98-832f-8cf3-262b4871a7b1/9d2e4965-7f98-832f-8cf3-262b4871a7b1/METHODS.json"
+        },
+        "task_id": "maint:CURATOR-open-9d2e4965-7f98-832f-8cf3-262b4871a7b1",
+        "contributors": [
+          "CURATOR"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "independence_verified": true
     }
   ],
   "unresolved_references": [],
@@ -6338,5 +6520,5 @@
     ]
   },
   "cost_warning": "Historical unmeasured costs are unknown. No aggregate improvement is inferred.",
-  "content_sha256": "08fd5a96fc0832efb661a3ba9d2a5d250254007f985a0ed351e122ebba560979"
+  "content_sha256": "1657083ee957e14feda43966043bff08f0dcc33b9893e506f1a6d158de8cd901"
 }

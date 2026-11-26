@@ -1,0 +1,5 @@
+# DT26-T administrative plan — frozen Track T
+
+Accepted FRONT_DESK authorization revision 357, authorize-dt26-domain-transport-20261126-v1. Decision target 2026-11-28T18:00:59.787680Z. This is an exact, unchanged packet copy from 87cb41ed1261d11292cd5bdd0683b87a0868d9ba:lab/factory/research-programs/DT26-DOMAIN-TRANSPORT.md (blob 9d04474f4704dbb71cf7823df7cdec9c95c7e219). W3 is the original mathematical design contributor. W2 is only the administrative copier; no mathematical design, derivation, implementation, predictions or hints are supplied. W2 remains reserved for independent review conditional on actual provenance.
+
+Enqueue DT26-T1 only, using the exact Track T section. W1 or W3 executes, preferably W3 after E-B immutable freeze or W1 after E-G immutable freeze; prioritize both evaluation arms. Keep the exact ring sizes, rules, definitions, census, witnesses, controls, falsifiers, deliverables and stops from the frozen packet. T2 is not enqueued: only the exact reviewed T1 and synthesis gate in the packet can authorize it. No additional science, catalog query, scope or scheduler change. Preserve the two distinct evaluation arms.

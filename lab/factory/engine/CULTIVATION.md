@@ -46,12 +46,15 @@ sandbox. The gateway never executes contributed research code.
 1. Inspect pending commands and accepted receipts first. If a maintenance task is
    unfinished, inspect its original unique run namespace before repeating work.
    Recover as below, or retain the blocker. A missing receipt is pending; check
-   at 30/60/120 seconds after push, then exit pending. Use a fresh ID only after an
+   at 30/120/300 seconds after push, then exit pending. Use a fresh ID only after an
    actual rejection. Continue the same pass on acceptance; opening and claiming
    are overhead, not separate substantive units. Resume an already accepted own
    still-valid claim under WORKER_HANDOFF.md rather than opening another pass.
 2. Reconcile `pending_effect` before opening another pass. Do not interpret an
    intent as delivered. A manual/global pause prevails over a due schedule.
+   When its enabled cadence already matches a fresh scheduler readback, use
+   `cultivation_schedule_ack_matching` as described below; no scheduler mutation
+   or preparatory command is needed for that exact matching case.
 3. Privately read this automation with `automations.peek(jawbone_id=...)`. Save an
    immutable scheduler observation on `research/project-coordination` under
    `lab/factory/cultivation/observations/<unique-id>.json`. Bind its actual
@@ -255,3 +258,24 @@ GRAPH retain exact definitions, attributed assessments and revision relations.
 Only the gateway writes canonical POOL/archives/shared projections. Software
 contract tests validate this orchestration; they are not scientific validations
 of the graph's mathematical claims.
+
+
+## Acknowledge an already-matching enabled schedule
+
+The November 26 operational repair permits CURATOR to resolve a pending intent
+or prepared effect in one command when a new real scheduler readback already
+matches the requested **enabled** cadence. Persist the readback immutably, then
+submit `cultivation_schedule_ack_matching` with the current expected_revision and
+`data: {generation: <exact pending generation>, scheduler_ref: <immutable ref>}`.
+Wait for its accepted receipt before opening another maintenance pass. The
+readback must be at or after intent creation and any preparation, no older than
+ten minutes, and match the installed automation, complete recorded configuration
+fingerprint, intended cadence, and prepared-before fingerprint when present.
+
+The gateway records `adapter-observed-matching` and `external_mutation:false`.
+This is verified existing scheduler state, not a claim that an update was sent.
+Completion never silently satisfies its own intent using an earlier observation.
+Changed/unknown configuration, disabled or manually paused jobs, global holds,
+disable/rearm, and real cadence changes retain their existing gates and the full
+prepare/update/readback/ack handshake. Enabled-job run-start `updated_at` changes
+continue to use the existing fingerprint policy; no new exclusion is introduced.

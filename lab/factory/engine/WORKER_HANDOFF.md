@@ -10,7 +10,9 @@ independent review, original run provenance and recovery gates remain binding.
 ## Wait for the actual gateway round trip
 
 After a confirmed command push, retain its exact ID, content, lane and push time.
-Make at most **three receipt checks at 30, 60 and 120 seconds after that push**.
+Make at most **three receipt checks at 30, 120 and 300 seconds after that push**.
+The November 26 operational repair extends the last check to cover observed
+gateway round trips; it adds no fourth check or duplicate submission.
 Use a clock and real waits between checks; do not burn all three on immediate
 reads. No individual wait should exceed 60 seconds. Keep the user informed at
 normal phase boundaries. A check reads the exact standalone receipt or the exact
@@ -100,3 +102,15 @@ conversation is not an experimental result. Display projections expose admission
 counts by pool and accepted checkpoint counts, with runtime explicitly unknown
 from admission alone. No physical exactly-once execution or scheduler liveness
 guarantee is introduced.
+
+
+## Separate bounded visitor reviews
+
+When trusted CONTROL explicitly sets `budgets.max_running_visitor_tasks`, only
+registered visitors holding an exact method-review grant consume that pool. The
+authorized bound is three. Ordinary workers retain three admissions and the
+two-science cap; maintenance retains one. With the visitor budget absent, the
+historical shared/ordinary accounting remains, including in journal replay.
+Display summaries report visitor admissions separately using the same gate
+classification. They do not assert execution liveness. See VISITORS.md for
+actual fresh-context provisioning and immutable one-review grants.

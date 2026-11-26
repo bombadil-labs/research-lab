@@ -7,10 +7,10 @@ do not authenticate the external scheduler or infer process liveness from a leas
 from datetime import timedelta
 import time
 
-from machine import require, dt, iso, task, live_owners
+from machine import require, dt, iso, task, live_owners, capacity
 
 
-RECEIPT_CHECK_SECONDS = (30, 60, 120)
+RECEIPT_CHECK_SECONDS = (30, 120, 300)
 
 
 def wait_for_receipt(read, *, monotonic=time.monotonic, sleep=time.sleep):
@@ -94,19 +94,23 @@ def resume_existing(pool, receipt, *, worker_id, command_id, now, control,
             'new_attempt': False, 'new_scientific_unit': False}
 
 
-def admission_summary(pool):
+def admission_summary(pool, control=None):
     """Project admissions and accepted checkpoints without asserting live work."""
     rows = []
     for t, owner in live_owners(pool):
         checkpoints = len(owner.get('checkpoints', []))
+        admission_pool = 'maintenance' if t['kind'] == 'maintenance' else 'ordinary'
+        if control and capacity(pool,t,control,owner['worker_id'])[2] == 'visitor':
+            admission_pool = 'visitor'
         rows.append({'task_id': t['id'], 'worker_id': owner['worker_id'],
-                     'pool': 'maintenance' if t['kind'] == 'maintenance' else 'ordinary',
+                     'pool': admission_pool,
                      'kind': t['kind'], 'admission_status': 'held',
                      'accepted_checkpoints': checkpoints,
                      'progress_status': 'checkpoint-recorded' if checkpoints else 'no-checkpoint-recorded',
                      'runtime_status': 'not-established-by-admission'})
     return {'ordinary': sum(r['pool'] == 'ordinary' for r in rows),
             'maintenance': sum(r['pool'] == 'maintenance' for r in rows),
+            'visitor': sum(r['pool'] == 'visitor' for r in rows),
             'with_accepted_checkpoints': sum(r['accepted_checkpoints'] > 0 for r in rows),
             'ready_tasks': sum(t['status'] == 'ready' for t in pool['tasks']),
             'admissions': rows}

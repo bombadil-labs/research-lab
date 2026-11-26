@@ -397,9 +397,21 @@ def reconcile_projected_outbox(api,state,state_sha,graph):
 
 
 def refresh_views(api,state):
+    """Retry repairable projections from fresh canonical state, never commands."""
+    for attempt in range(3):
+        try:
+            return _refresh_views_once(api,state)
+        except HTTPError as exc:
+            if exc.code not in {409,422} or attempt == 2:
+                raise
+            state,_=api.json(COORD,POOL)
+
+
+def _refresh_views_once(api,state):
     """Repairable display views; authoritative transitions already committed atomically."""
     from worker_handoff import admission_summary
-    admissions=admission_summary(state)
+    control,_=api.json('main','lab/factory/CONTROL.json')
+    admissions=admission_summary(state,control)
     def put_changed(branch,path,body):
         old,sha=api.json(branch,path)
         if old!=body:api.put(branch,path,body,sha,'lab: project accepted state; no scientific promotion')
@@ -449,7 +461,7 @@ def refresh_views(api,state):
     if latest:url='https://github.com/'+REPO+'/blob/'+latest['result']['commit']+'/'+latest['result']['report_path']
     if mode=='awaiting_approval':summary='Research is intentionally held for explicit selection of proposal options: '+', '.join(gate.get('proposed_ids',[]))
     else:summary=('Admissions: '+str(admissions['ordinary'])+' ordinary, '+str(admissions['maintenance'])
-                  +' maintenance; '+str(admissions['ready_tasks'])+' ready. '
+                  +' maintenance, '+str(admissions['visitor'])+' visitors; '+str(admissions['ready_tasks'])+' ready. '
                   +str(admissions['with_accepted_checkpoints'])+' held admissions have accepted checkpoints. '
                   +'Admission and heartbeat do not establish current execution or scientific progress.')
     if old:
@@ -477,6 +489,14 @@ def host_facts(api,command,state,control,source):
     f=Facts(now=now(),control=control,intake=tuple((seeds or {}).get('seeds',[])),
             lease_token=secrets.token_hex(20),command_ref=source)
     kind=command.get('type');data=command.get('data',{})
+    if kind in {'claim','speculate'}:
+        from visitors import command_lanes,assignments
+        worker=command_lanes(control,LANES).get(source.get('branch'))
+        grant=assignments(control).get(worker) or {}
+        if (worker not in state['workers']
+                and (grant.get('runtime_ref') or {}).get('adapter')=='codex-fresh-subagent'):
+            from visitor_host import verify_spawn
+            f=replace(f,visitor_runtime=verify_spawn(api,control,worker,f.now))
     if kind=='ideate':
         from standing_questions import capture_context
         f=replace(f,ideation_context=capture_context(api,control))
@@ -601,7 +621,7 @@ def host_facts(api,command,state,control,source):
         observed=api.request('GET','contents/'+quote(path,safe='/')+'?ref='+pinned)
         require(observed is None,'Original maintenance artifacts exist; inspect for recovery')
         f=replace(f,cultivation={'empty_namespace':{'commit':pinned,'path':path,'run_id':owner['run_id'],'generation':owner['generation']}})
-    elif kind in {'cultivation_schedule_prepare','cultivation_schedule_ack','cultivation_rearm','cultivation_cancel_intent'}:
+    elif kind in {'cultivation_schedule_prepare','cultivation_schedule_ack','cultivation_schedule_ack_matching','cultivation_rearm','cultivation_cancel_intent'}:
         from cultivation_host import current_snapshot,scheduler_observation,pending_commands
         require(state['_engine'].get('cultivation'),'Cultivation is not installed')
         observed=scheduler_observation(api,data.get('scheduler_ref'),f.now,

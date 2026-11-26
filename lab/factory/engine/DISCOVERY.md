@@ -65,7 +65,7 @@ that job evaluates frozen predictions, whereas this one discovers leads.
    place a discovery scan in the scientific command lane.
 8. Read the gateway receipt at
    `research/project-coordination:lab/factory/discovery/receipts/<scan-id>.json`.
-   Check after approximately 30, 60 and 120 seconds from publication, using
+   Check after approximately 30, 120 and 300 seconds from publication, using
    short waits. If absent, retain the exact pending ID and stop. A new file is
    not an accepted backlog entry. The next wake first checks the same receipt;
    do not submit duplicate work to resolve an uncertain outcome.

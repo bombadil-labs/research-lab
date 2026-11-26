@@ -35,23 +35,23 @@ class ReceiptTiming(unittest.TestCase):
         return clock, result
 
     def test_actual_delay_would_survive_three_fast_checks(self):
-        for seconds in (29, 37, 64):
+        for seconds in (29, 37, 64, 170, 299):
             with self.subTest(seconds=seconds):
                 clock, receipt = self.poll(seconds)
                 self.assertEqual(receipt['status'], 'accepted')
-                self.assertIn(clock.now, (30, 60, 120))
+                self.assertIn(clock.now, (30, 120, 300))
                 self.assertLessEqual(len(clock.reads), 3)
                 self.assertLessEqual(max(clock.waits), 60)
 
     def test_absence_stays_pending_after_three_paced_reads(self):
-        clock, receipt = self.poll(121)
+        clock, receipt = self.poll(301)
         self.assertIsNone(receipt)
-        self.assertEqual(clock.reads, [30, 60, 120])
+        self.assertEqual(clock.reads, [30, 120, 300])
 
     def test_rejection_ends_wait_without_retrying_command(self):
         clock, receipt = self.poll(35, 'rejected')
         self.assertEqual(receipt['status'], 'rejected')
-        self.assertEqual(clock.reads, [30, 60])
+        self.assertEqual(clock.reads, [30, 120])
 
     def test_read_failure_is_not_missing_receipt(self):
         clock = Clock()
@@ -59,6 +59,14 @@ class ReceiptTiming(unittest.TestCase):
             raise RuntimeError('rate limited')
         with self.assertRaisesRegex(RuntimeError, 'rate limited'):
             wait_for_receipt(broken, monotonic=lambda: clock.now, sleep=clock.sleep)
+
+    def test_display_separates_only_explicitly_granted_visitors(self):
+        from test_visitors import swarm_setup,swarm_admit
+        pool,facts=swarm_setup()
+        pool,_=swarm_admit(pool,facts,1)
+        self.assertEqual(admission_summary(pool)['ordinary'],1)
+        view=admission_summary(pool,facts.control)
+        self.assertEqual((view['ordinary'],view['visitor'],view['maintenance']),(0,1,0))
 
 
 def ordinary_claim(kind='plan', v4=False):

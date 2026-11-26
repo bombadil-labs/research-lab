@@ -26,6 +26,7 @@ def scheduler_observation(api, ref, now, *, expected_id):
     observed, _ = api.json(ref['commit'], ref['path'])
     require(isinstance(observed, dict) and observed.get('schema') == 'lab-cultivation-scheduler-observation-v1', 'Scheduler observation schema')
     require(observed.get('automation_id') == expected_id and type(observed.get('enabled')) is bool, 'Exact scheduler identity/state')
+    require(isinstance(observed.get('observed_at'), str), 'Scheduler observation timestamp is invalid')
     try:
         age = (dt(now) - dt(observed.get('observed_at',''))).total_seconds()
     except (ValueError, TypeError, OverflowError):

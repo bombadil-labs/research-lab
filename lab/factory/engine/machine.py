@@ -71,6 +71,7 @@ class Facts:
     checkpoint: dict | None = None  # adapter verified immutable checkpoint at exact commit
     cultivation: dict | None = None  # bounded graph/scheduler readbacks, never command-supplied authority
     ideation_context: dict | None = None  # trusted main registry pinned only on new ideation admission
+    visitor_runtime: dict | None = None  # host-read immutable fresh-context spawn observation
 
 
 def bootstrap(old, anchor):
@@ -169,16 +170,34 @@ def live_owners(s):
     return out
 
 
-def capacity(s, t, control):
-    """Legacy shared cap, or explicitly configured separate maintenance pool.
+def capacity(s, t, control, worker=None):
+    """Legacy shared cap, with explicitly configured maintenance/visitor pools.
 
     The recorded CONTROL in historical replay retains the old shared policy.
     Maintenance classification is by task kind; identity_gate still forbids
     ordinary workers from using maintenance admissions and vice versa.
+    The visitor pool is restricted to registered, exactly bound review grants;
+    a visitor-looking label or an ordinary review never gains an extra slot.
     """
     budget = control['budgets']
     occupants = live_owners(s)
     limit = budget['max_running_tasks']
+    if 'max_running_visitor_tasks' in budget:
+        from visitors import bound_target
+        visitor_limit = budget['max_running_visitor_tasks']
+        require(type(visitor_limit) is int and 1 <= visitor_limit <= 3,
+                'Only one to three separate visitor review slots are supported')
+        def visitor_review(candidate, identity):
+            record = s['workers'].get(identity, {})
+            return (record.get('role') == 'visitor' and
+                    bound_target(candidate, record.get('grant') or {}))
+        identity = worker if worker is not None else (t.get('owner') or {}).get('worker_id')
+        if s['workers'].get(identity, {}).get('role') == 'visitor':
+            require(visitor_review(t, identity), 'Visitor capacity is review-only and task-bound')
+            used = sum(visitor_review(x, a.get('worker_id')) for x, a in occupants)
+            return used, visitor_limit, 'visitor'
+        occupants = [(x, a) for x, a in occupants
+                     if not visitor_review(x, a.get('worker_id'))]
     if 'max_running_maintenance_tasks' not in budget:
         return len(occupants), limit, 'shared'
     maintenance_limit = budget['max_running_maintenance_tasks']
@@ -318,6 +337,9 @@ def apply(old,c,p,f):
     elif typ=='cultivation_schedule_ack':
         from cultivation import schedule_ack
         response=schedule_ack(s,c,p,f)
+    elif typ=='cultivation_schedule_ack_matching':
+        from cultivation import schedule_ack_matching
+        response=schedule_ack_matching(s,c,p,f)
     elif typ=='cultivation_rearm':
         from cultivation import rearm
         response=rearm(s,c,p,f)
@@ -455,7 +477,7 @@ def apply(old,c,p,f):
         running=[x for x in s['tasks'] if x['status']=='running']
         occupants=live_owners(s)
         budget=f.control['budgets']
-        used,limit,pool_name=capacity(s,t,f.control)
+        used,limit,pool_name=capacity(s,t,f.control,p.worker)
         require(used<limit,'Pool capacity: '+pool_name)
         require(not any(a.get('worker_id')==p.worker for _,a in occupants),'Worker busy')
         require(not any(resources(t)&resources(x) for x in running),'Resource already leased')
@@ -523,7 +545,7 @@ def apply(old,c,p,f):
                speculative=True,max_attempts=f.control['budgets']['max_execution_retries']+2,
                target_authors=authors)
         occupants=live_owners(s);budget=f.control['budgets']
-        used,limit,pool_name=capacity(s,t,f.control)
+        used,limit,pool_name=capacity(s,t,f.control,p.worker)
         require(used<=limit,'Pool attempt capacity: '+pool_name)
         require(sum(x['kind'] in SCIENCE for x,_ in occupants)<=budget['max_concurrent_research_tasks'],'Research attempt capacity')
         for replaced in record['replaced_attempt_ids']:
@@ -1077,6 +1099,7 @@ def apply(old,c,p,f):
     fact_record=asdict(f);fact_record.pop('control');fact_record.pop('intake')
     if fact_record.get('cultivation') is None: fact_record.pop('cultivation',None)
     if fact_record.get('ideation_context') is None: fact_record.pop('ideation_context',None)
+    if fact_record.get('visitor_runtime') is None: fact_record.pop('visitor_runtime',None)
     entry={'id':c['id'],'type':typ,'actor':p.worker,'role':p.role,'authority_ref':p.authority_ref,
            'command':deepcopy(c),'context_hash':context_id,'verified_inputs':fact_record,
            'command_ref':f.command_ref,'from':before,'to':m['mode'],'revision':s['revision'],

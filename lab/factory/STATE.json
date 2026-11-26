@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 391,
-  "updated_at": "2026-11-26T21:48:57.648027Z",
+  "revision": 392,
+  "updated_at": "2026-11-26T21:51:09.365063Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Admissions: 1 ordinary, 0 maintenance, 1 visitors; 2 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
+  "summary": "Admissions: 1 ordinary, 0 maintenance, 2 visitors; 1 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
   "active_assignment": null,
   "questions": [
     {
@@ -408,13 +408,23 @@
   "admission_summary": {
     "ordinary": 1,
     "maintenance": 0,
-    "visitor": 1,
+    "visitor": 2,
     "with_accepted_checkpoints": 0,
-    "ready_tasks": 2,
+    "ready_tasks": 1,
     "admissions": [
       {
         "task_id": "method-review:13d029ed1202b329d81532a2",
         "worker_id": "VISITOR-swarm-minimax-c4d9a2",
+        "pool": "visitor",
+        "kind": "review",
+        "admission_status": "held",
+        "accepted_checkpoints": 0,
+        "progress_status": "no-checkpoint-recorded",
+        "runtime_status": "not-established-by-admission"
+      },
+      {
+        "task_id": "method-review:fbbc66dd5ff2afe024b97c72",
+        "worker_id": "VISITOR-swarm-operator-b2f06c",
         "pool": "visitor",
         "kind": "review",
         "admission_status": "held",

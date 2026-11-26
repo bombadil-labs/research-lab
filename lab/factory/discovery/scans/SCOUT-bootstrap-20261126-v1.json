@@ -1,0 +1,322 @@
+{
+  "schema": "lab-discovery-scan-v1",
+  "id": "SCOUT-bootstrap-20261126-v1",
+  "worker_id": "SCOUT",
+  "scanned_at": "2026-11-26T20:39:07.846351Z",
+  "coverage": {
+    "window_start": "2026-10-27T20:39:07.846384Z",
+    "window_end": "2026-11-26T20:39:07.846351Z",
+    "status": "partial",
+    "primary_sources_checked": 3,
+    "queries": [
+      "site:arxiv.org \"2611.12022\"",
+      "site:arxiv.org \"2611.22251\"",
+      "site:arxiv.org \"2611.05211\"",
+      "\"A Finite-Lag Markov Chain Model for Coarse-Graining Linear SDEs\"",
+      "\"Recovering hysteresis in reduced models of plasma turbulence\"",
+      "\"Physics-informed traditional and generative Mori-Zwanzig-reduced models\""
+    ],
+    "limitations": [
+      "This engineering canary rechecks three discovery leads and is not a complete four-lane scan.",
+      "Direct primary abstract/HTML/PDF retrieval returned DisabledError; primary indexed author abstracts support discovery-only observations.",
+      "Exact current arXiv versions are not verified; mirrors were not used as substantive evidence.",
+      "No experiment, theorem derivation, independent scientific review or project activation was performed."
+    ],
+    "context_refs": [
+      {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "09c5c9b71721108b648f9c834298b9008977027c",
+        "path": "lab/factory/knowledge/METHODS.json"
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "source": {
+        "id": "arxiv:2611.12022",
+        "version": "unverified",
+        "title": "A Finite-Lag Markov Chain Model for Coarse-Graining Linear SDEs",
+        "url": "https://arxiv.org/abs/2611.12022",
+        "published_at": "2026-11-09T07:59:48Z",
+        "accessed_at": "2026-11-26T20:39:07.846351Z",
+        "locator": "Author abstract and submission metadata returned in primary arXiv search indexing; direct abstract/HTML/PDF fetch unavailable. No section, equation, proof or code inspected.",
+        "primary_read": "abstract-only",
+        "confidence": "uncertain"
+      },
+      "claim_status": "preprint",
+      "source_claim": "The author reports a finite-lag Markov reduction matching equilibrium and chosen-lag covariance, with later-time discrepancies analyzed.",
+      "lab_inference": "This may offer a tractable example of immediate adequacy failing under composed continuations; that connection is a proposal, not a verified correspondence.",
+      "prior_art_baseline": "The indexed abstract compares continuous-time Markovian effective models; exact comparator definitions and assumptions remain unread.",
+      "contribution_kind": "method",
+      "concepts": [
+        "coarse-graining",
+        "observer dependence",
+        "compositional adequacy",
+        "temporal covariance"
+      ],
+      "algorithm_anchors": [
+        "Markov state models",
+        "conditional expectation",
+        "Ornstein-Uhlenbeck processes"
+      ],
+      "mappings": [
+        {
+          "from": "linear stochastic dynamics",
+          "to": "finite-lag Markov model",
+          "relation": "Preserves selected temporal statistics according to the author; longer-time fidelity is a separate obligation.",
+          "preconditions": [
+            "Primary full text and exact version must be obtained; the source-defined hypotheses must be frozen."
+          ],
+          "losses": [
+            "Unknown until source inspection; no invertibility, proof equivalence or general transport guarantee is claimed."
+          ]
+        }
+      ],
+      "wetness": {
+        "axes": {
+          "memory_futurity": {
+            "level": 1,
+            "rationale": "Whether history-dependent prediction improves is unknown from the abstract."
+          },
+          "remainder_closure": {
+            "level": 1,
+            "rationale": "Discarded temporal information is a possible diagnostic, not an identified state variable."
+          },
+          "observer_representation": {
+            "level": 3,
+            "rationale": "A specified lag selects the observation that the representation preserves."
+          },
+          "compositional_structure": {
+            "level": 3,
+            "rationale": "The reported later-lag discrepancy directly motivates a composition check."
+          },
+          "cross_domain_transfer": {
+            "level": 2,
+            "rationale": "A small source-defined stochastic example may become a reusable temporal-observer control."
+          }
+        },
+        "exclusions": {
+          "frozen_short_cycle": {
+            "status": "unknown",
+            "rationale": "The abstract does not establish a nontrivial continuation regime."
+          },
+          "noise": {
+            "status": "unknown",
+            "rationale": "Inspect whether the proposed effect preserves structured predictive information rather than uncontrolled variability."
+          },
+          "ahistorical": {
+            "status": "unknown",
+            "rationale": "The role of history needs a source-defined ablation; it has not been tested by the lab."
+          },
+          "trivial_reencoding": {
+            "status": "unknown",
+            "rationale": "Check whether the apparent closure simply carries the original state or cost elsewhere."
+          }
+        }
+      },
+      "first_test": {
+        "question": "Does preserving a chosen temporal statistic suffice for two and three continuations in the source-defined model?",
+        "test": "After obtaining the primary text and approval, freeze one source-defined two-scale linear example and compare its chosen-lag and composed-lag covariance.",
+        "control": "Compare the unreduced linear model and a genuinely Markov resolved subsystem under the same observation and lag.",
+        "falsifier": "Stop if the proposed mismatch disappears under the actual source assumptions or merely repeats an existing lab distinction without explanatory gain.",
+        "cost_estimate": "Unknown until the equations are read; a bounded linear-algebra example may be feasible. No computation performed."
+      },
+      "disposition": "watch",
+      "update_reason": "First front-desk bootstrap observation for the newly authorized discovery feed; version and full text remain unverified.",
+      "standing_question_ids": [],
+      "aliases": []
+    },
+    {
+      "source": {
+        "id": "arxiv:2611.22251",
+        "version": "unverified",
+        "title": "Recovering hysteresis in reduced models of plasma turbulence: a Mori-Zwanzig-inspired closure",
+        "url": "https://arxiv.org/abs/2611.22251",
+        "published_at": "2026-11-17T05:55:26Z",
+        "accessed_at": "2026-11-26T20:39:07.846351Z",
+        "locator": "Author abstract and submission metadata returned in primary arXiv search indexing; direct abstract/HTML/PDF fetch unavailable. No section, equation, proof or code inspected.",
+        "primary_read": "abstract-only",
+        "confidence": "uncertain"
+      },
+      "claim_status": "preprint",
+      "source_claim": "The authors report that a discarded-mode reservoir and damping improve a reduced plasma model's hysteresis, while high-adiabaticity transport remains underestimated.",
+      "lab_inference": "A possible remainder-to-state mechanism comes with an observable-dependent failure boundary. Its transfer to other systems is speculative.",
+      "prior_art_baseline": "The abstract names an unclosed 12-mode truncation and direct numerical simulation; calibration and total costs have not been inspected.",
+      "contribution_kind": "method",
+      "concepts": [
+        "residual memory",
+        "hysteresis",
+        "closure",
+        "observable-dependent adequacy",
+        "plasma turbulence"
+      ],
+      "algorithm_anchors": [
+        "Mori-Zwanzig formalism",
+        "modified Hasegawa-Wakatani model",
+        "reservoir feedback"
+      ],
+      "mappings": [
+        {
+          "from": "discarded spectral modes",
+          "to": "auxiliary feedback state",
+          "relation": "Candidate history-bearing closure; its calibration, dimensional cost and domain remain to be checked.",
+          "preconditions": [
+            "Primary full text and exact version must be obtained; the source-defined hypotheses must be frozen."
+          ],
+          "losses": [
+            "Unknown until source inspection; no invertibility, proof equivalence or general transport guarantee is claimed."
+          ]
+        }
+      ],
+      "wetness": {
+        "axes": {
+          "memory_futurity": {
+            "level": 3,
+            "rationale": "Hysteresis is a concrete history-dependent target, although broader accessible futures are unestablished."
+          },
+          "remainder_closure": {
+            "level": 3,
+            "rationale": "The abstract explicitly describes discarded-mode influence represented as a reservoir."
+          },
+          "observer_representation": {
+            "level": 2,
+            "rationale": "Improved hysteresis alongside a flux shortfall motivates testing observer-specific adequacy."
+          },
+          "compositional_structure": {
+            "level": 1,
+            "rationale": "No compositional guarantee has been read; at most an association."
+          },
+          "cross_domain_transfer": {
+            "level": 1,
+            "rationale": "Transfer beyond this plasma setting is an untested possibility."
+          }
+        },
+        "exclusions": {
+          "frozen_short_cycle": {
+            "status": "unknown",
+            "rationale": "The abstract does not establish a nontrivial continuation regime."
+          },
+          "noise": {
+            "status": "unknown",
+            "rationale": "Inspect whether the proposed effect preserves structured predictive information rather than uncontrolled variability."
+          },
+          "ahistorical": {
+            "status": "unknown",
+            "rationale": "The role of history needs a source-defined ablation; it has not been tested by the lab."
+          },
+          "trivial_reencoding": {
+            "status": "unknown",
+            "rationale": "Check whether the apparent closure simply carries the original state or cost elsewhere."
+          }
+        }
+      },
+      "first_test": {
+        "question": "Which improvement comes from retained memory rather than damping retuning?",
+        "test": "First obtain the primary closure and calibration details. Only then propose one bounded reservoir-versus-damping ablation on a supplied parameter sweep.",
+        "control": "Use the unclosed truncation, damping-only variant and full declared reference, retaining both hysteresis and flux observations.",
+        "falsifier": "Stop if damping retuning explains the gain, the reservoir restores effectively full discarded state, or the required simulation exceeds the allowed budget.",
+        "cost_estimate": "Unknown; the DNS baseline may be expensive. The first proposed unit is a source audit, not simulation."
+      },
+      "disposition": "watch",
+      "update_reason": "First front-desk bootstrap observation for the newly authorized discovery feed; version and full text remain unverified.",
+      "standing_question_ids": [],
+      "aliases": []
+    },
+    {
+      "source": {
+        "id": "arxiv:2611.05211",
+        "version": "unverified",
+        "title": "Physics-informed traditional and generative Mori-Zwanzig-reduced models for multiscale systems",
+        "url": "https://arxiv.org/abs/2611.05211",
+        "published_at": "2026-11-03T16:57:56Z",
+        "accessed_at": "2026-11-26T20:39:07.846351Z",
+        "locator": "Author abstract and submission metadata returned in primary arXiv search indexing; direct abstract/HTML/PDF fetch unavailable. No section, equation, proof or code inspected.",
+        "primary_read": "abstract-only",
+        "confidence": "uncertain"
+      },
+      "claim_status": "preprint",
+      "source_claim": "The authors report memory closures in learned bases and improved filtered-state predictions relative to Markovian-only evolution.",
+      "lab_inference": "This suggests investigating whether a learned representation reduces required memory, or instead relocates information and cost into training.",
+      "prior_art_baseline": "The abstract mentions standard-basis Mori-Zwanzig and a Markovian-only comparator; data splits, assumptions and cost accounting remain unread.",
+      "contribution_kind": "method",
+      "concepts": [
+        "representation learning",
+        "memory kernel",
+        "reduced-order modeling",
+        "information loss",
+        "cost accounting"
+      ],
+      "algorithm_anchors": [
+        "Mori-Zwanzig formalism",
+        "fluctuation-dissipation theorem",
+        "generative closure"
+      ],
+      "mappings": [
+        {
+          "from": "learned reduced basis",
+          "to": "non-Markovian effective dynamics",
+          "relation": "Possible bridge between learned representations and explicit residual memory; adequacy and total cost remain separate.",
+          "preconditions": [
+            "Primary full text and exact version must be obtained; the source-defined hypotheses must be frozen."
+          ],
+          "losses": [
+            "Unknown until source inspection; no invertibility, proof equivalence or general transport guarantee is claimed."
+          ]
+        }
+      ],
+      "wetness": {
+        "axes": {
+          "memory_futurity": {
+            "level": 2,
+            "rationale": "The stated non-Markovian closures make history relevant; preservation of future possibilities is untested."
+          },
+          "remainder_closure": {
+            "level": 2,
+            "rationale": "Unresolved influence may become an explicit memory closure."
+          },
+          "observer_representation": {
+            "level": 3,
+            "rationale": "Changing the learned basis could alter what information needs to be carried."
+          },
+          "compositional_structure": {
+            "level": 1,
+            "rationale": "There is no inspected compositional result; only a possible connection."
+          },
+          "cross_domain_transfer": {
+            "level": 2,
+            "rationale": "A basis-versus-memory comparison could inform a reusable information-and-cost audit."
+          }
+        },
+        "exclusions": {
+          "frozen_short_cycle": {
+            "status": "unknown",
+            "rationale": "The abstract does not establish a nontrivial continuation regime."
+          },
+          "noise": {
+            "status": "unknown",
+            "rationale": "Inspect whether the proposed effect preserves structured predictive information rather than uncontrolled variability."
+          },
+          "ahistorical": {
+            "status": "unknown",
+            "rationale": "The role of history needs a source-defined ablation; it has not been tested by the lab."
+          },
+          "trivial_reencoding": {
+            "status": "unknown",
+            "rationale": "Check whether the apparent closure simply carries the original state or cost elsewhere."
+          }
+        }
+      },
+      "first_test": {
+        "question": "At equal retained dimension, does the learned basis reduce the memory required for held-out continuations?",
+        "test": "After primary-text access and approval, freeze one supplied low-dimensional example and compare standard and learned bases at matched retained dimension.",
+        "control": "Track a Markovian-only baseline, memory length, held-out continuation error, hidden full-state inputs and training/inference cost separately.",
+        "falsifier": "Stop if the gain disappears under matched information and full cost accounting, depends on hidden full-state access, or adds no distinction beyond known methods.",
+        "cost_estimate": "Unknown, especially training and model availability; no training or reproduction performed."
+      },
+      "disposition": "watch",
+      "update_reason": "First front-desk bootstrap observation for the newly authorized discovery feed; version and full text remain unverified.",
+      "standing_question_ids": [],
+      "aliases": []
+    }
+  ]
+}

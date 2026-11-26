@@ -164,7 +164,9 @@ def verify_pass(api, artifact, task, result, state, now, *, recovery=False):
     for ref in review_requests:
         methods.validate_ref(ref,method=True)
         require(any(same_ref(ref,t) for t in task['target_methods']), 'Review request escapes admitted inventory')
-        _, authors = method_host.source_method(api,ref,state); reviews.append((ref,authors))
+        # These verified facts enter the durable journal. Keep JSON arrays,
+        # not tuples that change type only after the atomic commit is published.
+        _, authors = method_host.source_method(api,ref,state); reviews.append([ref,authors])
     assessments = methods_bundle.get('assessments', [])
     for row in rows:
         ref = targets[row['item_id']]['method_ref']

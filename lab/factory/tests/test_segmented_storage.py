@@ -176,6 +176,19 @@ class FakeGit(API):
         raise AssertionError((method,path))
 
 class AtomicGitTests(unittest.TestCase):
+    def test_non_json_state_is_rejected_before_any_publication(self):
+        original = history()
+        api = FakeGit(original)
+        _, sha = api.json(COORD, POOL)
+        changed = deepcopy(original)
+        changed['future_field'] = {'non_json_pair': ('reference', ['W2'])}
+        old_head = api.tip
+        with self.assertRaises(Rejected):
+            api.put(COORD, POOL, changed, sha, 'must fail before writing')
+        self.assertEqual(api.tip, old_head)
+        self.assertEqual(api.json(COORD, POOL)[0], original)
+        self.assertFalse(any(method in {'POST', 'PATCH', 'PUT'} for method, _, _ in api.calls))
+
     def test_one_ref_update_and_lossless_production_codec(self):
         s=fixture();api=FakeGit(s)
         old,sha=api.json(COORD,POOL)

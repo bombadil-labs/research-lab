@@ -4388,11 +4388,132 @@
   "cartography": {
     "schema": "research-cartography-index-v1",
     "authority": "none",
-    "constraints": [],
+    "constraints": [
+      {
+        "id": "cartography:769701327793b4ecaaa3993de1486d52016d626aa6c9d881959dffa0136c368f",
+        "record": {
+          "id": "P1-shift-forgets-absolute-minimum",
+          "statement": "A minimum-subtracted form cannot by itself determine absolute raw Weil positivity: scalar shift cancels.",
+          "scope": "Finite real symmetric Weil form, scalar shift, same normalization, resolved simple even bottom.",
+          "status": "observed-counterexample",
+          "revealed_by": [
+            "P1-raw-to-shifted-metric-reframe"
+          ],
+          "evidence": [
+            {
+              "repository": "bombadil-labs/research-lab",
+              "commit": "fa2307fe01216fa405863ead076fddfe489c8ce1",
+              "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/SOURCE-CHECK.md"
+            },
+            {
+              "repository": "bombadil-labs/research-lab",
+              "commit": "972e0267c8c4340068ce832f8c8c3f03c3c634b1",
+              "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/FROZEN-CANDIDATES.json"
+            }
+          ]
+        },
+        "origin": {
+          "artifact": {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "b5595e21c157e9183a7a1ffe7c559ded6501a3c8",
+            "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/METHODS.json"
+          },
+          "task_id": "HP26-P1",
+          "contributors": [
+            "W2"
+          ],
+          "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+        },
+        "epistemic_status": "attributed-worker-report",
+        "authority": "none"
+      }
+    ],
     "encounters": [],
     "frontier": [],
-    "transitions": []
+    "transitions": [
+      {
+        "id": "cartography:8c53420941cdc885ad6486f7b04d1d75f5359e7fa24ef2cb522b3581512500ee",
+        "record": {
+          "id": "P1-raw-to-shifted-metric-reframe",
+          "kind": "reframe",
+          "status": "observed",
+          "before": {
+            "representation": "operator",
+            "facts": {
+              "raw_weil_matrix_retained": true,
+              "absolute_diagonal_agreement": false
+            }
+          },
+          "after": {
+            "representation": "operator",
+            "facts": {
+              "raw_weil_matrix_retained": true,
+              "absolute_diagonal_agreement": false,
+              "scalar_shift_identified": true,
+              "minimum_subtracted_metric_preserved": true
+            }
+          },
+          "shift": {
+            "provenance": "worker-report",
+            "summary": "Source constant discrepancy need not propagate to the minimum-subtracted quotient.",
+            "newly_salient": [
+              "minimum subtraction",
+              "scalar shift",
+              "normalized null direction",
+              "quotient metric"
+            ],
+            "receded": [
+              "absolute raw spectrum as quotient diagnostic"
+            ],
+            "preserved": [
+              "raw discrepancy",
+              "same D and delta",
+              "source provenance"
+            ],
+            "new_affordances": [
+              "compare quotient retaining raw discrepancy separately"
+            ]
+          },
+          "basis": [
+            {
+              "repository": "bombadil-labs/research-lab",
+              "commit": "fa2307fe01216fa405863ead076fddfe489c8ce1",
+              "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/SOURCE-CHECK.md"
+            }
+          ],
+          "evidence": [
+            {
+              "repository": "bombadil-labs/research-lab",
+              "commit": "972e0267c8c4340068ce832f8c8c3f03c3c634b1",
+              "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/FROZEN-CANDIDATES.json"
+            },
+            {
+              "repository": "bombadil-labs/research-lab",
+              "commit": "972e0267c8c4340068ce832f8c8c3f03c3c634b1",
+              "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/build.py"
+            }
+          ],
+          "revealed_constraints": [
+            "P1-shift-forgets-absolute-minimum"
+          ]
+        },
+        "origin": {
+          "artifact": {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "b5595e21c157e9183a7a1ffe7c559ded6501a3c8",
+            "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/METHODS.json"
+          },
+          "task_id": "HP26-P1",
+          "contributors": [
+            "W2"
+          ],
+          "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+        },
+        "epistemic_status": "attributed-worker-report",
+        "authority": "none"
+      }
+    ]
   },
   "cost_warning": "Historical unmeasured costs are unknown. No aggregate improvement is inferred.",
-  "content_sha256": "4706edcf61944a964d5c275ff1c20ef6828f577005f9d1bf6483180c585440c4"
+  "content_sha256": "135dee362481dab4f53ae6a41b95639357583b2928d0622e3084cb701fab21e6"
 }

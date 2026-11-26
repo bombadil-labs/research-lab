@@ -1039,6 +1039,103 @@
       "independence_verified": true
     },
     {
+      "kind": "MethodAssessment",
+      "id": "assessment:516b15a6485bd5a6e805df68636558f18abcbf680c10c575277fbe27bde215cd",
+      "assessment": {
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "lift-class-quotient",
+          "method_sha256": "a27ca21534f83562586fefc7e2aa7abe2b01da040f56d5addca83cecd30aed5e"
+        },
+        "verdict": "needs-revision",
+        "scope": "A specified base function, one lift and an explicitly bounded perturbation class.",
+        "rationale": "The exact original definition is too broad for the evidence. RH26-A3 and its independent W3 review establish a pointwise first-coefficient quotient at modulus four for an even commutator, with a linear finite-difference D and a specified additive coefficient-even local perturbation group 2H; the image is a linear subspace over F2. Merely fixing an arbitrary bounded class of perturbations invisible under base reduction does not establish these conditions, nor the quotient construction or equivalence of vanishing with an allowed perturbation for a class not closed under addition. The original has only lift_class_declared as a guard and does not identify the even-defect restriction, first coefficient, pointwise scope, or coefficient-even versus merely even-valued perturbations. The reviewed alternating rule 110 obstruction is erased by subtracting c(c-1), preserving the exact binary values while leaving the allowed coefficient-even family. The review separately verifies unit conjugacy; this is not arbitrary extension invariance. Retain the original with needs-revision; a prospective narrower definition should state the specific affine class, linear defect action, even g, mod-4/first-coefficient and pointwise scope, plus the negative control. No new derivation or experiment.",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "aa06d2d65c0957958e3419a1d5621706ba72b18c",
+            "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "c5e9ead4fd367a80e8d560bbb3309a0e8e4136fc",
+            "path": "lab/factory/reviews/RH26-A3-R-aa06d2d6/W3-RH26-A3R-20261124T1945Z-v1/REVIEW.md"
+          }
+        ]
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "edd0c2809ce8206db929840a8a975ef5d72743ab",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-e763a70b-5e44-8333-bbbf-c5469f9a4468/e763a70b-5e44-8333-bbbf-c5469f9a4468/METHODS.json"
+        },
+        "task_id": "maint:CURATOR-open-e763a70b-5e44-8333-bbbf-c5469f9a4468",
+        "contributors": [
+          "CURATOR"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "independence_verified": true
+    },
+    {
+      "kind": "MethodAssessment",
+      "id": "assessment:735263b5b87c0f602f0b483b8718518678c39fed36808d84b371bf3fd413ba63",
+      "assessment": {
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "476c69529041663d901384ba968f04acf590a9aa",
+          "path": "lab/factory/knowledge/methods/seeds/20261125-transports.json",
+          "method_id": "retained-lattice-index",
+          "method_sha256": "c61cb43618d72ce758b35d80d14e3012fe0fe722fc44020f4dcb458f2029a3e3"
+        },
+        "verdict": "supported-within-scope",
+        "scope": "The retained exact integer matrix B, at most six by six, in its fixed standard ambient integer lattice. The output index is in the rational-span saturation, including deficient-rank cases; zero rank has index one by convention.",
+        "rationale": "The pinned lattice_signature implementation matches the bounded exact integer-input contract: it enforces a nonempty rectangular matrix of at most 6x6 and integer entries, enumerates exact minors with Fraction elimination and gcd, stops at the first vanishing determinantal divisor, and returns rank, divisors, Smith invariant factors and the index in rational-span saturation (zero rank convention one). The prior engineering evaluation records rectangular and zero-rank cases and the equal-column-Gram witness (25, indices 5 and 1). RH26-B3 and its independent W3 review explicitly separate geometric coverage from integral generation and the deficient-rank saturation index from ambient index. The route's empty edge-level requires is not a missing guard: combined_requirements in method_routes.py merges all six declared method preconditions, including integer_matrix_retained, ambient_lattice_fixed and gram_computed. It preserves those carried facts, not reconstructing B from Gram-only data. This supports the declared bounded algorithm and contract, not an execution receipt, general efficient SNF solver, Smith basis, actual height estimate or mathematical novelty. No new execution.",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "361b6f30792e8f66b23ece574c2aaabc67813da5",
+            "path": "lab/factory/engine/method_tools.py"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "361b6f30792e8f66b23ece574c2aaabc67813da5",
+            "path": "lab/factory/knowledge/methods/EVAL_RESULTS.json"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "9d0807ae5acc201d2a2069a97f7494dbd688c0b5",
+            "path": "lab/factory/work/RH26-B3/W2-RH26-B3-20261124T2225Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "c9a0cf4e3a96cb9a972f5a8455ebeeb6db3f4f7d",
+            "path": "lab/factory/reviews/RH26-B3-R-9d0807ae/W3-RH26-B3R-20261124T2345Z-v1/REVIEW.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "280e49a9a22d1d9bc0ff12744cdc770dab66cda1",
+            "path": "lab/factory/engine/method_routes.py"
+          }
+        ]
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "edd0c2809ce8206db929840a8a975ef5d72743ab",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-e763a70b-5e44-8333-bbbf-c5469f9a4468/e763a70b-5e44-8333-bbbf-c5469f9a4468/METHODS.json"
+        },
+        "task_id": "maint:CURATOR-open-e763a70b-5e44-8333-bbbf-c5469f9a4468",
+        "contributors": [
+          "CURATOR"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "independence_verified": true
+    },
+    {
       "kind": "RevealedConstraint",
       "id": "cartography:769701327793b4ecaaa3993de1486d52016d626aa6c9d881959dffa0136c368f",
       "record": {
@@ -4504,8 +4601,49 @@
         ],
         "attribution": "historical extraction; original-result reviews do not assess this method definition"
       },
-      "review_state": "unassessed-extraction",
-      "assessments": []
+      "review_state": "needs-revision",
+      "assessments": [
+        {
+          "id": "assessment:516b15a6485bd5a6e805df68636558f18abcbf680c10c575277fbe27bde215cd",
+          "assessment": {
+            "method_ref": {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+              "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+              "method_id": "lift-class-quotient",
+              "method_sha256": "a27ca21534f83562586fefc7e2aa7abe2b01da040f56d5addca83cecd30aed5e"
+            },
+            "verdict": "needs-revision",
+            "scope": "A specified base function, one lift and an explicitly bounded perturbation class.",
+            "rationale": "The exact original definition is too broad for the evidence. RH26-A3 and its independent W3 review establish a pointwise first-coefficient quotient at modulus four for an even commutator, with a linear finite-difference D and a specified additive coefficient-even local perturbation group 2H; the image is a linear subspace over F2. Merely fixing an arbitrary bounded class of perturbations invisible under base reduction does not establish these conditions, nor the quotient construction or equivalence of vanishing with an allowed perturbation for a class not closed under addition. The original has only lift_class_declared as a guard and does not identify the even-defect restriction, first coefficient, pointwise scope, or coefficient-even versus merely even-valued perturbations. The reviewed alternating rule 110 obstruction is erased by subtracting c(c-1), preserving the exact binary values while leaving the allowed coefficient-even family. The review separately verifies unit conjugacy; this is not arbitrary extension invariance. Retain the original with needs-revision; a prospective narrower definition should state the specific affine class, linear defect action, even g, mod-4/first-coefficient and pointwise scope, plus the negative control. No new derivation or experiment.",
+            "evidence": [
+              {
+                "repository": "bombadil-labs/ym-frontier-lab",
+                "commit": "aa06d2d65c0957958e3419a1d5621706ba72b18c",
+                "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/REPORT.md"
+              },
+              {
+                "repository": "bombadil-labs/ym-frontier-lab",
+                "commit": "c5e9ead4fd367a80e8d560bbb3309a0e8e4136fc",
+                "path": "lab/factory/reviews/RH26-A3-R-aa06d2d6/W3-RH26-A3R-20261124T1945Z-v1/REVIEW.md"
+              }
+            ]
+          },
+          "origin": {
+            "artifact": {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "edd0c2809ce8206db929840a8a975ef5d72743ab",
+              "path": "lab/factory/cultivation/runs/maint:CURATOR-open-e763a70b-5e44-8333-bbbf-c5469f9a4468/e763a70b-5e44-8333-bbbf-c5469f9a4468/METHODS.json"
+            },
+            "task_id": "maint:CURATOR-open-e763a70b-5e44-8333-bbbf-c5469f9a4468",
+            "contributors": [
+              "CURATOR"
+            ],
+            "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+          },
+          "independence_verified": true
+        }
+      ]
     },
     {
       "id": "method:08ebffe7ff5272c770e66573ec79a9c0e5b09d8d12377c6d8bb836eff45465b0",
@@ -4663,8 +4801,64 @@
         ],
         "attribution": "historical extraction; original-result reviews do not assess this method definition"
       },
-      "review_state": "unassessed-extraction",
-      "assessments": []
+      "review_state": "supported-within-scope",
+      "assessments": [
+        {
+          "id": "assessment:735263b5b87c0f602f0b483b8718518678c39fed36808d84b371bf3fd413ba63",
+          "assessment": {
+            "method_ref": {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "476c69529041663d901384ba968f04acf590a9aa",
+              "path": "lab/factory/knowledge/methods/seeds/20261125-transports.json",
+              "method_id": "retained-lattice-index",
+              "method_sha256": "c61cb43618d72ce758b35d80d14e3012fe0fe722fc44020f4dcb458f2029a3e3"
+            },
+            "verdict": "supported-within-scope",
+            "scope": "The retained exact integer matrix B, at most six by six, in its fixed standard ambient integer lattice. The output index is in the rational-span saturation, including deficient-rank cases; zero rank has index one by convention.",
+            "rationale": "The pinned lattice_signature implementation matches the bounded exact integer-input contract: it enforces a nonempty rectangular matrix of at most 6x6 and integer entries, enumerates exact minors with Fraction elimination and gcd, stops at the first vanishing determinantal divisor, and returns rank, divisors, Smith invariant factors and the index in rational-span saturation (zero rank convention one). The prior engineering evaluation records rectangular and zero-rank cases and the equal-column-Gram witness (25, indices 5 and 1). RH26-B3 and its independent W3 review explicitly separate geometric coverage from integral generation and the deficient-rank saturation index from ambient index. The route's empty edge-level requires is not a missing guard: combined_requirements in method_routes.py merges all six declared method preconditions, including integer_matrix_retained, ambient_lattice_fixed and gram_computed. It preserves those carried facts, not reconstructing B from Gram-only data. This supports the declared bounded algorithm and contract, not an execution receipt, general efficient SNF solver, Smith basis, actual height estimate or mathematical novelty. No new execution.",
+            "evidence": [
+              {
+                "repository": "bombadil-labs/ym-frontier-lab",
+                "commit": "361b6f30792e8f66b23ece574c2aaabc67813da5",
+                "path": "lab/factory/engine/method_tools.py"
+              },
+              {
+                "repository": "bombadil-labs/ym-frontier-lab",
+                "commit": "361b6f30792e8f66b23ece574c2aaabc67813da5",
+                "path": "lab/factory/knowledge/methods/EVAL_RESULTS.json"
+              },
+              {
+                "repository": "bombadil-labs/ym-frontier-lab",
+                "commit": "9d0807ae5acc201d2a2069a97f7494dbd688c0b5",
+                "path": "lab/factory/work/RH26-B3/W2-RH26-B3-20261124T2225Z-v1/REPORT.md"
+              },
+              {
+                "repository": "bombadil-labs/ym-frontier-lab",
+                "commit": "c9a0cf4e3a96cb9a972f5a8455ebeeb6db3f4f7d",
+                "path": "lab/factory/reviews/RH26-B3-R-9d0807ae/W3-RH26-B3R-20261124T2345Z-v1/REVIEW.md"
+              },
+              {
+                "repository": "bombadil-labs/research-lab",
+                "commit": "280e49a9a22d1d9bc0ff12744cdc770dab66cda1",
+                "path": "lab/factory/engine/method_routes.py"
+              }
+            ]
+          },
+          "origin": {
+            "artifact": {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "edd0c2809ce8206db929840a8a975ef5d72743ab",
+              "path": "lab/factory/cultivation/runs/maint:CURATOR-open-e763a70b-5e44-8333-bbbf-c5469f9a4468/e763a70b-5e44-8333-bbbf-c5469f9a4468/METHODS.json"
+            },
+            "task_id": "maint:CURATOR-open-e763a70b-5e44-8333-bbbf-c5469f9a4468",
+            "contributors": [
+              "CURATOR"
+            ],
+            "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+          },
+          "independence_verified": true
+        }
+      ]
     },
     {
       "id": "method:13d029ed1202b329d81532a2035680b5ad69ea8bed8a17e0fd19bd85504df5c9",
@@ -10646,6 +10840,31 @@
       ]
     },
     {
+      "id": "assertion:41b8dd8e5556d0fd89fee187b82792a35615710f973641f8e83532742a2bfda1",
+      "predicate": "assessed_method",
+      "roles": {
+        "record": [
+          "assessment:516b15a6485bd5a6e805df68636558f18abcbf680c10c575277fbe27bde215cd"
+        ],
+        "method": [
+          "method:04c125100aca22673fef3125d896ff1c7f112cb9fe1edd959ae61d68e5b0d0da"
+        ]
+      },
+      "scope": "A specified base function, one lift and an explicitly bounded perturbation class.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "aa06d2d65c0957958e3419a1d5621706ba72b18c",
+          "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c5e9ead4fd367a80e8d560bbb3309a0e8e4136fc",
+          "path": "lab/factory/reviews/RH26-A3-R-aa06d2d6/W3-RH26-A3R-20261124T1945Z-v1/REVIEW.md"
+        }
+      ]
+    },
+    {
       "id": "assertion:425d5eed9e46701230359a08e56e0ef248e8085620ba2beb2505742b01351b7a",
       "predicate": "reported_in",
       "roles": {
@@ -12331,6 +12550,46 @@
           "path": "lab/factory/knowledge/methods/seeds/20261125.json",
           "method_id": "gram-convex-feasibility",
           "method_sha256": "3581c2733c98acf22c674b8d328409de86f26b2c2a2bb52520369cf34757593c"
+        }
+      ]
+    },
+    {
+      "id": "assertion:72d0d96f0f2391ac2bd3f93fefc7c9c9f4a0266ce0d1d9f49dc674ae60548526",
+      "predicate": "assessed_method",
+      "roles": {
+        "record": [
+          "assessment:735263b5b87c0f602f0b483b8718518678c39fed36808d84b371bf3fd413ba63"
+        ],
+        "method": [
+          "method:08ebffe7ff5272c770e66573ec79a9c0e5b09d8d12377c6d8bb836eff45465b0"
+        ]
+      },
+      "scope": "The retained exact integer matrix B, at most six by six, in its fixed standard ambient integer lattice. The output index is in the rational-span saturation, including deficient-rank cases; zero rank has index one by convention.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "361b6f30792e8f66b23ece574c2aaabc67813da5",
+          "path": "lab/factory/engine/method_tools.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "361b6f30792e8f66b23ece574c2aaabc67813da5",
+          "path": "lab/factory/knowledge/methods/EVAL_RESULTS.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "9d0807ae5acc201d2a2069a97f7494dbd688c0b5",
+          "path": "lab/factory/work/RH26-B3/W2-RH26-B3-20261124T2225Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c9a0cf4e3a96cb9a972f5a8455ebeeb6db3f4f7d",
+          "path": "lab/factory/reviews/RH26-B3-R-9d0807ae/W3-RH26-B3R-20261124T2345Z-v1/REVIEW.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "280e49a9a22d1d9bc0ff12744cdc770dab66cda1",
+          "path": "lab/factory/engine/method_routes.py"
         }
       ]
     },
@@ -16897,6 +17156,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "4e7dcf1c9f80d49a594a40210592167a53202a451d7566b986db512656584f51",
-  "content_sha256": "e39fb097e2598a591c6f701f7bd607aa5639b60ae464b49d54bdff5f42ce5052"
+  "methods_digest": "249388b70dbf78da73dfbc0db71269ed181c5a09afb19b538d349e61164944b3",
+  "content_sha256": "d05a5ddc776a9ec24d97691e7f5c4dc96cb174b51f0b44f20d4c237056f65956"
 }

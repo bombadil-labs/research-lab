@@ -36,8 +36,11 @@ additional scientific investigation units.
 - At most `max_execution_retries + 2` attempts (4 under current CONTROL),
   including one speculative allowance. Three fenced/interrupted nonterminal
   attempts flag `decomposition-needed` instead of infinite reclaims.
-- All worker pool caps count **active attempts** across tasks; speculation
-  cannot silently exceed the two-research-attempt or three-total-attempt caps.
+- Worker pool caps count **active admissions/attempts** across tasks, not inferred
+  live processes. Speculation cannot exceed the two-research-attempt or three
+  ordinary-attempt caps. When the explicit November 25 maintenance-pool setting
+  is present in CONTROL, CURATOR has a separate one-admission cap; otherwise the
+  legacy three-total cap remains for historical replay. See WORKER_HANDOFF.md.
 - The current three hourly schedules are sufficient. Nothing automatically
   launches additional ChatGPT conversations. The next scheduled wake submits
   the command, subject to actual available worker capacity.

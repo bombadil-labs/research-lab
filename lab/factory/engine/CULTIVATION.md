@@ -23,8 +23,12 @@ does not constitute accepted installation.
 The maintenance role cannot claim research, discovery, ordinary review, planning,
 synthesis, publication or reconciliation tasks. It cannot enqueue arbitrary work,
 approve proposals, alter budgets, change models, change existing worker cadence,
-or clear a global hold. Its own maintenance tasks count against the existing
-three-running-task cap. Experimental work retains the two-science-task cap.
+or clear a global hold. Myk's later November 25 separate-pool authorization gives
+its maintenance tasks one independent admission slot. The ordinary pool retains
+three slots and at most two scientific tasks. Graph Validation experiments and
+standalone independent reviews use that ordinary pool, not maintenance capacity.
+See [WORKER_HANDOFF.md](WORKER_HANDOFF.md) for the explicit CONTROL gate and the
+legacy shared-cap replay rule.
 
 **No maintenance experiments, including tiny ones.** No new numerical/symbolic
 trials, counterexample searches, reproduction runs, benchmarks, cost measurements,
@@ -42,7 +46,10 @@ sandbox. The gateway never executes contributed research code.
 1. Inspect pending commands and accepted receipts first. If a maintenance task is
    unfinished, inspect its original unique run namespace before repeating work.
    Recover as below, or retain the blocker. A missing receipt is pending; check
-   at most three times, then exit. Use a fresh ID only after an actual rejection.
+   at 30/60/120 seconds after push, then exit pending. Use a fresh ID only after an
+   actual rejection. Continue the same pass on acceptance; opening and claiming
+   are overhead, not separate substantive units. Resume an already accepted own
+   still-valid claim under WORKER_HANDOFF.md rather than opening another pass.
 2. Reconcile `pending_effect` before opening another pass. Do not interpret an
    intent as delivered. A manual/global pause prevails over a due schedule.
 3. Privately read this automation with `automations.peek(jawbone_id=...)`. Save an

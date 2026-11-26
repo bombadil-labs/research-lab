@@ -157,7 +157,7 @@ def attempt_identity(t,c,p):
 
 
 def live_owners(s):
-    """Worker occupancy and global capacity count executions, not task rows."""
+    """Count admitted attempts, not inferred live processes or task rows."""
     out=[]
     for t in s['tasks']:
         if t.get('status')!='running':continue
@@ -166,6 +166,26 @@ def live_owners(s):
         elif t.get('owner'):
             out.append((t,t['owner']))
     return out
+
+
+def capacity(s, t, control):
+    """Legacy shared cap, or explicitly configured separate maintenance pool.
+
+    The recorded CONTROL in historical replay retains the old shared policy.
+    Maintenance classification is by task kind; identity_gate still forbids
+    ordinary workers from using maintenance admissions and vice versa.
+    """
+    budget = control['budgets']
+    occupants = live_owners(s)
+    limit = budget['max_running_tasks']
+    if 'max_running_maintenance_tasks' not in budget:
+        return len(occupants), limit, 'shared'
+    maintenance_limit = budget['max_running_maintenance_tasks']
+    require(type(maintenance_limit) is int and maintenance_limit == 1,
+            'Only the authorized single maintenance slot is supported')
+    maintenance = t['kind'] == 'maintenance'
+    count = sum((x['kind'] == 'maintenance') == maintenance for x, _ in occupants)
+    return count, maintenance_limit if maintenance else limit, 'maintenance' if maintenance else 'ordinary'
 
 
 def owned(s,c,p,f):
@@ -430,7 +450,8 @@ def apply(old,c,p,f):
         running=[x for x in s['tasks'] if x['status']=='running']
         occupants=live_owners(s)
         budget=f.control['budgets']
-        require(len(occupants)<budget['max_running_tasks'],'Pool capacity')
+        used,limit,pool_name=capacity(s,t,f.control)
+        require(used<limit,'Pool capacity: '+pool_name)
         require(not any(a.get('worker_id')==p.worker for _,a in occupants),'Worker busy')
         require(not any(resources(t)&resources(x) for x in running),'Resource already leased')
         if t['kind'] in SCIENCE:
@@ -497,7 +518,8 @@ def apply(old,c,p,f):
                speculative=True,max_attempts=f.control['budgets']['max_execution_retries']+2,
                target_authors=authors)
         occupants=live_owners(s);budget=f.control['budgets']
-        require(len(occupants)<=budget['max_running_tasks'],'Pool attempt capacity')
+        used,limit,pool_name=capacity(s,t,f.control)
+        require(used<=limit,'Pool attempt capacity: '+pool_name)
         require(sum(x['kind'] in SCIENCE for x,_ in occupants)<=budget['max_concurrent_research_tasks'],'Research attempt capacity')
         for replaced in record['replaced_attempt_ids']:
             former=previous[replaced]

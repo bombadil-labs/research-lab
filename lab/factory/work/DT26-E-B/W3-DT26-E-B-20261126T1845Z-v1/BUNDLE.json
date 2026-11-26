@@ -1,0 +1,99 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "dt26-graph-efficacy",
+  "claims": [
+    {
+      "id": "DT26-EB-horizon-adequacy",
+      "statement": "For both frozen N=12,20 modular partial-action instances, all six summaries preserve the empty-word observable, S3/S4/S5 preserve all length<=1 tagged outputs, and only S4/S5 preserve all length<=2 outputs. S4 occupies 80 labels at both N; S5 144/400. Exact finite enumeration, independent review pending.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "X_N=(Z/NZ)^2 for N=12,20 only",
+        "target": "13 frozen ordered words, tagged success or first failure; six frozen summaries"
+      },
+      "assumptions": [
+        "Source-defined actions and candidate labels, exact deterministic integer arithmetic",
+        "All ordered microstates enumerated once"
+      ],
+      "limitations": [
+        "No conclusion for longer words, untested N, arbitrary compression, or physical system",
+        "Occupied index width excludes encoder/codebook costs"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "87cb41ed1261d11292cd5bdd0683b87a0868d9ba",
+          "path": "lab/factory/research-programs/DT26-DOMAIN-TRANSPORT/EVAL-CHALLENGE.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ec505899b7a35b4cb33fc49940a82c1835033a54",
+          "path": "lab/factory/work/DT26-E-B/W3-DT26-E-B-20261126T1845Z-v1/SUMMARY.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ec505899b7a35b4cb33fc49940a82c1835033a54",
+          "path": "lab/factory/work/DT26-E-B/W3-DT26-E-B-20261126T1845Z-v1/run.py"
+        }
+      ]
+    },
+    {
+      "id": "DT26-EB-domain-collision",
+      "statement": "S3 preserves all one-action tagged outcomes yet fails the two-action CA word at both N: (1,2),(1,10) at N12 and (1,2),(1,14) at N20 share S3 but one inversion fails at position 2 and the other succeeds. S4's additional gcd of the prospective sum distinguishes these pairs and passes the frozen horizon-2 census.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "N12 and N20, exact S3/S4 and CA word from frozen benchmark"
+      },
+      "assumptions": [
+        "C adds v to u modulo N, A requires u a unit"
+      ],
+      "limitations": [
+        "No claim of arbitrary repeated composition, global minimality or novelty"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "87cb41ed1261d11292cd5bdd0683b87a0868d9ba",
+          "path": "lab/factory/research-programs/DT26-DOMAIN-TRANSPORT/EVAL-CHALLENGE.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ec505899b7a35b4cb33fc49940a82c1835033a54",
+          "path": "lab/factory/work/DT26-E-B/W3-DT26-E-B-20261126T1845Z-v1/SUMMARY.json"
+        }
+      ]
+    },
+    {
+      "id": "DT26-EB-cost-scope",
+      "statement": "The source-only arm completed the fixed finite benchmark before new method retrieval; execution and validation local times are measured but discovery/retrieval costs unknown, and resident prior graph familiarity and design authorship remain uncontrolled. No graph-utility conclusion from this arm alone.",
+      "evidence_level": "operational",
+      "scope": {
+        "domain": "W3 original source-only arm and local cost ledger"
+      },
+      "assumptions": [
+        "Actual source access ledger and freeze provenance"
+      ],
+      "limitations": [
+        "Not blind, randomized, causally identified, or a complete end-to-end cost match",
+        "No sibling result inspected"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ec505899b7a35b4cb33fc49940a82c1835033a54",
+          "path": "lab/factory/work/DT26-E-B/W3-DT26-E-B-20261126T1845Z-v1/PLAN.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ec505899b7a35b4cb33fc49940a82c1835033a54",
+          "path": "lab/factory/work/DT26-E-B/W3-DT26-E-B-20261126T1845Z-v1/COSTS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ec505899b7a35b4cb33fc49940a82c1835033a54",
+          "path": "lab/factory/work/DT26-E-B/W3-DT26-E-B-20261126T1845Z-v1/RUN-HASHES.txt"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

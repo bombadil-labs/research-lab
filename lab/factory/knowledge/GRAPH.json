@@ -581,6 +581,15 @@
       }
     },
     {
+      "id": "artifact:50414c73251d7ffdf3e63f0ab123b7707bf6c451d196ce0b228be363c0b01e56",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "da5a94aa23e60cadbe9f8bbac4d560152b079ca1",
+        "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:55df76c86f925b75980322b0b8df20efdf2c067f14fdfd6c600e7b4bc4d1e787",
       "kind": "ArtifactRevision",
       "ref": {
@@ -848,6 +857,15 @@
         "repository": "bombadil-labs/ym-frontier-lab",
         "commit": "be0866084a65829ad080e1f79ddb92732055bded",
         "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/RESULT.json"
+      }
+    },
+    {
+      "id": "artifact:e412954ceb1f14c4a5650750d7c66dab33584b7011bb5a9816f9d4940f8fee56",
+      "kind": "EvidenceReference",
+      "ref": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+        "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/run.py"
       }
     },
     {
@@ -1250,6 +1268,146 @@
         "task_id": "HP26-P1",
         "contributors": [
           "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "epistemic_status": "attributed-worker-report",
+      "authority": "none"
+    },
+    {
+      "kind": "RevealedConstraint",
+      "id": "cartography:98b52c1a944b1870693c55cfe795888ed806fa757dbd581cc517ba1c24bbb467",
+      "record": {
+        "id": "P2-normalization-gate",
+        "statement": "The frozen prime-omission cases do not pass the evenness and nonzero endpoint gates; minimum subtraction does not repair the failed normalization.",
+        "scope": "N=16, L=log(14), two specified prime omissions, numerical controls only",
+        "status": "observed-counterexample",
+        "revealed_by": [
+          "P2-intervention-domain-reframe"
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+            "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/run.py"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+            "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/OBSERVED.csv"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+            "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/COMPARISON.csv"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "95f9e41054eafe1bf825fcf0fc2a8f0bcc3567e6",
+            "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/REPORT.md"
+          }
+        ]
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "da5a94aa23e60cadbe9f8bbac4d560152b079ca1",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/METHODS.json"
+        },
+        "task_id": "HP26-P2",
+        "contributors": [
+          "W1"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "epistemic_status": "attributed-worker-report",
+      "authority": "none"
+    },
+    {
+      "kind": "ResearchTransition",
+      "id": "cartography:b5f6d47b6d4175d775c70fdb26b586fc832c40a292c3e2d49f96c565dcaa3fed",
+      "record": {
+        "id": "P2-intervention-domain-reframe",
+        "kind": "reframe",
+        "status": "observed",
+        "before": {
+          "representation": "operator",
+          "facts": {
+            "raw_weil_matrix_retained": true,
+            "fixed_observer": true
+          }
+        },
+        "after": {
+          "representation": "operator",
+          "facts": {
+            "raw_weil_matrix_retained": true,
+            "fixed_observer": true,
+            "normalization_gate_failed": true,
+            "quotient_spectrum_unavailable": true
+          }
+        },
+        "shift": {
+          "provenance": "worker-report",
+          "summary": "Compare prerequisites before comparing spectra.",
+          "newly_salient": [
+            "parity of bottom direction",
+            "endpoint functional",
+            "absolute versus relative gap"
+          ],
+          "receded": [
+            "unconditional quotient-spectrum comparison"
+          ],
+          "preserved": [
+            "fixed observer",
+            "raw matrix and minimum-subtracted form",
+            "sham control"
+          ],
+          "new_affordances": [
+            "scope-specific gate-failure diagnostic"
+          ]
+        },
+        "basis": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+            "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/run.py"
+          }
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+            "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/run.py"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+            "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/OBSERVED.csv"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+            "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/COMPARISON.csv"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "95f9e41054eafe1bf825fcf0fc2a8f0bcc3567e6",
+            "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/REPORT.md"
+          }
+        ],
+        "revealed_constraints": [
+          "P2-normalization-gate"
+        ]
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "da5a94aa23e60cadbe9f8bbac4d560152b079ca1",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/METHODS.json"
+        },
+        "task_id": "HP26-P2",
+        "contributors": [
+          "W1"
         ],
         "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
       },
@@ -1877,6 +2035,56 @@
       ]
     },
     {
+      "id": "claim:3712c633a221bf22b18f055a2a20f27e8d4dc8f218fd0d4af1667a5dad53ca70",
+      "kind": "ClaimRevision",
+      "logical_id": "HP26-P2-inherited-gap-gate",
+      "statement": "All three frozen full-matrix cases have positive observed bottom gap below the inherited P1 absolute cutoff 1e-30 at both precisions, so no quotient eigensolve is admitted by this implementation even though raw eigenpair residuals are much smaller. This is not a proof of nonsimplicity.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "N": 16,
+        "dps": [
+          80,
+          160
+        ],
+        "lambda_squared": [
+          12,
+          13,
+          14
+        ],
+        "basis": "signed modes -16..16",
+        "source": "arXiv:2511.22755v1, P1 reconciled diagonal"
+      },
+      "assumptions": [
+        "retain P1 absolute gap gate"
+      ],
+      "limitations": [
+        "conservative operational threshold",
+        "relative conditioning and spectral convergence not determined"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/run.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/OBSERVED.csv"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/COMPARISON.csv"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "95f9e41054eafe1bf825fcf0fc2a8f0bcc3567e6",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
       "id": "claim:380a92f580224a69408da22b8a537035a2c4b3f1e41044cb7ea72af4d7c9030d",
       "kind": "ClaimRevision",
       "logical_id": "RH26-B2:source-boundary:v1",
@@ -2182,6 +2390,57 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "a6ce6c3f32a9b7a42af291fbc7f2dfcdf6f3fded",
           "path": "lab/factory/work/IG26-F-U1/W2-IG26F-U1-20261119T1125Z-q8v2m6/SOURCE_MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:561dee2dfe95427763a629aa7777c47d648cd4bc38216366914adcbab0f4fa16",
+      "kind": "ClaimRevision",
+      "logical_id": "HP26-P2-fixed-observer-bottom-parity",
+      "statement": "In the frozen L=log(14), N=16 numerical experiment the full matrix has an apparently even minimizing vector; omission of p=13 alone or all finite-prime terms gives an apparently odd minimizing vector with evenness defect 2 and numerically cancelling endpoint. Minimum-subtracted forms differ in Frobenius norm by 1.330229219 and 14.04292186 respectively. Thus the prescribed normalization is blocked under these interventions.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "N": 16,
+        "dps": [
+          80,
+          160
+        ],
+        "lambda_squared": [
+          14
+        ],
+        "basis": "signed modes -16..16",
+        "source": "arXiv:2511.22755v1, P1 reconciled diagonal"
+      },
+      "assumptions": [
+        "same signed coefficient basis and endpoint",
+        "corrected source matrix",
+        "bottom eigenvectors computed by eigsy"
+      ],
+      "limitations": [
+        "not interval certified",
+        "no general theorem for other prime omissions",
+        "no completed normalized quotient spectrum"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/run.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/OBSERVED.csv"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/COMPARISON.csv"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "95f9e41054eafe1bf825fcf0fc2a8f0bcc3567e6",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/REPORT.md"
         }
       ]
     },
@@ -2554,6 +2813,55 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "972e0267c8c4340068ce832f8c8c3f03c3c634b1",
           "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/build.py"
+        }
+      ]
+    },
+    {
+      "id": "claim:7123cc7adacacce4a7fb6c758ba8145060eb0e2ba1939f35c7878f5529d002ba",
+      "kind": "ClaimRevision",
+      "logical_id": "HP26-P2-sham",
+      "statement": "Reversing the identical prime summand list at lambda\u00b2=14 produces identical raw array hashes at each precision; 80/160 precision differences are far smaller than fixed-observer intervention effects in the raw W and minimizing direction.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "N": 16,
+        "dps": [
+          80,
+          160
+        ],
+        "lambda_squared": [
+          14
+        ],
+        "basis": "signed modes -16..16",
+        "source": "arXiv:2511.22755v1, P1 reconciled diagonal"
+      },
+      "assumptions": [
+        "mpmath fsum",
+        "same executed builder"
+      ],
+      "limitations": [
+        "empirical precision comparison only",
+        "no bound on infinite operator"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/run.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/OBSERVED.csv"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/COMPARISON.csv"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "95f9e41054eafe1bf825fcf0fc2a8f0bcc3567e6",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/REPORT.md"
         }
       ]
     },
@@ -9872,6 +10180,28 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:1f8f0ed6757fb3075c89a4879e18bdc1e6e0a1fd923c27d9d65d10266b43fb6d",
+      "predicate": "cartographic_basis",
+      "roles": {
+        "record": [
+          "cartography:b5f6d47b6d4175d775c70fdb26b586fc832c40a292c3e2d49f96c565dcaa3fed"
+        ],
+        "source": [
+          "artifact:e412954ceb1f14c4a5650750d7c66dab33584b7011bb5a9816f9d4940f8fee56"
+        ]
+      },
+      "scope": "Exact historical basis; no inferred semantic equivalence.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/run.py"
+        }
+      ],
+      "authority": "none",
+      "epistemic_status": "attributed-worker-report"
+    },
+    {
       "id": "assertion:1ff64a303689c9a17e0273be7c70607b59f28b006220ce4fccd1eef99af83f8d",
       "predicate": "transport_contract",
       "roles": {
@@ -11243,6 +11573,43 @@
       "scope": "Retrieval vocabulary hierarchy"
     },
     {
+      "id": "assertion:4cd49db21bf0702ecfb671e3e726470cdc6c6f27ca11ddca62e291fd92e97c71",
+      "predicate": "revealed_constraint",
+      "roles": {
+        "transition": [
+          "cartography:b5f6d47b6d4175d775c70fdb26b586fc832c40a292c3e2d49f96c565dcaa3fed"
+        ],
+        "constraint": [
+          "cartography:98b52c1a944b1870693c55cfe795888ed806fa757dbd581cc517ba1c24bbb467"
+        ]
+      },
+      "scope": "A reported constraint revealed in this exact traversal.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/run.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/OBSERVED.csv"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/COMPARISON.csv"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "95f9e41054eafe1bf825fcf0fc2a8f0bcc3567e6",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/REPORT.md"
+        }
+      ],
+      "authority": "none",
+      "epistemic_status": "attributed-worker-report"
+    },
+    {
       "id": "assertion:4dc4a46cbf9fbaa70c1940c29757124e16f3bccdd3bf5ccd47e02cea0c8dd2a6",
       "predicate": "broader_concept",
       "roles": {
@@ -12371,6 +12738,30 @@
       ]
     },
     {
+      "id": "assertion:6d902289d28462b8adb3afb167c5f57d0b36ef948d3d7d77df65e2457d7a1c72",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:561dee2dfe95427763a629aa7777c47d648cd4bc38216366914adcbab0f4fa16"
+        ],
+        "artifact": [
+          "artifact:50414c73251d7ffdf3e63f0ab123b7707bf6c451d196ce0b228be363c0b01e56"
+        ],
+        "question": [
+          "question:hp26-prime-spectral-model"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "da5a94aa23e60cadbe9f8bbac4d560152b079ca1",
+        "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-26T06:19:56.548738Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:6dc8c204b2ba9c9fdaded3354255b9ad0eb02f380d6f9d52f4f32dbdf03dcf72",
       "predicate": "broader_concept",
       "roles": {
@@ -13091,6 +13482,30 @@
       },
       "asserted_by": "W1",
       "recorded_at": "2026-11-17T05:10:44.977592Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:820159512712b3d0cda91091f7612bba7ad207877c4e86c98e760ba777f28049",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:7123cc7adacacce4a7fb6c758ba8145060eb0e2ba1939f35c7878f5529d002ba"
+        ],
+        "artifact": [
+          "artifact:50414c73251d7ffdf3e63f0ab123b7707bf6c451d196ce0b228be363c0b01e56"
+        ],
+        "question": [
+          "question:hp26-prime-spectral-model"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "da5a94aa23e60cadbe9f8bbac4d560152b079ca1",
+        "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-26T06:19:56.548738Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -13879,6 +14294,30 @@
           "method_sha256": "a27ca21534f83562586fefc7e2aa7abe2b01da040f56d5addca83cecd30aed5e"
         }
       ]
+    },
+    {
+      "id": "assertion:9a9b3ae4e5066676a12489afeb8186f492b76d78badbb483a2b0524212750110",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:3712c633a221bf22b18f055a2a20f27e8d4dc8f218fd0d4af1667a5dad53ca70"
+        ],
+        "artifact": [
+          "artifact:50414c73251d7ffdf3e63f0ab123b7707bf6c451d196ce0b228be363c0b01e56"
+        ],
+        "question": [
+          "question:hp26-prime-spectral-model"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "da5a94aa23e60cadbe9f8bbac4d560152b079ca1",
+        "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-26T06:19:56.548738Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:9ad43ff2fd39dae385fd6f0f11ac5e5bbbb787927480fa9091534623900571ea",
@@ -17156,6 +17595,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "249388b70dbf78da73dfbc0db71269ed181c5a09afb19b538d349e61164944b3",
-  "content_sha256": "d05a5ddc776a9ec24d97691e7f5c4dc96cb174b51f0b44f20d4c237056f65956"
+  "methods_digest": "eebee5d739d891385f21e23f6e14bbec9bd0ebf7769553b659ff8e80afac41f5",
+  "content_sha256": "43618c54ce202e03d74f4c5b51bb43b1d6255c4b7c4ee160ddf4bfd5c0bce1a8"
 }

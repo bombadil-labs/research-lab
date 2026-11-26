@@ -693,7 +693,9 @@ def main():
     index=index or {'schema':'lab-receipt-index-v1','commands':{}}
     original_index=deepcopy(index)
     if config.get('enabled'):
-        for branch,worker in LANES.items():
+        from visitors import command_lanes
+        control,_=api.json('main','lab/factory/CONTROL.json')
+        for branch,worker in command_lanes(control, LANES).items():
             head=api.request('GET','git/ref/heads/'+quote(branch,safe='/'))
             if not head:continue
             commit=head['object']['sha']

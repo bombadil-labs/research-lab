@@ -72,8 +72,14 @@ def gate(old, command, principal, facts):
     require(grant.get('provider') and runtime.get('automation_id') and
             runtime.get('conversation_id') and grant.get('run_id'),
             'Visitor requires a recorded separate execution')
-    require(runtime['automation_id'] not in facts.control['workers'].values(),
-            'Resident automation cannot serve as visitor')
+    require(grant.get('provider') == 'openai' and runtime.get('adapter') == 'chatgpt-one-shot',
+            'No verified runtime adapter for this provider')
+    resident_contexts = cfg.get('resident_contexts', {})
+    require(set(facts.control['workers']) <= set(resident_contexts)
+            and all(resident_contexts.values()), 'Resident contexts must be recorded')
+    require(runtime['automation_id'] not in facts.control['workers'].values()
+            and runtime['conversation_id'] not in resident_contexts.values(),
+            'Resident automation/conversation cannot serve as visitor')
     for other, g in assignments(facts.control).items():
         if other != worker:
             r = g.get('runtime_ref') or {}

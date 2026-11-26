@@ -26,6 +26,8 @@ CONFIG={'schema':'lab-cultivation-config-v1','enabled':True,'worker_id':'CURATOR
 CONFIG_REF={'repository':methods.REPO,'commit':'c'*40,'path':cv.CONFIG_PATH}
 EMPTY={'epoch':'epoch-one','evidence_epoch':'evidence-one','catalog_digest':'d'*64,
        'items':[],'research_obligations':[],'unresolved_references':0}
+SCHEDULER_REF={'repository':methods.REPO,'commit':'a'*40,
+               'path':'lab/factory/cultivation/observations/matching.json'}
 
 
 def observation(enabled=True,hours=3):
@@ -313,6 +315,135 @@ class CultivationScheduler(unittest.TestCase):
         f=replace(FACT,cultivation={'scheduler':observation(hours=6),'snapshot':EMPTY})
         with self.assertRaises(Rejected):apply(s,cmd(s,'cultivation_schedule_ack',None,{'generation':1}),CURATOR,f)
         with self.assertRaises(Rejected):apply(s,cmd(s,'cultivation_schedule_prepare',None,{'generation':99}),CURATOR,f)
+
+
+class CultivationMatchingScheduler(unittest.TestCase):
+    def pending(self, prepared=False):
+        s=installed()
+        cv.schedule_intent(s,3,'inspected',EMPTY['epoch'],FACT.now)
+        if prepared:
+            f=replace(FACT,cultivation={'scheduler':observation(),'snapshot':EMPTY})
+            s,_=apply(s,cmd(s,'cultivation_schedule_prepare',None,{'generation':1}),CURATOR,f)
+        return s
+
+    def facts(self, **changes):
+        observed={**observation(),'observed_at':'2026-11-15T04:01:00Z',
+                  'updated_at':'2026-11-15T04:01:00Z','artifact_ref':deepcopy(SCHEDULER_REF),
+                  'receipt_ref':'automations.peek:actual-fresh-observation',**changes}
+        return replace(FACT,now='2026-11-15T04:02:00Z',
+                       cultivation={'scheduler':observed,'snapshot':deepcopy(EMPTY)})
+
+    def command(self, s, **changes):
+        return cmd(s,'cultivation_schedule_ack_matching',None,
+                   {'generation':s['_engine']['cultivation']['pending_effect']['generation'],
+                    'scheduler_ref':deepcopy(SCHEDULER_REF),**changes})
+
+    def test_matching_completion_intent_requires_observation_then_acknowledges_atomically(self):
+        view={**EMPTY,'items':[{'id':'prospect-'+str(i),'mode':'prospect','status':'eligible',
+                               'method_ref':MREF} for i in range(3)]}
+        s,tid=open_claim(installed(),view)
+        s,_=finish_pass(s,tid,view=view,outcome='inspected')
+        pending=s['_engine']['cultivation']['pending_effect']
+        self.assertEqual((pending['status'],pending['hours']),('intent',3))
+        command=self.command(s);facts=self.facts();before=deepcopy(s)
+        with self.assertRaises(Rejected):apply(s,command,CURATOR,replace(facts,cultivation={'snapshot':EMPTY}))
+        out,receipt=apply(s,command,CURATOR,facts)
+        c=out['_engine']['cultivation'];ack=c['schedule_history'][-1]
+        self.assertEqual(s,before)
+        self.assertEqual(out['revision'],s['revision']+1)
+        self.assertIsNone(c['pending_effect'])
+        self.assertEqual(c['effect_generation'],pending['generation'])
+        self.assertEqual(c['scheduler']['state'],'enabled')
+        self.assertEqual(ack['status'],'adapter-observed-matching')
+        self.assertEqual(ack['observation'],facts.cultivation['scheduler'])
+        self.assertEqual(ack['observation']['artifact_ref'],SCHEDULER_REF)
+        self.assertFalse(ack['external_mutation'])
+        self.assertNotIn('prepared_at',ack)
+        self.assertTrue(receipt['response']['already_matching'])
+        self.assertEqual(out['tasks'],s['tasks'])
+        self.assertEqual(apply(out,command,CURATOR,facts),(out,receipt))
+        self.assertEqual(replay(s,out['_engine']['journal'][-1:],out['_engine']['contexts']),out)
+
+    def test_prepared_matching_effect_keeps_preflight_and_fresh_observation(self):
+        s=self.pending(prepared=True);facts=self.facts()
+        # Enabled runtime starts may change updated_at; retain the existing
+        # fingerprint policy and preserve the actual timestamp in the receipt.
+        facts.cultivation['snapshot']['epoch']='new-accepted-semantic-evidence'
+        out,receipt=apply(s,self.command(s),CURATOR,facts)
+        ack=out['_engine']['cultivation']['schedule_history'][-1]
+        self.assertEqual(ack['before'],s['_engine']['cultivation']['pending_effect']['before'])
+        self.assertEqual(ack['prepared_at'],FACT.now)
+        self.assertEqual(ack['observation']['updated_at'],'2026-11-15T04:01:00Z')
+        self.assertEqual(ack['observed_epoch'],'new-accepted-semantic-evidence')
+        self.assertFalse(receipt['response']['stale'])
+        duplicate=cmd(out,'cultivation_schedule_ack_matching',None,
+                      {'generation':ack['generation'],'scheduler_ref':SCHEDULER_REF})
+        with self.assertRaises(Rejected):apply(out,duplicate,CURATOR,facts)
+
+    def test_rejects_wrong_generation_actor_and_observation_source(self):
+        s=self.pending()
+        cases=[(self.command(s,generation=2),CURATOR,self.facts()),
+               (self.command(s),W1,self.facts()),
+               (self.command(s),CURATOR,self.facts(artifact_ref=None)),
+               (self.command(s,scheduler_ref={**SCHEDULER_REF,'commit':'b'*40}),CURATOR,self.facts()),
+               (self.command(s),CURATOR,self.facts(receipt_ref='')),
+               (self.command(s),CURATOR,self.facts(automation_id='another-job'))]
+        before=deepcopy(s)
+        for command,actor,facts in cases:
+            with self.subTest(command=command,actor=actor.worker,observation=facts.cultivation['scheduler']):
+                with self.assertRaises(Rejected):apply(s,command,actor,facts)
+                self.assertEqual(s,before)
+
+    def test_rejects_stale_future_and_pre_intent_or_preparation_readbacks(self):
+        for prepared in (False,True):
+            s=self.pending(prepared=prepared)
+            for timestamp in ('2026-11-15T03:51:00Z','2026-11-15T03:59:59Z',
+                              '2026-11-15T04:02:01Z','invalid',None):
+                with self.subTest(prepared=prepared,timestamp=timestamp):
+                    with self.assertRaises(Rejected):apply(s,self.command(s),CURATOR,self.facts(observed_at=timestamp))
+        s=self.pending(prepared=True)
+        s['_engine']['cultivation']['pending_effect']['prepared_at']='2026-11-15T04:01:30Z'
+        with self.assertRaises(Rejected):apply(s,self.command(s),CURATOR,self.facts())
+
+    def test_holds_and_changed_or_unknown_configuration_cannot_be_cleared(self):
+        changes=[{'enabled':False,'hours':None},{'hours':6},{'prompt_sha256':'b'*64},
+                 {'timezone':'UTC'},{'timing_mode':'inexact_schedule'},
+                 {'schedule':observation()['schedule'].replace('T000000','T010000')}]
+        for changeset in changes:
+            s=self.pending()
+            with self.subTest(changes=changeset):
+                with self.assertRaises(Rejected):apply(s,self.command(s),CURATOR,self.facts(**changeset))
+        for state_name in ('manual-user-pause','idle-exhausted','unknown'):
+            s=self.pending();s['_engine']['cultivation']['scheduler']['state']=state_name
+            with self.subTest(state=state_name):
+                with self.assertRaises(Rejected):apply(s,self.command(s),CURATOR,self.facts())
+        s=self.pending();s['_engine']['cultivation']['scheduler']['reconciliation_required']=True
+        with self.assertRaises(Rejected):apply(s,self.command(s),CURATOR,self.facts())
+        s=self.pending();s['_engine']['mode']='paused'
+        with self.assertRaises(Rejected):apply(s,self.command(s),CURATOR,self.facts())
+        s=self.pending();facts=replace(self.facts(),control={**FACT.control,'enabled':False})
+        with self.assertRaises(Rejected):apply(s,self.command(s),CURATOR,facts)
+        s=self.pending(prepared=True)
+        s['_engine']['cultivation']['pending_effect']['before']['prompt_sha256']='b'*64
+        with self.assertRaises(Rejected):apply(s,self.command(s),CURATOR,self.facts())
+
+    def test_disable_rearm_and_actual_cadence_change_keep_full_handshake(self):
+        s,tid=open_claim(installed());s,_=finish_pass(s,tid)
+        self.assertEqual(s['_engine']['cultivation']['pending_effect']['hours'],6)
+        with self.assertRaises(Rejected):apply(s,self.command(s),CURATOR,self.facts(**observation(hours=6)))
+        s=deliver(s)
+        self.assertEqual(s['_engine']['cultivation']['schedule_history'][-1]['status'],'adapter-acknowledged')
+        s,tid=open_claim(s);s,_=finish_pass(s,tid,scheduler=observation(hours=6))
+        with self.assertRaises(Rejected):apply(s,self.command(s),CURATOR,self.facts(**observation(False,None)))
+        s=deliver(s,obs=observation(hours=6))
+        dormant=deepcopy(s['_engine']['cultivation']['scheduler']['last_observation'])
+        view={**EMPTY,'epoch':'new-accepted-semantic-evidence'}
+        s,_=apply(s,cmd(s,'cultivation_rearm',None),HEALTH,
+                  replace(FACT,cultivation={'scheduler':dormant,'snapshot':view}))
+        with self.assertRaises(Rejected):apply(s,self.command(s),HEALTH,self.facts(**observation(hours=1)))
+        s=deliver(s,obs=dormant,view=view)
+        self.assertEqual(s['_engine']['cultivation']['scheduler']['state'],'enabled')
+        self.assertEqual(s['_engine']['cultivation']['schedule_history'][-1]['status'],'adapter-acknowledged')
 
 
 class CultivationMethodHost(unittest.TestCase):

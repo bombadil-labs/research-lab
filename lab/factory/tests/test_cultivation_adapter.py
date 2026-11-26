@@ -18,7 +18,7 @@ from test_adapter import FakeAPI as StateAPI
 from test_frontdesk import AdminAPI, authorization
 from test_methods import FakeAPI as MethodAPI, CATREF
 from test_engine import cmd, FACT
-from test_cultivation import installed, observation, CONFIG_REF
+from test_cultivation import installed, observation, CONFIG_REF, EMPTY
 
 
 OBSREF = {'repository': methods.REPO, 'commit': 'd' * 40,
@@ -47,6 +47,73 @@ class API(StateAPI):
 
 
 class CultivationAdapter(unittest.TestCase):
+    @patch('runner.now', return_value=FACT.now)
+    def test_fresh_matching_observation_finishes_intent_or_preparation_in_one_transaction(self, clock):
+        for prepared in (False, True):
+            with self.subTest(prepared=prepared):
+                clock.return_value = FACT.now
+                api = API()
+                cv.schedule_intent(api.data[(COORD, POOL)], 3, 'inspected', EMPTY['epoch'], FACT.now)
+
+                def send(command):
+                    source = {'commit': 'c' * 40, 'path': 'lab/factory/commands/' + command['id'] + '.json',
+                              'branch': 'research/commands-curator', 'worker': 'CURATOR'}
+                    return process(api, command, 'CURATOR', source, {'enabled': True})
+
+                if prepared:
+                    command = cmd(api.data[(COORD, POOL)], 'cultivation_schedule_prepare', None,
+                                  {'generation': 1, 'scheduler_ref': OBSREF})
+                    self.assertEqual(send(command)['status'], 'accepted')
+                fresh_ref = {**OBSREF, 'commit': 'e' * 40,
+                             'path': 'lab/factory/cultivation/observations/fresh-matching.json'}
+                fresh = {**observation(), 'observed_at': '2026-11-15T04:01:00Z',
+                         'updated_at': '2026-11-15T04:01:00Z',
+                         'receipt_ref': 'automations.peek:matching-actual-readback'}
+                api.data[(fresh_ref['commit'], fresh_ref['path'])] = fresh
+                clock.return_value = '2026-11-15T04:02:00Z'
+                before = deepcopy(api.data[(COORD, POOL)])
+                writes = api.revisions.get((COORD, POOL), 0)
+                command = cmd(before, 'cultivation_schedule_ack_matching', None,
+                              {'generation': 1, 'scheduler_ref': fresh_ref})
+                receipt = send(command)
+                self.assertEqual(receipt['status'], 'accepted', receipt)
+                after = api.data[(COORD, POOL)]
+                c = after['_engine']['cultivation']
+                self.assertIsNone(c['pending_effect'])
+                self.assertEqual(after['revision'], before['revision'] + 1)
+                self.assertEqual(api.revisions[(COORD, POOL)], writes + 1)
+                self.assertEqual(c['schedule_history'][-1]['status'], 'adapter-observed-matching')
+                self.assertEqual(c['scheduler']['last_observation']['artifact_ref'], fresh_ref)
+                self.assertEqual(c['scheduler']['last_observation']['receipt_ref'], fresh['receipt_ref'])
+                self.assertFalse(receipt['response']['external_mutation'])
+                self.assertEqual(api.data[(fresh_ref['commit'], fresh_ref['path'])], fresh)
+                # Accepted durable state is enough to restore a missing receipt;
+                # retrying must not re-read old scheduler evidence or mutate again.
+                api.data.pop((COORD, 'lab/factory/receipts/CURATOR/' + command['id'] + '.json'))
+                with patch('runner.host_facts', side_effect=AssertionError('Do not repeat accepted observation')):
+                    self.assertEqual(send(command), receipt)
+                self.assertEqual(api.data[(COORD, POOL)], after)
+                self.assertEqual(api.revisions[(COORD, POOL)], writes + 1)
+
+    @patch('runner.now', return_value='2026-11-15T04:02:00Z')
+    def test_matching_shortcut_still_uses_host_identity_freshness_and_recurrence_verification(self, _):
+        for changes in ({'observed_at': '2026-11-15T03:51:00Z'}, {'observed_at': None},
+                        {'observed_at': '2026-11-15T04:03:00Z'}, {'automation_id': 'another-job'},
+                        {'schedule': observation()['schedule'].replace('INTERVAL=3', 'INTERVAL=6')},
+                        {'prompt_sha256': 'b' * 64}):
+            with self.subTest(changes=changes):
+                api = API()
+                cv.schedule_intent(api.data[(COORD, POOL)], 3, 'inspected', EMPTY['epoch'], FACT.now)
+                api.data[(OBSREF['commit'], OBSREF['path'])].update(changes)
+                before = deepcopy(api.data[(COORD, POOL)])
+                command = cmd(before, 'cultivation_schedule_ack_matching', None,
+                              {'generation': 1, 'scheduler_ref': OBSREF})
+                source = {'commit': 'c' * 40, 'path': 'lab/factory/commands/' + command['id'] + '.json',
+                          'branch': 'research/commands-curator', 'worker': 'CURATOR'}
+                receipt = process(api, command, 'CURATOR', source, {'enabled': True})
+                self.assertEqual(receipt['status'], 'rejected', receipt)
+                self.assertEqual(api.data[(COORD, POOL)], before)
+
     @patch('runner.now', return_value=FACT.now)
     def test_pending_exact_reviews_survive_actual_json_storage_and_receipt_recovery(self, _):
         from test_segmented_storage import FakeGit

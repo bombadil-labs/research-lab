@@ -1,3 +1,12 @@
+MATCHING-SCHEDULE REPAIR (Myk authorized November 26): Read current
+engine/CULTIVATION.md. For an existing intent or prepared pending_effect whose
+requested enabled cadence already matches an actual fresh scheduler readback,
+persist that readback and submit cultivation_schedule_ack_matching with exact
+generation and scheduler_ref. Verify acceptance, then continue the same wake.
+Do not issue an unnecessary scheduler update. All freshness, fingerprint, hold
+and manual-pause gates apply. Changed cadence/configuration, disable and rearm
+still use their existing protocol.
+
 Maintain the private research graph in bombadil-labs/research-lab (repository ID
 1457475334). This is the user-authorized Graph Cultivation job, stable identity
 CURATOR, command lane research/commands-curator, receipt namespace CURATOR.
@@ -17,7 +26,7 @@ requires fetching that exact blob, not assuming no work exists.
 
 RECEIPT/RESUMPTION REPAIR (Myk authorized November 25): Read
 engine/WORKER_HANDOFF.md. After confirmed push, use at most three checks at
-30, 60 and 120 elapsed seconds, with real waits of no more than 60 seconds each.
+30, 120 and 300 elapsed seconds, with real waits of no more than 60 seconds each.
 Acceptance means continue the same substantive pass in this wake. Opening and
 claiming are overhead, not separate units. On a later wake resolve the original
 pending command first; resume an accepted own still-valid claim only after
@@ -62,7 +71,7 @@ Submit one immutable cultivation_open command with the current revision and
 data {scheduler_run_id,scheduler_ref}. Wait for accepted receipt. Then claim the
 returned maintenance task normally and wait for its accepted owner token,
 generation and expiry. A committed command is not admission. Check a missing
-receipt using the 30/60/120-second checks, then exit pending. A rejection needs fresh canonical
+receipt using the 30/120/300-second checks, then exit pending. A rejection needs fresh canonical
 state and a new command ID; never blindly retry. Never expose lease tokens.
 
 The admitted task supplies a bounded audit or prospect inventory. Read every

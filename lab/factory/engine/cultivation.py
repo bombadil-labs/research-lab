@@ -16,7 +16,8 @@ CONFIG_PATH = 'lab/factory/engine/CULTIVATION.json'
 SCHEMA = 'lab-cultivation-pass-v1'
 MODES = {'audit', 'prospect'}
 ALLOWED = {'inspect', 'cultivation_open', 'claim', 'heartbeat', 'complete', 'fail',
-           'cultivation_schedule_prepare', 'cultivation_schedule_ack', 'cultivation_cancel_intent',
+           'cultivation_schedule_prepare', 'cultivation_schedule_ack',
+           'cultivation_schedule_ack_matching', 'cultivation_cancel_intent',
            'cultivation_recover', 'cultivation_fence_empty'}
 NON_NOOP = {'busy', 'gate-blocked', 'capacity-blocked', 'self-review-ineligible',
            'source-unavailable', 'rate-limited', 'interrupted', 'partial-scan',
@@ -382,6 +383,66 @@ def schedule_ack(state, command, principal, facts):
     c['pending_effect'] = None
     return {'acknowledged': True, 'generation': effect['generation'], 'stale': stale,
             'reconciliation_required': stale}
+
+
+def schedule_ack_matching(state, command, principal, facts):
+    """Acknowledge an unchanged enabled schedule from one fresh real readback.
+
+    This grants no external mutation. Disabling, re-arming and configuration
+    changes still need the existing prepare/update/readback/ack protocol. The
+    immutable observation remains evidence of state, not a claimed update call.
+    """
+    require(principal.role in {'maintenance','health'}, 'Scheduler acknowledgement actor required')
+    require(state['_engine']['mode'] == 'running', 'Lab hold overrides maintenance scheduling')
+    c = state['_engine']['cultivation']; v = facts.cultivation or {}
+    effect = c.get('pending_effect'); observed = v.get('scheduler'); view = v.get('snapshot')
+    require(effect and effect.get('status') in {'intent','prepared'}
+            and type(command['data'].get('generation')) is int
+            and effect['generation'] == command['data']['generation'] == c['effect_generation'],
+            'Wrong or stale schedule effect')
+    require(observed and view and observed.get('receipt_ref'), 'Fresh exact scheduler observation required')
+    source = command['data'].get('scheduler_ref')
+    methods.validate_ref(source)
+    require(observed.get('artifact_ref') and same_ref(observed['artifact_ref'], source),
+            'Scheduler observation must bind the exact immutable command source')
+    require(effect['automation_id'] == observed.get('automation_id') == c['config']['automation_id'],
+            'Wrong automation')
+    require(effect.get('enabled') is True and effect.get('hours') in {1,3,6,12}
+            and observed.get('enabled') is True and observed.get('hours') == effect['hours'],
+            'Only an already matching enabled cadence can be observed without an update')
+    require(c['scheduler'].get('state') in {'registered','enabled'}
+            and not c['scheduler'].get('reconciliation_required'),
+            'Manual, dormant or unknown scheduler state requires reconciliation')
+    prior = c['scheduler'].get('last_observation')
+    require(prior and prior.get('enabled') is True
+            and scheduler_fingerprint(prior) == scheduler_fingerprint(observed),
+            'Scheduler configuration changed: front-desk reconciliation required')
+    if effect['status'] == 'prepared':
+        require(effect.get('before')
+                and scheduler_fingerprint(effect['before']) == scheduler_fingerprint(observed),
+                'Scheduler configuration differs from the prepared observation')
+    require(isinstance(observed.get('observed_at'), str), 'Scheduler observation timestamp is invalid')
+    try:
+        observed_at = dt(observed.get('observed_at',''))
+        age = (dt(facts.now) - observed_at).total_seconds()
+        after_intent = observed_at >= dt(effect['created_at'])
+        after_preparation = effect['status'] != 'prepared' or observed_at >= dt(effect.get('prepared_at',''))
+    except (ValueError, TypeError, OverflowError):
+        require(False, 'Scheduler observation timestamp is invalid')
+    require(0 <= age <= 600 and after_intent and after_preparation,
+            'Matching scheduler observation must be fresh and follow the intent or preparation')
+    observed = deepcopy(observed)
+    ack = {**deepcopy(effect), 'status': 'adapter-observed-matching', 'observation': observed,
+           'acknowledged_at': facts.now, 'observed_epoch': view['epoch'], 'stale': False,
+           'external_mutation': False,
+           'trust': 'immutable cooperative adapter observation; no scheduler mutation; GitHub does not authenticate the scheduler'}
+    c.setdefault('schedule_history', []).append(ack)
+    c['scheduler'] = {'state': 'enabled', 'last_observation': observed,
+                      'generation': effect['generation'], 'dormant_epoch': None,
+                      'reconciliation_required': False}
+    c['pending_effect'] = None
+    return {'acknowledged': True, 'generation': effect['generation'], 'already_matching': True,
+            'external_mutation': False, 'stale': False, 'reconciliation_required': False}
 
 
 def rearm(state, command, principal, facts):

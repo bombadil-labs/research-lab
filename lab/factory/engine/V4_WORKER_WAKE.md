@@ -11,7 +11,7 @@ to restart stopped work; no extra worker, cadence or experimental authority.
 
 **November 25 handoff repair:** first follow [WORKER_HANDOFF.md](WORKER_HANDOFF.md)
 for pending receipts and your own still-valid admission before selecting new work.
-Three checks mean 30/60/120 seconds after push, not three immediate reads. Continue
+Three checks mean 30/120/300 seconds after push, not three immediate reads. Continue
 the same unit after acceptance. Resume the original task/run/attempt only under
 the current ownership, valid lease, enabled-state and prior-runtime checks.
 An unfinished task blocks a different task, not this verified continuation.

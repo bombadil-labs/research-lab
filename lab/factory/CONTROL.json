@@ -41,7 +41,8 @@
     "heartbeat_target_minutes": 30,
     "max_execution_retries": 2,
     "max_claim_conflict_attempts": 3,
-    "paid_external_compute_authorized": false
+    "paid_external_compute_authorized": false,
+    "max_running_visitor_tasks": 3
   },
   "branch_policy": {
     "queue_and_synthesis": "research/project-coordination",
@@ -98,19 +99,19 @@
     "p2_generic_symmetry_formalization": "retired upstream duplicate",
     "prediction_watch": "untouched"
   },
-  "enforcement_note": "Cooperative optimistic Git concurrency and recorded budgets; not a hard scheduler/token/spend quota or guaranteed fresh conversation per wake. User/front desk alone changes this file. Final ideation exception permits only suspension of registered worker jobs after verified awaiting_approval, never autonomous restart. The explicit November 25 cultivation authorization adds one separately registered maintenance automation with only the narrow scheduling authority in engine/CULTIVATION.md. The later explicit November 25 separate-pool authorization gives maintenance one independent admission slot; max_running_tasks=3 applies to ordinary work, including Graph Validation experiments/reviews, and the two-science cap remains. No worker schedule or model changes.",
+  "enforcement_note": "Cooperative optimistic Git concurrency and recorded budgets; not a hard scheduler/token/spend quota or guaranteed fresh conversation per wake. User/front desk alone changes this file. Final ideation exception permits only suspension of registered worker jobs after verified awaiting_approval, never autonomous restart. The explicit November 25 cultivation authorization adds one separately registered maintenance automation with only the narrow scheduling authority in engine/CULTIVATION.md. The later explicit November 25 separate-pool authorization gives maintenance one independent admission slot; max_running_tasks=3 applies to ordinary work, including Graph Validation experiments/reviews, and the two-science cap remains. No worker schedule or model changes. The explicit November 26 swarm authorization adds at most three separately admitted, task-bound independent visitor method reviews; ordinary and maintenance limits remain unchanged. Front desk alone provisions these bounded executions.",
   "cultivation": {
     "worker_id": "CURATOR",
     "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
     "command_branch": "research/commands-curator",
     "configuration": "main:lab/factory/engine/CULTIVATION.json",
     "experiments_allowed": false,
-    "scheduling_authority": "Only the installed maintenance job, through admitted prepare/readback/ack; HEALTH re-arm only acknowledged maintenance-owned idle dormancy after a semantic delta."
+    "scheduling_authority": "Only the installed maintenance job, through admitted prepare/readback/ack for changes, or schedule_ack_matching for a fresh exact already-matching enabled readback. HEALTH re-arm only acknowledged maintenance-owned idle dormancy after a semantic delta."
   },
   "visitor_policy": {
     "schema": "lab-visitor-policy-v1",
     "enabled": true,
-    "max_concurrent": 1,
+    "max_concurrent": 3,
     "authorization": {
       "date": "2026-11-26",
       "user_words": [
@@ -249,9 +250,92 @@
           "automation_id": "Automation_1bb71294072081918f3d7aad85b9b60d",
           "conversation_id": "6b087042-eb1c-83ea-9f36-8286909499c7"
         }
+      },
+      "VISITOR-swarm-minimax-c4d9a2": {
+        "task_id": "method-review:13d029ed1202b329d81532a2",
+        "target_commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+        "target_methods": [
+          {
+            "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+            "method_id": "explicit-cost-minimax",
+            "method_sha256": "102f443fe134545373b44296192df0b824a9b09c63f33f670eb67d56b83df49d",
+            "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ],
+        "provider": "openai",
+        "run_id": "visitor-minimax-20261126-c4d9a2",
+        "runtime_ref": {
+          "adapter": "codex-fresh-subagent",
+          "task_name": "/root/visitor_minimax_20261126_c4d9a2",
+          "fork_turns": "none",
+          "fresh_context": true,
+          "spawn_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "76000611a28c20afef2a1250085bb690957827d8",
+            "path": "lab/factory/visitors/spawns/visitor-minimax-20261126-c4d9a2.json"
+          }
+        }
+      },
+      "VISITOR-swarm-recurrence-8a17de": {
+        "task_id": "method-review:16581569ae68d0b1d152873d",
+        "target_commit": "a50b86ad5d2fc389d5374de92b732f696ead22de",
+        "target_methods": [
+          {
+            "commit": "a50b86ad5d2fc389d5374de92b732f696ead22de",
+            "method_id": "recurrence-window-control",
+            "method_sha256": "4d612d4ab8e66c64b9cd8ce14afd6dd030ccb9fb541da0a4e8786f45544072a6",
+            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-640a5205-44fc-8333-99ad-a2ff3785f51a/640a5205-44fc-8333-99ad-a2ff3785f51a/METHODS.json",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ],
+        "provider": "openai",
+        "run_id": "visitor-recurrence-20261126-8a17de",
+        "runtime_ref": {
+          "adapter": "codex-fresh-subagent",
+          "task_name": "/root/visitor_recurrence_20261126_8a17de",
+          "fork_turns": "none",
+          "fresh_context": true,
+          "spawn_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "76000611a28c20afef2a1250085bb690957827d8",
+            "path": "lab/factory/visitors/spawns/visitor-recurrence-20261126-8a17de.json"
+          }
+        }
+      },
+      "VISITOR-swarm-operator-b2f06c": {
+        "task_id": "method-review:fbbc66dd5ff2afe024b97c72",
+        "target_commit": "17043d89667ba5c3d1ee00bd982c5e1792762e69",
+        "target_methods": [
+          {
+            "commit": "17043d89667ba5c3d1ee00bd982c5e1792762e69",
+            "method_id": "operator-change-of-representation",
+            "method_sha256": "c6a2948c7898dd2ddbc5c2ebf7d4719cbf54ab5f1592308ecf0b568855e74ffb",
+            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-0601f8cb-e56c-8333-aad9-a7210ed66f0a/0601f8cb-e56c-8333-aad9-a7210ed66f0a/METHODS.json",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ],
+        "provider": "openai",
+        "run_id": "visitor-operator-20261126-b2f06c",
+        "runtime_ref": {
+          "adapter": "codex-fresh-subagent",
+          "task_name": "/root/visitor_operator_20261126_b2f06c",
+          "fork_turns": "none",
+          "fresh_context": true,
+          "spawn_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "76000611a28c20afef2a1250085bb690957827d8",
+            "path": "lab/factory/visitors/spawns/visitor-operator-20261126-b2f06c.json"
+          }
+        }
       }
     },
-    "runtime_policy": "Front desk records a genuinely distinct new scheduler conversation and its automation ID, one-shot schedule and exact immutable review grant. No current resident can provision a distinct ChatGPT conversation from its existing task thread. Same-thread pilot was paused before granting authority. Separate model adapters require explicit authorization and verified runtime support."
+    "runtime_policy": "Front desk records actual distinct one-shot scheduler conversations or actual fresh collaboration subagents spawned with fork_turns none. A codex-fresh-subagent grant binds the returned canonical task name to an immutable main spawn observation verified by the gateway at first admission. Retain consumed grants and identities. Shared account/model provenance is cooperative, not cryptographic isolation or human peer review.",
+    "swarm_authorization": {
+      "date": "2026-11-26",
+      "user_words": "We should swarm visitors to work through the backlog, and make any requisite changes to mitigate the problems we're seeing I think.",
+      "scope": "Three remaining exact method-review independence deadlocks; at most three fresh-context visitors, one immutable grant and one review each, in a separate review-only admission pool. No new research agenda, model change, paid external compute, recurring visitor schedule, or resident self-provisioning."
+    }
   },
   "discovery": {
     "worker_id": "SCOUT",

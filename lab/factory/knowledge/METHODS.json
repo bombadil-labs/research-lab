@@ -4837,6 +4837,54 @@
         },
         "epistemic_status": "attributed-worker-report",
         "authority": "none"
+      },
+      {
+        "id": "cartography:98b52c1a944b1870693c55cfe795888ed806fa757dbd581cc517ba1c24bbb467",
+        "record": {
+          "id": "P2-normalization-gate",
+          "statement": "The frozen prime-omission cases do not pass the evenness and nonzero endpoint gates; minimum subtraction does not repair the failed normalization.",
+          "scope": "N=16, L=log(14), two specified prime omissions, numerical controls only",
+          "status": "observed-counterexample",
+          "revealed_by": [
+            "P2-intervention-domain-reframe"
+          ],
+          "evidence": [
+            {
+              "repository": "bombadil-labs/research-lab",
+              "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+              "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/run.py"
+            },
+            {
+              "repository": "bombadil-labs/research-lab",
+              "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+              "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/OBSERVED.csv"
+            },
+            {
+              "repository": "bombadil-labs/research-lab",
+              "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+              "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/COMPARISON.csv"
+            },
+            {
+              "repository": "bombadil-labs/research-lab",
+              "commit": "95f9e41054eafe1bf825fcf0fc2a8f0bcc3567e6",
+              "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/REPORT.md"
+            }
+          ]
+        },
+        "origin": {
+          "artifact": {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "da5a94aa23e60cadbe9f8bbac4d560152b079ca1",
+            "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/METHODS.json"
+          },
+          "task_id": "HP26-P2",
+          "contributors": [
+            "W1"
+          ],
+          "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+        },
+        "epistemic_status": "attributed-worker-report",
+        "authority": "none"
       }
     ],
     "encounters": [],
@@ -4922,9 +4970,99 @@
         },
         "epistemic_status": "attributed-worker-report",
         "authority": "none"
+      },
+      {
+        "id": "cartography:b5f6d47b6d4175d775c70fdb26b586fc832c40a292c3e2d49f96c565dcaa3fed",
+        "record": {
+          "id": "P2-intervention-domain-reframe",
+          "kind": "reframe",
+          "status": "observed",
+          "before": {
+            "representation": "operator",
+            "facts": {
+              "raw_weil_matrix_retained": true,
+              "fixed_observer": true
+            }
+          },
+          "after": {
+            "representation": "operator",
+            "facts": {
+              "raw_weil_matrix_retained": true,
+              "fixed_observer": true,
+              "normalization_gate_failed": true,
+              "quotient_spectrum_unavailable": true
+            }
+          },
+          "shift": {
+            "provenance": "worker-report",
+            "summary": "Compare prerequisites before comparing spectra.",
+            "newly_salient": [
+              "parity of bottom direction",
+              "endpoint functional",
+              "absolute versus relative gap"
+            ],
+            "receded": [
+              "unconditional quotient-spectrum comparison"
+            ],
+            "preserved": [
+              "fixed observer",
+              "raw matrix and minimum-subtracted form",
+              "sham control"
+            ],
+            "new_affordances": [
+              "scope-specific gate-failure diagnostic"
+            ]
+          },
+          "basis": [
+            {
+              "repository": "bombadil-labs/research-lab",
+              "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+              "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/run.py"
+            }
+          ],
+          "evidence": [
+            {
+              "repository": "bombadil-labs/research-lab",
+              "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+              "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/run.py"
+            },
+            {
+              "repository": "bombadil-labs/research-lab",
+              "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+              "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/OBSERVED.csv"
+            },
+            {
+              "repository": "bombadil-labs/research-lab",
+              "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+              "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/COMPARISON.csv"
+            },
+            {
+              "repository": "bombadil-labs/research-lab",
+              "commit": "95f9e41054eafe1bf825fcf0fc2a8f0bcc3567e6",
+              "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/REPORT.md"
+            }
+          ],
+          "revealed_constraints": [
+            "P2-normalization-gate"
+          ]
+        },
+        "origin": {
+          "artifact": {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "da5a94aa23e60cadbe9f8bbac4d560152b079ca1",
+            "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/METHODS.json"
+          },
+          "task_id": "HP26-P2",
+          "contributors": [
+            "W1"
+          ],
+          "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+        },
+        "epistemic_status": "attributed-worker-report",
+        "authority": "none"
       }
     ]
   },
   "cost_warning": "Historical unmeasured costs are unknown. No aggregate improvement is inferred.",
-  "content_sha256": "249388b70dbf78da73dfbc0db71269ed181c5a09afb19b538d349e61164944b3"
+  "content_sha256": "eebee5d739d891385f21e23f6e14bbec9bd0ebf7769553b659ff8e80afac41f5"
 }

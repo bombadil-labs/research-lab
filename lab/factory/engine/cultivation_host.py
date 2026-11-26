@@ -64,7 +64,9 @@ def pending_commands(api, state, current_id):
     index, _ = api.json(COORD, 'lab/factory/receipts/INDEX.json')
     require(isinstance(index,dict), 'Receipt index unavailable')
     pending = []
-    for branch, worker in LANES.items():
+    from visitors import command_lanes
+    control, _ = api.json('main', 'lab/factory/CONTROL.json')
+    for branch, worker in command_lanes(control or {}, LANES).items():
         head = api.request('GET','git/ref/heads/' + quote(branch,safe='/'))
         if not head: continue
         tree = api.request('GET','git/trees/' + head['object']['sha'] + '?recursive=1')

@@ -1,0 +1,76 @@
+{
+  "schema": "hp26-spectral-carrier-atlas-v1",
+  "cards": [
+    {
+      "id": "diagonal-fixture",
+      "input": "three supplied decimal ordinates",
+      "target": "same three values, not independent recovery",
+      "operator": "D=diag(fixture)",
+      "carrier": "C^3",
+      "domain": "all C^3",
+      "metric": "standard positive inner product",
+      "multiplicity": "one per distinct fixture value",
+      "functional": "ordinary spectral trace",
+      "assumptions": "exact decimal strings",
+      "unproved": "actual zero accuracy beyond source; no independence",
+      "relation": "target-to-diagonal encoding; circular for recovery"
+    },
+    {
+      "id": "BC95",
+      "input": "positive integers, arithmetic isometries, arithmetic algebra representation",
+      "target": "partition function and KMS states, not zero ordinates",
+      "operator": "H e_n=log(n)e_n; S_b e_n=e_bn",
+      "carrier": "l²(N*)",
+      "domain": "maximal diagonal domain sum(log n)^2 |a_n|² finite; finite support core",
+      "metric": "standard positive Hilbert",
+      "multiplicity": "simple log(n)",
+      "functional": "Tr exp(-beta H)=zeta(beta); normalized Gibbs state",
+      "assumptions": "real beta>1 for trace; §6 Prop23 eq(3) Thm25",
+      "unproved": "no zero-spectrum inference",
+      "relation": "Hamiltonian to heat trace; summary, not inverse zero recovery"
+    },
+    {
+      "id": "CON98",
+      "input": "global field, idele classes, test functions and weighted norm",
+      "target": "critical zeros through cokernel; noncritical zeros as resonances",
+      "operator": "generator of scaling action on invariant quotient and character sectors",
+      "carrier": "weighted L²_delta(C_k) cokernel",
+      "domain": "strong-limit generator of quotient scaling action",
+      "metric": "weighted norm (1+log²|g|)^(delta/2), delta>1; almost unitary action",
+      "multiplicity": "largest integer n<(1+delta)/2 and n<=zero order, critical sector; not unrestricted multiplicity",
+      "functional": "integrated character/cokernel trace; relative ambient trace has missing-spectrum negative sign",
+      "assumptions": "§III eq12/18/19/26 Thm1 Cor2; §VII Thm4 finite S, §VIII Thm5 positive characteristic",
+      "unproved": "do not transfer positive-characteristic trace theorem to archimedean/global number field case without justification; no positive SA operator asserted",
+      "relation": "cokernel spectral realization with delta-dependent truncation; relative absorption trace not ordinary positive trace"
+    },
+    {
+      "id": "MEY04",
+      "input": "arithmetic summation on weighted Schwartz functions",
+      "target": "complex nontrivial zeros of completed zeta with orders",
+      "operator": "transpose tD_- of scaling generator; Mellin multiplier s per Cor4.2",
+      "carrier": "continuous dual of nuclear Fréchet quotient H'_-=H_-/ZH_intersection",
+      "domain": "continuous transpose on the dual as defined; no Hilbert operator domain supplied",
+      "metric": "Fréchet topology/duality, no positive Hilbert metric supplied",
+      "multiplicity": "dimension generalized eigenspace = zero order, evaluation jets",
+      "functional": "integrated nuclear character; virtual difference rho+ - rho-, poles positive zeros negative",
+      "assumptions": "§§1–2,4,5; Mellin representation and quotient",
+      "unproved": "no positive selfadjoint Hilbert realization follows",
+      "relation": "Mellin representation is exact within source topology; virtual trace not ordinary Hilbert spectrum"
+    },
+    {
+      "id": "CCM25",
+      "input": "lambda>1,N, Weil form including prime terms p<=lambda² and archimedean terms",
+      "target": "real spectrum of finite-plus-tail construction, numerical comparison to zeta zeros",
+      "operator": "D_log=-i d/dlog u; rank-one correction D-|Dxi><delta_N| on finite quotient plus unchanged tail",
+      "carrier": "E_N/Cxi plus E_N^perp in scaling space L²([1/lambda,lambda],du/u)",
+      "domain": "finite quotient; periodic H¹ for scaling tail; zero extension in Weil tests",
+      "metric": "shifted Weil form QW-epsilon<,> positive on quotient, ordinary metric tail",
+      "multiplicity": "finite determinant zero orders plus tail spectral multiplicity; no identification with actual zeta orders",
+      "functional": "regularized determinant -i lambda^(-iz) Fourier xi_hat(z) in source convention",
+      "assumptions": "Thm1.1 §§2–6, Prop5.7 Thm5.10; simple lowest eigenvalue, even xi, delta_N(xi) nonzero normalized to 1",
+      "unproved": "convergence/limit obligations §§7–8; no independent numerical reproduction here",
+      "relation": "finite quotient and determinant spectral representation conditional on exact metric/domain; limiting transfer unassessed"
+    }
+  ],
+  "functional_context": "Burnol pp5–7: distribution evaluated at shifted zeros, convolution g*g^c with g^c(u)=conj(g(1/u)); Weil positivity is a property of the specified functional and test class, not generic positivity of an ordinary trace."
+}

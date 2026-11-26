@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 208,
+  "revision": 209,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -113,7 +113,17 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-11-26T00:50:31.687666Z",
+    "enabled": true,
+    "epoch": "bada6053d3aae29d6cfafde77af09ebb47a1ea8532c615dcfffeaaf5b8ba9b74",
+    "generation": 2,
+    "hours": 3,
+    "reason": "waiting-for-research",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "catalog_digest": "96dbfbef452db62edcb2feab3a6966e6348da24de28c768401af7a050c46aa4d",
     "epoch": "bada6053d3aae29d6cfafde77af09ebb47a1ea8532c615dcfffeaaf5b8ba9b74",
@@ -148,7 +158,7 @@
         "priority": 10,
         "review_state": "unassessed-extraction",
         "scope": "A frozen finite search over error exponents or transport configurations, with endpoint, step, alignment and aggregate costs specified.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -180,7 +190,7 @@
         "priority": 10,
         "review_state": "unassessed-extraction",
         "scope": "A fixed nonzero finite zero-mean trigonometric signal and its compact torus representation.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -244,7 +254,7 @@
         "priority": 10,
         "review_state": "unassessed-extraction",
         "scope": "A frozen finite search over error exponents or transport configurations, with endpoint, step, alignment and aggregate costs specified.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -276,7 +286,7 @@
         "priority": 10,
         "review_state": "unassessed-extraction",
         "scope": "A fixed nonzero finite zero-mean trigonometric signal and its compact torus representation.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -2296,22 +2306,39 @@
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       }
     ],
-    "research_obligations": [],
+    "research_obligations": [
+      "plan:hp26-prime-spectral-model:frontdesk:authorize-hp26-spectral-structure-20261125-v1",
+      "plan:hp26-spectral-transfer:frontdesk:authorize-hp26-spectral-structure-20261125-v1",
+      "HP26-S1"
+    ],
     "unresolved_references": 0
   },
-  "recent_passes": [],
+  "recent_passes": [
+    {
+      "artifact": {
+        "branch": "research/project-coordination",
+        "commit": "bd7b18703165c932a3a26e6e1477bbe1b0126038",
+        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-4fd844ec-b6c8-8333-a2f9-3b0b7c8f9bdc/9164c291-2880-8333-984e-b7964d84148d/CULTIVATION.json",
+        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-4fd844ec-b6c8-8333-a2f9-3b0b7c8f9bdc/9164c291-2880-8333-984e-b7964d84148d/METHODS.json",
+        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-4fd844ec-b6c8-8333-a2f9-3b0b7c8f9bdc/9164c291-2880-8333-984e-b7964d84148d/REPORT.md",
+        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-4fd844ec-b6c8-8333-a2f9-3b0b7c8f9bdc/9164c291-2880-8333-984e-b7964d84148d/RESULT.json"
+      },
+      "coverage_complete": true,
+      "epoch": "bada6053d3aae29d6cfafde77af09ebb47a1ea8532c615dcfffeaaf5b8ba9b74",
+      "experiment_tasks": [],
+      "hours": 3,
+      "mode": "audit",
+      "outcome": "waiting-for-research",
+      "remaining_eligible": 54,
+      "review_tasks": [
+        "method-review:13d029ed1202b329d81532a2",
+        "method-review:4025e96aa9db35bfbc7564f3"
+      ],
+      "task_id": "maint:CURATOR-open-4fd844ec-b6c8-8333-a2f9-3b0b7c8f9bdc",
+      "useful": false
+    }
+  ],
   "request_lineage": {},
   "noops": [],
-  "admissions": [
-    {
-      "task_id": "maint:CURATOR-open-4fd844ec-b6c8-8333-a2f9-3b0b7c8f9bdc",
-      "worker_id": "CURATOR",
-      "pool": "maintenance",
-      "kind": "maintenance",
-      "admission_status": "held",
-      "accepted_checkpoints": 0,
-      "progress_status": "no-checkpoint-recorded",
-      "runtime_status": "not-established-by-admission"
-    }
-  ]
+  "admissions": []
 }

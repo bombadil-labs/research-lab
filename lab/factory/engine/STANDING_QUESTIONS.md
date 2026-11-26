@@ -1,0 +1,151 @@
+# Standing questions and exhaustion ideation
+
+Myk authorized this addition on **November 25, 2026**: when the lab genuinely
+has no work, an ideation worker should synthesize its findings and propose new
+projects that shed light on long-standing questions. The initial question is
+**Human-grokkable understanding of the RH proof**. No second question has been
+specified. Do not invent one.
+
+## A curiosity can outlive a project
+
+`main:lab/factory/STANDING_QUESTIONS.json` is the front-desk-owned register.
+Each entry has a stable ID, original wording, ordinary-language question,
+concept tags, optional related project IDs, immutable starting sources and
+constraints. Its status is `open`, `paused`, `resolved` or `retired`. Only the
+user/front desk changes the register. Keep the original wording when refining
+the question and increment the register version when it changes.
+
+These entries are **proposal authority only**. They are not POOL research
+questions, unprocessed research intake, ready tasks, or consumption of the
+four-active-question budget. An open standing question neither keeps the lab
+artificially busy nor reopens a stopped project. Ordinary reviewed continuations
+within an already approved project still follow the existing automatic rules.
+An unrelated new project still needs explicit approval of its frozen option.
+
+## Use the existing singleton ideator
+
+Follow `PROTOCOL.md`, `IDEATION_GATE.md` and the full hydrated canonical POOL.
+W1, W2 or W3 can claim the existing `ideate` role through its ordinary command
+lane only after genuine exhaustion. There is no additional scheduled worker,
+model change, timer, experimental authority or research capacity change.
+
+First resolve authorized work, all exact-commit reviews and syntheses, pending
+intake, armed follow-ons, original-run recovery, late evidence and decomposition.
+Installed graph cultivation must also be `idle-exhausted`, without an unresolved
+scheduler effect or reconciliation. A free slot or an unavailable reviewer is
+not exhaustion. The last admitted synthesis must record `no_continuation=true`.
+
+For a new ideation admission, the trusted host pins the register at an immutable
+main commit. The accepted receipt and task contain `ideation_context` with that
+reference and its open questions. Read the pinned register, not a later moving
+version, for the proposal. Recovery of the same ideation task preserves its
+original context. Ideators admitted before this rollout retain their old contract.
+If no standing questions are open, wait for front-desk input rather than inventing
+a replacement curiosity. A pause or approval hold still takes precedence.
+
+## Synthesize before suggesting
+
+Review what the lab has already learned about each relevant standing question.
+Use terminal syntheses as an index, then hydrate original records and inspect
+the exact results and independent reviews needed for the argument. Include:
+
+- Positive findings, explanatory successes and genuinely reusable methods.
+- Negative findings, failed controls, scope reductions, prior-art corrections
+  and the reasons earlier routes stopped.
+- Remaining gaps: distinguish a missing proof step, a missing explanation, an
+  untested transport and a speculative analogy.
+- Prior proposal slates, user decisions and current graph/method records, so a
+  new title cannot disguise a repeated agenda or a previously declined option.
+
+Explain coverage and omissions. A previous comprehensive synthesis plus the
+subsequent delta can cover older work; there is no need to re-run it or copy
+every artifact. Cite actual admitted immutable results. Graph density is a
+retrieval hint; it is neither evidence nor permission. Keep source-defined
+assumptions and costs on candidate connections. No experiments are run in
+ideation, and proposals do not become accepted graph claims.
+
+Normally propose two to four distinct, bounded projects; one is valid when only
+one deserves attention. Each option must say which open standing question it
+serves, what the user could understand afterward, how it differs from earlier
+work, and which checked findings motivate it. Include the first discriminating
+test, effort, prior-art uncertainty and stop condition. Also name the expected
+graph contribution: for example a scoped transport, obstruction, reusable
+algorithm, explanatory example or corrected domain boundary. **An explicit
+“none anticipated” is valid.** Do not promise novelty to satisfy this field.
+
+An honest negative can motivate an explanatory project. A successful hypothesis
+is not a prerequisite. An exhausted route needs a materially different source,
+mechanism, falsifier or explanatory target before being proposed again. If no
+defensible option remains, preserve that finding and report the blocker to the
+front desk; do not manufacture a slate or an experiment to keep running.
+
+## Proposal artifact contract
+
+Append `PROPOSALS.md` and `PROPOSALS.json` under
+`research/project-coordination:lab/factory/proposals/<epoch>/<run-id>/`.
+The Markdown report explains the synthesis and recommended option to Myk.
+For newly admitted standing-question ideators, JSON uses the following shape
+(replace example IDs, commits and paths with actual admitted evidence):
+
+```json
+{
+  "schema": "lab-standing-question-proposals-v1",
+  "standing_questions_ref": {
+    "repository": "bombadil-labs/research-lab",
+    "commit": "<40-character commit from the accepted ideation context>",
+    "path": "lab/factory/STANDING_QUESTIONS.json"
+  },
+  "synthesis": {
+    "summary": "What the accumulated evidence lets us say now.",
+    "coverage": "Which earlier syntheses, subsequent results and prior slates were inspected; any omissions.",
+    "positive_findings": ["A specific success, or an explicit statement that none survived."],
+    "negative_findings": ["A specific failure or narrowing, or an explicit statement that none was found."],
+    "remaining_gaps": ["What remains unclear and why existing work does not answer it."],
+    "evidence": [
+      {"task_id": "<completed-task-id>", "commit": "<exact admitted result commit>",
+       "path": "<admitted report_path, result_path, bundle_path or methods_path>"}
+    ]
+  },
+  "options": [
+    {
+      "id": "<stable-option-id>",
+      "question_id": "<new-bounded-project-id>",
+      "question": "The bounded project question in ordinary language.",
+      "first_test": "A source-defined discriminating test with controls.",
+      "stop": "A concrete stopping or falsification condition.",
+      "standing_question_ids": ["SQ-RH-UNDERSTANDING"],
+      "expected_insight": "What this could make understandable.",
+      "difference_from_prior_work": "Why this is a distinct use of the prior findings.",
+      "graph_contribution": "The prospective reusable contribution, or none anticipated.",
+      "evidence_task_ids": ["<completed-task-id>"]
+    }
+  ]
+}
+```
+
+The gateway verifies the original registry pin, open question IDs, required
+synthesis and option fields, and the existence of exact admitted evidence files.
+A cited research/discovery result must have its own completed independent review
+of that exact commit; checkpoint contributors remain excluded from reviewing it.
+A failing or narrowing review is valid evidence when represented faithfully.
+The host reads the fully hydrated state, including segmented history. Plans
+alone are not findings. Additional primary sources and graph records can be
+cited in the report, with their precise evidential status; they do not replace
+the admitted prior-work basis.
+
+These structural checks do not establish that a proposal is insightful, that
+its literature survey is exhaustive or that its scientific claims are true.
+Those judgments remain explicit in the synthesis and human selection.
+
+Submit `propose` with current revision, existing ideator owner credentials and
+`data.artifact` containing branch, commit, report_path and result_path. Verify
+the accepted receipt. The existing gateway moves to `awaiting_approval`, emits
+the proposal notification and registered-worker suspension intents, and creates
+no research task. Do not edit POOL, archives, shared projections or pointers.
+
+Only Myk's explicit selection through the front desk can activate an option.
+The approved POOL question and first planning task retain `standing_question_ids`
+and the pinned register reference; the plan also retains expected insight,
+difference from prior work and graph contribution. Descendants remain linked
+through their ordinary `question_id` and immutable lineage. Finishing that
+bounded project does not automatically resolve the broader standing question.

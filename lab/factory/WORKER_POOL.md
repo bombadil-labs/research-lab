@@ -1,5 +1,14 @@
 # Research Workshop v2 — hourly worker pool
 
+**Current handoff and capacity override (November 25, 2026):** follow
+[WORKER_HANDOFF.md](engine/WORKER_HANDOFF.md) for three paced receipt checks,
+same-wake continuation and verified resumption of an existing valid own claim.
+An unfinished claim blocks another task, not its authorized continuation.
+The configured ordinary pool has three admission slots (two scientific), and
+CURATOR has a separate single maintenance slot. Graph Validation experiments
+and their independent reviews remain ordinary work. The older shared-cap and
+direct-POOL instructions below are historical; only the gateway changes POOL.
+
 Canonical repository: `bombadil-labs/research-lab` (GitHub ID `1457475334`).
 Read [repository rename compatibility](engine/REPOSITORY_RENAME.md) before
 resolving historical `ym-frontier-lab` evidence references.

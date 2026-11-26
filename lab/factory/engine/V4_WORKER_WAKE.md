@@ -1,5 +1,15 @@
 # Dual-mode wake policy for hourly W1/W2/W3
 
+**November 25 handoff repair:** first follow [WORKER_HANDOFF.md](WORKER_HANDOFF.md)
+for pending receipts and your own still-valid admission before selecting new work.
+Three checks mean 30/60/120 seconds after push, not three immediate reads. Continue
+the same unit after acceptance. Resume the original task/run/attempt only under
+the current ownership, valid lease, enabled-state and prior-runtime checks.
+An unfinished task blocks a different task, not this verified continuation.
+Expired/fenced/unknown ownership still uses the existing recovery gates.
+The explicit separate maintenance pool permits one CURATOR admission alongside
+three ordinary admissions, at most two scientific; no new workers or cadence.
+
 **Repository identity (November 25, 2026):** the canonical private repository is
 `bombadil-labs/research-lab`, GitHub repository ID `1457475334`. During the rename,
 `bombadil-labs/ym-frontier-lab` is accepted only as the previous name of that same

@@ -394,6 +394,8 @@ def reconcile_projected_outbox(api,state,state_sha,graph):
 
 def refresh_views(api,state):
     """Repairable display views; authoritative transitions already committed atomically."""
+    from worker_handoff import admission_summary
+    admissions=admission_summary(state)
     def put_changed(branch,path,body):
         old,sha=api.json(branch,path)
         if old!=body:api.put(branch,path,body,sha,'lab: project accepted state; no scientific promotion')
@@ -403,7 +405,8 @@ def refresh_views(api,state):
               'revision':state['revision'],'project_id':'graph-validation','automation_id':c['config']['automation_id'],
               'scheduler':c['scheduler'],'pending_effect':c.get('pending_effect'),
               'inventory':c.get('inventory'),'recent_passes':c.get('passes',[])[-12:],
-              'request_lineage':c.get('requests',{}),'noops':c['noop_runs']}
+              'request_lineage':c.get('requests',{}),'noops':c['noop_runs'],
+              'admissions':[x for x in admissions['admissions'] if x['pool']=='maintenance']}
         put_changed(COORD,'lab/factory/knowledge/CULTIVATION.json',body)
     reviews,review_sha=api.json('research/new-project-review','lab/reviews/LATEST.json')
     reviews=reviews or {'schema':'ym-project-review-v1','assessments':{}}
@@ -441,12 +444,16 @@ def refresh_views(api,state):
     url=None
     if latest:url='https://github.com/'+REPO+'/blob/'+latest['result']['commit']+'/'+latest['result']['report_path']
     if mode=='awaiting_approval':summary='Research is intentionally held for explicit selection of proposal options: '+', '.join(gate.get('proposed_ids',[]))
-    else:summary='Guarded state machine active; '+str(sum(t['status']=='running' for t in state['tasks']))+' tasks running, '+str(sum(t['status']=='ready' for t in state['tasks']))+' ready. Execution status is not scientific evidence.'
+    else:summary=('Admissions: '+str(admissions['ordinary'])+' ordinary, '+str(admissions['maintenance'])
+                  +' maintenance; '+str(admissions['ready_tasks'])+' ready. '
+                  +str(admissions['with_accepted_checkpoints'])+' held admissions have accepted checkpoints. '
+                  +'Admission and heartbeat do not establish current execution or scientific progress.')
     if old:
         old['authority']='Display projection only; POOL transitions are admitted by code.'
         old['pool_ref']=COORD+':'+POOL;old['revision']=state['revision'];old['updated_at']=state['updated_at']
         old['active_assignment']=None;old['questions']=state['questions'];old['status']=mode
         old['summary']=summary
+        old['admission_summary']=admissions
         old['weekly_review_due_at']=state.get('weekly_review_due_at')
         old['last_daily_scan']=state.get('last_daily_scan')
         old['latest_synthesis_url']=url

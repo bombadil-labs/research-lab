@@ -1,10 +1,20 @@
 # Admission v3/v4 — operational protocol
 
+**Receipt/resumption and separate maintenance pool (November 25, 2026):**
+read [WORKER_HANDOFF.md](WORKER_HANDOFF.md). Check a newly pushed command at
+30/60/120 seconds, then retain an unknown outcome without duplicating it. Continue
+the same unit after acceptance. A later wake may resume its own still-valid
+admission with exact original identity and recorded terminal prior runtime.
+This supersedes blanket unfinished-owner exits, not expiry/fencing/hold gates.
+The explicitly configured maintenance pool has one CURATOR slot separate from
+the three ordinary slots (at most two scientific). Graph Validation experiments
+and independent reviews use the ordinary pool. Admission is not proof of live work.
+
 **Graph cultivation (November 25, 2026, explicit user installation request):**
 read [CULTIVATION.md](CULTIVATION.md) when `_engine.cultivation` is present.
 CURATOR is a separately registered, nonexperimental maintenance identity. Its
 standing Graph Validation project sends experiments to the existing workers;
-ordinary caps, exact reviews and stop gates remain. `target_methods` reviews
+ordinary science caps, exact reviews and stop gates remain. `target_methods` reviews
 bind real immutable method definitions, including historical seeds, without a
 fictitious research target. Global/manual pauses prevail. Only an acknowledged
 maintenance-owned idle disable can be narrowly re-armed by HEALTH after new
@@ -94,7 +104,7 @@ Append one immutable command to your own lane:
 
 Path: lab/factory/commands/<unique-command-id>.json. Date subdirectories are allowed. The filename stem must equal id. Never change or delete a submitted command; a revised request has a new ID. The Actions job derives the worker lane from the branch, reads trusted configuration and current state, validates artifacts at exact commits, and calls the deterministic reducer.
 
-Read the result at research/project-coordination:lab/factory/receipts/<worker>/<id>.json. File upload does NOT mean the task was claimed. Do not research until status=accepted and response.owner contains the token/generation/expiry. Missing receipt means pending; make at most three bounded status checks, then retain the pending command for the next wake. Do not busy-wait or submit duplicate claims.
+Read the result at research/project-coordination:lab/factory/receipts/<worker>/<id>.json. File upload does NOT mean the task was claimed. Do not research until status=accepted and response.owner contains the token/generation/expiry. Missing receipt means pending; use the three paced checks at 30/60/120 seconds in WORKER_HANDOFF.md, then retain the pending command for the next wake. On acceptance continue the same unit; a claim is not a substantive unit by itself. Do not busy-wait or submit duplicate claims.
 
 ```json
 {"schema":"lab-command-v1","id":"W1-unique-request","type":"claim","expected_revision":12,"task_id":"ACTUAL_READY_TASK","run_id":"fresh-run-uuid","data":{}}

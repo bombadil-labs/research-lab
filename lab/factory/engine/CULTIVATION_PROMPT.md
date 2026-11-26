@@ -15,6 +15,21 @@ same coordination commit. Fetch them when checking scopes/contributors/history;
 the journal/receipt tail is not all history. Empty Contents data with a blob SHA
 requires fetching that exact blob, not assuming no work exists.
 
+RECEIPT/RESUMPTION REPAIR (Myk authorized November 25): Read
+engine/WORKER_HANDOFF.md. After confirmed push, use at most three checks at
+30, 60 and 120 elapsed seconds, with real waits of no more than 60 seconds each.
+Acceptance means continue the same substantive pass in this wake. Opening and
+claiming are overhead, not separate units. On a later wake resolve the original
+pending command first; resume an accepted own still-valid claim only after
+verifying original task/run/token/generation, enabled lab/job, and actual terminal
+prior runtime. Preserve the original artifact namespace and contributors; inspect
+partial/complete artifacts and later pending commands before repeating anything.
+If fewer than 30 lease minutes remain, obtain an ordinary accepted heartbeat
+before work. Never revive expired/fenced rights or infer death from a lease.
+The explicitly authorized maintenance pool has one CURATOR slot separate from
+the three ordinary slots and two-science cap. Requested experiments and their
+independent reviews remain ordinary work. A held admission is not live execution.
+
 STRICT BOUNDARY: maintenance NEVER conducts experiments, even tiny numerical or
 symbolic trials, reproduction checks, counterexample searches, benchmarks, cost
 measurements, synthetic controls or new derivations requiring validation. Read
@@ -34,14 +49,20 @@ conditions. Empty fencing requires host proof that the exact namespace is empty.
 Partial artifacts/checkpoints are a recovery blocker, not permission to rerun.
 Never edit POOL, archives, shared graph/index pointers, main, CONTROL or INBOX.
 
-To start: privately peek this automation by its exact installed ID. Persist its
+When resuming, keep the original admitted scheduler_run_id and run_id; record the
+new scheduler invocation only as operational context. Complete that one pass
+without opening another. Continuing one's own valid partial work is distinct from
+recovering an expired admission; all recovery blockers below still apply.
+
+To start a new pass only after resolving existing work: privately peek this
+automation by its exact installed ID. Persist its
 actual scheduler observation under the authorized coordination observations path.
 Use the recorded last_run.id as scheduler_run_id/own_run_id; don't invent one.
 Submit one immutable cultivation_open command with the current revision and
 data {scheduler_run_id,scheduler_ref}. Wait for accepted receipt. Then claim the
 returned maintenance task normally and wait for its accepted owner token,
 generation and expiry. A committed command is not admission. Check a missing
-receipt at most three times, then exit pending. A rejection needs fresh canonical
+receipt using the 30/60/120-second checks, then exit pending. A rejection needs fresh canonical
 state and a new command ID; never blindly retry. Never expose lease tokens.
 
 The admitted task supplies a bounded audit or prospect inventory. Read every

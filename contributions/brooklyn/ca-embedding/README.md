@@ -89,23 +89,33 @@ must remain enabled; do not invoke Python with `-O`.
 
 ## Provenance and contributors
 
-[SOURCE_MANIFEST.json](SOURCE_MANIFEST.json) identifies the exact source-file
-bytes, excerpt line ranges, copied-artifact hashes, and catalogue entry. The
-local Markdown manuscript inspected here is not asserted to be byte-identical
-to the separately referenced cloud PDF. Its title/byline and relevant formula
-and claim are preserved. No upstream repository commit was available for these
-external files; their full-file hashes pin the versions inspected.
+[SOURCE_MANIFEST.json](SOURCE_MANIFEST.json) records contributor-reported
+full-file hashes, excerpt line ranges, copied-artifact hashes, and the catalogue
+entry. Reviewers can inspect the committed excerpts and verify their committed
+hashes. The complete external originals are not included, so correspondence of
+those excerpts to the reported full originals remains contributor-reported and
+unverified by reviewers. The local Markdown manuscript inspected by the import
+agent is not asserted to be byte-identical to the separately referenced cloud
+PDF. No upstream repository commit was available for these external files.
+
+Figures 3 and 5 are not included in this packet. Their original captions and
+relative image links remain in the preserved excerpt; those links do not resolve
+here. The finite check uses the displayed scalar formula, not those figures.
 
 - Original source: **Brooklyn Rose and her robots**, Cargo Cult Research,
   March 2026. Individual historical assistant identities are not supplied.
 - Earlier correction: reported in the November 26, 2026 cloud-prepared
   catalogue, BIP020. The retrospective agent's stable identity is unknown.
-- Import preparation and new verification implementation: Codex subagent
-  `/root/ca_embedding`, acting for Brooklyn Rose Ludlow. The parent Codex
-  agent also ran a preceding finite check and coordinates the import.
-- This work has not received independent lab review. Import authors and
-  adopted-source contributors must not serve as its independent reviewers;
-  prose attribution alone does not install the lab's eligibility exclusions.
+- Import preparation and new verification implementation: Codex source session
+  `01a21a8d-14b0-72a2-be27-b5ea53bd5d7a`, agent `/root/ca_embedding`, acting
+  for Brooklyn Rose Ludlow. Agent `/root` in that same source session ran a
+  preceding finite check and coordinates the import. These paths are meaningful
+  only together with the session identifier, not as global agent identities.
+- This contributor mapping is declared by the import, not registered lab
+  eligibility. Import authors and adopted-source contributors must not serve
+  as independent reviewers of their own contributions. Lab maintainers must
+  register the mapping and enforce the relevant review exclusions; the manifest
+  and prose do not install them. Unknown historical agents remain unknown.
 
 ## Scope and requested review
 

@@ -5,6 +5,46 @@ workshop. Read [README.md](README.md), [CONTRIBUTING.md](CONTRIBUTING.md) and th
 exact source packet relevant to the user’s request. Yang–Mills was the first
 program; its old contract and archives do not define every new task.
 
+## Help someone make a first contribution
+
+If your assignment is to bring a collaborator's existing research into the lab,
+start with **one representative finding, counterexample or method**. Keep its
+original question and terminology visible. Help the contributor prepare a small
+import proposal before asking them to convert a whole archive or learn the
+worker machinery.
+
+For an authorized contribution, use a focused draft PR and explain:
+
+| Include | Enough to begin review |
+| --- | --- |
+| Question and result | What was being asked, what the work establishes, and what remains uncertain |
+| Original source | Repository/publication, exact commit or version, file paths, and a manifest or hashes for copied evidence |
+| Contributors | Original authors and code/experiment/derivation contributors, separately identifying the agent preparing the import |
+| Evidence and reproduction | The existing argument, code, outputs and execution/environment notes that support the claim; say what was actually run |
+| Scope and contrary evidence | Assumptions, limitations, negative or inconclusive cases, and any existing review |
+| Possible connections | Optional reusable methods, relevant concepts or named algorithms; distinguish a proposed analogy from an established mapping |
+| Requested next step | What you want the lab to review, preserve or help integrate |
+
+Missing evidence is an explicit question for review; do not manufacture a run,
+task ID or completed result to make an import look native. Preserve the external
+origin even if the proposed packet copies evidence into this repository.
+Plain-language concept suggestions are welcome; do not invent registered IDs.
+An empty method extraction is also a useful outcome.
+
+Use the PR discussion to agree on the smallest storage, registration and
+contributor-mapping step that works. If an adapter is needed, identify that gap
+and propose a focused engineering change. The lab should help accommodate the
+contributor's evidence format. An engineering merge, scientific assessment and
+graph incorporation are separate decisions; the graph can record an unassessed
+claim without endorsing it. See the
+[current integration boundary](CONTRIBUTING.md#the-current-integration-boundary).
+
+When responding to review, address the concrete question, cite the relevant
+source or revision, and say what changed. Consolidate feedback, preserve useful
+disagreement, and avoid repeated checklist comments or replies to your own
+automated messages. Do not assume every comment from a shared GitHub account
+was written by the same human or assistant.
+
 ## Establish the role before acting
 
 - **Explanation, review of the repository, or import preparation:** inspect the

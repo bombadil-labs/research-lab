@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 489,
+  "revision": 490,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -53,7 +53,17 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-11-27T09:38:23.352885Z",
+    "enabled": true,
+    "epoch": "d5b84146cb51dae2c4c3777761af58233fc1363b161d4f5c18e0bddbf1dcd933",
+    "generation": 30,
+    "hours": 1,
+    "reason": "waiting-for-research",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "catalog_digest": "21518dc518d75d270f9d457624f8be74379b9103f3b5f4fa100928796b0d4445",
     "epoch": "d5b84146cb51dae2c4c3777761af58233fc1363b161d4f5c18e0bddbf1dcd933",
@@ -108,7 +118,7 @@
         "priority": 60,
         "review_state": "supported-within-scope",
         "scope": "A supplied finite state collection with deterministic exact summaries and deterministic exact target answers. Exhaustive adequacy applies only if the collection exhausts the declared domain.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -140,7 +150,7 @@
         "priority": 20,
         "review_state": "supported-within-scope",
         "scope": "The source-defined arithmetic transform, logarithmic coordinate and smoothing operator, with explicit domain and truncation.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -1368,32 +1378,11 @@
     ],
     "research_obligations": [
       "BK26-G",
-      "method-review:a2591ccf48feb5b22d405437",
-      "BK26-CA-R-0d0e533f-S"
+      "method-review:a2591ccf48feb5b22d405437"
     ],
     "unresolved_references": 0
   },
   "recent_passes": [
-    {
-      "artifact": {
-        "branch": "research/project-coordination",
-        "commit": "88474b98f2dd89e42a9f145f450ac368dfb3cec2",
-        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-edbad492-7800-832f-8417-3427b7726b4a/edbad492-7800-832f-8417-3427b7726b4a/CULTIVATION.json",
-        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-edbad492-7800-832f-8417-3427b7726b4a/edbad492-7800-832f-8417-3427b7726b4a/METHODS.json",
-        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-edbad492-7800-832f-8417-3427b7726b4a/edbad492-7800-832f-8417-3427b7726b4a/REPORT.md",
-        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-edbad492-7800-832f-8417-3427b7726b4a/edbad492-7800-832f-8417-3427b7726b4a/RESULT.json"
-      },
-      "coverage_complete": true,
-      "epoch": "ec5ba744d1e3e8831f9a8edf2ca572915c3b2130c1fc2fbc53c137eef2d4e34d",
-      "experiment_tasks": [],
-      "hours": 1,
-      "mode": "prospect",
-      "outcome": "waiting-for-research",
-      "remaining_eligible": 37,
-      "review_tasks": [],
-      "task_id": "maint:CURATOR-open-edbad492-7800-832f-8417-3427b7726b4a",
-      "useful": false
-    },
     {
       "artifact": {
         "branch": "research/project-coordination",
@@ -1617,20 +1606,29 @@
       "review_tasks": [],
       "task_id": "maint:CURATOR-open-2327bff2-03fc-832b-b451-5238185c495d",
       "useful": true
+    },
+    {
+      "artifact": {
+        "branch": "research/project-coordination",
+        "commit": "b95d3c134f5abc3e33a383a098bd064c13359a36",
+        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-c7f75aac-df00-832b-a3cb-72fadd007dd6/c7f75aac-df00-832b-a3cb-72fadd007dd6/CULTIVATION.json",
+        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-c7f75aac-df00-832b-a3cb-72fadd007dd6/c7f75aac-df00-832b-a3cb-72fadd007dd6/METHODS.json",
+        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-c7f75aac-df00-832b-a3cb-72fadd007dd6/c7f75aac-df00-832b-a3cb-72fadd007dd6/REPORT.md",
+        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-c7f75aac-df00-832b-a3cb-72fadd007dd6/c7f75aac-df00-832b-a3cb-72fadd007dd6/RESULT.json"
+      },
+      "coverage_complete": true,
+      "epoch": "d5b84146cb51dae2c4c3777761af58233fc1363b161d4f5c18e0bddbf1dcd933",
+      "experiment_tasks": [],
+      "hours": 1,
+      "mode": "prospect",
+      "outcome": "waiting-for-research",
+      "remaining_eligible": 31,
+      "review_tasks": [],
+      "task_id": "maint:CURATOR-open-c7f75aac-df00-832b-a3cb-72fadd007dd6",
+      "useful": false
     }
   ],
   "request_lineage": {},
   "noops": [],
-  "admissions": [
-    {
-      "task_id": "maint:CURATOR-open-c7f75aac-df00-832b-a3cb-72fadd007dd6",
-      "worker_id": "CURATOR",
-      "pool": "maintenance",
-      "kind": "maintenance",
-      "admission_status": "held",
-      "accepted_checkpoints": 0,
-      "progress_status": "no-checkpoint-recorded",
-      "runtime_status": "not-established-by-admission"
-    }
-  ]
+  "admissions": []
 }

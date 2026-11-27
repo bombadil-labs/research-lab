@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 419,
+  "revision": 420,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -43,7 +43,17 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-11-27T00:32:50.128393Z",
+    "enabled": true,
+    "epoch": "475390df92b1a9ed367d8081750b6477d2c851818409992261b50f7d94cb1a02",
+    "generation": 21,
+    "hours": 1,
+    "reason": "progress",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "catalog_digest": "82e128caf0f811eaebec1ccdbaa91b4ddca21ee893096a9034253d7bb84e3b9c",
     "epoch": "475390df92b1a9ed367d8081750b6477d2c851818409992261b50f7d94cb1a02",
@@ -503,7 +513,7 @@
         "priority": 0,
         "review_state": "unassessed-extraction",
         "scope": "The lab gateway with segmented state, exact artifact commits, stable worker identities and accepted receipts.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -530,7 +540,7 @@
         "priority": 0,
         "review_state": "unassessed-extraction",
         "scope": "The six incident SU(2) plaquettes of one variable link with fixed exterior staples, threshold 0<t<=1, and correctly oriented quaternion vectors q_a.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -1158,7 +1168,7 @@
         "priority": 0,
         "review_state": "unassessed-extraction",
         "scope": "The lab gateway with segmented state, exact artifact commits, stable worker identities and accepted receipts.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -1185,7 +1195,7 @@
         "priority": 0,
         "review_state": "unassessed-extraction",
         "scope": "The six incident SU(2) plaquettes of one variable link with fixed exterior staples, threshold 0<t<=1, and correctly oriented quaternion vectors q_a.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -1550,26 +1560,6 @@
     {
       "artifact": {
         "branch": "research/project-coordination",
-        "commit": "2d3d91bed3e0529512ad7f94ea877b9c31de6c2a",
-        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-74d559bd-8d24-8333-818f-03fad5cc192a/74d559bd-8d24-8333-818f-03fad5cc192a/CULTIVATION.json",
-        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-74d559bd-8d24-8333-818f-03fad5cc192a/74d559bd-8d24-8333-818f-03fad5cc192a/METHODS.json",
-        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-74d559bd-8d24-8333-818f-03fad5cc192a/74d559bd-8d24-8333-818f-03fad5cc192a/REPORT.md",
-        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-74d559bd-8d24-8333-818f-03fad5cc192a/74d559bd-8d24-8333-818f-03fad5cc192a/RESULT.json"
-      },
-      "coverage_complete": true,
-      "epoch": "b79eb372b1a4af79af4f9f54bb1a874475c1300ccbe31cf314e6ad451d9f23d9",
-      "experiment_tasks": [],
-      "hours": 1,
-      "mode": "audit",
-      "outcome": "progress",
-      "remaining_eligible": 45,
-      "review_tasks": [],
-      "task_id": "maint:CURATOR-open-74d559bd-8d24-8333-818f-03fad5cc192a",
-      "useful": true
-    },
-    {
-      "artifact": {
-        "branch": "research/project-coordination",
         "commit": "0084d26d274c177dd0d341eb0b0414ba467adfc4",
         "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-5acad3b4-c910-8333-96b2-db0cbb226293/5acad3b4-c910-8333-96b2-db0cbb226293/CULTIVATION.json",
         "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-5acad3b4-c910-8333-96b2-db0cbb226293/5acad3b4-c910-8333-96b2-db0cbb226293/METHODS.json",
@@ -1788,20 +1778,29 @@
       "review_tasks": [],
       "task_id": "maint:CURATOR-open-aaf71623-ee24-832b-a576-4713d15a5b95",
       "useful": false
+    },
+    {
+      "artifact": {
+        "branch": "research/project-coordination",
+        "commit": "731b80728d42e2686743d1f6a59188886abd3686",
+        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-c79e7495-a0cc-832b-ac23-ea0e381ab2c0/c79e7495-a0cc-832b-ac23-ea0e381ab2c0/CULTIVATION.json",
+        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-c79e7495-a0cc-832b-ac23-ea0e381ab2c0/c79e7495-a0cc-832b-ac23-ea0e381ab2c0/METHODS.json",
+        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-c79e7495-a0cc-832b-ac23-ea0e381ab2c0/c79e7495-a0cc-832b-ac23-ea0e381ab2c0/REPORT.md",
+        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-c79e7495-a0cc-832b-ac23-ea0e381ab2c0/c79e7495-a0cc-832b-ac23-ea0e381ab2c0/RESULT.json"
+      },
+      "coverage_complete": true,
+      "epoch": "475390df92b1a9ed367d8081750b6477d2c851818409992261b50f7d94cb1a02",
+      "experiment_tasks": [],
+      "hours": 1,
+      "mode": "audit",
+      "outcome": "progress",
+      "remaining_eligible": 36,
+      "review_tasks": [],
+      "task_id": "maint:CURATOR-open-c79e7495-a0cc-832b-ac23-ea0e381ab2c0",
+      "useful": true
     }
   ],
   "request_lineage": {},
   "noops": [],
-  "admissions": [
-    {
-      "task_id": "maint:CURATOR-open-c79e7495-a0cc-832b-ac23-ea0e381ab2c0",
-      "worker_id": "CURATOR",
-      "pool": "maintenance",
-      "kind": "maintenance",
-      "admission_status": "held",
-      "accepted_checkpoints": 0,
-      "progress_status": "no-checkpoint-recorded",
-      "runtime_status": "not-established-by-admission"
-    }
-  ]
+  "admissions": []
 }

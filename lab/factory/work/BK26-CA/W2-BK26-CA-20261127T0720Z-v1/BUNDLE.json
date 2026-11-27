@@ -1,0 +1,131 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "bk26-collaborator-validation",
+  "claims": [
+    {
+      "id": "BK26-CA:scalar-image-census:v1",
+      "statement": "The declared scalar composition produces 149 distinct truth tables among 256 component pairs; the trivial embedding union has 942 masks and the intersection has 59, including 15 affine and 44 nonlinear. Exact degree histograms are [2,15,20,48,64] and [2,13,12,32,0].",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "all 16 left and 16 right two-input Boolean functions; all 65536 four-input truth tables",
+        "formula": "F(a,b,c,d)=f_R(f_R(a,b),f_L(c,d))",
+        "index": "2*a+b and 8*a+4*b+2*c+d; ANF bit order d,c,b,a",
+        "embedding": "ignores at least one of four inputs",
+        "degree": "GF(2) ANF; zero grouped with constants; no symmetry quotient"
+      },
+      "assumptions": [
+        "All Boolean inputs and functions exhaustively enumerated; bit conventions fixed."
+      ],
+      "limitations": [
+        "Only the explicitly displayed scalar Boolean composition, not full staggered Margolus dynamics, universality, tractability, omitted figures or other historical paper claims.",
+        "Full historical originals, source correspondence and individual historical assistant identities remain unverified; declared external qualified contributor paths preserved.",
+        "No new general theorem, method novelty or speedup established."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/verify.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/CHECKS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/EXECUTION.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/FROZEN_CLAIM.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/SOURCE_MANIFEST.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/SOURCE_PINS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "86e60bae8f5c93b599b0953e8da8d8ca68480cad",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/COMPARE.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "86e60bae8f5c93b599b0953e8da8d8ca68480cad",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/compare.js"
+        }
+      ]
+    },
+    {
+      "id": "BK26-CA:nonlinear-overlap-witness:v1",
+      "statement": "The pair f_L=0 and f_R=NOR gives a OR b (mask 65520), which ignores c,d and has GF(2) algebraic degree two, refuting the earlier affine-only overlap claim for the scalar formula.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "all 16 left and 16 right two-input Boolean functions; all 65536 four-input truth tables",
+        "formula": "F(a,b,c,d)=f_R(f_R(a,b),f_L(c,d))",
+        "index": "2*a+b and 8*a+4*b+2*c+d; ANF bit order d,c,b,a",
+        "embedding": "ignores at least one of four inputs",
+        "degree": "GF(2) ANF; zero grouped with constants; no symmetry quotient"
+      },
+      "assumptions": [
+        "Scalar formula and truth-table index fixed."
+      ],
+      "limitations": [
+        "Only the explicitly displayed scalar Boolean composition, not full staggered Margolus dynamics, universality, tractability, omitted figures or other historical paper claims.",
+        "Full historical originals, source correspondence and individual historical assistant identities remain unverified; declared external qualified contributor paths preserved.",
+        "No new general theorem, method novelty or speedup established."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/verify.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/CHECKS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/EXECUTION.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/FROZEN_CLAIM.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/SOURCE_MANIFEST.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/SOURCE_PINS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "86e60bae8f5c93b599b0953e8da8d8ca68480cad",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/COMPARE.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "86e60bae8f5c93b599b0953e8da8d8ca68480cad",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/compare.js"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

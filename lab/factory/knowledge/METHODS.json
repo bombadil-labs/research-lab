@@ -4586,6 +4586,153 @@
       ]
     },
     {
+      "revision_id": "method:a2591ccf48feb5b22d4054377f8f9596932da2d36e3b90230c6c95a94611f7c8",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "435bac4a1ebd0f35a483f4a01788808a7846eff6",
+        "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f3db2bd6-4d60-832b-81c8-c45585854e0b/f3db2bd6-4d60-832b-81c8-c45585854e0b/METHODS.json",
+        "method_id": "memory-capacity-control",
+        "method_sha256": "d759c5fd88b40294a64f617008065dbb0e058c4968e92794078fc01b182cef2e"
+      },
+      "method": {
+        "id": "memory-capacity-control",
+        "title": "Observed-history prediction under explicit score, access and capacity conventions",
+        "kind": "diagnostic",
+        "purpose": "Separate finite predictive improvement, information access, score semantics and state capacity.",
+        "scope": "A frozen finite deterministic dynamical model, fixed initial prior and declared joint finite horizons, comparing a fixed present-state coarse representation and declared observer-accessible history features under a specified decoder and score or decision action; the existing evidence is the Rule 54 census and the four-state restricted-prior diagnostic.",
+        "procedure": "Enumerate the frozen joint law under the initial measure; do not multiply separately scored marginal predictions. Distinguish permitted history from privileged hidden-state controls. Evaluate the specified decoder/score or optimize the specified decision risk: IG26-B uses posterior-mean TV to a realized delta (conditional Gini), not a proper probabilistic TV score or optimized TV risk. IG26-D separately uses optimized categorical Brier and point-TV decision risk. Compare occupied and nominal labels and entropy where available; actual history storage is separate. Preserve the recorded forbidden current-bit, larger-capacity, full oracle and prior-sensitivity controls. Equal-capacity and shuffled/history controls are optional only when actually supplied by the frozen design. Retain trajectory dependence of the split, joint versus one-step response and remaining collisions on reachable intermediate states.",
+        "inputs": "Frozen dynamics, initial prior with multiplicities, present projection, observed history candidates and labelled privileged controls, joint targets, score/decoder and capacity convention.",
+        "outputs": "Scope-specific predictive score comparison, access classification, occupied/nominal capacity and remaining collisions, with limitations of controls; no optimal memory or cost theorem.",
+        "concepts": [
+          "memory",
+          "finite-state",
+          "compression",
+          "joint-law",
+          "adequacy"
+        ],
+        "preconditions": [
+          {
+            "key": "observed_history_only",
+            "equals": true,
+            "meaning": "Features use only the permitted observed history, not forbidden fine-state information."
+          },
+          {
+            "key": "fixed_finite_deterministic_model_and_prior",
+            "equals": true,
+            "meaning": "Dynamics, initial prior and horizons are fixed; alternate priors are labelled."
+          },
+          {
+            "key": "score_decoder_and_action_class_declared",
+            "equals": true,
+            "meaning": "Posterior conditional-Gini, categorical Brier and optimal point-TV are distinguished."
+          },
+          {
+            "key": "joint_future_target_declared",
+            "equals": true,
+            "meaning": "Joint future response is distinct from marginal prediction."
+          },
+          {
+            "key": "feature_access_and_capacity_convention_declared",
+            "equals": true,
+            "meaning": "Privileged controls and occupied, nominal, entropy and implementation capacities are distinguished."
+          }
+        ],
+        "assumptions": [
+          "Frozen candidate family, initial prior with multiplicity, horizons and score/action convention; observer access defined by permitted history."
+        ],
+        "limitations": [
+          "Known causal-state and memory-closure principles already explain many gains.",
+          "A deterministic overlapping split is not iid generalization evidence.",
+          "Rule54 5.2805844% joint improvement applies to conditional-Gini at seven rather than four occupied labels, not Bayes-optimal TV or equal-cost superiority.",
+          "Four-state restricted prior has zero one-step Brier gap yet joint gap 1/2; uniform prior changes the premise. S3 uses hidden state, not observed history.",
+          "No unsupported shuffled or equal-capacity controls, storage-cost measurement, iid generalization, unrestricted memory minimality, general stochastic-kernel TV equivalence, new mathematics or physics."
+        ],
+        "failure_modes": [
+          "Calling a proper-loss improvement a Bayes-TV improvement without checking the decision problem.",
+          "A nominal bit doubles more occupied states than the comparison budget allows.",
+          "Calling posterior-mean TV-to-delta a proper probability score or Bayes-optimal TV risk.",
+          "Attributing hidden-state advantage to observed history; equating occupancy with storage.",
+          "Inferring joint sufficiency from prior-local one-step adequacy.",
+          "Conflating collision witness and histogram label: states 0 and 5 in IG26-B share SH0/SH1 label 0, not 1."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "2411bc6db6be390d0dadfaa123d76178da383735",
+            "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "f1a2fc0361793fa620d66b8b3bde3e10f13cf542",
+            "path": "lab/factory/reviews/IG26-B-U1-R-2411bc6d/W2-IG26B-U1R-r50-n7k4t2/REVIEW.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "02cdfb8547ccb3fadb9a944f5103c5d84c7b38e1",
+            "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "5df8c5d5f814b7384c6e84f35e328b1a55f01b87",
+            "path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/REVIEW.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "causal-states",
+            "name": "Causal-state reconstruction",
+            "relationship": "related",
+            "note": "The finite history experiment illustrates predictive state ideas; it is not a new reconstruction theorem.",
+            "aliases": [
+              "computational mechanics"
+            ]
+          },
+          {
+            "id": "mori-zwanzig",
+            "name": "Mori\u2013Zwanzig projection",
+            "relationship": "related",
+            "note": "Memory after projection is prior art; no Mori\u2013Zwanzig kernel was derived here.",
+            "aliases": [
+              "Mori Zwanzig"
+            ]
+          },
+          {
+            "id": "lumpability",
+            "name": "Markov-chain lumpability",
+            "relationship": "related",
+            "note": "Transition-compatible lumpability is stronger than prior-local predictive sufficiency.",
+            "aliases": []
+          }
+        ],
+        "mappings": [],
+        "evidence_level": "exact-finite-test",
+        "aliases": [],
+        "revision_of": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "memory-capacity-control",
+          "method_sha256": "4d6c37fd81662488139f6ee17ebe41f470de9291e253e6e646931b631745c629"
+        },
+        "revision_relation": "qualifies"
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "435bac4a1ebd0f35a483f4a01788808a7846eff6",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f3db2bd6-4d60-832b-81c8-c45585854e0b/f3db2bd6-4d60-832b-81c8-c45585854e0b/METHODS.json"
+        },
+        "task_id": "maint:CURATOR-open-f3db2bd6-4d60-832b-81c8-c45585854e0b",
+        "contributors": [
+          "CURATOR",
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "revision_id": "method:a53a15aad8c3a54e402206034231bb0c85989c4b61396036923b775d45af884e",
       "definition_ref": {
         "repository": "bombadil-labs/ym-frontier-lab",
@@ -8435,5 +8582,5 @@
     ]
   },
   "cost_warning": "Historical unmeasured costs are unknown. No aggregate improvement is inferred.",
-  "content_sha256": "92072bbd9a78d0f3f1f3693700ef20fe25baf70f58ba254d754e1ad1fc75ef7c"
+  "content_sha256": "d436aeb1e331e253ebef1cdd41aef5cee2ed1c108e272bcea2ba992ffbc1438d"
 }

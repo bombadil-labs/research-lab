@@ -1,0 +1,54 @@
+{
+  "local_id": "E20",
+  "family": "Cellular automata",
+  "title": "Margolus composition constrains the reachable rule image",
+  "date": "2026-03",
+  "date_basis": "Original PDF sections 2.3 and 4; current verification separately dated",
+  "origin": "Collaborative historical document plus new independent retrospective calculation",
+  "seed": "Two-step composition of small local blocks gives a constrained subset of a larger four-input rule space.",
+  "development": "The paper reports 256 two-cell block maps yielding 149 scalar effective rules and an ECA-embedding union of 942 functions. This retrospective reproduced those two counts and the degree profile exactly, but falsified the claimed overlap of sixteen affine functions only: the displayed formula yields an intersection of 59 functions, including 44 nonlinear functions.",
+  "status": "Mixed: finite image-size and degree-count results reproduced; nonlinear-disjointness claim refuted under the paper's own scalar formula.",
+  "evidence_and_limits": "A witness is fL=0 and fR=NOR, giving a OR b=a XOR b XOR ab, degree two, independent of c and d. This is today's verification, not historical March progress. The script audits only the displayed scalar embedding, not full staggered dynamics.",
+  "source_refs": [
+    "S006",
+    "S007"
+  ],
+  "bombadil_relevance": "A concrete contribution already prepared: reproducible corrected finite evidence plus a counterexample. It illustrates why a representation image, an embedding convention, and a compositional claim need separate records.",
+  "id": "BIP020",
+  "catalogue_section": "Early foundations",
+  "source_anchors": [
+    {
+      "source_id": "GRAPHS",
+      "source_type": "original_document_in_archive",
+      "title": "Cellular Automata as Interaction Graphs: A Comprehensive Catalog of Types, Shared Rule Spaces, and Tractability Boundaries",
+      "archive_file_id": "file_0000000032b881fdb25fb1db316ac6ab",
+      "archive_library_file_id": "libfile_a9a6d25b4eac8191869ede5964a8bd48",
+      "zip_inner_path": "brooklyn/rose_cellular-automata-as-interaction-graphs_2026-03.pdf",
+      "document_date": "March 2026",
+      "date_basis": "Cover",
+      "authors": "Brooklyn Rose and her robots; Cargo Cult Research",
+      "pages": 22,
+      "read_scope": "Full extracted text; pages 16 and 18 visually inspected; exact scalar embedding reproduced separately.",
+      "pages_used": [
+        5,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "availability_note": "Use the native source link and archive member when supplied; no transient workspace path is required."
+    },
+    {
+      "source_id": "VERIFY",
+      "source_type": "new_independent_verification",
+      "title": "March block-embedding reproduction performed during this retrospective",
+      "local_path": "verification/verify_march_block_embedding.py",
+      "results_path": "verification/march_block_embedding_verification.json",
+      "document_date": "2026-11-27 host UTC context / 2026-11-26 session local",
+      "date_basis": "Current retrospective; not assigned to March chronology",
+      "dependencies": "Python standard library only",
+      "scope": "Exactly reproduces displayed scalar formula f_R(f_R(a,b),f_L(c,d)), unique-image and ECA-union counts; does not audit full CA dynamics or all graph/symmetry claims."
+    }
+  ]
+}

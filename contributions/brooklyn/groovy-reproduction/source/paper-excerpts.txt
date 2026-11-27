@@ -1,0 +1,167 @@
+PDF page 1
+The Groovy Commutator: A Closed-Form Defect Calculus for
+Structure and Entropy Production in Cellular Automata
+Myk Liet Brooklyn Rose and her robots
+Draft — June 2026
+Abstract
+A cellular automaton run contains two kinds of activity: entropy production, which de-
+stroys information about initial conditions, and structure, the persistent objects an observer
+can learn and exploit. Existing methods separate the two by training observer models or esti-
+mating information functionals, and so place a parametrized learner between the system and
+the verdict; whether the separation can be computed instead of learned has remained open.
+Here we define the groovy commutator 𝐺(𝑆) = Δ 2𝜑(𝑆, 𝜑𝑆), the rule’s standard base-0 second
+finite difference (with the 𝜑(0) term included) evaluated along the rule’s own trajectory, and
+prove that 𝐺 vanishes identically exactly on the aﬀine rules, that its order ladder terminates
+exactly at the rule’s algebraic degree, and that GF(2)-linear coarse-grainings commute with
+it. Across the 88 equivalence classes of elementary cellular automata, three coordinates com-
+puted from 𝐺 by counting alone reproduce the published bounded-observer labels: an arrow
+gap separates the labeled chaotic from the labeled complex rules at AUC 0.938 (5 seeds),
+a frozen mid-band compressibility criterion recovers the known complex rules while nomi-
+nating new candidates, and a depth-resolved observer gap matches the published emergence
+signature at AUC 1.000 on the 16 labeled rules, the first test of that signature outside neural
+training to our knowledge. Two pre-registered predictions were then adjudicated through
+the reference training pipeline on certified bit-identical data, and both were confirmed: rule
+106 measures at the rule-30 noise floor (0.0152 vs 0.0155 Mbit), dissenting from its pub-
+lished complex-class label, and conjunction-nominated rule 41 measures at 7.147 Mbit, 461
+times the floor. The structured rule’s defect field further admits a measured demodulated
+phase representation in which the amplitude zeros are the gliders and the quantized winding
+localizes their collisions.
+1 Introduction
+Run rule 30 and rule 110 side by side from random initial conditions and both lattices fill with
+activity. The two kinds of activity are not the same. Rule 30’s orbit is entropy production:
+it destroys information about its initial condition at a steady rate, and an observer who stud-
+ies it learns nothing transferable. Rule 110’s orbit contains structure: a periodic background,
+a fixed inventory of gliders moving through it, collisions with reproducible outcomes ( Cook
+2004). Distinguishing the two kinds of activity, in general and from the output alone, is a long-
+standing problem, and the standard tools answer it with an observer. Computational mechanics
+filters the orbit through learned regularities ( Hanson and Crutchfield 1997 ; Shalizi, Shalizi, and
+Haslinger 2004 ); information dynamics estimates local transfer functionals ( Lizier, Prokopenko,
+and Zomaya 2008 ); the bounded-observer framework of Finzi et al. ( 2026) trains neural predic-
+1
+
+PDF page 7
+Δ𝑛𝑓(𝑥 1, … , 𝑥𝑛) = ∑
+𝑇 ⊆{1..𝑛}
+(−1)𝑛−|𝑇 | 𝑓( ∑
+𝑖∈𝑇
+𝑥𝑖),
+where the empty subset contributes the 𝑓(0) term (Jordan 1965). Over GF(2) the signs disappear
+and the 𝑛-th difference is the XOR of 𝑓 over all subset sums. Two classical facts travel with the
+operator. Each application of Δ lowers a polynomial’s degree by at least one, so Δ𝑑+1 annihilates
+every polynomial of degree 𝑑 identically, the discrete twin of “the (𝑑+1)-th derivative kills 𝑥𝑑. ”
+And over GF(2) this same sum is the higher-order derivative of Lai ( 1994), the object cube
+attacks evaluate by black-box summation.
+Definition 1 (finite-difference defect). For a map 𝜑 on an abelian group and arguments
+𝑥1, … , 𝑥𝑛, the 𝑛-th defect Δ𝑛𝜑(𝑥1, … , 𝑥𝑛) is the standard base-0 finite difference above, all
+subsets, 𝜑(0) term included.
+The 𝜑(0) term is part of the classical definition, and the next remark is the reason this paper
+keeps it rather than dropping it.
+Remark 1 (the rule-15/41 lesson). The three-term expression 𝜑(𝑎 ⊕ 𝑏) ⊕ 𝜑(𝑎) ⊕ 𝜑(𝑏) looks
+like the natural measure of non-additivity, but on an aﬀine rule 𝜑 = 𝐿 ⊕ 𝑐 it evaluates to the
+constant 𝑐 = 𝜑(0) . A worked instance: rule 15 maps every cell to the complement of its left
+neighbor, 𝜑(𝑥)𝑖 = 𝑥 𝑖−1 ⊕ 1, an aﬀine rule with 𝜑(0) = 1 . For any states 𝑎, 𝑏 the three-term
+expression at cell 𝑖 is (𝑎 ⊕ 𝑏)𝑖−1 ⊕ 1 ⊕ 𝑎𝑖−1 ⊕ 1 ⊕ 𝑏𝑖−1 ⊕ 1 = 1 : the naive defect reports maximal
+non-additivity for a rule with no nonlinearity in it. The fourth term 𝜑(0) = 1 cancels it, and
+Δ2𝜑 ≡ 0 . Rules 15 and 41 taught us this; the standard convention is not a correction but the
+right definition.
+Everything in this paper is one evaluation of that operator.
+Definition 2 (the groovy commutator). For a CA with global map 𝜑 and state 𝑆,
+𝐺(𝑆) = Δ 2𝜑(𝑆, 𝜑𝑆).
+The two difference directions are not free probes; they are the state itself and the state’s own
+image under the rule. We call this evaluation on-shell. Expanded,
+𝐺(𝑆) = 𝜑(𝑆 ⊕ 𝜑𝑆) ⊕ 𝜑(𝑆) ⊕ 𝜑(𝜑𝑆) ⊕ 𝜑(0),
+a per-cell quantity of neighborhood radius 2, computable in four applications of the rule. A
+reader can reimplement 𝐺 from this line alone; the implementation check against the four-
+application expansion reports mismatch 0.0, and the proofs for this section are in Appendix
+A.
+What does 𝐺 measure along an orbit? Write 𝑠𝑡 for the trajectory and 𝑑𝑡 = 𝑠 𝑡 ⊕ 𝑠 𝑡+1 for its
+increments. Substituting the orbit into the expansion gives a second reading of the same object:
+Proposition 1 (increment form). 𝐺(𝑠𝑡) = 𝜑(𝑑 𝑡) ⊕ 𝑑 𝑡+1 ⊕ 𝜑(0).
+The first term is the dreaming term : the rule applied to its own increments, that is, the next
+increment the rule would produce if the increment field were itself a state. The identity says
+7
+
+PDF page 8
+𝐺 is the discrepancy between that and the realized increment 𝑑𝑡+1, up to the constant. Where
+the orbit’s increments evolve the way states do, 𝐺 is dark; where they do not, 𝐺 lights up. A
+composition form for 𝜑𝑘 follows the same algebra (Appendix A).
+The definition uses only the group operation, so it is canonical at full generality:
+Proposition 2 (generality). Definitions 1–2 and Theorems 1–2 hold verbatim over any abelian
+state group, with degree read as polynomial degree over the relevant commutative ring.
+We verify this beyond GF(2) twice, in the smooth category and over ℂ on a cubic Ginzburg–
+Landau lattice map, in Appendix A’s closing subsection, and use it nowhere else in the paper.
+Theorem 1 (aﬀine null). 𝐺 ≡ 0 on all states if and only if 𝜑 is aﬀine.
+This theorem is the selection argument in formal dress, and it has teeth: it silences additive chaos
+completely. Rules 90 and 150 print dense orbits with intricate self-similar geometry ( Martin,
+Odlyzko, and Wolfram 1984 ) and carry exactly zero defect. That is the first evidence that 𝐺
+measures structure rather than activity.
+Corollary 1 (field-general form). Linear dynamics over any field, in particular linear unitary
+evolution, gives 𝐺 ≡ 0 exactly.
+Theorem 2 (order-ladder termination). Define the order rungs 𝐺𝑛(𝑆) = Δ 𝑛𝜑(𝑆, 𝜑𝑆, … , 𝜑𝑛−1𝑆).
+If deg 𝜑 = 𝑑 then 𝐺𝑛 ≡ 0 for all 𝑛 > 𝑑 , and generically not for 𝑛 = 𝑑 . (Verified by regression at
+degrees 1, 2, 3 on rules 90, 136, 110.)
+The ladder terminates exactly at algebraic degree. Elementary rules have deg 𝜑 ≤ 3 , so the
+ladder has at most rungs 2 and 3, and the rung at which it dies is itself a computed invariant of
+the rule.
+Lemma 1 (coarse-graining commutation). Any GF(2)-linear map 𝜋 commutes with the
+defect: 𝜋 Δ2𝜑 = Δ 2(𝜋 ∘ 𝜑) at the same arguments.
+The proof is one line: Δ2𝜑 is an XOR of four evaluations of 𝜑, and a linear 𝜋 distributes over it.
+The consequence is practical and §5 runs on it. Parity (XOR) pooling of the defect field stays
+inside the defect calculus; majority and mean pooling do not.
+One more reading of the same object closes the section. The defect is not only a field but a
+map: 𝑔 ∶ 𝑆 ↦ 𝐺(𝑆) is itself a radius-2 cellular automaton, and its one-step null set is exactly
+the aﬀine rules, including those with 𝜑(0) = 1 (Appendix D).
+4 Ladders, quotient, and groove
+The order ladder of Theorem 2 has a twin in time. The time rungs 𝐺(𝑘) measure the failure of
+the defect map to commute with 𝑘 steps of evolution. Where the order ladder nests difference
+directions and terminates at algebraic degree, the time ladder nests evolution and does not
+terminate; the two ladders share the 𝑘 = 1 corner. The pairing is a discrete cousin of a Magnus
+expansion: one axis grades by polynomial order, the other by time-ordering depth.
+The three-rule contrast separates cleanly in these fields (Fig. 3). Under an aﬀine rule the time
+rungs track the orbit and then die by ring nilpotency. Rule 30 is born saturated: its commutator
+density jumps to the entropy ceiling at 𝑘 = 1 and stays there. Rule 110 re-synchronizes: the
+8
+
+PDF page 12
+Does the promoted variable earn its name in code length ( Rissanen 1978), rather than in pictures?
+The accounting, in full:
+Promoted-variable MDL box. Training and holdout: row-blocked, blocks of 32,
+even/odd split. Predictor class: counting predictor (lookup table over local patches).
+Table cost: 0.26 kbit, charged in full. Baseline code: 0.503 bits/cell. Promoted-field
+code: 0.349 bits/cell. Net gain: +19.97 kbit (gross 20.23 minus 0.26 table). Null
+control: the identical pipeline on rule 30 is net- negative (−0.27 kbit; the table cost
+is not recouped).
+Seed robustness (5 seeds): conditional 0.31 ± 0.03 bits/cell, net +19.3 ± 0.6 kbit, null
+−0.27 ± 0.01 (lab-frame velocity-free control, matching the published null semantics).
+The single-run 0.349 sits at the favorable end of its seed distribution; the claim,
+decisively positive net closure with a decisively negative null, is seed-robust.
+The box defends one distinction. The promoted variable is credible because of the net code-length
+gain, not because the pictures look structured. Figures 4 and 5 are diagnostic visualization; the
+box is the new state variable.
+6 Population validation against bounded-observer labels
+Reproducibility box. Lattice 7682 (battery) with transients removed; per-statistic
+sizes and seed lists in §8’s protocol table; holdout row-blocked (32; even train, odd
+test); counting-predictor patch radii fixed across all rules. Headline values are Phase-
+1 anchors (2–5 seeds, scopes inline); the final paper restates every value from the
+Phase-2 ensembles (10-seed battery, 20-seed depth-gap) under a stop-don’t-tune an-
+chor rule, so scope travels with every number.
+The threshold epistemics come before any results. All statistics and band edges are fit on the
+16 rules labeled by Finzi et al. ( 2026), whose labels refine the classical classification of Wolfram
+(1984) with bounded-observer measurements; the fits are then frozen and applied unchanged
+to the remaining 72 equivalence classes. The nominations, and rule 106, are the out-of-sample
+tests.
+Does the defect field see entropy production? The first coordinate, the arrow, is the forward-vs-
+backward predictability gap of the defect field, and the labeled classes separate on it. Classes
+I/II sit at exactly 0; Class III spans 0.44–1.08; Class IV spans 0.03–0.14, excluding the registered
+rule 106, whose 0.440 is the violation itself. The AUC separating labeled Class III from Class
+IV is 0.938 ( 4 × 4 = 16 rule pairs within the 16-rule labeled set; 5 seeds, ±0.001–0.012), and
+the sole violating pair is the registered disagreement: rule 106’s arrow matches rule 30’s. Rule
+90 decouples the arrow from structure in the other direction, with gap 0.684 ± 0.009 at the
+5-seed/7682 anchor scope (additive-rule arrows are scale-sensitive, so the scope travels with the
+number): large entropy production, zero defect structure, exactly as the aﬀine null demands.
+Does the defect field see structure? The second coordinate is the mid-band of the quotient statis-
+tic 𝜌. Periodic rules compress to 𝜌 ≈ 0 , chaotic rules exceed 0.6, and the structured band is 0.15–
+0.5. The conjunction of frozen thresholds over all 88 classes selects {9, 35, 41, 54, 62, 73, 110, 134}.
+Robustness: a 60-point band sweep selects rules 9, 35, 41, 73, and 110 at 60/60 and rule 106 at
+0/60, with 54 and 134 at 45/60 and rule 62 marginal (45–60/60 across Phase-1 runs; member-
+12

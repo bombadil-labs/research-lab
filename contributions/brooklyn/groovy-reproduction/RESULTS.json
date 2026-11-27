@@ -1,0 +1,873 @@
+{
+  "scope": {
+    "N": 4096,
+    "T": 4096,
+    "burn": 64,
+    "pooling": "parity",
+    "block_scale": 8,
+    "holdout_row_block": 32,
+    "radius_headline": 2,
+    "assumed_table_penalty_bits_per_bin": 8,
+    "probability_quantization": "none",
+    "probability_smoothing": 0.5
+  },
+  "null_census": {
+    "neighborhoods_per_rule": 32,
+    "rules_checked": 256,
+    "null_rules": [
+      0,
+      4,
+      15,
+      51,
+      60,
+      85,
+      90,
+      102,
+      105,
+      150,
+      153,
+      165,
+      170,
+      195,
+      200,
+      204,
+      240,
+      255
+    ],
+    "affine_rules": [
+      0,
+      15,
+      51,
+      60,
+      85,
+      90,
+      102,
+      105,
+      150,
+      153,
+      165,
+      170,
+      195,
+      204,
+      240,
+      255
+    ],
+    "nonaffine_null_rules": [
+      4,
+      200
+    ]
+  },
+  "predictor_check": {
+    "scalar_vectorized_agree": true,
+    "radii": [
+      -1,
+      1,
+      2,
+      3
+    ],
+    "test_cells_in_fixture": 352
+  },
+  "runs": [
+    {
+      "rule": 110,
+      "seed": 13,
+      "velocity": [
+        1,
+        2
+      ],
+      "source_test_cells": 131072,
+      "actual_test_cells": 130560,
+      "radii": {
+        "1": {
+          "marginal": 0.5034031486730228,
+          "conditional": 0.35966264183205526,
+          "gross_kbit": 18.8403557126593,
+          "table_kbit": 0.064,
+          "net_gain_kbit": 18.7763557126593,
+          "actual_cell_net_gain_kbit": 18.702760573156723
+        },
+        "2": {
+          "marginal": 0.5034031486730228,
+          "conditional": 0.34910937125098396,
+          "gross_kbit": 20.223593994261478,
+          "table_kbit": 0.256,
+          "net_gain_kbit": 19.967593994261478,
+          "actual_cell_net_gain_kbit": 19.888595580221395
+        },
+        "3": {
+          "marginal": 0.5034031486730228,
+          "conditional": 0.34606033158242877,
+          "gross_kbit": 20.623237721698345,
+          "table_kbit": 1.024,
+          "net_gain_kbit": 19.599237721698344,
+          "actual_cell_net_gain_kbit": 19.51867819934796
+        }
+      }
+    },
+    {
+      "rule": 30,
+      "seed": 13,
+      "velocity": null,
+      "source_test_cells": 131072,
+      "actual_test_cells": 130560,
+      "radii": {
+        "1": {
+          "marginal": 0.9999937407502684,
+          "conditional": 1.0000443404533488,
+          "gross_kbit": -0.006632204282155726,
+          "table_kbit": 0.064,
+          "net_gain_kbit": -0.07063220428215573,
+          "actual_cell_net_gain_kbit": -0.07060629723417855
+        },
+        "2": {
+          "marginal": 0.9999937407502684,
+          "conditional": 1.0001204923060745,
+          "gross_kbit": -0.016613579922617645,
+          "table_kbit": 0.256,
+          "net_gain_kbit": -0.27261357992261764,
+          "actual_cell_net_gain_kbit": -0.2725486831260449
+        },
+        "3": {
+          "marginal": 0.9999937407502684,
+          "conditional": 1.0006959376468916,
+          "gross_kbit": -0.09203835163419717,
+          "table_kbit": 1.024,
+          "net_gain_kbit": -1.1160383516341972,
+          "actual_cell_net_gain_kbit": -1.1156788268231261
+        }
+      }
+    },
+    {
+      "rule": 110,
+      "seed": 300,
+      "velocity": [
+        1,
+        2
+      ],
+      "source_test_cells": 131072,
+      "actual_test_cells": 130560,
+      "radii": {
+        "1": {
+          "marginal": 0.49360676140405113,
+          "conditional": 0.3553865644595001,
+          "gross_kbit": 18.11679765391619,
+          "table_kbit": 0.064,
+          "net_gain_kbit": 18.05279765391619,
+          "actual_cell_net_gain_kbit": 17.98202891308058
+        },
+        "2": {
+          "marginal": 0.49360676140405113,
+          "conditional": 0.3450769050526403,
+          "gross_kbit": 19.46810533169212,
+          "table_kbit": 0.256,
+          "net_gain_kbit": 19.21210533169212,
+          "actual_cell_net_gain_kbit": 19.136058045240194
+        },
+        "3": {
+          "marginal": 0.49360676140405113,
+          "conditional": 0.342423074418081,
+          "gross_kbit": 19.815948220625074,
+          "table_kbit": 1.024,
+          "net_gain_kbit": 18.791948220625073,
+          "actual_cell_net_gain_kbit": 18.714542172888258
+        }
+      }
+    },
+    {
+      "rule": 30,
+      "seed": 300,
+      "velocity": null,
+      "source_test_cells": 131072,
+      "actual_test_cells": 130560,
+      "radii": {
+        "1": {
+          "marginal": 1.0000016548611816,
+          "conditional": 1.0000082460025066,
+          "gross_kbit": -0.0008639140757441055,
+          "table_kbit": 0.064,
+          "net_gain_kbit": -0.0648639140757441,
+          "actual_cell_net_gain_kbit": -0.06486053941138573
+        },
+        "2": {
+          "marginal": 1.0000016548611816,
+          "conditional": 1.0000710407478777,
+          "gross_kbit": -0.00909454694102169,
+          "table_kbit": 0.256,
+          "net_gain_kbit": -0.2650945469410217,
+          "actual_cell_net_gain_kbit": -0.26505902136703335
+        },
+        "3": {
+          "marginal": 1.0000016548611816,
+          "conditional": 1.0005399148963372,
+          "gross_kbit": -0.07055081932790927,
+          "table_kbit": 1.024,
+          "net_gain_kbit": -1.0945508193279092,
+          "actual_cell_net_gain_kbit": -1.0942752301899097
+        }
+      }
+    },
+    {
+      "rule": 110,
+      "seed": 301,
+      "velocity": [
+        1,
+        2
+      ],
+      "source_test_cells": 131072,
+      "actual_test_cells": 130560,
+      "radii": {
+        "1": {
+          "marginal": 0.4329848131249014,
+          "conditional": 0.29715993318776107,
+          "gross_kbit": 17.802838663120856,
+          "table_kbit": 0.064,
+          "net_gain_kbit": 17.738838663120855,
+          "actual_cell_net_gain_kbit": 17.66929632459304
+        },
+        "2": {
+          "marginal": 0.4329848131249014,
+          "conditional": 0.2847683182578252,
+          "gross_kbit": 19.427032415217408,
+          "table_kbit": 0.256,
+          "net_gain_kbit": 19.171032415217407,
+          "actual_cell_net_gain_kbit": 19.095145569845464
+        },
+        "3": {
+          "marginal": 0.4329848131249014,
+          "conditional": 0.2819100762477828,
+          "gross_kbit": 19.801667911957686,
+          "table_kbit": 1.024,
+          "net_gain_kbit": 18.777667911957685,
+          "actual_cell_net_gain_kbit": 18.700317646676602
+        }
+      }
+    },
+    {
+      "rule": 30,
+      "seed": 301,
+      "velocity": null,
+      "source_test_cells": 131072,
+      "actual_test_cells": 130560,
+      "radii": {
+        "1": {
+          "marginal": 0.9999930661008689,
+          "conditional": 1.000043798671246,
+          "gross_kbit": -0.006649619464471471,
+          "table_kbit": 0.064,
+          "net_gain_kbit": -0.07064961946447147,
+          "actual_cell_net_gain_kbit": -0.07062364438843838
+        },
+        "2": {
+          "marginal": 0.9999930661008689,
+          "conditional": 1.0000471150759738,
+          "gross_kbit": -0.0070843072649440725,
+          "table_kbit": 0.256,
+          "net_gain_kbit": -0.2630843072649441,
+          "actual_cell_net_gain_kbit": -0.2630566341896904
+        },
+        "3": {
+          "marginal": 0.9999930661008689,
+          "conditional": 1.0005873786918456,
+          "gross_kbit": -0.07789773992449045,
+          "table_kbit": 1.024,
+          "net_gain_kbit": -1.1018977399244905,
+          "actual_cell_net_gain_kbit": -1.1015934518779105
+        }
+      }
+    },
+    {
+      "rule": 110,
+      "seed": 302,
+      "velocity": [
+        1,
+        2
+      ],
+      "source_test_cells": 131072,
+      "actual_test_cells": 130560,
+      "radii": {
+        "1": {
+          "marginal": 0.454472411548068,
+          "conditional": 0.321875108260648,
+          "gross_kbit": 17.37979373648871,
+          "table_kbit": 0.064,
+          "net_gain_kbit": 17.31579373648871,
+          "actual_cell_net_gain_kbit": 17.24790391720555
+        },
+        "2": {
+          "marginal": 0.454472411548068,
+          "conditional": 0.31149954737674523,
+          "gross_kbit": 18.739739252663618,
+          "table_kbit": 0.256,
+          "net_gain_kbit": 18.483739252663618,
+          "actual_cell_net_gain_kbit": 18.4105371462079
+        },
+        "3": {
+          "marginal": 0.454472411548068,
+          "conditional": 0.30836048232167856,
+          "gross_kbit": 19.151182787561318,
+          "table_kbit": 1.024,
+          "net_gain_kbit": 18.127182787561317,
+          "actual_cell_net_gain_kbit": 18.052373479797406
+        }
+      }
+    },
+    {
+      "rule": 30,
+      "seed": 302,
+      "velocity": null,
+      "source_test_cells": 131072,
+      "actual_test_cells": 130560,
+      "radii": {
+        "1": {
+          "marginal": 1.0000011633364645,
+          "conditional": 1.0000630644747275,
+          "gross_kbit": -0.008113505994406295,
+          "table_kbit": 0.064,
+          "net_gain_kbit": -0.0721135059944063,
+          "actual_cell_net_gain_kbit": -0.07208181261161564
+        },
+        "2": {
+          "marginal": 1.0000011633364645,
+          "conditional": 1.0002293086257596,
+          "gross_kbit": -0.029903459358494727,
+          "table_kbit": 0.256,
+          "net_gain_kbit": -0.2859034593584947,
+          "actual_cell_net_gain_kbit": -0.2857866489703756
+        },
+        "3": {
+          "marginal": 1.0000011633364645,
+          "conditional": 1.0007855893646944,
+          "gross_kbit": -0.10281628837215248,
+          "table_kbit": 1.024,
+          "net_gain_kbit": -1.1268162883721524,
+          "actual_cell_net_gain_kbit": -1.1264146622456988
+        }
+      }
+    },
+    {
+      "rule": 110,
+      "seed": 303,
+      "velocity": [
+        1,
+        2
+      ],
+      "source_test_cells": 131072,
+      "actual_test_cells": 130560,
+      "radii": {
+        "1": {
+          "marginal": 0.4305666807647606,
+          "conditional": 0.29557856752930123,
+          "gross_kbit": 17.693161977998134,
+          "table_kbit": 0.064,
+          "net_gain_kbit": 17.629161977998134,
+          "actual_cell_net_gain_kbit": 17.56004806402158
+        },
+        "2": {
+          "marginal": 0.4305666807647606,
+          "conditional": 0.28368806246317124,
+          "gross_kbit": 19.251674258025922,
+          "table_kbit": 0.256,
+          "net_gain_kbit": 18.99567425802592,
+          "actual_cell_net_gain_kbit": 18.92047240545551
+        },
+        "3": {
+          "marginal": 0.4305666807647606,
+          "conditional": 0.2811802237233909,
+          "gross_kbit": 19.580381697326413,
+          "table_kbit": 1.024,
+          "net_gain_kbit": 18.55638169732641,
+          "actual_cell_net_gain_kbit": 18.47989583132123
+        }
+      }
+    },
+    {
+      "rule": 30,
+      "seed": 303,
+      "velocity": null,
+      "source_test_cells": 131072,
+      "actual_test_cells": 130560,
+      "radii": {
+        "1": {
+          "marginal": 0.9999959964464521,
+          "conditional": 1.0000251706060856,
+          "gross_kbit": -0.003823915451488574,
+          "table_kbit": 0.064,
+          "net_gain_kbit": -0.06782391545148858,
+          "actual_cell_net_gain_kbit": -0.0678089782817562
+        },
+        "2": {
+          "marginal": 0.9999959964464521,
+          "conditional": 1.0000460035134873,
+          "gross_kbit": -0.006554526290434296,
+          "table_kbit": 0.256,
+          "net_gain_kbit": -0.2625545262904343,
+          "actual_cell_net_gain_kbit": -0.2625289226721123
+        },
+        "3": {
+          "marginal": 0.9999959964464521,
+          "conditional": 1.0006344899319235,
+          "gross_kbit": -0.08368861812770774,
+          "table_kbit": 1.024,
+          "net_gain_kbit": -1.1076886181277077,
+          "actual_cell_net_gain_kbit": -1.1073617094631465
+        }
+      }
+    },
+    {
+      "rule": 110,
+      "seed": 304,
+      "velocity": [
+        1,
+        2
+      ],
+      "source_test_cells": 131072,
+      "actual_test_cells": 130560,
+      "radii": {
+        "1": {
+          "marginal": 0.49179609678906683,
+          "conditional": 0.3471750997500744,
+          "gross_kbit": 18.955763323894818,
+          "table_kbit": 0.064,
+          "net_gain_kbit": 18.891763323894818,
+          "actual_cell_net_gain_kbit": 18.817717373410854
+        },
+        "2": {
+          "marginal": 0.49179609678906683,
+          "conditional": 0.3343407987516257,
+          "gross_kbit": 20.637980824363485,
+          "table_kbit": 0.256,
+          "net_gain_kbit": 20.381980824363485,
+          "actual_cell_net_gain_kbit": 20.301363711768314
+        },
+        "3": {
+          "marginal": 0.49179609678906683,
+          "conditional": 0.3314157736370121,
+          "gross_kbit": 21.02136971618612,
+          "table_kbit": 1.024,
+          "net_gain_kbit": 19.997369716186117,
+          "actual_cell_net_gain_kbit": 19.91525499073227
+        }
+      }
+    },
+    {
+      "rule": 30,
+      "seed": 304,
+      "velocity": null,
+      "source_test_cells": 131072,
+      "actual_test_cells": 130560,
+      "radii": {
+        "1": {
+          "marginal": 0.9999936210745405,
+          "conditional": 0.9999901066261468,
+          "gross_kbit": 0.0004606457798508927,
+          "table_kbit": 0.064,
+          "net_gain_kbit": -0.06353935422014911,
+          "actual_cell_net_gain_kbit": -0.06354115361772665
+        },
+        "2": {
+          "marginal": 0.9999936210745405,
+          "conditional": 1.0001519163166015,
+          "gross_kbit": -0.02074807396742108,
+          "table_kbit": 0.256,
+          "net_gain_kbit": -0.27674807396742107,
+          "actual_cell_net_gain_kbit": -0.27666702680348587
+        },
+        "3": {
+          "marginal": 0.9999936210745405,
+          "conditional": 1.0005278609734545,
+          "gross_kbit": -0.07002389203045459,
+          "table_kbit": 1.024,
+          "net_gain_kbit": -1.0940238920304546,
+          "actual_cell_net_gain_kbit": -1.0937503612022106
+        }
+      }
+    },
+    {
+      "rule": 110,
+      "seed": 305,
+      "velocity": [
+        1,
+        2
+      ],
+      "source_test_cells": 131072,
+      "actual_test_cells": 130560,
+      "radii": {
+        "1": {
+          "marginal": 0.5018533821849996,
+          "conditional": 0.3665941461632812,
+          "gross_kbit": 17.728698583838682,
+          "table_kbit": 0.064,
+          "net_gain_kbit": 17.664698583838682,
+          "actual_cell_net_gain_kbit": 17.595445854995564
+        },
+        "2": {
+          "marginal": 0.5018533821849996,
+          "conditional": 0.35437194004717754,
+          "gross_kbit": 19.33068758388862,
+          "table_kbit": 0.256,
+          "net_gain_kbit": 19.07468758388862,
+          "actual_cell_net_gain_kbit": 18.999177085514052
+        },
+        "3": {
+          "marginal": 0.5018533821849996,
+          "conditional": 0.351560605802667,
+          "gross_kbit": 19.6991747859851,
+          "table_kbit": 1.024,
+          "net_gain_kbit": 18.6751747859851,
+          "actual_cell_net_gain_kbit": 18.59822488447735
+        }
+      }
+    },
+    {
+      "rule": 30,
+      "seed": 305,
+      "velocity": null,
+      "source_test_cells": 131072,
+      "actual_test_cells": 130560,
+      "radii": {
+        "1": {
+          "marginal": 0.999998190093783,
+          "conditional": 1.0000337437777127,
+          "gross_kbit": -0.00466009246003523,
+          "table_kbit": 0.064,
+          "net_gain_kbit": -0.06866009246003524,
+          "actual_cell_net_gain_kbit": -0.06864188897386322
+        },
+        "2": {
+          "marginal": 0.999998190093783,
+          "conditional": 1.0001112839353354,
+          "gross_kbit": -0.014823435999962385,
+          "table_kbit": 0.256,
+          "net_gain_kbit": -0.2708234359999624,
+          "actual_cell_net_gain_kbit": -0.27076553195308756
+        },
+        "3": {
+          "marginal": 0.999998190093783,
+          "conditional": 1.0005144410268048,
+          "gross_kbit": -0.06766604229302903,
+          "table_kbit": 1.024,
+          "net_gain_kbit": -1.091666042293029,
+          "actual_cell_net_gain_kbit": -1.0914017218153218
+        }
+      }
+    },
+    {
+      "rule": 110,
+      "seed": 306,
+      "velocity": [
+        1,
+        2
+      ],
+      "source_test_cells": 131072,
+      "actual_test_cells": 130560,
+      "radii": {
+        "1": {
+          "marginal": 0.41971689759243913,
+          "conditional": 0.29236576361559563,
+          "gross_kbit": 16.69216783261283,
+          "table_kbit": 0.064,
+          "net_gain_kbit": 16.62816783261283,
+          "actual_cell_net_gain_kbit": 16.562964052016685
+        },
+        "2": {
+          "marginal": 0.41971689759243913,
+          "conditional": 0.2817817311569213,
+          "gross_kbit": 18.079438135036195,
+          "table_kbit": 0.256,
+          "net_gain_kbit": 17.823438135036195,
+          "actual_cell_net_gain_kbit": 17.75281532982121
+        },
+        "3": {
+          "marginal": 0.41971689759243913,
+          "conditional": 0.27893339612456164,
+          "gross_kbit": 18.452775104397638,
+          "table_kbit": 1.024,
+          "net_gain_kbit": 17.428775104397637,
+          "actual_cell_net_gain_kbit": 17.356693951646083
+        }
+      }
+    },
+    {
+      "rule": 30,
+      "seed": 306,
+      "velocity": null,
+      "source_test_cells": 131072,
+      "actual_test_cells": 130560,
+      "radii": {
+        "1": {
+          "marginal": 1.0000099485122989,
+          "conditional": 1.0000387907259802,
+          "gross_kbit": -0.0037804066316457466,
+          "table_kbit": 0.064,
+          "net_gain_kbit": -0.06778040663164575,
+          "actual_cell_net_gain_kbit": -0.06776563941824088
+        },
+        "2": {
+          "marginal": 1.0000099485122989,
+          "conditional": 1.0001582794211827,
+          "gross_kbit": -0.019442028889228823,
+          "table_kbit": 0.256,
+          "net_gain_kbit": -0.2754420288892288,
+          "actual_cell_net_gain_kbit": -0.27536608346388025
+        },
+        "3": {
+          "marginal": 1.0000099485122989,
+          "conditional": 1.0006469966931857,
+          "gross_kbit": -0.08349917916519917,
+          "table_kbit": 1.024,
+          "net_gain_kbit": -1.1074991791651991,
+          "actual_cell_net_gain_kbit": -1.1071730104965851
+        }
+      }
+    },
+    {
+      "rule": 110,
+      "seed": 307,
+      "velocity": [
+        1,
+        2
+      ],
+      "source_test_cells": 131072,
+      "actual_test_cells": 130560,
+      "radii": {
+        "1": {
+          "marginal": 0.4868263328711341,
+          "conditional": 0.349715728418011,
+          "gross_kbit": 17.971361146879747,
+          "table_kbit": 0.064,
+          "net_gain_kbit": 17.907361146879747,
+          "actual_cell_net_gain_kbit": 17.83716051739975
+        },
+        "2": {
+          "marginal": 0.4868263328711341,
+          "conditional": 0.3390531392093819,
+          "gross_kbit": 19.368928039633182,
+          "table_kbit": 0.256,
+          "net_gain_kbit": 19.112928039633182,
+          "actual_cell_net_gain_kbit": 19.037268164478366
+        },
+        "3": {
+          "marginal": 0.4868263328711341,
+          "conditional": 0.33639576816797945,
+          "gross_kbit": 19.717234976771884,
+          "table_kbit": 1.024,
+          "net_gain_kbit": 18.693234976771883,
+          "actual_cell_net_gain_kbit": 18.616214527643866
+        }
+      }
+    },
+    {
+      "rule": 30,
+      "seed": 307,
+      "velocity": null,
+      "source_test_cells": 131072,
+      "actual_test_cells": 130560,
+      "radii": {
+        "1": {
+          "marginal": 0.9999989126361915,
+          "conditional": 1.0000152412557428,
+          "gross_kbit": -0.002140224821836455,
+          "table_kbit": 0.064,
+          "net_gain_kbit": -0.06614022482183646,
+          "actual_cell_net_gain_kbit": -0.06613186456862616
+        },
+        "2": {
+          "marginal": 0.9999989126361915,
+          "conditional": 1.0002383806066282,
+          "gross_kbit": -0.031387545821082316,
+          "table_kbit": 0.256,
+          "net_gain_kbit": -0.28738754582108234,
+          "actual_cell_net_gain_kbit": -0.2872649382202187
+        },
+        "3": {
+          "marginal": 0.9999989126361915,
+          "conditional": 1.0008385451706352,
+          "gross_kbit": -0.11005231555461069,
+          "table_kbit": 1.024,
+          "net_gain_kbit": -1.1340523155546107,
+          "actual_cell_net_gain_kbit": -1.1336224236969754
+        }
+      }
+    },
+    {
+      "rule": 110,
+      "seed": 308,
+      "velocity": [
+        1,
+        2
+      ],
+      "source_test_cells": 131072,
+      "actual_test_cells": 130560,
+      "radii": {
+        "1": {
+          "marginal": 0.4600030749635011,
+          "conditional": 0.32193675434334235,
+          "gross_kbit": 18.096628776325453,
+          "table_kbit": 0.064,
+          "net_gain_kbit": 18.032628776325453,
+          "actual_cell_net_gain_kbit": 17.96193882016793
+        },
+        "2": {
+          "marginal": 0.4600030749635011,
+          "conditional": 0.3121124911985531,
+          "gross_kbit": 19.384314595239267,
+          "table_kbit": 0.256,
+          "net_gain_kbit": 19.128314595239267,
+          "actual_cell_net_gain_kbit": 19.052594616351612
+        },
+        "3": {
+          "marginal": 0.4600030749635011,
+          "conditional": 0.3096277775828943,
+          "gross_kbit": 19.7099909782709,
+          "table_kbit": 1.024,
+          "net_gain_kbit": 18.685990978270898,
+          "actual_cell_net_gain_kbit": 18.60899882601203
+        }
+      }
+    },
+    {
+      "rule": 30,
+      "seed": 308,
+      "velocity": null,
+      "source_test_cells": 131072,
+      "actual_test_cells": 130560,
+      "radii": {
+        "1": {
+          "marginal": 0.9999895697473362,
+          "conditional": 1.0000300568623415,
+          "gross_kbit": -0.005306727137969574,
+          "table_kbit": 0.064,
+          "net_gain_kbit": -0.06930672713796958,
+          "actual_cell_net_gain_kbit": -0.06928599773508688
+        },
+        "2": {
+          "marginal": 0.9999895697473362,
+          "conditional": 1.0000716826000051,
+          "gross_kbit": -0.010762695825018454,
+          "table_kbit": 0.256,
+          "net_gain_kbit": -0.26676269582501844,
+          "actual_cell_net_gain_kbit": -0.266720654044452
+        },
+        "3": {
+          "marginal": 0.9999895697473362,
+          "conditional": 1.0005388972597316,
+          "gross_kbit": -0.07200145570468157,
+          "table_kbit": 1.024,
+          "net_gain_kbit": -1.0960014557046815,
+          "actual_cell_net_gain_kbit": -1.0957202000183353
+        }
+      }
+    },
+    {
+      "rule": 110,
+      "seed": 309,
+      "velocity": [
+        1,
+        2
+      ],
+      "source_test_cells": 131072,
+      "actual_test_cells": 130560,
+      "radii": {
+        "1": {
+          "marginal": 0.4391963359129172,
+          "conditional": 0.30642341243007154,
+          "gross_kbit": 17.402812626743543,
+          "table_kbit": 0.064,
+          "net_gain_kbit": 17.338812626743543,
+          "actual_cell_net_gain_kbit": 17.270832889920325
+        },
+        "2": {
+          "marginal": 0.4391963359129172,
+          "conditional": 0.2951740445859518,
+          "gross_kbit": 18.877289768808005,
+          "table_kbit": 0.256,
+          "net_gain_kbit": 18.621289768808005,
+          "actual_cell_net_gain_kbit": 18.5475503556486
+        },
+        "3": {
+          "marginal": 0.4391963359129172,
+          "conditional": 0.2919408696649873,
+          "gross_kbit": 19.30106847204867,
+          "table_kbit": 1.024,
+          "net_gain_kbit": 18.27706847204867,
+          "actual_cell_net_gain_kbit": 18.20167367332973
+        }
+      }
+    },
+    {
+      "rule": 30,
+      "seed": 309,
+      "velocity": null,
+      "source_test_cells": 131072,
+      "actual_test_cells": 130560,
+      "radii": {
+        "1": {
+          "marginal": 0.9999988030130696,
+          "conditional": 0.9999796787272566,
+          "gross_kbit": 0.002506658390091616,
+          "table_kbit": 0.064,
+          "net_gain_kbit": -0.06149334160990839,
+          "actual_cell_net_gain_kbit": -0.06150313324424468
+        },
+        "2": {
+          "marginal": 0.9999988030130696,
+          "conditional": 1.0001311510235702,
+          "gross_kbit": -0.017347118432327988,
+          "table_kbit": 0.256,
+          "net_gain_kbit": -0.273347118432328,
+          "actual_cell_net_gain_kbit": -0.27327935625095173
+        },
+        "3": {
+          "marginal": 0.9999988030130696,
+          "conditional": 1.0004259049729345,
+          "gross_kbit": -0.05598110808340425,
+          "table_kbit": 1.024,
+          "net_gain_kbit": -1.0799811080834043,
+          "actual_cell_net_gain_kbit": -1.0797624318799535
+        }
+      }
+    }
+  ],
+  "ensemble": {
+    "110": {
+      "conditional": {
+        "mean": 0.3141866978099993,
+        "sample_sd": 0.027512179242828384,
+        "min": 0.2817817311569213,
+        "max": 0.35437194004717754
+      },
+      "net_gain_kbit": {
+        "mean": 19.00051902045678,
+        "sample_sd": 0.6509111399609893,
+        "min": 17.823438135036195,
+        "max": 20.381980824363485
+      },
+      "actual_cell_net_gain_kbit": {
+        "mean": 18.925298243033122,
+        "sample_sd": 0.6483685183205162,
+        "min": 17.75281532982121,
+        "max": 20.301363711768314
+      }
+    },
+    "30": {
+      "conditional": {
+        "mean": 1.0001256161866423,
+        "sample_sd": 6.980168758362401e-05,
+        "min": 1.0000460035134873,
+        "max": 1.0002383806066282
+      },
+      "net_gain_kbit": {
+        "mean": -0.27271477387899357,
+        "sample_sd": 0.00885930596262518,
+        "min": -0.28738754582108234,
+        "max": -0.2625545262904343
+      },
+      "actual_cell_net_gain_kbit": {
+        "mean": -0.2726494817935287,
+        "sample_sd": 0.008824699298708666,
+        "min": -0.2872649382202187,
+        "max": -0.2625289226721123
+      }
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "checks": {
+    "image": true,
+    "union": true,
+    "intersection": true,
+    "image_degrees": true,
+    "intersection_degrees": true,
+    "fixture_image": true,
+    "fixture_intersection": true,
+    "fixture_hist": true,
+    "inclusion_exclusion": true,
+    "all_pairs": true,
+    "witness": true
+  },
+  "all_pass": true,
+  "fixture_image": [
+    2,
+    15,
+    20,
+    48,
+    64
+  ],
+  "fixture_intersection": [
+    2,
+    13,
+    12,
+    32,
+    0
+  ],
+  "original_check": false,
+  "reason": "The source serializes only occupied degree bins, omitting degree 4 in the intersection. The original reviewer adapter incorrectly compared sparse Object.values to the dense length-five histogram. Expand absent bins to zero; no scientific output changed.",
+  "audit_commit": "3bb42c4d14f61e9d5d31ecba3023b661f6074492",
+  "fixture_commit": "ba96b32b61b0b58288c8fbc467ccb77f4ded53bf",
+  "execution": "compareHistogram in JS tool runtime; function preserved in compare-histogram.js"
+}

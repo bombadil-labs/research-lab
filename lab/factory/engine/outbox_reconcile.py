@@ -84,6 +84,25 @@ def plan(state, graph_ref):
                           'emitting_event':event['id'],'superseding_event':ends['id'],
                           'superseding_revision':ends['revision']}
                 reason='Original hold ended; old notification/suspension no longer actionable'
+            elif kind=='NotifyProposal' and event['type']=='propose' and mode=='running':
+                # Parallel proposal preparation never changes the lab mode.
+                # Bind obsolescence to its exact slate and later human decision,
+                # rather than leaving an old notification actionable forever.
+                from machine import PARALLEL_PROPOSALS
+                ideator=next((t for t in state['tasks']
+                    if t['id']==event.get('command',{}).get('task_id')),None)
+                commit=(payload.get('proposal') or {}).get('commit')
+                ended=next((j for j in later if
+                    (j['type']=='approve' and
+                     (j.get('verified_inputs',{}).get('user_decision') or {}).get('proposal_commit')==commit)
+                    or j['type'] in {'authorize_intake','authorize_portfolio'}),None)
+                if (ideator and ideator.get('proposal_preparation')==PARALLEL_PROPOSALS
+                    and commit and ended):
+                    status='superseded';delivery='unknown'
+                    evidence={'kind':'accepted-proposal-selection-or-intake',
+                              'proposal_commit':commit,'emitting_event':event['id'],
+                              'superseding_event':ended['id'],'superseding_revision':ended['revision']}
+                    reason='Original parallel proposal was selected or superseded; no delivery asserted'
         elif kind in {'ResumeGateSuspendedWorkers','ResumeUserPausedWorkers'}:
             workers=set(payload.get('worker_ids',[]))
             # An explicit later suspension of every requested worker

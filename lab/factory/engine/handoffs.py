@@ -215,15 +215,19 @@ def fence_empty_ideation(state, command, principal, facts):
     A partial or completed proposal blocks automatic fencing: its contents must
     be assessed rather than silently thrown away.
     """
-    from machine import require, task as get_task, dt, SHA
+    from machine import require, task as get_task, dt, SHA, PARALLEL_PROPOSALS, proposal_background
     m = state['_engine']
-    require(m.get('attempt_mode') == 'v4' and m.get('mode') == 'ideating'
+    t = get_task(state, command.get('task_id'))
+    parallel = t.get('proposal_preparation') == PARALLEL_PROPOSALS
+    require(m.get('attempt_mode') == 'v4'
+            and m.get('mode') == ('running' if parallel else 'ideating')
             and facts.control.get('enabled') is True
             and principal.role in {'worker', 'health'}, 'Ideation recovery requires an active worker or HEALTH')
-    t = get_task(state, command.get('task_id'))
     gate = state.get('approval_gate') or {}
     require(t.get('kind') == 'ideate' and t.get('status') == 'running'
-            and gate.get('status') == 'ideating' and gate.get('task_id') == t['id']
+            and gate.get('status') == ('preparing_proposal' if parallel else 'ideating')
+            and gate.get('task_id') == t['id']
+            and (not parallel or gate.get('scope') == 'new-research')
             and not t.get('result'), 'Not the sole unfinished ideation task')
     o = t.get('owner') or {}
     d = command.get('data', {})
@@ -241,6 +245,7 @@ def fence_empty_ideation(state, command, principal, facts):
                     and not e.get('resolution_ref') for e in m.get('outbox', [])),
             'Unresolved proposal effects require assessment')
     require(not any(x['id'] != t['id'] and x['status'] in {'ready', 'running', 'blocked', 'needs_recovery'}
+                    and not (parallel and proposal_background(state, x))
                     for x in state['tasks']), 'New work requires assessing the ideation gate')
     evidence = facts.artifact or {}
     observed = evidence.get('empty_ideation_namespace')

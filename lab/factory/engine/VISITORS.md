@@ -1,15 +1,58 @@
 # Bounded visitor reviews
 
+## Standing recovery authorization — November 27, 2026
+
+Myk now authorizes fresh visitors whenever an existing review is blocked, plus
+immediate operational recovery followed by a report of changes and permanent
+adjustments. Read [RECOVERY_POLICY.md](RECOVERY_POLICY.md). This supersedes the
+pilot's four-task limit and front-desk-only provisioning restriction; existing
+capacity, real independence, exact target, recovery and admission gates remain.
+
+The front desk or a named `standing_authorization.delegated_provisioners` actor
+may create the bounded grant and actual spawn observation on a focused topic
+branch and merge it after checking the diff and current target. This is a narrow
+operational exception, not general main-branch write authority. For a delegate,
+set grant `provisioned_by` and observation `recorded_by` to the real stable
+identity (W1/W2/W3, HEALTH or CURATOR). The host requires the enabled standing
+authorization and an exact matching main-ancestor observation; do not relabel a
+resident as FRONT_DESK. Omitted `provisioned_by` retains the legacy front-desk
+contract. Preserve all consumed grants unchanged.
+
+Method reviews retain the existing `target_methods` grant. An exact scientific
+result review uses `review_kind: "result"`, `target_task`, `task_id` and
+`target_commit`, with no `target_methods`. This authorizes only the review's
+original independent checking, not a new investigation or wider parameter
+sweep. Its source task, contributor separation and immutable result are checked
+by the ordinary reducer. A method review remains nonexperimental.
+
+For an independence deadlock, record all actual exclusions in `review_exclusions`
+as before. For an interrupted or unavailable reviewer, record the same exact
+target under `visitor_policy.review_blocks`, a `reason` of `interrupted-review`
+or `reviewer-unavailable`, and immutable `evidence_ref` documenting actual
+runtime/canonical observations. Preserve contributor exclusions separately;
+never mark eligible residents as contributors just to satisfy a gate. A new
+visitor cannot replace a live attempt. `interrupted-review` requires an accepted
+interrupted/fenced attempt and `needs_recovery`; a ready unclaimed review may
+use `reviewer-unavailable`. Existing retry/decomposition limits still apply.
+
+Before spawning and again before merging, check for a live visitor or usable
+unconsumed grant for the exact target; duplicate provisioners stop the duplicate
+without admission. If accepted recovery or actual fresh execution is unavailable,
+report the concrete blocker. Do not repeatedly spawn visitors against missing
+evidence, a human pause, exhausted attempts or a rejected gate.
+
+## Historical installation
+
 The November 26 pilot admitted a distinct one-shot reviewer for one of four
 exact-method independence deadlocks. Myk subsequently authorized a swarm for the
 remaining backlog and necessary operational repairs. The current bound is three
 concurrent visitors in a separate review-only pool. No new scientific agenda,
-model change, paid external compute, recurring visitor schedule, or autonomous
-resident provisioning is authorized.
+model change, paid external compute or recurring visitor schedule was authorized.
+The later standing rule above governs new provisioning.
 
 ## Lifecycle and authority
 
-1. Front desk records the exact review obligation and all resident exclusions
+1. The authorized provisioner records the exact review obligation and actual resident exclusions
    under trusted main CONTROL.visitor_policy.review_exclusions. A method name
    alone is insufficient: bind task_id, target_commit and all target_methods.
    Contributor exclusions remain intact; a new label does not create independence.
@@ -25,8 +68,10 @@ resident provisioning is authorized.
    dependency, resource, exact-commit, contributor and v4 gates still apply.
    Use speculate only for a needs_recovery review with no live attempt, after
    inspecting the abandoned original namespace. No checkpoint adoption from
-   the source authors, experiments, new mathematical derivations, other task,
+   the source authors, new investigations, wider experiments, other tasks,
    planning, ideation, schedule changes or new-agent creation is permitted.
+   Method reviews are existing-evidence-only; result reviews may perform only
+   independent checking already specified by their exact review contract.
 5. Publish substantive v4 checkpoints and exact REPORT/RESULT/METHODS artifacts
    under the assigned run, then wait for accepted completion. A source-supported
    rejection or narrowing is a valid outcome. No automatic claim promotion.
@@ -43,9 +88,9 @@ resident provisioning is authorized.
 canonical `task_name`; the API does not return an opaque provider UUID. Launch
 with operational instructions only and wait for grant/admission before review.
 
-Front desk commits a `lab-visitor-spawn-observation-v1` JSON file on trusted main
+The authorized provisioner commits a `lab-visitor-spawn-observation-v1` JSON file on trusted main
 under `lab/factory/visitors/spawns/<unique>.json`, recording provider, tool,
-recorded_by=FRONT_DESK, actual recorded_at, parent_task=/root,
+recorded_by matching the grant provisioner (legacy FRONT_DESK), actual recorded_at, parent_task=/root,
 request {task_name,fork_turns}, response {task_name}, fresh_context=true, and the
 exact worker_id, task_id, target_commit and run_id. A subsequent immutable grant
 references that already-committed observation:
@@ -102,5 +147,5 @@ The separate pool is for these finite exact reviews, not extra research units.
 If the visitor budget key is absent, historical shared/ordinary accounting stays
 unchanged. CONTROL contexts and verified spawn facts are retained in the journal
 for deterministic replay. Existing consumed grants must remain unchanged. Front
-desk alone provisions visitors; workers and CURATOR cannot expand the registry.
+desk or a named standing provisioner creates a bounded grant; visitors cannot expand the registry.
 A blocked visitor remains a blocker, never evidence of scientific exhaustion.

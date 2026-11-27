@@ -70,7 +70,7 @@
     "role": "ideator",
     "task_kind": "ideate",
     "assignment": "Any existing pool worker; exclusive one-shot task, no additional schedule",
-    "trigger": "No executable authorized work across pool, no running work, unfinished review/synthesis, unprocessed research intake or unresolved operational dependency; reviewed continuations exhausted",
+    "trigger": "Authorized science, exact scientific review and synthesis are exhausted, with no unprocessed research intake or armed follow-on. Unrelated maintenance and exact nonexperimental graph-method reviews remain visible and may continue during proposal preparation.",
     "deduplicate": "One slate per exhaustion epoch, claimed in POOL before ideating",
     "resource_keys": [
       "publication",
@@ -78,17 +78,18 @@
     ],
     "usual_proposal_count": "2-4; fewer when justified",
     "output": "Source-pinned synthesis of positive and negative findings and remaining gaps; bounded proposals tied to open standing questions, expected insight, difference from prior work, graph contribution, first tests and stop gates",
-    "completion_state": "awaiting_approval",
+    "completion_state": "awaiting_selection (parallel proposal policy); legacy global gates retain awaiting_approval",
     "notify": "User-facing task result plus notify_parent if available; dedupe by proposal ID; tool acknowledgement is not proof of user delivery",
-    "suspend_after_verified_gate": "Disable only the three registered hourly worker jobs; record snapshot and successes; no schedule/model changes",
+    "suspend_after_verified_gate": "Legacy global approval gates only. Parallel preparing_proposal/awaiting_selection preserves worker, curator and visitor execution; do not suspend jobs for a new-research selection slate.",
     "daily_health_remains_enabled": true,
     "notification_recovery_attempts": 1,
     "resume_authority": "User/front desk only, after explicit approval of specific proposal IDs or a new explicit research request",
     "no_automatic_reideation_while_waiting": true,
-    "standing_questions_path": "lab/factory/STANDING_QUESTIONS.json"
+    "standing_questions_path": "lab/factory/STANDING_QUESTIONS.json",
+    "proposal_preparation": "parallel-maintenance-v1"
   },
   "notifications": {
-    "workers": "Meaningful reviewed findings, urgent blockers and one approval-request slate at exhaustion; routine claims/idle wakes stay in Git/dashboard",
+    "workers": "Meaningful reviewed findings, urgent blockers and one approval-request slate at exhaustion; routine claims/idle wakes stay in Git/dashboard On a concrete operational stall, perform authorized immediate recovery and then report the observed result and any permanent adjustment needed; do not repeat idle blocker notices without attempting a permitted repair.",
     "daily_reconciler": "Daily compact health/research digest; recognize intentional approval pause, recover missing proposal notification once, never resume research",
     "weekly": "Portfolio review included in daily pass once per week"
   },
@@ -99,7 +100,7 @@
     "p2_generic_symmetry_formalization": "retired upstream duplicate",
     "prediction_watch": "untouched"
   },
-  "enforcement_note": "Cooperative optimistic Git concurrency and recorded budgets; not a hard scheduler/token/spend quota or guaranteed fresh conversation per wake. User/front desk alone changes this file. Final ideation exception permits only suspension of registered worker jobs after verified awaiting_approval, never autonomous restart. The explicit November 25 cultivation authorization adds one separately registered maintenance automation with only the narrow scheduling authority in engine/CULTIVATION.md. The later explicit November 25 separate-pool authorization gives maintenance one independent admission slot; max_running_tasks=3 applies to ordinary work, including Graph Validation experiments/reviews, and the two-science cap remains. No worker schedule or model changes. The explicit November 26 swarm authorization adds at most three separately admitted, task-bound independent visitor method reviews; ordinary and maintenance limits remain unchanged. Front desk alone provisions these bounded executions. Myk's November 27 standing operational recovery authorization permits bounded immediate repairs and fresh visitor provisioning for blocked exact reviews, followed by a report of changes and permanent adjustments.",
+  "enforcement_note": "Cooperative optimistic Git concurrency and recorded budgets; not a hard scheduler/token/spend quota or guaranteed fresh conversation per wake. Front desk controls this file, with the narrow standing visitor-provisioning exception in RECOVERY_POLICY.md. Final ideation exception permits only suspension of registered worker jobs after verified awaiting_approval, never autonomous restart. The explicit November 25 cultivation authorization adds one separately registered maintenance automation with only the narrow scheduling authority in engine/CULTIVATION.md. The later explicit November 25 separate-pool authorization gives maintenance one independent admission slot; max_running_tasks=3 applies to ordinary work, including Graph Validation experiments/reviews, and the two-science cap remains. No worker schedule or model changes. The explicit November 26 swarm authorization adds at most three separately admitted, task-bound independent visitor method reviews; ordinary and maintenance limits remain unchanged. The historical swarm was front-desk provisioned; the November 27 standing authorization adds named delegated provisioners. Myk's November 27 standing operational recovery authorization permits bounded immediate repairs and fresh visitor provisioning for blocked exact reviews, followed by a report of changes and permanent adjustments.",
   "cultivation": {
     "worker_id": "CURATOR",
     "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
@@ -381,7 +382,7 @@
         }
       }
     },
-    "runtime_policy": "Front desk records actual distinct one-shot scheduler conversations or actual fresh collaboration subagents spawned with fork_turns none. A codex-fresh-subagent grant binds the returned canonical task name to an immutable main spawn observation verified by the gateway at first admission. Retain consumed grants and identities. Shared account/model provenance is cooperative, not cryptographic isolation or human peer review.",
+    "runtime_policy": "Front desk or explicitly delegated standing provisioner records an actual distinct one-shot scheduler conversation or fresh collaboration subagent spawned with fork_turns none. The trusted main grant binds the actual provisioner, returned canonical task name, immutable spawn observation and exact review target. Preserve consumed grants and identities; provenance is cooperative, not cryptographic isolation or human peer review.",
     "swarm_authorization": {
       "date": "2026-11-26",
       "user_words": "We should swarm visitors to work through the backlog, and make any requisite changes to mitigate the problems we're seeing I think.",

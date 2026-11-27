@@ -460,6 +460,12 @@ def _refresh_views_once(api,state):
     url=None
     if latest:url='https://github.com/'+REPO+'/blob/'+latest['result']['commit']+'/'+latest['result']['report_path']
     if mode=='awaiting_approval':summary='Research is intentionally held for explicit selection of proposal options: '+', '.join(gate.get('proposed_ids',[]))
+    elif mode=='paused':summary='The lab is paused by the user. Existing proposal selections and unfinished obligations remain recorded; work does not continue during the pause.'
+    elif mode=='running' and gate.get('scope')=='new-research' and gate.get('status')=='preparing_proposal':
+        summary='Preparing one proposal slate for new research; authorized work, cultivation and independent visitors continue.'
+    elif mode=='running' and gate.get('scope')=='new-research' and gate.get('status')=='awaiting_selection':
+        summary=('New research awaits explicit selection of proposal options: '+', '.join(gate.get('proposed_ids',[]))
+                 +'. Authorized work, cultivation and independent visitors continue; no new agenda is activated.')
     else:summary=('Admissions: '+str(admissions['ordinary'])+' ordinary, '+str(admissions['maintenance'])
                   +' maintenance, '+str(admissions['visitor'])+' visitors; '+str(admissions['ready_tasks'])+' ready. '
                   +str(admissions['with_accepted_checkpoints'])+' held admissions have accepted checkpoints. '
@@ -470,6 +476,11 @@ def _refresh_views_once(api,state):
         old['active_assignment']=None;old['questions']=state['questions'];old['status']=mode
         old['summary']=summary
         old['admission_summary']=admissions
+        if gate.get('scope')=='new-research':
+            old['proposal_gate']={k:deepcopy(gate[k]) for k in
+                ('status','scope','task_id','proposal_commit','proposed_ids','background_obligations') if k in gate}
+        else:
+            old.pop('proposal_gate',None)
         old['weekly_review_due_at']=state.get('weekly_review_due_at')
         old['last_daily_scan']=state.get('last_daily_scan')
         old['latest_synthesis_url']=url

@@ -177,9 +177,15 @@ At apparent exhaustion, follow [IDEATION_GATE.md](IDEATION_GATE.md) and
 [STANDING_QUESTIONS.md](engine/STANDING_QUESTIONS.md). Check the entire pool,
 recovery obligations, armed conditional follow-ons and installed cultivation.
 A single bounded planning pass may frame a justified continuation; do not repeat
-identical passes. Genuine exhaustion permits one admitted ideator to synthesize
-reviewed evidence and propose a new agenda. The proposal gate then waits for
-Myk. Standing questions and discovery observations do not activate experiments.
+identical passes. The November 27 `parallel-maintenance-v1` opt-in allows one
+admitted ideator after scientific work and its exact reviews/syntheses finish,
+while graph maintenance and exact nonexperimental graph-method reviews continue.
+Those background obligations stay visible and unfinished. The lab remains
+running; only the new-research slate waits in `awaiting_selection` for Myk.
+No schedules are suspended for that slate, and no new experimental scope is
+activated. Legacy admissions without the opt-in retain full pool-wide
+exhaustion and global approval holds. Standing questions and discovery
+observations are proposal inputs, not experimental authorization.
 
 ## Daily reconciliation and normal wake checks
 

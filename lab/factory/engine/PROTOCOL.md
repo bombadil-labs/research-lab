@@ -1,5 +1,18 @@
 # Admission v3/v4 — operational protocol
 
+**Parallel proposal preparation (November 27, Myk-authorized):** read
+[IDEATION_GATE.md](../IDEATION_GATE.md). With trusted
+`CONTROL.on_exhaustion.proposal_preparation: "parallel-maintenance-v1"`, the
+existing singleton ideator can prepare the next slate while installed graph
+maintenance and exact nonexperimental graph-method reviews continue. All
+scientific work, its exact independent reviews/syntheses, user intake, armed
+follow-ons and unresolved scientific recovery still take precedence. The
+accepted ideator records background obligations. Engine mode remains `running`;
+only its new-research gate changes `preparing_proposal` → `awaiting_selection`.
+`propose` emits notification without suspension or new experiments. Exact human
+selection is still required by `approve`. Global/manual pauses prevail. Legacy
+admissions retain their global exhaustion and suspension behavior.
+
 **External discovery (November 26, 2026, explicit user request):** read
 [DISCOVERY.md](DISCOVERY.md). A separate nonexperimental SCOUT appends literature
 observations to `research/discovery-scout`; the trusted gateway maintains a
@@ -149,7 +162,16 @@ An owned synthesis/plan task can send enqueue, with data.tasks of bounded descen
 
 intake activates only an actual user/front-desk INBOX entry marked intent=research, not fallow/hold. It creates a bounded planning task.
 
-ideate is permitted only after pool-wide exhaustion and a completed synthesis explicitly recording no_continuation=true. It obtains the singleton ideation lease. propose uses that lease and exact read-back PROPOSALS.md and PROPOSALS.json under lab/factory/proposals/. JSON has options[] with id, question_id, question, first_test, stop and domain. It enters awaiting_approval and persists notification/suspension intents. No scientific task is admitted during the hold. The responsible chat worker surfaces the proposal and applies only the preauthorized suspension of the three worker schedules. External actions are not claimed delivered merely because an intent exists.
+`ideate` requires a completed synthesis recording `no_continuation=true` and
+the scientific readiness checks in IDEATION_GATE. It obtains one singleton
+ideation lease; legacy global ideators also reserve publication. `propose` binds that lease and immutable
+PROPOSALS.md/PROPOSALS.json under `lab/factory/proposals/`, with bounded
+`options[]` and the admitted standing-question context. Under the parallel
+policy it leaves the lab running and records `awaiting_selection`; there is no
+worker suspension. Without that policy it requires full pool-wide exhaustion
+and enters the legacy global `awaiting_approval` hold, with notification and
+suspension intents. No option creates experimental authority until exact human
+approval. An intent is never proof of external delivery.
 
 Human control requires a genuine user decision recorded by the front desk in an
 immutable `lab-frontdesk-authorization-v1` file under

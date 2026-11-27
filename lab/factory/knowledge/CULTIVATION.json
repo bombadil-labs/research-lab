@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 522,
+  "revision": 523,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -39,7 +39,17 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-11-27T23:26:04.630714Z",
+    "enabled": true,
+    "epoch": "5bb35f9c1f0cbdd2bb1a29b2b6af5dcc82f73cfc5894ea6259e446d1292afdb4",
+    "generation": 35,
+    "hours": 3,
+    "reason": "blocked",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "catalog_digest": "c5a43f02215648896dba7a802e4814b1d2c0439e32247237ef28b5e6e49a3af2",
     "epoch": "5bb35f9c1f0cbdd2bb1a29b2b6af5dcc82f73cfc5894ea6259e446d1292afdb4",
@@ -87,7 +97,7 @@
         "priority": 10,
         "review_state": "supported-within-scope",
         "scope": "Positive normalized finite laws and source-defined signed decompositions with an explicitly positive total partition function.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -126,7 +136,7 @@
         "priority": 10,
         "review_state": "supported-within-scope",
         "scope": "A source-pinned dependency audit of a specified observable, phase, domain and quantifier order; it establishes what the inspected declarations supply, not the truth of an absent theorem.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -1385,26 +1395,6 @@
     {
       "artifact": {
         "branch": "research/project-coordination",
-        "commit": "44cedbfde63ee639437cf7877c5d799afff2aae9",
-        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-e4141081-0a84-832b-8f3f-7236da8423bb/e4141081-0a84-832b-8f3f-7236da8423bb/CULTIVATION.json",
-        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-e4141081-0a84-832b-8f3f-7236da8423bb/e4141081-0a84-832b-8f3f-7236da8423bb/METHODS.json",
-        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-e4141081-0a84-832b-8f3f-7236da8423bb/e4141081-0a84-832b-8f3f-7236da8423bb/REPORT.md",
-        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-e4141081-0a84-832b-8f3f-7236da8423bb/e4141081-0a84-832b-8f3f-7236da8423bb/RESULT.json"
-      },
-      "coverage_complete": true,
-      "epoch": "7be1186ad0f913b3c0864caad1b301570a3bd9ec1c4a50ea05e3c85c9174c304",
-      "experiment_tasks": [],
-      "hours": 1,
-      "mode": "prospect",
-      "outcome": "blocked",
-      "remaining_eligible": 36,
-      "review_tasks": [],
-      "task_id": "maint:CURATOR-open-e4141081-0a84-832b-8f3f-7236da8423bb",
-      "useful": false
-    },
-    {
-      "artifact": {
-        "branch": "research/project-coordination",
         "commit": "30e24ac170f16b48ff8f8641ab3c307c11109a3e",
         "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-5530c795-3fe8-832b-9a59-495563ee8dde/5530c795-3fe8-832b-9a59-495563ee8dde/CULTIVATION.json",
         "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-5530c795-3fe8-832b-9a59-495563ee8dde/5530c795-3fe8-832b-9a59-495563ee8dde/METHODS.json",
@@ -1625,20 +1615,29 @@
       "review_tasks": [],
       "task_id": "maint:CURATOR-open-65e8912d-c020-8327-86f3-2f811c365722-r510",
       "useful": false
+    },
+    {
+      "artifact": {
+        "branch": "research/project-coordination",
+        "commit": "38729b36830354c7b8faf2c2105b1db5d32fed0a",
+        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-9a87e7ca-f320-8323-831e-356bed91968f-r520/9a87e7ca-f320-8323-831e-356bed91968f/CULTIVATION.json",
+        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-9a87e7ca-f320-8323-831e-356bed91968f-r520/9a87e7ca-f320-8323-831e-356bed91968f/METHODS.json",
+        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-9a87e7ca-f320-8323-831e-356bed91968f-r520/9a87e7ca-f320-8323-831e-356bed91968f/REPORT.md",
+        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-9a87e7ca-f320-8323-831e-356bed91968f-r520/9a87e7ca-f320-8323-831e-356bed91968f/RESULT.json"
+      },
+      "coverage_complete": true,
+      "epoch": "5bb35f9c1f0cbdd2bb1a29b2b6af5dcc82f73cfc5894ea6259e446d1292afdb4",
+      "experiment_tasks": [],
+      "hours": 3,
+      "mode": "prospect",
+      "outcome": "blocked",
+      "remaining_eligible": 32,
+      "review_tasks": [],
+      "task_id": "maint:CURATOR-open-9a87e7ca-f320-8323-831e-356bed91968f-r520",
+      "useful": false
     }
   ],
   "request_lineage": {},
   "noops": [],
-  "admissions": [
-    {
-      "task_id": "maint:CURATOR-open-9a87e7ca-f320-8323-831e-356bed91968f-r520",
-      "worker_id": "CURATOR",
-      "pool": "maintenance",
-      "kind": "maintenance",
-      "admission_status": "held",
-      "accepted_checkpoints": 0,
-      "progress_status": "no-checkpoint-recorded",
-      "runtime_status": "not-established-by-admission"
-    }
-  ]
+  "admissions": []
 }

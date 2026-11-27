@@ -7,7 +7,7 @@ claims that GitHub authenticated an external scheduler or isolated credentials.
 from copy import deepcopy
 from datetime import timedelta
 from machine import require, digest, dt, iso, ID, ACTIVE, task, question
-from repository_identity import same_ref
+from repository_identity import same_ref, identity_ref
 import methods
 
 WORKER = 'CURATOR'
@@ -15,6 +15,7 @@ PROJECT = 'graph-validation'
 CONFIG_PATH = 'lab/factory/engine/CULTIVATION.json'
 SCHEMA = 'lab-cultivation-pass-v1'
 MODES = {'audit', 'prospect'}
+INVENTORY_POLICY_VERSION = 2
 ALLOWED = {'inspect', 'cultivation_open', 'claim', 'heartbeat', 'complete', 'fail',
            'cultivation_schedule_prepare', 'cultivation_schedule_ack',
            'cultivation_schedule_ack_matching', 'cultivation_cancel_intent',
@@ -97,22 +98,86 @@ def install(state, command, principal, facts):
             'superseded_ideation_task': data.get('supersede_ideation_task'), 'experiments_allowed': False}
 
 
+def inspection_fingerprint(entry, catalog, state, config):
+    """Invalidate an inspection only for evidence explicitly linked to its revision.
+
+    Immutable source/component refs, their accepted uses/assessments and exact
+    validation/review lineage are dependencies. Shared tags, a new unrelated
+    result, catalog bookkeeping and maintenance's own completion are not.
+    """
+    by_ref = {methods.method_key(e['definition_ref']): e for e in catalog['methods']}
+    dependencies = {}; pending = [entry['definition_ref']]
+    while pending:
+        ref = pending.pop(); key = methods.method_key(ref)
+        if key in dependencies: continue
+        source = by_ref.get(key)
+        dependencies[key] = {'ref': identity_ref(ref), 'resolved': source is not None}
+        if source is None: continue
+        method = source['method']
+        dependencies[key].update(method=method, review_state=source['review_state'])
+        if method.get('revision_of'): pending.append(method['revision_of'])
+        pending.extend(step['method_ref'] for step in method.get('composition', {}).get('steps', []))
+
+    records = []
+    for collection, field in (('uses', 'use'), ('assessments', 'assessment')):
+        records.extend(r for r in catalog.get(collection, [])
+                       if methods.method_key(r[field]['method_ref']) in dependencies)
+    records.sort(key=digest)
+    source_commits = {ref['commit'] for dependency in dependencies.values()
+                      for ref in dependency.get('method', {}).get('evidence', [])}
+    related = {r.get('origin', {}).get('task_id') for r in records}
+    related.discard(None)
+    candidates = [t for t in state['tasks'] if t['kind'] in {'research', 'discovery', 'review', 'synthesis'}]
+    for t in candidates:
+        targets = list(t.get('target_methods', [])) + t.get('graph_validation_request', {}).get('targets', [])
+        if (any(methods.method_key(ref) in dependencies for ref in targets)
+                or t.get('result', {}).get('commit') in source_commits):
+            related.add(t['id'])
+    # An exact source result's later review/continuation can change the evidence
+    # without changing that result's immutable bytes. Follow declared lineage,
+    # not merely question membership or a similar method name.
+    while True:
+        next_related = related | {t['id'] for t in candidates
+            if ({t.get('target_task')} | set(t.get('depends_on', []))
+                | set(t.get('parent_task_ids', []))) & related}
+        if next_related == related: break
+        related = next_related
+    results = sorted((t['id'], t.get('result', {}).get('commit')) for t in candidates
+                     if t['id'] in related and t['status'] == 'completed')
+    return digest({'policy': INVENTORY_POLICY_VERSION, 'configured_policy': config['policy_version'],
+                   'definitions': dependencies, 'records': records, 'results': results})
+
+
+def disposed_for(prior, row, view):
+    """New admissions use dependency fingerprints; old recorded facts replay as before."""
+    if not prior or prior.get('status') != 'disposed': return False
+    if view.get('inventory_policy_version', 1) >= INVENTORY_POLICY_VERSION:
+        fingerprint = row.get('inspection_fingerprint')
+        # Legacy records have no dependency snapshot. Reinspect them once,
+        # behind never-inspected entries, rather than guessing a historical one.
+        return fingerprint is not None and prior.get('inspection_fingerprint') == fingerprint
+    return prior.get('evidence_epoch') == view['evidence_epoch']
+
+
 def snapshot(catalog, state, config):
     """Finite revision inventory. Degree counts explicit transports, never tags."""
     evidence = sorted((t['id'], t.get('result', {}).get('commit')) for t in state['tasks']
                       if t['status'] == 'completed' and t['kind'] in {'research', 'discovery', 'review'}
                       and not t.get('target_methods'))
-    epoch = digest({'catalog': catalog['content_sha256'], 'evidence': evidence, 'policy': config['policy_version']})
+    epoch = digest({'catalog': catalog['content_sha256'], 'evidence': evidence,
+                    'policy': config['policy_version'], 'inventory_policy_version': INVENTORY_POLICY_VERSION})
     effort_epoch = digest({'evidence': evidence, 'seed_revision': config['seed_epoch']})
     rows = []; existing = state['_engine'].get('cultivation', {})
     dispositions = existing.get('dispositions', {})
     pending_refs = [r for t in state['tasks'] if t['status'] in ACTIVE for r in t.get('target_methods', [])]
     for entry in catalog['methods']:
         ref = entry['definition_ref']; method = entry['method']; rev = entry['revision_id']
+        fingerprint = inspection_fingerprint(entry, catalog, state, config)
         for mode in ('audit', 'prospect'):
             item_id = mode + ':' + rev
             prior = dispositions.get(item_id)
-            if prior and prior.get('evidence_epoch') == effort_epoch and prior.get('status') == 'disposed':
+            if disposed_for(prior, {'inspection_fingerprint': fingerprint},
+                            {'inventory_policy_version': INVENTORY_POLICY_VERSION}):
                 continue
             if mode == 'audit' and entry['review_state'] != 'unassessed-extraction' and entry['review_state'] != 'conflicting-assessments':
                 continue
@@ -121,12 +186,14 @@ def snapshot(catalog, state, config):
             rows.append({'id': item_id, 'mode': mode, 'method_ref': ref, 'scope': method['scope'],
                          'review_state': entry['review_state'], 'contributors': entry['origin']['contributors'],
                          'evidence': method['evidence'], 'priority': 10 * used + len(method.get('transports', [])),
+                         'inspection_fingerprint': fingerprint, 'previously_inspected': prior is not None,
                          'status': 'pending-review' if pending else 'eligible',
                          'falsifier': 'Contrary existing evidence or an unstated guard invalidates the stated scope.',
                          'stop': 'No trials. New evidence needed -> bounded Graph Validation request.'})
-    rows.sort(key=lambda r: (-r['priority'], r['id']))
+    rows.sort(key=lambda r: (r['previously_inspected'], -r['priority'], r['id']))
     obligations = [t['id'] for t in state['tasks'] if t['status'] in ACTIVE and t['kind'] != 'maintenance']
-    return {'epoch': epoch, 'evidence_epoch': effort_epoch, 'catalog_digest': catalog['content_sha256'],
+    return {'inventory_policy_version': INVENTORY_POLICY_VERSION,
+            'epoch': epoch, 'evidence_epoch': effort_epoch, 'catalog_digest': catalog['content_sha256'],
             'items': rows, 'research_obligations': obligations,
             'unresolved_references': len(catalog.get('unresolved_references', []))}
 
@@ -151,6 +218,10 @@ def open_pass(state, command, principal, facts):
         c['noop_runs'] = []
     c['semantic_epoch'] = view['epoch']
     mode = c['next_mode']; eligible = [i for i in view['items'] if i['status'] == 'eligible' and i['mode'] == mode]
+    if not eligible and view.get('inventory_policy_version', 1) >= INVENTORY_POLICY_VERSION:
+        other = 'prospect' if mode == 'audit' else 'audit'
+        alternatives = [i for i in view['items'] if i['status'] == 'eligible' and i['mode'] == other]
+        if alternatives: mode, eligible = other, alternatives
     batch = eligible[:c['config']['batch_size']]
     tid = 'maint:' + command['id']
     require(ID.fullmatch(tid), 'Maintenance task ID too long')
@@ -276,10 +347,12 @@ def complete_pass(state, command, principal, facts, current):
     for record in records:
         c['dispositions'][record['item_id']] = {**deepcopy(record), 'evidence_epoch': current['snapshot']['evidence_epoch'],
                                                'artifact': verified['pass_ref'], 'at': facts.now}
+        if current['snapshot'].get('inventory_policy_version', 1) >= INVENTORY_POLICY_VERSION:
+            admitted = next(i for i in current['inventory'] if i['id'] == record['item_id'])
+            c['dispositions'][record['item_id']]['inspection_fingerprint'] = admitted['inspection_fingerprint']
     # A partial, blocked, waiting, stale or unreadable pass never increments no-ops.
     remaining = [i for i in view['items'] if i['status'] == 'eligible'
-                 and not (c['dispositions'].get(i['id'], {}).get('status') == 'disposed'
-                          and c['dispositions'][i['id']].get('evidence_epoch') == view['evidence_epoch'])]
+                 and not disposed_for(c['dispositions'].get(i['id']), i, view)]
     pending = bool(view['unresolved_references'] or any(i['status'] != 'eligible' for i in view['items']))
     blocked = any(r['status'] != 'disposed' for r in records)
     quiet_now = quiet(state, verified.get('scheduler'), facts.control, exclude=current['id'])

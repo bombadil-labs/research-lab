@@ -71,7 +71,9 @@ sandbox. The gateway never executes contributed research code.
    carries its audit/prospect mode, exact targets, evidence, scope and stop rule.
    The gateway allows only one maintenance unit for each scheduler run ID.
 6. Read the exact original definitions and evidence. Audit and prospect alternate
-   across scheduled executions. Reviewers must reconstruct the argument, retain
+   when both have eligible work. If the next mode has none, the gateway selects
+   the other nonempty mode; empty coverage checks alternate only after both
+   eligible queues are empty. Reviewers must reconstruct the argument, retain
    contrary findings, and distinguish known mathematics, finite evidence,
    explanatory usefulness and speculation. A fresh prompt is not a new identity.
 7. Append REPORT.md, RESULT.json, METHODS.json and CULTIVATION.json under
@@ -112,6 +114,33 @@ experiment requests per pass, 64 maintenance units and 16 candidates per accepte
 research-evidence epoch. Two low-yield expansion passes prevent more speculative
 expansion until new research evidence arrives. The existing inventory may still
 be inspected. Hitting an effort bound is an explicit blocker, not a no-op.
+
+### Preserve inspection progress
+
+Inventory policy 2 records a host-derived `inspection_fingerprint` for each
+exact method revision and stores the admitted value with its disposition. A
+disposed entry stays disposed when unrelated research finishes. Reinspection
+requires a change to the pinned definition or its explicitly linked evidence:
+declared source results and their review/continuation lineage, exact method uses
+and assessments, targeted Graph Validation results, or declared parent/component
+definitions and their linked evidence. A shared tag, method name, global catalog
+digest or maintenance completion alone does not establish that relationship.
+New definitions enter separately and remain unassessed until eligible review.
+
+Never-inspected entries come before previously inspected entries within each
+mode; existing use/transport priority breaks ties within those groups. The
+gateway selects a nonempty alternative mode instead of spending a wake on an
+empty half of the backlog. Pending exact reviews remain pending, with their
+contributor exclusions intact.
+
+Historical dispositions lack the dependency fingerprint. They receive at most
+one conservative upgrade inspection, behind never-inspected entries; the
+gateway does not invent an earlier evidence snapshot or rewrite past records.
+Historical admissions still replay their recorded inventory policy. If linked
+evidence changes during a pass, completing the admitted snapshot does not
+dispose the changed evidence. The existing global research-evidence epoch still
+controls the 64-unit/16-candidate effort bounds: catalog changes, inspection
+bookkeeping and new candidate definitions cannot reset those budgets.
 
 ## Standalone exact method review
 

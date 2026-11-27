@@ -1,5 +1,13 @@
 # Standing questions and exhaustion ideation
 
+**Parallel proposal preparation (November 27):** trusted CONTROL may opt into
+`on_exhaustion.proposal_preparation: "parallel-maintenance-v1"`. After authorized
+science and its reviews/syntheses finish, the singleton ideator can prepare a
+slate while unrelated graph cultivation and exact nonexperimental method reviews
+continue. The lab remains `running`; only new research awaits selection. Follow
+[IDEATION_GATE.md](../IDEATION_GATE.md) for the current gate. Existing ideators
+retain the policy captured by their original admission.
+
 **Discovery integration (November 26):** [DISCOVERY.md](DISCOVERY.md) describes
 the separately scheduled literature scout. New ideation contexts may contain
 `discovery_context` with an immutable backlog pin. Leads are advisory and never
@@ -36,14 +44,19 @@ An unrelated new project still needs explicit approval of its frozen option.
 
 Follow `PROTOCOL.md`, `IDEATION_GATE.md` and the full hydrated canonical POOL.
 W1, W2 or W3 can claim the existing `ideate` role through its ordinary command
-lane only after genuine exhaustion. There is no additional scheduled worker,
+lane only after the readiness checks in `IDEATION_GATE.md`. There is no additional scheduled worker,
 model change, timer, experimental authority or research capacity change.
 
-First resolve authorized work, all exact-commit reviews and syntheses, pending
-intake, armed follow-ons, original-run recovery, late evidence and decomposition.
-Installed graph cultivation must also be `idle-exhausted`, without an unresolved
-scheduler effect or reconciliation. A free slot or an unavailable reviewer is
-not exhaustion. The last admitted synthesis must record `no_continuation=true`.
+First resolve authorized scientific work, its exact-commit reviews and syntheses,
+pending intake, armed follow-ons, original-run recovery, late evidence and
+decomposition. Under the parallel policy, installed maintenance and its exact
+nonexperimental graph-method reviews may remain unfinished and are recorded as
+background obligations. Their status and independent-review requirements remain
+unchanged. Graph Validation science still blocks the gate. Without this opt-in,
+installed graph cultivation must also be `idle-exhausted`, without an unresolved
+scheduler effect or reconciliation, and all active tasks must finish. A free slot
+alone does not establish readiness. The last admitted synthesis must record
+`no_continuation=true`.
 
 For a new ideation admission, the trusted host pins the register at an immutable
 main commit. The accepted receipt and task contain `ideation_context` with that
@@ -149,9 +162,12 @@ Those judgments remain explicit in the synthesis and human selection.
 
 Submit `propose` with current revision, existing ideator owner credentials and
 `data.artifact` containing branch, commit, report_path and result_path. Verify
-the accepted receipt. The existing gateway moves to `awaiting_approval`, emits
-the proposal notification and registered-worker suspension intents, and creates
-no research task. Do not edit POOL, archives, shared projections or pointers.
+the accepted receipt. A parallel ideator moves the new-research gate to
+`awaiting_selection` while the lab stays `running`, emits a proposal notification
+and creates no research task. Authorized work, cultivation and visitors continue.
+A legacy ideator instead enters global `awaiting_approval` and emits the original
+registered-worker suspension intent. Manual pauses take precedence in either
+policy. Do not edit POOL, archives, shared projections or pointers.
 
 Only Myk's explicit selection through the front desk can activate an option.
 The approved POOL question and first planning task retain `standing_question_ids`

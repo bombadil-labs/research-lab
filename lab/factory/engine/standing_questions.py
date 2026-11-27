@@ -7,7 +7,7 @@ history, including independent review of any cited scientific result.
 from copy import deepcopy
 from pathlib import PurePosixPath
 
-from machine import ID, SHA, SCIENCE, digest, require
+from machine import ID, SHA, SCIENCE, digest, require, dt
 from repository_identity import CANONICAL_REPOSITORY, is_lab_repository
 
 REGISTRY_PATH = 'lab/factory/STANDING_QUESTIONS.json'
@@ -100,7 +100,26 @@ def capture_context(api, control):
     return context
 
 
-def independent_review(source, review):
+def independent_review(source, review, state=None):
+    """Check exact reviewed evidence, retaining the explicit pre-migration link.
+
+    Initial imported records can bind a review through both the source's
+    review_task and the review task's target_commit before RESULT carried that
+    field. Only missing metadata in the trusted pre-import snapshot qualifies;
+    a conflicting field or any post-import review keeps the strict contract.
+    """
+    result_target = review.get('result', {}).get('target_commit')
+    historical_binding = False
+    anchor = (state or {}).get('_engine', {}).get('anchor', {})
+    if ('target_commit' not in review.get('result', {})
+        and source.get('result', {}).get('review_task') == review.get('id')
+        and isinstance(anchor.get('blob'), str) and SHA.fullmatch(anchor['blob'])
+        and isinstance(review.get('target_commit'), str) and SHA.fullmatch(review['target_commit'])):
+        try:
+            historical_binding = (dt(source['completed_at']) <= dt(review['completed_at'])
+                                  < dt(anchor['imported_at']))
+        except (KeyError, TypeError, ValueError):
+            historical_binding = False
     source_authors = (set(source.get('authored_by', []))
                       | set(source.get('result', {}).get('contributors', []))
                       | set(source.get('contributor_exclusions', []))
@@ -110,7 +129,7 @@ def independent_review(source, review):
             and review.get('kind') == 'review' and review.get('status') == 'completed'
             and review.get('target_task') == source['id']
             and review.get('target_commit') == source.get('result', {}).get('commit')
-            and review.get('result', {}).get('target_commit') == review.get('target_commit')
+            and (result_target == review.get('target_commit') or historical_binding)
             and review.get('result', {}).get('scientific_verdict') in REVIEW_VERDICTS
             and bool(source_authors) and bool(reviewers) and not (source_authors & reviewers))
 
@@ -147,11 +166,11 @@ def verify_proposal(api, result, ideator, state):
                 ('report_path', 'result_path', 'bundle_path', 'methods_path')],
                 'Synthesis evidence path is not part of the admitted artifact')
         if source['kind'] in SCIENCE:
-            require(any(independent_review(source, r) for r in state['tasks']),
+            require(any(independent_review(source, r, state) for r in state['tasks']),
                     'Cited science needs its own exact-commit independent review')
         elif source['kind'] == 'review' and source.get('target_task'):
             target = tasks.get(source['target_task'])
-            require(target and independent_review(target, source),
+            require(target and independent_review(target, source, state),
                     'Cited review must match its original independent target')
         content, _ = api.read(ref['commit'], ref['path'])
         require(text(content), 'Synthesis evidence file is missing')

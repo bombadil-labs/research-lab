@@ -1,7 +1,16 @@
 # Dual-mode wake policy for hourly W1/W2/W3
 
-**Standing questions (November 25):** at genuine exhaustion of ordinary work
-and installed cultivation, use the existing `ideate` role and follow
+**Standing questions and parallel preparation (November 27):** when trusted
+CONTROL opts into `parallel-maintenance-v1`, prepare one next-portfolio slate
+after scientific work and its reviews/syntheses finish, even while unrelated
+graph maintenance and exact nonexperimental graph-method reviews remain.
+Follow [IDEATION_GATE.md](../IDEATION_GATE.md); `preparing_proposal` and
+`awaiting_selection` are new-research proposal states while the lab stays
+`running`. Do not suspend workers or start unapproved science. Preserve and
+resolve the recorded background obligations separately. Existing admissions
+without this policy retain the earlier pool-wide exhaustion gate.
+
+Use the existing `ideate` role and follow
 [STANDING_QUESTIONS.md](STANDING_QUESTIONS.md). Read the accepted receipt's
 immutable register pin. Synthesize reviewed successes, negatives and remaining
 gaps, then propose bounded projects linked to open standing questions with
@@ -97,7 +106,9 @@ or change schedules, models, approvals, research scope or budgets.
     Do not repackage the same scientifically failed hypothesis as new work.
 11. Before ideation check **pool-wide** pending reviews, running/silent
     attempts, orphan artifacts, late evidence and outstanding recovery.
-    Any unresolved liveness means operational blockage, not exhaustion.
+    Under the parallel policy only installed maintenance and its exact
+    nonexperimental graph-method reviews are background obligations; all
+    scientific review/recovery still blocks next-agenda preparation.
     Check armed conditional follow-ons as required by PROTOCOL; B cannot be
     activated until the original A completion/review/synthesis gate passes.
 12. Do not change schedules, enable workers, approve an ideation slate,
@@ -122,8 +133,10 @@ Graph Validation research does execute the frozen experiment request, followed
 by normal independent review and synthesis. A candidate edge cannot revive a
 stopped scientific agenda. Neither type authorizes HP26 before its own admission.
 
-The installed cultivation inventory must reach acknowledged idle dormancy before
-ordinary ideation; an empty W1–W3 queue alone does not establish exhaustion.
+With the parallel policy, cultivation need not reach idle dormancy before
+proposal preparation. It keeps its own capacity and outstanding obligations;
+Graph Validation experiments and their scientific reviews still take precedence.
+Without that opt-in, the earlier full-cultivation exhaustion requirement applies.
 HEALTH additionally inspects pending cultivation scheduler effects and abandoned
 maintenance namespaces. It may recover complete or fence genuinely empty expired
 maintenance admissions using the specific CULTIVATION.md commands. Its only new
@@ -134,7 +147,8 @@ the HEALTH schedule do not change.
 ## Empty ideation recovery (November 25, user-authorized)
 
 Before an idle wake submits a new ideation request, inspect an existing
-`ideating` task and its owner. An expired ideator must not be duplicated.
+`ideating` or `preparing_proposal` gate and its owner. An expired ideator must
+not be duplicated; an `awaiting_selection` slate also forbids another slate.
 After 180 minutes without heartbeat, a worker or HEALTH may submit the
 host-verified `fence_empty_ideation` command. If **any** original proposal
 file exists, do not fence it as empty: preserve and assess the late evidence.

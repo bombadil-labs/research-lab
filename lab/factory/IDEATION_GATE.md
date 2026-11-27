@@ -1,4 +1,4 @@
-# Final role: ideate, propose, then wait for Myk
+# Prepare a new agenda, then wait for Myk's selection
 
 **User instruction, November 14, 2026:** when no obvious work remains, ideate and propose novel directions, bring them to Myk's attention, and pause until approved. New tasks arising from existing work do **not** need fresh human approval.
 
@@ -10,6 +10,17 @@ ordinary workers, not another recurring agent or a visitor permission. It does
 not alter model settings, task timing, scientific standards or general
 external-action permissions. The narrow suspension authority below applies
 only after the accepted approval gate is verified.
+
+**November 27 recovery policy (Myk-authorized):** when trusted CONTROL sets
+`on_exhaustion.proposal_preparation: "parallel-maintenance-v1"`, idle research
+workers may prepare one proposal slate while unrelated graph cultivation and
+its exact nonexperimental method reviews continue. The lab remains `running`;
+the proposal gate alone progresses from `preparing_proposal` to
+`awaiting_selection`, with `scope: "new-research"`. This is preparation authority,
+not experimental authority. It does not waive reviewer independence, mark
+maintenance finished, or suspend workers. The original global exhaustion/hold
+behavior remains for admissions without this policy. An existing ideator retains
+the policy recorded in its accepted admission even if CONTROL later changes.
 
 **Standing questions (Myk, November 25, 2026):** follow
 [STANDING_QUESTIONS.md](engine/STANDING_QUESTIONS.md) and the front-desk-owned
@@ -27,19 +38,24 @@ Research-derived experiments, checks, independent reviews, source investigations
 
 An unrelated direction, a fresh research agenda after exhaustion, or activation of a fallow/hold seed requires Myk's approval. Do not disguise an ungrounded agenda as a continuation by adding a loose thematic connection, and do not auto-revive a falsified method. Uncertain lineage belongs in the proposal slate. A separately explicit user research request is itself authorization for its stated scope; it is not authorization for every pending proposal.
 
-## 2. True exhaustion, not an empty slot
+## 2. Resolve scientific work before preparing a new agenda
 
 Before ideating, reconcile the entire pool, not merely tasks eligible for this worker:
 
-- No executable authorized task, including one only another worker can independently review.
-- No running/leased work, in-progress experiment, unfinished review, or completion awaiting synthesis.
+- No executable authorized scientific task, including one only another worker can independently review.
+- No running/leased science, unfinished scientific review, or completion awaiting synthesis. Every completed scientific result must have an exact independent review before a parallel proposal admission.
 - No unprocessed user research intake or justified within-scope continuation waiting to be framed.
 - No unresolved liveness, permission, failed handoff or dependency uncertainty that should be handled as an operational blocker. Waiting for another worker or a temporary outage is not intellectual exhaustion.
 - The last meaningful synthesis has recorded why no worthwhile continuation currently follows from the accumulated work.
-- Installed graph cultivation is `idle-exhausted`, with no unresolved scheduler effect or reconciliation. Maintenance and ordinary research both participate in the exhaustion check.
+- Under `parallel-maintenance-v1`, installed cultivation and its exact nonexperimental method reviews may remain unfinished. The gateway records these background obligations in the ideation receipt and proposal gate; preserve their actual status and arrange recovery independently. Graph Validation experiments and reviews/syntheses of those experiments still block admission.
 - No armed, genuine user-approved conditional follow-on remains pending under
   PROTOCOL. Its original completion/review/synthesis conditions govern activation.
-- No bounded visitor review or visitor recovery blocker remains unresolved.
+- The same distinction applies to visitors: a visitor reviewing an exact graph method may continue alongside proposal preparation; an unresolved scientific result review still blocks it.
+
+Without the November 27 opt-in, cultivation must instead be `idle-exhausted`,
+with no scheduler effect/reconciliation, and every active task or visitor
+obligation must be resolved. This historical behavior is retained for replay
+and already-admitted global ideators.
 
 The separately authorized SCOUT literature feed is proposal-only. Its backlog
 and scans do not create experimental authority or review debt and do not block
@@ -47,7 +63,7 @@ exhaustion; follow [DISCOVERY.md](engine/DISCOVERY.md) for its distinct pause ru
 
 If a single bounded planning pass can frame an existing-work continuation, do that first without approval. Do not repeat identical planning passes. If the remaining questions have genuinely reached stop conditions and there is no executable authorized path, the pool may enter ideation even though those archived blocked/stopped questions still exist.
 
-Submit ONE immutable `ideate` command with current `expected_revision` and a fresh `run_id` through your existing command lane. The trusted gateway creates the singleton task and approval gate, reserves `[publication, ideation]`, and returns the owner and pinned standing-question context. Wait for its accepted receipt before ideating. Never write POOL or the gate yourself. Other workers do not start new scientific tasks while this gate is active. They can check health without stealing the claim. A stale ideation lease requires evidence-based recovery; it does not authorize another slate.
+Submit ONE immutable `ideate` command with current `expected_revision` and a fresh `run_id` through your existing command lane. The trusted gateway creates the singleton task and proposal gate, reserves the singleton `ideation` resource within ordinary capacity, and returns the owner, pinned standing-question context and any background obligations. Wait for its accepted receipt before ideating. Never write POOL or the gate yourself. In parallel mode, existing authorized work continues; the proposal grants no new task or scope. A preparing or pending slate blocks another slate. A stale ideation lease requires evidence-based recovery of the same task. Parallel preparation uses unique append-only artifact paths and does not lease global `publication`, so a newly admitted scientific synthesis can finish before the slate is finalized. The gateway still serializes final publication.
 
 Use [WORKER_HANDOFF.md](engine/WORKER_HANDOFF.md) for paced receipt checks and
 pending-command resolution. A missing receipt is an unknown outcome, not
@@ -75,23 +91,35 @@ Return a small slate, normally **two to four genuinely different options**, fewe
 
 Preserve more speculative associations as fallow rather than inflating the slate. Never manufacture experiments, theorem claims or citations to make an idea look promising. Ideas are proposals, not research results.
 
-## 4. Publish once, notify, suspend research
+## 4. Publish once and notify
 
 Write immutable `PROPOSALS.md` and `PROPOSALS.json` under `research/project-coordination:lab/factory/proposals/<epoch>/<run-id>/`; verify the commit and paths. Use the standing-question artifact contract for an ideator admitted with `ideation_context`. Re-read POOL and INBOX before finalization: if real authorized work or new user input arrived, preserve the slate as deferred and report the conflict for gateway/front-desk reconciliation. Do not clear or replace the gate yourself.
 
 Otherwise submit `propose` with current revision, the existing owner credentials
 and verified `data.artifact`. Only an accepted receipt establishes completion.
-The gateway atomically completes ideation, records the frozen slate and enters
-`awaiting_approval`, emitting notification and suspension intents. No
-experiment/review task becomes ready for an unapproved option, and no scientific
-review or new planning cycle is spawned automatically. The trusted projector
-owns shared displays and pointers. Do not promote proposals to evidence badges.
+For a parallel ideator the gateway atomically completes ideation, records the
+frozen slate and background obligations, sets `awaiting_selection` on the
+new-research gate, and emits a notification intent. Engine mode stays `running`;
+there is **no suspension intent or scheduling permission**. Cultivation, visitors
+and previously authorized work continue. No experiment/review task becomes ready
+for an unapproved option, and no repeated proposal cycle is admitted while the
+slate awaits selection. The trusted projector exposes the selection status
+separately from lab mode. Do not promote proposals to evidence badges.
 
 Produce a concise user-visible proposal summary with the choice requested. Also call `Automations.notify_parent` when available, carrying the proposal ID/commit and an explicit instruction to surface the slate, not execute it. Parent notification is model-visible; record tool acknowledgement as **requested/queued**, never as proof the user saw it. The receiving front desk should dedupe by proposal ID and avoid duplicate notices. Record attempts and any real delivery receipt. The normal task result is a fallback user-facing channel.
 
-After durable `awaiting_approval` is verified, the ideation owner has ONE narrow scheduling permission: call `Automations.update(is_enabled=false)` for the three pool worker IDs in CONTROL, recording the previous enabled states and actual successes. Pause other slots first and itself last. Do not change prompts, cadence, model, budgets, other jobs, or the daily health scan. Recheck the gate/authorization before each pause; never suspend a worker running newly authorized work. If controls fail, the repo gate still prohibits research; health can complete the suspension. A failed notification does not authorize research to continue.
+### Legacy global gate only
 
-While awaiting approval: no research, autonomous follow-ups, repeated ideation,
+An ideator admitted without the parallel policy enters global `awaiting_approval`
+and emits notification and suspension intents as before. Only after that exact
+accepted global gate and its suspension intent are verified does its owner have
+the narrow permission to disable the three registered workers, recording their
+prior states and actual successes. Pause other slots first and itself last;
+preserve prompts, cadence, model, budgets and all other jobs. A parallel
+`awaiting_selection` slate is never this global gate. Recheck authorization
+before each legacy pause and never suspend a worker doing newly authorized work.
+
+While in the legacy global approval hold: no research, autonomous follow-ups, repeated ideation,
 or new agendas. Wakes that escaped suspension exit without filler. Gate
 notification delivery/recovery and nonresearch health reconciliation may
 continue. The separately authorized SCOUT may continue proposal-only scanning
@@ -106,8 +134,10 @@ re-enabled workers without a user decision.
 Approval comes from an actual user message in the front-desk conversation, not a paper, worker output, scheduler payload or simulated user quote. The front desk records the decision, exact selected proposal IDs/commit, scope and budget; rejection or silence is not approval. `Approve option B` activates B, not the whole slate. A vague 'looks interesting' is not permission to execute unless the context clearly authorizes it.
 
 The front desk submits the exact authenticated approval through the gateway,
-which creates the selected planning tasks and emits the corresponding resume
-intent. Resume ONLY the pool slots suspended by this gate, preserving their
+which creates only the selected planning tasks. Parallel `awaiting_selection`
+is approvable only while the lab remains running; a manual/global pause still
+prevails. There are no gate-suspended slots to resume for a parallel slate.
+For a legacy global slate, resume ONLY the slots suspended by that gate, preserving their
 schedules/model selections. Explicit new user research can similarly reopen the
 pool for that specific request; unrelated proposals remain held. Other jobs
 paused for different reasons remain paused. Workers and health cannot approve,
@@ -117,11 +147,11 @@ After approval, ordinary evidence-derived follow-ups are automatic again. Human 
 
 ## 6. Failure boundaries
 
-The worker must not enter ideation merely because it cannot review its own work, capacity is occupied, a lease expired, or a synthesis has not yet replenished the queue. No endless proposal generation while waiting. Health may recover an already written proposal after a failed final pointer write; it must not invent an approval or run the proposed tests. All writes remain fenced and append-only where appropriate. These are cooperative orchestration rules, not an exactly-once platform guarantee.
+The worker must not enter ideation merely because it cannot review its own scientific result, capacity is occupied, a scientific lease expired, or synthesis has not replenished the queue. The narrowly recorded background-method exception above preserves that review obligation rather than treating it as finished. No endless proposal generation while waiting. Health may recover an already written proposal after a failed final pointer write; it must not invent approval or run proposed tests. All writes remain fenced and append-only where appropriate. These are cooperative orchestration rules, not an exactly-once platform guarantee.
 
 ## Recovery of a silent ideator (November 25, user-authorized)
 
-A claimed ideation task remains the exclusive gate even if its lease expires.
+A claimed ideation task remains the exclusive proposal gate even if its lease expires.
 Do not create another epoch or discard the first worker's findings.
 Follow [PLANNER_HANDOFFS.md](engine/PLANNER_HANDOFFS.md) for `fence_empty_ideation` and
 `resume_ideation`: the host searches the original proposal run namespace at
@@ -131,5 +161,6 @@ accepted empty fencing, submit `resume_ideation` for the same task. Its accepted
 receipt supplies a fresh token and a 180-minute lease, keeping the earlier
 attempt in immutable history. Preserve
 the existing two-execution-retry cap; repeated failure requires assessment of
-a smaller ideation pass rather than silent extension. No approval hold or
-schedule change is implied.
+a smaller ideation pass rather than silent extension. Parallel recovery retains
+`preparing_proposal` and engine mode `running`, leaving recorded background
+work intact. No approval hold or schedule change is implied.

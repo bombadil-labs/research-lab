@@ -237,20 +237,62 @@ def enable_v4(s):
 
 def resources(t):
     r=set(t.get('resource_keys',[]))
-    if t['kind'] in {'synthesis','plan','publish','reconcile','ideate'}: r.add('publication')
+    if (t['kind'] in {'synthesis','plan','publish','reconcile'} or
+        (t['kind']=='ideate' and t.get('proposal_preparation')!=PARALLEL_PROPOSALS)):
+        r.add('publication')
     if t['kind']=='ideate': r.add('ideation')
     return r
 
 
-def exhaustible(s,f,exclude=None):
+PARALLEL_PROPOSALS = 'parallel-maintenance-v1'
+
+
+def proposal_background(s,t):
+    """Only installed maintenance and its exact nonexperimental method reviews.
+
+    A Graph Validation experiment (or review/synthesis of its scientific result)
+    remains ordinary work. This classification grants no work or review rights.
+    """
     cultivation=s['_engine'].get('cultivation')
-    if cultivation:
+    if not cultivation:
+        return False
+    project=cultivation.get('config',{}).get('project_id')
+    return bool(project and t.get('question_id')==project and
+                (t.get('kind')=='maintenance' or
+                 (t.get('kind')=='review' and t.get('nonexperimental') is True
+                  and t.get('target_methods') and not t.get('target_task'))))
+
+
+def proposal_obligations(s,exclude=None):
+    """Keep deferred housekeeping visible; never mark it completed or assessed."""
+    return [{'task_id':t['id'],'kind':t['kind'],'status':t['status'],
+             'question_id':t.get('question_id'),'target_commit':t.get('target_commit'),
+             'target_methods':deepcopy(t.get('target_methods',[]))}
+            for t in s['tasks'] if t['id']!=exclude and t['status'] in ACTIVE
+            and proposal_background(s,t)]
+
+
+def parallel_proposal_gate(s,status):
+    gate=s.get('approval_gate') or {}
+    return gate.get('scope')=='new-research' and gate.get('status')==status
+
+
+def exhaustible(s,f,exclude=None,*,parallel=False):
+    cultivation=s['_engine'].get('cultivation')
+    if cultivation and not parallel:
         require(cultivation.get('scheduler',{}).get('state')=='idle-exhausted'
                 and not cultivation.get('pending_effect')
                 and not cultivation.get('scheduler',{}).get('reconciliation_required'),
                 'Installed cultivation must finish its bounded inventory before ideation')
-    require(not any(t['id']!=exclude and t['status'] in ACTIVE for t in s['tasks']),
+    require(not any(t['id']!=exclude and t['status'] in ACTIVE
+                    and not (parallel and proposal_background(s,t)) for t in s['tasks']),
             'Pending, running or blocked work is not exhaustion')
+    if parallel:
+        from standing_questions import independent_review
+        require(not any(t.get('kind') in SCIENCE and t.get('status')=='completed'
+                        and not any(independent_review(t,r,s) for r in s['tasks'])
+                        for t in s['tasks']),
+                'Unreviewed scientific results remain before proposal preparation')
     seen=set(s.get('processed_intake_ids',[]))
     require(not any(x.get('intent')=='research' and x['id'] not in seen for x in f.intake),
             'Unprocessed research intake remains')
@@ -405,7 +447,7 @@ def apply(old,c,p,f):
              'question_ids':qids,'kind':'explicit-portfolio','program_id':program,
              'packet_ref':deepcopy(ref),'target_hours':data['target_hours'],
              'review_target_at':iso(now+timedelta(hours=data['target_hours']))})
-        if m['mode']=='awaiting_approval':
+        if m['mode']=='awaiting_approval' or parallel_proposal_gate(s,'awaiting_selection'):
             gate=s.get('approval_gate') or {}
             gate['status']='superseded-by-explicit-intake'
             m['mode']='running';s['status']='ready'
@@ -434,7 +476,9 @@ def apply(old,c,p,f):
         response={'task_id':tid,'due_at':due}
     elif typ=='authorize_intake':
         human()
-        require(m['mode']=='awaiting_approval','Explicit new intake requires an approval hold')
+        require(m['mode']=='awaiting_approval' or
+                (m['mode']=='running' and parallel_proposal_gate(s,'awaiting_selection')),
+                'Explicit new intake requires an approval hold')
         require(isinstance(data.get('question_id'),str) and ID.fullmatch(data['question_id']),
                 'Valid question ID required')
         qid=data['question_id']
@@ -917,22 +961,32 @@ def apply(old,c,p,f):
              'success':'Freeze one bounded source-grounded task for this actual user request, not a substituted question.',
              'stop':'Missing permission, ambiguous goal or no discriminating test: report rather than invent.'})
     elif typ=='resume_ideation':
-        require(m['mode']=='ideating' and p.role=='worker','Only an admitted worker can resume ideation')
         t=task(s,c.get('task_id'))
+        parallel=t.get('proposal_preparation')==PARALLEL_PROPOSALS
+        require(p.role=='worker' and
+                (m['mode']=='running' if parallel else m['mode']=='ideating'),
+                'Only an admitted worker can resume ideation')
         gate=s.get('approval_gate') or {}
         require(t['kind']=='ideate' and t['status']=='ready'
-                and gate.get('status')=='ideating' and gate.get('task_id')==t['id'],
+                and gate.get('status')==('preparing_proposal' if parallel else 'ideating')
+                and gate.get('task_id')==t['id']
+                and (not parallel or gate.get('scope')=='new-research'),
                 'The original exhaustion task must remain the sole ideation gate')
         require(t.get('attempt_history') and
                 t['attempt_history'][-1].get('disposition')=='empty-ideation-fenced',
                 'Missing verified silent-attempt fencing')
         require(t.get('attempt',0)<=f.control['budgets']['max_execution_retries'],
                 'Retry budget exhausted; break down the ideation pass')
-        exhaustible(s,f,exclude=t['id'])
+        exhaustible(s,f,exclude=t['id'],parallel=parallel)
         require(f.lease_token and c.get('run_id'),'Host token and new run required')
         require(not any(a.get('worker_id')==p.worker for _,a in live_owners(s))
-                and not any(x['status']=='running' for x in s['tasks']),
+                and not any(x['status']=='running' and
+                            (resources(t)&resources(x) if parallel else True)
+                            for x in s['tasks']),
                 'Another task or worker still owns the publication lane')
+        if parallel:
+            used,limit,pool_name=capacity(s,t,f.control,p.worker)
+            require(used<limit,'Pool capacity: '+pool_name)
         t['attempt']=t.get('attempt',0)+1
         t['generation']=t.get('generation',0)+1
         t['owner']={'worker_id':p.worker,'run_id':c['run_id'],'token':f.lease_token,
@@ -947,25 +1001,55 @@ def apply(old,c,p,f):
             response['ideation_context']=deepcopy(t['ideation_context'])
     elif typ=='ideate':
         require(m['mode']=='running' and p.role=='worker','Wrong mode/actor')
-        exhaustible(s,f);require(f.lease_token,'Host lease token required')
+        parallel=f.control.get('on_exhaustion',{}).get('proposal_preparation')==PARALLEL_PROPOSALS
+        require(not any(parallel_proposal_gate(s,status)
+                        for status in ('preparing_proposal','awaiting_selection')),
+                'A proposal slate already exists; wait for its completion or user selection')
+        exhaustible(s,f,parallel=parallel);require(f.lease_token,'Host lease token required')
         if f.control.get('on_exhaustion',{}).get('standing_questions_path') is not None:
             from standing_questions import validate_context
             validate_context(f.ideation_context)
         tid='ideate:'+c['id']
+        if parallel:
+            candidate={'kind':'ideate','resource_keys':['ideation'],
+                       'proposal_preparation':PARALLEL_PROPOSALS}
+            used,limit,pool_name=capacity(s,candidate,f.control,p.worker)
+            require(used<limit,'Pool capacity: '+pool_name)
+            require(not any(a.get('worker_id')==p.worker for _,a in live_owners(s)),
+                    'Worker busy')
+            require(not any(x['status']=='running' and resources(candidate)&resources(x)
+                            for x in s['tasks']), 'Resource already leased')
         add({'id':tid,'kind':'ideate','question_id':None,'status':'running','dedupe_key':tid,
-             'resource_keys':['publication','ideation'],'attempt':1,'generation':1,'authored_by':[],
+             'resource_keys':['ideation'] if parallel else ['publication','ideation'],
+             'attempt':1,'generation':1,'authored_by':[],
              'owner':{'worker_id':p.worker,'run_id':c.get('run_id',c['id']),'token':f.lease_token,
                       'generation':1,'claimed_at':f.now,'heartbeat_at':f.now,
                       'lease_expires_at':iso(now+timedelta(minutes=180))}})
-        s['workers'][p.worker]['current_task']=tid;m['mode']='ideating'
-        s['approval_gate']={'status':'ideating','task_id':tid}
+        s['workers'][p.worker]['current_task']=tid
+        if parallel:
+            task(s,tid)['proposal_preparation']=PARALLEL_PROPOSALS
+            task(s,tid)['background_obligations']=proposal_obligations(s,exclude=tid)
+            s['approval_gate']={'status':'preparing_proposal','scope':'new-research','task_id':tid}
+        else:
+            m['mode']='ideating'
+            s['approval_gate']={'status':'ideating','task_id':tid}
         response={'task_id':tid,'owner':deepcopy(task(s,tid)['owner'])}
+        if parallel:
+            response.update(proposal_preparation=PARALLEL_PROPOSALS,
+                            background_obligations=deepcopy(task(s,tid)['background_obligations']))
         if f.ideation_context is not None:
             task(s,tid)['ideation_context']=deepcopy(f.ideation_context)
             response['ideation_context']=deepcopy(f.ideation_context)
     elif typ=='propose':
-        require(m['mode']=='ideating','Not ideating');t=owned(s,c,p,f)
-        require(t['kind']=='ideate','Not ideator');exhaustible(s,f,exclude=t['id'])
+        t=owned(s,c,p,f)
+        parallel=t.get('proposal_preparation')==PARALLEL_PROPOSALS
+        require(m['mode']=='running' if parallel else m['mode']=='ideating','Not ideating')
+        require(t['kind']=='ideate','Not ideator')
+        if parallel:
+            require(parallel_proposal_gate(s,'preparing_proposal')
+                    and s['approval_gate'].get('task_id')==t['id'],
+                    'The original proposal preparation gate must remain active')
+        exhaustible(s,f,exclude=t['id'],parallel=parallel)
         require(f.proposal and f.proposal.get('ref')==data.get('artifact'),'Proposal readback required')
         ids=f.proposal.get('option_ids',[])
         require(0<len(ids)<=4 and len(set(ids))==len(ids),'One to four distinct options')
@@ -973,16 +1057,22 @@ def apply(old,c,p,f):
             require(f.proposal.get('standing_context_hash')==digest(t['ideation_context']),
                     'Verified standing-question synthesis required')
         done(t,dict(f.proposal['ref']))
-        m['mode']='awaiting_approval';s['status']='awaiting_approval'
-        s['approval_gate']={'status':'awaiting_approval','proposal_commit':f.proposal['ref']['commit'],
+        if not parallel:
+            m['mode']='awaiting_approval';s['status']='awaiting_approval'
+        s['approval_gate']={'status':'awaiting_selection' if parallel else 'awaiting_approval',
+                            'proposal_commit':f.proposal['ref']['commit'],
                             'proposed_ids':ids,'approved_ids':[],'requested_at':f.now,
                             'notification':{'status':'pending'},'suspended_worker_ids':[],
                             'options':deepcopy(f.proposal.get('options',[]))}
+        if parallel:
+            s['approval_gate'].update(scope='new-research',proposal_preparation=PARALLEL_PROPOSALS,
+                                     background_obligations=proposal_obligations(s))
         if t.get('ideation_context') is not None:
             s['approval_gate']['standing_questions_ref']=deepcopy(f.proposal['standing_questions_ref'])
             s['approval_gate']['standing_synthesis']=deepcopy(f.proposal['standing_synthesis'])
         emit('NotifyProposal',proposal=deepcopy(f.proposal['ref']),option_ids=ids)
-        emit('SuspendRegisteredWorkers',worker_ids=list(f.control['workers']))
+        if not parallel:
+            emit('SuspendRegisteredWorkers',worker_ids=list(f.control['workers']))
     elif typ=='arm_followon':
         human()
         require(m['mode']=='running','Conditional follow-on must not bypass a lab pause or approval gate')
@@ -1041,7 +1131,10 @@ def apply(old,c,p,f):
         response={'status':'activated','question_id':qid,'task_id':tid,'terminal_synthesis_commit':handoff['terminal_synthesis_commit']}
     elif typ=='approve':
         human();g=s.get('approval_gate') or {};d=f.user_decision
-        require(m['mode']=='awaiting_approval' and d.get('proposal_commit')==g.get('proposal_commit'),'Exact live proposal approval required')
+        require((m['mode']=='awaiting_approval' or
+                 (m['mode']=='running' and parallel_proposal_gate(s,'awaiting_selection')))
+                and d.get('proposal_commit')==g.get('proposal_commit'),
+                'Exact live proposal approval required')
         selected=d.get('option_ids',[])
         require(selected and len(set(selected))==len(selected) and set(selected)<=set(g['proposed_ids']),'Invalid selected options')
         require(data.get('option_ids')==selected and data.get('proposal_commit')==d['proposal_commit'],'Payload exceeds actual authorization')

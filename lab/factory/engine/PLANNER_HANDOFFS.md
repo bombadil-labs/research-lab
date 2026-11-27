@@ -130,7 +130,11 @@ replayed. An accepted receipt is required; no direct POOL changes.
 
 ## Expired empty ideation — same-epoch recovery (November 25, user-authorized)
 
-Ideation is an exclusive publication gate, not speculative scientific work.
+Ideation is singleton proposal preparation, with no scientific authority.
+Ideators admitted under `parallel-maintenance-v1` hold only the `ideation`
+resource and a `preparing_proposal` new-research gate while the lab stays
+`running`. Legacy ideators retain the global `ideating` mode and publication
+resource. Recovery preserves the policy captured by the original admission.
 After a silent ideator has an expired lease and **at least 180 minutes without
 heartbeat**, an existing W1/W2/W3 or HEALTH may submit `fence_empty_ideation`
 with `task_id`, `expected_revision`, and
@@ -157,4 +161,8 @@ inventory and negative/positive result summaries, then draft 2–4 options,
 and only then submit the final immutable slate. They should heartbeat at
 phase boundaries; partial files survive and must be evaluated if the lease
 expires. Neither a partial draft nor a fence constitutes a published proposal,
-and only an accepted `propose` can enter `awaiting_approval`.
+and only an accepted `propose` can enter `awaiting_selection` (parallel policy)
+or `awaiting_approval` (legacy policy). Parallel recovery can proceed alongside
+recorded background maintenance and nonexperimental method reviews; unfinished
+scientific work still requires assessment before recovery. It creates no second
+slate, releases no review obligation and cannot bypass a user pause.

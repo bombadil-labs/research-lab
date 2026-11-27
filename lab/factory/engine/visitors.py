@@ -20,6 +20,20 @@ def policy(control):
 def assignments(control):
     return policy(control).get('assignments', {})
 
+def standing_authorized(control):
+    return policy(control).get('standing_authorization', {}).get('enabled') is True
+
+def provisioner(control, grant):
+    """Keep legacy front-desk grants valid; new delegates are explicitly named."""
+    actor = grant.get('provisioned_by', 'FRONT_DESK')
+    if actor != 'FRONT_DESK':
+        authorization = policy(control).get('standing_authorization', {})
+        require(standing_authorized(control)
+                and actor in authorization.get('delegated_provisioners', [])
+                and actor in set(control['workers']) | {'HEALTH', 'CURATOR'},
+                'Visitor provisioner lacks standing user authority')
+    return actor
+
 def lane(worker):
     require(VISITOR.fullmatch(worker) is not None, 'Invalid visitor identity')
     return 'research/commands-visitor-' + worker[len('VISITOR-'):].lower()
@@ -39,10 +53,14 @@ def known(old, control, worker):
         VISITOR.fullmatch(worker) is not None and worker in assignments(control))
 
 def bound_target(t, record):
-    return (t.get('kind') == 'review' and bool(t.get('target_methods'))
-            and t.get('id') == record.get('task_id')
-            and t.get('target_commit') == record.get('target_commit')
-            and t.get('target_methods') == record.get('target_methods'))
+    if not (t.get('kind') == 'review' and t.get('id') == record.get('task_id')
+            and t.get('target_commit') == record.get('target_commit')):
+        return False
+    if t.get('target_methods'):
+        return t['target_methods'] == record.get('target_methods')
+    return (record.get('review_kind') == 'result' and bool(t.get('target_task'))
+            and t['target_task'] == record.get('target_task')
+            and not record.get('target_methods'))
 
 def runtime_keys(runtime):
     """Provider execution identities stay spent even after visitor retirement."""
@@ -111,10 +129,15 @@ def gate(old, command, principal, facts):
     t = next((x for x in old['tasks'] if x['id'] == tid), {})
     require(bound_target(t, grant), 'Visitor assignment/immutable review target mismatch')
     excluded = cfg.get('review_exclusions', {}).get(tid, {})
-    require(bound_target(t, excluded) and
+    blocker = cfg.get('review_blocks', {}).get(tid, excluded)
+    independence_deadlock = (bound_target(t, excluded) and
             set(facts.control['workers']) <= set(excluded.get('excluded_residents', []))
-            and bool(excluded.get('evidence_ref')),
-            'Resident independence deadlock has not been recorded')
+            and bool(excluded.get('evidence_ref')))
+    require(independence_deadlock or
+            (standing_authorized(facts.control) and bound_target(t, blocker)
+             and blocker.get('reason') in {'interrupted-review', 'reviewer-unavailable'}
+             and bool(blocker.get('evidence_ref'))),
+            'Resident independence deadlock or exact review blocker has not been recorded')
     runtime = runtime_record(facts.control, grant)
     for registered, record in old['workers'].items():
         if record.get('role') == 'visitor':
@@ -137,6 +160,19 @@ def gate(old, command, principal, facts):
         require(typ not in {'claim', 'speculate'}, 'Visitor has only one admission')
         return None
     require(typ in {'claim', 'speculate'}, 'Visitor must first receive admission')
+    provisioner(facts.control, grant)
+    require(bool(t.get('target_methods')) or standing_authorized(facts.control),
+            'Result-review visitors require standing user authorization')
+    if not independence_deadlock:
+        require(t.get('status') in {'ready', 'needs_recovery'}
+                and not any(a.get('state') == 'running' for a in t.get('attempts_v4', []))
+                and not (t.get('status') == 'running' and t.get('owner')),
+                'Visitor recovery cannot replace a live review')
+        if blocker.get('reason') == 'interrupted-review':
+            require(t.get('status') == 'needs_recovery'
+                    and any(a.get('state') in {'interrupted', 'fenced'}
+                            for a in t.get('attempts_v4', [])),
+                    'Interrupted-review visitor requires accepted recovery evidence')
     require(command.get('run_id') == grant['run_id'], 'Visitor run identity mismatch')
     require(old['_engine']['mode'] == 'running', 'Visitor cannot override hold')
     maximum = cfg.get('max_concurrent')

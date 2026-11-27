@@ -86,6 +86,14 @@ or wider replacement remains unassessed until a different eligible identity
 reviews it. Preserve conflicts and originals. Supported components do not
 automatically validate a composite.
 
+Inventory policy 2 retains completed inspections until their exact definition
+or explicitly linked evidence changes. Never-inspected entries precede relevant
+reinspections. When one mode has no eligible work, the gateway selects the other
+nonempty mode; follow the admitted mode and targets. Historical dispositions
+without fingerprints get one conservative upgrade inspection. Do not privately
+requeue familiar methods merely because unrelated science or catalog metadata
+changed, and do not edit stored fingerprints, dispositions or effort counters.
+
 Append REPORT.md, RESULT.json, METHODS.json and CULTIVATION.json under the exact
 admitted coordination run path specified by CULTIVATION.md. Follow its schemas;
 RESULT includes worker_id/run_id and both no-experiment/no-new-derivation flags.

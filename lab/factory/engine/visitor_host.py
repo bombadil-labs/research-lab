@@ -8,7 +8,7 @@ from copy import deepcopy
 from pathlib import PurePosixPath
 from machine import require, dt, SHA
 from repository_identity import is_lab_repository
-from visitors import assignments, runtime_record
+from visitors import assignments, runtime_record, provisioner
 
 
 def verify_spawn(api, control, worker, now):
@@ -26,10 +26,11 @@ def verify_spawn(api, control, worker, now):
     require(isinstance(reachable, dict) and reachable.get('status') in {'ahead', 'identical'},
             'Visitor spawn observation must be committed on trusted main')
     observed, _ = api.json(ref['commit'], ref['path'])
+    actor = provisioner(control, grant)
     require(isinstance(observed, dict)
             and observed.get('schema') == 'lab-visitor-spawn-observation-v1'
             and observed.get('provider') == 'openai'
-            and observed.get('recorded_by') == 'FRONT_DESK'
+            and observed.get('recorded_by') == actor
             and observed.get('tool') == 'collaboration.spawn_agent',
             'Missing trusted collaboration spawn observation')
     request = observed.get('request') or {}

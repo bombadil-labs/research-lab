@@ -69,6 +69,13 @@ was written by the same human or assistant.
 
 ## Establish the role before acting
 
+Read [standing operational recovery](lab/factory/engine/RECOVERY_POLICY.md)
+when work is stuck. Myk's November 27 standing authorization permits immediate
+bounded recovery followed by a report, including fresh visitors for blocked
+existing reviews. Named delegated provisioners have the narrow main-branch
+grant/observation exception described there; they retain their real identity.
+This does not activate new research or permit direct canonical-state edits.
+
 - **Explanation, review of the repository, or import preparation:** inspect the
   requested sources and state what is known. Do not assume a worker identity or
   turn an import proposal into an admitted finding.

@@ -1,22 +1,89 @@
 # Research contract and stopping rules
 
-**Main obligation.** Obtain a source-derived normalized, gauge-invariant, physical-separation covariance estimate for the selected SU(2) RG history, uniform in the required cutoffs, volumes, selected phase and scales, sufficient to control the complete physical terminal covariance and every fluctuation increment and then bridge to a positive spectral rate. No such estimate has been proved in this archive.
+The lab studies multiple questions. Each authorized program supplies its own
+scientific target, sources, controls and limits. The principles here apply
+across programs; they do not replace a frozen task packet or reopen a stopped
+route. The original [Yang–Mills program contract](lab/factory/questions/ym-research-contract.md)
+retains that investigation’s specific obligations and exclusions.
 
-**Generative orientation.** Before choosing a new research direction, read the originating frame and relevant entries in [Intuition Pumps](INTUITION_PUMPS.md). Turtle Beam, Wet Math, holonic coherence, and narrative gauges are part of this lab's question-generating method, not decorative background. Preserve Myk's formulations separately from assistant interpretations and candidate mathematical translations. Half-formed associative ideas may be recorded without an immediate theorem or experiment; do not force a premature formalization. When a pump informs a substantive test, record its ID, the original question, the proposed source correspondence, what the translation leaves out, and what the result changes. Retiring a failed mathematical translation need not erase its originating image; a new implementation must nevertheless be genuinely distinct. Do not retrofit successes into predictions or require every direct proof audit to use a metaphor. The atlas changes how we search for questions, not what qualifies as mathematical evidence.
+## Preserve the question
 
-**Source first.** Read `YM/RG/{Block,Patch,History,Activities,PathActions}.lean`, joint loop-orbit response, `Rep.eval`, `Signals.Insertions`, `EveryPhase.Decay`, and current PRs. Never infer missing proof producers from interface comments (prior PR #6 correction).
+Read the originating question and relevant [Intuition Pumps](INTUITION_PUMPS.md).
+Keep a contributor’s formulation separate from an assistant’s interpretation
+and any proposed mathematical translation. An association can motivate a
+hypothesis without establishing it. Record what a translation leaves out and
+whether the result answers the question that motivated the work.
 
-**Current bottlenecks.** The signed exact-cover forced gas needs *relative normalized* response control; forward dependence cones do not imply mixing of the reverse posterior; individual plaquette characters can miss joint-loop response; localized action coefficients are not connected physical correlations.
+Half-formed ideas may remain half-formed. They do not need a premature theorem,
+and they do not automatically authorize an experiment. Preserve failed
+translations without treating them as a refutation of every related idea.
 
-**Five explicit questions per research run:**
-1. Which exact physical YM estimate is missing, with complete quantifiers?
-2. Does the source actually state the needed assumptions? Where?
-3. What finite/symbolic control would falsify the claimed implication?
-4. Are constants truly independent of cutoff and volume at the stated stage, and does the rate survive physical scaling?
-5. What will we archive if the route fails?
+## Bound the investigation before doing it
 
-**Stop conditions.** Retire noise-only constant optimization, arbitrary ECA curiosity sweeps, universal one-link flag repair, per-label cavity estimates sensitive to artificial cancellations, and fresh abstract theorems duplicating existing Lean work. If stuck, reconsider representations and joint relational observables, then return to a falsifiable YM estimate. Fallow intuition entries are not active research assignments and do not authorize restarting retired routes.
+For each admitted study, state:
 
-**Claims discipline.** Prior algebraic identities, source-matched written deductions, existing Lean upstream statements, toy falsifiers and speculation are NOT interchangeable. All claims must declare evidence type, source pin, physical implications *and limitations*. Reproducibility scripts verify only their actual finite assertions, never the complete selected history.
+1. The exact question, domain, objects, observables and quantifiers.
+2. The primary sources and versions, including the declarations actually read.
+3. The assumptions and the prior-art check; distinguish supplied assumptions
+   from conclusions the study must establish.
+4. The algorithm or argument, controls, and evidence that would falsify or
+   narrow the proposed implication.
+5. The measurements or proof obligations, effort bound and stopping condition.
+6. What will be preserved if the route fails.
 
-**Remote workflow.** Never push, create PR, comment or mutate upstream without a specific request and verified target. Protect `main`; use topic branches and independent checks; review relevant existing PRs #10–#13 for overlap.
+A new ticket name is not a new scientific question. Do not repeat an exhausted
+route or an existing result under a different label. Within-scope continuations
+must carry their actual parent tasks, immutable evidence and reason for the next
+step through the gateway.
+
+## Match each claim to its evidence
+
+Known mathematics, a source-matched written deduction, an actually compiled
+formal proof, an exact finite test, numerical evidence, a literature assessment
+and a conjecture support different claims. Say which one was produced. A proof
+written in Lean syntax is not a compiled Lean proof. A finite or toy example
+establishes only the assertions it actually checks.
+
+Keep exact source and result versions, commands and outputs, original authors,
+extractors and transitive contributors. Preserve negative controls and failed
+cases. A separate review targets the exact result and assesses correctness,
+limitations and fidelity to the original question. Independent assistant review
+is not human peer review and does not automatically promote every claim.
+
+## Make a connection’s conditions visible
+
+A reusable method or graph edge states its direction, prerequisites, output,
+what is preserved, what is lost, and where it fails. Do not infer an inverse,
+proof equivalence or novelty from a resemblance or a shared algorithm name.
+Composed routes need compatible conditions and their own assessment.
+
+Report measured costs as measured, bounds as bounds and unknown costs as
+unknown. Graph connectivity is a search aid; it does not establish truth or an
+overall computational advantage. Follow [method memory](lab/factory/engine/METHOD_MEMORY.md)
+and [method cartography](lab/factory/engine/METHOD_CARTOGRAPHY.md) for the
+applicable task’s records and assessment rules.
+
+## Finish, narrow or stop
+
+A negative finding can successfully complete a bounded study. Synthesis keeps
+both positive and negative reviewed findings and records what changed. Preserve
+pending, distinct siblings unless the actual stop or no-leverage rule applies.
+Do not extend a program indefinitely to avoid an honest stopping decision.
+
+The task packet and live gateway rules govern effort, no-leverage and exhaustion
+checks. New unrelated directions require human approval; fallow ideas, discovery
+leads and attractive graph connections are not active assignments.
+
+## Keep execution and authority explicit
+
+Current operating authority is [PROTOCOL.md](lab/factory/engine/PROTOCOL.md),
+CONTROL, ADMISSION and canonical POOL, together with the user’s authorization.
+Registered workers act only after accepted gateway receipts. Recovery preserves
+existing evidence and contributors before repeating work. Graph curation reads
+existing evidence and requests experiments; it does not perform them.
+
+User-authorized engineering follows a topic branch, review and relevant checks.
+Repository access does not authorize unrelated upstream writes, publication,
+schedule/model/budget changes, scientific approval or a new worker identity.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) for role-specific
+entry points.

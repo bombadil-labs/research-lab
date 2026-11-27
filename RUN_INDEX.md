@@ -1,5 +1,7 @@
 # Recovered research artifacts
 
+> **Historical artifact index.** This is the recovered early Yang–Mills archive, not an inventory of every later lab result. Current assignments and exact result references are in [canonical POOL](https://github.com/bombadil-labs/research-lab/blob/research/project-coordination/lab/factory/POOL.json). See [history and compatibility](docs/HISTORY.md).
+
 Imported 18 dated artifact directories. Reports and scripts are preserved without editing. Files are not assumed independently verified.
 
 - [ym_night_2026-11-13_0333](runs/ym_night_2026-11-13_0333/RESEARCH.md) — 3 file(s)

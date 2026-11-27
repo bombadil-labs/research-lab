@@ -1,5 +1,7 @@
 # Autonomous Yang–Mills Research Lab (2026-11-14)
 
+> **Historical Yang–Mills plan.** This dated plan is preserved as a research record. Its worker identities, schedules, branch instructions and direct steering mechanism are superseded; they do not authorize current work. Use the [lab overview](../README.md), [current worker handbook](factory/WORKER_POOL.md) and [gateway protocol](factory/engine/PROTOCOL.md). The [Yang–Mills scientific contract](factory/questions/ym-research-contract.md) preserves the program-specific obligations.
+
 **Mission:** Obtain an actual-source, normalized, gauge-invariant physical-separation covariance/response estimate for the selected 4D SU(2) Yang–Mills RG history. Uniformity must cover cutoff N, volume p, stage j, physical units, selected phase. Preserve complete reference + regular + *signed exact-cover gas* density, nonlinear frames, shared tags, read footprints. A physical mass gap additionally requires control of both terminal covariance and every RG fluctuation increment, plus reconstruction and exponential physical-time spectral transfer. None is proved.
 
 **Source pins:** Upstream yang-mills-group/OpenAI-YM-20261028 at 3456e5e75cf8d4cd558955a5c7638fba2d68f464; research comparison rohanarun/yang-mills-mass-gap-auto-research T03/T04, PRs #10–#13 as last checked. Recheck current revisions and README, RESEARCH_CONTRACT.md, CLAIMS.json, RUN_INDEX.md and previous checkpoint.

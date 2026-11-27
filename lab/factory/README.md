@@ -1,49 +1,135 @@
-# Research Workshop — hourly worker pool v2
-**Current v3 admission override:** The authoritative code path is [engine/PROTOCOL.md](engine/PROTOCOL.md) and [ADMISSION.json](ADMISSION.json). Workers do **not** edit `POOL.json` directly: they submit immutable commands and wait for accepted GitHub Actions receipts. This document describes the underlying v2 pool policies and historical rollout; where admission and queue mutation instructions conflict, the v3 gateway protocol wins. The three hourly jobs are enabled after the cutover. Check admission status for remaining unverified end-to-end gates.
+# Research workshop — operations
 
-
-Myk's chat is the front desk, private Git is canonical, and the dashboard is an evidence projection. Yang–Mills is the first program, not the mandatory subject of every new question.
-
-**Current operating authority: [WORKER_POOL.md](WORKER_POOL.md) and [CONTROL.json](CONTROL.json).** These supersede the original six-hour fixed curator/investigator/reviewer design preserved in Git history. Do not follow its old four-units/day cap or single investigator pointer.
+Myk's chat is the front desk, private Git holds the canonical records, and the
+dashboard projects accepted evidence. The workshop supports separately scoped
+research questions. Yang–Mills was its first program; its proof target and
+retired routes do not define every subsequent project.
 
 ## Start here
 
-- [Authoritative task queue and active leases](https://github.com/bombadil-labs/research-lab/blob/research/project-coordination/lab/factory/POOL.json)
-- [Three hourly workers plus daily scan](POOL_TASKS.json)
-- [Question inbox](INBOX.json), preserving research/fallow/hold intent and original words
-- [Automatic research discovery](engine/DISCOVERY.md) and the [ranked proposal-only backlog](https://github.com/bombadil-labs/research-lab/blob/research/project-coordination/lab/factory/discovery/BACKLOG.json)
-- [Narrative intuition atlas](../../INTUITION_PUMPS.md)
-- [Pool transition helper](pool_rules.py) and [twelve local checks](test_pool_rules.py)
+| Need | Authoritative starting point |
+|---|---|
+| Worker scope, permissions and scientific limits | [WORKER_POOL.md](WORKER_POOL.md) and [CONTROL.json](CONTROL.json) |
+| Commands, admission and accepted receipts | [engine/PROTOCOL.md](engine/PROTOCOL.md) and [ADMISSION.json](ADMISSION.json) |
+| Current assignments, mode, attempts and approval gate | [Live coordination POOL](https://github.com/bombadil-labs/research-lab/blob/research/project-coordination/lab/factory/POOL.json) |
+| Pending receipts and continuation of an existing claim | [WORKER_HANDOFF.md](engine/WORKER_HANDOFF.md) |
+| Attempt recovery when the live pool selects v4 | [SPECULATIVE_V4.md](engine/SPECULATIVE_V4.md) and [V4_WORKER_WAKE.md](engine/V4_WORKER_WAKE.md) |
+| Archived tasks, receipts and journal history | [SEGMENTED_STORAGE.md](engine/SEGMENTED_STORAGE.md) |
+| Exhaustion, proposals and human approval | [IDEATION_GATE.md](IDEATION_GATE.md) |
 
-Every worker wakes hourly, reads the repo, chooses one ready task, **claims it in Git before working**, then leaves immutable evidence and a fenced completion. Roles are task kinds rather than permanent bottlenecks: any worker can research, review someone else's result, synthesize, or perform a bounded repair. The three existing jobs were updated, not duplicated.
+Read current main configuration and the current coordination branch before
+acting. Live mode and assignments come from POOL; enabled schedules and runtime
+liveness require their own readbacks. A static README, rollout note or dashboard
+is not a live-state report. If POOL uses segmented storage, its recent journal
+and receipt tail are not the whole history: resolve archives at the same pinned
+coordination commit.
 
-Capacity: three running tasks, at most two investigations and one shared publication/planning operation, up to four active questions. The four-investigations/day cap is removed. Each question has a six-unit checkpoint round, renewable through independent review and an explicit within-scope decision; two no-leverage units still pause a route. Empty queue means idle, not invented work.
+Other useful entry points:
 
-## Coordination that survives failure
+- [Registered schedules](POOL_TASKS.json) and the [question inbox](INBOX.json),
+  preserving research/fallow/hold intent and original words.
+- [Standing questions](engine/STANDING_QUESTIONS.md) for durable curiosities that
+  guide proposal generation without authorizing experiments.
+- [Automatic research discovery](engine/DISCOVERY.md) and its
+  [proposal-only backlog](https://github.com/bombadil-labs/research-lab/blob/research/project-coordination/lab/factory/discovery/BACKLOG.json).
+- [Graph cultivation](engine/CULTIVATION.md), [method memory](engine/METHOD_MEMORY.md)
+  and [method cartography](engine/METHOD_CARTOGRAPHY.md).
+- [Bounded visitor reviews](engine/VISITORS.md) and
+  [repository rename compatibility](engine/REPOSITORY_RENAME.md).
+- [Narrative intuition atlas](../../INTUITION_PUMPS.md).
 
-POOL.json is the sole shared assignment/ownership record. Use its current Git blob SHA for optimistic updates, increment revision and claim generation, verify the returned token, and never overwrite another worker's state. A 90-minute lease plus heartbeat makes progress observable; expiry is not proof of worker death. The daily reconciler checks actual automation run records and committed artifacts before repairing/requeueing. It preserves failed attempts and cannot turn scientific failure into an automatic retry.
+## How work proceeds
 
-A worker cannot review its own artifact. Review binds to the exact commit and records both scientific correctness and narrative fidelity. New result versions require new review. Append-only artifacts survive even if a status update fails. At most two operational retries; persistent contradictions/access failures become blocked and visible.
+Workers first resolve pending commands and any existing claim. They select one
+ready, authorized task, submit an immutable command on their registered lane,
+and wait for an **accepted gateway receipt before substantive work**. Follow the
+paced receipt checks and resumption rules in WORKER_HANDOFF. Workers never edit
+POOL, its archives or its event journal directly.
 
-Existing STATE.json and old singular CLAIM/HANDOFF files remain historical or compatibility records. They must not drive v2 assignments. Only a claimed publication/synthesis/reconcile task updates shared project/review/dashboard pointers. The existing narrow GitHub workflow may project data to main; workers never edit main.
+Work preserves the frozen question, intuition, falsifier and scope. Evidence is
+append-only at a unique task/run path and pinned to an immutable commit. The
+gateway admits completion, schedules exact-commit independent review, and
+records follow-up and projection intents. Completion is an execution outcome;
+it is not scientific approval. The reviewer must be outside the result's full
+contributor set, including adopted checkpoint authors.
 
-## Maintenance and human control
+Reviewed findings may support materially different continuations within the
+user's existing scope. Workers propose a new agenda for Myk's approval; an
+explicit user research request authorizes its stated scope.
+An empty queue does not authorize invented work: resolve reviews, recoverable
+handoffs, conditional follow-ons and installed cultivation before entering the
+singleton ideation gate.
 
-Daily around 8 a.m. Eastern: failed/stale jobs, dependencies, orphan artifacts, duplicate assignments, stale reviews, queue/display drift, dashboard pipeline and enabled schedules. Compact health/research digest, with weekly portfolio review folded into that pass. Hourly workers surface urgent blockers sooner. Unknown liveness is reported, not resolved by guessing.
+## Capacity and identities
 
-Myk can pause the lab or a question in chat. User/front desk owns CONTROL/INBOX and schedule changes. No automatic external publication, PRs/merges, purchases, paid API calls, expensive CI, deployments, secret access or growing agent swarm. Existing task model/effort selections are preserved; no promise of fresh isolated chat contexts or simultaneous execution.
+The configured ordinary pool has three admissions, at most two scientific, with
+one task per worker identity and one shared publication/planning resource.
+W1–W3 are hourly worker slots; HEALTH performs daily reconciliation. CURATOR has
+a separate single maintenance admission. Up to three separately admitted
+visitors may perform only the exact method reviews in their front-desk grants.
+SCOUT is a separate proposal-only literature feed and consumes no research or
+maintenance admission. CONTROL and the specific role protocols govern these
+boundaries; a held admission does not establish that a process is currently live.
 
-## Current scientific handoff
+Human access to the repository or a shared ChatGPT project does not register a
+worker identity. Visitors need an actual distinct execution, an immutable exact
+task grant, their dedicated lane and gateway acceptance. No general external
+model import or autonomous expansion of the worker registry is implied.
 
-F001-U1 (replica local-swap feasibility) completed and was independently assistant-reviewed scientific **narrow**, narrative **faithful**. The raw free swap failed; a general weighted change-of-variables possibility is not thereby excluded. Migration consumed that result and queued synthesis F001-S1, not a duplicate investigation. Current state is always in POOL, not this static summary.
+Up to four questions may be active. Each question has six research units per
+checkpoint round, renewable through independent review and an explicit
+within-scope decision. Two consecutive no-leverage units pause a route. The
+original four-investigations-per-day cap and six-hour fixed roles are historical.
 
-Prior P1 worst-case single-link contraction remains paused; P2 generic fixed-tag symmetry is an upstream duplicate and remains retired. No physical selected-law exponential correlation bound or mass gap has been established. The intuition atlas generates questions; source evidence settles mathematical claims.
+## Recovery and human control
 
-## Run the local protocol checks
+Ordinary claims use a 90-minute lease. Accepted checkpoints record substantive
+progress; a heartbeat alone does not. Expiry is not proof of worker death.
+Use the applicable gateway recovery path for completed orphans, stalled v4
+attempts, planner handoffs and empty ideators. Preserve failed attempts and
+partial evidence. Operational recovery never turns a scientific failure into
+permission to repeat a stopped experiment.
+
+Daily HEALTH checks actual run records, delayed receipts, failures, artifacts,
+review coverage, projection drift and intended schedules. It reports unknown
+liveness rather than guessing. The weekly portfolio review is part of that
+daily pass. Routine claims and idle wakes remain in Git/dashboard; meaningful
+reviewed findings and urgent blockers are surfaced.
+
+Myk can pause the lab or a question in chat. User/front desk owns CONTROL, INBOX
+and general schedule changes. Worker permissions exclude external publication,
+PRs/merges, purchases, paid APIs, expensive CI, deployments, secret access and
+new agents or schedules. The narrowly authorized approval-gate suspension and
+cultivation scheduling paths are documented in their protocols. Existing model
+and effort choices remain unchanged; no guaranteed isolated context or
+simultaneous execution is claimed.
+
+## Research history
+
+The early F001-U1 replica local-swap investigation was independently reviewed as
+scientific **narrow**, narrative **faithful**. The raw free swap failed; that did
+not exclude a general weighted change-of-variables possibility. Its migration
+receipt and immutable result/review pins remain in [WORKER_POOL.md](WORKER_POOL.md).
+That handoff is history, not a statement of today's queue.
+
+The P1 worst-case single-link contraction route remains paused, and P2 generic
+fixed-tag symmetry remains a retired upstream duplicate. No physical
+selected-law exponential correlation bound or mass-gap proof has been
+established. The intuition atlas generates questions; source evidence settles
+mathematical claims.
+
+The [earlier operating notes](https://github.com/bombadil-labs/research-lab/blob/dbb558384390929bd128b6df738674e7b450dfe1/lab/factory/README.md)
+preserve the v2 rollout and its later overrides. They are historical context,
+not a fallback admission procedure.
+
+## Local protocol development
 
 ```sh
-cd lab/factory
-python3 -m unittest -v test_pool_rules.py
+python3 -m unittest discover -s lab/factory/tests -v
 ```
 
-These are local state-transition checks, not a live concurrency stress test or an exactly-once execution guarantee. The actual Git expected-SHA operation, ownership readback, cooperative protocol, and human control remain essential.
+Run this from the repository root when changing the engine. These checks cover
+local state transitions and host behavior; they do not establish live scheduler
+concurrency, notification delivery or exactly-once physical execution.
+[pool_rules.py](pool_rules.py) and its older local tests remain historical helpers,
+not the live queue mutation path.

@@ -1,9 +1,17 @@
 # Admission v4 — recoverable attempt-level research execution
 
-**State: implemented on draft PR, opt-in migration NOT activated.** The live
-coordination POOL stays on v3 until a separately authorized front-desk
-`migrate_v4` record is admitted on main. Do not edit the canonical POOL,
+**Select behavior from the current canonical mode.** This documents the
+implemented v4 attempt protocol. Use it when the live coordination POOL has
+`_engine.attempt_mode == "v4"`; otherwise follow the v3 path in
+[PROTOCOL.md](PROTOCOL.md). A historical rollout note cannot determine today's
+mode. Only an authenticated front-desk `migrate_v4` transition can authorize
+migration; a worker lane cannot opt itself in. Never edit canonical POOL,
 worker-automation schedules, CONTROL or active scientific tasks by hand.
+
+Read [WORKER_HANDOFF.md](WORKER_HANDOFF.md) for receipt pacing and valid own-claim
+resumption, [V4_WORKER_WAKE.md](V4_WORKER_WAKE.md) for wake order, and
+[SEGMENTED_STORAGE.md](SEGMENTED_STORAGE.md) when POOL references archived
+history. Pin the coordination commit before resolving those archives.
 
 ## Four objects, four distinct truths
 
@@ -40,7 +48,9 @@ additional scientific investigation units.
   live processes. Speculation cannot exceed the two-research-attempt or three
   ordinary-attempt caps. When the explicit November 25 maintenance-pool setting
   is present in CONTROL, CURATOR has a separate one-admission cap; otherwise the
-  legacy three-total cap remains for historical replay. See WORKER_HANDOFF.md.
+  legacy three-total cap remains for historical replay. Exact front-desk-granted
+  visitor method reviews use their separately configured pool and the narrower
+  [VISITORS.md](VISITORS.md) rules. See WORKER_HANDOFF for capacity accounting.
 - The current three hourly schedules are sufficient. Nothing automatically
   launches additional ChatGPT conversations. The next scheduled wake submits
   the command, subject to actual available worker capacity.
@@ -55,6 +65,10 @@ Commands remain immutable `lab-command-v1` files on the worker's existing
 lane. Every request supplies an actual current `expected_revision`; commands
 are not accepted merely because the file was committed. The worker MUST read
 the accepted receipt under `receipts/<worker>/<id>.json`.
+
+Use WORKER_HANDOFF's checks at 30/120/300 seconds after push. If the outcome is
+still unknown, retain the exact pending command for the next wake; do not create
+a replacement claim. An accepted admission continues the same substantive unit.
 
 Claim and speculate response now include `attempt_id` and
 `owner.{worker_id,run_id,token,generation}`. The attempt ID, lease token and
@@ -135,9 +149,12 @@ was established, what remains unresolved and the exact provenance.
    Health/front desk must assess whether the task needs decomposition,
    whether infrastructure is failing, or whether the scientific stop applies.
 
-The command and accepted event journal share the same POOL expected-SHA
-transaction; an absent standalone receipt after a queue commit is repaired
-by replay of the identical command, never a second claim.
+The command and accepted event journal share one atomic logical POOL
+transaction. Under segmented storage, the host publishes the manifest and
+required immutable archives together in one guarded Git commit. An absent
+standalone receipt after a queue commit is repaired from the accepted embedded
+receipt by replay of the identical command, never a second claim. Resolve older
+embedded receipts through the pinned storage index, not just the recent tail.
 
 ## Review independence and scientific integrity
 
@@ -150,27 +167,29 @@ Losing findings remain labeled, including negative results and conflicting
 interpretations. The outbox's `ReviewLateEvidence` requires separate
 follow-up and is not promoted into the knowledge graph automatically.
 
-## Activation and rollback safety
+## Mode authority and migration history
 
-The runner and front desk understand the migration, but **nothing enables
-v4 until a separate authenticated main-branch front-desk authorization**
-with command type `migrate_v4`, expected_revision, explicit user words and
-user_decision_ref is processed. The migration imports running v3
+The authenticated front-desk `migrate_v4` transition requires current revision,
+explicit user words and `user_decision_ref`. It imports running v3
 research/discovery/review owners as v4 attempts with their original run IDs,
-lease tokens and generations. No claim is stolen.
+lease tokens and generations. Workers cannot authorize migration or reconstruct
+that transition by hand.
 
-Before activation:
-1. Review and merge this PR only after passing tests.
-2. Install **dual-mode** worker prompts: use the new recovery sequence only
-   if `POOL._engine.attempt_mode == "v4"`, otherwise follow v3 exactly.
-   No new schedules, frequency changes, or model selectors.
-3. Record explicit front-desk migration authorization on main using the
-   existing trusted front-desk path, and verify its accepted receipt.
-4. Observe a canary interrupted/complete task through claim → checkpoint →
-   speculate/recover → exactly one review, including journal replay and
-   outbox projection. Watch for unexpected admission conflicts.
-5. Do not auto-resume a human pause or awaiting_approval. Do not touch the
-   unrelated prediction watch, any external repository or public deployment.
+Read the current POOL before selecting either execution path. A pool already
+in v4 does not need another migration because an old rollout document describes
+it as pending. Dual-mode compatibility remains necessary for historical replay
+and any pool still in v3. Historical accepted commands and original owner
+contracts remain binding; do not remove attempts or switch interpretation to
+bypass a hold, fence or recovery gate.
+
+The [original rollout notes](https://github.com/bombadil-labs/research-lab/blob/dbb558384390929bd128b6df738674e7b450dfe1/lab/factory/engine/SPECULATIVE_V4.md)
+preserve the staged activation checklist. They are history, not a statement of
+current activation or a fresh instruction to merge, migrate or change schedules.
+Production observations must cite actual accepted command and artifact receipts.
+
+No v4 transition authorizes resuming a human pause or `awaiting_approval`,
+changing schedules, frequency or models, touching the unrelated prediction
+watch, mutating an external repository or making a public deployment.
 
 The host can serialize **canonical completion**, not guarantee at-most-once
 physical execution. Cooperative worker identities still share one GitHub
@@ -178,11 +197,12 @@ credential, so this is not strong hostile-tenant isolation.
 
 ## Verification
 
-PR-only read-only workflow: `.github/workflows/lab-v4-pr.yml`.
+The read-only engine check workflow is `.github/workflows/lab-v4-pr.yml`.
 Run `python3 -m compileall -q lab/factory/engine lab/factory/tests` and
 `python3 -m unittest discover -s lab/factory/tests -v`.
 
 The v3 path is regression-tested alongside new v4 liveness, CAS and replay,
 two silent attempts, retry/decomposition, checkpoint trust, imported live
-owners, review separation and orphan/late evidence. A production canary
-remains required after the explicit migration.
+owners, review separation and orphan/late evidence. Local checks do not establish
+live scheduler liveness, exactly-once physical execution or a production recovery
+outcome; those claims require their own observed receipts and artifacts.

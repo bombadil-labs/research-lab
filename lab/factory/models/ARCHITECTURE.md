@@ -1,5 +1,7 @@
 # State machines for work; a provenance graph for knowledge
 
+> **Historical design record.** This document describes the pre-gateway reference architecture and the rollout observations at that time. Its future-tense adapter discussion and test counts are not live status. Current execution follows [PROTOCOL.md](../engine/PROTOCOL.md), the current admission/control configuration and canonical POOL. The design text below is preserved for context.
+
 **Decision direction:** composed state machines, an append-only accepted-event history, and rebuildable graph views of attributed claims/evidence. Git remains the operational store. Loam/rhizomatic is a candidate for the knowledge substrate, not a new dependency.
 
 **Implementation status:** architecture plus an executable CONTROL reference and local tests. NOT a live migration. This does not change POOL, worker schedules, scientific review, approval authority or external access. Existing WORKER_POOL and IDEATION_GATE govern until an explicitly tested adapter replaces cooperative admission.

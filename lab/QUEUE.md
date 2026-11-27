@@ -1,5 +1,7 @@
 # First autonomous research queue (2026-11-14)
 
+> **Historical queue.** These were the initial Yang–Mills assignments, not the live backlog. Their direct automation-steering instructions are superseded. Read [canonical POOL](https://github.com/bombadil-labs/research-lab/blob/research/project-coordination/lab/factory/POOL.json) and the [gateway protocol](factory/engine/PROTOCOL.md) for current authorized work.
+
 All outcomes are unproved; source pins and prior ledgers are in RESEARCH_LAB.md.
 
 ### A — Joint-loop prediction-response

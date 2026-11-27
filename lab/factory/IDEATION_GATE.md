@@ -2,16 +2,24 @@
 
 **User instruction, November 14, 2026:** when no obvious work remains, ideate and propose novel directions, bring them to Myk's attention, and pause until approved. New tasks arising from existing work do **not** need fresh human approval.
 
-This supplements WORKER_POOL.md. Where their idle/scheduling rules conflict, this document governs. It introduces a **conditional task kind**, `ideate`, not another recurring agent. Any of the three existing workers can claim it. It does not alter model settings, task timing, scientific standards or external-action permissions.
+This defines the exhaustion and approval gate alongside
+[WORKER_POOL.md](WORKER_POOL.md). All admissions and state changes follow
+[engine/PROTOCOL.md](engine/PROTOCOL.md); live mode and holds come from the current
+coordination POOL. `ideate` is a **conditional task kind** for the three registered
+ordinary workers, not another recurring agent or a visitor permission. It does
+not alter model settings, task timing, scientific standards or general
+external-action permissions. The narrow suspension authority below applies
+only after the accepted approval gate is verified.
 
 **Standing questions (Myk, November 25, 2026):** follow
 [STANDING_QUESTIONS.md](engine/STANDING_QUESTIONS.md) and the front-desk-owned
 `main:lab/factory/STANDING_QUESTIONS.json`. At genuine exhaustion, synthesize
 positive and negative findings and propose bounded projects that illuminate
-these durable curiosities. The first seed is human-grokkable understanding of
-the RH proof. A standing question is proposal authority, not an active task or
-permission to revive a stopped route. New ideation receipts pin the register;
-new proposal artifacts must bind that pin and cite admitted prior work.
+these durable curiosities. Read the current register for its open questions;
+the initial seed concerned human-grokkable understanding of the RH proof.
+A standing question is proposal authority, not an active task or permission to
+revive a stopped route. New ideation receipts pin the register; new proposal
+artifacts must bind that pin and cite admitted prior work.
 
 ## 1. Continuation is automatic; a new agenda is a proposal
 
@@ -29,10 +37,21 @@ Before ideating, reconcile the entire pool, not merely tasks eligible for this w
 - No unresolved liveness, permission, failed handoff or dependency uncertainty that should be handled as an operational blocker. Waiting for another worker or a temporary outage is not intellectual exhaustion.
 - The last meaningful synthesis has recorded why no worthwhile continuation currently follows from the accumulated work.
 - Installed graph cultivation is `idle-exhausted`, with no unresolved scheduler effect or reconciliation. Maintenance and ordinary research both participate in the exhaustion check.
+- No armed, genuine user-approved conditional follow-on remains pending under
+  PROTOCOL. Its original completion/review/synthesis conditions govern activation.
+- No bounded visitor review or visitor recovery blocker remains unresolved.
+
+The separately authorized SCOUT literature feed is proposal-only. Its backlog
+and scans do not create experimental authority or review debt and do not block
+exhaustion; follow [DISCOVERY.md](engine/DISCOVERY.md) for its distinct pause rules.
 
 If a single bounded planning pass can frame an existing-work continuation, do that first without approval. Do not repeat identical planning passes. If the remaining questions have genuinely reached stop conditions and there is no executable authorized path, the pool may enter ideation even though those archived blocked/stopped questions still exist.
 
 Submit ONE immutable `ideate` command with current `expected_revision` and a fresh `run_id` through your existing command lane. The trusted gateway creates the singleton task and approval gate, reserves `[publication, ideation]`, and returns the owner and pinned standing-question context. Wait for its accepted receipt before ideating. Never write POOL or the gate yourself. Other workers do not start new scientific tasks while this gate is active. They can check health without stealing the claim. A stale ideation lease requires evidence-based recovery; it does not authorize another slate.
+
+Use [WORKER_HANDOFF.md](engine/WORKER_HANDOFF.md) for paced receipt checks and
+pending-command resolution. A missing receipt is an unknown outcome, not
+permission to create a second ideator or run a new exhaustion epoch.
 
 ## 3. The ideation pass
 
@@ -72,7 +91,15 @@ Produce a concise user-visible proposal summary with the choice requested. Also 
 
 After durable `awaiting_approval` is verified, the ideation owner has ONE narrow scheduling permission: call `Automations.update(is_enabled=false)` for the three pool worker IDs in CONTROL, recording the previous enabled states and actual successes. Pause other slots first and itself last. Do not change prompts, cadence, model, budgets, other jobs, or the daily health scan. Recheck the gate/authorization before each pause; never suspend a worker running newly authorized work. If controls fail, the repo gate still prohibits research; health can complete the suspension. A failed notification does not authorize research to continue.
 
-While awaiting approval: no research, autonomous follow-ups, repeated ideation, or new agendas. Wakes that escaped suspension exit without filler. Only gate notification delivery/recovery and nonresearch health reconciliation may continue. The daily health job stays enabled and treats this as an **intentional pause**, not a broken queue. It may make at most one additional notification attempt after a missing/failed attempt; no daily proposal nag or re-enabled workers without a user decision.
+While awaiting approval: no research, autonomous follow-ups, repeated ideation,
+or new agendas. Wakes that escaped suspension exit without filler. Gate
+notification delivery/recovery and nonresearch health reconciliation may
+continue. The separately authorized SCOUT may continue proposal-only scanning
+under DISCOVERY's rules; global/manual pauses and disabled CONTROL/ADMISSION
+still stop it. The daily health job stays enabled and treats the gate as an
+**intentional pause**, not a broken queue. It may make at most one additional
+notification attempt after a missing/failed attempt; no daily proposal nag or
+re-enabled workers without a user decision.
 
 ## 5. Resume only a human-authorized direction
 
@@ -96,11 +123,13 @@ The worker must not enter ideation merely because it cannot review its own work,
 
 A claimed ideation task remains the exclusive gate even if its lease expires.
 Do not create another epoch or discard the first worker's findings.
-Follow `engine/PLANNER_HANDOFFS.md` for `fence_empty_ideation` and
+Follow [PLANNER_HANDOFFS.md](engine/PLANNER_HANDOFFS.md) for `fence_empty_ideation` and
 `resume_ideation`: the host searches the original proposal run namespace at
 a pinned coordination commit; **any saved partial or complete file blocks
 automatic empty fencing and requires evidence-based assessment**. After
-accepted empty fencing, re-claim the same task with a fresh token and a
-180-minute lease, keeping the earlier attempt in immutable history. A second
-failure consumes the existing retry budget; decompose the next slate rather
-than silently extending it. No approval hold or schedule change is implied.
+accepted empty fencing, submit `resume_ideation` for the same task. Its accepted
+receipt supplies a fresh token and a 180-minute lease, keeping the earlier
+attempt in immutable history. Preserve
+the existing two-execution-retry cap; repeated failure requires assessment of
+a smaller ideation pass rather than silent extension. No approval hold or
+schedule change is implied.

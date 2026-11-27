@@ -10400,6 +10400,159 @@
       "assessments": []
     },
     {
+      "id": "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703",
+      "kind": "MethodRevision",
+      "revision_id": "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "cb22bb686365039fbbd4878a6e0ac2bd51d71a04",
+        "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f5118aa9-a110-832b-9aca-fddec8b94c75/f5118aa9-a110-832b-9aca-fddec8b94c75/METHODS.json",
+        "method_id": "observable-law-quotient",
+        "method_sha256": "1a8545bc91d1b891ff052f567cc4e3f06c92ba331c73b342ec00a031eed51c6f"
+      },
+      "method": {
+        "id": "observable-law-quotient",
+        "title": "Exact labelled incident-trace law quotient at the canonical bare SU(2) Wilson endpoint",
+        "kind": "proof-technique",
+        "purpose": "Identify a sufficient and, within a fixed family, complete representation of a particular joint response law.",
+        "scope": "Fundamental SU(2), four-dimensional periodic lattice of side n>=3, one positive-axis link, canonical positive continuous bare Wilson one-link conditional at a fixed finite beta>=0 (including beta=0), for the labelled vector of six incident normalized plaquette traces with realizable exterior staple data.",
+        "procedure": "Use the stored source-written normalized joint transform Z(sqrt((beta*1+t)^T C (beta*1+t)))/Z(beta sqrt(1^T C 1)), where C is the labelled Gram matrix of the six unit-quaternion return staples. Compare entire joint transforms, not separate marginals. At fixed beta use the source's evaluation at t=-beta*1, injectivity of Z on nonnegative radii and bounded-support transform uniqueness; beta=0 has denominator one. Retain the existing equal-marginal/opposite-covariance and improper-reflection controls. After actual blocking do not reuse this bare equivalence; the separately recorded response formula uses C plus the projected leave-one-output-link-unobserved posterior of relational prediction-staple coordinates and makes only sufficiency, not minimality, claims. No fresh calculation is asserted by this qualification.",
+        "inputs": "Fixed finite beta>=0, labelled exterior staple quaternions on the specified four-dimensional periodic lattice, or the complete joint normalized incident-trace law under its canonical continuous bare Wilson conditional.",
+        "outputs": "The existing source-written equivalence of Gram data and the specified labelled joint conditional law; scope-specific forbidden transfers to full gauge orbits, other observables, exterior frequencies and generated laws.",
+        "concepts": [
+          "response-quotient",
+          "gram-matrix",
+          "joint-law",
+          "adequacy",
+          "information-loss"
+        ],
+        "preconditions": [
+          {
+            "key": "bare_wilson_endpoint",
+            "equals": true,
+            "meaning": "The law is the stated bare endpoint, not an interacting generated coarse law."
+          },
+          {
+            "key": "coupling_fixed",
+            "equals": true,
+            "meaning": "The compared conditional laws use the same fixed beta."
+          },
+          {
+            "key": "fundamental_su2_periodic_4d_n_ge_3",
+            "equals": true,
+            "meaning": "Fundamental SU(2), four-dimensional periodic torus of side at least three; six labelled three-link staples use distinct exterior links."
+          },
+          {
+            "key": "canonical_positive_continuous_conditional",
+            "equals": true,
+            "meaning": "Canonical positive continuous bare Wilson conditional against probability Haar, not an arbitrary version of an almost-everywhere conditional."
+          },
+          {
+            "key": "labelled_joint_normalized_incident_traces",
+            "equals": true,
+            "meaning": "Complete joint law of the six labelled normalized real traces, not unlabelled or individual marginal data."
+          },
+          {
+            "key": "finite_nonnegative_beta",
+            "equals": true,
+            "meaning": "Same finite beta>=0 for both compared conditional laws, including the Haar beta=0 case."
+          }
+        ],
+        "assumptions": [
+          "The labelled joint transform is known, with bounded-support uniqueness.",
+          "The six exterior staples are realizable and the complete transform is taken under the same canonical normalized conditional; the source uses injectivity of the one-link Haar integral on nonnegative radii."
+        ],
+        "limitations": [
+          "Written source-aligned classification was not freshly Lean-compiled.",
+          "The quotient is weaker than full boundary gauge equivalence.",
+          "Special exterior conditionals do not establish typical annealed behavior.",
+          "The written classification is not a compiled Lean theorem; finite stored controls do not replace the analytic transform argument or establish novelty.",
+          "After an actual selected blocking step the source gives sufficiency of Gram plus the projected leave-one-output-link-unobserved posterior, not a complete/minimal quotient or a Gram-only transport.",
+          "No annealed error rate, exterior typicality, spatial mixing, selected-history existence or mass gap follows."
+        ],
+        "failure_modes": [
+          "All marginal laws agree but a product/cumulant differs.",
+          "Using Gram alone after blocking, where a posterior distribution is needed.",
+          "Improper orthogonal reflection preserves Gram but may change a four-staple exterior word; it is not full endpoint gauge equivalence.",
+          "Extending the 18-distinct-exterior-link realizability argument to unspecified geometry or arbitrary conditional versions."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "runs/ym_phase3_response_equivalence_2026-11-14/RESEARCH_CHECKPOINT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "moment-generating-uniqueness",
+            "name": "Uniqueness of moment-generating functions",
+            "relationship": "uses",
+            "note": "Bounded support permits the complete joint transform to identify the chosen probability law.",
+            "aliases": []
+          },
+          {
+            "id": "sufficient-statistic",
+            "name": "Sufficient statistic",
+            "relationship": "related",
+            "note": "The method supplies an observable-specific predictive quotient, not a universal statistic of the full boundary.",
+            "aliases": []
+          }
+        ],
+        "mappings": [
+          {
+            "from": "gram-matrix",
+            "to": "joint-law",
+            "relation": "exact-representation",
+            "meaning": "Within the fixed-beta bare endpoint family, Gram data and the chosen labelled joint incident-trace law determine each other. This is restricted to the exact source scope and all guards in this qualified definition; not an executable or independently validated new route.",
+            "preserves": [
+              "The full specified joint conditional response law"
+            ],
+            "loses": [
+              "Full boundary gauge orbit, other boundary words and generated-law posterior data"
+            ]
+          },
+          {
+            "from": "joint-law",
+            "to": "gram-matrix",
+            "relation": "exact-representation",
+            "meaning": "The complete joint transform at fixed beta recovers the Gram quadratic form within the specified bare family. This is restricted to the exact source scope and all guards in this qualified definition; not an executable or independently validated new route.",
+            "preserves": [
+              "The Gram matrix of that labelled response family"
+            ],
+            "loses": [
+              "Any conclusion about exterior frequency or a different family of observables"
+            ]
+          }
+        ],
+        "evidence_level": "written-argument",
+        "aliases": [],
+        "revision_of": {
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "method_id": "observable-law-quotient",
+          "method_sha256": "c6c7e945d033ceecd79dc28e8fddead9a291bb5f73186bb69f81349e452dfe32",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "repository": "bombadil-labs/ym-frontier-lab"
+        },
+        "revision_relation": "qualifies"
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "cb22bb686365039fbbd4878a6e0ac2bd51d71a04",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f5118aa9-a110-832b-9aca-fddec8b94c75/f5118aa9-a110-832b-9aca-fddec8b94c75/METHODS.json"
+        },
+        "task_id": "maint:CURATOR-open-f5118aa9-a110-832b-9aca-fddec8b94c75",
+        "contributors": [
+          "CURATOR",
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "id": "method:a142824cece36180c4601338e79d16ac6bbb7090ba3ebd9bef14276f12ec5911",
       "kind": "MethodRevision",
       "revision_id": "method:a142824cece36180c4601338e79d16ac6bbb7090ba3ebd9bef14276f12ec5911",
@@ -13489,6 +13642,43 @@
       ]
     },
     {
+      "id": "assertion:06dbcff871b738658836a8c04fb1305a743df40fab0394dfc8be0a8513ce968a",
+      "predicate": "representation_mapping",
+      "roles": {
+        "method": [
+          "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703"
+        ],
+        "from": [
+          "concept:joint-law"
+        ],
+        "to": [
+          "concept:gram-matrix"
+        ]
+      },
+      "scope": "Fundamental SU(2), four-dimensional periodic lattice of side n>=3, one positive-axis link, canonical positive continuous bare Wilson one-link conditional at a fixed finite beta>=0 (including beta=0), for the labelled vector of six incident normalized plaquette traces with realizable exterior staple data.",
+      "mapping": {
+        "from": "joint-law",
+        "to": "gram-matrix",
+        "relation": "exact-representation",
+        "meaning": "The complete joint transform at fixed beta recovers the Gram quadratic form within the specified bare family. This is restricted to the exact source scope and all guards in this qualified definition; not an executable or independently validated new route.",
+        "preserves": [
+          "The Gram matrix of that labelled response family"
+        ],
+        "loses": [
+          "Any conclusion about exterior frequency or a different family of observables"
+        ]
+      },
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "cb22bb686365039fbbd4878a6e0ac2bd51d71a04",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f5118aa9-a110-832b-9aca-fddec8b94c75/f5118aa9-a110-832b-9aca-fddec8b94c75/METHODS.json",
+          "method_id": "observable-law-quotient",
+          "method_sha256": "1a8545bc91d1b891ff052f567cc4e3f06c92ba331c73b342ec00a031eed51c6f"
+        }
+      ]
+    },
+    {
       "id": "assertion:086f8e8a2271339306a21a845e277616eeae762a97a2af119454081722a86712",
       "predicate": "broader_concept",
       "roles": {
@@ -13500,6 +13690,28 @@
         ]
       },
       "scope": "Retrieval vocabulary hierarchy"
+    },
+    {
+      "id": "assertion:087846499ba2e6f2ea6dc6f340f4a17b9ceca33a0c6ba82654d3ec03737092ef",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703"
+        ],
+        "concept": [
+          "concept:joint-law"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "cb22bb686365039fbbd4878a6e0ac2bd51d71a04",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f5118aa9-a110-832b-9aca-fddec8b94c75/f5118aa9-a110-832b-9aca-fddec8b94c75/METHODS.json",
+          "method_id": "observable-law-quotient",
+          "method_sha256": "1a8545bc91d1b891ff052f567cc4e3f06c92ba331c73b342ec00a031eed51c6f"
+        }
+      ]
     },
     {
       "id": "assertion:08beef4e5d640db423f1be02c2767198007a704d7ea46528dfcbb976524f8674",
@@ -13559,6 +13771,52 @@
           "path": "lab/factory/knowledge/methods/seeds/20261125.json",
           "method_id": "fixed-lattice-prime-filtration",
           "method_sha256": "ccd9de18b7059719c336997e500591b0ece9ffff197f1a86a80d18e2e88dffb6"
+        }
+      ]
+    },
+    {
+      "id": "assertion:0aabecea00cf2d0ecbcfabe5e7152fb2a058f4fc13761ff4d46047c5e54fa417",
+      "predicate": "algorithm_anchor",
+      "roles": {
+        "method": [
+          "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703"
+        ],
+        "algorithm": [
+          "algorithm:moment-generating-uniqueness"
+        ]
+      },
+      "relationship": "uses",
+      "scope": "Fundamental SU(2), four-dimensional periodic lattice of side n>=3, one positive-axis link, canonical positive continuous bare Wilson one-link conditional at a fixed finite beta>=0 (including beta=0), for the labelled vector of six incident normalized plaquette traces with realizable exterior staple data.",
+      "note": "Bounded support permits the complete joint transform to identify the chosen probability law.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "cb22bb686365039fbbd4878a6e0ac2bd51d71a04",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f5118aa9-a110-832b-9aca-fddec8b94c75/f5118aa9-a110-832b-9aca-fddec8b94c75/METHODS.json",
+          "method_id": "observable-law-quotient",
+          "method_sha256": "1a8545bc91d1b891ff052f567cc4e3f06c92ba331c73b342ec00a031eed51c6f"
+        }
+      ]
+    },
+    {
+      "id": "assertion:0afe4b7f6daffcc007095f26b5d6017e25c01a646fc0345dcfd3f947a9c883a9",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703"
+        ],
+        "concept": [
+          "concept:information-loss"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "cb22bb686365039fbbd4878a6e0ac2bd51d71a04",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f5118aa9-a110-832b-9aca-fddec8b94c75/f5118aa9-a110-832b-9aca-fddec8b94c75/METHODS.json",
+          "method_id": "observable-law-quotient",
+          "method_sha256": "1a8545bc91d1b891ff052f567cc4e3f06c92ba331c73b342ec00a031eed51c6f"
         }
       ]
     },
@@ -15104,6 +15362,30 @@
           "path": "lab/factory/knowledge/methods/seeds/20261125.json",
           "method_id": "complete-read-footprint",
           "method_sha256": "fc228e6366a9c20f0f20336f02369c98cfd6256bb612b10284f045dddd9de02d"
+        }
+      ]
+    },
+    {
+      "id": "assertion:31f92712bd15cc627f36a887ff2e911d7a47bd2e6d3cf5cde85c0072f38fc15f",
+      "predicate": "algorithm_anchor",
+      "roles": {
+        "method": [
+          "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703"
+        ],
+        "algorithm": [
+          "algorithm:sufficient-statistic"
+        ]
+      },
+      "relationship": "related",
+      "scope": "Fundamental SU(2), four-dimensional periodic lattice of side n>=3, one positive-axis link, canonical positive continuous bare Wilson one-link conditional at a fixed finite beta>=0 (including beta=0), for the labelled vector of six incident normalized plaquette traces with realizable exterior staple data.",
+      "note": "The method supplies an observable-specific predictive quotient, not a universal statistic of the full boundary.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "cb22bb686365039fbbd4878a6e0ac2bd51d71a04",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f5118aa9-a110-832b-9aca-fddec8b94c75/f5118aa9-a110-832b-9aca-fddec8b94c75/METHODS.json",
+          "method_id": "observable-law-quotient",
+          "method_sha256": "1a8545bc91d1b891ff052f567cc4e3f06c92ba331c73b342ec00a031eed51c6f"
         }
       ]
     },
@@ -17570,6 +17852,28 @@
       "scope": "Retrieval vocabulary hierarchy"
     },
     {
+      "id": "assertion:6e53d49da470720fb61171692529653b1f05a3bce7d940d7ebe15d176a733c16",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703"
+        ],
+        "concept": [
+          "concept:adequacy"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "cb22bb686365039fbbd4878a6e0ac2bd51d71a04",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f5118aa9-a110-832b-9aca-fddec8b94c75/f5118aa9-a110-832b-9aca-fddec8b94c75/METHODS.json",
+          "method_id": "observable-law-quotient",
+          "method_sha256": "1a8545bc91d1b891ff052f567cc4e3f06c92ba331c73b342ec00a031eed51c6f"
+        }
+      ]
+    },
+    {
       "id": "assertion:6e98db03a4a2fb18f7bac76e5c56f42c505e2b56354960ea9b2338efa5e3489b",
       "predicate": "indexed_by",
       "roles": {
@@ -18056,6 +18360,28 @@
         }
       ],
       "authority": "advisory-only"
+    },
+    {
+      "id": "assertion:775a61638bd6c0b5b680c6b60c6c32b5b449b41aace05189a4ffbfdf280f263b",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703"
+        ],
+        "concept": [
+          "concept:response-quotient"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "cb22bb686365039fbbd4878a6e0ac2bd51d71a04",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f5118aa9-a110-832b-9aca-fddec8b94c75/f5118aa9-a110-832b-9aca-fddec8b94c75/METHODS.json",
+          "method_id": "observable-law-quotient",
+          "method_sha256": "1a8545bc91d1b891ff052f567cc4e3f06c92ba331c73b342ec00a031eed51c6f"
+        }
+      ]
     },
     {
       "id": "assertion:77e8166dca327563194c481fb4e97aaf2f4ae0fe80d11ce80e3b4d00ccc5798e",
@@ -18923,6 +19249,28 @@
           "path": "lab/factory/knowledge/methods/seeds/20261125.json",
           "method_id": "complete-read-footprint",
           "method_sha256": "fc228e6366a9c20f0f20336f02369c98cfd6256bb612b10284f045dddd9de02d"
+        }
+      ]
+    },
+    {
+      "id": "assertion:8e1d4b37abed99b83e0f9a45fa7a202a28c31753a94cb71bdb431669349977fd",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703"
+        ],
+        "concept": [
+          "concept:gram-matrix"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "cb22bb686365039fbbd4878a6e0ac2bd51d71a04",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f5118aa9-a110-832b-9aca-fddec8b94c75/f5118aa9-a110-832b-9aca-fddec8b94c75/METHODS.json",
+          "method_id": "observable-law-quotient",
+          "method_sha256": "1a8545bc91d1b891ff052f567cc4e3f06c92ba331c73b342ec00a031eed51c6f"
         }
       ]
     },
@@ -21627,6 +21975,30 @@
       ]
     },
     {
+      "id": "assertion:cde1e11aa645910cca58ff72dbc14e25d0cfdf840773780ff51d8a15993cfab5",
+      "predicate": "method_revision_relation",
+      "roles": {
+        "revision": [
+          "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703"
+        ],
+        "prior": [
+          "method:32648371b7faa7a3eabd7e2ab438a4da93d5cf29fa97668bfcdb1fbd029f2cf7"
+        ]
+      },
+      "relationship": "qualifies",
+      "scope": "Fundamental SU(2), four-dimensional periodic lattice of side n>=3, one positive-axis link, canonical positive continuous bare Wilson one-link conditional at a fixed finite beta>=0 (including beta=0), for the labelled vector of six incident normalized plaquette traces with realizable exterior staple data.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "cb22bb686365039fbbd4878a6e0ac2bd51d71a04",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f5118aa9-a110-832b-9aca-fddec8b94c75/f5118aa9-a110-832b-9aca-fddec8b94c75/METHODS.json",
+          "method_id": "observable-law-quotient",
+          "method_sha256": "1a8545bc91d1b891ff052f567cc4e3f06c92ba331c73b342ec00a031eed51c6f"
+        }
+      ],
+      "authority": "attributed revision relation; no automatic replacement or support"
+    },
+    {
       "id": "assertion:cf1117f1734d207a6b9be70b9d405e3717b489964ec2625f90a2d12aa6c3a9c6",
       "predicate": "broader_concept",
       "roles": {
@@ -21893,6 +22265,43 @@
           "path": "lab/factory/cultivation/runs/maint:CURATOR-open-5acad3b4-c910-8333-96b2-db0cbb226293/5acad3b4-c910-8333-96b2-db0cbb226293/METHODS.json",
           "method_id": "representation-interface-gate",
           "method_sha256": "375389aab85afadb3e3d3933d9134aca399ec1790184f22735f8889127eb20de"
+        }
+      ]
+    },
+    {
+      "id": "assertion:d9fb41c581126ebd651102f127eefbcd77030cc8c01ba05a84a803dfe943b0a2",
+      "predicate": "representation_mapping",
+      "roles": {
+        "method": [
+          "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703"
+        ],
+        "from": [
+          "concept:gram-matrix"
+        ],
+        "to": [
+          "concept:joint-law"
+        ]
+      },
+      "scope": "Fundamental SU(2), four-dimensional periodic lattice of side n>=3, one positive-axis link, canonical positive continuous bare Wilson one-link conditional at a fixed finite beta>=0 (including beta=0), for the labelled vector of six incident normalized plaquette traces with realizable exterior staple data.",
+      "mapping": {
+        "from": "gram-matrix",
+        "to": "joint-law",
+        "relation": "exact-representation",
+        "meaning": "Within the fixed-beta bare endpoint family, Gram data and the chosen labelled joint incident-trace law determine each other. This is restricted to the exact source scope and all guards in this qualified definition; not an executable or independently validated new route.",
+        "preserves": [
+          "The full specified joint conditional response law"
+        ],
+        "loses": [
+          "Full boundary gauge orbit, other boundary words and generated-law posterior data"
+        ]
+      },
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "cb22bb686365039fbbd4878a6e0ac2bd51d71a04",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f5118aa9-a110-832b-9aca-fddec8b94c75/f5118aa9-a110-832b-9aca-fddec8b94c75/METHODS.json",
+          "method_id": "observable-law-quotient",
+          "method_sha256": "1a8545bc91d1b891ff052f567cc4e3f06c92ba331c73b342ec00a031eed51c6f"
         }
       ]
     },
@@ -23263,6 +23672,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "2371d92ec5e1041a291de8e6fd439afa705d87ebd111881f16997cd75d8a14f8",
-  "content_sha256": "fd018c921b3f40190c512133dbc1e6679d9c232760d319c0d56d0bd8cdda1cf7"
+  "methods_digest": "406328a7356de5c7d607fece12239525c06b2863c603ad414d19ec33760a22fc",
+  "content_sha256": "389babdd809c7b8450cc21af25b88d4c64dcc523845a3d857e20d4e0b3da8494"
 }

@@ -2,32 +2,54 @@
 
 This is `bombadil-labs/research-lab`, a collaborative, multi-program research
 workshop. Read [README.md](README.md), [CONTRIBUTING.md](CONTRIBUTING.md) and the
-exact source packet relevant to the user’s request. Yang–Mills was the first
+exact claim or source material relevant to the user’s request. Yang–Mills was the first
 program; its old contract and archives do not define every new task.
 
 ## Help someone make a first contribution
 
 If your assignment is to bring a collaborator's existing research into the lab,
-start with **one representative finding, counterexample or method**. Keep its
-original question and terminology visible. Help the contributor prepare a small
-import proposal before asking them to convert a whole archive or learn the
-worker machinery.
+start with what they have. An attributed note or source pointer can begin as an
+**unassessed lead**; it does not need a full packet. For assessment, help select
+**one representative finding, counterexample or method**. The default handoff
+is a claim with enough definitions, assumptions and construction/input details
+for the lab to independently check it. **The lab builds its own validation
+packet.** The contributor's research archive, implementation, execution receipt
+and internal lab schemas are not prerequisites. Keep the original question and
+terminology visible.
 
-For an authorized contribution, use a focused draft PR and explain:
+For an authorized import proposal, use a focused draft PR. Its description or
+one Markdown file can supply the following; attach other artifacts only where
+the claim needs them. Leads may remain incomplete and explicitly unassessed.
 
 | Include | Enough to begin review |
 | --- | --- |
 | Question and result | What was being asked, what the work establishes, and what remains uncertain |
-| Original source | Repository/publication, exact commit or version, file paths, and a manifest or hashes for copied evidence |
-| Contributors | Original authors and code/experiment/derivation contributors, separately identifying the agent preparing the import |
-| Evidence and reproduction | The existing argument, code, outputs and execution/environment notes that support the claim; say what was actually run |
+| Original source | Repository/publication and version if known, supplied files/excerpts and their availability; distinguish retrievable evidence from contributor-reported provenance |
+| Contributors | Original authors and code/experiment/derivation contributors, separately identifying import preparers; qualify agent names by source session and keep unknown identities explicit |
+| Specification for checking | Definitions, construction or algorithm, input/data generation, parameters and predicted result sufficient for the lab's check; supplied implementations and historical outputs are optional aids |
 | Scope and contrary evidence | Assumptions, limitations, negative or inconclusive cases, and any existing review |
 | Possible connections | Optional reusable methods, relevant concepts or named algorithms; distinguish a proposed analogy from an established mapping |
 | Requested next step | What you want the lab to review, preserve or help integrate |
 
-Missing evidence is an explicit question for review; do not manufacture a run,
-task ID or completed result to make an import look native. Preserve the external
-origin even if the proposed packet copies evidence into this repository.
+Check the present claim separately from correspondence to an unavailable
+historical original. If a missing item is essential to the claim, request that
+item, agree a narrower claim or leave it blocked; preserve useful work. A
+synthetic substitute cannot verify a claim about a particular missing dataset
+or run. See [the claim handoff](CONTRIBUTING.md#the-minimum-claim-handoff).
+
+Maintainers pin the incoming claim and arrange bounded validation through the
+normal project-authorization and gateway-admission path. Admitted lab work
+produces the internal evidence artifacts; a different eligible reviewer
+assesses its exact result commit. Preserve source attribution, disclose any
+adopted code/data/derivation and carry contributors into eligibility records.
+Maintenance agents can propose a check but cannot perform experiments. Incoming
+claims and their eventual lab validation remain separate records.
+
+Do not manufacture a run, task ID or completed result to make an import look
+native. Pin the incoming claim and supplied evidence at an immutable commit before formal
+assessment or registration. Preserve its external origin even when it is copied
+into this repository. Unknown contributor identity does not establish reviewer
+independence; maintainers must arrange the eligibility mapping.
 Plain-language concept suggestions are welcome; do not invent registered IDs.
 An empty method extraction is also a useful outcome.
 

@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 504,
+  "revision": 505,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -55,13 +55,58 @@
   },
   "pending_effect": {
     "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "before": {
+      "adapter_readback": {
+        "default_timezone": "America/New_York",
+        "environment_selection": "inherited",
+        "environments": null,
+        "id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+        "is_enabled": true,
+        "run_details": {
+          "last_run": {
+            "chat_ref": null,
+            "completed_at": null,
+            "id": "f8cde62c-a12c-8327-a10c-f7adc3193392",
+            "recorded_status": "in_progress",
+            "scheduled_for": "2026-11-27T10:25:00Z",
+            "started_at": "2026-11-27T10:26:14.450385Z"
+          }
+        },
+        "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/New_York:20261125T152500\nRRULE:FREQ=HOURLY;INTERVAL=1\nEND:VEVENT",
+        "timing_mode": "exact_schedule",
+        "updated_at": "2026-11-27T09:43:04.521450+00:00"
+      },
+      "artifact_ref": {
+        "commit": "8f5bfe56a0884abb56f0533071ade6be055a2add",
+        "path": "lab/factory/cultivation/observations/prepare-g31-f8cde62c-a12c-8327-a10c-f7adc3193392.json",
+        "repository": "bombadil-labs/research-lab"
+      },
+      "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+      "enabled": true,
+      "hours": 1,
+      "observed_at": "2026-11-27T10:44:53.380Z",
+      "own_run_id": "f8cde62c-a12c-8327-a10c-f7adc3193392",
+      "pending_commands": [],
+      "prompt_sha256": "d52e98542851c337ffe5d6270b8b6e9590b8b57de5c58327c63b9c489f864c8a",
+      "purpose": "Fresh actual preflight for accepted generation 31 real enabled cadence change, not a quiescence claim.",
+      "receipt_ref": "automations.peek:Automation_9f9266668fa8819182d7bc2512642bf6:2026-11-27T10:44:53.380Z",
+      "runs": [],
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/New_York:20261125T152500\nRRULE:FREQ=HOURLY;INTERVAL=1\nEND:VEVENT",
+      "schema": "lab-cultivation-scheduler-observation-v1",
+      "timezone": "America/New_York",
+      "timing_mode": "exact_schedule",
+      "trust": "cooperative adapter snapshot; external runtime not independently authenticated by GitHub",
+      "updated_at": "2026-11-27T09:43:04.521450+00:00"
+    },
     "created_at": "2026-11-27T10:42:59.126624Z",
     "enabled": true,
     "epoch": "5e7d5db8259d378245fbb143e541298cf1466c274d9816dd1429e4cb35fcdd88",
     "generation": 31,
     "hours": 3,
+    "prepared_at": "2026-11-27T10:45:34.784129Z",
+    "prepared_revision": 505,
     "reason": "waiting-for-research",
-    "status": "intent",
+    "status": "prepared",
     "trust": "intent-only-not-scheduler-delivery"
   },
   "inventory": {

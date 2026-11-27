@@ -860,6 +860,15 @@
       }
     },
     {
+      "id": "artifact:9ec15ae76a18f7723e0abae41ea81acade6991c6b3d684abf2df41e846171f82",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "0d0e533fe4d695bd22998a019ed9ddd761e4dae7",
+        "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:9f5a12c408cdc8f07add5ec3794a0536f50666d1d6b2029b08a8840763e6e6c9",
       "kind": "ArtifactRevision",
       "ref": {
@@ -2929,6 +2938,70 @@
       ]
     },
     {
+      "id": "claim:010c9355a4e2f64b6721e5d1631ccf7c898a4300acbc2d6dea7962a20200540f",
+      "kind": "ClaimRevision",
+      "logical_id": "BK26-CA:nonlinear-overlap-witness:v1",
+      "statement": "The pair f_L=0 and f_R=NOR gives a OR b (mask 65520), which ignores c,d and has GF(2) algebraic degree two, refuting the earlier affine-only overlap claim for the scalar formula.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "all 16 left and 16 right two-input Boolean functions; all 65536 four-input truth tables",
+        "formula": "F(a,b,c,d)=f_R(f_R(a,b),f_L(c,d))",
+        "index": "2*a+b and 8*a+4*b+2*c+d; ANF bit order d,c,b,a",
+        "embedding": "ignores at least one of four inputs",
+        "degree": "GF(2) ANF; zero grouped with constants; no symmetry quotient"
+      },
+      "assumptions": [
+        "Scalar formula and truth-table index fixed."
+      ],
+      "limitations": [
+        "Only the explicitly displayed scalar Boolean composition, not full staggered Margolus dynamics, universality, tractability, omitted figures or other historical paper claims.",
+        "Full historical originals, source correspondence and individual historical assistant identities remain unverified; declared external qualified contributor paths preserved.",
+        "No new general theorem, method novelty or speedup established."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/verify.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/CHECKS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/EXECUTION.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/FROZEN_CLAIM.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/SOURCE_MANIFEST.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/SOURCE_PINS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "86e60bae8f5c93b599b0953e8da8d8ca68480cad",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/COMPARE.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "86e60bae8f5c93b599b0953e8da8d8ca68480cad",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/compare.js"
+        }
+      ]
+    },
+    {
       "id": "claim:032b0c710265f22fd711954829657307349875c7bda2826b8a3a8775987411e5",
       "kind": "ClaimRevision",
       "logical_id": "HP26-L1-distinct-prolate-target",
@@ -3443,6 +3516,70 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "e27d5800d7e7b5e077b56afa51f18bf7473c6337",
           "path": "lab/factory/work/HP26-L1/W2-HP26-L1-20261126T0425Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:283572c98d6e9dec2ca983c9e70422e121099bdf8f730f5a288bd697b1fd9c9e",
+      "kind": "ClaimRevision",
+      "logical_id": "BK26-CA:scalar-image-census:v1",
+      "statement": "The declared scalar composition produces 149 distinct truth tables among 256 component pairs; the trivial embedding union has 942 masks and the intersection has 59, including 15 affine and 44 nonlinear. Exact degree histograms are [2,15,20,48,64] and [2,13,12,32,0].",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "all 16 left and 16 right two-input Boolean functions; all 65536 four-input truth tables",
+        "formula": "F(a,b,c,d)=f_R(f_R(a,b),f_L(c,d))",
+        "index": "2*a+b and 8*a+4*b+2*c+d; ANF bit order d,c,b,a",
+        "embedding": "ignores at least one of four inputs",
+        "degree": "GF(2) ANF; zero grouped with constants; no symmetry quotient"
+      },
+      "assumptions": [
+        "All Boolean inputs and functions exhaustively enumerated; bit conventions fixed."
+      ],
+      "limitations": [
+        "Only the explicitly displayed scalar Boolean composition, not full staggered Margolus dynamics, universality, tractability, omitted figures or other historical paper claims.",
+        "Full historical originals, source correspondence and individual historical assistant identities remain unverified; declared external qualified contributor paths preserved.",
+        "No new general theorem, method novelty or speedup established."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/verify.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/CHECKS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/EXECUTION.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/FROZEN_CLAIM.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/SOURCE_MANIFEST.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "382e05f6c032525c4806e271b4e66232fd686dfd",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/SOURCE_PINS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "86e60bae8f5c93b599b0953e8da8d8ca68480cad",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/COMPARE.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "86e60bae8f5c93b599b0953e8da8d8ca68480cad",
+          "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/compare.js"
         }
       ]
     },
@@ -18826,6 +18963,30 @@
       ]
     },
     {
+      "id": "assertion:66679546424b3d9f989f105473422eaabb79e87766522e9920d458c08830a62b",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:283572c98d6e9dec2ca983c9e70422e121099bdf8f730f5a288bd697b1fd9c9e"
+        ],
+        "artifact": [
+          "artifact:9ec15ae76a18f7723e0abae41ea81acade6991c6b3d684abf2df41e846171f82"
+        ],
+        "question": [
+          "question:bk26-collaborator-validation"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "0d0e533fe4d695bd22998a019ed9ddd761e4dae7",
+        "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-27T07:28:54.705816Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:668f0446637f6dfe6f57ca16ac4833167d97dee7796e08319d9f9979b4527c12",
       "predicate": "indexed_by",
       "roles": {
@@ -24206,6 +24367,30 @@
       ]
     },
     {
+      "id": "assertion:eff00de5abacbaa1fa3e1141b2ff1b322e2e847ca3ac14b78d19a3bb11959546",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:010c9355a4e2f64b6721e5d1631ccf7c898a4300acbc2d6dea7962a20200540f"
+        ],
+        "artifact": [
+          "artifact:9ec15ae76a18f7723e0abae41ea81acade6991c6b3d684abf2df41e846171f82"
+        ],
+        "question": [
+          "question:bk26-collaborator-validation"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "0d0e533fe4d695bd22998a019ed9ddd761e4dae7",
+        "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-11-27T07:28:54.705816Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:f044d29a0f9565793cec8229d7db73082210d31ac84229e7ef3f64e44cc6b47f",
       "predicate": "broader_concept",
       "roles": {
@@ -25059,5 +25244,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "2b714b049b1321dd7e6804074143574effeafbbb58c646de3665f6a6dc3ae568",
-  "content_sha256": "d8c22c34a7c48c0fdd6f27601320ee91664b329424b41f1ffaeaa774b8088efa"
+  "content_sha256": "55dccffd1115476e7e20051c3055f122b64217ca5699f00acecd44f0f49e4af9"
 }

@@ -4987,8 +4987,59 @@
         ],
         "attribution": "historical extraction; original-result reviews do not assess this method definition"
       },
-      "review_state": "unassessed-extraction",
-      "assessments": []
+      "review_state": "supported-within-scope",
+      "assessments": [
+        {
+          "id": "assessment:645796c06d618c875e069b948d4e5759d985a44778ef989c7c3e5b77459218f0",
+          "assessment": {
+            "method_ref": {
+              "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+              "method_id": "falsifier-ladder",
+              "method_sha256": "db950d4ef227bc885de248bd27f83ac27f47538feebc9b6999e7eba24d3181d1",
+              "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+              "repository": "bombadil-labs/ym-frontier-lab"
+            },
+            "verdict": "supported-within-scope",
+            "scope": "A bounded hypothesis with a fixed target domain and a declared sequence of increasingly faithful test models.",
+            "rationale": "Supported as a bounded search heuristic, not a guaranteed minimum-cost algorithm or a source theorem. D5's stored strict-cutoff Q8 test distinguished a valid fixed-label branch from the deliberately nonunique active-minimizer control, which violates Branches.predictor_unique; it does not refute the conditional source lemma. P1's checkpoint explicitly distinguishes Q8 finite surrogate, rational full-lattice exterior controls and continuous-Haar written concentration; its source-valid terminal counterexample excludes the beta-uniform worst-case one-exterior-link coupling only, conditional on the relevant endpoint premises, and remains labeled unreviewed. F001-U1's independent review confirms the exact center-valued face witness and uses source continuity and positive Haar density to extend a weight-preservation failure beyond a null point at beta!=0. The review preserves the weighted change-of-variables identity, beta=0 null case, and possible aligned/averaged couplings; lack of orbit equivariance alone does not invalidate that identity. These examples substantiate fixed falsifiers, admissibility, staged controls and stopping only the decided mechanism. No measured search cost, global optimality, new proof, full selected history, physical clustering, or novelty is certified. No execution.",
+            "evidence": [
+              {
+                "commit": "3a942246b27df51fb1176826f80587b974e9324a",
+                "path": "lab/iterations/2026-11-14T1514Z-D/REVIEW.md",
+                "repository": "bombadil-labs/ym-frontier-lab"
+              },
+              {
+                "commit": "573405d7336868cc4b7e536aaf5f00b894e6f0e1",
+                "path": "lab/projects/selected-response/runs/2026-11-14T2016Z/CHECKPOINT.md",
+                "repository": "bombadil-labs/ym-frontier-lab"
+              },
+              {
+                "commit": "6dc8f358a967c38c72f9152e07b3a0ae94a35d09",
+                "path": "lab/factory/work/F001-U1/1b35d27a-9e04-4ae1-b13c-11d8c1127e8b/REPORT.md",
+                "repository": "bombadil-labs/ym-frontier-lab"
+              },
+              {
+                "commit": "59053b4f032b416dc1fd5808f0962ea77d126c8b",
+                "path": "lab/factory/reviews/F001-U1/2026-11-15T0130Z/REVIEW.md",
+                "repository": "bombadil-labs/ym-frontier-lab"
+              }
+            ]
+          },
+          "origin": {
+            "artifact": {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "313750ec53d65024e8d7065478050bcd768f6fb0",
+              "path": "lab/factory/cultivation/runs/maint:CURATOR-open-c4434b89-d5e4-832b-bda1-0d6233ee1af7/c4434b89-d5e4-832b-bda1-0d6233ee1af7/METHODS.json"
+            },
+            "task_id": "maint:CURATOR-open-c4434b89-d5e4-832b-bda1-0d6233ee1af7",
+            "contributors": [
+              "CURATOR"
+            ],
+            "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+          },
+          "independence_verified": true
+        }
+      ]
     },
     {
       "revision_id": "method:b4979c97a8ebba2a2cc34787288a05b69faeb1e595ec8142cb278462b73d07e7",
@@ -5077,8 +5128,49 @@
         ],
         "attribution": "historical extraction; original-result reviews do not assess this method definition"
       },
-      "review_state": "unassessed-extraction",
-      "assessments": []
+      "review_state": "supported-within-scope",
+      "assessments": [
+        {
+          "id": "assessment:4cd71609fd5e8cc5cae952fbff6db32e31cb2ddc091d8ab0e8fd8dc8758dae08",
+          "assessment": {
+            "method_ref": {
+              "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+              "method_id": "joint-liftability-quotient",
+              "method_sha256": "23dda11e46a50c49adc0456c1b778e9cdd3b5ec1d0c65f0d35763afaf2a7af46",
+              "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+              "repository": "bombadil-labs/ym-frontier-lab"
+            },
+            "verdict": "supported-within-scope",
+            "scope": "A fixed homomorphism and two specified submodules/lattices, with quotient groups defined on the actual common image.",
+            "rationale": "Supported within the declared fixed-map scope, with submodules/lattices interpreted as additive subgroups of an abelian ambient group. The stored B2 proof and independent W3 fiber-product review identify (f(L)\u2229f(M))/f(L\u2229M) with ((L+M)\u2229ker f)/((L\u2229ker f)+(M\u2229ker f)); the difference of compatible lifts is well-defined modulo the individual kernel sum, and its null class is precisely existence of a common lift. Existing same-prime congruences have a cyclic obstruction of order p^min(a,b); equality of individual vertical kernels does not remove it. Injective, zero and nested cases are valid null controls. The distinct-prime CRT control and localization/gluing comparison require one fixed rational linear map, compatible full local lattices in a common rational space, standard away from finitely many primes and exact tensor with Z_p; image uniqueness is in the actual rational image, which can be lower rank. These conditions are not supplied for arbitrary changing maps or arbitrary local data. The recorded 295 independent finite cases support the control, not arbitrary implementation performance. B2 explicitly did not locate a source-matched f,L,M square or identify its quotient with etaJ, twist errors or denominator estimates. Thus standard algebra, not a novel theorem, RH proof, or universal noncommutation of localization. No execution or new derivation.",
+            "evidence": [
+              {
+                "commit": "bac17d4791113f733a5a082630959c12cc6347f3",
+                "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/REPORT.md",
+                "repository": "bombadil-labs/ym-frontier-lab"
+              },
+              {
+                "commit": "e3da1e90fcd693906d9a18abc190955f2b5af70a",
+                "path": "lab/factory/reviews/RH26-B2-R-bac17d47/W3-RH26-B2R-20261124T1545Z-v1/REVIEW.md",
+                "repository": "bombadil-labs/ym-frontier-lab"
+              }
+            ]
+          },
+          "origin": {
+            "artifact": {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "313750ec53d65024e8d7065478050bcd768f6fb0",
+              "path": "lab/factory/cultivation/runs/maint:CURATOR-open-c4434b89-d5e4-832b-bda1-0d6233ee1af7/c4434b89-d5e4-832b-bda1-0d6233ee1af7/METHODS.json"
+            },
+            "task_id": "maint:CURATOR-open-c4434b89-d5e4-832b-bda1-0d6233ee1af7",
+            "contributors": [
+              "CURATOR"
+            ],
+            "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+          },
+          "independence_verified": true
+        }
+      ]
     },
     {
       "revision_id": "method:b882930ed3f903ef28b3bee1c49bdb12891f15a4e95a847527b1f8d4ac6048b5",
@@ -7484,6 +7576,46 @@
       "independence_verified": true
     },
     {
+      "id": "assessment:4cd71609fd5e8cc5cae952fbff6db32e31cb2ddc091d8ab0e8fd8dc8758dae08",
+      "assessment": {
+        "method_ref": {
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "method_id": "joint-liftability-quotient",
+          "method_sha256": "23dda11e46a50c49adc0456c1b778e9cdd3b5ec1d0c65f0d35763afaf2a7af46",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "repository": "bombadil-labs/ym-frontier-lab"
+        },
+        "verdict": "supported-within-scope",
+        "scope": "A fixed homomorphism and two specified submodules/lattices, with quotient groups defined on the actual common image.",
+        "rationale": "Supported within the declared fixed-map scope, with submodules/lattices interpreted as additive subgroups of an abelian ambient group. The stored B2 proof and independent W3 fiber-product review identify (f(L)\u2229f(M))/f(L\u2229M) with ((L+M)\u2229ker f)/((L\u2229ker f)+(M\u2229ker f)); the difference of compatible lifts is well-defined modulo the individual kernel sum, and its null class is precisely existence of a common lift. Existing same-prime congruences have a cyclic obstruction of order p^min(a,b); equality of individual vertical kernels does not remove it. Injective, zero and nested cases are valid null controls. The distinct-prime CRT control and localization/gluing comparison require one fixed rational linear map, compatible full local lattices in a common rational space, standard away from finitely many primes and exact tensor with Z_p; image uniqueness is in the actual rational image, which can be lower rank. These conditions are not supplied for arbitrary changing maps or arbitrary local data. The recorded 295 independent finite cases support the control, not arbitrary implementation performance. B2 explicitly did not locate a source-matched f,L,M square or identify its quotient with etaJ, twist errors or denominator estimates. Thus standard algebra, not a novel theorem, RH proof, or universal noncommutation of localization. No execution or new derivation.",
+        "evidence": [
+          {
+            "commit": "bac17d4791113f733a5a082630959c12cc6347f3",
+            "path": "lab/factory/work/RH26-B2/W1-RH26-B2-20261124T1405Z-v1/REPORT.md",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          },
+          {
+            "commit": "e3da1e90fcd693906d9a18abc190955f2b5af70a",
+            "path": "lab/factory/reviews/RH26-B2-R-bac17d47/W3-RH26-B2R-20261124T1545Z-v1/REVIEW.md",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ]
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "313750ec53d65024e8d7065478050bcd768f6fb0",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-c4434b89-d5e4-832b-bda1-0d6233ee1af7/c4434b89-d5e4-832b-bda1-0d6233ee1af7/METHODS.json"
+        },
+        "task_id": "maint:CURATOR-open-c4434b89-d5e4-832b-bda1-0d6233ee1af7",
+        "contributors": [
+          "CURATOR"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "independence_verified": true
+    },
+    {
       "id": "assessment:516b15a6485bd5a6e805df68636558f18abcbf680c10c575277fbe27bde215cd",
       "assessment": {
         "method_ref": {
@@ -7566,6 +7698,56 @@
           "path": "lab/factory/cultivation/runs/maint:CURATOR-open-d723471b-ebe8-832f-a137-660bb3a5fa59-r370/d723471b-ebe8-832f-a137-660bb3a5fa59/METHODS.json"
         },
         "task_id": "maint:CURATOR-open-d723471b-ebe8-832f-a137-660bb3a5fa59-r370",
+        "contributors": [
+          "CURATOR"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "independence_verified": true
+    },
+    {
+      "id": "assessment:645796c06d618c875e069b948d4e5759d985a44778ef989c7c3e5b77459218f0",
+      "assessment": {
+        "method_ref": {
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "method_id": "falsifier-ladder",
+          "method_sha256": "db950d4ef227bc885de248bd27f83ac27f47538feebc9b6999e7eba24d3181d1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "repository": "bombadil-labs/ym-frontier-lab"
+        },
+        "verdict": "supported-within-scope",
+        "scope": "A bounded hypothesis with a fixed target domain and a declared sequence of increasingly faithful test models.",
+        "rationale": "Supported as a bounded search heuristic, not a guaranteed minimum-cost algorithm or a source theorem. D5's stored strict-cutoff Q8 test distinguished a valid fixed-label branch from the deliberately nonunique active-minimizer control, which violates Branches.predictor_unique; it does not refute the conditional source lemma. P1's checkpoint explicitly distinguishes Q8 finite surrogate, rational full-lattice exterior controls and continuous-Haar written concentration; its source-valid terminal counterexample excludes the beta-uniform worst-case one-exterior-link coupling only, conditional on the relevant endpoint premises, and remains labeled unreviewed. F001-U1's independent review confirms the exact center-valued face witness and uses source continuity and positive Haar density to extend a weight-preservation failure beyond a null point at beta!=0. The review preserves the weighted change-of-variables identity, beta=0 null case, and possible aligned/averaged couplings; lack of orbit equivariance alone does not invalidate that identity. These examples substantiate fixed falsifiers, admissibility, staged controls and stopping only the decided mechanism. No measured search cost, global optimality, new proof, full selected history, physical clustering, or novelty is certified. No execution.",
+        "evidence": [
+          {
+            "commit": "3a942246b27df51fb1176826f80587b974e9324a",
+            "path": "lab/iterations/2026-11-14T1514Z-D/REVIEW.md",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          },
+          {
+            "commit": "573405d7336868cc4b7e536aaf5f00b894e6f0e1",
+            "path": "lab/projects/selected-response/runs/2026-11-14T2016Z/CHECKPOINT.md",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          },
+          {
+            "commit": "6dc8f358a967c38c72f9152e07b3a0ae94a35d09",
+            "path": "lab/factory/work/F001-U1/1b35d27a-9e04-4ae1-b13c-11d8c1127e8b/REPORT.md",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          },
+          {
+            "commit": "59053b4f032b416dc1fd5808f0962ea77d126c8b",
+            "path": "lab/factory/reviews/F001-U1/2026-11-15T0130Z/REVIEW.md",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ]
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "313750ec53d65024e8d7065478050bcd768f6fb0",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-c4434b89-d5e4-832b-bda1-0d6233ee1af7/c4434b89-d5e4-832b-bda1-0d6233ee1af7/METHODS.json"
+        },
+        "task_id": "maint:CURATOR-open-c4434b89-d5e4-832b-bda1-0d6233ee1af7",
         "contributors": [
           "CURATOR"
         ],
@@ -8673,5 +8855,5 @@
     ]
   },
   "cost_warning": "Historical unmeasured costs are unknown. No aggregate improvement is inferred.",
-  "content_sha256": "1a7d4d8d57b56108a9bd85ea271ce48c9c308683d299bba103ded99cb8db5859"
+  "content_sha256": "2b714b049b1321dd7e6804074143574effeafbbb58c646de3665f6a6dc3ae568"
 }

@@ -14,10 +14,18 @@ asserted. The proposed storage path is open to integration review.
 
 ## Origin and attribution
 
-The original local handoff says, **“Completed records and continuing memory
-differ.”** Its relevant passage and an earlier replication qualification are
-copied verbatim in `sources/`, with original line ranges and whole-file hashes
-in [SOURCE_MANIFEST.json](SOURCE_MANIFEST.json).
+The committed handoff excerpt says, **“Completed records and continuing memory
+differ.”** It and the replication excerpts in `sources/` are directly inspectable
+evidence in this PR. [SOURCE_MANIFEST.json](SOURCE_MANIFEST.json) records their
+byte hashes and the contributor's declarations of original local paths, line
+ranges and whole-file hashes.
+
+The full originals are not committed or otherwise made available to lab
+reviewers by this packet. Their existence, hashes and the correspondence of
+the excerpts to those originals are contributor-reported provenance, not
+independently verified by reviewers. Hashing the included excerpts verifies
+their bytes only; it does not establish that correspondence or endorse the
+historical claims. The same boundary applies to the selected catalogue entry.
 
 The retrospective catalogue's BIP099 seed says, **“A compressed record can be
 sufficient for what happened while omitting the state needed to continue.”**
@@ -31,12 +39,20 @@ Codex reconstruction of that bounded example.
   and a historical director with its audit. Their individual identities are not
   established by these source files; do not silently attribute their derivations
   to the importing assistant or invent worker IDs.
-- Codex's `continuation` subagent prepared this packet and verifier; the root
-  Codex assistant coordinates the import. These are contributors, not independent
-  reviewers of their own reconstruction.
+- Codex `/root/continuation` prepared this packet and verifier; Codex `/root`
+  coordinates the import. Both are qualified by source session
+  `01a21a8d-14b0-72a2-be27-b5ea53bd5d7a`, with contributor IDs
+  `codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a:/root/continuation` and
+  `codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a:/root`, respectively. These are
+  contributors, not independent reviewers of their own reconstruction.
 - The original cloud source named by BIP099 differs in filename from the local
   handoff recovered here. The manifest preserves that distinction rather than
   claiming the two files are byte-identical.
+
+This identity mapping is a contributor declaration for this import, not lab
+registration or authentication. Maintainers must register the applicable
+review exclusions; adding these labels does not update review-eligibility
+records. Unknown historical contributor identities remain unknown.
 
 ## Exact model and question
 
@@ -88,6 +104,14 @@ summaries agree, but their next-axis distributions are respectively
 Their total-variation distance is `1/2`. Any prediction based solely on the
 shared summary must incur error at least `1/4` on one history, by the triangle
 inequality. The midpoint distribution attains that radius.
+
+For fixed `r`, this TV distance also equals that between the joint next
+`(axis,outcome)` laws. Writing the common conditional outcome law as
+`e_r(b|a)=(1+b*r_a)/2`, their distance is
+`(1/2)*sum_{a,b}|p(a)-q(a)|*e_r(b|a) = (1/2)*sum_a|p(a)-q(a)|`, since the
+conditional probabilities sum to one. This equality retains the axis in the
+readout and uses the same source state in both laws; it need not hold after
+discarding the axis or changing the source between laws.
 
 Adding the terminal axis to `(n,S)` repairs the one-step transition: the next
 record law is `K_eta(A_N,a)*(1+b*r_a)/2`. Updating the counts, signed sums and

@@ -95,25 +95,36 @@ it is not recovered historical experiment code or independent lab review.
 
 ## Provenance and requested review
 
-[SOURCE_MANIFEST.json](SOURCE_MANIFEST.json) pins the complete external
-manuscript and catalogue by SHA-256 and records the precise excerpt ranges.
-Only the necessary passages and catalogue entry BIP107 are copied here.
-External source paths are locators, not lab commit references. The original
-byline is **Brooklyn Rose and her agents — LynCo, Music Theory Division**;
-the manuscript does not identify the historical agents individually. Codex
-`/root/rhythm` prepared this packet and verifier under Brooklyn's instruction;
-the coordinating Codex agent selected the contribution and checks it before
-submission. These preparers are contributors, not independent scientific
-reviewers.
+[SOURCE_MANIFEST.json](SOURCE_MANIFEST.json) records contributor-reported
+SHA-256 hashes of the complete external manuscript and catalogue and the
+reported excerpt ranges. Only the necessary passages and catalogue entry
+BIP107 are committed here. Reviewers can inspect those committed bytes and
+verify their hashes. The complete external originals are not in this packet,
+so correspondence of these excerpts to those originals is contributor-reported
+and has not been verified by the lab's reviewers. A hash and a local source path
+do not establish that correspondence or source authenticity; the paths are
+locators, not lab commit references.
+
+The recorded original byline is **Brooklyn Rose and her agents — LynCo, Music
+Theory Division**; individual historical agent identities remain unknown.
+In Codex source session `01a21a8d-14b0-72a2-be27-b5ea53bd5d7a`, agent
+`/root/rhythm` prepared this packet and verifier under Brooklyn's instruction,
+and agent `/root` selected the contribution and coordinates submission.
+These session-qualified identities describe contribution lineage, not
+registered lab worker identities. The preparers are contributors, not
+independent scientific reviewers of this packet.
 
 Please assess the model, calculation, evidence boundaries, and fidelity to the
 original musical question. This could be an additional worked domain for the
 lab's existing summary-collision method; it does not propose a new generic
 collision algorithm. Please decide whether to preserve it as an explanatory
 example, what source/contributor mapping is needed, and whether a method
-extraction adds value. No shared graph, task state, or registered method ID is
-created by this import. Merge, scientific assessment, and graph incorporation
-remain separate decisions.
+extraction adds value. The contributor mapping above is a declaration;
+maintainers must map it to the lab's identities and install the corresponding
+reviewer exclusions before it enforces review eligibility. Unknown historical
+agents remain unresolved, not silently treated as independent. No shared graph,
+task state, or registered method ID is created by this import. Merge, scientific
+assessment, and graph incorporation remain separate decisions.
 
 An optional future study could render this timing path and collect similarity
 and meter judgments while varying accents at fixed timing. That would require

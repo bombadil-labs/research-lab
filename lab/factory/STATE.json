@@ -1,7 +1,7 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 521,
-  "updated_at": "2026-11-27T20:22:39.979847Z",
+  "revision": 522,
+  "updated_at": "2026-11-27T20:25:01.409541Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
@@ -449,11 +449,22 @@
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
     "ordinary": 0,
-    "maintenance": 0,
+    "maintenance": 1,
     "visitor": 0,
     "with_accepted_checkpoints": 0,
-    "ready_tasks": 1,
-    "admissions": []
+    "ready_tasks": 0,
+    "admissions": [
+      {
+        "task_id": "maint:CURATOR-open-9a87e7ca-f320-8323-831e-356bed91968f-r520",
+        "worker_id": "CURATOR",
+        "pool": "maintenance",
+        "kind": "maintenance",
+        "admission_status": "held",
+        "accepted_checkpoints": 0,
+        "progress_status": "no-checkpoint-recorded",
+        "runtime_status": "not-established-by-admission"
+      }
+    ]
   },
   "proposal_gate": {
     "status": "awaiting_selection",

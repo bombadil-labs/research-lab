@@ -9,22 +9,29 @@
   "queue": "research/project-coordination:lab/factory/POOL.json",
   "protocol": "main:lab/factory/engine/PROTOCOL.md",
   "source_trust": "Authenticated repository account and branch lanes; not separately credentialed worker identities",
-  "human_control": "manual workflow_dispatch only; worker inbox cannot impersonate front desk",
-  "status": "gateway tests and front-desk control integration deployed; worker command prompts updated and existing hourly schedules resumed; awaiting first post-cutover research handoff",
-  "staged_not_live": [
-    "No user-approval event has occurred in production; the authorization path is tested with controlled fake API, not a real approval replay",
-    "New hourly worker command→claim→research→complete cycle awaits a real scheduled execution; production has accepted an inspect and a smoke-claim completion",
-    "Review decision-leverage and question decision artifact adapters pass candidate and production tests but lack a full newly completed live review/decision after deployment",
-    "Workers share GitHub account permissions; stable worker lanes are cooperative, not separately credentialed"
-  ],
-  "tooling_note": "Final runner.py update was blocked by tool safety checks. Existing tested host is retained; no attempt was made to bypass that block. Core claim/heartbeat/complete/review/lineage/gate/graph path is independently exercised.",
-  "verification": {
-    "main_commit": "e3fe392359fbb3f7dd99c462cfff374ef0547fe7",
-    "production_ci_run": "https://github.com/bombadil-labs/ym-frontier-lab/actions/runs/43679687426",
-    "tests": 80,
-    "inspect_receipt": "research/project-coordination:lab/factory/receipts/W2/W2-last-mile-post-cutover-inspect-v1.json",
-    "stale_smoke_receipt": "research/project-coordination:lab/factory/receipts/W1/W1-frontdesk-migration-complete-F001-P1-v1.json",
-    "worker_schedules": "enabled after prompts were changed to gateway command protocol",
-    "dashboard": "source data remains a projection; may lag newest POOL task transitions"
+  "human_control": "Privileged transitions require an immutable main-branch front-desk authorization record backed by actual user authority; worker inboxes and workflow_dispatch alone cannot impersonate that decision",
+  "status": "Gateway operational; current canonical POOL and exact accepted receipts determine live mode, assignments and progress",
+  "current_state": "Read the pinned research/project-coordination:lab/factory/POOL.json and its referenced segments; historical rollout observations below are not current health or permissions",
+  "historical_rollout": {
+    "source_commit": "dbb558384390929bd128b6df738674e7b450dfe1",
+    "description": "Original deployment-era metadata retained verbatim; this is a historical observation, not live status or an operational override",
+    "status": "gateway tests and front-desk control integration deployed; worker command prompts updated and existing hourly schedules resumed; awaiting first post-cutover research handoff",
+    "staged_not_live": [
+      "No user-approval event has occurred in production; the authorization path is tested with controlled fake API, not a real approval replay",
+      "New hourly worker command\u2192claim\u2192research\u2192complete cycle awaits a real scheduled execution; production has accepted an inspect and a smoke-claim completion",
+      "Review decision-leverage and question decision artifact adapters pass candidate and production tests but lack a full newly completed live review/decision after deployment",
+      "Workers share GitHub account permissions; stable worker lanes are cooperative, not separately credentialed"
+    ],
+    "tooling_note": "Final runner.py update was blocked by tool safety checks. Existing tested host is retained; no attempt was made to bypass that block. Core claim/heartbeat/complete/review/lineage/gate/graph path is independently exercised.",
+    "verification": {
+      "main_commit": "e3fe392359fbb3f7dd99c462cfff374ef0547fe7",
+      "production_ci_run": "https://github.com/bombadil-labs/ym-frontier-lab/actions/runs/43679687426",
+      "tests": 80,
+      "inspect_receipt": "research/project-coordination:lab/factory/receipts/W2/W2-last-mile-post-cutover-inspect-v1.json",
+      "stale_smoke_receipt": "research/project-coordination:lab/factory/receipts/W1/W1-frontdesk-migration-complete-F001-P1-v1.json",
+      "worker_schedules": "enabled after prompts were changed to gateway command protocol",
+      "dashboard": "source data remains a projection; may lag newest POOL task transitions"
+    },
+    "human_control": "manual workflow_dispatch only; worker inbox cannot impersonate front desk"
   }
 }

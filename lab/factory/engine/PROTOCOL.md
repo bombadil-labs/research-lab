@@ -151,7 +151,20 @@ intake activates only an actual user/front-desk INBOX entry marked intent=resear
 
 ideate is permitted only after pool-wide exhaustion and a completed synthesis explicitly recording no_continuation=true. It obtains the singleton ideation lease. propose uses that lease and exact read-back PROPOSALS.md and PROPOSALS.json under lab/factory/proposals/. JSON has options[] with id, question_id, question, first_test, stop and domain. It enters awaiting_approval and persists notification/suspension intents. No scientific task is admitted during the hold. The responsible chat worker surfaces the proposal and applies only the preauthorized suspension of the three worker schedules. External actions are not claimed delivered merely because an intent exists.
 
-Human control is the manual GitHub Actions workflow_dispatch channel, not worker inbox JSON: approve, pause or resume plus a current-revision command. Approval binds proposal_commit and selected option_ids. Generic resume preserves an underlying approval hold. A real user decision is still required before front-desk manual control; a workflow event authenticates the account, not a human's physical click. Worker commands cannot select front_desk authority.
+Human control requires a genuine user decision recorded by the front desk in an
+immutable `lab-frontdesk-authorization-v1` file under
+`main:lab/factory/authorizations/<authorization-id>.json`. The record preserves
+`user_decision_ref`, the actual `user_words` and a current-revision command whose
+ID is `frontdesk:<authorization-id>`. The trusted host reads that main-branch
+record and writes its accepted or rejected receipt at
+`research/project-coordination:lab/factory/receipts/FRONT_DESK/<authorization-id>.json`.
+Verify acceptance before treating `approve`, `pause` or `resume` as effective.
+Approval binds `proposal_commit` and the selected `option_ids`; generic resume
+preserves an underlying approval hold. `workflow_dispatch` alone is not a user
+decision and the runner rejects privileged control through that route. GitHub
+authenticates the account and source branch, not a human's physical click or the
+meaning of a quote. Worker commands cannot select `front_desk` authority or
+create their own authorization record.
 
 ## Durability, liveness and boundaries
 

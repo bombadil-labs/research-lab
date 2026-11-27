@@ -1,60 +1,136 @@
 # Bombadil Research Lab
-**Production admission gateway:** Worker claims and completions now pass through the tested GitHub Actions gateway, not direct edits to `POOL.json`. Workers write immutable commands on their own `research/commands-w*` branches and act only on accepted receipts. See [the gateway protocol](lab/factory/engine/PROTOCOL.md) and [admission status](lab/factory/ADMISSION.json). The three hourly schedules are enabled; the first newly scheduled research handoff after cutover remains to be observed. The standalone 87-test runtime is preserved on `research/runtime-publication-v1` as a reference implementation, not installed over the newer gateway.
 
+**A collaborative mathematics lab that keeps findings, methods and their limits connected.**
 
-A private research notebook and semi-autonomous workshop, with Yang–Mills as its first program. Myk's chat is the primary interface. Unrelated questions enter with their own purpose, evidence standard and research/fallow/hold intent.
+People bring questions, examples and judgment. AI assistants help turn them into
+bounded investigations, preserve the evidence, review the results and extract
+what may be useful elsewhere. The aim is cumulative learning: remember both
+what we found and how we found it, including the assumptions and counterexamples
+that determine where a method works.
 
-**Scientific status belongs to each source-pinned question and its reviews.** The original Yang–Mills program has no established mass-gap proof or verified physical exponential clustering estimate. Research infrastructure is not mathematical progress.
+The lab grew out of a Yang–Mills investigation. It now supports multiple research
+programs, a reusable-method graph, graph cultivation, and a literature-discovery
+backlog. Wet Math, Turtle Beam and other [intuition pumps](INTUITION_PUMPS.md)
+help generate questions; each investigation keeps its own domain and evidence
+standard.
 
 ## Start here
 
-- **[Live protected dashboard](https://ym-frontier-dashboard.vercel.app)** — project evidence, review verdicts and timestamps.
-- **[Hourly worker-pool protocol](lab/factory/WORKER_POOL.md)** — state-driven workers, immediate Git claims, independent review, daily reconciliation.
-- **[Live queue / who is working on what](https://github.com/bombadil-labs/research-lab/blob/research/project-coordination/lab/factory/POOL.json)** — authoritative task state, leases, dependencies and immutable result references.
-- [Question inbox](lab/factory/INBOX.json) · [Control / pause](lab/factory/CONTROL.json) · [Current schedule registry](lab/factory/POOL_TASKS.json).
-- [Intuition Pumps](INTUITION_PUMPS.md) · [Research contract](RESEARCH_CONTRACT.md) · [Claim archive](CLAIMS.json).
+| If you want to… | Read or open |
+| --- | --- |
+| Understand the idea and see an example | [Illustrated introduction](docs/INTRODUCTION.md) |
+| Contribute a question, finding, critique or source material | [Contributor guide](CONTRIBUTING.md) |
+| Work here with an assistant such as Fable | [Assistant entry point](AGENTS.md) and the contributor guide |
+| See current work and its evidence | [Protected dashboard](https://ym-frontier-dashboard.vercel.app) and [canonical task queue](https://github.com/bombadil-labs/research-lab/blob/research/project-coordination/lab/factory/POOL.json) |
+| Execute an assigned lab task | [Worker handbook](lab/factory/WORKER_POOL.md) and [gateway protocol](lab/factory/engine/PROTOCOL.md) |
+| Understand the earlier Yang–Mills material | [History and compatibility notes](docs/HISTORY.md) |
 
-## Ongoing service, evidence-driven work
+This is a private repository. The dashboard retains its existing deployment URL;
+the name in that URL does not define the lab’s scope. Its project cards are
+recorded snapshots. Current assignments and exact result references belong to
+the canonical queue, not to a README status paragraph.
 
-Three existing jobs now wake **hourly** as interchangeable workers, rather than six-hour fixed curator/investigator/reviewer roles. Each reads the queue, claims a ready task in Git BEFORE working, and records completion with immutable evidence. Research, review, synthesis and repair are task types. A worker cannot approve its own result.
+## How the lab works
 
-Up to three tasks run at once, at most two investigations and one shared publication/planning operation. The old four-investigations/day cap is removed. Six-unit question rounds can renew after independent review and a reasoned within-scope decision; two consecutive no-leverage units still pause the method. Idle capacity is not an obligation to manufacture experiments.
-
-A daily pass around **8 a.m. Eastern** checks failed/stale leases, blocked dependencies, orphan results, stale reviews, repo/dashboard drift and registered schedules. It recovers evidence before retrying and never steals work merely because a lease expired. Serious blockers are surfaced immediately; routine worker updates stay in Git and the dashboard. Weekly portfolio review is folded into the daily pass.
-
-These are scheduled execution opportunities, not guaranteed simultaneous runs, freshly isolated chats, hard spend limits or exactly-once execution. Model/effort selections were not changed. Only user/front desk may change control, budgets, scope or schedules. No automatic external PRs, merges, paid compute, publication or new worker swarm.
-
-## Current scientific handoff
-
-**[F001 — Follow the disagreement](lab/factory/questions/ym-replica-exchange.md)** tested a two-copy local exchange against the actual Wilson law. Its first unit completed and was independently assistant-reviewed narrow/faithful. A naive free raw-coordinate swap failed; the reviewer preserved the distinction from valid weighted changes of variables. Pool migration queues synthesis of that result and a decision on a materially different continuation—not a replay.
-
-Prior P1 worst-case single-link contraction stays paused; P2 generic fixed-tag symmetry formalization stays retired as an upstream duplicate. Boundary-continuation remains fallow, not automatically activated by higher throughput. Current statuses belong to the live queue; this paragraph is a migration snapshot.
-
-## How we generate questions
-
-The intuition atlas preserves Turtle Beam, Wet Math, holonic coherence, narrative gauges and unfinished associations. Myk's originating words remain separate from assistant interpretations and tested formalizations.
-
-Scientific review asks whether the argument and evidence are sound. Narrative review asks whether we still answered the original question, or replaced it with an easier one. Neither substitutes for the other. Negative tests and corrections stay visible; failed translations do not erase their originating images.
-
-## Provenance and source discipline
-
-The [YM contract](RESEARCH_CONTRACT.md) targets an actual-source normalized gauge-invariant connected physical-distance estimate, including full footprints, cutoff/volume/stage, terminal covariance, scale increments and later spectral reconstruction. Non-YM questions keep their own contract.
-
-- Construction: `yang-mills-group/OpenAI-YM-20261028`, historical pin `3456e5e75cf8d4cd558955a5c7638fba2d68f464`; reopen actual current declarations for new work.
-- Related research: `rohanarun/yang-mills-mass-gap-auto-research`, historical pin `ff784a0ae4a886580dfb8e0c7aa4e9dac6ce94f6`; check primary dependency modules and relevant PRs before novelty claims.
-- [Run index](RUN_INDEX.md) and historical `runs/` preserve original artifacts/hashes. Later immutable reviews may supersede earlier claims.
-- [Workshop overview](lab/factory/README.md), [dashboard protocol](dashboard/README.md), [local queue tests](lab/factory/test_pool_rules.py).
-
-Research artifacts stay on private role-by-task branches; shared publication pointers require a queue lease. The existing lightweight dashboard workflow alone may write generated data to main. Historical STATE/CLAIM/HANDOFF pointers and older task registries do not control the v2 pool. Disabled legacy tasks and the unrelated prediction watch are unchanged.
-
-This is an independent research repo, not an upstream Lean fork. Local bootstrap `a633360` remains in the original bundle; remote import `6f86213` preserved that snapshot. No assistant review is independent human peer review.
-
-## Local checks
-
-```sh
-python3 scripts/check_catalog.py
-python3 -m compileall -q runs
-(cd lab/factory && python3 -m unittest -v test_pool_rules.py)
+```mermaid
+flowchart TD
+    Q["Question and source material"] --> P["Bounded, authorized study"]
+    P --> E["Investigation and evidence"]
+    E --> R["Separate assistant review"]
+    R --> S["Synthesis: continue, narrow or stop"]
+    S --> M["Reusable methods and constraints"]
+    M -->|"Inform later authorized work"| P
+    R -->|"Correction or missing evidence"| P
 ```
 
-Integrity, syntax and local transition checks are not mathematical proof verification or a distributed-scheduler guarantee.
+Before a study starts, it states the question, domain, assumptions, controls,
+what would count against the idea, and when to stop. Results retain exact source
+versions and an explicit evidence class. A separate reviewer checks scientific
+correctness and whether the work still answers the originating question.
+Synthesis keeps positive and negative findings and decides what follows.
+
+Independent assistant review is part of the research process; it is not human
+peer review or a guarantee of correctness. A negative result can complete a
+useful investigation. See the [research contract](RESEARCH_CONTRACT.md).
+
+## The graph remembers useful moves
+
+The graph indexes findings, methods, concepts, named algorithms and their
+relationships. A connection records its direction, prerequisites, evidence,
+and the information it preserves or loses. Exact representations, one-way
+reductions, lossy summaries and analogies remain distinct.
+
+Future work can search for a relevant method, check its conditions and record
+what happened when it was used. A familiar algorithm name or a well-connected
+node is a search handle, not proof or a measured cost advantage. A new
+generalization or composition receives its own assessment.
+
+- [Method memory](lab/factory/engine/METHOD_MEMORY.md): retrieval, use, costs,
+  extraction and independent assessment.
+- [Method cartography](lab/factory/engine/METHOD_CARTOGRAPHY.md): information
+  carried across a route, failed transfers and scoped compositions.
+- [Live method catalog](https://github.com/bombadil-labs/research-lab/blob/research/project-coordination/lab/factory/knowledge/METHODS.json)
+  and [attributed graph](https://github.com/bombadil-labs/research-lab/blob/research/project-coordination/lab/factory/knowledge/GRAPH.json).
+
+## People and recurring work
+
+| Role | Responsibility |
+| --- | --- |
+| People and the front desk | Shape questions, contribute expertise, challenge explanations and approve new directions. Myk currently coordinates the front desk. |
+| Research workers and reviewers | Execute bounded admitted work, preserve evidence and review exact results with contributor separation. |
+| Graph curator | Audit existing evidence, improve scoped descriptions and request experiments when new evidence is needed. The curator does not run experiments. |
+| Literature scout | Read primary research and populate a source-backed, proposal-only backlog. A lead does not automatically become a project or an accepted graph claim. |
+| Health/reconciliation | Check operational state and recover existing work before considering a retry. |
+
+The [worker handbook](lab/factory/WORKER_POOL.md),
+[cultivation contract](lab/factory/engine/CULTIVATION.md) and
+[discovery contract](lab/factory/engine/DISCOVERY.md) describe their boundaries.
+[Standing questions](lab/factory/engine/STANDING_QUESTIONS.md) let a curiosity
+outlive a single project: genuine exhaustion can lead to proposals for new
+bounded work, with human selection of new directions.
+
+## Working records and source packets
+
+The [program directory](lab/factory/research-programs) includes packets for
+arithmetic-of-the-remainder work, spectral-structure questions, domain transport
+and graph cultivation. A packet is not evidence that a program is active or that
+its hypothesis is established; consult its authorization and canonical results.
+
+| Location | Purpose |
+| --- | --- |
+| `docs/` | Introductions, contribution context and history |
+| `lab/factory/engine/` | Gateway, recovery, evidence and method-memory implementation |
+| `lab/factory/research-programs/` | Frozen program designs and their sources |
+| `lab/factory/knowledge/methods/` | Method policy, vocabulary, registered extractions and examples |
+| `research/factory-work` branch | Append-only research artifacts |
+| `research/new-project-review` branch | Exact-result review artifacts |
+| `research/project-coordination` branch | Canonical task state, decisions, receipts and generated knowledge views |
+| `dashboard/` | Protected display built from recorded evidence |
+| `runs/`, `catalog.json`, `CLAIMS.json`, `SOURCE_PINS.json` | Historical research archive; not the live assignment system |
+
+Only the trusted gateway changes canonical task state and shared projections.
+Registered workers submit immutable commands in their assigned lanes and act
+only after accepted receipts. Repository access alone does not create a worker
+identity, review independence or research authorization. Outside-source imports
+currently need an explicit provenance and integration handoff; see
+[Contributing](CONTRIBUTING.md#importing-existing-work).
+
+## Development checks
+
+Use checks relevant to the change. The gateway’s existing regression suite is:
+
+```sh
+python3 -m unittest discover -s lab/factory/tests -v
+```
+
+Method and route examples have bounded engineering evals:
+
+```sh
+python3 lab/factory/engine/method_evals.py
+python3 lab/factory/engine/cartography_evals.py
+```
+
+See [dashboard development](dashboard/README.md) for its own inputs and checks.
+`scripts/check_catalog.py` checks the historical artifact inventory; it does not
+check current queue health. Engineering checks are not mathematical proof
+verification or evidence of an overall research speedup.

@@ -554,6 +554,15 @@
       }
     },
     {
+      "id": "artifact:2183f6a3c74a6715ab6d2c99411b37f910a7f51b97492c76e0db2297061daf70",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "f1f4775001d7196eaa1697e3f52011ad7e700261",
+        "path": "lab/factory/work/CHEB26-A1/W1-CHEB26-A1-20261128-r661-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:24b1d9bc07097e583a2ffb40b684264f72594fa578d62848900118075f3d77d9",
       "kind": "ArtifactRevision",
       "ref": {
@@ -4116,6 +4125,40 @@
       ]
     },
     {
+      "id": "claim:20285d63ecad3c0457b6feb027e104ca2fdbe83e42a37219248d595f05e4c8b3",
+      "kind": "ClaimRevision",
+      "logical_id": "CHEB26-A1-finite-bridge",
+      "statement": "The source obtains B*zeroSumW(B)<=log(B/pi)^2/(2*pi)+1/2 under RH and B>=50 via nonnegative finite-set bounds, derivative domination and monotonicity with a separate inverse-norm-square endpoint bound, then a tsum upper bound; not by interchanging an infinite sum and integral.",
+      "scope": {
+        "domain": "pinned ZeroSum/Bound.lean",
+        "target": "Contract Z proof-interface audit"
+      },
+      "assumptions": [
+        "RH",
+        "B>=50",
+        "multiplicity and denominator positivity",
+        "imported inverse-norm-square summability and total <=1/20"
+      ],
+      "limitations": [
+        "No independent derivation of imported prerequisites",
+        "No consumer theorem traversal beyond Main and README",
+        "No general transport claim"
+      ],
+      "evidence_level": "literature-synthesis",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "b02bcd64ad6d09648127c181ccb01dc975ad0d62",
+          "path": "lab/factory/work/CHEB26-A1/W1-CHEB26-A1-20261128-r661-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "5bf52380b1a6df7f4ae1a4c44d92c4b1149af9c0",
+          "path": "lab/factory/work/CHEB26-A1/W1-CHEB26-A1-20261128-r661-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
       "id": "claim:2107b9f810dcb07cb4fa07cf1cae27c4907b146bd7dcd27c455c0d9dd2569966",
       "kind": "ClaimRevision",
       "logical_id": "RELAY26-A1-ask-transport",
@@ -5705,6 +5748,38 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "a87f1a8a2678923695ddb8ed0d9576935e1f6686",
           "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/eca54_output.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:70558022e4a877ce786bd7621ec5a734a411836a046be9d91a0f4191345f1929",
+      "kind": "ClaimRevision",
+      "logical_id": "CHEB26-A1-identity-estimate",
+      "statement": "At the pinned Schoenfeld source, hasSum_poisson assumes RH and beta>0; re_logDeriv_riemannXi_le assumes beta>=5/2 but not RH. The first is a HasSum identity with natural analytic multiplicity, the second a real-axis upper estimate.",
+      "scope": {
+        "domain": "pinned existing Lean source",
+        "target": "real-axis xi observer and weighted zero aggregate"
+      },
+      "assumptions": [
+        "RH for spectral identity",
+        "beta>0; beta>=5/2 for upper estimate",
+        "imported Hadamard, nonvanishing and real-axis estimates"
+      ],
+      "limitations": [
+        "No independent proof or build",
+        "No individual zero reconstruction or global noninjectivity theorem"
+      ],
+      "evidence_level": "literature-synthesis",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "b02bcd64ad6d09648127c181ccb01dc975ad0d62",
+          "path": "lab/factory/work/CHEB26-A1/W1-CHEB26-A1-20261128-r661-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "5bf52380b1a6df7f4ae1a4c44d92c4b1149af9c0",
+          "path": "lab/factory/work/CHEB26-A1/W1-CHEB26-A1-20261128-r661-v1/SOURCE-MANIFEST.json"
         }
       ]
     },
@@ -15149,6 +15224,11 @@
       "question_id": "rh26-analytic-observers"
     },
     {
+      "id": "question:rh26-chebyshev-weighted-zero-observer",
+      "kind": "Question",
+      "question_id": "rh26-chebyshev-weighted-zero-observer"
+    },
+    {
       "id": "question:rh26-corrected-gain-source-ledger",
       "kind": "Question",
       "question_id": "rh26-corrected-gain-source-ledger"
@@ -22488,6 +22568,30 @@
       ]
     },
     {
+      "id": "assertion:5f9526c25376867a1e75fe556ff3e865769f9bcb3cb850da671246e0fe3a5b2e",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:20285d63ecad3c0457b6feb027e104ca2fdbe83e42a37219248d595f05e4c8b3"
+        ],
+        "artifact": [
+          "artifact:2183f6a3c74a6715ab6d2c99411b37f910a7f51b97492c76e0db2297061daf70"
+        ],
+        "question": [
+          "question:rh26-chebyshev-weighted-zero-observer"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "f1f4775001d7196eaa1697e3f52011ad7e700261",
+        "path": "lab/factory/work/CHEB26-A1/W1-CHEB26-A1-20261128-r661-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-28T20:15:18.556430Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:5ff894ba700e0f2e6b3e2cd9c9b7f8f9273098be1775d2a934f313ca6f4624ee",
       "predicate": "algorithm_anchor",
       "roles": {
@@ -29636,6 +29740,30 @@
       ]
     },
     {
+      "id": "assertion:f8da1aceaf92f5f4c23c0824c2799c8c886c96811766654bab948f9a1ad8ae75",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:70558022e4a877ce786bd7621ec5a734a411836a046be9d91a0f4191345f1929"
+        ],
+        "artifact": [
+          "artifact:2183f6a3c74a6715ab6d2c99411b37f910a7f51b97492c76e0db2297061daf70"
+        ],
+        "question": [
+          "question:rh26-chebyshev-weighted-zero-observer"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "f1f4775001d7196eaa1697e3f52011ad7e700261",
+        "path": "lab/factory/work/CHEB26-A1/W1-CHEB26-A1-20261128-r661-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-28T20:15:18.556430Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:f8df502bb2e7dde4a3b3b5c035267d3b2813fe281935b25485c1c15a6b3dc0ce",
       "predicate": "reported_in",
       "roles": {
@@ -30061,5 +30189,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "139f17804f8aa535c162e6315e6945fddf9602668ea8733d37c74fa39ae11592",
-  "content_sha256": "c169012759519eef1868e1e97b79336e93503571d487ce86b4806d8a8ab108ef"
+  "content_sha256": "f75ac842a252fec2e47408c863422ac8c8bd78664f0737814ed3cc138f92093e"
 }

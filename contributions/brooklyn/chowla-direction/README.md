@@ -5,6 +5,12 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
+**Executed follow-up:** Brooklyn subsequently authorized a bounded contributor
+investigation. The [Gram-lattice probe](gram-probe/FINDINGS.md) now records an
+exact encoding, a scoped obstruction to using its integrality/index alone,
+and reproducible finite checks. That candidate is stopped; the larger direction
+remains a proposal. These are contributor results awaiting lab assessment.
+
 ## Origin and intended result
 
 Brooklyn's request: “Proving the Chowla conjecture using the methods learned
@@ -221,5 +227,6 @@ their credit. `codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a:/root/continuation`
 provided preparation QA on the target, controls and stopping conditions; this
 is a contributing role, not independent lab review. Contributor mapping is
 declared lineage, not installed lab review
-eligibility. No new Chowla proof, Lean compilation, experiment, or independent
-scientific assessment is claimed by this submission.
+eligibility. No new Chowla proof, Lean compilation or independent scientific
+assessment is claimed. The linked follow-up records the experiment actually run;
+the original proposal itself contained no execution evidence.

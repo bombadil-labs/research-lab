@@ -179,6 +179,11 @@ This norm change is not a completed replacement of the source's local
 structure theorem. Global structure, nilsequence complexity and the
 arithmetic estimates T and M also remain separate obligations.
 
+Follow-up: [QUADRATIC-PATTERNS.md](QUADRATIC-PATTERNS.md) handles one
+supplied parallelogram using top-coefficient budget `C` and derivative
+budget `C^2`, with output parameter `12C` and an explicit smallness
+condition. Selecting enough such patterns and retaining edges remain open.
+
 ## Attribution and requested check
 
 Brooklyn supplied the Chowla direction. In session

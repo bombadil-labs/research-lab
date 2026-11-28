@@ -1,0 +1,20 @@
+{
+  "schema": "lab-operational-recovery-note-v1",
+  "worker": "W3",
+  "observed_at": "2026-11-28T05:50:07.162Z",
+  "original": {
+    "commit": "8e122b2d09c793a5cbc89fab39ba33f336f0eb26",
+    "path": "lab/factory/commands/2026-11-28/W3-relay26-a1-complete-r536-20261128-v1.json",
+    "blob_sha": "8305fbe4ce0c63da62193bc0ab5d4020597ba44f"
+  },
+  "gateway_failure": "https://github.com/bombadil-labs/research-lab/actions/runs/46109140373",
+  "reason": "Actual gateway log at 04:47:56 UTC: Command filename/ID mismatch, before process/receipt. Missing id and wrong token key. Exact unconsumed malformed bytes preserved outside inbox; no history rewrite, no POOL edit. Prior scheduler invocation ebe16cda-ee4c-8333-978b-72f6333062c6 completed 04:49:24Z; original admission valid until 06:14:12Z. Heartbeat required before completion.",
+  "original_receipt_checks": {
+    "coord": "7b662ddc3ec76a3c4312ca9921b34bdba14c004f",
+    "standalone": "404",
+    "embedded": "absent",
+    "receipt_index": "absent",
+    "consumed_index": "absent"
+  },
+  "permanent_recommendation": "Validate command envelope before push; gateway should isolate malformed unconsumed files rather than abort all lanes."
+}

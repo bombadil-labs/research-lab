@@ -116,6 +116,43 @@ class GuardedRevisionRebase(TestCase):
         self.assertIsNone(s['_engine']['cultivation']['pending_effect'])
         self.assert_replay(anchor,s)
 
+    def test_actual_cadence_change_ack_rebases_only_after_preparation(self):
+        s = installed()
+        cv.schedule_intent(s,6,'waiting-for-research',EMPTY['epoch'],FACT.now)
+        anchor = deepcopy(s)
+        c,f = schedule_command(s,'cultivation_schedule_prepare')
+        advanced = advance(s)
+        s,r = apply(advanced,c,CURATOR,f)
+        self.assertIn('revision_rebase',r)
+        c,f = schedule_command(s,'cultivation_schedule_ack',**observation(hours=6))
+        advanced = advance(s,cid='before-changed-cadence-ack')
+        wrong = replace(f,cultivation={**f.cultivation,
+            'scheduler':{**f.cultivation['scheduler'],'hours':3}})
+        with self.assertRaises(Rejected):
+            apply(advanced,c,CURATOR,wrong)
+        out,r = apply(advanced,c,CURATOR,f)
+        self.assertIn('revision_rebase',r)
+        self.assertEqual(out['_engine']['cultivation']['scheduler']['last_observation']['hours'],6)
+        self.assertIsNone(out['_engine']['cultivation']['pending_effect'])
+        self.assert_replay(anchor,out)
+
+    def test_disabled_effect_stays_strict_even_after_unrelated_advance(self):
+        s = installed()
+        cv.schedule_intent(s,None,'idle-exhausted',EMPTY['epoch'],FACT.now)
+        c,f = schedule_command(s,'cultivation_schedule_prepare')
+        with self.assertRaisesRegex(Rejected,'changed or non-enabled'):
+            apply(advance(s),c,CURATOR,f)
+
+    def test_worker_claim_can_advance_during_maintenance_open(self):
+        s = installed()
+        task(s,'a').update(deepcopy(task(state(),'a')))
+        c,f = open_command(s)
+        advanced,_ = apply(s,cmd(s,'claim','a'),W1,FACT)
+        out,r = apply(advanced,c,CURATOR,f)
+        self.assertIn('revision_rebase',r)
+        self.assertEqual(task(out,'a')['status'],'running')
+        self.assert_replay(s,out)
+
     def test_stale_scheduler_readback_generation_and_config_fail_closed(self):
         s = installed()
         cv.schedule_intent(s,3,'inspected',EMPTY['epoch'],FACT.now)

@@ -192,6 +192,12 @@ correlation threshold and rational denominators. Stop a proposed extension
 if its losses depend on the interval length in a way the iteration cannot
 pay. Do not invoke (Q) as a replacement for that missing extraction.
 
+Follow-up: [QUADRATIC-CLUSTERS.md](QUADRATIC-CLUSTERS.md) identifies existing
+MRTTZ polynomial extraction/CRT and supplies a local rooted cluster lift.
+It leaves quantitative long propagation and the arithmetic conclusion open;
+the earlier extraction question should not be read as claiming that
+polynomial large-spectrum or CRT results do not already exist.
+
 The analytic source machinery remains attributed to Pilatte and Walsh.
 Brooklyn supplied the Chowla/RH research direction. In session
 `codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a`, `/root` proposed the squared

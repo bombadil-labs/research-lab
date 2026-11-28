@@ -308,6 +308,11 @@ preservation, and explains why the metric here cannot provide that exact
 conclusion. It also tracks the physical scales and identifies the separate
 multiplicative root movement required for replication.
 
+[QUADRATIC-LIFT.md](QUADRATIC-LIFT.md) now supplies a separate common-root
+lemma for the graded physical relation used in the pattern, replication
+and covering notes. It retains real anchors and sharp separate budgets;
+the canonical-anchor `rho` results above are preserved as stated.
+
 ## Attribution and requested check
 
 Brooklyn supplied the research direction. In source session

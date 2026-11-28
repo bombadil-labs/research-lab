@@ -4,8 +4,9 @@ The ordered graded relation from [QUADRATIC-PATTERNS.md](QUADRATIC-PATTERNS.md)
 and the two-path lemma in [QUADRATIC-REPLICATION.md](QUADRATIC-REPLICATION.md)
 support an efficient cluster cover and a bound on irregular occurrences.
 The output diameters are `64C` for covering and `512C` for regularity.
-These statements organize supplied clusters; they do not yet construct
-common-root lifts for those clusters or prove a local structure theorem.
+These statements organize supplied clusters. The complementary
+[QUADRATIC-LIFT.md](QUADRATIC-LIFT.md) constructs their common roots under
+its stated hypotheses; these ingredients do not yet prove a local structure theorem.
 
 The mechanisms are adapted from Cedric Pilatte,
 [arXiv:2604.26564v1, Lemmas 6.9 and 7.1-7.4](https://arxiv.org/html/2604.26564v1#S7).
@@ -199,10 +200,10 @@ with their displayed smallness conditions, and not to an unspecified
 quadratic graph.
 
 Covering, regularity and conditional replication are now available as
-local ingredients. To assemble a structure theorem, the common-root lift
-must be proved with this same graded relation, moving physical anchors
-and precise scale conventions. The earlier canonical-anchor `rho` lemma
-cannot simply be substituted unchanged. Initial-cluster extraction and
+local ingredients. [QUADRATIC-LIFT.md](QUADRATIC-LIFT.md) supplies the
+common-root lift with this same graded relation, real physical anchors
+and precise scale conventions. Its smallness condition must be checked
+at the actual expanded cluster parameter. Initial-cluster extraction and
 the simultaneous exceptional-edge estimates must also be checked before
 claiming near-all retention. Long propagation, global structure, full
 nilsequence control and arithmetic T/M remain unproved.

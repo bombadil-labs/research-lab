@@ -180,9 +180,11 @@ stops at the written lift and its contributor checks.
 This supplies the lift for the same graded relation used in
 [QUADRATIC-COVERING.md](QUADRATIC-COVERING.md). When applying it to an
 expanded cluster, its actual parameter must satisfy the smallness bound;
-the original cluster's bound does not automatically suffice. Initial
-cluster extraction and simultaneous exceptional-edge estimates remain
-before a local structure theorem. Near-all retention, long propagation,
+the original cluster's bound does not automatically suffice.
+[QUADRATIC-INITIAL-CLUSTERS.md](QUADRATIC-INITIAL-CLUSTERS.md) now supplies
+initial clusters under explicit graph hypotheses. Simultaneous
+exceptional-edge estimates remain before a local structure theorem.
+Near-all retention, long propagation,
 global structure, full nilsequence control, weighted RMS centering and
 the full twisted moment M remain unproved.
 

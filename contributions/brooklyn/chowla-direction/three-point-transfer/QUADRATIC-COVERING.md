@@ -203,8 +203,10 @@ Covering, regularity and conditional replication are now available as
 local ingredients. [QUADRATIC-LIFT.md](QUADRATIC-LIFT.md) supplies the
 common-root lift with this same graded relation, real physical anchors
 and precise scale conventions. Its smallness condition must be checked
-at the actual expanded cluster parameter. Initial-cluster extraction and
-the simultaneous exceptional-edge estimates must also be checked before
+at the actual expanded cluster parameter.
+[QUADRATIC-INITIAL-CLUSTERS.md](QUADRATIC-INITIAL-CLUSTERS.md) supplies
+initial clusters from a dense graph with sharp positional relations.
+The simultaneous exceptional-edge estimates must still be checked before
 claiming near-all retention. Long propagation, global structure, full
 nilsequence control and arithmetic T/M remain unproved.
 

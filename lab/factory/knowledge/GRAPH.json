@@ -11243,6 +11243,136 @@
       ]
     },
     {
+      "id": "method:60ccff5e5651932ebe03d99407a07c7c0df4f53912f4d9a3a49d570683513830",
+      "kind": "MethodRevision",
+      "revision_id": "method:60ccff5e5651932ebe03d99407a07c7c0df4f53912f4d9a3a49d570683513830",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "24d67aee6168a3cf79f519cd955da5f320d35fd9",
+        "path": "lab/factory/cultivation/runs/maint:CURATOR-open-10da444b-6970-8333-b398-301b48fe76a4-r639/10da444b-6970-8333-b398-301b48fe76a4/METHODS.json",
+        "method_id": "gram-convex-feasibility",
+        "method_sha256": "3db28a87d161cf91d6f4376c70bffc477149bb084c40020d882e7492c94b4c74"
+      },
+      "method": {
+        "id": "gram-convex-feasibility",
+        "title": "Separate Gram feasibility, constructive repair and probabilistic margin",
+        "kind": "algorithm",
+        "purpose": "Map a source-defined algebraic repair question to a small geometric optimization with the same feasibility answer.",
+        "scope": "The six incident fundamental SU(2) plaquettes of one variable link with fixed realizable exterior staples in the source nondegenerate four-dimensional periodic geometry, threshold 0<t<=1, and correctly oriented unit quaternion vectors q_a; probability statements only under the specified selected output law with the source positive conditional-density bound.",
+        "procedure": "Rotate or invert each word so the variable link appears first positively; use the source trace/chord convention. For exact realizable C_ab=q_a dot q_b, minimize lambda^T C lambda on the probability simplex to obtain rho squared. Set c=1-t^2/2>0. The source establishes feasibility of all six chord constraints iff rho>=c. Only if rho>=c>0 and the oriented q_a are retained, form the closest hull point r from a minimizing convex combination and return u=r/rho as a certified repair. A Gram-only input certifies feasibility but does not supply the physical quaternion direction. For positive Haar volume require the source strict slack rho>=1-(t-epsilon)^2/2 with 0<epsilon<t; for a conditional probability lower bound additionally require the source selected-law positive conditional-density floor. Check other frozen incident plaquettes separately for site unflagging. Preserve the hostile rectangle boundary obstruction and the tangent-cap example; neither the local criterion nor its probability margin proves mixing.",
+        "inputs": "Six correctly oriented fixed staple quaternions and threshold, or their exact realizable Gram matrix; retain the vectors for an actual repair direction. For probability bounds also retain the specified conditional-density floor and strict slack.",
+        "outputs": "Exact six-constraint feasibility certificate; a repair direction only with feasible positive threshold and retained vectors; optional strict-margin Haar-ball certificate and, with the specified density premise, a conditional probability bound. Separate frozen-plaquette guard for site unflagging.",
+        "concepts": [
+          "gauge-orbit",
+          "gram-matrix",
+          "convex-geometry",
+          "quadratic-program",
+          "adequacy"
+        ],
+        "preconditions": [
+          {
+            "key": "fixed_exterior_staples",
+            "equals": true,
+            "meaning": "Only the selected link varies; exterior staple data are fixed."
+          },
+          {
+            "key": "positive_cap_threshold",
+            "equals": true,
+            "meaning": "The required dot-product threshold c is positive."
+          },
+          {
+            "key": "realizable_staple_gram",
+            "equals": true,
+            "meaning": "Gram entries are exact and arise from the six oriented unit staple quaternions in the declared geometry."
+          }
+        ],
+        "assumptions": [
+          "Quaternion trace/chord conventions and all six orientations are checked.",
+          "Constructive repair requires rho>=c>0 and retained oriented quaternion coordinates. A positive conditional probability bound uses the source selected output law and its verified density premise."
+        ],
+        "limitations": [
+          "The elementary convex projection theorem is known mathematics.",
+          "Weak feasibility can have zero Haar volume.",
+          "Repair of incident plaquettes does not automatically repair a site or prove mixing.",
+          "Gram alone does not reconstruct the full boundary orbit or physical repair direction.",
+          "The source finite controls and written arguments are not a Lean verification or a proof of physical decay."
+        ],
+        "failure_modes": [
+          "Discarding joint Gram entries.",
+          "Claiming max-min sphere equality at rho=0 beyond the positive-threshold criterion.",
+          "Ignoring exterior boundary-flux obstruction.",
+          "Treating rho>0 as sufficient at the actual threshold.",
+          "Returning a physical quaternion direction from Gram-only data.",
+          "Inferring selected-law probability from weak feasibility or an unverified density bound."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "runs/ym_phase2_flux_repair_2026-11-13/RESEARCH_CHECKPOINT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "convex-quadratic-programming",
+            "name": "Convex quadratic programming",
+            "relationship": "uses",
+            "note": "A simplex-constrained positive-semidefinite quadratic form computes squared distance to the convex hull.",
+            "aliases": [
+              "QP"
+            ]
+          },
+          {
+            "id": "euclidean-projection",
+            "name": "Euclidean projection onto a convex set",
+            "relationship": "uses",
+            "note": "The closest-point inequality supplies the repair direction.",
+            "aliases": []
+          }
+        ],
+        "mappings": [
+          {
+            "from": "gauge-orbit",
+            "to": "quadratic-program",
+            "relation": "one-way-reduction",
+            "meaning": "Encode the one-link joint chord feasibility question by its six-staple Gram matrix.",
+            "preserves": [
+              "The specified six-chord feasibility answer for the positive threshold"
+            ],
+            "loses": [
+              "Physical quaternion repair direction unless the original oriented vectors are retained",
+              "Full boundary orbit and conditional probability mass without extra source premises"
+            ]
+          }
+        ],
+        "evidence_level": "written-argument",
+        "aliases": [],
+        "revision_of": {
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "method_id": "gram-convex-feasibility",
+          "method_sha256": "3581c2733c98acf22c674b8d328409de86f26b2c2a2bb52520369cf34757593c",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "repository": "bombadil-labs/ym-frontier-lab"
+        },
+        "revision_relation": "qualifies"
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "24d67aee6168a3cf79f519cd955da5f320d35fd9",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-10da444b-6970-8333-b398-301b48fe76a4-r639/10da444b-6970-8333-b398-301b48fe76a4/METHODS.json"
+        },
+        "task_id": "maint:CURATOR-open-10da444b-6970-8333-b398-301b48fe76a4-r639",
+        "contributors": [
+          "CURATOR",
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "id": "method:62787b4a71dfcbe90edd9ecbc3ebcee0e7d5a6adaa313c2deff9699c1961b608",
       "kind": "MethodRevision",
       "revision_id": "method:62787b4a71dfcbe90edd9ecbc3ebcee0e7d5a6adaa313c2deff9699c1961b608",
@@ -17202,6 +17332,30 @@
       ]
     },
     {
+      "id": "assertion:05b21abc060943ec9d6bb080da455f108f89383ee3291a3c62e3a09df1788ca0",
+      "predicate": "method_revision_relation",
+      "roles": {
+        "revision": [
+          "method:60ccff5e5651932ebe03d99407a07c7c0df4f53912f4d9a3a49d570683513830"
+        ],
+        "prior": [
+          "method:6943c0e08cbc9b888ac332eeb897615d62d6d116cadc00427eb24ca4a4e2447c"
+        ]
+      },
+      "relationship": "qualifies",
+      "scope": "The six incident fundamental SU(2) plaquettes of one variable link with fixed realizable exterior staples in the source nondegenerate four-dimensional periodic geometry, threshold 0<t<=1, and correctly oriented unit quaternion vectors q_a; probability statements only under the specified selected output law with the source positive conditional-density bound.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "24d67aee6168a3cf79f519cd955da5f320d35fd9",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-10da444b-6970-8333-b398-301b48fe76a4-r639/10da444b-6970-8333-b398-301b48fe76a4/METHODS.json",
+          "method_id": "gram-convex-feasibility",
+          "method_sha256": "3db28a87d161cf91d6f4376c70bffc477149bb084c40020d882e7492c94b4c74"
+        }
+      ],
+      "authority": "attributed revision relation; no automatic replacement or support"
+    },
+    {
       "id": "assertion:05fc7b1a02e1071c417598f50178f20e798b480d0b181db4050cbd3f91313c3c",
       "predicate": "used_method",
       "roles": {
@@ -17589,6 +17743,28 @@
       "asserted_by": "front-desk importer of the pinned W3 review; not a new verification",
       "recorded_at": "2026-11-15T04:00:00Z",
       "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:0d4f89f92b1d9aa12010c0833debdbcf04da3d139be4bf9f74163da1847f0e9e",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:60ccff5e5651932ebe03d99407a07c7c0df4f53912f4d9a3a49d570683513830"
+        ],
+        "concept": [
+          "concept:gram-matrix"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "24d67aee6168a3cf79f519cd955da5f320d35fd9",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-10da444b-6970-8333-b398-301b48fe76a4-r639/10da444b-6970-8333-b398-301b48fe76a4/METHODS.json",
+          "method_id": "gram-convex-feasibility",
+          "method_sha256": "3db28a87d161cf91d6f4376c70bffc477149bb084c40020d882e7492c94b4c74"
+        }
+      ]
     },
     {
       "id": "assertion:0d681dc86c8268317c324575965da94bb5cc6be272890ed10584716114936b45",
@@ -18875,6 +19051,28 @@
         ]
       },
       "scope": "Retrieval vocabulary hierarchy"
+    },
+    {
+      "id": "assertion:213ba9b04c6741daf60f0d9760428383b333bc7e7e1f743a6eaf7518e43cf86a",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:60ccff5e5651932ebe03d99407a07c7c0df4f53912f4d9a3a49d570683513830"
+        ],
+        "concept": [
+          "concept:quadratic-program"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "24d67aee6168a3cf79f519cd955da5f320d35fd9",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-10da444b-6970-8333-b398-301b48fe76a4-r639/10da444b-6970-8333-b398-301b48fe76a4/METHODS.json",
+          "method_id": "gram-convex-feasibility",
+          "method_sha256": "3db28a87d161cf91d6f4376c70bffc477149bb084c40020d882e7492c94b4c74"
+        }
+      ]
     },
     {
       "id": "assertion:2310ba90c3ba58305e02b72006ed152665985bcb6bb4b1fdb626cca18c8465fd",
@@ -22592,6 +22790,30 @@
       ]
     },
     {
+      "id": "assertion:7093e4c8bc6e8b46f2d27ade4f206e03a27a7fdecd977c033d57fccbcba674b4",
+      "predicate": "algorithm_anchor",
+      "roles": {
+        "method": [
+          "method:60ccff5e5651932ebe03d99407a07c7c0df4f53912f4d9a3a49d570683513830"
+        ],
+        "algorithm": [
+          "algorithm:euclidean-projection"
+        ]
+      },
+      "relationship": "uses",
+      "scope": "The six incident fundamental SU(2) plaquettes of one variable link with fixed realizable exterior staples in the source nondegenerate four-dimensional periodic geometry, threshold 0<t<=1, and correctly oriented unit quaternion vectors q_a; probability statements only under the specified selected output law with the source positive conditional-density bound.",
+      "note": "The closest-point inequality supplies the repair direction.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "24d67aee6168a3cf79f519cd955da5f320d35fd9",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-10da444b-6970-8333-b398-301b48fe76a4-r639/10da444b-6970-8333-b398-301b48fe76a4/METHODS.json",
+          "method_id": "gram-convex-feasibility",
+          "method_sha256": "3db28a87d161cf91d6f4376c70bffc477149bb084c40020d882e7492c94b4c74"
+        }
+      ]
+    },
+    {
       "id": "assertion:70a39ccc938236a48988191a24aac324a08a06b430b39f42d30a2acf86e5699b",
       "predicate": "algorithm_anchor",
       "roles": {
@@ -24163,6 +24385,28 @@
       ]
     },
     {
+      "id": "assertion:9128b8f9520016fb9817c3bdd8f09cdcbb8b44264b6fdce4ad2f44185caea368",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:60ccff5e5651932ebe03d99407a07c7c0df4f53912f4d9a3a49d570683513830"
+        ],
+        "concept": [
+          "concept:adequacy"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "24d67aee6168a3cf79f519cd955da5f320d35fd9",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-10da444b-6970-8333-b398-301b48fe76a4-r639/10da444b-6970-8333-b398-301b48fe76a4/METHODS.json",
+          "method_id": "gram-convex-feasibility",
+          "method_sha256": "3db28a87d161cf91d6f4376c70bffc477149bb084c40020d882e7492c94b4c74"
+        }
+      ]
+    },
+    {
       "id": "assertion:9163a75d69a9fdbe98c04fa9849298035815f8f38eefeef7d062563af2f53ea6",
       "predicate": "broader_concept",
       "roles": {
@@ -25112,6 +25356,30 @@
       ]
     },
     {
+      "id": "assertion:a17100aa4e2a415ff6baa132596f84a2153eefdeb7a3a994fe53a648566bb908",
+      "predicate": "algorithm_anchor",
+      "roles": {
+        "method": [
+          "method:60ccff5e5651932ebe03d99407a07c7c0df4f53912f4d9a3a49d570683513830"
+        ],
+        "algorithm": [
+          "algorithm:convex-quadratic-programming"
+        ]
+      },
+      "relationship": "uses",
+      "scope": "The six incident fundamental SU(2) plaquettes of one variable link with fixed realizable exterior staples in the source nondegenerate four-dimensional periodic geometry, threshold 0<t<=1, and correctly oriented unit quaternion vectors q_a; probability statements only under the specified selected output law with the source positive conditional-density bound.",
+      "note": "A simplex-constrained positive-semidefinite quadratic form computes squared distance to the convex hull.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "24d67aee6168a3cf79f519cd955da5f320d35fd9",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-10da444b-6970-8333-b398-301b48fe76a4-r639/10da444b-6970-8333-b398-301b48fe76a4/METHODS.json",
+          "method_id": "gram-convex-feasibility",
+          "method_sha256": "3db28a87d161cf91d6f4376c70bffc477149bb084c40020d882e7492c94b4c74"
+        }
+      ]
+    },
+    {
       "id": "assertion:a4dc4ee7cee299d2f819a4e050cf1c3504795b36d57ca7c5a611daaee7fd8e85",
       "predicate": "assessed_method",
       "roles": {
@@ -25816,6 +26084,28 @@
       "asserted_by": "W2",
       "recorded_at": "2026-11-24T23:28:15.210735Z",
       "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:b2cda29773ae3313ac0058278245ba930f41b5ca62f916b7b07c43530bd3e3fa",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:60ccff5e5651932ebe03d99407a07c7c0df4f53912f4d9a3a49d570683513830"
+        ],
+        "concept": [
+          "concept:gauge-orbit"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "24d67aee6168a3cf79f519cd955da5f320d35fd9",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-10da444b-6970-8333-b398-301b48fe76a4-r639/10da444b-6970-8333-b398-301b48fe76a4/METHODS.json",
+          "method_id": "gram-convex-feasibility",
+          "method_sha256": "3db28a87d161cf91d6f4376c70bffc477149bb084c40020d882e7492c94b4c74"
+        }
+      ]
     },
     {
       "id": "assertion:b319eef59443136df4d11e4adfba37f8be6d0e8f40196c0d2913cdaec2f8c795",
@@ -27020,6 +27310,44 @@
         }
       ],
       "authority": "attributed revision relation; no automatic replacement or support"
+    },
+    {
+      "id": "assertion:ce095da647d4aa8a68bcec46f3d55a5510129a20cc2be2b0cfb6ff9e0e7993ba",
+      "predicate": "representation_mapping",
+      "roles": {
+        "method": [
+          "method:60ccff5e5651932ebe03d99407a07c7c0df4f53912f4d9a3a49d570683513830"
+        ],
+        "from": [
+          "concept:gauge-orbit"
+        ],
+        "to": [
+          "concept:quadratic-program"
+        ]
+      },
+      "scope": "The six incident fundamental SU(2) plaquettes of one variable link with fixed realizable exterior staples in the source nondegenerate four-dimensional periodic geometry, threshold 0<t<=1, and correctly oriented unit quaternion vectors q_a; probability statements only under the specified selected output law with the source positive conditional-density bound.",
+      "mapping": {
+        "from": "gauge-orbit",
+        "to": "quadratic-program",
+        "relation": "one-way-reduction",
+        "meaning": "Encode the one-link joint chord feasibility question by its six-staple Gram matrix.",
+        "preserves": [
+          "The specified six-chord feasibility answer for the positive threshold"
+        ],
+        "loses": [
+          "Physical quaternion repair direction unless the original oriented vectors are retained",
+          "Full boundary orbit and conditional probability mass without extra source premises"
+        ]
+      },
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "24d67aee6168a3cf79f519cd955da5f320d35fd9",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-10da444b-6970-8333-b398-301b48fe76a4-r639/10da444b-6970-8333-b398-301b48fe76a4/METHODS.json",
+          "method_id": "gram-convex-feasibility",
+          "method_sha256": "3db28a87d161cf91d6f4376c70bffc477149bb084c40020d882e7492c94b4c74"
+        }
+      ]
     },
     {
       "id": "assertion:ceb3fff7e42f9a4a06af4c4a28142f75b4de6fd5aacb6e42c404f8c43b404c6e",
@@ -29151,6 +29479,28 @@
       ]
     },
     {
+      "id": "assertion:ff0aeef04fd3ee0b3381d0b1b414d71303db6eef56744b52ed47c93e18c6f755",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:60ccff5e5651932ebe03d99407a07c7c0df4f53912f4d9a3a49d570683513830"
+        ],
+        "concept": [
+          "concept:convex-geometry"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "24d67aee6168a3cf79f519cd955da5f320d35fd9",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-10da444b-6970-8333-b398-301b48fe76a4-r639/10da444b-6970-8333-b398-301b48fe76a4/METHODS.json",
+          "method_id": "gram-convex-feasibility",
+          "method_sha256": "3db28a87d161cf91d6f4376c70bffc477149bb084c40020d882e7492c94b4c74"
+        }
+      ]
+    },
+    {
       "id": "assertion:ff959c095ed0a7076bce1ddbe2a36abdce30e221c9fd085f605bc458037ae838",
       "predicate": "broader_concept",
       "roles": {
@@ -29167,6 +29517,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "738afa9860c69d3609fd3216cb3c03c7b93e586831728e30d8d65f7634bc54fe",
-  "content_sha256": "ac0b11752341390d1953385c944e00680ce2c397c3d803d9a2d99bb01269165a"
+  "methods_digest": "7ad384024c6502bc0967aa99b595a352074c962b35641f83e8571182cba03f4b",
+  "content_sha256": "fc6af11b47a89325e659cc932a393e8a31b4d3c67cf03dc0686eab0c1c1872c3"
 }

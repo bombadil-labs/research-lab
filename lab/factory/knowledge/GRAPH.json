@@ -1103,6 +1103,15 @@
       }
     },
     {
+      "id": "artifact:b2b5ea0a5e8d56a33119c7c97a864a34d8e88d3843091aaa608ed913f8e37afc",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "0055d3675a175effcb9cbfb2ea001cbd39b44809",
+        "path": "lab/factory/work/RESIDUE26-A1/W3-RESIDUE26-A1-20261128T1445Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:b4f3a45db5450982253f17d6024d25cc8b72336213adb2aa58fae0f329b566e1",
       "kind": "ArtifactRevision",
       "ref": {
@@ -5245,6 +5254,33 @@
       ]
     },
     {
+      "id": "claim:5f1eb28b2ba60d7e106ee077232d9a2972c36aae06d3142757d54db550128182",
+      "kind": "ClaimRevision",
+      "logical_id": "RESIDUE26-A1-real-sign",
+      "statement": "At a real relevant zero the source additionally establishes 0<rho<1, hence the residue is positive real; general complex residues are only nonzero.",
+      "scope": {
+        "domain": "pinned mirror family PoleData source",
+        "target": "real pole guard"
+      },
+      "assumptions": [
+        "positive real-part zero set",
+        "named nonvanishing theorem for Re\u22651",
+        "same positive weighted sum"
+      ],
+      "limitations": [
+        "No independent proof of nonvanishing or full PoleData helper chain",
+        "No release/mirror byte match or new Lean build"
+      ],
+      "evidence_level": "literature-synthesis",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f01178f508255a809033c82dd2969d0b66cea6d2",
+          "path": "lab/factory/work/RESIDUE26-A1/W3-RESIDUE26-A1-20261128T1445Z-v1/SOURCE-EVIDENCE.md"
+        }
+      ]
+    },
+    {
       "id": "claim:6152d0f004693ecd5d0b134c2009c3bc7c1e3294097d8b67ab7f9162a4fc8a70",
       "kind": "ClaimRevision",
       "logical_id": "RH26-A2-cyclotomic-slopes",
@@ -6344,6 +6380,35 @@
       ]
     },
     {
+      "id": "claim:a5e350553cb2ea5642ed845a1791c8215c180e975c02c0c46339fc263e3653fc",
+      "kind": "ClaimRevision",
+      "logical_id": "RESIDUE26-A1-common-factor",
+      "statement": "At a relevant zero, the source factors the family residue as a strictly positive real weighted sum of natural multiplicities times the same nonzero complex factor -1/[rho(rho-1)].",
+      "scope": {
+        "domain": "pinned mirror family PoleData source",
+        "target": "noncancellation"
+      },
+      "assumptions": [
+        "positive family weights",
+        "at least one constituent or reflected zero",
+        "local normalized expansions",
+        "rho\u22600,1"
+      ],
+      "limitations": [
+        "Not positivity of raw coefficients or centered signal",
+        "No recovery of individual character attribution from total",
+        "No new theorem"
+      ],
+      "evidence_level": "literature-synthesis",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f01178f508255a809033c82dd2969d0b66cea6d2",
+          "path": "lab/factory/work/RESIDUE26-A1/W3-RESIDUE26-A1-20261128T1445Z-v1/SOURCE-EVIDENCE.md"
+        }
+      ]
+    },
+    {
       "id": "claim:a85b6f4bb5bdefc467d50154205626a4dd723388f2aedaa999bbea43b7da71e8",
       "kind": "ClaimRevision",
       "logical_id": "RH26-B3-height-debt",
@@ -7126,6 +7191,33 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "7cb0c55f604b2cb759feca6934fbcfe33c541055",
           "path": "lab/factory/work/BK26-G/W3-BK26-G-r491-20261127-v1/FROZEN_PACKET.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:e483bcd04f79b12163ecf21f1c9d761f9dfba99a9484dd08da24a0a57599c896",
+      "kind": "ClaimRevision",
+      "logical_id": "RESIDUE26-A1-pairing",
+      "statement": "The real-axis real-part signal is represented in the transform by half-weighted character/inverse-character pairs, whose zero support includes the reflected zeros.",
+      "scope": {
+        "domain": "pinned mirror family PoleData source",
+        "target": "conjugation and real-part projection"
+      },
+      "assumptions": [
+        "admissible finite family",
+        "Gchi_conj and inverse-zero identity",
+        "integrability for Re s>2"
+      ],
+      "limitations": [
+        "No arbitrary real-part operation on holomorphic function of complex s",
+        "Imported conjugation and Mellin identities not independently verified"
+      ],
+      "evidence_level": "literature-synthesis",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f01178f508255a809033c82dd2969d0b66cea6d2",
+          "path": "lab/factory/work/RESIDUE26-A1/W3-RESIDUE26-A1-20261128T1445Z-v1/SOURCE-EVIDENCE.md"
         }
       ]
     },
@@ -14252,6 +14344,11 @@
       "question_id": "rh26-corrected-gain-source-ledger"
     },
     {
+      "id": "question:rh26-family-pole-noncancellation",
+      "kind": "Question",
+      "question_id": "rh26-family-pole-noncancellation"
+    },
+    {
       "id": "question:rh26-lattice-transport",
       "kind": "Question",
       "question_id": "rh26-lattice-transport"
@@ -15136,6 +15233,72 @@
           "path": "lab/factory/work/WINDOW26-B1/W3-WINDOW26-B1-20261128T1145Z-v1/METHODS.json"
         },
         "task_id": "WINDOW26-B1",
+        "contributors": [
+          "W3"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "conditions-satisfied",
+        "mismatched": [],
+        "unknown": []
+      }
+    },
+    {
+      "kind": "MethodUse",
+      "id": "use:125eaf905759b6bb6dd0f6d0d1d721bafacfe7f7c20bc7ec8dcda22b10df1769",
+      "use": {
+        "id": "RESIDUE26-A1-source-contract-cutset",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "source-contract-cutset",
+          "method_sha256": "4742f738577f8e58fd1a204ce46634e93179128e36d42880384bd5ab6f6d0911"
+        },
+        "selection": "selected",
+        "use_mode": "reference",
+        "outcome": "useful-positive",
+        "rationale": "Exact source guards and dependency boundaries distinguish noncancellation and real sign; no derivation adopted.",
+        "scope": "Bounded mirror source and exposition audit",
+        "context": {
+          "source_pinned": true
+        },
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "f01178f508255a809033c82dd2969d0b66cea6d2",
+            "path": "lab/factory/work/RESIDUE26-A1/W3-RESIDUE26-A1-20261128T1445Z-v1/SOURCE-EVIDENCE.md"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": null
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "0055d3675a175effcb9cbfb2ea001cbd39b44809",
+          "path": "lab/factory/work/RESIDUE26-A1/W3-RESIDUE26-A1-20261128T1445Z-v1/METHODS.json"
+        },
+        "task_id": "RESIDUE26-A1",
         "contributors": [
           "W3"
         ],
@@ -19694,6 +19857,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:44c7530161fae430659e5bd6944b70ede01909be600bca723505d0ac4f279b74",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:a5e350553cb2ea5642ed845a1791c8215c180e975c02c0c46339fc263e3653fc"
+        ],
+        "artifact": [
+          "artifact:b2b5ea0a5e8d56a33119c7c97a864a34d8e88d3843091aaa608ed913f8e37afc"
+        ],
+        "question": [
+          "question:rh26-family-pole-noncancellation"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "0055d3675a175effcb9cbfb2ea001cbd39b44809",
+        "path": "lab/factory/work/RESIDUE26-A1/W3-RESIDUE26-A1-20261128T1445Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-28T14:49:27.045009Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:4516406c09e24f75f7bc96f628802071794babc09b3482e36531b3370186ae95",
       "predicate": "indexed_by",
       "roles": {
@@ -20446,6 +20633,30 @@
           "method_sha256": "d759c5fd88b40294a64f617008065dbb0e058c4968e92794078fc01b182cef2e"
         }
       ]
+    },
+    {
+      "id": "assertion:5450e0082f9d1d05730c044b1d64db11217612b4150ee1de76ec1dcadcd27958",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:5f1eb28b2ba60d7e106ee077232d9a2972c36aae06d3142757d54db550128182"
+        ],
+        "artifact": [
+          "artifact:b2b5ea0a5e8d56a33119c7c97a864a34d8e88d3843091aaa608ed913f8e37afc"
+        ],
+        "question": [
+          "question:rh26-family-pole-noncancellation"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "0055d3675a175effcb9cbfb2ea001cbd39b44809",
+        "path": "lab/factory/work/RESIDUE26-A1/W3-RESIDUE26-A1-20261128T1445Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-28T14:49:27.045009Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:54e539f3e52be54a50c93f32d875ae02bae185b4084a7618eb16883a44771b51",
@@ -22635,6 +22846,30 @@
       },
       "asserted_by": "W1",
       "recorded_at": "2026-11-17T14:12:49.216680Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:8027014ad256c00beb166080d4e4cf5c694853a9685b722cca4929cd2aa26799",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:e483bcd04f79b12163ecf21f1c9d761f9dfba99a9484dd08da24a0a57599c896"
+        ],
+        "artifact": [
+          "artifact:b2b5ea0a5e8d56a33119c7c97a864a34d8e88d3843091aaa608ed913f8e37afc"
+        ],
+        "question": [
+          "question:rh26-family-pole-noncancellation"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "0055d3675a175effcb9cbfb2ea001cbd39b44809",
+        "path": "lab/factory/work/RESIDUE26-A1/W3-RESIDUE26-A1-20261128T1445Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-28T14:49:27.045009Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -26078,6 +26313,26 @@
       ]
     },
     {
+      "id": "assertion:cdc8fc55eb3caa56848f15fa1c8b28582b65f3c25b007c0d798660fcde41f994",
+      "predicate": "used_method",
+      "roles": {
+        "record": [
+          "use:125eaf905759b6bb6dd0f6d0d1d721bafacfe7f7c20bc7ec8dcda22b10df1769"
+        ],
+        "method": [
+          "method:75e264a42e9263757a458e825dffc75036dbd19bd1841932e666e9477c8652b3"
+        ]
+      },
+      "scope": "Bounded mirror source and exposition audit",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f01178f508255a809033c82dd2969d0b66cea6d2",
+          "path": "lab/factory/work/RESIDUE26-A1/W3-RESIDUE26-A1-20261128T1445Z-v1/SOURCE-EVIDENCE.md"
+        }
+      ]
+    },
+    {
       "id": "assertion:cde1e11aa645910cca58ff72dbc14e25d0cfdf840773780ff51d8a15993cfab5",
       "predicate": "method_revision_relation",
       "roles": {
@@ -28144,6 +28399,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "ca6b4386eff8f97042c7925a3a646c1fb69064e3f7e351379cf3e2e1919a71e3",
-  "content_sha256": "b5e3b04acbcdac5697b96b372020d179c1cab4fe8f0769535e80e4c4eb5d1db8"
+  "methods_digest": "1e63b7a1add08a520c2f69846715d7fd5c5f090071aa6af8546b6021adb80938",
+  "content_sha256": "046948bb70257c225542494ba06375f577ec644bf1d3bf0e7efb6d18d3cbdfee"
 }

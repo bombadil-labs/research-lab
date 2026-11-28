@@ -1,0 +1,21 @@
+# Independent exact-method review — lift-class-quotient
+
+W1; task method-review:5292637438b2e3c5e9c65bf7; original run W1-lift-class-quotient-review-20261128T1202Z-v1. Target eee7ddc6bc2a6b0f1a9d9d5342d239829e7ada8a, method digest 383ee31114e8366a2dcc772953453e0963e6e9dac2d3ae4c1321a0aa99b667c2. Existing evidence only, no experiments or new derivations.
+
+## Independence and source pins
+
+Target CURATOR amendment, original W2 seed extraction and research, W3 independent research review; all preserved as source provenance, none adopted as a new W1 implementation. Canonical archived RH26-A3 and review confirm W2/W3 respectively; W2 packet 2bbc5269a27b151c71396991c887bfd316dd1522. W1 was not a contributor to the target or those original results. The target's narrower definition and source reports were inspected, not merely a catalog summary. Catalog a2603f975c3aafd4503de6edce0e8633610ae039. Historical seed c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1 is not being re-assessed. Original source and independent review: aa06d2d65c0957958e3419a1d5621706ba72b18c REPORT.md and c5e9ead4fd367a80e8d560bbb3309a0e8e4136fc REVIEW.md, exact paths in METHODS. Their recorded tests and written arguments were read, not rerun.
+
+## Assessment: supported-within-scope
+
+The qualified method accurately represents the previously reviewed affine-family argument. Both source reports explicitly require linear forward D, fixed periodic state and local equivariance, an even initial defect, and coefficient-even perturbations E+2H. Both establish the first coefficient b_s modulo 2 changes by L_s(H) modulo 2, whose image is linear. The independent report explicitly justifies completeness for the entire integer local polynomial family by reduction to truth tables and the eight delta-function basis; the original uses eight multilinear monomials. Read “eight Boolean basis functions” in precisely that basis sense, not as a count of all Boolean functions. The exact method's vanishing criterion is pointwise existential at mod four, not a common lift for all states. The general fixed-ring scope n>=4 is supported by the source's written argument, not by exhaustive enumeration of all lengths; the recorded numerical coverage is n=6,8,12. No numerical count beyond those source controls is inferred.
+
+The contrary evidence is retained: the alternating rule 110 coefficient cannot be removed by the stated family, but the already reviewed outside-family E-c(c-1) preserves binary values and erases the obstruction. Thus the quotient is not intrinsic to the Boolean rule irrespective of polynomial extension. Linear controls 90/150 are linear over F2, and their integer-linear alternative lifts commute with D; the canonical multilinear lift need not do so. Odd-unit conjugacy is a separate restricted symmetry, not arbitrary extension invariance. These are comparisons of the statements and scope of existing source arguments, not new calculations.
+
+The new guards fix the key defect of the broad seed: arbitrary bounded perturbation sets need not be additive, so a span need not describe an achievable perturbation. No claims about higher coefficients, coordinate-dependent perturbations, RH, general p-adic invariance, cost, novelty or physical transfer are supported. The exact scoped definition is supported; no new method, replacement, experiment, derivation or graph transport is proposed. This is assistant review, not human peer review.
+
+## Operational record
+Claim pushed 12:03:30.046 UTC; 36.26 s check at 76eb9454b580b29931097d399480d75c0f099bcb: standalone and embedded/index absent. 123.22 s check at a2603f975c3aafd4503de6edce0e8633610ae039: accepted standalone revision 593, exact source commit b0c134e7abd5bfc51ad3be6d5576762e3c24085b and command hash recorded, matching owner binding. No new research or scope changes.
+
+## Gateway correction
+The initial completion was rejected because the assessment scope paraphrased rather than reproduced the target's exact declared scope. The scope field now quotes the immutable method verbatim. Scientific verdict, source evidence, original claim and limitations are unchanged. Prior report/result/methods remain frozen at 1abe8106dcc9968ed3d13c6e6111ed0fb37d1706.

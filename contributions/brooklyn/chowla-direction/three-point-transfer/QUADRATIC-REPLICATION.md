@@ -178,6 +178,11 @@ clusters before assembling a local structure theorem. We have not proved
 near-all edge retention, a quantitative long tower, global structure,
 nilsequence uniformity, or the arithmetic estimates T and M.
 
+Follow-up: [QUADRATIC-COVERING.md](QUADRATIC-COVERING.md) proves covering
+and regularity estimates for these graded clusters under explicit size
+and smallness assumptions. Common-root lifting and the remaining inputs
+to near-all edge retention still require a compatible assembly.
+
 ## Attribution and requested check
 
 Brooklyn supplied the Chowla direction. In source session

@@ -806,6 +806,15 @@
       }
     },
     {
+      "id": "artifact:818e60cc4653e69e9c884fd0a3612879d7d6d0f0e1248959d0a6fe6a8519ab50",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ad1424ca0e3818844afbce6700c7a9a952ae0bef",
+        "path": "lab/factory/work/RELAY26-A1/W3-RELAY26-A1-20261128T0443Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:81a264b66844b7bf33503ba3ac276d06953deef9432e5065cdbee26d879f3d11",
       "kind": "ArtifactRevision",
       "ref": {
@@ -3524,6 +3533,30 @@
       ]
     },
     {
+      "id": "claim:18ba7e2f3029849a9c6a4584c177b3fadd072d7e6a11f09795fa5d489b7dcad4",
+      "kind": "ClaimRevision",
+      "logical_id": "RELAY26-A1-lattice-boundary",
+      "statement": "The guide's glued-lattice slope ledger needs the explicit local quotient length, level-prime correction, rank slack and rounding. The inspected scalar ASK transport does not supply an identification of these lattices or a proof of Val/Lat/cohomological compatibility.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "domain": "guide III.6 and H6/H7; bounded audit only"
+      },
+      "assumptions": [
+        "Guide definitions and stated Val/Lat assumptions"
+      ],
+      "limitations": [
+        "No claim the source lacks a proof",
+        "B1/B2 are controls not source maps"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "126ec5a48a4e053af61b796c248619b0d898981e",
+          "path": "lab/factory/work/RELAY26-A1/W3-RELAY26-A1-20261128T0443Z-v1/SOURCE-EVIDENCE.md"
+        }
+      ]
+    },
+    {
       "id": "claim:1a95e6503a156a69622a098fe69b9d1a57e9a2651c5a1e96745d2ee984dddc5a",
       "kind": "ClaimRevision",
       "logical_id": "HP26-S1-mark",
@@ -3715,6 +3748,31 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "930e9816521dfe6ec3719035aaa24e2f81ecf9fa",
           "path": "lab/factory/reviews/HP26-P1-R-b5595e21/W3-HP26-P1-review-20261126T0349Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:2107b9f810dcb07cb4fa07cf1cae27c4907b146bd7dcd27c455c0d9dd2569966",
+      "kind": "ClaimRevision",
+      "logical_id": "RELAY26-A1-ask-transport",
+      "statement": "At the inspected mirror commit, askIs_of/askIsF and ASK_at identify the character-sum and ledger ASK with the same record ASK, with explicit frame/data/weight/cutoff and prime-support conditions.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "domain": "pinned source declarations and guide v2 L6/H7",
+        "target": "prime-power sum equality"
+      },
+      "assumptions": [
+        "Reads, HEq, hcut, fills and positive weights as specified in source"
+      ],
+      "limitations": [
+        "No archive-byte match or independent compilation",
+        "No lattice-map isomorphism inferred"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "126ec5a48a4e053af61b796c248619b0d898981e",
+          "path": "lab/factory/work/RELAY26-A1/W3-RELAY26-A1-20261128T0443Z-v1/SOURCE-EVIDENCE.md"
         }
       ]
     },
@@ -6440,6 +6498,31 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "ec505899b7a35b4cb33fc49940a82c1835033a54",
           "path": "lab/factory/work/DT26-E-B/W3-DT26-E-B-20261126T1845Z-v1/RUN-HASHES.txt"
+        }
+      ]
+    },
+    {
+      "id": "claim:cef1f21ffb45023564049ef113b21b0abf78ce9ab6fbcbe49353e1b07d0085cb",
+      "kind": "ClaimRevision",
+      "logical_id": "RELAY26-A1-corrected-loss",
+      "statement": "The inspected losses_of_small_share_weight uses Ga_at, ASK_at, IO_at and unitU identification to obtain the corrected deficit and separate IO bound with common constant 3|K|+13 and exponent zero; stLoss7 is called by the inspected GLOBAL7 source.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "domain": "pinned Lean source and guide H7",
+        "target": "local declaration-to-declaration trace"
+      },
+      "assumptions": [
+        "Source ledger hypotheses, size windows, small-share conditions, chosen top data and LinkG"
+      ],
+      "limitations": [
+        "Final dependency membership reported by guide, not replayed",
+        "Does not verify all eleven estimates"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "126ec5a48a4e053af61b796c248619b0d898981e",
+          "path": "lab/factory/work/RELAY26-A1/W3-RELAY26-A1-20261128T0443Z-v1/SOURCE-EVIDENCE.md"
         }
       ]
     },
@@ -13516,6 +13599,11 @@
       "id": "question:rh26-analytic-observers",
       "kind": "Question",
       "question_id": "rh26-analytic-observers"
+    },
+    {
+      "id": "question:rh26-corrected-gain-source-ledger",
+      "kind": "Question",
+      "question_id": "rh26-corrected-gain-source-ledger"
     },
     {
       "id": "question:rh26-lattice-transport",
@@ -21514,6 +21602,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:899ac7b07ca8fadaf557fd88fe66153087bc6483777353465a9e7577a6133a58",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:2107b9f810dcb07cb4fa07cf1cae27c4907b146bd7dcd27c455c0d9dd2569966"
+        ],
+        "artifact": [
+          "artifact:818e60cc4653e69e9c884fd0a3612879d7d6d0f0e1248959d0a6fe6a8519ab50"
+        ],
+        "question": [
+          "question:rh26-corrected-gain-source-ledger"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ad1424ca0e3818844afbce6700c7a9a952ae0bef",
+        "path": "lab/factory/work/RELAY26-A1/W3-RELAY26-A1-20261128T0443Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-28T05:52:19.503129Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:8a14ae82d14ce4e871bb2b5aa396c61dacfa98e0716911ff0adce39976064a4f",
       "predicate": "indexed_by",
       "roles": {
@@ -22229,6 +22341,30 @@
           "path": "lab/factory/reviews/RH26-C3-R-a9994ab9/W1-RH26-C3R-20261125T0205Z-v1/independent-checks.json"
         }
       ]
+    },
+    {
+      "id": "assertion:99d559e189937a66d7d9eae9e6d867ddce692095478213b1a0504b840a28bd63",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:18ba7e2f3029849a9c6a4584c177b3fadd072d7e6a11f09795fa5d489b7dcad4"
+        ],
+        "artifact": [
+          "artifact:818e60cc4653e69e9c884fd0a3612879d7d6d0f0e1248959d0a6fe6a8519ab50"
+        ],
+        "question": [
+          "question:rh26-corrected-gain-source-ledger"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ad1424ca0e3818844afbce6700c7a9a952ae0bef",
+        "path": "lab/factory/work/RELAY26-A1/W3-RELAY26-A1-20261128T0443Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-28T05:52:19.503129Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:99fd2f0122683529ba8fa54b530bb23194aaa2f337680fccab2f3f38e06f3cd1",
@@ -24896,6 +25032,30 @@
       ]
     },
     {
+      "id": "assertion:daa0127bdc88556bee27b133e84ecea496d9c9c41044fee5262c8c81b7656896",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:cef1f21ffb45023564049ef113b21b0abf78ce9ab6fbcbe49353e1b07d0085cb"
+        ],
+        "artifact": [
+          "artifact:818e60cc4653e69e9c884fd0a3612879d7d6d0f0e1248959d0a6fe6a8519ab50"
+        ],
+        "question": [
+          "question:rh26-corrected-gain-source-ledger"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ad1424ca0e3818844afbce6700c7a9a952ae0bef",
+        "path": "lab/factory/work/RELAY26-A1/W3-RELAY26-A1-20261128T0443Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-11-28T05:52:19.503129Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:dc0b17c8c74f02371e7f3511e4223ec48f45f52ecd752d6a04a810d494e77ae5",
       "predicate": "used_method",
       "roles": {
@@ -26422,5 +26582,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "c5a43f02215648896dba7a802e4814b1d2c0439e32247237ef28b5e6e49a3af2",
-  "content_sha256": "9ca82f9b6821e20cd861b948809d8019c91d3b956c00f2dd70a33acff6c231f5"
+  "content_sha256": "1c57368fc3c4de9d2358b505000145ab9b7a3f4a4038db57ce99d3c17fc406f2"
 }

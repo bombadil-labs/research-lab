@@ -12,6 +12,11 @@ bound, quantifies the direct Fourier loss, retains exact bin masses, and
 checks a relevant GRH-conditional theorem. It supersedes the next-investigation
 paragraph below; T and M remain unproved.
 
+**Moment continuation:** [SINGLETONS.md](SINGLETONS.md) bounds the absolute
+few-singleton word contribution under arbitrary bounded edge twists, relative
+to the pinned source's positive counting machinery. The large-singleton
+remainder still needs arithmetic cancellation; the full input M is unproved.
+
 This follows the stopped [Gram probe](../gram-probe/FINDINGS.md) without
 reopening it. Brooklyn authorized continuing contributor research and updates
 to PR #41. The bounded question here is whether inserting a third Liouville

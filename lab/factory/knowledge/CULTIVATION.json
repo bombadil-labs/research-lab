@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 527,
+  "revision": 528,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -69,7 +69,17 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-11-28T04:01:29.942790Z",
+    "enabled": true,
+    "epoch": "5bb35f9c1f0cbdd2bb1a29b2b6af5dcc82f73cfc5894ea6259e446d1292afdb4",
+    "generation": 36,
+    "hours": 3,
+    "reason": "blocked",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "catalog_digest": "c5a43f02215648896dba7a802e4814b1d2c0439e32247237ef28b5e6e49a3af2",
     "epoch": "5bb35f9c1f0cbdd2bb1a29b2b6af5dcc82f73cfc5894ea6259e446d1292afdb4",
@@ -112,7 +122,7 @@
         "priority": 10,
         "review_state": "supported-within-scope",
         "scope": "A fixed multiscale schedule and explicitly normalized observables, with all terminal and increment terms retained.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -147,7 +157,7 @@
         "priority": 3,
         "review_state": "supported-within-scope",
         "scope": "The unnormalized, locally finite RH26-C1 ramp R_X f=sum_{n>=1} f(n)(X/n-1)_+ for arithmetic functions on positive integers, in t=log X, with full exact retarded signal and zero-past convention when inversion is requested. The late restriction is an arbitrary exact window wholly after an initial prefix; no reconstruction guarantee. Excludes normalized or centered observations unless handled by their separate source-defined operators and boundary terms.",
-        "status": "eligible",
+        "status": "pending-review",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
@@ -1332,26 +1342,6 @@
     {
       "artifact": {
         "branch": "research/project-coordination",
-        "commit": "30e24ac170f16b48ff8f8641ab3c307c11109a3e",
-        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-5530c795-3fe8-832b-9a59-495563ee8dde/5530c795-3fe8-832b-9a59-495563ee8dde/CULTIVATION.json",
-        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-5530c795-3fe8-832b-9a59-495563ee8dde/5530c795-3fe8-832b-9a59-495563ee8dde/METHODS.json",
-        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-5530c795-3fe8-832b-9a59-495563ee8dde/5530c795-3fe8-832b-9a59-495563ee8dde/REPORT.md",
-        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-5530c795-3fe8-832b-9a59-495563ee8dde/5530c795-3fe8-832b-9a59-495563ee8dde/RESULT.json"
-      },
-      "coverage_complete": true,
-      "epoch": "7be1186ad0f913b3c0864caad1b301570a3bd9ec1c4a50ea05e3c85c9174c304",
-      "experiment_tasks": [],
-      "hours": 1,
-      "mode": "audit",
-      "outcome": "progress",
-      "remaining_eligible": 32,
-      "review_tasks": [],
-      "task_id": "maint:CURATOR-open-5530c795-3fe8-832b-9a59-495563ee8dde",
-      "useful": true
-    },
-    {
-      "artifact": {
-        "branch": "research/project-coordination",
         "commit": "cb22bb686365039fbbd4878a6e0ac2bd51d71a04",
         "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-f5118aa9-a110-832b-9aca-fddec8b94c75/f5118aa9-a110-832b-9aca-fddec8b94c75/CULTIVATION.json",
         "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-f5118aa9-a110-832b-9aca-fddec8b94c75/f5118aa9-a110-832b-9aca-fddec8b94c75/METHODS.json",
@@ -1572,20 +1562,29 @@
       "review_tasks": [],
       "task_id": "maint:CURATOR-open-9a87e7ca-f320-8323-831e-356bed91968f-r520",
       "useful": false
+    },
+    {
+      "artifact": {
+        "branch": "research/project-coordination",
+        "commit": "ad74f932f403fb28f5868127a2f7e85e01871ea9",
+        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-0caacfd5-df74-8323-ba4e-a3254ccd0f08-r524/0caacfd5-df74-8323-ba4e-a3254ccd0f08/CULTIVATION.json",
+        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-0caacfd5-df74-8323-ba4e-a3254ccd0f08-r524/0caacfd5-df74-8323-ba4e-a3254ccd0f08/METHODS.json",
+        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-0caacfd5-df74-8323-ba4e-a3254ccd0f08-r524/0caacfd5-df74-8323-ba4e-a3254ccd0f08/REPORT.md",
+        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-0caacfd5-df74-8323-ba4e-a3254ccd0f08-r524/0caacfd5-df74-8323-ba4e-a3254ccd0f08/RESULT.json"
+      },
+      "coverage_complete": true,
+      "epoch": "5bb35f9c1f0cbdd2bb1a29b2b6af5dcc82f73cfc5894ea6259e446d1292afdb4",
+      "experiment_tasks": [],
+      "hours": 3,
+      "mode": "prospect",
+      "outcome": "blocked",
+      "remaining_eligible": 30,
+      "review_tasks": [],
+      "task_id": "maint:CURATOR-open-0caacfd5-df74-8323-ba4e-a3254ccd0f08-r524",
+      "useful": false
     }
   ],
   "request_lineage": {},
   "noops": [],
-  "admissions": [
-    {
-      "task_id": "maint:CURATOR-open-0caacfd5-df74-8323-ba4e-a3254ccd0f08-r524",
-      "worker_id": "CURATOR",
-      "pool": "maintenance",
-      "kind": "maintenance",
-      "admission_status": "held",
-      "accepted_checkpoints": 0,
-      "progress_status": "no-checkpoint-recorded",
-      "runtime_status": "not-established-by-admission"
-    }
-  ]
+  "admissions": []
 }

@@ -38,6 +38,51 @@ their available clock and receipt tools; its local tests are not evidence that a
 scheduled worker followed the policy. An already-known accepted receipt needs
 no new delay and does not consume a new admission.
 
+### Resolve a fresh receipt snapshot on every check (November 28 repair)
+
+An immutable coordination commit pinned before the command cannot show a later
+acceptance. **Resolve the current `research/project-coordination` head anew for
+each check**, then pin that check's reads to the returned commit. Keep the
+original command ID, exact payload and confirmed push time unchanged.
+
+1. Read `lab/factory/receipts/<worker>/<command-id>.json` at the newly resolved
+   commit. Require the exact worker, command ID and command hash. An accepted
+   receipt also binds its original command type and principal fingerprint.
+2. Only if the standalone receipt is confirmed absent, read canonical POOL at
+   that same commit. Check the exact embedded receipt and matching journal event.
+   If segmented storage indexes the command, fetch only its referenced journal
+   shard and verify the descriptor, content digest and original command/event.
+   Do not mistake the recent journal tail for the entire history or hydrate all
+   task history merely to check one receipt.
+3. A file response with an empty `content` **and a blob SHA is not absence**.
+   Fetch the exact Git blob identified by that SHA, decode it and verify its
+   identity/size. This applies to POOL, receipts and archive files. Missing or
+   corrupt referenced archives, identity mismatches, unreadable JSON, permission
+   errors and rate limits are blockers; do not convert them into `pending`.
+4. On acceptance, continue the same unit. On rejection, reread current state and
+   use a new command ID if the operation is still appropriate. Report `pending`
+   only after an actual final check at or after 300 elapsed seconds finds neither
+   the standalone nor the indexed embedded receipt. A turn ending earlier does
+   not establish that final absence.
+
+`worker_handoff.resolve_receipt` implements this read-only lookup against the
+existing Git API adapter, including its verified large-blob read path.
+`wait_for_command_receipt` combines it with paced waits. Capture `pushed_at` from
+the same monotonic clock immediately after the push is confirmed and pass it to
+the helper; a delayed caller retains that clock and skips redundant old checks.
+The returned `checks` record actual elapsed seconds, each newly resolved commit,
+the receipt source and status. Include those diagnostics with any pending report.
+The returned `receipt` may contain owner credentials: keep it private and never
+print the entire helper result. These helpers neither submit commands nor wake
+workers, change leases, authenticate scheduler liveness or grant work.
+
+Connector-based workers must perform the same reads and timing with their tools.
+Local regression tests cover the lookup and wait logic; they do **not** prove a
+scheduled worker executed it. Verify a real run's push/read times, refreshed
+commit pins and accepted continuation before claiming the operational repair
+worked. A changing branch, an accepted claim and a heartbeat remain different
+from substantive progress.
+
 ## Continue the original task, not a new attempt
 
 Before any new claim, inspect your own current_task, original accepted claim,
@@ -74,6 +119,16 @@ must come from an actual tool observation; it does not authenticate an external
 scheduler. Historical references may require archive hydration at the same
 coordination commit. An expired or fenced admission follows the existing
 180-minute/recovery rules; this repair does not relax those gates.
+
+A verified terminal prior invocation with a still-valid admission can use this
+same-owner continuation immediately; the 180-minute expired-admission recovery
+threshold does not apply to it. Another fixed-role worker can report the exact
+owner, automation, task and original run and request the saved owner's wake.
+A `run_now` response of `inline_run` is work for the current turn, not evidence
+that a background worker started. It does not permit W1, W2, W3 or HEALTH to
+assume CURATOR's registered role. Authorized front-desk execution must follow the
+saved owner's role and the exact original admission. Preserve unknown runtime
+or ownership as a blocker.
 
 ## Separate maintenance capacity
 

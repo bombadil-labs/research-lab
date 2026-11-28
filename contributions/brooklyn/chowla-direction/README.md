@@ -11,6 +11,13 @@ exact encoding, a scoped obstruction to using its integrality/index alone,
 and reproducible finite checks. That candidate is stopped; the larger direction
 remains a proposal. These are contributor results awaiting lab assessment.
 
+**Next executed follow-up:** the [binary-to-triple transfer audit](three-point-transfer/FINDINGS.md)
+repairs the dilation sign and isolates two distinct missing inputs in the
+ordinary two-point method: triple rough-shift centering and a midpoint-twisted
+graph moment bound. Exact controls rule out automatic spectral inheritance.
+Neither input nor Chowla is proved; the next priority is the explicit centering
+estimate in that note.
+
 ## Origin and intended result
 
 Brooklyn's request: “Proving the Chowla conjecture using the methods learned

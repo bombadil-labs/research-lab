@@ -49,6 +49,9 @@ def run(api):
         if command.get('type')=='arm_followon':
             selected_ids=[data['option_id']] if isinstance(data.get('option_id'),str) else []
         decision={'decision_ref':auth['user_decision_ref'],'proposal_commit':data.get('proposal_commit'),'option_ids':selected_ids}
+        if command.get('type')=='arm_followon' and data.get('followon_policy')=='bounded-slate-v1':
+            decision.update(after_question_id=data.get('after_question_id'),
+                            followon_policy=data['followon_policy'])
         if command.get('type')=='authorize_intake':
             decision['question_id']=data.get('question_id')
         artifact=None

@@ -508,7 +508,7 @@ def host_facts(api,command,state,control,source):
                 and (grant.get('runtime_ref') or {}).get('adapter')=='codex-fresh-subagent'):
             from visitor_host import verify_spawn
             f=replace(f,visitor_runtime=verify_spawn(api,control,worker,f.now))
-    if kind=='ideate':
+    if kind in {'ideate','select_proposal'}:
         from standing_questions import capture_context
         f=replace(f,ideation_context=capture_context(api,control))
     if (kind in {'complete','fail','decision','late_evidence','recover_complete','recover_handoff','cultivation_recover'}

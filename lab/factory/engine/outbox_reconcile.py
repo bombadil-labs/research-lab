@@ -48,7 +48,7 @@ def plan(state, graph_ref):
                       'artifact':deepcopy(payload['artifact']),
                       'emitting_event':event['id']}
             reason='Included in deterministic graph, identical readback; no scientific promotion'
-        elif kind=='ActivateApprovedOptions' and event['type']=='approve':
+        elif kind=='ActivateApprovedOptions' and event['type'] in {'approve','select_proposal'}:
             # This is an in-POOL effect, not a scheduler operation. The
             # exact approval and its generated planning obligations must exist.
             decision=payload.get('decision',{})
@@ -58,8 +58,9 @@ def plan(state, graph_ref):
                      and a.get('option_ids')==decision.get('option_ids')]
             if len(matches)==1 and matches[0].get('question_ids'):
                 qids=matches[0]['question_ids']
+                origin='delegated-proposal-selection' if event['type']=='select_proposal' else 'user-approved-proposal'
                 if all(any(t['kind']=='plan' and t.get('question_id')==qid
-                           and t.get('origin')=='user-approved-proposal'
+                           and t.get('origin')==origin
                            and t.get('proposal_commit')==decision.get('proposal_commit')
                            for t in state['tasks']) for qid in qids):
                     status='verified'
@@ -95,6 +96,8 @@ def plan(state, graph_ref):
                 ended=next((j for j in later if
                     (j['type']=='approve' and
                      (j.get('verified_inputs',{}).get('user_decision') or {}).get('proposal_commit')==commit)
+                    or (j['type']=='select_proposal' and
+                        j.get('command',{}).get('data',{}).get('proposal_commit')==commit)
                     or j['type'] in {'authorize_intake','authorize_portfolio'}),None)
                 if (ideator and ideator.get('proposal_preparation')==PARALLEL_PROPOSALS
                     and commit and ended):

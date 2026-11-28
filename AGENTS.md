@@ -75,6 +75,10 @@ bounded recovery followed by a report, including fresh visitors for blocked
 existing reviews. Named delegated provisioners have the narrow main-branch
 grant/observation exception described there; they retain their real identity.
 This does not activate new research or permit direct canonical-state edits.
+The separate November 27 [proposal-selection delegation](lab/factory/engine/PROPOSAL_SELECTION.md)
+permits named ordinary workers to choose one bounded option from an accepted
+source-pinned slate through `select_proposal`. Do not wait for another human
+reply when that policy applies; record the choice and report it.
 
 - **Explanation, review of the repository, or import preparation:** inspect the
   requested sources and state what is known. Do not assume a worker identity or
@@ -89,8 +93,9 @@ This does not activate new research or permit direct canonical-state edits.
   stable identity and command lane. Work requires an accepted gateway receipt.
 
 Repository access is not admission. Never impersonate W1/W2/W3, CURATOR, HEALTH,
-SCOUT or a visitor, and never self-register or self-approve a proposal. The
-front-desk path requires actual user authority.
+SCOUT or a visitor, and never self-register or fabricate human approval. A
+delegated resident uses its own command lane and the trusted selection policy;
+the front-desk path requires actual user authority.
 
 ## Protect the record
 

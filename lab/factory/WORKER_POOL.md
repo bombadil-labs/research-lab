@@ -167,7 +167,9 @@ Two consecutive no-leverage research units pause the route regardless of
 remaining units. Duplicates, circular restatements and failed routes are not
 rescued by new ticket names. Do not rerun the consumed F001-U1 investigation or
 the stopped P1/P2 routes. Scope changes, unrelated self-generated active
-projects, payments and publication still require Myk.
+projects outside the accepted-slate delegation, payments and publication still
+require Myk. Selection within a bounded accepted slate follows
+[PROPOSAL_SELECTION.md](engine/PROPOSAL_SELECTION.md).
 
 Fallow ideas stay fallow. Unrelated user-submitted research questions keep their
 own goals, evidence standards and boundaries; they do not inherit Yang–Mills'
@@ -181,9 +183,11 @@ identical passes. The November 27 `parallel-maintenance-v1` opt-in allows one
 admitted ideator after scientific work and its exact reviews/syntheses finish,
 while graph maintenance and exact nonexperimental graph-method reviews continue.
 Those background obligations stay visible and unfinished. The lab remains
-running; only the new-research slate waits in `awaiting_selection` for Myk.
-No schedules are suspended for that slate, and no new experimental scope is
-activated. Legacy admissions without the opt-in retain full pool-wide
+running; the new-research slate enters `awaiting_selection`. An eligible resident
+uses the enabled standing selection policy to choose one frozen option and
+report why, without waiting for Myk. An accepted `select_proposal` creates its
+bounded plan; ordinary admission still governs execution. No schedules are
+suspended for that slate. Legacy admissions without the opt-in retain full pool-wide
 exhaustion and global approval holds. Standing questions and discovery
 observations are proposal inputs, not experimental authorization.
 

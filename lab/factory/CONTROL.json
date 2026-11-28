@@ -64,7 +64,8 @@
     "public_publication_or_contact": false,
     "pause_registered_research_workers_after_proposal_gate": true,
     "autonomous_resume_after_approval_gate": false,
-    "visitor_exception": "Standing user authorization 2026-11-27: front desk and delegated resident/HEALTH/CURATOR provisioners may record bounded fresh visitor grants for blocked existing exact reviews under engine/RECOVERY_POLICY.md. This narrow main-branch provisioning exception does not authorize new science, arbitrary control changes, schedules or budgets."
+    "visitor_exception": "Standing user authorization 2026-11-27: front desk and delegated resident/HEALTH/CURATOR provisioners may record bounded fresh visitor grants for blocked existing exact reviews under engine/RECOVERY_POLICY.md. This narrow main-branch provisioning exception does not authorize new science, arbitrary control changes, schedules or budgets.",
+    "auto_select_bounded_accepted_proposals": true
   },
   "on_exhaustion": {
     "role": "ideator",
@@ -78,18 +79,18 @@
     "usual_proposal_count": "2-4; fewer when justified",
     "output": "Source-pinned synthesis of positive and negative findings and remaining gaps; bounded proposals tied to open standing questions, expected insight, difference from prior work, graph contribution, first tests and stop gates",
     "completion_state": "awaiting_selection (parallel proposal policy); legacy global gates retain awaiting_approval",
-    "notify": "User-facing task result plus notify_parent if available; dedupe by proposal ID; tool acknowledgement is not proof of user delivery",
+    "notify": "Report the accepted bounded slate and delegated selection with rationale; request a decision only when outside standing authority. Dedupe by proposal ID; tool acknowledgement is not proof of user delivery.",
     "suspend_after_verified_gate": "Legacy global approval gates only. Parallel preparing_proposal/awaiting_selection preserves worker, curator and visitor execution; do not suspend jobs for a new-research selection slate.",
     "daily_health_remains_enabled": true,
     "notification_recovery_attempts": 1,
-    "resume_authority": "User/front desk only, after explicit approval of specific proposal IDs or a new explicit research request",
+    "resume_authority": "Named resident workers may select one frozen option from a running parallel awaiting_selection gate under proposal_selection version 1. Other approval holds and new scope retain the applicable user/front-desk authority.",
     "no_automatic_reideation_while_waiting": true,
     "standing_questions_path": "lab/factory/STANDING_QUESTIONS.json",
     "proposal_preparation": "parallel-maintenance-v1"
   },
   "notifications": {
-    "workers": "Meaningful reviewed findings, urgent blockers and one approval-request slate at exhaustion; routine claims/idle wakes stay in Git/dashboard On a concrete operational stall, perform authorized immediate recovery and then report the observed result and any permanent adjustment needed; do not repeat idle blocker notices without attempting a permitted repair.",
-    "daily_reconciler": "Daily compact health/research digest; recognize intentional approval pause, recover missing proposal notification once, never resume research",
+    "workers": "Meaningful reviewed findings, urgent blockers and recorded delegated proposal choices at exhaustion; routine claims/idle wakes stay in Git/dashboard. On a concrete operational stall, perform authorized immediate recovery and then report the observed result and any permanent adjustment needed; do not repeat idle blocker notices without attempting a permitted repair.",
+    "daily_reconciler": "Daily compact health/research digest; recognize legacy or manual approval pauses, verify residents apply the enabled delegated-selection policy to eligible bounded slates, recover missing notification once, and preserve actual role and scheduling authority.",
     "weekly": "Portfolio review included in daily pass once per week"
   },
   "scientific_status": "No selected-law physical exponential clustering or mass-gap proof established.",
@@ -99,7 +100,7 @@
     "p2_generic_symmetry_formalization": "retired upstream duplicate",
     "prediction_watch": "untouched"
   },
-  "enforcement_note": "Cooperative optimistic Git concurrency and recorded budgets; not a hard scheduler/token/spend quota or guaranteed fresh conversation per wake. Front desk controls this file, with the narrow standing visitor-provisioning exception in RECOVERY_POLICY.md. Final ideation exception permits only suspension of registered worker jobs after verified awaiting_approval, never autonomous restart. The explicit November 25 cultivation authorization adds one separately registered maintenance automation with only the narrow scheduling authority in engine/CULTIVATION.md. The later explicit November 25 separate-pool authorization gives maintenance one independent admission slot; max_running_tasks=3 applies to ordinary work, including Graph Validation experiments/reviews, and the two-science cap remains. No worker schedule or model changes. The explicit November 26 swarm authorization adds at most three separately admitted, task-bound independent visitor method reviews; ordinary and maintenance limits remain unchanged. The historical swarm was front-desk provisioned; the November 27 standing authorization adds named delegated provisioners. Myk's November 27 standing operational recovery authorization permits bounded immediate repairs and fresh visitor provisioning for blocked exact reviews, followed by a report of changes and permanent adjustments.",
+  "enforcement_note": "Cooperative optimistic Git concurrency and recorded budgets; not a hard scheduler/token/spend quota or guaranteed fresh conversation per wake. Front desk controls this file, with the narrow standing visitor-provisioning exception in RECOVERY_POLICY.md. Final ideation exception permits only suspension of registered worker jobs after verified awaiting_approval, never autonomous restart. The explicit November 25 cultivation authorization adds one separately registered maintenance automation with only the narrow scheduling authority in engine/CULTIVATION.md. The later explicit November 25 separate-pool authorization gives maintenance one independent admission slot; max_running_tasks=3 applies to ordinary work, including Graph Validation experiments/reviews, and the two-science cap remains. No worker schedule or model changes. The explicit November 26 swarm authorization adds at most three separately admitted, task-bound independent visitor method reviews; ordinary and maintenance limits remain unchanged. The historical swarm was front-desk provisioned; the November 27 standing authorization adds named delegated provisioners. Myk's November 27 standing operational recovery authorization permits bounded immediate repairs and fresh visitor provisioning for blocked exact reviews, followed by a report of changes and permanent adjustments. The later November 27 proposal-selection delegation permits named ordinary workers to choose one bounded accepted standing-question option through select_proposal and report it; it does not grant legacy hold resumption or scheduler changes.",
   "cultivation": {
     "worker_id": "CURATOR",
     "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
@@ -422,5 +423,19 @@
     "policy": "main:lab/factory/engine/RECOVERY_POLICY.md",
     "immediate_action": "Resolve operational stalls within already authorized work, then report the repair and any permanent adjustment needed.",
     "new_research_scope_authorized": false
+  },
+  "proposal_selection": {
+    "version": 1,
+    "enabled": true,
+    "authorization_date": "2026-11-27",
+    "decision_ref": "current-chat:2026-11-27:Myk:approve-relay26-a-and-delegate-bounded-selection",
+    "user_words": "Sure. And in the future when we have a case like this, multiple proposals, please feel free to choose one so that it’s not blocked on my attention. We will likely end up doing both and could have both done in the time it takes me to weigh in, yk?",
+    "authorized_workers": [
+      "W1",
+      "W2",
+      "W3"
+    ],
+    "policy": "main:lab/factory/engine/PROPOSAL_SELECTION.md",
+    "scope": "Choose one bounded frozen option from the exact accepted source-pinned standing-question slate; record the real selector and rationale, then report the choice. Front desk may sequence another same-slate option after reviewed terminal closure. Preserve manual pauses, scientific limits, independent review, schedules, models and budgets."
   }
 }

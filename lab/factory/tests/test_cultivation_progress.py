@@ -132,6 +132,61 @@ class CultivationProgress(unittest.TestCase):
         self.assertEqual([r['method_ref']['method_id'] for r in task(s, tid)['inventory']], ['other-method'])
         self.assertEqual(task(s, 'blocked-review')['status'], 'needs_recovery')
 
+    def test_nonempty_prospect_completion_does_not_create_its_own_review_debt(self):
+        s = installed(); s['_engine']['cultivation']['next_mode'] = 'prospect'
+        c = catalog(); before = cv.snapshot(c, s, CONFIG)
+        s, tid = open_claim(s, before)
+        self.assertEqual(len(task(s, tid)['inventory']), 2)
+        # The host computes this view while the completing task is still running.
+        fresh = cv.snapshot(c, s, CONFIG)
+        self.assertTrue(all(r['status'] == 'eligible' for r in fresh['items']))
+        self.assertEqual(fresh['unresolved_references'], 0)
+        self.assertEqual(fresh['research_obligations'], [])
+        dispositions = [{'item_id': r['id'], 'status': 'disposed', 'reason': 'Inspected the pinned evidence.'}
+                        for r in task(s, tid)['inventory']]
+        s, _ = finish_pass(s, tid, view=fresh, dispositions=dispositions, outcome='inspected')
+        result = task(s, tid)['result']['cultivation']
+        self.assertEqual(result['outcome'], 'inspected')
+        self.assertEqual(result['remaining_eligible'], len(before['items']) - 2)
+        self.assertEqual(s['_engine']['cultivation']['noop_runs'], [])
+        self.assertEqual(prospect_rows(cv.snapshot(c, s, CONFIG)), [])
+
+    def test_only_active_exact_reviews_block_items_while_maintenance_is_running(self):
+        for status in sorted(cv.ACTIVE):
+            for exact in (True, False):
+                with self.subTest(status=status, exact_revision=exact):
+                    s = installed(); s['_engine']['cultivation']['next_mode'] = 'prospect'
+                    c = catalog(); s, tid = open_claim(s, cv.snapshot(c, s, CONFIG))
+                    target = deepcopy(MREF)
+                    if not exact: target['commit'] = 'f' * 40
+                    s['tasks'].append(cv.new_task('independent-review', 'review', status=status,
+                        target_methods=[target], target_authors=['W2']))
+                    fresh = cv.snapshot(c, s, CONFIG)
+                    pending = [r for r in fresh['items'] if r['status'] == 'pending-review']
+                    self.assertEqual({r['method_ref']['method_id'] for r in pending},
+                                     {M['id']} if exact else set())
+                    self.assertTrue(all(r['status'] == 'eligible' for r in fresh['items']
+                                        if r['method_ref']['method_id'] != M['id']))
+                    self.assertEqual(fresh['research_obligations'], ['independent-review'])
+                    self.assertEqual(task(s, 'independent-review')['status'], status)
+                    self.assertEqual(task(s, tid)['status'], 'running')
+
+    def test_historical_self_pending_snapshot_keeps_its_recorded_blocked_result_on_replay(self):
+        s = installed(); s['_engine']['cultivation']['next_mode'] = 'prospect'
+        c = catalog(); s, tid = open_claim(s, cv.snapshot(c, s, CONFIG))
+        original = deepcopy(s)
+        historical = cv.snapshot(c, s, CONFIG)
+        # Model the old host's frozen facts: it treated both admitted method refs
+        # as pending in every mode because the maintenance owner was still active.
+        for row in historical['items']: row['status'] = 'pending-review'
+        dispositions = [{'item_id': r['id'], 'status': 'disposed', 'reason': 'Inspected the pinned evidence.'}
+                        for r in task(s, tid)['inventory']]
+        s, _ = finish_pass(s, tid, view=historical, dispositions=dispositions, outcome='inspected')
+        self.assertEqual(task(s, tid)['result']['cultivation']['outcome'], 'blocked')
+        self.assertEqual(s['_engine']['cultivation']['inventory'], historical)
+        tail = s['_engine']['journal'][len(original['_engine']['journal']):]
+        self.assertEqual(replay(original, tail, s['_engine']['contexts']), s)
+
     def test_completion_uses_admitted_fingerprint_and_keeps_concurrently_changed_evidence(self):
         for relevant in (False, True):
             s = installed(); s['_engine']['cultivation']['next_mode'] = 'prospect'

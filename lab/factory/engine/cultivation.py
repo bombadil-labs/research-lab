@@ -169,7 +169,10 @@ def snapshot(catalog, state, config):
     effort_epoch = digest({'evidence': evidence, 'seed_revision': config['seed_epoch']})
     rows = []; existing = state['_engine'].get('cultivation', {})
     dispositions = existing.get('dispositions', {})
-    pending_refs = [r for t in state['tasks'] if t['status'] in ACTIVE for r in t.get('target_methods', [])]
+    # A maintenance task's targets are its own inventory, not review debt.
+    # Completion snapshots are read before that maintenance task is marked done.
+    pending_refs = [r for t in state['tasks'] if t['status'] in ACTIVE and t['kind'] == 'review'
+                    for r in t.get('target_methods', [])]
     for entry in catalog['methods']:
         ref = entry['definition_ref']; method = entry['method']; rev = entry['revision_id']
         fingerprint = inspection_fingerprint(entry, catalog, state, config)

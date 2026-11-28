@@ -10347,6 +10347,132 @@
       ]
     },
     {
+      "id": "method:5292637438b2e3c5e9c65bf71e516304cd8f79bd00e0c771c9c2ef3ed913147e",
+      "kind": "MethodRevision",
+      "revision_id": "method:5292637438b2e3c5e9c65bf71e516304cd8f79bd00e0c771c9c2ef3ed913147e",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "eee7ddc6bc2a6b0f1a9d9d5342d239829e7ada8a",
+        "path": "lab/factory/cultivation/runs/maint:CURATOR-open-d08a9822-7f10-8333-b2ee-b52578546530-r584/d08a9822-7f10-8333-b2ee-b52578546530/METHODS.json",
+        "method_id": "lift-class-quotient",
+        "method_sha256": "383ee31114e8366a2dcc772953453e0963e6e9dac2d3ae4c1321a0aa99b667c2"
+      },
+      "method": {
+        "id": "lift-class-quotient",
+        "title": "First mod-four commutator coefficient modulo coefficient-even local lift changes",
+        "kind": "diagnostic",
+        "purpose": "Record the pointwise obstruction relative to the precise affine lift family in RH26-A3; distinguish lift changes from coordinate conjugacy.",
+        "scope": "A fixed periodic binary ring of length n>=4, fixed radius-one translation-equivariant integer polynomial lift E and forward linear difference D_i=s_(i+1)-s_i, a fixed binary state s with even defect g_E(s)=D E(s)-E(Ds), and the affine family E+2H for radius-one translation-equivariant integer local polynomial H, with the full eight-Boolean-function perturbation image taken modulo 2.",
+        "procedure": "Use the existing RH26-A3 and W3 review argument: under the specified affine family, b_s=g_E(s)/2 mod 2 changes by L_s(H)=D H(s)-H(Ds) mod 2. The image is the F2-linear image of the eight Boolean basis functions under L_s; integer polynomial H mod 2 factors through its truth table. Record b_s modulo that image and whether the class vanishes. A vanishing class means some permitted lift kills the first coefficient at this particular state modulo 4, not a common lift for all states. Retain the original alternating rule 110 outside-family control E-c(c-1), linear-rule controls and separate odd-unit conjugacy.",
+        "inputs": "Fixed radius-one integer polynomial lift, forward difference, periodic binary state and length, even defect and full coefficient-even shift-equivariant perturbation family.",
+        "outputs": "Statewise first-coefficient coset in F2^n/im L_s, or failed applicability guard; vanishing iff a permitted lift removes that first coefficient modulo 4.",
+        "concepts": [
+          "boolean-lift",
+          "local-filtration",
+          "rank",
+          "counterexample",
+          "algebra"
+        ],
+        "preconditions": [
+          {
+            "key": "lift_class_declared",
+            "equals": true,
+            "meaning": "The fixed allowed family is E+2H."
+          },
+          {
+            "key": "fixed_radius_one_periodic_binary_state",
+            "equals": true,
+            "meaning": "Fixed periodic binary state of length n>=4 and radius-one translation-equivariant lift."
+          },
+          {
+            "key": "linear_forward_difference",
+            "equals": true,
+            "meaning": "D is the stated linear forward difference on the same periodic ring."
+          },
+          {
+            "key": "even_defect_at_state",
+            "equals": true,
+            "meaning": "The defect at this state is even."
+          },
+          {
+            "key": "coefficient_even_local_perturbation_group",
+            "equals": true,
+            "meaning": "H ranges over integer radius-one translation-equivariant local polynomials, giving the full additive Boolean truth-table image modulo 2."
+          }
+        ],
+        "assumptions": [
+          "The source's affine additive lift group and linear map L_s are fixed. The diagnostic is pointwise and only the first coefficient modulo four is classified."
+        ],
+        "limitations": [
+          "Not arbitrary bounded non-additive perturbation classes, arbitrary integer polynomial extensions, coordinate-specific perturbations, all higher coefficients, or a common lift across all states.",
+          "Even-valued changes need not be coefficient-even; the recorded rule 110 obstruction is erased by E-c(c-1) despite identical binary values.",
+          "Odd-unit conjugacy is separate. No RH, general p-adic, formal proof, novelty or measured cost claim."
+        ],
+        "failure_modes": [
+          "Odd defect where b_s is undefined.",
+          "Confusing even-valued and coefficient-even changes.",
+          "Replacing the full additive image with an arbitrary subset and interpreting span membership as an allowed lift.",
+          "Reading pointwise vanishing as a common lift or higher-order/global invariant."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "aa06d2d65c0957958e3419a1d5621706ba72b18c",
+            "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "c5e9ead4fd367a80e8d560bbb3309a0e8e4136fc",
+            "path": "lab/factory/reviews/RH26-A3-R-aa06d2d6/W3-RH26-A3R-20261124T1945Z-v1/REVIEW.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "boolean-mobius",
+            "name": "Boolean-lattice M\u00f6bius inversion",
+            "relationship": "uses",
+            "note": "Computes the multilinear polynomial coefficients on the Boolean cube.",
+            "aliases": [
+              "Boolean Mobius inversion"
+            ]
+          },
+          {
+            "id": "quotient-obstruction",
+            "name": "Quotient obstruction",
+            "relationship": "uses",
+            "note": "Remove changes generated by the declared lift perturbations; larger classes require a new quotient.",
+            "aliases": []
+          }
+        ],
+        "mappings": [],
+        "evidence_level": "exact-finite-test",
+        "aliases": [],
+        "revision_of": {
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "method_id": "lift-class-quotient",
+          "method_sha256": "a27ca21534f83562586fefc7e2aa7abe2b01da040f56d5addca83cecd30aed5e",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "repository": "bombadil-labs/ym-frontier-lab"
+        },
+        "revision_relation": "qualifies"
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "eee7ddc6bc2a6b0f1a9d9d5342d239829e7ada8a",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-d08a9822-7f10-8333-b2ee-b52578546530-r584/d08a9822-7f10-8333-b2ee-b52578546530/METHODS.json"
+        },
+        "task_id": "maint:CURATOR-open-d08a9822-7f10-8333-b2ee-b52578546530-r584",
+        "contributors": [
+          "CURATOR",
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "id": "method:57f01b38dd80be763ee5b4cf8e305c679a83b126a40b6a955c1699c8061694a7",
       "kind": "MethodRevision",
       "revision_id": "method:57f01b38dd80be763ee5b4cf8e305c679a83b126a40b6a955c1699c8061694a7",
@@ -16763,6 +16889,30 @@
       ]
     },
     {
+      "id": "assertion:11072813b7274fcdece26d272b43a85a955fb35a772d84185b1fad8eb66b0e81",
+      "predicate": "algorithm_anchor",
+      "roles": {
+        "method": [
+          "method:5292637438b2e3c5e9c65bf71e516304cd8f79bd00e0c771c9c2ef3ed913147e"
+        ],
+        "algorithm": [
+          "algorithm:quotient-obstruction"
+        ]
+      },
+      "relationship": "uses",
+      "scope": "A fixed periodic binary ring of length n>=4, fixed radius-one translation-equivariant integer polynomial lift E and forward linear difference D_i=s_(i+1)-s_i, a fixed binary state s with even defect g_E(s)=D E(s)-E(Ds), and the affine family E+2H for radius-one translation-equivariant integer local polynomial H, with the full eight-Boolean-function perturbation image taken modulo 2.",
+      "note": "Remove changes generated by the declared lift perturbations; larger classes require a new quotient.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "eee7ddc6bc2a6b0f1a9d9d5342d239829e7ada8a",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-d08a9822-7f10-8333-b2ee-b52578546530-r584/d08a9822-7f10-8333-b2ee-b52578546530/METHODS.json",
+          "method_id": "lift-class-quotient",
+          "method_sha256": "383ee31114e8366a2dcc772953453e0963e6e9dac2d3ae4c1321a0aa99b667c2"
+        }
+      ]
+    },
+    {
       "id": "assertion:1186e045a15fd4649b0c75036f412c62b64a99ae29b66252f42056005d38ef03",
       "predicate": "algorithm_anchor",
       "roles": {
@@ -17956,6 +18106,30 @@
       ]
     },
     {
+      "id": "assertion:2ca5e5441291ed987710a0a3b07631e994d802bffda7d13d4d95c3ea871f8d9d",
+      "predicate": "algorithm_anchor",
+      "roles": {
+        "method": [
+          "method:5292637438b2e3c5e9c65bf71e516304cd8f79bd00e0c771c9c2ef3ed913147e"
+        ],
+        "algorithm": [
+          "algorithm:boolean-mobius"
+        ]
+      },
+      "relationship": "uses",
+      "scope": "A fixed periodic binary ring of length n>=4, fixed radius-one translation-equivariant integer polynomial lift E and forward linear difference D_i=s_(i+1)-s_i, a fixed binary state s with even defect g_E(s)=D E(s)-E(Ds), and the affine family E+2H for radius-one translation-equivariant integer local polynomial H, with the full eight-Boolean-function perturbation image taken modulo 2.",
+      "note": "Computes the multilinear polynomial coefficients on the Boolean cube.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "eee7ddc6bc2a6b0f1a9d9d5342d239829e7ada8a",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-d08a9822-7f10-8333-b2ee-b52578546530-r584/d08a9822-7f10-8333-b2ee-b52578546530/METHODS.json",
+          "method_id": "lift-class-quotient",
+          "method_sha256": "383ee31114e8366a2dcc772953453e0963e6e9dac2d3ae4c1321a0aa99b667c2"
+        }
+      ]
+    },
+    {
       "id": "assertion:2d1e4afff8c9978f7f68214231b0f058904858f403f966c89d673d0e4d5eb91f",
       "predicate": "indexed_by",
       "roles": {
@@ -18691,6 +18865,28 @@
       "asserted_by": "W1",
       "recorded_at": "2026-11-27T08:07:55.815314Z",
       "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:3d2c40ec0d5f148c91d448df31b50429cf4907fefb4f4b6364069a081e1db88f",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:5292637438b2e3c5e9c65bf71e516304cd8f79bd00e0c771c9c2ef3ed913147e"
+        ],
+        "concept": [
+          "concept:local-filtration"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "eee7ddc6bc2a6b0f1a9d9d5342d239829e7ada8a",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-d08a9822-7f10-8333-b2ee-b52578546530-r584/d08a9822-7f10-8333-b2ee-b52578546530/METHODS.json",
+          "method_id": "lift-class-quotient",
+          "method_sha256": "383ee31114e8366a2dcc772953453e0963e6e9dac2d3ae4c1321a0aa99b667c2"
+        }
+      ]
     },
     {
       "id": "assertion:3d6c0d7c36609c91be5e45e223affb0aca69a11ea2f8fd162aef3c6c5408d7db",
@@ -19676,6 +19872,28 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:51f90908c96d6c35919c15e2c2accbd2c038518df13f1faa8343f4cbc23e6579",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:5292637438b2e3c5e9c65bf71e516304cd8f79bd00e0c771c9c2ef3ed913147e"
+        ],
+        "concept": [
+          "concept:rank"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "eee7ddc6bc2a6b0f1a9d9d5342d239829e7ada8a",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-d08a9822-7f10-8333-b2ee-b52578546530-r584/d08a9822-7f10-8333-b2ee-b52578546530/METHODS.json",
+          "method_id": "lift-class-quotient",
+          "method_sha256": "383ee31114e8366a2dcc772953453e0963e6e9dac2d3ae4c1321a0aa99b667c2"
+        }
+      ]
+    },
+    {
       "id": "assertion:527e5ece880e44bb7bab03aed85ade3f3ad05379416c53e7dc680f6fed4137c3",
       "predicate": "assessed_method",
       "roles": {
@@ -20564,6 +20782,28 @@
       ]
     },
     {
+      "id": "assertion:65a903af88740de988349746b05b632b82928598eb4fb11faa4fb4cf32b4c873",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:5292637438b2e3c5e9c65bf71e516304cd8f79bd00e0c771c9c2ef3ed913147e"
+        ],
+        "concept": [
+          "concept:algebra"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "eee7ddc6bc2a6b0f1a9d9d5342d239829e7ada8a",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-d08a9822-7f10-8333-b2ee-b52578546530-r584/d08a9822-7f10-8333-b2ee-b52578546530/METHODS.json",
+          "method_id": "lift-class-quotient",
+          "method_sha256": "383ee31114e8366a2dcc772953453e0963e6e9dac2d3ae4c1321a0aa99b667c2"
+        }
+      ]
+    },
+    {
       "id": "assertion:65d0816bd24ead572aa0d2cc75f6eaf49262597302a02fc62605ad3545372d5a",
       "predicate": "indexed_by",
       "roles": {
@@ -20652,6 +20892,50 @@
           "path": "lab/factory/knowledge/methods/seeds/20261125.json",
           "method_id": "shared-latent-response",
           "method_sha256": "886c2c141fcc649b9b4f40f69fa0e14405dbec929a906cbc7d7a2635a567e7a6"
+        }
+      ]
+    },
+    {
+      "id": "assertion:685d03212a163bc8b4a8d40c045cbfdc483d1651bc3dc99e9c4cffb2b1ce4089",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:5292637438b2e3c5e9c65bf71e516304cd8f79bd00e0c771c9c2ef3ed913147e"
+        ],
+        "concept": [
+          "concept:boolean-lift"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "eee7ddc6bc2a6b0f1a9d9d5342d239829e7ada8a",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-d08a9822-7f10-8333-b2ee-b52578546530-r584/d08a9822-7f10-8333-b2ee-b52578546530/METHODS.json",
+          "method_id": "lift-class-quotient",
+          "method_sha256": "383ee31114e8366a2dcc772953453e0963e6e9dac2d3ae4c1321a0aa99b667c2"
+        }
+      ]
+    },
+    {
+      "id": "assertion:6885177d004383eba8fe968ed7b4350b563c3a193f379a27b71ce5401ab80f45",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:5292637438b2e3c5e9c65bf71e516304cd8f79bd00e0c771c9c2ef3ed913147e"
+        ],
+        "concept": [
+          "concept:counterexample"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "eee7ddc6bc2a6b0f1a9d9d5342d239829e7ada8a",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-d08a9822-7f10-8333-b2ee-b52578546530-r584/d08a9822-7f10-8333-b2ee-b52578546530/METHODS.json",
+          "method_id": "lift-class-quotient",
+          "method_sha256": "383ee31114e8366a2dcc772953453e0963e6e9dac2d3ae4c1321a0aa99b667c2"
         }
       ]
     },
@@ -24843,6 +25127,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:c6066dcafc535245009c69517d323c04be006cf8f3e4268cbfbc3c4a666ce900",
+      "predicate": "method_revision_relation",
+      "roles": {
+        "revision": [
+          "method:5292637438b2e3c5e9c65bf71e516304cd8f79bd00e0c771c9c2ef3ed913147e"
+        ],
+        "prior": [
+          "method:04c125100aca22673fef3125d896ff1c7f112cb9fe1edd959ae61d68e5b0d0da"
+        ]
+      },
+      "relationship": "qualifies",
+      "scope": "A fixed periodic binary ring of length n>=4, fixed radius-one translation-equivariant integer polynomial lift E and forward linear difference D_i=s_(i+1)-s_i, a fixed binary state s with even defect g_E(s)=D E(s)-E(Ds), and the affine family E+2H for radius-one translation-equivariant integer local polynomial H, with the full eight-Boolean-function perturbation image taken modulo 2.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "eee7ddc6bc2a6b0f1a9d9d5342d239829e7ada8a",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-d08a9822-7f10-8333-b2ee-b52578546530-r584/d08a9822-7f10-8333-b2ee-b52578546530/METHODS.json",
+          "method_id": "lift-class-quotient",
+          "method_sha256": "383ee31114e8366a2dcc772953453e0963e6e9dac2d3ae4c1321a0aa99b667c2"
+        }
+      ],
+      "authority": "attributed revision relation; no automatic replacement or support"
+    },
+    {
       "id": "assertion:c6443850f34e3b47b7280f66dc0f66fa63c046e980a223cf46310a3e0ca38a8c",
       "predicate": "reported_in",
       "roles": {
@@ -27192,6 +27500,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "d15475d11fd0fa7b559f4c72f4063b0e69ecd593b3d475cdd0e546bdfd070a02",
-  "content_sha256": "6ac62dd84b1c363fe64f16f8f4769132fda1a6defcdaf3c53fcf64acf4a2a849"
+  "methods_digest": "6f6d75c4360389e28ae43f4a825d17e92c6c3156421829a9c011070bd26d1535",
+  "content_sha256": "1fd8473101c8d69d68b02e43880d27896c07638a00dfb741bd195b94e7065e6b"
 }

@@ -1,0 +1,69 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "rh26-chebyshev-weighted-zero-observer",
+  "claims": [
+    {
+      "id": "CHEB26-A1-identity-estimate",
+      "statement": "At the pinned Schoenfeld source, hasSum_poisson assumes RH and beta>0; re_logDeriv_riemannXi_le assumes beta>=5/2 but not RH. The first is a HasSum identity with natural analytic multiplicity, the second a real-axis upper estimate.",
+      "scope": {
+        "domain": "pinned existing Lean source",
+        "target": "real-axis xi observer and weighted zero aggregate"
+      },
+      "assumptions": [
+        "RH for spectral identity",
+        "beta>0; beta>=5/2 for upper estimate",
+        "imported Hadamard, nonvanishing and real-axis estimates"
+      ],
+      "limitations": [
+        "No independent proof or build",
+        "No individual zero reconstruction or global noninjectivity theorem"
+      ],
+      "evidence_level": "literature-synthesis",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "b02bcd64ad6d09648127c181ccb01dc975ad0d62",
+          "path": "lab/factory/work/CHEB26-A1/W1-CHEB26-A1-20261128-r661-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "5bf52380b1a6df7f4ae1a4c44d92c4b1149af9c0",
+          "path": "lab/factory/work/CHEB26-A1/W1-CHEB26-A1-20261128-r661-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "CHEB26-A1-finite-bridge",
+      "statement": "The source obtains B*zeroSumW(B)<=log(B/pi)^2/(2*pi)+1/2 under RH and B>=50 via nonnegative finite-set bounds, derivative domination and monotonicity with a separate inverse-norm-square endpoint bound, then a tsum upper bound; not by interchanging an infinite sum and integral.",
+      "scope": {
+        "domain": "pinned ZeroSum/Bound.lean",
+        "target": "Contract Z proof-interface audit"
+      },
+      "assumptions": [
+        "RH",
+        "B>=50",
+        "multiplicity and denominator positivity",
+        "imported inverse-norm-square summability and total <=1/20"
+      ],
+      "limitations": [
+        "No independent derivation of imported prerequisites",
+        "No consumer theorem traversal beyond Main and README",
+        "No general transport claim"
+      ],
+      "evidence_level": "literature-synthesis",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "b02bcd64ad6d09648127c181ccb01dc975ad0d62",
+          "path": "lab/factory/work/CHEB26-A1/W1-CHEB26-A1-20261128-r661-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "5bf52380b1a6df7f4ae1a4c44d92c4b1149af9c0",
+          "path": "lab/factory/work/CHEB26-A1/W1-CHEB26-A1-20261128-r661-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

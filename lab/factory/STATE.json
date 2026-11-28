@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 683,
-  "updated_at": "2026-11-28T22:30:24.133671Z",
+  "revision": 684,
+  "updated_at": "2026-11-28T22:32:45.823822Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Preparing one proposal slate for new research; authorized work, cultivation and independent visitors continue.",
+  "summary": "New research awaits explicit selection of proposal options: MELLIN26-A. Authorized work, cultivation and independent visitors continue; no new agenda is activated.",
   "active_assignment": null,
   "questions": [
     {
@@ -662,28 +662,18 @@
   "latest_synthesis_url": "https://github.com/bombadil-labs/research-lab/blob/241487c1c22b959bfff7d9e75842d7b4ded5e94b/lab/factory/decisions/CHEB26-A1-R-f1f47750-S/W1-CHEB26-A1-synthesis-r672-20261128-v1/REPORT.md",
   "outbox_status_counts": {
     "not-required": 10,
-    "pending": 5,
+    "pending": 6,
     "superseded": 14,
     "verified": 79
   },
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
-    "ordinary": 1,
+    "ordinary": 0,
     "maintenance": 1,
     "visitor": 0,
     "with_accepted_checkpoints": 0,
     "ready_tasks": 2,
     "admissions": [
-      {
-        "task_id": "ideate:W2-ideate-post-cheb-a-r675-20261128-v1",
-        "worker_id": "W2",
-        "pool": "ordinary",
-        "kind": "ideate",
-        "admission_status": "held",
-        "accepted_checkpoints": 0,
-        "progress_status": "no-checkpoint-recorded",
-        "runtime_status": "not-established-by-admission"
-      },
       {
         "task_id": "maint:CURATOR-open-f955f8b4-0388-832f-9dc2-eb6aa12ea63b-r681",
         "worker_id": "CURATOR",
@@ -697,8 +687,68 @@
     ]
   },
   "proposal_gate": {
-    "status": "preparing_proposal",
+    "status": "awaiting_selection",
     "scope": "new-research",
-    "task_id": "ideate:W2-ideate-post-cheb-a-r675-20261128-v1"
+    "proposal_commit": "63e396d13a9c484c683973bd91910013fe5922b9",
+    "proposed_ids": [
+      "MELLIN26-A"
+    ],
+    "background_obligations": [
+      {
+        "kind": "review",
+        "question_id": "graph-validation",
+        "status": "ready",
+        "target_commit": "853e5a74c3437921cd0a067a0951206ac1f702c0",
+        "target_methods": [
+          {
+            "commit": "853e5a74c3437921cd0a067a0951206ac1f702c0",
+            "method_id": "fixed-lattice-prime-filtration",
+            "method_sha256": "5b3295bdbcfbadd20f6f29b6fcf39552edaa9cdb28bb78525c9b780afc2303d9",
+            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-1e6c9ea1-ac80-8333-9b42-dbf35d584152-retry2-r631/1e6c9ea1-ac80-8333-9b42-dbf35d584152/METHODS.json",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ],
+        "task_id": "method-review:c117f42bdfe39c779cbdfa49"
+      },
+      {
+        "kind": "review",
+        "question_id": "graph-validation",
+        "status": "ready",
+        "target_commit": "b04afde9533d4bc5dc1f3f04f0927bc493f4b2de",
+        "target_methods": [
+          {
+            "commit": "b04afde9533d4bc5dc1f3f04f0927bc493f4b2de",
+            "method_id": "observable-law-quotient",
+            "method_sha256": "b931723ebb1b02700f91b92991c3538d23bf55a2bee2078fb4d7effd83ff5db4",
+            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-3c13b29c-7dc4-832f-a56c-115a42de9b63-r674/3c13b29c-7dc4-832f-a56c-115a42de9b63/METHODS.json",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ],
+        "task_id": "method-review:6f84cb807044ec086b37b739"
+      },
+      {
+        "kind": "maintenance",
+        "question_id": "graph-validation",
+        "status": "running",
+        "target_commit": null,
+        "target_methods": [
+          {
+            "commit": "435bac4a1ebd0f35a483f4a01788808a7846eff6",
+            "method_id": "memory-capacity-control",
+            "method_sha256": "d759c5fd88b40294a64f617008065dbb0e058c4968e92794078fc01b182cef2e",
+            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f3db2bd6-4d60-832b-81c8-c45585854e0b/f3db2bd6-4d60-832b-81c8-c45585854e0b/METHODS.json",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          },
+          {
+            "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+            "method_id": "scoped-negative-memory",
+            "method_sha256": "817cac156ed2e57f53e067a3126ca3cd0d404934ee66686d3cb9e712b918ef13",
+            "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ],
+        "task_id": "maint:CURATOR-open-f955f8b4-0388-832f-9dc2-eb6aa12ea63b-r681"
+      }
+    ]
   }
 }

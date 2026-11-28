@@ -298,6 +298,11 @@ The next bounded task is the selection step of the replication argument
 using (7)-(9), including reverse-orientation costs and the new diameter
 budget, rather than assuming all source combinatorics transfer.
 
+Follow-up: [QUADRATIC-REPLICATION.md](QUADRATIC-REPLICATION.md) proves
+two-path closure and a conditional replication selection step, with output
+diameter `192C`. It specifies the stronger smallness, sharp positional
+transport and pointwise failure-count hypotheses needed for that step.
+
 ## Attribution and requested check
 
 Brooklyn supplied the research direction. In source session

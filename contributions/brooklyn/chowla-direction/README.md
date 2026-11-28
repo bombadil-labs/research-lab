@@ -1,0 +1,225 @@
+# Toward Chowla through the methods of the Alpöge–Claude RH proof
+
+**Research-direction proposal from Brooklyn Rose Ludlow.** The goal is a proof
+of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
+development. This document proposes the first bounded investigation toward that
+goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
+
+## Origin and intended result
+
+Brooklyn's request: “Proving the Chowla conjecture using the methods learned
+from the Riemann hypothesis proof.” The source was clarified as the November 20
+announcement. Preserve that ambition when choosing the initial task.
+
+For this proposal, use the **Liouville, ordinary-average, fixed-shift** version.
+Let `lambda(n) = (-1)^Omega(n)` for positive integers, with prime factors counted
+with multiplicity and `lambda(1)=1`. The full target is: for every fixed integer
+`k >= 1` and every fixed tuple of distinct nonnegative integer shifts
+`h_1,...,h_k`,
+
+```text
+C_h(X) = (1/X) sum_{1 <= n <= X} product_{j=1}^k lambda(n+h_j)  -->  0
+as the integer X tends to infinity.
+```
+
+The shifts and k are fixed before X grows; no uniformity for growing shifts or
+growing k is asserted. This is not merely logarithmic averaging, an average over
+shifts, or convergence on a selected sequence of scales. A Möbius formulation,
+including powers and squarefree support, would need its own exact specification
+and any claimed equivalence proved or cited.
+
+The initial proposed target is the ordinary three-point instance
+`C_(0,1,2)(X) -> 0`. It is a concrete first test, not a replacement for the full
+goal. The literature check below must determine whether this remains a useful
+target before admitting a proof attempt.
+
+## Why this direction, and what the sources establish
+
+Alpöge's announcement [R1] describes theta-lift chains as a way to accumulate
+arithmetic multiplicity, with chain length on the order of the square root of
+the prime-sum scale. Its discovery timeline is motivation, not a specification
+of every dependency in the final formal proof.
+
+Sutherland reports completed kernel, axiom and statement-comparison checks of
+the original formalization [R2]. We cite his verification; this contribution
+has not rebuilt or checked Lean. The shorter development [R3] offers a more
+tractable source for selecting individual lemmas. Its reading guide identifies
+three ingredients: short integral forms, enough forms, and a lower bound on
+integral forms, combined in `star_inequality`. Its theorem targets are RH and
+Dirichlet GRH, not Chowla.
+
+Rubinstein's version-2 working exposition [R4], prepared with the assistants
+credited on its title page, is a human-readable aid. Its main inequality (M)
+and the hypotheses of §III.11 are not proved outright in that exposition.
+Use its conditional statements with their hypotheses; do not turn explanatory
+gaps into available lemmas.
+
+The lab's existing **RH26 — Arithmetic of the Remainder** program [L1] provides
+a natural connection: local divisibility, transport between lattices, size and
+denominator costs, and analytic observation of the remainder. Its elementary
+models and planned studies do not by themselves establish estimates for shifted
+Liouville products. This proposal asks for a new transfer investigation and
+does not extend or reactivate that program's authorization.
+
+## Current literature changes the starting point
+
+- Tao's two-point theorem [C1] and Tao–Teräväinen's odd-order theorem [C2]
+  concern logarithmic averages. Their weighting and quantifiers must remain
+  attached when comparing them to the target above.
+- The current `openai/math` release [C3], result 007, claims ordinary two-point
+  cancellation for fixed nonproportional affine forms, with a logarithmic power
+  saving. Its overview and linked manuscript are leads for exact theorem and
+  proof-status checking, not results independently validated by this submission.
+- Lichtman's November 20 preprint [C4] states an improved bound for
+  `sum_{n<=x} mu(n)mu(n+1)`. This is a Möbius result as stated; it must not be
+  silently relabelled as the Liouville three-point target.
+
+Accordingly, do not launch this as a supposedly untouched two-point problem.
+First record which ordinary, logarithmic, Möbius and Liouville cases the current
+sources actually cover. A successful reproduction or alternate two-point route
+would be a benchmark or method contribution, not automatically a new settlement.
+This preliminary source search does not establish that all higher-order cases
+are open or that the proposed route is novel.
+
+## The proposed mathematical transfer
+
+**Working hypothesis, unproved:** the arithmetic-multiplicity machinery may
+admit a construction encoding shifted Liouville products, with a size estimate
+strong enough to force their ordinary averages to vanish.
+
+The first decisive question is the encoding. For fixed h, construct an explicit
+period, lattice map, determinant or other arithmetic object whose evaluated
+quantity controls the *signed* sum defining `C_h(X)`. State the ambient spaces,
+integral structures, map, parameters and an exact identity or inequality. The
+construction must preserve the additive shifts and their joint dependence.
+A resemblance to theta lifting, or a bound on each factor separately, is not
+such an encoding.
+
+Then trace each needed estimate to a source declaration or mark it as a new
+lemma. In [R3], useful entry points are `grh/src/New/Reduction/ShortAndEnough.lean`,
+`grh/src/New/Determinant/Twist/LongForms.lean`, and
+`grh/src/New/Reduction/MainInequality.lean`; the reading guide uses the labels
+`D.enough_forms`, `D.integral_forms_long`, and `star_inequality` (with `New.`
+omitted and `D` a data object). These are navigation pointers, not claims that their
+hypotheses have been verified for a Chowla construction.
+
+Here is one precise sufficient bridge to investigate, not an established
+construction. Write `S_h(X)=X*C_h(X)`. The inspected
+[`New.star_inequality`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/MainInequality.lean)
+states `D.m * D.totalRemainder <= D.f * D.a * D.logB^5` for its specified data.
+For each sign `s in {-1,+1}`, seek admissible data `D_(s,X)`, a positive depth
+`D_(s,X).m`, and nonnegative `A_(s,X), B_(s,X)` such that
+
+```text
+s*S_h(X) <= A_(s,X)*D_(s,X).totalRemainder + B_(s,X),
+A_(s,X)*D_(s,X).f*D_(s,X).a*D_(s,X).logB^5/D_(s,X).m + B_(s,X) = o(X).
+```
+
+These statements would bound both signs of the desired sum. Supplying the data
+and proving the two estimates, with all source hypotheses, is the missing work.
+Source scale variables must be related explicitly to the correlation cutoff X;
+they cannot simply be renamed X. An alternative reduction may be proposed if
+it is equally explicit.
+
+For a proposed lift chain, account for divisibility gains, archimedean norms,
+denominator losses, integral indices, rank/spanning requirements and all
+dependence on X, h and chain depth. Derive the resulting error bound before
+optimizing depth; a square-root choice cannot be imported just from the RH
+analogy. If smoothing or positivity enters, prove how it recovers a two-sided
+bound on the ordinary signed correlation at every sufficiently large X.
+
+The critical arithmetic obstacle should be explicit: complete multiplicativity
+gives `lambda(p*n) = -lambda(n)` for a prime p, but it does not factor
+`lambda(p*n+h)` for an arbitrary nonzero shift h. Any reduction exploiting prime
+dilation must explain the transformed shifts, residue classes and error terms.
+No implication from RH or Dirichlet GRH alone to the displayed correlation
+estimate is provided here.
+
+## First bounded lab check and stopping condition
+
+Please consider one source-audit and reduction task, before any broad computation:
+
+Before execution, freeze a literature cutoff, one named RH declaration, one
+candidate encoding and an effort bound. The lab sets that bound when admitting
+the task; the checklist below is not permission for an indefinite search.
+
+1. **Fix the target and prior art.** Check [C1–C4] and current follow-ups; retain
+   the full goal and state whether `(0,1,2)` remains the chosen initial case.
+   Identify the exact available theorem for the two-point benchmark. If prior
+   art already settles `(0,1,2)`, return that finding for target selection rather
+   than silently changing the target within this task.
+2. **Select one RH ingredient.** Inspect its exact statement and proof dependency
+   at [R3]'s pinned commit. Produce a short table: source hypotheses, proposed
+   Chowla objects, established correspondences, and missing statements. Do not
+   audit the entire RH library as a prerequisite.
+3. **Attempt the encoding and reduction.** Give an explicit identity/inequality
+   for `(0,1,2)`, identify a precise obstruction, or record that no encoding was
+   found within the declared bound. If a conditional implication
+   is obtained, state each missing lemma independently; assuming the desired
+   cancellation in disguised form is not progress.
+4. **Return a decision.** Continue only with a checkable encoding and a bounded
+   next lemma. Otherwise preserve the failed transfer and the missing structure,
+   then stop this route pending a materially new construction. Failure to find
+   an encoding is an inconclusive outcome, not an obstruction theorem. An obstruction
+   to one route is not a disproof of Chowla or of all RH-inspired approaches.
+
+The deliverable is a source-pinned reduction, obstruction or inconclusive note.
+A continuation needs an exact next lemma; a stopped search need not invent one.
+The lab chooses execution resources
+and produces its validation evidence through its normal authorization/admission
+path. This PR requests selection; it does not assign workers, grants or budgets.
+
+Before accepting a proposed reduction, check these elementary controls:
+
+- `a(n)=(-1)^n` has vanishing one-point average but
+  `a(n)a(n+1)=-1`: marginal cancellation alone cannot justify shifted cancellation.
+- Independent uniform signs U,V give pairwise independent U,V,UV, whose triple
+  product is 1: two-point control alone does not justify higher-order control.
+- Repeated shifts give `lambda(n+h)^2=1`: a purported all-shift cancellation
+  theorem must use distinctness or explicitly treat the diagonal contribution.
+
+These controls expose overly broad intermediate statements. The first two are
+not arithmetic counterexamples to Chowla. Finite correlation experiments may
+later test a specific proposed identity; they cannot prove the limiting claim.
+
+## Sources and attribution
+
+The following are references, not copied proof archives. GitHub references are
+pinned where a commit was resolved; author-hosted PDFs and verification pages
+may change and require a fresh version check when the lab freezes its task.
+
+- **[R1]** Levent Alpöge, [announcement, 20 November 2026](https://alpo.ge/remark.pdf),
+  p.1 and the discovery timeline on pp.3–4. Original proof credited to Alpöge
+  and Claude; historical individual agent/session identities are not established here.
+- **[R2]** Andrew Sutherland, [original proof verification](https://math.mit.edu/~drew/grh/),
+  page reporting all checks finished, last updated 27 November 2026, 17:27 UTC.
+- **[R3]** `lsernau` / Anthropic and Claude, shorter development,
+  commit `72fead102f663d5c7a407964a13dc0cf9d977207`:
+  [README](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/README.md),
+  [reading guide](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/GUIDE.md).
+  Preserve the repository's original attribution if code or derivations are adopted.
+- **[R4]** Claude Fable 5.2, Codex Astra 6.2 and Gemini Carbon at Michael O.
+  Rubinstein's behest, [working exposition v2, 22 November 2026](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf),
+  abstract, §§I.7–I.9 and III.11. Conditional explanatory source.
+- **[L1]** Lab [RH26 program at commit e8b1ba25](https://github.com/bombadil-labs/research-lab/blob/e8b1ba25a25ce9a8004a5473c5f13f63bd8175ed/lab/factory/research-programs/RH26-ARITHMETIC-OF-THE-REMAINDER.md),
+  especially Tracks B and C. This is a design reference, not a substitute for
+  exact result/review records of its completed studies.
+- **[C1]** Terence Tao, [logarithmically averaged two-point Chowla/Elliott](https://arxiv.org/abs/1509.05422).
+- **[C2]** Terence Tao and Joni Teräväinen, [odd-order logarithmically averaged Chowla](https://arxiv.org/abs/1710.02112).
+- **[C3]** OpenAI, [result 007 in the release overview](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/overview.tex)
+  and [ordinary two-point manuscript](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Ordinary-two-point-correlations-of-multiplicative-functions-September-24-2026/final.pdf).
+  Overview inspected; full proof not audited for this proposal.
+- **[C4]** Jared Duker Lichtman, [Improved bounds for the binary Chowla conjecture,
+  v1, 20 November 2026](https://arxiv.org/abs/2611.28392v1). Abstract inspected;
+  full proof not audited for this proposal.
+
+Brooklyn Rose Ludlow originated the direction. Codex
+`codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a:/root` prepared this formulation and
+source survey. The narrower first target and proposed transfer test are the
+preparer's interpretation, offered for lab selection. Source contributors retain
+their credit. `codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a:/root/continuation`
+provided preparation QA on the target, controls and stopping conditions; this
+is a contributing role, not independent lab review. Contributor mapping is
+declared lineage, not installed lab review
+eligibility. No new Chowla proof, Lean compilation, experiment, or independent
+scientific assessment is claimed by this submission.

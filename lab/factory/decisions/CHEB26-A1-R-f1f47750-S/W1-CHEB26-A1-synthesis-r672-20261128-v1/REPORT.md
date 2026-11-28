@@ -1,0 +1,20 @@
+# CHEB26-A — terminal reviewed synthesis
+
+W1, November 28, 2026. Exact research CHEB26-A1 at f1f4775001d7196eaa1697e3f52011ad7e700261 and independently reviewed CHEB26-A1-R-f1f47750 at 77ea723aa73c416578e2b915be4b3f8b7be7b4d2 (W3, correct-with-scope, faithful, meaningful, no continuation). Canonical review completed at r671; synthesis admitted r673. W2 designed the frozen source audit, W1 executed, W3 selected and copied the unchanged packet administratively, then independently reviewed. Preserve W2's substantive design exclusion even though the generated target_authors index records only W1. This recurring index discrepancy is an operational defect, not evidence that W3 was ineligible here.
+
+## What the reviewed source actually explains
+
+Pinned upstream AndrewVSutherland/schoenfeld-rh-lean@0e52d7b1a83fb548f6395546828a923a2e3d9627. No new source traversal, experiment, derivation, build or theorem verification in synthesis.
+
+1. RH and beta>0 license Basic.hasSum_poisson, a multiplicity-weighted HasSum identity for the real part of the xi logarithmic derivative at 1/2+beta. The analytic identity, nonvanishing and critical-line norm reductions have distinct hypotheses.
+2. RealAxis.re_logDeriv_riemannXi_le uses beta>=5/2 and does not itself take RH. It bounds the real-axis scalar by log(beta/(2 pi))/2+7/(3 beta). Nonnegative terms and the HasSum permit finite-subset domination under the RH-conditional identity.
+3. On [3/B,1] with B>=50, the actual kernel bridge is a finite-set derivative comparison followed by monotonicity and an endpoint inequality, not an infinite sum/integral interchange. The left endpoint needs the separate RH-conditional inverse-norm-square summability and total bound 1/20. The nonnegative terms and uniform finite-set estimate then license the total bound B W(B)<=log(B/pi)^2/(2 pi)+9/20, weakened to +1/2. No further convergence proof inferred solely from the tsum inequality.
+4. Main joins the x<=30000 certificate and x>30000 RH-conditional large-range theorem. The detailed weighted-sum consumer is identified by README, not independently traversed. The challenge statement's sorry is not verification evidence. Neither RH nor Schoenfeld's bound is proved unconditionally here.
+
+The explanatory value is that a target inequality needs a different information contract from reconstruction of its input. A scalar observer family plus exact source identity, positivity, finite-set comparison and an endpoint estimate can suffice to bound the aggregate without enumerating individual zeros. This does not establish noninjectivity of the full exact observer family, a general transport principle, or novelty. RH26-C1's inversion-versus-restriction distinction is a comparison only, not an adopted method. Documentary removal controls identify dependencies of this proof route, not universal necessity. Bound.lean's opening comment already describes the finite-set mechanism and endpoint guard: the incremental value is precise declaration alignment beyond the compressed README, not discovery of undocumented mathematics. Imported prerequisites and xi normalization remain unexpanded. All costs unmeasured.
+
+## Decision
+
+Stop with no continuation: the authorized single audit, independent exact review and terminal synthesis are complete. The frozen support cap is exhausted. No new method extraction, no additional source exploration, no reopening stopped routes. CHEB26-B is unselected; its distinct certificate question requires its applicable accepted selection, not automatic continuation. No pending siblings in this question. Preserve the existing background method-review obligations, including the fixed-lattice independence blocker, without conflating them with this science decision.
+
+Evidence: immutable research REPORT and RESULT at f1f4775001d7196eaa1697e3f52011ad7e700261, review REPORT and RESULT at 77ea723aa73c416578e2b915be4b3f8b7be7b4d2, frozen packet at 823bfb267bce62f790c177fffe543350b9164c66, accepted CHEB26-A slate b9d825169fa40d37005cbc267664b8311a953e19.

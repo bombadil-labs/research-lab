@@ -185,6 +185,86 @@ By (3), the first bound becomes at most `2C` and the second at most
 gives (2). This also covers repeated prime labels: only the selected
 occurrence `a` has an error forced to zero.
 
+## Gluing two overlapping clusters
+
+The scalar comparison is [Pilatte, Lemma 6.9](https://arxiv.org/html/2604.26564v1#S6.SS2).
+Here is a quadratic version for two clusters; it does not assert the
+covering or replication conclusions used later in that source.
+
+Let collections `A,B` each satisfy (1) with the same `L,P,C`, but possibly
+different integer root anchors `U_A,U_B`. Assume `|U_A-U_B|<=L` and that
+they share two actual occurrences `a,b` with distinct prime labels `p,q`.
+Shared occurrences have the same phase and label in both collections.
+Construct both lifts by (2), choosing the shared occurrence `a` as the
+exact member. Then
+
+```text
+beta_A = beta_B exactly in (R/Z)^2.                  (8)
+```
+
+At the anchors determined by `U_A`, every pair in `A union B` satisfies
+(1) with `C` replaced by `288C`. If `U_A=U_B`, the factor improves to
+`144C`. These are output bounds; they do not assert that `288C` satisfies
+the original smallness hypothesis needed for another lift.
+
+To prove this, first note a separation property of the finite kernel:
+for integer `u`, `h>=p`, and nonzero `z=(a,b)` in `ker D_p`,
+
+```text
+rho_(h,u)(z) >= h/p.                                (9)
+```
+
+Indeed `p^2 a=0` in the torus. If `a!=0`, then `||a||>=1/p^2` and
+`h^2||a||>=h/p`. If `a=0`, then `pb=0`, so `||b+ua||=||b||>=1/p`.
+
+For any positive integer `s`, rounding gives
+
+```text
+|round(U_A/s)-round(U_B/s)| <= L/s+1.
+```
+
+Transport at scale `L/s` therefore costs at most `2+s/L` by (3).
+For `s=q`, for a member label, or for a pair-label product, this is at
+most 3 under the stated scale hypotheses. Set `Delta=beta_A-beta_B`.
+The exact shared `p` member gives `D_p Delta=0`; commutation also puts
+`D_q Delta` in `ker D_p`. At the `U_A` child anchor the shared `q`
+member gives
+
+```text
+rho_(L/q,round(U_A/q))(D_q Delta) <= 36C+108C=144C.
+```
+
+Here `h=L/q>=p` and `144C<L/(pq)=h/p`. Thus (9) forces
+`D_q Delta=0`. Coprimality of the two kernels, proved above, forces
+`Delta=0`, establishing (8). With identical anchors the intermediate
+bound is `72C`. In particular the lift exact at a specified member is
+unique among lifts satisfying (2); exact agreement here depends on
+choosing the **same** exact member in both clusters.
+
+Write their common lift as `beta`, and `e_i=D_(r_i) beta-v_i`.
+At the `U_A` member anchors, `e_i` has norm at most `36C` for members
+of `A` and `108C` for members of `B`. For a cross-pair with labels `r,s`,
+
+```text
+E_ij = D_r e_j-D_s e_i.
+```
+
+Formula (4), with canonical parent/child anchors, costs at most
+`1+rs/L<=2` on each term. Hence the cross-pair error is at most `288C`.
+Internal pairs of `A` still have error `C`, and internal pairs of `B`
+have error at most `3C` after anchor transport. This proves the union
+bound. When `U_A=U_B`, both member bounds are `36C`, yielding `144C`.
+
+Two distinct shared labels are necessary even with no input error.
+For distinct primes `p,q`, let `A` consist of a shared `p` occurrence
+with phase zero and its own `q` occurrence with phase zero. Let `B`
+consist of that same `p` occurrence and a different `q` occurrence
+with phase `(0,q/p)`. Its phases come from the root `(0,1/p)`, whereas
+those of `A` come from the zero root. Both clusters have all pair errors
+zero, but the comparison between their two `q` occurrences is
+`(0,-q^2/p)`, which is nonzero in the torus. One shared prime cannot
+force a zero-error union or agreement of the roots.
+
 ## Necessary hypotheses and what remains
 
 Two elementary zero-error controls delimit the statement.
@@ -211,10 +291,11 @@ and compare actual interval lengths with `L/(r_i r_j)`. Formulae (3)-(4)
 quantify such a transport once those data are supplied. This note does not
 assume that sparse extracted edges already give every comparison (1).
 
-The next bounded question is whether two overlapping clusters force the
-required cross-comparisons with controlled anchors and error. After that,
-the covering and replication argument must retain nearly all relevant
-edges over a long tower. A constant-factor error per step can still become
+The two-cluster gluing step is now established under the explicit overlap
+and anchor conditions above. Next, the covering and replication argument
+must retain nearly all relevant edges over a long tower. The comparison
+of roots normalized at different exact members is not supplied by (8).
+A constant-factor error per step can still become
 unusable after many steps. The fixed-power packaging of MRTTZ Proposition
 3.6 and its subsequent cycle argument cannot simply be invoked with
 subpower primes and growing cycle lengths. Global structure, nilsequence
@@ -228,12 +309,15 @@ Brooklyn supplied the research direction. In source session
 synthesized the anchored lift and corrected the child-anchor rounding;
 `/root/binary_transfer_audit` checked the inverse branch, rigidity and
 constants; `/root/triple_obstruction` checked kernel branches, necessary
-hypotheses and physical scope. They are preparation contributors, not
+hypotheses and physical scope, and derived the kernel-gap overlap argument.
+For the gluing extension, `/root` supplied the bounded-anchor-drift
+extension and synthesis, and `/root/binary_transfer_audit` checked its
+constants and exact-root argument. They are preparation contributors, not
 independent lab reviewers. The scalar mechanism remains attributed to
 Pilatte/Walsh and the polynomial comparison/CRT framework to MRTTZ.
 
-Requested lab check: verify (5), the exact kernel correction, (7), and the
-rounding adjustment; then assess whether these hypotheses match the
+Requested lab check: verify (5), the exact kernel correction, (7), the
+rounding adjustment, and the gluing bounds (8)-(9); then assess whether these hypotheses match the
 clusters needed in a quantitative local structure theorem. Evidence here
 is a written argument with contributor preparation checks. No numerical
 experiment, formal proof build, independent lab validation or Chowla proof

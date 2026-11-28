@@ -4405,6 +4405,130 @@
       ]
     },
     {
+      "revision_id": "method:87531ab0ba31fed59c4c9770cd7c646e324231c43357d0c988e541fe05a10ba6",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ce6c82560177321a42a51f7efee333f01bbeefa8",
+        "path": "lab/factory/cultivation/runs/maint:CURATOR-open-e7f3b85e-d0d8-8333-b249-63e95b2519ee-r598/e7f3b85e-d0d8-8333-b249-63e95b2519ee/METHODS.json",
+        "method_id": "shared-latent-response",
+        "method_sha256": "271864429dcd284cf1ea454468d48d63b25ed66fc2a55ee3d41e30a75336ec77"
+      },
+      "method": {
+        "id": "shared-latent-response",
+        "title": "Preserve shared latent variables under a fixed normalized joint response",
+        "kind": "diagnostic",
+        "purpose": "Prevent marginal or conditionally independent calculations from silently changing the joint observable.",
+        "scope": "A fixed finite latent table, or a fixed finite-volume selected SU(2) step with compact fine configuration space and finite joint tags, with a specified common conditioning law and bounded fixed observables. For normalized score identities, require a positive finite normalizer along the chosen output path and justified differentiation under the integral through the first or second order actually used; specify the complex-bilinear or explicitly adjointed target before differentiating.",
+        "procedure": "Retain a single joint law with each common site/bond tag drawn once and the full normalizer. Read the existing Phase II total-covariance diagnostic, C's normalized first-score and connected-coefficient identities and D's independent second-order control. Preserve the retained covariance of conditional means, the prior finer connected coefficient and both score terms. For a proposed use, declare the actual order and required joint moments, verify the normalization and derivative/interchange guards and compare against an explicitly distinct cloned-tag control at that order. A finite table alone does not guarantee parameter differentiability. Do not infer finite-boundary comparison or decay from first-order agreement.",
+        "inputs": "Specified full joint law and conditioning, fixed bounded observables, derivative order and observable convention; where scores are used, positive normalization and appropriate derivative/interchange and joint-moment certificates.",
+        "outputs": "Scoped joint-response identity or explicit failed applicability guard; a stored cloned-tag or retained-mean witness diagnoses what marginal replacement loses, not a general distance rate.",
+        "concepts": [
+          "joint-law",
+          "conditional-independence",
+          "normalized-law",
+          "adequacy"
+        ],
+        "preconditions": [
+          {
+            "key": "joint_law_specified",
+            "equals": true,
+            "meaning": "Shared latent variables and conditioning are fixed."
+          },
+          {
+            "key": "bounded_fixed_observables",
+            "equals": true,
+            "meaning": "The observables are bounded and fixed under output variation."
+          },
+          {
+            "key": "finite_table_or_fixed_compact_finite_volume",
+            "equals": true,
+            "meaning": "The declared domain is one of the two source-supported finite regimes."
+          },
+          {
+            "key": "response_order_and_convention_declared",
+            "equals": true,
+            "meaning": "Specify static covariance or actual first/second score order, and bilinear or explicitly adjointed target."
+          }
+        ],
+        "assumptions": [
+          "For static covariance the specified joint moments must exist. Where a normalized parameter-dependent law is differentiated, a positive finite normalizer along the path and justified differentiation/interchange at the actual order, including the mixed score moments, are required. Finite state alone does not imply differentiability.",
+          "Selected SU(2) applications are conditional on the supplied finite selected history, not its existence."
+        ],
+        "limitations": [
+          "No arbitrary merely integrable law, arbitrary higher derivative order, labelwise tag covariance theorem, or finite remote-boundary comparison from pointwise scores.",
+          "Synthetic shared/cloned controls do not realize a selected Yang\u2013Mills history. No physical decay, uniform stage bound, continuum theorem, mass gap, formal Lean verification or novelty claim."
+        ],
+        "failure_modes": [
+          "Replacing shared tags by independent copies.",
+          "Omitting covariance of conditional means.",
+          "Inferring second-order agreement from matching first derivatives.",
+          "Using individual integrability in place of mixed moment/interchange hypotheses.",
+          "Omitting positive normalization, the prior fine connected term, or the bilinear/adjointed convention."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "runs/ym_phase2_2026_11_13/PHASE_II_PLAN.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "3a942246b27df51fb1176826f80587b974e9324a",
+            "path": "lab/iterations/2026-11-14T1112Z-D/REVIEW.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "fe2c41d6a3344fd4c1a622e70692f6e6c50a426e",
+            "path": "lab/iterations/2026-11-14T082806Z-C/CHECKPOINT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "total-covariance",
+            "name": "Law of total covariance",
+            "relationship": "uses",
+            "note": "Retains both conditional covariance and covariance of conditional means.",
+            "aliases": []
+          },
+          {
+            "id": "louis-identity",
+            "name": "Louis / score covariance identity",
+            "relationship": "uses",
+            "note": "The score identity is established prior art; the missing decay estimate remains separate.",
+            "aliases": [
+              "Fisher identity"
+            ]
+          }
+        ],
+        "mappings": [],
+        "evidence_level": "written-argument",
+        "aliases": [],
+        "revision_of": {
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "method_id": "shared-latent-response",
+          "method_sha256": "886c2c141fcc649b9b4f40f69fa0e14405dbec929a906cbc7d7a2635a567e7a6",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "repository": "bombadil-labs/ym-frontier-lab"
+        },
+        "revision_relation": "qualifies"
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ce6c82560177321a42a51f7efee333f01bbeefa8",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-e7f3b85e-d0d8-8333-b249-63e95b2519ee-r598/e7f3b85e-d0d8-8333-b249-63e95b2519ee/METHODS.json"
+        },
+        "task_id": "maint:CURATOR-open-e7f3b85e-d0d8-8333-b249-63e95b2519ee-r598",
+        "contributors": [
+          "CURATOR",
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "revision_id": "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703",
       "definition_ref": {
         "repository": "bombadil-labs/ym-frontier-lab",
@@ -9674,5 +9798,5 @@
     ]
   },
   "cost_warning": "Historical unmeasured costs are unknown. No aggregate improvement is inferred.",
-  "content_sha256": "ffcb36819a4674efb951d48561d663e7b54dbdb6e954f87ba758987536802722"
+  "content_sha256": "ca6b4386eff8f97042c7925a3a646c1fb69064e3f7e351379cf3e2e1919a71e3"
 }

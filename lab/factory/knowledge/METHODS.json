@@ -6183,6 +6183,133 @@
       ]
     },
     {
+      "revision_id": "method:e5911f2a74743c31126924ad4771e9e203acc740050af1f9c972f91499410e43",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "7bd7e601bb10e06cb339a2e0c9a6098c1cb14267",
+        "path": "lab/factory/cultivation/runs/maint:CURATOR-open-a966a1dd-3a98-832f-83e5-df9449789d0c-r665/a966a1dd-3a98-832f-83e5-df9449789d0c/METHODS.json",
+        "method_id": "compatibility-bucket-compression",
+        "method_sha256": "e09268634b500511c701b5104f870007b9492a62d2844d8a0bf5f2171fb6a860"
+      },
+      "method": {
+        "id": "compatibility-bucket-compression",
+        "title": "Compress exact-cover compatibility buckets before bounding the gas",
+        "kind": "proof-technique",
+        "purpose": "Preserve the exact signed gas under the declared shape quotient; remove within-bucket cancellation artifacts only from bounds depending on bucket sums.",
+        "scope": "A fixed-field exact-cover family with pairwise disjoint nonempty compatibility supports in each cover, identical full shape (compatibility support and nonempty inventory) within each bucket, original per-label eligibility and signed payloads retained until aggregation, and finite sums or source-justified summability of cover occurrences and each bucket. Preservation is of the gas value and explicitly bucket-sum-dependent functionals, not arbitrary label-dependent observables.",
+        "procedure": "Freeze complete compatibility support, inventory, original eligibility and signed payloads. Require at most one member of each shape per admissible cover and preservation of compatibility under replacement by another eligible member of that shape. For countable families require cover-series and bucket summability, as in WardBin.Gas.series/value under A.Valid. Sum actual eligible signed payloads per shape before forming the exact gas or absolute bucket bounds. Inspect the stored opposite-payload control; do not transport label-dependent markings without separately establishing factorization through the quotient.",
+        "inputs": "Original full compatibility supports, inventories, eligible signed payloads including extraTest, and finite or source-justified summability data.",
+        "outputs": "Exact shape-compressed gas and bounds on unchanged bucket sums; no reconstruction of labels or raw marked tails.",
+        "concepts": [
+          "compatibility-bucket",
+          "connected-cover",
+          "algebra",
+          "compression",
+          "information-loss"
+        ],
+        "preconditions": [
+          {
+            "key": "compatibility_shape_exact",
+            "equals": true,
+            "meaning": "All data affecting compatibility and eligibility are retained in the bucket construction."
+          },
+          {
+            "key": "same_shape_mutually_exclusive",
+            "equals": true,
+            "meaning": "Each admissible cover contains at most one member of a shape."
+          },
+          {
+            "key": "cover_and_bucket_summability",
+            "equals": true,
+            "meaning": "Cover occurrence series and bucket sums are finite or have source-justified summability."
+          },
+          {
+            "key": "original_payload_eligibility_retained",
+            "equals": true,
+            "meaning": "Aggregate actual original eligible signed payloads including extra tests, not a new common eligibility predicate."
+          }
+        ],
+        "assumptions": [
+          "Same-shape labels cannot coexist in a cover and required series converge."
+        ],
+        "limitations": [
+          "The relevant WardBin compression already exists in upstream source; the historical run inspected rather than recompiled it.",
+          "Arbitrary relabeling can violate fixed activity budgets or symmetry constraints.",
+          "Exact gas preservation does not establish preservation of arbitrary label-dependent observables or marked absolute tails.",
+          "No arbitrary representation invariance, positive polymer interpretation, short-range collective bound or physical mixing follows."
+        ],
+        "failure_modes": [
+          "Taking absolute values before summing cancelling labels.",
+          "Replacing compatibility support by enlarged read support and thereby changing the gas.",
+          "Dropping original extraTest eligibility or rearranging a countable family without the required summability."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "runs/ym_phase2_flux_repair_2026-11-13/RESEARCH_CHECKPOINT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "wardbin-compression",
+            "name": "WardBin shape compression",
+            "relationship": "uses",
+            "note": "The upstream Gas.value/series declarations provide the source-specific exact compression.",
+            "aliases": [
+              "WardBin"
+            ]
+          },
+          {
+            "id": "lumpability",
+            "name": "Markov-chain lumpability",
+            "relationship": "related",
+            "note": "Compatibility of a quotient is a useful analogy, not a Markov theorem about this gas.",
+            "aliases": []
+          }
+        ],
+        "mappings": [
+          {
+            "from": "connected-cover",
+            "to": "compatibility-bucket",
+            "relation": "one-way-reduction",
+            "meaning": "Sum eligible signed payloads in complete mutually exclusive shapes with justified summability.",
+            "preserves": [
+              "Exact gas value and explicitly bucket-sum-dependent functionals"
+            ],
+            "loses": [
+              "Individual labels, raw absolute marked tails and arbitrary label-dependent observables"
+            ]
+          }
+        ],
+        "evidence_level": "existing-source-proof",
+        "aliases": [],
+        "revision_of": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "compatibility-bucket-compression",
+          "method_sha256": "cebe80eaac4bae429ce14ec51ca7c383954140852764ac555b119faea59f335e"
+        },
+        "revision_relation": "qualifies"
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "7bd7e601bb10e06cb339a2e0c9a6098c1cb14267",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-a966a1dd-3a98-832f-83e5-df9449789d0c-r665/a966a1dd-3a98-832f-83e5-df9449789d0c/METHODS.json"
+        },
+        "task_id": "maint:CURATOR-open-a966a1dd-3a98-832f-83e5-df9449789d0c-r665",
+        "contributors": [
+          "CURATOR",
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "revision_id": "method:e70c325140e377f42c2f4b5807627ff49ea40a611f7ab96505e47c487d520686",
       "definition_ref": {
         "repository": "bombadil-labs/ym-frontier-lab",
@@ -10594,5 +10721,5 @@
     ]
   },
   "cost_warning": "Historical unmeasured costs are unknown. No aggregate improvement is inferred.",
-  "content_sha256": "139f17804f8aa535c162e6315e6945fddf9602668ea8733d37c74fa39ae11592"
+  "content_sha256": "2e2b78d236f38b4085f8be4b107f17dd93b7b4754d10f296d54bfd78aeface15"
 }

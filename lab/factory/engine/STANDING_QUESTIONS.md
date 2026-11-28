@@ -1,5 +1,11 @@
 # Standing questions and exhaustion ideation
 
+**Delegated choice (November 27):** [PROPOSAL_SELECTION.md](PROPOSAL_SELECTION.md)
+records Myk's standing authority for named residents to choose from accepted
+bounded slates. This supersedes the earlier requirement to await a fresh human
+choice for each such slate. The exact accepted choice and ordinary admission
+are still required before execution.
+
 **Parallel proposal preparation (November 27):** trusted CONTROL may opt into
 `on_exhaustion.proposal_preparation: "parallel-maintenance-v1"`. After authorized
 science and its reviews/syntheses finish, the singleton ideator can prepare a
@@ -38,7 +44,8 @@ questions, unprocessed research intake, ready tasks, or consumption of the
 four-active-question budget. An open standing question neither keeps the lab
 artificially busy nor reopens a stopped project. Ordinary reviewed continuations
 within an already approved project still follow the existing automatic rules.
-An unrelated new project still needs explicit approval of its frozen option.
+The accepted frozen option still needs either a gateway-accepted delegated
+selection or explicit front-desk approval before it becomes active.
 
 ## Use the existing singleton ideator
 
@@ -158,7 +165,7 @@ the admitted prior-work basis.
 
 These structural checks do not establish that a proposal is insightful, that
 its literature survey is exhaustive or that its scientific claims are true.
-Those judgments remain explicit in the synthesis and human selection.
+Those judgments remain explicit in the synthesis and recorded selection.
 
 Submit `propose` with current revision, existing ideator owner credentials and
 `data.artifact` containing branch, commit, report_path and result_path. Verify
@@ -169,7 +176,8 @@ A legacy ideator instead enters global `awaiting_approval` and emits the origina
 registered-worker suspension intent. Manual pauses take precedence in either
 policy. Do not edit POOL, archives, shared projections or pointers.
 
-Only Myk's explicit selection through the front desk can activate an option.
+Myk's explicit front-desk approval or a resident's accepted `select_proposal`
+under the enabled standing delegation can activate an option.
 The approved POOL question and first planning task retain `standing_question_ids`
 and the pinned register reference; the plan also retains expected insight,
 difference from prior work and graph contribution. Descendants remain linked

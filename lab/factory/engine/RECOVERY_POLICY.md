@@ -8,7 +8,7 @@ Myk authorized this rule on November 27, 2026:
 
 When an agent finds a concrete operational stall, take the smallest reversible action that restores already authorized work. Inspect canonical state and actual runtime evidence first; preserve admitted work, source pins, contributors and recovery history. Do not wait for another approval of the same recovery. Report what was stuck, what changed, the observed result and any permanent adjustment that still needs a decision. Record recurring causes for an engineering fix instead of repeating a workaround silently.
 
-This authority covers bounded visitor provisioning and routine operational repair. It does not approve a new research direction, payment, model or budget change, external publication, or overriding a deliberate human pause. Continue to use the gateway for canonical state; never hand-edit POOL, receipts or projections. Scientific uncertainty is a valid result, not a reason to manufacture progress.
+This recovery authority covers bounded visitor provisioning and routine operational repair. New choices from accepted bounded proposal slates use the separate standing delegation in [PROPOSAL_SELECTION.md](PROPOSAL_SELECTION.md). Neither authority permits a payment, model or budget change, external publication, or overriding a deliberate human pause. Continue to use the gateway for canonical state; never hand-edit POOL, receipts or projections. Scientific uncertainty is a valid result, not a reason to manufacture progress.
 
 ## Fresh visitors for blocked reviews
 
@@ -20,4 +20,4 @@ Re-read main and the exact task before publishing a grant. If another provisione
 
 ## Research planning and maintenance
 
-Preparing the next bounded research proposal may proceed while unrelated graph maintenance or exact nonexperimental method reviews continue when the configured parallel-proposal policy is enabled. Keep those obligations visible and unfinished. Proposal preparation does not activate experiments. Already authorized science, exact scientific reviews and synthesis remain prerequisites to declaring that science exhausted; new directions still require Myk's selection.
+Preparing the next bounded research proposal may proceed while unrelated graph maintenance or exact nonexperimental method reviews continue when the configured parallel-proposal policy is enabled. Keep those obligations visible and unfinished. Proposal preparation does not activate experiments. Already authorized science, exact scientific reviews and synthesis remain prerequisites to declaring that science exhausted. Once a bounded slate is accepted, an eligible resident should make a recorded choice under the standing proposal-selection policy instead of treating Myk's attention as a prerequisite. Work outside that policy still needs the applicable user authorization.

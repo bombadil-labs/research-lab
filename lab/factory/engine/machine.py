@@ -31,6 +31,7 @@ SHA = re.compile(r'^[0-9a-f]{40}$')
 KINDS = {'research','discovery','review','synthesis','plan','publish','reconcile','ideate','maintenance'}
 SCIENCE = {'research','discovery'}
 ACTIVE = {'ready','running','blocked','needs_recovery'}
+BOUNDED_FOLLOWON = 'bounded-slate-v1'
 
 def canonical(x):
     return json.dumps(x, sort_keys=True, separators=(',', ':'), ensure_ascii=False, allow_nan=False)
@@ -119,6 +120,43 @@ def completed_followon_prerequisites(s, record):
     relevant=[t for t in s['tasks'] if t.get('question_id')==qid]
     if not relevant or any(t.get('status') in {'ready','running','blocked','needs_recovery'} for t in relevant):
         return None
+    if record.get('followon_policy') == BOUNDED_FOLLOWON:
+        from standing_questions import independent_review
+        relevant_ids={t['id'] for t in relevant}
+        if any(e.get('kind') in {'ReviewLateEvidence','DecompositionNeeded'}
+               and (e.get('payload') or {}).get('task_id') in relevant_ids
+               and not e.get('resolution_ref') for e in s['_engine'].get('outbox',[])):
+            return None
+        science=[t for t in relevant if t.get('kind') in SCIENCE and t.get('status')=='completed']
+        synth=[t for t in relevant if t.get('kind')=='synthesis' and t.get('status')=='completed']
+        if not science or not synth:
+            return None
+        reviewed=[r for r in relevant if r.get('kind')=='review' and r.get('status')=='completed'
+                  and any(independent_review(t,r,s) for t in science)]
+        if any(not any(independent_review(t,r,s) for r in reviewed) for t in science):
+            return None
+        try:
+            last=max(synth,key=lambda t:dt(t['completed_at']))
+            inputs=[t for t in relevant if t.get('status')=='completed' and t.get('kind') in SCIENCE|{'review'}]
+            if any(dt(t['completed_at']) > dt(last['completed_at']) for t in inputs):
+                return None
+        except (KeyError, TypeError, ValueError, OverflowError):
+            return None
+        if (last.get('result',{}).get('no_continuation') is not True
+            or not ({r['id'] for r in reviewed} &
+                    (set(last.get('depends_on',[])) | set(last.get('parent_task_ids',[]))))):
+            return None
+        evidence=science+reviewed+[last]
+        if any(not isinstance(t.get('result',{}).get('commit'),str)
+               or not SHA.fullmatch(t['result']['commit']) for t in evidence):
+            return None
+        refs=[{'task_id':t['id'],'kind':t['kind'],'commit':t['result']['commit'],
+               'report_path':t['result'].get('report_path'),'result_path':t['result'].get('result_path')}
+              for t in relevant if t.get('status')=='completed' and t.get('result',{}).get('commit')]
+        return {'terminal_synthesis_task_id':last['id'],'terminal_synthesis_commit':last['result']['commit'],
+                'reviewed_task_ids':[t['id'] for t in reviewed], 'source_artifacts':refs,
+                'followon_policy':BOUNDED_FOLLOWON,
+                'review_ordering_checked':True}
     synth=[t for t in relevant if t.get('kind')=='synthesis' and t.get('status')=='completed'
            and t.get('result',{}).get('no_continuation') is True and t.get('result',{}).get('commit')]
     if not synth:
@@ -275,6 +313,26 @@ def proposal_obligations(s,exclude=None):
 def parallel_proposal_gate(s,status):
     gate=s.get('approval_gate') or {}
     return gate.get('scope')=='new-research' and gate.get('status')==status
+
+
+def pinned_standing_slate(s, gate):
+    """Bind new delegated paths to a completed, host-verified proposal admission."""
+    from standing_questions import validate_context
+    commit=gate.get('proposal_commit')
+    require(isinstance(commit,str) and SHA.fullmatch(commit)
+            and gate.get('scope')=='new-research'
+            and gate.get('proposal_preparation')==PARALLEL_PROPOSALS,
+            'An accepted parallel proposal slate is required')
+    ideators=[t for t in s['tasks'] if t.get('kind')=='ideate' and t.get('status')=='completed'
+              and t.get('result',{}).get('commit')==commit
+              and t.get('proposal_preparation')==PARALLEL_PROPOSALS]
+    require(len(ideators)==1,'Exact completed proposal source required')
+    context=ideators[0].get('ideation_context')
+    validate_context(context)
+    require(gate.get('standing_questions_ref')==context['registry_ref']
+            and isinstance(gate.get('standing_synthesis'),dict)
+            and gate['standing_synthesis'], 'Accepted standing-question synthesis required')
+    return context
 
 
 def exhaustible(s,f,exclude=None,*,parallel=False):
@@ -863,7 +921,7 @@ def apply(old,c,p,f):
             require(raw.get('question_id')==parent['question_id'],'New agenda needs user authority')
             admitted_question(s,raw['question_id'],f)
             require(raw.get('origin')=='continuation' and raw.get('lineage_reason'),'Continuation provenance required')
-            first_plan=parent['kind']=='plan' and (parent.get('dedupe_key','').startswith('intake:') or parent.get('origin') in {'user-approved-proposal','user-approved-conditional-followon','user-explicit-intake'})
+            first_plan=parent['kind']=='plan' and (parent.get('dedupe_key','').startswith('intake:') or parent.get('origin') in {'user-approved-proposal','user-approved-conditional-followon','user-explicit-intake','delegated-proposal-selection','bounded-proposal-followon'})
             if not first_plan:
                 require(raw.get('parent_task_ids') and raw.get('parent_result_commits'),'Immutable parent refs required')
                 for pid in raw['parent_task_ids']:
@@ -1078,19 +1136,44 @@ def apply(old,c,p,f):
         require(m['mode']=='running','Conditional follow-on must not bypass a lab pause or approval gate')
         g=s.get('approval_gate') or {}
         commit=data.get('proposal_commit');selected=data.get('option_id')
+        bounded=data.get('followon_policy')==BOUNDED_FOLLOWON
         require(commit==g.get('proposal_commit') and commit==f.user_decision.get('proposal_commit'),
                 'Conditional approval must bind the original immutable proposal slate')
         require(selected and selected in g.get('proposed_ids',[]) and selected not in g.get('approved_ids',[]),
                 'Option not an outstanding proposal')
-        require(f.user_decision.get('option_ids')==[selected] and data.get('after_question_id')=='gluing-adequacy',
-                'Approval cannot expand to unrelated options or a different prerequisite')
         option=next((o for o in g.get('options',[]) if o.get('id')==selected),None)
-        require(option and option.get('question_id')=='residual-memory-closure' and selected=='IG26-B',
-                'Approval is only for the frozen IG26-B proposal')
+        if bounded:
+            pinned_standing_slate(s,g)
+            require(g.get('status')=='approved' and f.user_decision.get('option_ids')==[selected]
+                    and f.user_decision.get('after_question_id')==data.get('after_question_id')
+                    and f.user_decision.get('followon_policy')==BOUNDED_FOLLOWON,
+                    'Bounded conditional approval must bind the exact prerequisite and policy')
+            reason=data.get('selection_reason')
+            require(isinstance(reason,str) and 20<=len(reason.strip())<=2000,
+                    'A substantive bounded follow-on selection reason is required')
+            require(option and all(isinstance(option.get(k),str) and option[k].strip()
+                    for k in ('question_id','question','first_test','stop')),
+                    'Frozen bounded follow-on scope required')
+            prior_options=[o for o in g.get('options',[]) if o.get('id') in g.get('approved_ids',[])
+                           and o.get('question_id')==data.get('after_question_id')]
+            require(len(prior_options)==1 and any(a.get('proposal_commit')==commit
+                    and prior_options[0]['id'] in a.get('option_ids',[])
+                    and data['after_question_id'] in a.get('question_ids',[])
+                    for a in m.get('authorizations',[])),
+                    'Prerequisite must be an authorized option from the same frozen slate')
+        else:
+            require(data.get('followon_policy') is None,
+                    'Unsupported conditional follow-on policy')
+            require(f.user_decision.get('option_ids')==[selected] and data.get('after_question_id')=='gluing-adequacy',
+                    'Approval cannot expand to unrelated options or a different prerequisite')
+            require(option and option.get('question_id')=='residual-memory-closure' and selected=='IG26-B',
+                    'Approval is only for the frozen IG26-B proposal')
         prerequisite=question(s,data['after_question_id'])
         require(prerequisite['id'] in {q for a in m.get('authorizations',[]) for q in a.get('question_ids',[])},
                 'Prerequisite question must already have genuine user authorization')
-        require(not any(x.get('id')==selected and x.get('status') in {'armed','activated'} for x in m.get('deferred_followons',[])),
+        require(not any(x.get('id')==selected and x.get('status') in {'armed','activated'}
+                        and (not bounded or x.get('proposal_commit')==commit)
+                        for x in m.get('deferred_followons',[])),
                 'Conditional approval already recorded')
         require(not any(q['id']==option['question_id'] for q in s['questions']),
                 'Follow-on already activated')
@@ -1098,13 +1181,30 @@ def apply(old,c,p,f):
              'after_question_id':data['after_question_id'],'status':'armed','decision_ref':f.user_decision['decision_ref'],
              'require_reviewed_terminal_synthesis':True,'requested_at':f.now,
              'intent':'Start after all work on A is terminal, including negative findings; first synthesize A evidence before B experiment.'}
+        if bounded:
+            policy=f.control.get('proposal_selection',{})
+            delegated=(policy.get('enabled') is True and policy.get('version')==1
+                       and policy.get('decision_ref')==f.user_decision['decision_ref'])
+            new.update(followon_policy=BOUNDED_FOLLOWON,selected_by=p.worker,
+                selection_reason=reason.strip(),
+                authority_kind='standing-delegation' if delegated else 'explicit-frontdesk-authorization',
+                standing_questions_ref=deepcopy(g['standing_questions_ref']),
+                intent='After reviewed terminal prerequisite work, compile its exact evidence handoff and plan only the frozen follow-on first test.')
+            g.setdefault('deferred_ids',[]).append(selected)
         m.setdefault('deferred_followons',[]).append(new)
         response={'status':'armed','option_id':selected,'after_question_id':data['after_question_id'],
                   'prerequisite_complete':completed_followon_prerequisites(s,new) is not None}
     elif typ=='activate_followon':
         require(m['mode']=='running' and p.role=='worker','Worker cannot activate during pause/approval hold')
-        item=next((x for x in m.get('deferred_followons',[]) if x.get('id')==data.get('option_id') and x.get('status')=='armed'),None)
+        candidates=[x for x in m.get('deferred_followons',[]) if x.get('id')==data.get('option_id') and x.get('status')=='armed'
+                    and (x.get('followon_policy')!=BOUNDED_FOLLOWON
+                         or data.get('proposal_commit')==x.get('proposal_commit'))
+                    and (data.get('proposal_commit') is None or data['proposal_commit']==x.get('proposal_commit'))]
+        item=candidates[0] if len(candidates)==1 else None
         require(item,'No armed conditional user authorization')
+        bounded=item.get('followon_policy')==BOUNDED_FOLLOWON
+        if bounded:
+            require(m.get('health')!='needs_attention','Unresolved operational uncertainty')
         handoff=completed_followon_prerequisites(s,item)
         require(handoff is not None,'Prerequisite research is not terminal and independently reviewed')
         require(not any(x['id']==item['option']['question_id'] for x in s['questions']),'Follow-on already active')
@@ -1127,10 +1227,65 @@ def apply(old,c,p,f):
              'task':'FIRST compile a source-pinned A→B handoff using all applicable reviewed A findings, limitations and negative results. Preserve the frozen B question: '+opt['question']+' Then adapt the first bounded B packet where genuine A evidence warrants it; do not silently swap B into another domain. Review causal-state/Mori-Zwanzig prior art and freeze the experiment before enqueuing.',
              'success':'Document which A findings change B, which do not, and a bounded discriminating B experiment with measurable prediction error and fixed compression budget. Original proposal first test: '+opt['first_test'],
              'stop':opt['stop']})
+        if bounded:
+            lineage={'standing_question_ids':deepcopy(opt['standing_question_ids']),
+                     'standing_questions_ref':deepcopy(item['standing_questions_ref']),
+                     'followon_policy':BOUNDED_FOLLOWON,'selected_by':item['selected_by'],
+                     'selection_reason':item['selection_reason'],'authority_kind':item['authority_kind']}
+            s['questions'][-1].update(deepcopy(lineage),origin='bounded-proposal-followon')
+            s['tasks'][-1].update(deepcopy(lineage),origin='bounded-proposal-followon',
+                task=opt['question'],success=opt['first_test'],stop=opt['stop'],
+                frozen_option=deepcopy(opt),
+                planning_instructions='FIRST read the exact prerequisite_handoff source artifacts, including negative findings and all independent reviews. Explain what transfers and what does not, then freeze only this option\'s bounded first test. Missing source access or no added insight is a valid stop, not permission to invent an experiment.')
+            for key in ('expected_insight','difference_from_prior_work','graph_contribution'):
+                s['tasks'][-1][key]=opt[key]
+            m['authorizations'][-1].update(kind='bounded-conditional-followon',
+                followon_policy=BOUNDED_FOLLOWON,selected_by=item['selected_by'],
+                selection_reason=item['selection_reason'],authority_kind=item['authority_kind'])
+            gate=s.get('approval_gate') or {}
+            if gate.get('proposal_commit')==item['proposal_commit']:
+                gate['approved_ids']=list(dict.fromkeys(gate.get('approved_ids',[])+[item['id']]))
         item.update(status='activated',activated_at=f.now,terminal_synthesis_commit=handoff['terminal_synthesis_commit'],task_id=tid)
         response={'status':'activated','question_id':qid,'task_id':tid,'terminal_synthesis_commit':handoff['terminal_synthesis_commit']}
-    elif typ=='approve':
-        human();g=s.get('approval_gate') or {};d=f.user_decision
+    elif typ in {'approve','select_proposal'}:
+        g=s.get('approval_gate') or {}
+        delegated=typ=='select_proposal'
+        if delegated:
+            policy=f.control.get('proposal_selection') or {}
+            require(isinstance(policy,dict),'Standing proposal selection policy must be an object')
+            workers=policy.get('authorized_workers')
+            require(type(policy.get('version')) is int and policy['version']==1
+                    and policy.get('enabled') is True and isinstance(policy.get('decision_ref'),str)
+                    and policy['decision_ref'].strip() and isinstance(workers,list)
+                    and all(isinstance(w,str) for w in workers)
+                    and set(workers)<= {'W1','W2','W3'} and p.role=='worker'
+                    and p.worker in workers and p.worker in {'W1','W2','W3'},
+                    'Enabled standing delegation for this resident worker is required')
+            require(m['mode']=='running' and parallel_proposal_gate(s,'awaiting_selection'),
+                    'Delegated selection requires the live new-research selection gate')
+            pinned_standing_slate(s,g)
+            from standing_questions import validate_context
+            validate_context(f.ideation_context)
+            require(set(data)<= {'proposal_commit','option_ids','selection_reason'}
+                    and isinstance(data.get('option_ids'),list) and len(data['option_ids'])==1
+                    and isinstance(data['option_ids'][0],str), 'Select exactly one frozen proposal option')
+            reason=data.get('selection_reason')
+            require(isinstance(reason,str) and 20<=len(reason.strip())<=2000,
+                    'A substantive proposal selection reason is required')
+            source=f.command_ref
+            require(source.get('branch')=='research/commands-'+p.worker.lower()
+                    and isinstance(source.get('commit'),str) and SHA.fullmatch(source['commit'])
+                    and source.get('path','').startswith('lab/factory/commands/')
+                    and source['path'].endswith('/'+c['id']+'.json'),
+                    'Selection must come from the registered immutable worker lane')
+            exhaustible(s,f,parallel=True)
+            d={'decision_ref':policy['decision_ref'],'proposal_commit':data.get('proposal_commit'),
+               'option_ids':deepcopy(data['option_ids']),'kind':'delegated-proposal-selection',
+               'delegation_version':1,'selected_by':p.worker,'selection_reason':reason.strip(),
+               'selection_command_id':c['id'],'selection_ref':deepcopy(source),
+               'selection_registry_ref':deepcopy(f.ideation_context['registry_ref'])}
+        else:
+            human();d=f.user_decision
         require((m['mode']=='awaiting_approval' or
                  (m['mode']=='running' and parallel_proposal_gate(s,'awaiting_selection')))
                 and d.get('proposal_commit')==g.get('proposal_commit'),
@@ -1140,6 +1295,12 @@ def apply(old,c,p,f):
         require(data.get('option_ids')==selected and data.get('proposal_commit')==d['proposal_commit'],'Payload exceeds actual authorization')
         approved=[o for o in g.get('options',[]) if o.get('id') in selected]
         require(len(approved)==len(selected),'Missing frozen proposal scope')
+        if delegated:
+            open_ids={q['id'] for q in f.ideation_context['questions']}
+            require(all(o.get('standing_question_ids') and set(o['standing_question_ids'])<=open_ids
+                        and all(isinstance(o.get(k),str) and o[k].strip()
+                                for k in ('question','first_test','stop')) for o in approved),
+                    'Selected frozen option must still serve open standing questions')
         qids=[]
         for option in approved:
             qid=option.get('question_id');require(isinstance(qid,str) and ID.fullmatch(qid),'Invalid approved question ID')
@@ -1150,6 +1311,10 @@ def apply(old,c,p,f):
                  'resource_keys':['publication'],'owner':None,'attempt':0,'generation':0,'authored_by':[],
                  'task':option['question'],'success':option['first_test'],'stop':option['stop'],
                  'origin':'user-approved-proposal','proposal_commit':g['proposal_commit']})
+            if delegated:
+                s['questions'][-1].update(origin='delegated-proposal-selection',approved_option_id=option['id'])
+                s['tasks'][-1].update(origin='delegated-proposal-selection',approved_option_id=option['id'],
+                    frozen_option=deepcopy(option),selected_by=p.worker,selection_reason=d['selection_reason'])
             if g.get('standing_questions_ref'):
                 lineage={'standing_question_ids':deepcopy(option['standing_question_ids']),
                          'standing_questions_ref':deepcopy(g['standing_questions_ref'])}
@@ -1157,11 +1322,20 @@ def apply(old,c,p,f):
                 s['tasks'][-1].update(lineage)
                 for key in ('expected_insight','difference_from_prior_work','graph_contribution'):
                     s['tasks'][-1][key]=option[key]
-        require(sum(q.get('status') not in {'fallow','hold','retired','stopped','cancelled','paused'} for q in s['questions'])<=f.control['budgets']['max_active_questions'],'Active question capacity')
+        excluded={'fallow','hold','retired','stopped','cancelled','paused'}
+        if delegated: excluded|={'completed','complete'}
+        require(sum(q.get('status') not in excluded for q in s['questions'])<=f.control['budgets']['max_active_questions'],'Active question capacity')
         m['authorizations'].append({**deepcopy(d),'question_ids':qids});m['mode']='running';g['status']='approved';g['approved_ids']=selected;s['status']='ready'
         # Approvals authorize scope; a planning packet is separately frozen from those exact options.
         emit('ActivateApprovedOptions',decision=deepcopy(d))
         emit('ResumeGateSuspendedWorkers',worker_ids=g.get('suspended_worker_ids',[]))
+        if delegated:
+            g['selection']={k:deepcopy(d[k]) for k in ('kind','selected_by','selection_reason','decision_ref','selection_command_id','selection_ref','selection_registry_ref')}
+            response={'status':'selected','proposal_commit':g['proposal_commit'],'option_ids':selected,
+                      'question_ids':qids,'selected_by':p.worker,'decision_ref':d['decision_ref'],
+                      'selection_reason':d['selection_reason']}
+            emit('NotifyDelegatedSelection',proposal_commit=g['proposal_commit'],option_ids=selected,
+                 selected_by=p.worker,selection_reason=d['selection_reason'],decision_ref=d['decision_ref'])
     elif typ=='pause':
         human();require(m['mode']!='paused','Already paused');m['paused_from']=m['mode'];m['mode']='paused'
         emit('SuspendRegisteredWorkers',worker_ids=list(f.control['workers']))

@@ -1,5 +1,15 @@
 # Dual-mode wake policy for hourly W1/W2/W3
 
+**Delegated selection (November 27):** after receipt recovery and existing
+obligations, inspect a parallel `awaiting_selection` gate. Follow
+[PROPOSAL_SELECTION.md](PROPOSAL_SELECTION.md): if named by enabled trusted
+policy, submit `select_proposal` through your own lane for one exact frozen
+option with a rationale, verify acceptance and continue through ordinary
+planning admission. Report the choice without waiting for Myk. Check armed
+`bounded-slate-v1` follow-ons before any new ideation; their reviewed terminal
+prerequisite remains mandatory. This is delegated authority, not a claim that
+the user personally named the option.
+
 **Standing questions and parallel preparation (November 27):** when trusted
 CONTROL opts into `parallel-maintenance-v1`, prepare one next-portfolio slate
 after scientific work and its reviews/syntheses finish, even while unrelated
@@ -15,7 +25,8 @@ Use the existing `ideate` role and follow
 immutable register pin. Synthesize reviewed successes, negatives and remaining
 gaps, then propose bounded projects linked to open standing questions with
 expected insight, difference from prior work and graph contribution (none is
-valid). Await Myk's approval. Open curiosities are not ready tasks or permission
+valid). Use the enabled delegated-selection policy or await applicable explicit
+approval. Open curiosities are not ready tasks or permission
 to restart stopped work; no extra worker, cadence or experimental authority.
 
 **November 25 handoff repair:** first follow [WORKER_HANDOFF.md](WORKER_HANDOFF.md)
@@ -111,7 +122,7 @@ or change schedules, models, approvals, research scope or budgets.
     scientific review/recovery still blocks next-agenda preparation.
     Check armed conditional follow-ons as required by PROTOCOL; B cannot be
     activated until the original A completion/review/synthesis gate passes.
-12. Do not change schedules, enable workers, approve an ideation slate,
+12. Do not change schedules, enable workers, fabricate human approval,
     publish externally, execute costly Actions, or write any other repo.
 
 Daily HEALTH reads all attempts, expired planner handoffs, emitted

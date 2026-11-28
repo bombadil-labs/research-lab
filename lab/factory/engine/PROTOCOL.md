@@ -1,5 +1,16 @@
 # Admission v3/v4 — operational protocol
 
+**Delegated proposal selection (November 27, Myk-authorized):** read
+[PROPOSAL_SELECTION.md](PROPOSAL_SELECTION.md). Enabled version 1 of trusted
+`CONTROL.proposal_selection` permits its named resident workers to submit
+`select_proposal` with the exact current slate commit, one option ID and a
+recorded rationale. Only the accepted gateway transition activates its frozen
+scope. Do not wait for another human selection. The front desk may also arm a
+different option from the same slate with `followon_policy: "bounded-slate-v1"`;
+ordinary workers activate it after the recorded prerequisite's exact independent
+reviews and terminal synthesis. Actual identities, pauses, scope and budgets
+remain binding. Historical IG26 and global-gate contracts are preserved.
+
 **Parallel proposal preparation (November 27, Myk-authorized):** read
 [IDEATION_GATE.md](../IDEATION_GATE.md). With trusted
 `CONTROL.on_exhaustion.proposal_preparation: "parallel-maintenance-v1"`, the
@@ -9,8 +20,9 @@ scientific work, its exact independent reviews/syntheses, user intake, armed
 follow-ons and unresolved scientific recovery still take precedence. The
 accepted ideator records background obligations. Engine mode remains `running`;
 only its new-research gate changes `preparing_proposal` → `awaiting_selection`.
-`propose` emits notification without suspension or new experiments. Exact human
-selection is still required by `approve`. Global/manual pauses prevail. Legacy
+`propose` emits notification without suspension or new experiments. Use the
+delegated selection policy when enabled, or authenticated `approve` otherwise.
+Global/manual pauses prevail. Legacy
 admissions retain their global exhaustion and suspension behavior.
 
 **External discovery (November 26, 2026, explicit user request):** read
@@ -31,7 +43,7 @@ negative findings, then proposes bounded projects tied to open questions and
 potential graph contributions. New ideation admission pins the register;
 proposal validation binds that pin and admitted evidence. A standing question
 does not authorize experiments, occupy research capacity, reopen a stopped
-project or bypass the exact user-approval gate. Existing admissions/recovery
+project or bypass the exact authorization gate. Existing admissions/recovery
 retain their original contract. No new worker or schedule is introduced.
 
 **Receipt/resumption and separate maintenance pool (November 25, 2026):**

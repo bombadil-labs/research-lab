@@ -13698,6 +13698,149 @@
       ]
     },
     {
+      "id": "method:c117f42bdfe39c779cbdfa4969f7cbfbffc275a532a03caf8f9687c78265be45",
+      "kind": "MethodRevision",
+      "revision_id": "method:c117f42bdfe39c779cbdfa4969f7cbfbffc275a532a03caf8f9687c78265be45",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "853e5a74c3437921cd0a067a0951206ac1f702c0",
+        "path": "lab/factory/cultivation/runs/maint:CURATOR-open-1e6c9ea1-ac80-8333-9b42-dbf35d584152-retry2-r631/1e6c9ea1-ac80-8333-9b42-dbf35d584152/METHODS.json",
+        "method_id": "fixed-lattice-prime-filtration",
+        "method_sha256": "5b3295bdbcfbadd20f6f29b6fcf39552edaa9cdb28bb78525c9b780afc2303d9"
+      },
+      "method": {
+        "id": "fixed-lattice-prime-filtration",
+        "title": "Separate residue support, uniform divisibility and finite-lattice image length",
+        "kind": "diagnostic",
+        "purpose": "Measure arithmetic depth in a fixed integral object instead of inferring it from a Boolean support test.",
+        "scope": "A specified finite free integral lattice or compatible fixed finite free source and target lattices, with exact integer matrix presentations for each observed map, a specified prime and bounded observation/iteration range; repeated endomorphism powers use one fixed lattice and normalization.",
+        "procedure": "Declare the integral bases, map, prime, and finite observation window before reduction. Record rational rank, residue rank, the minimum valuation of nonzero entries (infinity for the zero matrix), and the valuations of all nonzero Smith factors or certified determinantal divisors separately. Report the saturation-index valuation as the sum over the nonzero factors, with rank-zero saturation index one; distinguish free kernel contributions if reporting kernels modulo prime powers. Retain the exact matrix or a certified sufficient integral presentation; do not use a rational span or a residue rank as an inverse. For iterations retain fixed lattice and normalization, and stop any fixed-rank transported-index composition at rank drop. Treat formal derivations and coefficient valuations without a finite matrix presentation as a distinct diagnostic, not Smith data. Read RH26-A2 and its review for the fixed cyclic difference controls; retain A1 and LIFT26 as counterevidence to importing a source-specific rate or interpreting Boolean constraint rank as arithmetic length.",
+        "inputs": "Exact finite integer matrix presentations, declared source/target lattices and normalization, specified prime, finite bounds and any certified Smith or determinant data.",
+        "outputs": "Separate rational and residue ranks, uniform divisibility, nonzero invariant-factor valuations and finite saturation length; explicit rank-drop and zero-map flags. Optional finite kernel-depth spectrum with free kernel contribution kept explicit.",
+        "concepts": [
+          "local-filtration",
+          "integer-lattice",
+          "rank",
+          "exact-arithmetic"
+        ],
+        "preconditions": [
+          {
+            "key": "integral_model_fixed",
+            "equals": true,
+            "meaning": "The lattice or integral recurrence stays fixed across comparisons."
+          },
+          {
+            "key": "finite_free_integral_presentation",
+            "equals": true,
+            "meaning": "Each map has a finite free integer matrix presentation in declared bases."
+          },
+          {
+            "key": "prime_and_normalization_declared",
+            "equals": true,
+            "meaning": "The prime and integral normalization stay fixed within the comparison."
+          }
+        ],
+        "assumptions": [
+          "Finite census remains finite evidence; exact identities are attributed to their original source and review.",
+          "Zero matrix has no nonzero Smith factors, saturation index one and infinite uniform entry valuation; this does not identify the free kernel with torsion.",
+          "A finite matrix representation is not assumed for an integral polynomial derivation or a general source-defined recurrence."
+        ],
+        "limitations": [
+          "No arbitrary recurrence Smith data absent a finite integral presentation.",
+          "Cyclotomic matrix rates and CM height-two coefficient bounds are distinct; A1's weaker p-nilpotence estimate is not the stronger formal-group estimate. LIFT26 Boolean survivor/rank evidence is not a p-adic model.",
+          "No all-primes theorem, theta-lift identity, RH implication, new invariant or efficient general Smith algorithm claimed."
+        ],
+        "failure_modes": [
+          "Using mod-p kernel stabilization as a proxy for p-adic multiplicity.",
+          "Confusing minimum entry valuation with total saturation length.",
+          "Changing lattice by division or non-unit generator relabeling and reporting the result as an unchanged comparison.",
+          "Assigning finite Smith data to a recurrence without a finite integral presentation; equating coefficient and operator valuations."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "c5a2a3f169771163014ec943dec950dccee4c97c",
+            "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "5f54e68dcc13be0068d8970c51324dde37ae8c0d",
+            "path": "lab/factory/reviews/RH26-A1-R-c5a2a3f1/W1-RH26-A1R-20261124T0905Z-h3m7/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "7e986a087b1edffd8605bdac0af8f8f3c9d6a504",
+            "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "d829b6e40aed0dbba07c666af2d4525e3f516495",
+            "path": "lab/factory/reviews/RH26-A2-R-7e986a08/W1-RH26-A2R-20261124T1605Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "58eec6eae2877b3a49e02677a6631362729f8161",
+            "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "b496fae51eb7cf18f63ba50e2385228b100a549f",
+            "path": "lab/factory/reviews/LIFT26-U1-R-58eec6ea/W1-LIFT26-U1R-20261124T0505Z-b6d2/REPORT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "smith-normal-form",
+            "name": "Smith normal form",
+            "relationship": "uses",
+            "note": "Invariant factors distinguish rational support from integral depth.",
+            "aliases": [
+              "SNF"
+            ]
+          }
+        ],
+        "mappings": [
+          {
+            "from": "integer-lattice",
+            "to": "rational-span",
+            "relation": "lossy-summary",
+            "meaning": "Tensor with Q to retain rational support.",
+            "preserves": [
+              "Rational rank and linear span"
+            ],
+            "loses": [
+              "Torsion, saturation index and prime-adic depth"
+            ]
+          }
+        ],
+        "evidence_level": "exact-finite-test",
+        "aliases": [],
+        "revision_of": {
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "method_id": "fixed-lattice-prime-filtration",
+          "method_sha256": "ccd9de18b7059719c336997e500591b0ece9ffff197f1a86a80d18e2e88dffb6",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "repository": "bombadil-labs/ym-frontier-lab"
+        },
+        "revision_relation": "qualifies"
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "853e5a74c3437921cd0a067a0951206ac1f702c0",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-1e6c9ea1-ac80-8333-9b42-dbf35d584152-retry2-r631/1e6c9ea1-ac80-8333-9b42-dbf35d584152/METHODS.json"
+        },
+        "task_id": "maint:CURATOR-open-1e6c9ea1-ac80-8333-9b42-dbf35d584152-retry2-r631",
+        "contributors": [
+          "CURATOR",
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "id": "method:d8c69ccb80b725e3fa2fc01021d2f78f60beac359c07068f5071dc431d66f9e6",
       "kind": "MethodRevision",
       "revision_id": "method:d8c69ccb80b725e3fa2fc01021d2f78f60beac359c07068f5071dc431d66f9e6",
@@ -17399,6 +17542,30 @@
       ]
     },
     {
+      "id": "assertion:0fefbf5d50de69b9b9fe9c25916b5e525bb43c56aa60ae236614553b84d95d7b",
+      "predicate": "method_revision_relation",
+      "roles": {
+        "revision": [
+          "method:c117f42bdfe39c779cbdfa4969f7cbfbffc275a532a03caf8f9687c78265be45"
+        ],
+        "prior": [
+          "method:62eb5f32a48568abf83129df7ecdb47b45296e71366a8a8814fd3d58842ea534"
+        ]
+      },
+      "relationship": "qualifies",
+      "scope": "A specified finite free integral lattice or compatible fixed finite free source and target lattices, with exact integer matrix presentations for each observed map, a specified prime and bounded observation/iteration range; repeated endomorphism powers use one fixed lattice and normalization.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "853e5a74c3437921cd0a067a0951206ac1f702c0",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-1e6c9ea1-ac80-8333-9b42-dbf35d584152-retry2-r631/1e6c9ea1-ac80-8333-9b42-dbf35d584152/METHODS.json",
+          "method_id": "fixed-lattice-prime-filtration",
+          "method_sha256": "5b3295bdbcfbadd20f6f29b6fcf39552edaa9cdb28bb78525c9b780afc2303d9"
+        }
+      ],
+      "authority": "attributed revision relation; no automatic replacement or support"
+    },
+    {
       "id": "assertion:100fac7dd02c621d432b646a5b814bc20490f849bc09470ed33aa76a5aeb3ec4",
       "predicate": "reported_in",
       "roles": {
@@ -17786,6 +17953,28 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:14a1589ee35f151c2e9b5902fa1b3351fa52c3ece7df4a28033afcde8f834492",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:c117f42bdfe39c779cbdfa4969f7cbfbffc275a532a03caf8f9687c78265be45"
+        ],
+        "concept": [
+          "concept:exact-arithmetic"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "853e5a74c3437921cd0a067a0951206ac1f702c0",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-1e6c9ea1-ac80-8333-9b42-dbf35d584152-retry2-r631/1e6c9ea1-ac80-8333-9b42-dbf35d584152/METHODS.json",
+          "method_id": "fixed-lattice-prime-filtration",
+          "method_sha256": "5b3295bdbcfbadd20f6f29b6fcf39552edaa9cdb28bb78525c9b780afc2303d9"
+        }
+      ]
+    },
+    {
       "id": "assertion:15f7efcf829579f1fbbe0642323078e67b0b4cb89e66cfd4d00924fe82ce4812",
       "predicate": "used_method",
       "roles": {
@@ -17837,6 +18026,28 @@
           "commit": "326f15e29812a3668394d57075fc17d8ea6e4ced",
           "path": "lab/iterations/2026-11-14T102628Z-B/CHECKPOINT.md",
           "repository": "bombadil-labs/ym-frontier-lab"
+        }
+      ]
+    },
+    {
+      "id": "assertion:16eea8c6af3c62327726fc140b78a8dacd535dff5a3604d30b894b7e82bd9714",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:c117f42bdfe39c779cbdfa4969f7cbfbffc275a532a03caf8f9687c78265be45"
+        ],
+        "concept": [
+          "concept:rank"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "853e5a74c3437921cd0a067a0951206ac1f702c0",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-1e6c9ea1-ac80-8333-9b42-dbf35d584152-retry2-r631/1e6c9ea1-ac80-8333-9b42-dbf35d584152/METHODS.json",
+          "method_id": "fixed-lattice-prime-filtration",
+          "method_sha256": "5b3295bdbcfbadd20f6f29b6fcf39552edaa9cdb28bb78525c9b780afc2303d9"
         }
       ]
     },
@@ -19973,6 +20184,43 @@
       "authority": "advisory-only"
     },
     {
+      "id": "assertion:4459b1e0663b0849a49cdeafcbed7bd7a6d6328073dafb5b4545c80dd9b74082",
+      "predicate": "representation_mapping",
+      "roles": {
+        "method": [
+          "method:c117f42bdfe39c779cbdfa4969f7cbfbffc275a532a03caf8f9687c78265be45"
+        ],
+        "from": [
+          "concept:integer-lattice"
+        ],
+        "to": [
+          "concept:rational-span"
+        ]
+      },
+      "scope": "A specified finite free integral lattice or compatible fixed finite free source and target lattices, with exact integer matrix presentations for each observed map, a specified prime and bounded observation/iteration range; repeated endomorphism powers use one fixed lattice and normalization.",
+      "mapping": {
+        "from": "integer-lattice",
+        "to": "rational-span",
+        "relation": "lossy-summary",
+        "meaning": "Tensor with Q to retain rational support.",
+        "preserves": [
+          "Rational rank and linear span"
+        ],
+        "loses": [
+          "Torsion, saturation index and prime-adic depth"
+        ]
+      },
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "853e5a74c3437921cd0a067a0951206ac1f702c0",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-1e6c9ea1-ac80-8333-9b42-dbf35d584152-retry2-r631/1e6c9ea1-ac80-8333-9b42-dbf35d584152/METHODS.json",
+          "method_id": "fixed-lattice-prime-filtration",
+          "method_sha256": "5b3295bdbcfbadd20f6f29b6fcf39552edaa9cdb28bb78525c9b780afc2303d9"
+        }
+      ]
+    },
+    {
       "id": "assertion:44a81aa174aed4afba07e36165721d192510fff50c6f1c43b4802074940e5f0d",
       "predicate": "reported_in",
       "roles": {
@@ -21360,6 +21608,30 @@
         ]
       },
       "scope": "Retrieval vocabulary hierarchy"
+    },
+    {
+      "id": "assertion:5ff894ba700e0f2e6b3e2cd9c9b7f8f9273098be1775d2a934f313ca6f4624ee",
+      "predicate": "algorithm_anchor",
+      "roles": {
+        "method": [
+          "method:c117f42bdfe39c779cbdfa4969f7cbfbffc275a532a03caf8f9687c78265be45"
+        ],
+        "algorithm": [
+          "algorithm:smith-normal-form"
+        ]
+      },
+      "relationship": "uses",
+      "scope": "A specified finite free integral lattice or compatible fixed finite free source and target lattices, with exact integer matrix presentations for each observed map, a specified prime and bounded observation/iteration range; repeated endomorphism powers use one fixed lattice and normalization.",
+      "note": "Invariant factors distinguish rational support from integral depth.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "853e5a74c3437921cd0a067a0951206ac1f702c0",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-1e6c9ea1-ac80-8333-9b42-dbf35d584152-retry2-r631/1e6c9ea1-ac80-8333-9b42-dbf35d584152/METHODS.json",
+          "method_id": "fixed-lattice-prime-filtration",
+          "method_sha256": "5b3295bdbcfbadd20f6f29b6fcf39552edaa9cdb28bb78525c9b780afc2303d9"
+        }
+      ]
     },
     {
       "id": "assertion:61729c394be6ad8a35a66a2799ffe7cf83c9a097250c08d3bf32d2cee5eede0f",
@@ -27357,6 +27629,28 @@
       ]
     },
     {
+      "id": "assertion:e7d892b793709908f82d29db925089fd9cb3616be8b597df5fc58492753f6c49",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:c117f42bdfe39c779cbdfa4969f7cbfbffc275a532a03caf8f9687c78265be45"
+        ],
+        "concept": [
+          "concept:integer-lattice"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "853e5a74c3437921cd0a067a0951206ac1f702c0",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-1e6c9ea1-ac80-8333-9b42-dbf35d584152-retry2-r631/1e6c9ea1-ac80-8333-9b42-dbf35d584152/METHODS.json",
+          "method_id": "fixed-lattice-prime-filtration",
+          "method_sha256": "5b3295bdbcfbadd20f6f29b6fcf39552edaa9cdb28bb78525c9b780afc2303d9"
+        }
+      ]
+    },
+    {
       "id": "assertion:e814b825c9bc8a3a67505ba493e2bcc319dad99aa5fe87a1f75f22b8f6f8c463",
       "predicate": "reported_in",
       "roles": {
@@ -27527,6 +27821,28 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "95e943e01eb76338048a9a0b21cdd3f965dc4e25",
           "path": "lab/factory/work/BK26-RHY/W1-BK26-RHY-20261127T0609Z-v1/SOURCE_PINS.json"
+        }
+      ]
+    },
+    {
+      "id": "assertion:ec084c93216332ce5ae7bb96e36201a499ec944ff357f3420a11279f88cc4b0f",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:c117f42bdfe39c779cbdfa4969f7cbfbffc275a532a03caf8f9687c78265be45"
+        ],
+        "concept": [
+          "concept:local-filtration"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "853e5a74c3437921cd0a067a0951206ac1f702c0",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-1e6c9ea1-ac80-8333-9b42-dbf35d584152-retry2-r631/1e6c9ea1-ac80-8333-9b42-dbf35d584152/METHODS.json",
+          "method_id": "fixed-lattice-prime-filtration",
+          "method_sha256": "5b3295bdbcfbadd20f6f29b6fcf39552edaa9cdb28bb78525c9b780afc2303d9"
         }
       ]
     },
@@ -28574,6 +28890,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "fa6fc69d87f127046b1ac02dcd3d6fb099011b33444aacbc8b1be11463aaad04",
-  "content_sha256": "2c827fe2a0b80841c511816d11618569fa613693a6a4241abf35616bb76eb940"
+  "methods_digest": "b97594b00fb97179342770165781653d90c0510848cfa7792124f1f2fc87e5d0",
+  "content_sha256": "9a31f99e690338e65f5c7cb28164fc7e62fe1bf2684f95784514577939f50417"
 }

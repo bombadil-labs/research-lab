@@ -202,7 +202,7 @@ create their own authorization record.
 
 ## Durability, liveness and boundaries
 
-Accepted command, event journal, verified inputs, receipt and side-effect intents share one atomic logical POOL transaction. For segmented storage, one guarded Git tree commit publishes the manifest and immutable archive objects together; a non-forced ref update rejects intervening writers. A crash before the separate receipt file is recovered by retrying the identical command; no second claim. Changed content under the same ID is rejected. A stale expected revision requires a new request ID after rereading state. Journal replay performs no side effects.
+Accepted command, event journal, verified inputs, receipt and side-effect intents share one atomic logical POOL transaction. For segmented storage, one guarded Git tree commit publishes the manifest and immutable archive objects together; a non-forced ref update rejects intervening writers. A crash before the separate receipt file is recovered by retrying the identical command; no second claim. Changed content under the same ID is rejected. A rejected stale expected revision requires a new request ID after rereading state. A compatible command can instead be admitted unchanged under the guarded-rebase rule below. Journal replay performs no side effects.
 
 The workflow scans durable lane inboxes, so coalesced workflow triggers do not discard command files. Hourly workers trigger processing; there is no new high-frequency scheduler. Daily health checks delayed receipts, failures and projection drift. A late or expired owner cannot publish canonical completion. Unknown liveness is not failure and does not authorize automatic theft. The narrow planner-handoff exception above admits verified finalization by a separate gateway command, not publication under an expired token.
 
@@ -223,3 +223,34 @@ Run python3 -m unittest discover -s lab/factory/tests -v. The initial suite cont
 Pilot: python3 lab/factory/engine/knowledge.py lab/factory/knowledge/seed-records.json --output /tmp/graph.json --sqlite /tmp/graph.sqlite --related intuition:IP-09
 
 Loam remains a candidate, not a live dependency. Its actual README/package were inspected; the local registry probe failed with EAI_AGAIN for registry.npmjs.org. No Loam installation or compatibility test is claimed. This portable graph keeps the eventual adapter choice open and avoids making infrastructure a prerequisite for further science.
+
+## Guarded operation-specific revision rebasing
+
+The original command, expected revision, fingerprint, actor and ID are never
+rewritten. The gateway may admit an otherwise stale command against the latest
+hydrated state only under the explicit guarded-operation-v1 rule. A successful
+receipt records expected_revision, applied_on_revision and policy in
+revision_rebase; the journal preserves the original command and verified facts.
+The atomic state CAS and exact duplicate-command receipt behavior are unchanged.
+
+The initial allowlist is deliberately narrow: CURATOR open, claim, heartbeat,
+non-no-op completion and enabled schedule prepare/ack/matching-ack; resident
+worker heartbeat and checkpoint (only across inspect, unrelated claim,
+heartbeat, checkpoint or trusted projector reconciliation). CURATOR may
+additionally cross unrelated resident completion, planner enqueue/decision,
+parallel ideation, proposal and delegated selection, provided lab mode remains
+running. Current host facts are rebuilt before each apply, including the exact
+inventory/dependency view and immutable artifact checks. No-op completion,
+disable/rearm, recovery/fencing, authority/control operations, ordinary claim
+and ordinary scientific completion retain strict revision equality.
+
+The expected revision must have a retained event, and every intervening event
+must be contiguous, within 32 revisions, on the same control/intake context,
+with no hold/mode change, same actor or same explicit task. Unknown/missing
+history and unlisted intervening operations reject. Scheduler commands also
+require the exact fresh immutable enabled observation, current effect
+generation and phase, and unchanged configuration under the existing guards.
+This is not permission to override a manual pause or skip scheduler preflight,
+nor to infer quietness from old observations. Current operation-specific
+authorization, ownership, lease, capacity, source and artifact guards still
+apply in full. Only an accepted receipt grants execution or delivery authority.

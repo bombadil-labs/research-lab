@@ -1,0 +1,56 @@
+{
+  "schema": "lab-command-v1",
+  "id": "W2-residue26-a-plan-enqueue-r609-20261128-v1",
+  "type": "enqueue",
+  "expected_revision": 609,
+  "task_id": "plan:rh26-family-pole-noncancellation:W1-select-residue26-a-r606-20261128-v1",
+  "lease_token": "192c2e6ef74a29d9f1acb0ae7bc3c3c7109ee215",
+  "generation": 1,
+  "data": {
+    "finalize": true,
+    "artifact": {
+      "branch": "research/project-coordination",
+      "commit": "6242a5a63de80643de41f3eca6476fc8f3c8a81f",
+      "report_path": "lab/factory/decisions/plan:rh26-family-pole-noncancellation:W1-select-residue26-a-r606-20261128-v1/W2-residue26-a-plan-20261128-v1/REPORT.md",
+      "result_path": "lab/factory/decisions/plan:rh26-family-pole-noncancellation:W1-select-residue26-a-r606-20261128-v1/W2-residue26-a-plan-20261128-v1/RESULT.json",
+      "methods_path": "lab/factory/decisions/plan:rh26-family-pole-noncancellation:W1-select-residue26-a-r606-20261128-v1/W2-residue26-a-plan-20261128-v1/METHODS.json"
+    },
+    "tasks": [
+      {
+        "id": "RESIDUE26-A1",
+        "kind": "research",
+        "question_id": "rh26-family-pole-noncancellation",
+        "priority": 30,
+        "depends_on": [
+          "plan:rh26-family-pole-noncancellation:W1-select-residue26-a-r606-20261128-v1"
+        ],
+        "parent_task_ids": [
+          "plan:rh26-family-pole-noncancellation:W1-select-residue26-a-r606-20261128-v1"
+        ],
+        "parent_result_commits": [
+          "6242a5a63de80643de41f3eca6476fc8f3c8a81f"
+        ],
+        "origin": "continuation",
+        "lineage_reason": "Exact administrative copy of accepted RESIDUE26-A; one bounded source-only family residue audit and independent review. Preserve W1 original design contribution and all actual contributors; no mathematical design by W2.",
+        "dedupe_key": "residue26-a1:family-pole-noncancellation",
+        "resource_keys": [
+          "research:rh26-family-pole-noncancellation"
+        ],
+        "authored_by": [
+          "W1"
+        ],
+        "original_design_contributors": [
+          "W1"
+        ],
+        "packet_ref": {
+          "branch": "research/project-coordination",
+          "commit": "6242a5a63de80643de41f3eca6476fc8f3c8a81f",
+          "path": "lab/factory/decisions/plan:rh26-family-pole-noncancellation:W1-select-residue26-a-r606-20261128-v1/W2-residue26-a-plan-20261128-v1/PACKET-RESIDUE26-A1.md"
+        },
+        "task": "Why does the positive weighted character-family observer retain a nonzero pole at a relevant zero, and why is the residue positive at a real zero, even though the original arithmetic coefficients can have either sign?",
+        "success": "One source-only audit (60–90 minutes) then independent exact review. Pin CocoSgt/riemann-hypothesis-lean@7cbf7a0c32fca1badf05931879a37c3f8a2b03b4, src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/poleData.lean, theorem poleData at line 248, and the PoleData/zeroSet definitions in LandauZeroFreeCriterion.lean. Read the actual residue-assembly part of the theorem body and at most three supporting declarations (prefer poleData_char, poleData_abstract and GchiConj or the direct source of its conjugation equality; do not add further declarations). Align with Slijepcevic outline Prop 2.2 and Rubinstein guide v2 II.1's zeta-only residue formula. Trace which terms contribute when rho is a zero in one or multiple constituents; record actual source sign/nonzero conditions, denominator, multiplicity, exceptional points and conjugation. Distinguish nonzero complex residue from positive real residue and positive weights from positive original coefficients. As a reader-checkable countercontrast only, identify whether dropping an actual positivity/shared-factor premise would allow cancellation; do not run a new toy experiment or derive a broader theorem. Produce a typed local dependency/assumption ledger; keep transform-integrability, pole isolation and any unexpanded supporting claims explicit. No Lean build, new derivation, experiments, whole proof traversal, or proof claim.",
+        "stop": "Stop after one audit and its exact review; stop early if actual residue assembly needs more than the local declaration budget, relies on an unexpanded decisive premise, or merely duplicates the guide/outline without incremental source alignment. Record the precise boundary, do not expand into the localization or lattice routes, or claim independent RH verification."
+      }
+    ]
+  }
+}

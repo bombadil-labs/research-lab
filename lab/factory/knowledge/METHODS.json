@@ -4153,6 +4153,128 @@
       ]
     },
     {
+      "revision_id": "method:6f84cb807044ec086b37b739e218ba85bf051dc4fe72e4d04cd8bf18fa717b44",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "b04afde9533d4bc5dc1f3f04f0927bc493f4b2de",
+        "path": "lab/factory/cultivation/runs/maint:CURATOR-open-3c13b29c-7dc4-832f-a56c-115a42de9b63-r674/3c13b29c-7dc4-832f-a56c-115a42de9b63/METHODS.json",
+        "method_id": "observable-law-quotient",
+        "method_sha256": "b931723ebb1b02700f91b92991c3538d23bf55a2bee2078fb4d7effd83ff5db4"
+      },
+      "method": {
+        "id": "observable-law-quotient",
+        "title": "Projected leave-one-output-link posterior for generated incident-trace response",
+        "kind": "diagnostic",
+        "purpose": "Distinguish a sufficient representation of the generated one-link joint response from the bare Gram quotient, and make omitted second-moment data visible in a proposed summary.",
+        "scope": "One fixed finite-volume source-defined selected fundamental SU(2) blocking step j<N, with supplied selected history, positive normalized full fine-field/shared-tag law, fixed positive finite noise parameter kappa, a specified output link e and six labelled incident normalized traces with the source four-dimensional periodic staple geometry (side at least three). For the defect estimate, a measurable exterior summary S containing the labelled Gram matrix C under the actual selected exterior marginal.",
+        "procedure": "Read Phase III sections 5\u20136, RG-MG, RG-COV and DEFECT. Condition on all coarse outputs except e using the normalized posterior pi_eta^(-e) with the product over f != e, not the posterior given the full V. Push that law to D_a=q_a(eta) dot Q_e(z), keeping the full shared-tag law and C. The existing written formula determines the specified joint transform from C and the distribution Lambda_eta of D. For the two-source connected response retain both m_a=E D_a and M_ab=E D_a D_b: Cov=w C_ab+b M_ab-a^2 m_a m_b with source a=I_2(kappa)/I_1(kappa), w=a/kappa, b=I_3(kappa)/I_1(kappa). The stored DEFECT inequality bounds L1 or L2 compression error by b times the norm of M_ab-E[M_ab|S] plus a^2 times the norms of the two corresponding first-moment residuals. Compare the declared summary's carried data against these requirements, without running a new test. If C is not retained the source adds its own residual; that case is outside this candidate's guarded summary scope.",
+        "inputs": "Actual selected fine-field and joint-tag law; fixed kappa; fixed exterior eta, e, labelled coarse staples, nonlinear predictor and exact leave-e-out conditioning; measurable summary containing C and actual exterior marginal for the error bound.",
+        "outputs": "Scoped sufficient-description and compression-defect diagnostic, with explicit distinction between complete projected distribution (joint transform) and first/second moments (covariance only). Unresolved if the needed posterior is unknown.",
+        "concepts": [
+          "joint-law",
+          "response-quotient",
+          "gram-matrix",
+          "information-loss",
+          "adequacy"
+        ],
+        "preconditions": [
+          {
+            "key": "selected_finite_stage_supplied",
+            "equals": true,
+            "meaning": "Actual selected finite history and normalized positive complete law supplied; not a history-existence claim."
+          },
+          {
+            "key": "leave_one_output_link_unobserved",
+            "equals": true,
+            "meaning": "Condition on all coarse links except e and omit e noise factor."
+          },
+          {
+            "key": "joint_law_specified",
+            "equals": true,
+            "meaning": "One complete fine-field and shared-tag law with its actual normalizer."
+          },
+          {
+            "key": "labelled_joint_normalized_incident_traces",
+            "equals": true,
+            "meaning": "The target is the fixed labelled six-trace response family."
+          },
+          {
+            "key": "fixed_positive_finite_kappa",
+            "equals": true,
+            "meaning": "Use the source fixed noise parameter, not bare inverse coupling."
+          },
+          {
+            "key": "summary_retains_gram_and_exterior_marginal",
+            "equals": true,
+            "meaning": "For the stated DEFECT diagnostic S includes C and conditional expectations are under actual exterior marginal."
+          }
+        ],
+        "assumptions": [
+          "Source product output noise is conditional on the full latent state, not unconditional. Compact finite gauge configurations, bounded traces and positive finite normalization justify the stored written identities.",
+          "The conditional response law and the exterior summary law are distinct objects. The defect estimate compares their connected responses under the same selected exterior marginal."
+        ],
+        "limitations": [
+          "No necessity/minimality of C plus Lambda, recovery of the full exterior gauge orbit, Gram-only generated-law equivalence, or exact full-law preservation by first and second moments.",
+          "No bound on the actual omitted-moment norms, distance rate, selected history existence, physical decay, mass gap, formal Lean replay or novelty. The existing smooth coordinate comparator is not an actual selected posterior."
+        ],
+        "failure_modes": [
+          "Condition on the target output link when it is supposed to be unobserved.",
+          "Substitute independent tag marginals or omit joint second moment.",
+          "Infer small defect from local geometric footprint, bare Gram equivalence, equal marginal laws or first-order agreement.",
+          "Treat the stated defect bound as an already-small or spatially decaying estimate."
+        ],
+        "evidence": [
+          {
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "runs/ym_phase3_response_equivalence_2026-11-14/RESEARCH_CHECKPOINT.md",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "sufficient-statistic",
+            "name": "Sufficient statistic",
+            "relationship": "related",
+            "note": "Sufficiency only for the stated response family; no minimality after blocking.",
+            "aliases": []
+          },
+          {
+            "id": "total-covariance",
+            "name": "Law of total covariance",
+            "relationship": "uses",
+            "note": "The source uses the complete conditional mixture and retained joint second moments.",
+            "aliases": []
+          }
+        ],
+        "mappings": [],
+        "evidence_level": "written-argument",
+        "aliases": [],
+        "revision_of": {
+          "commit": "cb22bb686365039fbbd4878a6e0ac2bd51d71a04",
+          "method_id": "observable-law-quotient",
+          "method_sha256": "1a8545bc91d1b891ff052f567cc4e3f06c92ba331c73b342ec00a031eed51c6f",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f5118aa9-a110-832b-9aca-fddec8b94c75/f5118aa9-a110-832b-9aca-fddec8b94c75/METHODS.json",
+          "repository": "bombadil-labs/ym-frontier-lab"
+        },
+        "revision_relation": "candidate-transfer"
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "b04afde9533d4bc5dc1f3f04f0927bc493f4b2de",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-3c13b29c-7dc4-832f-a56c-115a42de9b63-r674/3c13b29c-7dc4-832f-a56c-115a42de9b63/METHODS.json"
+        },
+        "task_id": "maint:CURATOR-open-3c13b29c-7dc4-832f-a56c-115a42de9b63-r674",
+        "contributors": [
+          "CURATOR",
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "revision_id": "method:71f32b7275c6ab47ebfe464d4aa302f939ced9e91363761b7c1c7f7ec3601c76",
       "definition_ref": {
         "repository": "bombadil-labs/ym-frontier-lab",
@@ -10721,5 +10843,5 @@
     ]
   },
   "cost_warning": "Historical unmeasured costs are unknown. No aggregate improvement is inferred.",
-  "content_sha256": "2e2b78d236f38b4085f8be4b107f17dd93b7b4754d10f296d54bfd78aeface15"
+  "content_sha256": "6f941520940ceebf51230d71b91d06106887677d9cdd6a41bfa131e5d6cc4a29"
 }

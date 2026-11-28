@@ -1,0 +1,130 @@
+{
+  "schema": "research-method-bundle-v1",
+  "task_id": "maint:CURATOR-open-d08a9822-7f10-8333-b2ee-b52578546530-r584",
+  "question_id": "graph-validation",
+  "retrieval": {
+    "outcome": "candidates-found",
+    "queries": [
+      "lift-class-quotient exact seed and source-positive/negative evidence",
+      "recurrence-window-control qualified revision and accepted independent visitor assessment"
+    ],
+    "rationale": "Read exact source definitions, historical task archives, original research/reviews and pinned catalog. No method used or adopted.",
+    "catalog_ref": {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "f79861898cf1cbd49d4c8c466d6f88cf80ca8938",
+      "path": "lab/factory/knowledge/METHODS.json"
+    }
+  },
+  "methods": [
+    {
+      "id": "lift-class-quotient",
+      "title": "First mod-four commutator coefficient modulo coefficient-even local lift changes",
+      "kind": "diagnostic",
+      "purpose": "Record the pointwise obstruction relative to the precise affine lift family in RH26-A3; distinguish lift changes from coordinate conjugacy.",
+      "scope": "A fixed periodic binary ring of length n>=4, fixed radius-one translation-equivariant integer polynomial lift E and forward linear difference D_i=s_(i+1)-s_i, a fixed binary state s with even defect g_E(s)=D E(s)-E(Ds), and the affine family E+2H for radius-one translation-equivariant integer local polynomial H, with the full eight-Boolean-function perturbation image taken modulo 2.",
+      "procedure": "Use the existing RH26-A3 and W3 review argument: under the specified affine family, b_s=g_E(s)/2 mod 2 changes by L_s(H)=D H(s)-H(Ds) mod 2. The image is the F2-linear image of the eight Boolean basis functions under L_s; integer polynomial H mod 2 factors through its truth table. Record b_s modulo that image and whether the class vanishes. A vanishing class means some permitted lift kills the first coefficient at this particular state modulo 4, not a common lift for all states. Retain the original alternating rule 110 outside-family control E-c(c-1), linear-rule controls and separate odd-unit conjugacy.",
+      "inputs": "Fixed radius-one integer polynomial lift, forward difference, periodic binary state and length, even defect and full coefficient-even shift-equivariant perturbation family.",
+      "outputs": "Statewise first-coefficient coset in F2^n/im L_s, or failed applicability guard; vanishing iff a permitted lift removes that first coefficient modulo 4.",
+      "concepts": [
+        "boolean-lift",
+        "local-filtration",
+        "rank",
+        "counterexample",
+        "algebra"
+      ],
+      "preconditions": [
+        {
+          "key": "lift_class_declared",
+          "equals": true,
+          "meaning": "The fixed allowed family is E+2H."
+        },
+        {
+          "key": "fixed_radius_one_periodic_binary_state",
+          "equals": true,
+          "meaning": "Fixed periodic binary state of length n>=4 and radius-one translation-equivariant lift."
+        },
+        {
+          "key": "linear_forward_difference",
+          "equals": true,
+          "meaning": "D is the stated linear forward difference on the same periodic ring."
+        },
+        {
+          "key": "even_defect_at_state",
+          "equals": true,
+          "meaning": "The defect at this state is even."
+        },
+        {
+          "key": "coefficient_even_local_perturbation_group",
+          "equals": true,
+          "meaning": "H ranges over integer radius-one translation-equivariant local polynomials, giving the full additive Boolean truth-table image modulo 2."
+        }
+      ],
+      "assumptions": [
+        "The source's affine additive lift group and linear map L_s are fixed. The diagnostic is pointwise and only the first coefficient modulo four is classified."
+      ],
+      "limitations": [
+        "Not arbitrary bounded non-additive perturbation classes, arbitrary integer polynomial extensions, coordinate-specific perturbations, all higher coefficients, or a common lift across all states.",
+        "Even-valued changes need not be coefficient-even; the recorded rule 110 obstruction is erased by E-c(c-1) despite identical binary values.",
+        "Odd-unit conjugacy is separate. No RH, general p-adic, formal proof, novelty or measured cost claim."
+      ],
+      "failure_modes": [
+        "Odd defect where b_s is undefined.",
+        "Confusing even-valued and coefficient-even changes.",
+        "Replacing the full additive image with an arbitrary subset and interpreting span membership as an allowed lift.",
+        "Reading pointwise vanishing as a common lift or higher-order/global invariant."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "aa06d2d65c0957958e3419a1d5621706ba72b18c",
+          "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c5e9ead4fd367a80e8d560bbb3309a0e8e4136fc",
+          "path": "lab/factory/reviews/RH26-A3-R-aa06d2d6/W3-RH26-A3R-20261124T1945Z-v1/REVIEW.md"
+        }
+      ],
+      "algorithm_anchors": [
+        {
+          "id": "boolean-mobius",
+          "name": "Boolean-lattice Möbius inversion",
+          "relationship": "uses",
+          "note": "Computes the multilinear polynomial coefficients on the Boolean cube.",
+          "aliases": [
+            "Boolean Mobius inversion"
+          ]
+        },
+        {
+          "id": "quotient-obstruction",
+          "name": "Quotient obstruction",
+          "relationship": "uses",
+          "note": "Remove changes generated by the declared lift perturbations; larger classes require a new quotient.",
+          "aliases": []
+        }
+      ],
+      "mappings": [],
+      "evidence_level": "exact-finite-test",
+      "aliases": [],
+      "revision_of": {
+        "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+        "method_id": "lift-class-quotient",
+        "method_sha256": "a27ca21534f83562586fefc7e2aa7abe2b01da040f56d5addca83cecd30aed5e",
+        "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+        "repository": "bombadil-labs/ym-frontier-lab"
+      },
+      "revision_relation": "qualifies"
+    }
+  ],
+  "uses": [],
+  "assessments": [],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "no-change",
+    "rationale": "Qualification is not a directed transport; shared tags or analogy supply no route between these methods; no carried facts or costs inferred.",
+    "transitions": [],
+    "constraints": [],
+    "frontier": [],
+    "encounters": []
+  }
+}

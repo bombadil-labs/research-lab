@@ -302,6 +302,12 @@ subpower primes and growing cycle lengths. Global structure, nilsequence
 complexity and final arithmetic cancellation remain separate obligations,
 as do the weighted RMS and twisted moment M in the preceding notes.
 
+Follow-up: [QUADRATIC-RELATIONS.md](QUADRATIC-RELATIONS.md) gives a
+lattice-quotient derivative norm with exact asymmetric tolerance
+preservation, and explains why the metric here cannot provide that exact
+conclusion. It also tracks the physical scales and identifies the separate
+multiplicative root movement required for replication.
+
 ## Attribution and requested check
 
 Brooklyn supplied the research direction. In source session

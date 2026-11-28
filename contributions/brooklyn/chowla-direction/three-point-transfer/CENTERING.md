@@ -186,6 +186,12 @@ too strong.
 
 ## Decision and checkpoint
 
+**Later continuation:** [QUADRATIC-EXPANSION.md](QUADRATIC-EXPANSION.md)
+extends one GRH expansion step to squared congruences, with an explicit
+square-class factor. It leaves quadratic local-relation extraction, lifting,
+local U3, and the arithmetic RMS estimate unproved. The historical next-step
+paragraph below is superseded by the subsequent contribution notes.
+
 Do not repeat the unmodified binary split. The next bounded investigation
 should examine arithmetic-sensitive bounds for (R) or the smaller
 bin-generated shift families, and audit whether a smaller J can pay a weaker

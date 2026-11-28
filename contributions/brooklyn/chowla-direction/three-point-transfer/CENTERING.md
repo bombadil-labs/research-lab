@@ -6,6 +6,10 @@ and a bounded primary-source check. **T and M remain unproved.** We obtain
 a precise local-uniformity sufficient input and retain exact bin masses
 instead of charging every bin the same absolute error. No novelty is claimed.
 
+**Follow-up:** [PARAMETERS.md](PARAMETERS.md) audits a smaller number of
+prime supplies and gives its conditional error budget. The rate can be
+weakened, but the arithmetic RMS and midpoint moment inputs remain unproved.
+
 ## A finite local U3 bound
 
 For integers D,Y>=1 and any set Z of integers in [D,2D), put

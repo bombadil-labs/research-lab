@@ -184,6 +184,98 @@ Each parenthesis has magnitude at most `G`, and
 the claim. No small additive distance between different cluster roots
 was assumed; the scaled anchors were compared directly.
 
+## Counting failed patterns in a separated configuration
+
+Now let `A` be a finite 1-separated subset of `R`, with physical centers
+`c_x=ell x` for `x in A`. Let `calP` be a set of `M` primes in `[P,2P]`,
+and fix `pstar in calP`. Retain the same hypotheses on `C,h,P` as above.
+Thus centers are `ell`-separated, and the geometry in (2) is equivalent
+to `|r x-s y|<=CP`. No density assumption on `A` is needed.
+
+This is an adaptation of the two counts in
+[Pilatte, Definition 8.2 and Lemma 8.3](https://arxiv.org/html/2604.26564v1#S8.SS2),
+using the ordered quadratic relation and the failed-target threshold `12C`.
+The combinatorial mechanism is retained with attribution.
+
+Let `Q` be any subset of `A^2 times calP^2` whose quadruples `(x,y,p,q)` satisfy
+`R_C(p,q;x,y)`. For `e=(x,y,p,q) in Q`, let `N_1(e;pstar)` count
+triples `(x',y',s) in A^2 times calP` satisfying
+
+```text
+R_C(p,q;x',y'),      R_C(pstar,s;x,x'),
+NOT R_(12C)(pstar,s;y,y').                           (6)
+```
+
+Then
+
+```text
+sum_(e in Q) N_1(e;pstar)
+ <= (12C+1)(2C+1)^2 |A| M^2
+ <= 117 C^3 |A| M^2.                                (7)
+```
+
+Proof. Enlarge the sum to all tuples having the three input relations
+and the failed target. Fix `(y,y',s)`. There can be **at most one prime
+`p`** occurring in a witness `(x,x',p,q)`: two distinct such primes,
+even with different `q` values, instantiate (3) and force the forbidden
+target relation. This does not bound the number of witnesses with that
+same `p`; those are counted next.
+
+The geometry of any one witness gives `|pstar y-s y'|<=6CP`, by the
+positional calculation above. For each fixed `(y,s)`, there are at most
+`12C+1` choices of `y'`, since `s>=P` and `A` is 1-separated.
+After fixing the unique possible `p` and one of `M` choices of `q`,
+`|p x-q y|<=CP` and `|p x'-q y'|<=CP` allow at most `2C+1` choices
+of each of `x,x'`. There are `|A|M` choices of `(y,s)`. Multiplying
+these bounds proves the first inequality in (7); `C>=1` gives the second.
+All orientations are the ones displayed in (2)-(3), so no reversal loss
+is used in this count. Other prime labels may coincide; only the two
+hypothetical witness primes in the contradiction must be distinct.
+
+For the companion count, define `N_2(x,p,q;pstar)` to count tuples
+`(x_1,x_2,y_1,y_2,s_1,s_2) in A^4 times calP^2` satisfying
+
+```text
+R_C(p,q;x_1,y_1),          R_C(p,q;x_2,y_2),
+R_C(pstar,s_1;x,x_1),      R_C(s_1,s_2;x_1,x_2),
+NOT R_(12C)(s_1,s_2;y_1,y_2).                        (8)
+```
+
+Then
+
+```text
+sum_((x,y,p,q) in Q) N_2(x,p,q;pstar)
+ <= (12C+1)(2C+1)^4 |A| M^3
+ <= 1053 C^5 |A| M^3.                               (9)
+```
+
+To see this, fix `s_1`. The tuple
+`(x_1,x_2,y_1,y_2,p,q,s_2)` is a first-count failed pattern with fixed
+root label `s_1`. Bound all such tuples by the first inequality in (7).
+For each tuple, the incoming geometry
+`|pstar x-s_1 x_1|<=CP` allows at most `2C+1` external choices of `x`.
+The base edge's geometry then allows at most `2C+1` choices of `y`.
+Finally sum over the `M` possible `s_1`. This proves (9). In particular,
+the suppressed `y` argument of `N_2` does not remove its multiplicity
+in the outer sum. No new prime factor or application at diameter `12C`
+is needed; the original smallness condition suffices for both counts.
+
+These are **sum** bounds. An average over nonempty `Q` divides the
+right-hand side by `|Q|`. For example, if `delta>0`, `tau>0` and
+`|Q|>=delta |A| M^2`, (7)-(9) give
+
+```text
+fraction of e in Q with N_1(e;pstar)>tau M
+ <= 117 C^3/(delta tau M),
+fraction of (x,y,p,q) in Q with N_2(x,p,q;pstar)>tau M^2
+ <= 1053 C^5/(delta tau M).                          (10)
+```
+
+These become useful only when the right-hand sides are small; no choice
+of `delta,tau,C,M` ensuring that is implicit. The first count and its
+companion are now available for this relation system. Constructing a
+large target cluster still requires a separate selection argument.
+
 ## What this changes and what it does not
 
 The squared derivative budget absorbs the product of a displacement of
@@ -195,15 +287,16 @@ bound and a sharp retained-edge bound remain different requirements.
 Any iteration must recheck `C^2<=h/(1000P^2)` after diameter growth.
 If a later application used `12^k C`, it would need that enlarged value
 to satisfy the hypothesis. More fundamentally, the six relations (3)
-are supplied here; we have not counted failures or selected a large
-replicated cluster. Source covering, exceptional-pattern and retention
+are supplied to the local implication. The two counts above bound its
+failed patterns in a separated configuration, but do not select a large
+replicated cluster. Source covering, selection and retention
 estimates must be established for this ordered relation system before
 invoking a local structure theorem. No arithmetic cancellation follows
 from this finite configuration lemma alone.
 
-The next bounded task is to examine one exceptional-pattern count or
-selection step with (2), including the reverse-orientation cost and the
-new diameter budget, rather than assume all source combinatorics transfer.
+The next bounded task is the selection step of the replication argument
+using (7)-(9), including reverse-orientation costs and the new diameter
+budget, rather than assuming all source combinatorics transfer.
 
 ## Attribution and requested check
 
@@ -217,8 +310,15 @@ The conservative bounds above suffice. These are preparation contributors,
 not independent lab reviewers. The scalar pattern remains attributed to
 Pilatte/Walsh.
 
+For the counting extension, `/root` derived (7)-(10) and synthesized the
+argument; `/root/binary_transfer_audit` checked both counts and the
+sum/average distinction; `/root/triple_obstruction` checked the first
+count against the source definition and its Markov consequence. These
+roles use the same source session and preparation status.
+
 Requested lab check: verify the quotient representatives in (4)-(5), the
-three anchor displacements, and the positional conclusion; then assess the
+three anchor displacements, the positional conclusion and the counting
+order in (7)-(9); then assess the
 relation to the source's pattern-selection hypotheses. Evidence is a written
 deduction with preparation checks, not a numerical experiment or a formal
 build. No canonical lab record or admission is changed.

@@ -12170,6 +12170,132 @@
       ]
     },
     {
+      "id": "method:87531ab0ba31fed59c4c9770cd7c646e324231c43357d0c988e541fe05a10ba6",
+      "kind": "MethodRevision",
+      "revision_id": "method:87531ab0ba31fed59c4c9770cd7c646e324231c43357d0c988e541fe05a10ba6",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ce6c82560177321a42a51f7efee333f01bbeefa8",
+        "path": "lab/factory/cultivation/runs/maint:CURATOR-open-e7f3b85e-d0d8-8333-b249-63e95b2519ee-r598/e7f3b85e-d0d8-8333-b249-63e95b2519ee/METHODS.json",
+        "method_id": "shared-latent-response",
+        "method_sha256": "271864429dcd284cf1ea454468d48d63b25ed66fc2a55ee3d41e30a75336ec77"
+      },
+      "method": {
+        "id": "shared-latent-response",
+        "title": "Preserve shared latent variables under a fixed normalized joint response",
+        "kind": "diagnostic",
+        "purpose": "Prevent marginal or conditionally independent calculations from silently changing the joint observable.",
+        "scope": "A fixed finite latent table, or a fixed finite-volume selected SU(2) step with compact fine configuration space and finite joint tags, with a specified common conditioning law and bounded fixed observables. For normalized score identities, require a positive finite normalizer along the chosen output path and justified differentiation under the integral through the first or second order actually used; specify the complex-bilinear or explicitly adjointed target before differentiating.",
+        "procedure": "Retain a single joint law with each common site/bond tag drawn once and the full normalizer. Read the existing Phase II total-covariance diagnostic, C's normalized first-score and connected-coefficient identities and D's independent second-order control. Preserve the retained covariance of conditional means, the prior finer connected coefficient and both score terms. For a proposed use, declare the actual order and required joint moments, verify the normalization and derivative/interchange guards and compare against an explicitly distinct cloned-tag control at that order. A finite table alone does not guarantee parameter differentiability. Do not infer finite-boundary comparison or decay from first-order agreement.",
+        "inputs": "Specified full joint law and conditioning, fixed bounded observables, derivative order and observable convention; where scores are used, positive normalization and appropriate derivative/interchange and joint-moment certificates.",
+        "outputs": "Scoped joint-response identity or explicit failed applicability guard; a stored cloned-tag or retained-mean witness diagnoses what marginal replacement loses, not a general distance rate.",
+        "concepts": [
+          "joint-law",
+          "conditional-independence",
+          "normalized-law",
+          "adequacy"
+        ],
+        "preconditions": [
+          {
+            "key": "joint_law_specified",
+            "equals": true,
+            "meaning": "Shared latent variables and conditioning are fixed."
+          },
+          {
+            "key": "bounded_fixed_observables",
+            "equals": true,
+            "meaning": "The observables are bounded and fixed under output variation."
+          },
+          {
+            "key": "finite_table_or_fixed_compact_finite_volume",
+            "equals": true,
+            "meaning": "The declared domain is one of the two source-supported finite regimes."
+          },
+          {
+            "key": "response_order_and_convention_declared",
+            "equals": true,
+            "meaning": "Specify static covariance or actual first/second score order, and bilinear or explicitly adjointed target."
+          }
+        ],
+        "assumptions": [
+          "For static covariance the specified joint moments must exist. Where a normalized parameter-dependent law is differentiated, a positive finite normalizer along the path and justified differentiation/interchange at the actual order, including the mixed score moments, are required. Finite state alone does not imply differentiability.",
+          "Selected SU(2) applications are conditional on the supplied finite selected history, not its existence."
+        ],
+        "limitations": [
+          "No arbitrary merely integrable law, arbitrary higher derivative order, labelwise tag covariance theorem, or finite remote-boundary comparison from pointwise scores.",
+          "Synthetic shared/cloned controls do not realize a selected Yang\u2013Mills history. No physical decay, uniform stage bound, continuum theorem, mass gap, formal Lean verification or novelty claim."
+        ],
+        "failure_modes": [
+          "Replacing shared tags by independent copies.",
+          "Omitting covariance of conditional means.",
+          "Inferring second-order agreement from matching first derivatives.",
+          "Using individual integrability in place of mixed moment/interchange hypotheses.",
+          "Omitting positive normalization, the prior fine connected term, or the bilinear/adjointed convention."
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
+            "path": "runs/ym_phase2_2026_11_13/PHASE_II_PLAN.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "3a942246b27df51fb1176826f80587b974e9324a",
+            "path": "lab/iterations/2026-11-14T1112Z-D/REVIEW.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "fe2c41d6a3344fd4c1a622e70692f6e6c50a426e",
+            "path": "lab/iterations/2026-11-14T082806Z-C/CHECKPOINT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "total-covariance",
+            "name": "Law of total covariance",
+            "relationship": "uses",
+            "note": "Retains both conditional covariance and covariance of conditional means.",
+            "aliases": []
+          },
+          {
+            "id": "louis-identity",
+            "name": "Louis / score covariance identity",
+            "relationship": "uses",
+            "note": "The score identity is established prior art; the missing decay estimate remains separate.",
+            "aliases": [
+              "Fisher identity"
+            ]
+          }
+        ],
+        "mappings": [],
+        "evidence_level": "written-argument",
+        "aliases": [],
+        "revision_of": {
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "method_id": "shared-latent-response",
+          "method_sha256": "886c2c141fcc649b9b4f40f69fa0e14405dbec929a906cbc7d7a2635a567e7a6",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "repository": "bombadil-labs/ym-frontier-lab"
+        },
+        "revision_relation": "qualifies"
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ce6c82560177321a42a51f7efee333f01bbeefa8",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-e7f3b85e-d0d8-8333-b249-63e95b2519ee-r598/e7f3b85e-d0d8-8333-b249-63e95b2519ee/METHODS.json"
+        },
+        "task_id": "maint:CURATOR-open-e7f3b85e-d0d8-8333-b249-63e95b2519ee-r598",
+        "contributors": [
+          "CURATOR",
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "id": "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703",
       "kind": "MethodRevision",
       "revision_id": "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703",
@@ -17834,6 +17960,30 @@
       ]
     },
     {
+      "id": "assertion:1ecbf9865e5815a0655eba03a69893bd07bf1c186cde40906718a8561ec318b3",
+      "predicate": "algorithm_anchor",
+      "roles": {
+        "method": [
+          "method:87531ab0ba31fed59c4c9770cd7c646e324231c43357d0c988e541fe05a10ba6"
+        ],
+        "algorithm": [
+          "algorithm:louis-identity"
+        ]
+      },
+      "relationship": "uses",
+      "scope": "A fixed finite latent table, or a fixed finite-volume selected SU(2) step with compact fine configuration space and finite joint tags, with a specified common conditioning law and bounded fixed observables. For normalized score identities, require a positive finite normalizer along the chosen output path and justified differentiation under the integral through the first or second order actually used; specify the complex-bilinear or explicitly adjointed target before differentiating.",
+      "note": "The score identity is established prior art; the missing decay estimate remains separate.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ce6c82560177321a42a51f7efee333f01bbeefa8",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-e7f3b85e-d0d8-8333-b249-63e95b2519ee-r598/e7f3b85e-d0d8-8333-b249-63e95b2519ee/METHODS.json",
+          "method_id": "shared-latent-response",
+          "method_sha256": "271864429dcd284cf1ea454468d48d63b25ed66fc2a55ee3d41e30a75336ec77"
+        }
+      ]
+    },
+    {
       "id": "assertion:1f16d50af33c85b168b9236b185bf92f7a9f85c343b25b8e6035d88ab4f3e7b7",
       "predicate": "reported_in",
       "roles": {
@@ -21786,6 +21936,28 @@
       ]
     },
     {
+      "id": "assertion:72e9f33011bbc5334fe14f6457a378666e698dc988d0d6bf333e9c84d8e2c201",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:87531ab0ba31fed59c4c9770cd7c646e324231c43357d0c988e541fe05a10ba6"
+        ],
+        "concept": [
+          "concept:adequacy"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ce6c82560177321a42a51f7efee333f01bbeefa8",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-e7f3b85e-d0d8-8333-b249-63e95b2519ee-r598/e7f3b85e-d0d8-8333-b249-63e95b2519ee/METHODS.json",
+          "method_id": "shared-latent-response",
+          "method_sha256": "271864429dcd284cf1ea454468d48d63b25ed66fc2a55ee3d41e30a75336ec77"
+        }
+      ]
+    },
+    {
       "id": "assertion:72f09def26b703849d81b0c92b392da2b170caf5cad99e158102bbacac9b71a3",
       "predicate": "reported_in",
       "roles": {
@@ -22043,6 +22215,28 @@
         ]
       },
       "scope": "Retrieval vocabulary hierarchy"
+    },
+    {
+      "id": "assertion:78503470d8bfd61913aa0d6c4ea2f7461f43533283c96f65a3b38cce72922b05",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:87531ab0ba31fed59c4c9770cd7c646e324231c43357d0c988e541fe05a10ba6"
+        ],
+        "concept": [
+          "concept:normalized-law"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ce6c82560177321a42a51f7efee333f01bbeefa8",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-e7f3b85e-d0d8-8333-b249-63e95b2519ee-r598/e7f3b85e-d0d8-8333-b249-63e95b2519ee/METHODS.json",
+          "method_id": "shared-latent-response",
+          "method_sha256": "271864429dcd284cf1ea454468d48d63b25ed66fc2a55ee3d41e30a75336ec77"
+        }
+      ]
     },
     {
       "id": "assertion:787a75ab9ad01202ae73683f3dda7f740a68771642139e8dd465fbba5d940de7",
@@ -23169,6 +23363,30 @@
           "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/TABLES.json"
         }
       ]
+    },
+    {
+      "id": "assertion:94ecd67959fd403a572e1ab28ea7f746f422bc849d21cbffaa5458a21ed3720b",
+      "predicate": "method_revision_relation",
+      "roles": {
+        "revision": [
+          "method:87531ab0ba31fed59c4c9770cd7c646e324231c43357d0c988e541fe05a10ba6"
+        ],
+        "prior": [
+          "method:19dffc0b8accd59712af53a01804cc0d27f6d3520abaadb4f42a363184f947aa"
+        ]
+      },
+      "relationship": "qualifies",
+      "scope": "A fixed finite latent table, or a fixed finite-volume selected SU(2) step with compact fine configuration space and finite joint tags, with a specified common conditioning law and bounded fixed observables. For normalized score identities, require a positive finite normalizer along the chosen output path and justified differentiation under the integral through the first or second order actually used; specify the complex-bilinear or explicitly adjointed target before differentiating.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ce6c82560177321a42a51f7efee333f01bbeefa8",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-e7f3b85e-d0d8-8333-b249-63e95b2519ee-r598/e7f3b85e-d0d8-8333-b249-63e95b2519ee/METHODS.json",
+          "method_id": "shared-latent-response",
+          "method_sha256": "271864429dcd284cf1ea454468d48d63b25ed66fc2a55ee3d41e30a75336ec77"
+        }
+      ],
+      "authority": "attributed revision relation; no automatic replacement or support"
     },
     {
       "id": "assertion:9519fc249fb3ac782b81ad0d7a1fcce20e81fd7784140c636e2d4ff353493928",
@@ -26027,6 +26245,28 @@
       ]
     },
     {
+      "id": "assertion:d2da519495e103b00dca68aff85ce455a579c44a415a3e6e66c50659243f5c12",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:87531ab0ba31fed59c4c9770cd7c646e324231c43357d0c988e541fe05a10ba6"
+        ],
+        "concept": [
+          "concept:joint-law"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ce6c82560177321a42a51f7efee333f01bbeefa8",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-e7f3b85e-d0d8-8333-b249-63e95b2519ee-r598/e7f3b85e-d0d8-8333-b249-63e95b2519ee/METHODS.json",
+          "method_id": "shared-latent-response",
+          "method_sha256": "271864429dcd284cf1ea454468d48d63b25ed66fc2a55ee3d41e30a75336ec77"
+        }
+      ]
+    },
+    {
       "id": "assertion:d2f4af87178c2cfad90f725a09b7e8e22ed17bcbf873e632090687a4cebbf1a9",
       "predicate": "broader_concept",
       "roles": {
@@ -26110,6 +26350,30 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "c5e9ead4fd367a80e8d560bbb3309a0e8e4136fc",
           "path": "lab/factory/reviews/RH26-A3-R-aa06d2d6/W3-RH26-A3R-20261124T1945Z-v1/REVIEW.md"
+        }
+      ]
+    },
+    {
+      "id": "assertion:d470f460a80c7e87dbb8cd4ebe4f271c392814f3a0fb1b746473e3faf01b9fde",
+      "predicate": "algorithm_anchor",
+      "roles": {
+        "method": [
+          "method:87531ab0ba31fed59c4c9770cd7c646e324231c43357d0c988e541fe05a10ba6"
+        ],
+        "algorithm": [
+          "algorithm:total-covariance"
+        ]
+      },
+      "relationship": "uses",
+      "scope": "A fixed finite latent table, or a fixed finite-volume selected SU(2) step with compact fine configuration space and finite joint tags, with a specified common conditioning law and bounded fixed observables. For normalized score identities, require a positive finite normalizer along the chosen output path and justified differentiation under the integral through the first or second order actually used; specify the complex-bilinear or explicitly adjointed target before differentiating.",
+      "note": "Retains both conditional covariance and covariance of conditional means.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ce6c82560177321a42a51f7efee333f01bbeefa8",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-e7f3b85e-d0d8-8333-b249-63e95b2519ee-r598/e7f3b85e-d0d8-8333-b249-63e95b2519ee/METHODS.json",
+          "method_id": "shared-latent-response",
+          "method_sha256": "271864429dcd284cf1ea454468d48d63b25ed66fc2a55ee3d41e30a75336ec77"
         }
       ]
     },
@@ -27515,6 +27779,28 @@
       "scope": "Retrieval vocabulary hierarchy"
     },
     {
+      "id": "assertion:f92aab45e9c3c5f9d09b54d7eb8da8316c7358b750148632285dd53c7402ce65",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:87531ab0ba31fed59c4c9770cd7c646e324231c43357d0c988e541fe05a10ba6"
+        ],
+        "concept": [
+          "concept:conditional-independence"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ce6c82560177321a42a51f7efee333f01bbeefa8",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-e7f3b85e-d0d8-8333-b249-63e95b2519ee-r598/e7f3b85e-d0d8-8333-b249-63e95b2519ee/METHODS.json",
+          "method_id": "shared-latent-response",
+          "method_sha256": "271864429dcd284cf1ea454468d48d63b25ed66fc2a55ee3d41e30a75336ec77"
+        }
+      ]
+    },
+    {
       "id": "assertion:f97cb491816adc128c707253228d094a6ab854fa0ae77f41c2f244e9115ee1fa",
       "predicate": "indexed_by",
       "roles": {
@@ -27858,6 +28144,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "ffcb36819a4674efb951d48561d663e7b54dbdb6e954f87ba758987536802722",
-  "content_sha256": "aa25ae43d2a8735ad24c1c827f0b0f062290baa2bcb7c829f7582e9f8db4e1e3"
+  "methods_digest": "ca6b4386eff8f97042c7925a3a646c1fb69064e3f7e351379cf3e2e1919a71e3",
+  "content_sha256": "b5e3b04acbcdac5697b96b372020d179c1cab4fe8f0769535e80e4c4eb5d1db8"
 }

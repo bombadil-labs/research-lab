@@ -367,6 +367,119 @@ def exhaustible(s,f,exclude=None,*,parallel=False):
             'Last synthesis did not justify exhaustion')
 
 
+# A stale command is not a new request. Only these transitions have a
+# reviewed current-state revalidation contract; everything else remains CAS.
+_REBASE_WINDOW = 32
+_REBASE_BACKGROUND = {
+    'inspect', 'claim', 'heartbeat', 'checkpoint', 'complete', 'enqueue',
+    'decision', 'ideate', 'propose', 'select_proposal',
+}
+_REBASE_OWNER_BACKGROUND = {'inspect', 'claim', 'heartbeat', 'checkpoint'}
+_REBASE_SCHEDULE = {
+    'cultivation_schedule_prepare', 'cultivation_schedule_ack',
+    'cultivation_schedule_ack_matching',
+}
+
+
+def revision_rebase(old, c, p, f):
+    """Return audit metadata for a compatible stale command, or reject.
+
+    The host has hydrated the journal and rebuilt verified facts from this
+    exact state. This is an additional gate, not a substitute for any
+    transition's authorization, artifact, dependency, or ownership checks.
+    Replay uses the same original command and recorded facts.
+    """
+    expected = c.get('expected_revision')
+    actual = old['revision']
+    require(type(expected) is int, 'Stale expected revision')
+    if expected == actual:
+        return None
+    require(0 < actual - expected <= _REBASE_WINDOW, 'Stale expected revision')
+    engine = old['_engine']
+    require(engine['mode'] == 'running' and f.control.get('enabled') is True,
+            'Stale expected revision: lab not running')
+    typ = c.get('type')
+    maintenance = (p.role == 'maintenance' and p.worker == 'CURATOR'
+                   and typ in ({'cultivation_open', 'claim', 'heartbeat', 'complete'}
+                               | _REBASE_SCHEDULE))
+    ordinary_owner = (p.role == 'worker' and p.worker in f.control.get('workers', {})
+                      and typ in {'heartbeat', 'checkpoint'})
+    require(maintenance or ordinary_owner,
+            'Stale expected revision: operation requires exact revision')
+    if maintenance:
+        require(engine.get('cultivation', {}).get('config', {}).get('enabled') is True,
+                'Stale expected revision: cultivation not enabled')
+        if typ in {'claim', 'heartbeat', 'complete'}:
+            require(task(old, c.get('task_id'))['kind'] == 'maintenance',
+                    'Stale expected revision: not a maintenance task')
+        if typ == 'complete':
+            # Quiescence/idle-disable decisions retain strict CAS. Ordinary
+            # inspection completions still validate their exact admitted
+            # snapshot against a newly computed current dependency view.
+            result = (f.cultivation or {}).get('pass') or {}
+            require(result and result.get('outcome') != 'no-op',
+                    'Stale expected revision: no-op completion needs exact revision')
+        if typ in _REBASE_SCHEDULE or typ == 'cultivation_open':
+            observed = (f.cultivation or {}).get('scheduler') or {}
+            from repository_identity import same_ref
+            require(observed.get('artifact_ref') and c.get('data', {}).get('scheduler_ref')
+                    and same_ref(observed['artifact_ref'], c['data']['scheduler_ref']),
+                    'Stale expected revision: exact scheduler observation required')
+            try:
+                age = (dt(f.now) - dt(observed['observed_at'])).total_seconds()
+            except (KeyError, ValueError, TypeError, AttributeError, OverflowError):
+                raise Rejected('Stale expected revision: invalid scheduler observation time')
+            require(0 <= age <= 600 and observed.get('enabled') is True,
+                    'Stale expected revision: scheduler observation must be fresh and enabled')
+            if typ in _REBASE_SCHEDULE:
+                cultivation = engine['cultivation']
+                effect = cultivation.get('pending_effect') or {}
+                generation = c['data'].get('generation')
+                require(type(generation) is int and generation == effect.get('generation')
+                        == cultivation.get('effect_generation')
+                        and effect.get('enabled') is True and effect.get('hours') in {1,3,6,12},
+                        'Stale expected revision: changed or non-enabled scheduler effect')
+                statuses = {'intent'} if typ == 'cultivation_schedule_prepare' else (
+                    {'prepared'} if typ == 'cultivation_schedule_ack' else {'intent','prepared'})
+                require(effect.get('status') in statuses,
+                        'Stale expected revision: scheduler phase changed')
+                boundary = effect.get('prepared_at') if effect['status'] == 'prepared' else effect.get('created_at')
+                require(boundary and dt(observed['observed_at']) >= dt(boundary),
+                        'Stale expected revision: observation predates scheduler effect')
+                require(cultivation['scheduler'].get('state') in {'registered','enabled'}
+                        and not cultivation['scheduler'].get('reconciliation_required'),
+                        'Stale expected revision: scheduler requires reconciliation')
+    # Require the base event as well as every subsequent revision. Unknown
+    # history, migration gaps, control/intake changes and holds fail closed.
+    # The segmented store hydrates the full logical journal before apply().
+    history = [j for j in engine['journal'] if expected <= j['revision'] <= actual]
+    require([j['revision'] for j in history] == list(range(expected, actual + 1)),
+            'Stale expected revision: incomplete intervening history')
+    context = digest({'control': f.control, 'intake': list(f.intake)})
+    require(all(j.get('context_hash') == context for j in history),
+            'Stale expected revision: control or intake changed')
+    require(history[0].get('to') == 'running',
+            'Stale expected revision: base was not running')
+    allowed = _REBASE_BACKGROUND if maintenance else _REBASE_OWNER_BACKGROUND
+    for event in history[1:]:
+        require(event.get('from') == event.get('to') == 'running',
+                'Stale expected revision: intervening hold or mode change')
+        require(event.get('actor') != p.worker,
+                'Stale expected revision: intervening command by same actor')
+        require(event.get('type') == 'reconcile_outbox' and event.get('role') == 'projector'
+                and event.get('actor') == 'GATEWAY' or
+                event.get('role') == 'worker' and event.get('actor') in f.control.get('workers', {})
+                and event.get('type') in allowed,
+                'Stale expected revision: incompatible intervening operation')
+        require(isinstance(event.get('command'), dict),
+                'Stale expected revision: missing intervening command')
+        if c.get('task_id') is not None:
+            require(event['command'].get('task_id') != c['task_id'],
+                    'Stale expected revision: intervening operation on same task')
+    return {'expected_revision': expected, 'applied_on_revision': actual,
+            'policy': 'guarded-operation-v1'}
+
+
 def apply(old,c,p,f):
     """Return atomic state/journal/receipt/outbox snapshot. Persistence is adapter CAS."""
     require(old.get('_engine',{}).get('schema')=='research-admission-v3','Not migrated')
@@ -386,8 +499,7 @@ def apply(old,c,p,f):
     if prior:
         require(prior['fingerprint']==fp,'Command ID collision with changed payload/actor')
         return deepcopy(old),deepcopy(prior)
-    require(type(c.get('expected_revision')) is int and c['expected_revision']==old['revision'],
-            'Stale expected revision')
+    rebase = revision_rebase(old,c,p,f)
     require(f.control.get('enabled') or p.role=='front_desk','Lab disabled')
     from cultivation import identity_gate
     identity_gate(old,c,p)
@@ -1360,6 +1472,8 @@ def apply(old,c,p,f):
     s['revision']+=1;s['last_writer']='gateway:'+p.worker;s['updated_at']=f.now
     receipt={'schema':'lab-command-receipt-v1','id':c['id'],'fingerprint':fp,'status':'accepted',
              'type':typ,'worker_id':p.worker,'revision':s['revision'],'recorded_at':f.now,'response':response}
+    if rebase is not None:
+        receipt['revision_rebase']=rebase
     m['receipts'][c['id']]=receipt
     context={'control':f.control,'intake':list(f.intake)}
     context_id=digest(context);m.setdefault('contexts',{})[context_id]=deepcopy(context)

@@ -419,6 +419,15 @@
       }
     },
     {
+      "id": "artifact:0415835a2b002ffaec8226dcd6693945be6ff641bf7b0e2a2824a16a813f7fcd",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "946e2f598296d2e20838b53b76ed6738aa5a690d",
+        "path": "lab/factory/work/CHEB26-B1/W1-CHEB26-B1-20261129-r753-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:087c0347c0bd0d604a66b66c223d7eb770cc727ad578e452303d8228339c30cb",
       "kind": "ArtifactRevision",
       "ref": {
@@ -3874,6 +3883,39 @@
       ]
     },
     {
+      "id": "claim:09e027d5e22494587e6c45fa95b32e2ad7668302d6c495b41b049f025a2bfed2",
+      "kind": "ClaimRevision",
+      "logical_id": "CHEB26-B1-directional-rounding",
+      "statement": "In pinned bound_of_checkIv, exact endpoint lcm inequalities and floor monotonicity bound \u03c8(x) directionally; conservative log2 and pi enclosures and two strict integer inequalities bound both signed errors by a rational lower envelope of the real target.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "domain": "pinned existing Lean source",
+        "target": "bound_of_checkIv",
+        "range": "a\u2264x<b+1"
+      },
+      "assumptions": [
+        "true checkIv with exact endpoint lcm",
+        "positive a from power guard",
+        "source Mathlib enclosures"
+      ],
+      "limitations": [
+        "No independent arithmetic recomputation",
+        "No new numerical optimization or derivation"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "557bd5b78df1c1a6e47c807679ef9c64794b31d5",
+          "path": "lab/factory/work/CHEB26-B1/W1-CHEB26-B1-20261129-r753-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7e52420814fc87b0f9c9d7060d5ddb6b828ca094",
+          "path": "lab/factory/work/CHEB26-B1/W1-CHEB26-B1-20261129-r753-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
       "id": "claim:0a41768eb735719ed063abe5076ee6faeda8079b27d0ce736359444a986716a0",
       "kind": "ClaimRevision",
       "logical_id": "DT26-T2:repair-cost:v1",
@@ -6951,6 +6993,37 @@
       ]
     },
     {
+      "id": "claim:a4515bc795b9e5a4fb65bd40f49efa75560e6d7ed73b1c92632b3e8c88eaab93",
+      "kind": "ClaimRevision",
+      "logical_id": "CHEB26-B1-assembly",
+      "statement": "The finite source theorem is unconditional on 73.2\u2264x\u226430000, using the internal half-open range starting at 73 and ending at 30001; Main splits at x\u226430000 and uses the distinct RH-conditional large-range theorem on x>30000. This proves the forward implication only under RH and is assembled with the separate converse.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "domain": "pinned existing Lean source",
+        "target": "schoenfeld_small and Main"
+      },
+      "assumptions": [
+        "source-reported walk_data equality",
+        "source large theorem conditional on RH"
+      ],
+      "limitations": [
+        "No independent Lean build",
+        "No unconditional global bound or RH"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "557bd5b78df1c1a6e47c807679ef9c64794b31d5",
+          "path": "lab/factory/work/CHEB26-B1/W1-CHEB26-B1-20261129-r753-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7e52420814fc87b0f9c9d7060d5ddb6b828ca094",
+          "path": "lab/factory/work/CHEB26-B1/W1-CHEB26-B1-20261129-r753-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
       "id": "claim:a5e350553cb2ea5642ed845a1791c8215c180e975c02c0c46339fc263e3653fc",
       "kind": "ClaimRevision",
       "logical_id": "RESIDUE26-A1-common-factor",
@@ -7531,6 +7604,38 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "126ec5a48a4e053af61b796c248619b0d898981e",
           "path": "lab/factory/work/RELAY26-A1/W3-RELAY26-A1-20261128T0443Z-v1/SOURCE-EVIDENCE.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:d18b6cdab544a4b6aad5baa6bfc726d4bd5a00cd14df4541c505e2547b05cc98",
+      "kind": "ClaimRevision",
+      "logical_id": "CHEB26-B1-walk-coverage",
+      "statement": "In pinned Small.bound_of_walk, a successful walk beginning at exact lcmUpto a supplies the strict inequality for every real a\u2264x<final via exact lcm accumulator rewrites, the split x<b+1 versus x\u2265b+1, and final equality ruling out an uncovered terminal interval.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "domain": "pinned existing Lean source",
+        "target": "Small.bound_of_walk"
+      },
+      "assumptions": [
+        "walk true",
+        "exact initial lcm",
+        "actual source helper contracts"
+      ],
+      "limitations": [
+        "No checker rerun, no general transport theorem",
+        "No claim arbitrary certificate data passes"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "557bd5b78df1c1a6e47c807679ef9c64794b31d5",
+          "path": "lab/factory/work/CHEB26-B1/W1-CHEB26-B1-20261129-r753-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7e52420814fc87b0f9c9d7060d5ddb6b828ca094",
+          "path": "lab/factory/work/CHEB26-B1/W1-CHEB26-B1-20261129-r753-v1/SOURCE-MANIFEST.json"
         }
       ]
     },
@@ -15950,6 +16055,11 @@
       "question_id": "rh26-analytic-observers"
     },
     {
+      "id": "question:rh26-chebyshev-finite-certificate-interface",
+      "kind": "Question",
+      "question_id": "rh26-chebyshev-finite-certificate-interface"
+    },
+    {
       "id": "question:rh26-chebyshev-weighted-zero-observer",
       "kind": "Question",
       "question_id": "rh26-chebyshev-weighted-zero-observer"
@@ -20856,6 +20966,30 @@
       "scope": "Retrieval vocabulary hierarchy"
     },
     {
+      "id": "assertion:2b7378b921d090b784a57452f74b3f9c1730e07a4e7402ab50708c9a2cf3f7d9",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:d18b6cdab544a4b6aad5baa6bfc726d4bd5a00cd14df4541c505e2547b05cc98"
+        ],
+        "artifact": [
+          "artifact:0415835a2b002ffaec8226dcd6693945be6ff641bf7b0e2a2824a16a813f7fcd"
+        ],
+        "question": [
+          "question:rh26-chebyshev-finite-certificate-interface"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "946e2f598296d2e20838b53b76ed6738aa5a690d",
+        "path": "lab/factory/work/CHEB26-B1/W1-CHEB26-B1-20261129-r753-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-29T10:16:19.402314Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:2c8573cb6d71a904f6da698935447f17906a904e2047adafdf3eaac882db1411",
       "predicate": "indexed_by",
       "roles": {
@@ -23357,6 +23491,30 @@
       ]
     },
     {
+      "id": "assertion:5b48d26d045d4201c4de9311fcc1b30aa61431727d3ee96311cf12a4b1a66965",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:a4515bc795b9e5a4fb65bd40f49efa75560e6d7ed73b1c92632b3e8c88eaab93"
+        ],
+        "artifact": [
+          "artifact:0415835a2b002ffaec8226dcd6693945be6ff641bf7b0e2a2824a16a813f7fcd"
+        ],
+        "question": [
+          "question:rh26-chebyshev-finite-certificate-interface"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "946e2f598296d2e20838b53b76ed6738aa5a690d",
+        "path": "lab/factory/work/CHEB26-B1/W1-CHEB26-B1-20261129-r753-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-29T10:16:19.402314Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:5c1868c000a46c734ca2f7af9b2ddeed8466aeca508578fb70617655741f19d8",
       "predicate": "reported_in",
       "roles": {
@@ -24127,6 +24285,30 @@
         ]
       },
       "scope": "Retrieval vocabulary hierarchy"
+    },
+    {
+      "id": "assertion:69f4c40d0152af6851b6c3612279fbec55be0380338d3021aa2c915b836f33d4",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:09e027d5e22494587e6c45fa95b32e2ad7668302d6c495b41b049f025a2bfed2"
+        ],
+        "artifact": [
+          "artifact:0415835a2b002ffaec8226dcd6693945be6ff641bf7b0e2a2824a16a813f7fcd"
+        ],
+        "question": [
+          "question:rh26-chebyshev-finite-certificate-interface"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "946e2f598296d2e20838b53b76ed6738aa5a690d",
+        "path": "lab/factory/work/CHEB26-B1/W1-CHEB26-B1-20261129-r753-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-29T10:16:19.402314Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:6a06f019da1fdd1180a0aa3fe99fea1db5d0af7bd092518208fcdd3bfa015482",
@@ -31605,5 +31787,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "27a3951cbb8f0096e7c5a03c59c2bc55cfd048e68bf69f00300d16a700ee7752",
-  "content_sha256": "13f0bd78086acdac1612c481d3b2825470e71c9498dabe07598c9847ba37380d"
+  "content_sha256": "6e5b353b43f0279f62bcbbb23f9b10043ce203b93df4ed309539bd9ab2828e06"
 }

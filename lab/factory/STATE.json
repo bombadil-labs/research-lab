@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 779,
-  "updated_at": "2026-11-29T13:19:52.225808Z",
+  "revision": 780,
+  "updated_at": "2026-11-29T13:23:34.326500Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Admissions: 0 ordinary, 1 maintenance, 0 visitors; 1 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
+  "summary": "Preparing one proposal slate for new research; authorized work, cultivation and independent visitors continue.",
   "active_assignment": null,
   "questions": [
     {
@@ -823,7 +823,7 @@
   },
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
-    "ordinary": 0,
+    "ordinary": 1,
     "maintenance": 1,
     "visitor": 0,
     "with_accepted_checkpoints": 0,
@@ -838,56 +838,22 @@
         "accepted_checkpoints": 0,
         "progress_status": "no-checkpoint-recorded",
         "runtime_status": "not-established-by-admission"
+      },
+      {
+        "task_id": "ideate:W2-ideate-post-asym26-r779-20261129-v1",
+        "worker_id": "W2",
+        "pool": "ordinary",
+        "kind": "ideate",
+        "admission_status": "held",
+        "accepted_checkpoints": 0,
+        "progress_status": "no-checkpoint-recorded",
+        "runtime_status": "not-established-by-admission"
       }
     ]
   },
   "proposal_gate": {
-    "status": "approved",
+    "status": "preparing_proposal",
     "scope": "new-research",
-    "proposal_commit": "49037f15ff80f9802447992217f53b359027bf77",
-    "proposed_ids": [
-      "ASYM26-A"
-    ],
-    "background_obligations": [
-      {
-        "kind": "review",
-        "question_id": "graph-validation",
-        "status": "ready",
-        "target_commit": "853e5a74c3437921cd0a067a0951206ac1f702c0",
-        "target_methods": [
-          {
-            "commit": "853e5a74c3437921cd0a067a0951206ac1f702c0",
-            "method_id": "fixed-lattice-prime-filtration",
-            "method_sha256": "5b3295bdbcfbadd20f6f29b6fcf39552edaa9cdb28bb78525c9b780afc2303d9",
-            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-1e6c9ea1-ac80-8333-9b42-dbf35d584152-retry2-r631/1e6c9ea1-ac80-8333-9b42-dbf35d584152/METHODS.json",
-            "repository": "bombadil-labs/ym-frontier-lab"
-          }
-        ],
-        "task_id": "method-review:c117f42bdfe39c779cbdfa49"
-      },
-      {
-        "kind": "maintenance",
-        "question_id": "graph-validation",
-        "status": "running",
-        "target_commit": null,
-        "target_methods": [
-          {
-            "commit": "0084d26d274c177dd0d341eb0b0414ba467adfc4",
-            "method_id": "representation-interface-gate",
-            "method_sha256": "375389aab85afadb3e3d3933d9134aca399ec1790184f22735f8889127eb20de",
-            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-5acad3b4-c910-8333-96b2-db0cbb226293/5acad3b4-c910-8333-96b2-db0cbb226293/METHODS.json",
-            "repository": "bombadil-labs/ym-frontier-lab"
-          },
-          {
-            "commit": "828a0de7f0178eb60750c2b66940fcc8aa57a60f",
-            "method_id": "weighted-cover-accounting",
-            "method_sha256": "ee65c4e4c6a767f382f8f4c2df09987164654681aa1fb39997e3013570311a26",
-            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-6519589e-6098-8333-950c-e4c82f8b8a95-r647/6519589e-6098-8333-950c-e4c82f8b8a95/METHODS.json",
-            "repository": "bombadil-labs/ym-frontier-lab"
-          }
-        ],
-        "task_id": "maint:CURATOR-open-7cf00f47-7508-832b-9a5a-0b38c7ee10b5-r762"
-      }
-    ]
+    "task_id": "ideate:W2-ideate-post-asym26-r779-20261129-v1"
   }
 }

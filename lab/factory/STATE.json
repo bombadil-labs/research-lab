@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 710,
-  "updated_at": "2026-11-29T03:31:26.964199Z",
+  "revision": 711,
+  "updated_at": "2026-11-29T03:34:59.886905Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Preparing one proposal slate for new research; authorized work, cultivation and independent visitors continue.",
+  "summary": "New research awaits explicit selection of proposal options: BRACKET26-A. Authorized work, cultivation and independent visitors continue; no new agenda is activated.",
   "active_assignment": null,
   "questions": [
     {
@@ -693,33 +693,43 @@
   "latest_synthesis_url": "https://github.com/bombadil-labs/research-lab/blob/df8e07884ffcee7cb0e0b29e493742e3f037cd2b/lab/factory/decisions/MELLIN26-A1-R-f6eceb5b-S/W1-MELLIN26-A1-synthesis-r701-20261129-v1/REPORT.md",
   "outbox_status_counts": {
     "not-required": 11,
-    "pending": 6,
+    "pending": 7,
     "superseded": 15,
     "verified": 82
   },
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
-    "ordinary": 1,
+    "ordinary": 0,
     "maintenance": 0,
     "visitor": 0,
     "with_accepted_checkpoints": 0,
     "ready_tasks": 1,
-    "admissions": [
-      {
-        "task_id": "ideate:W2-ideate-post-mellin-r709-20261129-v1",
-        "worker_id": "W2",
-        "pool": "ordinary",
-        "kind": "ideate",
-        "admission_status": "held",
-        "accepted_checkpoints": 0,
-        "progress_status": "no-checkpoint-recorded",
-        "runtime_status": "not-established-by-admission"
-      }
-    ]
+    "admissions": []
   },
   "proposal_gate": {
-    "status": "preparing_proposal",
+    "status": "awaiting_selection",
     "scope": "new-research",
-    "task_id": "ideate:W2-ideate-post-mellin-r709-20261129-v1"
+    "proposal_commit": "7eb2d6bc6d63727557d3db00b387923d40a6143f",
+    "proposed_ids": [
+      "BRACKET26-A"
+    ],
+    "background_obligations": [
+      {
+        "kind": "review",
+        "question_id": "graph-validation",
+        "status": "ready",
+        "target_commit": "853e5a74c3437921cd0a067a0951206ac1f702c0",
+        "target_methods": [
+          {
+            "commit": "853e5a74c3437921cd0a067a0951206ac1f702c0",
+            "method_id": "fixed-lattice-prime-filtration",
+            "method_sha256": "5b3295bdbcfbadd20f6f29b6fcf39552edaa9cdb28bb78525c9b780afc2303d9",
+            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-1e6c9ea1-ac80-8333-9b42-dbf35d584152-retry2-r631/1e6c9ea1-ac80-8333-9b42-dbf35d584152/METHODS.json",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ],
+        "task_id": "method-review:c117f42bdfe39c779cbdfa49"
+      }
+    ]
   }
 }

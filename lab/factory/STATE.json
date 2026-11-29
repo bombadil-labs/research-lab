@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 778,
-  "updated_at": "2026-11-29T13:12:04.839385Z",
+  "revision": 779,
+  "updated_at": "2026-11-29T13:19:52.225808Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Admissions: 1 ordinary, 1 maintenance, 0 visitors; 1 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
+  "summary": "Admissions: 0 ordinary, 1 maintenance, 0 visitors; 1 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
   "active_assignment": null,
   "questions": [
     {
@@ -750,6 +750,19 @@
     {
       "approved_option_id": "ASYM26-A",
       "consecutive_no_leverage": 0,
+      "decisions": [
+        {
+          "action": "stop",
+          "artifact": {
+            "branch": "research/project-coordination",
+            "commit": "cf8c8dd840c7ee77343931bfa5eff29809026834",
+            "methods_path": "lab/factory/decisions/ASYM26-A1-R-76898d1e-S/W1-ASYM26-synthesis-r777-20261129-v1/METHODS.json",
+            "report_path": "lab/factory/decisions/ASYM26-A1-R-76898d1e-S/W1-ASYM26-synthesis-r777-20261129-v1/REPORT.md",
+            "result_path": "lab/factory/decisions/ASYM26-A1-R-76898d1e-S/W1-ASYM26-synthesis-r777-20261129-v1/RESULT.json"
+          },
+          "at": "2026-11-29T13:19:52.225808Z"
+        }
+      ],
       "domain": "Proof comprehension / asymmetric representation contracts / analytic number theory",
       "id": "rh26-schoenfeld-asymmetric-contract-atlas",
       "origin": "delegated-proposal-selection",
@@ -763,7 +776,7 @@
         "path": "lab/factory/STANDING_QUESTIONS.json",
         "repository": "bombadil-labs/research-lab"
       },
-      "status": "review_pending"
+      "status": "stopped"
     }
   ],
   "dashboard_projects": [
@@ -801,7 +814,7 @@
   "notification_policy": "Meaningful reviewed progress/urgent blockers plus daily health digest; no idle filler",
   "scientific_status": "Source-aligned exact local swap obstruction, independently assistant-reviewed; no new source Lean, selected-law spatial rate or mass gap.",
   "last_daily_scan": "2026-11-24T04:42:02.026132Z",
-  "latest_synthesis_url": "https://github.com/bombadil-labs/research-lab/blob/e1ec3a73c4570f8c27725ffd452394b02a2cfc3b/lab/factory/decisions/CHEB26-B1-R-946e2f59-S/W1-CHEB26-B1-synthesis-r759-20261129-v1/REPORT.md",
+  "latest_synthesis_url": "https://github.com/bombadil-labs/research-lab/blob/cf8c8dd840c7ee77343931bfa5eff29809026834/lab/factory/decisions/ASYM26-A1-R-76898d1e-S/W1-ASYM26-synthesis-r777-20261129-v1/REPORT.md",
   "outbox_status_counts": {
     "not-required": 15,
     "pending": 10,
@@ -810,7 +823,7 @@
   },
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
-    "ordinary": 1,
+    "ordinary": 0,
     "maintenance": 1,
     "visitor": 0,
     "with_accepted_checkpoints": 0,
@@ -821,16 +834,6 @@
         "worker_id": "CURATOR",
         "pool": "maintenance",
         "kind": "maintenance",
-        "admission_status": "held",
-        "accepted_checkpoints": 0,
-        "progress_status": "no-checkpoint-recorded",
-        "runtime_status": "not-established-by-admission"
-      },
-      {
-        "task_id": "ASYM26-A1-R-76898d1e-S",
-        "worker_id": "W1",
-        "pool": "ordinary",
-        "kind": "synthesis",
         "admission_status": "held",
         "accepted_checkpoints": 0,
         "progress_status": "no-checkpoint-recorded",

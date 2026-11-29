@@ -241,7 +241,7 @@ additionally cross unrelated resident completion, planner enqueue/decision,
 parallel ideation, proposal and delegated selection, provided lab mode remains
 running. Current host facts are rebuilt before each apply, including the exact
 inventory/dependency view and immutable artifact checks. No-op completion,
-disable/rearm, recovery/fencing, authority/control operations, ordinary claim
+disable/rearm, general recovery/fencing, authority/control operations, ordinary claim
 and ordinary scientific completion retain strict revision equality.
 
 The expected revision must have a retained event, and every intervening event
@@ -254,3 +254,16 @@ This is not permission to override a manual pause or skip scheduler preflight,
 nor to infer quietness from old observations. Current operation-specific
 authorization, ownership, lease, capacity, source and artifact guards still
 apply in full. Only an accepted receipt grants execution or delivery authority.
+
+The separate `guarded-maintenance-fence-v1` rule permits only CURATOR's
+`cultivation_fence_empty` to cross the same bounded unrelated events. The
+command must name the exact `source_generation` and `source_run_id`; the task
+must still hold that original owner, be at least 180 minutes old, and have an
+expired lease. The host verifies the original artifact namespace is absent
+at the same immutable coordination commit used to read state. Publication
+also compares that exact branch head, so any new artifact or other commit
+forces a fresh state read and namespace check. Missing, partial or unreadable
+evidence blocks fencing. This narrow cancellation does not prove scheduler
+death, repeat the work, grant a replacement claim or enable other recovery
+operations to rebase. HEALTH recovery remains strict.
+

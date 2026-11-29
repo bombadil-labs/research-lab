@@ -19,7 +19,8 @@ INVENTORY_POLICY_VERSION = 2
 ALLOWED = {'inspect', 'cultivation_open', 'claim', 'heartbeat', 'complete', 'fail',
            'cultivation_schedule_prepare', 'cultivation_schedule_ack',
            'cultivation_schedule_ack_matching', 'cultivation_cancel_intent',
-           'cultivation_recover', 'cultivation_fence_empty'}
+           'cultivation_recover', 'cultivation_fence_empty',
+           'cultivation_arm_recovery', 'cultivation_recovery_backoff'}
 NON_NOOP = {'busy', 'gate-blocked', 'capacity-blocked', 'self-review-ineligible',
            'source-unavailable', 'rate-limited', 'interrupted', 'partial-scan',
            'budget-exhausted', 'pending-command', 'pending-review',
@@ -214,6 +215,11 @@ def open_pass(state, command, principal, facts):
             'Unfinished maintenance: inspect original artifacts before repeating')
     require(not c.get('pending_effect'), 'Reconcile the prior scheduler intent before a new pass')
     require(not c.get('recovery_blocker'), 'Repeated interrupted maintenance requires decomposition')
+    require(not any(t.get('recovery_wake', {}).get('phase') not in {None, 'restored'}
+                    for t in state['tasks'] if t.get('kind') == 'maintenance'),
+            'Reconcile the original recovery schedule before opening another pass')
+    require(not c.get('next_pass_not_before') or dt(facts.now) >= dt(c['next_pass_not_before']),
+            'Normal maintenance cadence is not due; this wake grants no new unit')
     if view['evidence_epoch'] != c.get('evidence_epoch'):
         c.update(evidence_epoch=view['evidence_epoch'], epoch_units=0, epoch_candidates=0, low_yield_expansions=0)
     require(c['epoch_units'] < c['config']['max_units_per_evidence_epoch'], 'Maintenance effort exhausted; report blocker')
@@ -236,7 +242,122 @@ def open_pass(state, command, principal, facts):
         success='Immutable REPORT, RESULT, METHODS and CULTIVATION dispositions; all uncertainty and contrary evidence retained.',
         stop='Missing evidence, new experiment, incomplete scan or permission issue is not a no-op.'))
     c['inventory'] = deepcopy(view)
+    if recovery_policy(state, facts):
+        _arm_recovery(state, task(state, tid), facts)
     return {'task_id': tid, 'mode': mode, 'items': batch, 'epoch': view['epoch']}
+
+
+def recovery_policy(state, facts):
+    policy = facts.control.get('cultivation_recovery_wakes', {})
+    if policy.get('enabled') is not True:
+        return False
+    c = state['_engine']['cultivation']
+    require(policy.get('policy') == 'bounded-hourly-v1' and policy.get('worker_id') == WORKER
+            and policy.get('automation_id') == c['config']['automation_id']
+            and policy.get('hours') == 1 and policy.get('max_window_hours') == 3,
+            'Exact bounded maintenance recovery policy required')
+    require(facts.control['budgets']['lease_minutes'] > 60,
+            'Hourly recovery requires a lease longer than one hour')
+    return True
+
+
+def _arm_recovery(state, current, facts):
+    c = state['_engine']['cultivation']; prior = current.get('recovery_wake') or {}
+    observed = c['scheduler'].get('last_observation') or {}
+    require(current['kind'] == 'maintenance' and current['status'] == 'ready' and not current.get('owner'),
+            'Recovery scheduling arms only an unclaimed ready maintenance task')
+    require(not c.get('pending_effect') and not c['scheduler'].get('reconciliation_required')
+            and c['scheduler'].get('state') in {'registered', 'enabled'}
+            and observed.get('enabled') is True and observed.get('hours') in {1, 3, 6, 12},
+            'Reconcile the enabled scheduler before recovery arming')
+    require(prior.get('phase') not in {'arming', 'armed', 'restoring'},
+            'Reconcile the existing recovery handshake instead of replacing it')
+    return_hours = prior.get('return_hours', observed['hours'])
+    schedule_intent(state, 1, 'unfinished-pass-recovery', c['semantic_epoch'], facts.now)
+    effect = c['pending_effect']
+    effect.update(recovery_action='arm', recovery_task_id=current['id'])
+    current['recovery_wake'] = {'policy': 'bounded-hourly-v1', 'phase': 'arming',
+        'return_hours': return_hours, 'started_at': facts.now,
+        'deadline_at': iso(dt(facts.now) + timedelta(hours=3)),
+        'task_generation': current['generation'], 'arm_generation': effect['generation']}
+
+
+def arm_recovery(state, command, principal, facts):
+    require(principal.role == 'maintenance' and state['_engine']['mode'] == 'running',
+            'Only the registered maintenance owner may arm recovery wakes')
+    require(recovery_policy(state, facts), 'Recovery wake policy is not enabled')
+    current = task(state, command.get('task_id'))
+    require(command['data'].get('source_generation') == current['generation'],
+            'Exact ready-task generation required')
+    _arm_recovery(state, current, facts)
+    return deepcopy(state['_engine']['cultivation']['pending_effect'])
+
+
+def claim_ready(state, current, facts):
+    marker = current.get('recovery_wake')
+    if marker is None: return  # Preserve historical admissions and replay.
+    c = state['_engine']['cultivation']; scheduler = c['scheduler']
+    observed = scheduler.get('last_observation') or {}
+    require(marker['phase'] == 'armed' and marker['task_generation'] == current['generation']
+            and scheduler.get('generation') == marker['arm_generation']
+            and not c.get('pending_effect') and not scheduler.get('reconciliation_required')
+            and scheduler.get('state') == 'enabled' and observed.get('enabled') is True
+            and observed.get('hours') == 1 and dt(facts.now) < dt(marker['deadline_at'])
+            and facts.control['budgets']['lease_minutes'] > 60,
+            'Acknowledge this exact task recovery wake before starting its lease')
+
+
+def recovery_effect(state, effect):
+    if not effect.get('recovery_action'): return None
+    current = task(state, effect.get('recovery_task_id'))
+    marker = current.get('recovery_wake') or {}
+    arming = effect['recovery_action'] == 'arm'
+    require(marker.get('phase') == ('arming' if arming else 'restoring')
+            and marker.get('arm_generation' if arming else 'restore_generation') == effect['generation'],
+            'Recovery schedule no longer matches its exact task')
+    if arming:
+        require(current['status'] == 'ready' and not current.get('owner')
+                and marker['task_generation'] == current['generation'] and effect['hours'] == 1,
+                'Recovery arming target changed')
+    return marker
+
+
+def acknowledge_recovery(state, effect, now):
+    marker = recovery_effect(state, effect)
+    if marker is not None:
+        marker['phase'] = 'armed' if effect['recovery_action'] == 'arm' else 'restored'
+        if effect['recovery_action'] == 'arm':
+            marker.update(armed_at=now, deadline_at=iso(dt(now) + timedelta(hours=3)))
+
+
+def finish_interrupted_schedule(state, current, facts):
+    marker = current.get('recovery_wake')
+    if not marker or marker.get('phase') in {'restored', 'restoring'}: return
+    c = state['_engine']['cultivation']
+    require(not c.get('pending_effect'), 'Reconcile the pending recovery effect before restoring cadence')
+    hours = marker['return_hours']
+    schedule_intent(state, hours, 'interrupted-pass-recovery-backoff', c['semantic_epoch'], facts.now)
+    effect = c['pending_effect']
+    effect.update(recovery_action='restore', recovery_task_id=current['id'])
+    marker.update(phase='restoring', restore_generation=effect['generation'])
+    c['next_pass_not_before'] = iso(dt(facts.now) + timedelta(hours=hours))
+
+
+def recovery_backoff(state, command, principal, facts):
+    require(principal.role == 'maintenance' and state['_engine']['mode'] == 'running',
+            'Only maintenance may back off its recovery schedule')
+    current = task(state, command.get('task_id')); marker = current.get('recovery_wake')
+    require(current.get('kind') == 'maintenance' and marker
+            and command['data'].get('source_generation') == current['generation'],
+            'Exact protected maintenance task required')
+    terminal = current['status'] in {'completed', 'cancelled', 'blocked'}
+    expired = current['status'] == 'ready' or (current.get('owner')
+              and dt(current['owner']['lease_expires_at']) <= dt(facts.now))
+    require(terminal or (expired and dt(facts.now) >= dt(marker['deadline_at'])),
+            'Recovery opportunity remains active; do not back off a live admission')
+    finish_interrupted_schedule(state, current, facts)
+    return {'task_id': current['id'], 'ownership_unchanged': True,
+            'pending_effect': deepcopy(state['_engine']['cultivation'].get('pending_effect'))}
 
 
 def validate_request(request):
@@ -390,6 +511,11 @@ def complete_pass(state, command, principal, facts, current):
                        'experiment_tasks': experiment_tasks, 'review_tasks': review_tasks})
     # Effect is delivered separately, with fresh preflight and exact external acknowledgement.
     schedule_intent(state, hours, 'idle-exhausted' if hours is None else outcome, view['epoch'], facts.now)
+    if current.get('recovery_wake'):
+        effect = c['pending_effect']
+        effect.update(recovery_action='restore', recovery_task_id=current['id'])
+        current['recovery_wake'].update(phase='restoring', restore_generation=effect['generation'])
+        c['next_pass_not_before'] = None if hours is None else iso(dt(facts.now) + timedelta(hours=hours))
     return c['passes'][-1]
 
 
@@ -410,6 +536,8 @@ def cancel_intent(state, command, principal, facts):
     view = (facts.cultivation or {}).get('snapshot')
     require(effect and effect['status'] == 'intent' and effect['generation'] == command['data'].get('generation'),
             'Only an unprepared intent can be cancelled without external reconciliation')
+    require(not effect.get('recovery_action'),
+            'Recovery scheduling requires exact reconciliation; unrelated work cannot cancel it')
     require(view and (view['epoch'] != effect['epoch'] or state['_engine']['mode'] != 'running'
                      or not quiet(state,(facts.cultivation or {}).get('scheduler'),facts.control)), 'Intent is not stale')
     c.setdefault('schedule_history', []).append({**effect,'status':'superseded-before-delivery','at':facts.now})
@@ -423,6 +551,7 @@ def schedule_prepare(state, command, principal, facts):
     c = state['_engine']['cultivation']; v = facts.cultivation or {}; observed = v.get('scheduler')
     effect = c.get('pending_effect'); view = v.get('snapshot')
     require(effect and observed and view, 'Scheduler effect and fresh readback required')
+    recovery_effect(state, effect)
     require(effect['generation'] == command['data'].get('generation'), 'Stale scheduler generation')
     require(observed['automation_id'] == c['config']['automation_id'], 'Wrong automation')
     prior = c['scheduler'].get('last_observation')
@@ -441,6 +570,7 @@ def schedule_ack(state, command, principal, facts):
     c = state['_engine']['cultivation']; v = facts.cultivation or {}; observed = v.get('scheduler')
     effect = c.get('pending_effect'); view = v.get('snapshot')
     require(effect and effect['status'] == 'prepared' and effect['generation'] == command['data'].get('generation'), 'Wrong or unprepared schedule effect')
+    recovery_effect(state, effect)
     require(observed and observed.get('receipt_ref') and observed['automation_id'] == effect['automation_id'], 'Exact scheduler acknowledgement required')
     require(observed['enabled'] == effect['enabled'] and observed.get('hours') == effect['hours'], 'Scheduler result differs from intent')
     require(observed['prompt_sha256'] == effect['before']['prompt_sha256']
@@ -452,6 +582,7 @@ def schedule_ack(state, command, principal, facts):
            'acknowledged_at': facts.now, 'stale': stale,
            'trust': 'immutable cooperative adapter receipt; GitHub does not authenticate the scheduler'}
     c.setdefault('schedule_history', []).append(ack)
+    acknowledge_recovery(state, effect, facts.now)
     c['scheduler'] = {'state': 'idle-exhausted' if effect['hours'] is None else 'enabled',
                       'last_observation': observed, 'generation': effect['generation'],
                       'dormant_epoch': effect['epoch'] if effect['hours'] is None else None,
@@ -476,6 +607,7 @@ def schedule_ack_matching(state, command, principal, facts):
             and type(command['data'].get('generation')) is int
             and effect['generation'] == command['data']['generation'] == c['effect_generation'],
             'Wrong or stale schedule effect')
+    recovery_effect(state, effect)
     require(observed and view and observed.get('receipt_ref'), 'Fresh exact scheduler observation required')
     source = command['data'].get('scheduler_ref')
     methods.validate_ref(source)
@@ -513,6 +645,7 @@ def schedule_ack_matching(state, command, principal, facts):
            'external_mutation': False,
            'trust': 'immutable cooperative adapter observation; no scheduler mutation; GitHub does not authenticate the scheduler'}
     c.setdefault('schedule_history', []).append(ack)
+    acknowledge_recovery(state, effect, facts.now)
     c['scheduler'] = {'state': 'enabled', 'last_observation': observed,
                       'generation': effect['generation'], 'dormant_epoch': None,
                       'reconciliation_required': False}
@@ -559,6 +692,7 @@ def fence_empty(state, command, principal, facts):
     state['_engine']['cultivation']['epoch_units']+=1
     c=state['_engine']['cultivation'];c['empty_failures']=c.get('empty_failures',0)+1
     if c['empty_failures']>=2:c['recovery_blocker']='Two empty interrupted admissions; bounded operational decomposition required.'
+    finish_interrupted_schedule(state, t, facts)
     return {'task_id':t['id'],'status':'cancelled','scheduler_liveness':'not asserted'}
 
 
@@ -568,6 +702,7 @@ def register_scheduler(state, command, principal, facts):
     c=state['_engine'].get('cultivation');observed=(facts.cultivation or {}).get('scheduler')
     require(c and observed and observed['automation_id']==c['config']['automation_id']
             and facts.user_decision.get('automation_id')==observed['automation_id'], 'Exact installed scheduler identity')
+    prior_observation = c['scheduler'].get('last_observation') or {}
     if c.get('pending_effect'):
         c.setdefault('schedule_history',[]).append({**c['pending_effect'], 'status':'superseded-by-user-reconciliation',
                                                   'decision_ref':facts.user_decision['decision_ref']})
@@ -575,4 +710,13 @@ def register_scheduler(state, command, principal, facts):
     c['scheduler']={'state':'enabled' if observed['enabled'] else 'manual-user-pause',
                     'last_observation':observed,'generation':c['effect_generation'],
                     'decision_ref':facts.user_decision['decision_ref'],'reconciliation_required':False}
+    # A user configuration reconciliation is not the task's recovery acknowledgement.
+    # Ready tasks explicitly re-arm; terminal/expired tasks explicitly restore.
+    for current in state['tasks']:
+        marker = current.get('recovery_wake')
+        if marker and marker.get('phase') != 'restored':
+            marker['phase'] = 'reconciliation-required'
+            if observed['enabled'] and observed['schedule'] != prior_observation.get('schedule'):
+                marker['return_hours'] = observed['hours']
     return {'registered':True,'automation_id':observed['automation_id'],'mode_unchanged':state['_engine']['mode']}
+

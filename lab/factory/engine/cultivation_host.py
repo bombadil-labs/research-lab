@@ -11,6 +11,27 @@ import method_host
 COORD = 'research/project-coordination'
 
 
+def verify_empty_namespace(api, state, command, pinned):
+    """Bind an empty original namespace to the exact state/CAS branch head.
+
+    This is an operational proof of absence at one immutable commit. It is
+    never a scheduler-liveness assertion. The caller must use the same pinned
+    commit for the POOL read and expected-head CAS on publication.
+    """
+    require(isinstance(pinned, str) and SHA.fullmatch(pinned),
+            'Exact coordination snapshot required for maintenance fencing')
+    current = next((t for t in state['tasks'] if t['id'] == command.get('task_id')), None)
+    require(current and current.get('kind') == 'maintenance' and current.get('owner'),
+            'Maintenance owner missing')
+    owner = current['owner']
+    namespace = 'lab/factory/cultivation/runs/' + current['id'] + '/' + owner['run_id']
+    observed = api.request('GET', 'contents/' + quote(namespace, safe='/') + '?ref=' + pinned)
+    require(observed is None, 'Original maintenance artifacts exist; inspect for recovery')
+    return {'state_snapshot_commit': pinned,
+            'empty_namespace': {'commit': pinned, 'path': namespace,
+                                'run_id': owner['run_id'], 'generation': owner['generation']}}
+
+
 def current_snapshot(api, state):
     config = state['_engine']['cultivation']['config']
     catalog = method_host.project(api, state, write=False)
@@ -183,3 +204,4 @@ def verify_pass(api, artifact, task, result, state, now, *, recovery=False):
             'assessments': assessments, 'review_requests': reviews, 'amendments': amendments,
             'new_methods': [{'repository': methods.REPO, 'commit': artifact['commit'], 'path': artifact['methods_path'],
                              'method_id': m['id'], 'method_sha256': digest(m)} for m in new_methods]}
+

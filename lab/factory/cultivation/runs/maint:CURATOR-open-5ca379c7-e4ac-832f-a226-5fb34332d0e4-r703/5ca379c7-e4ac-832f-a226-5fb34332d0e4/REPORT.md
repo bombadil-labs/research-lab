@@ -1,0 +1,24 @@
+# CURATOR prospect pass — existing evidence only
+
+Task maint:CURATOR-open-5ca379c7-e4ac-832f-a226-5fb34332d0e4-r703; original scheduler/run 5ca379c7-e4ac-832f-a226-5fb34332d0e4; admitted epoch 935828554ee601232b78dd2d335eec45b83d9374c63910a98ab04f71c7dd4849. Opening and claim accepted at revisions 704 and 705; each fingerprint and command hash matched. First absent checks at 46.156s (341810ac) and 39.719s (796785d), respectively; accepted standalone checks at 131.465s (796785d) and 127.746s (36f5353). Prior generation-47 scheduler acknowledgement confirmed at revision 698, scheduler still enabled at three hours. No experiments, new derivations, assessments, or measured costs.
+
+## 1. Projected leave-one-output-link posterior
+
+Exact definition observable-law-quotient at b04afde9533d4bc5dc1f3f04f0927bc493f4b2de, method digest b931723ebb1b02700f91b92991c3538d23bf55a2bee2078fb4d7effd83ff5db4. Evidence: 34173bf9150df0d975347dd7edc88fd14760fa1b, runs/ym_phase3_response_equivalence_2026-11-14/RESEARCH_CHECKPOINT.md, sections 2–9. The historical repository name resolves to the same stable repository ID 1457475334; exact commits and paths were retained, and reads through the canonical name succeeded.
+
+The bare endpoint example has all six marginal laws and repair statistic equal but conditional covariance differs (stored values +0.028856 and -0.009318 at beta=2). The improper reflection control preserves the Gram data and incident joint law but not a distinct exterior word. These are local shared-link conditional examples, not remote clustering failures. The generated step requires the full normalized shared-tag latent law and the leave-e-out posterior, with the e noise factor omitted. The source RG-MG uses C and the projected distribution of D; RG-COV uses C, m, M. The DEFECT bound needs the actual exterior marginal and a summary retaining C; neither the conditional first moments nor the local predictor footprint bounds the omitted moments. No minimality of the full generated representation, no selected-history construction, no physical decay, formal verification or novelty follows.
+
+The existing version already distinguishes these facts and expressly excludes the forbidden transfers. It is supported within scope in the admitted inventory; this prospect pass does not independently assess it or enlarge its scope. A connection to arbitrary multisource transport would require evidence about that particular response algebra, not just a shared concept tag. No candidate edge, amendment or experiment is warranted from this inspection.
+
+## 2. Falsifier ladder
+
+Exact seed falsifier-ladder at c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1, method digest db950d4ef227bc885de248bd27f83ac27f47538feebc9b6999e7eba24d3181d1. Source reports:
+- 3a942246b27df51fb1176826f80587b974e9324a, lab/iterations/2026-11-14T1514Z-D/REVIEW.md: exact finite Q8 noncommuting branch controls; active nonunique minimizer deliberately violates Branches.predictor_unique and cannot refute the qualified fixed-label lemma. Equality cutoff goes to fallback. No selected-history simulation or physical mixing.
+- 573405d7336868cc4b7e536aaf5f00b894e6f0e1, lab/projects/selected-response/runs/2026-11-14T2016Z/CHECKPOINT.md: Q8 surrogate, exact rational 4D geometry controls, separate continuous Haar written limit and approximate quadrature. Only naive worst-case beta-uniform terminal one-edge TV contraction is excluded; annealed or block routes remain possible. Checkpoint explicitly unreviewed.
+- 6dc8f358a967c38c72f9152e07b3a0ae94a35d09, lab/factory/work/F001-U1/1b35d27a-9e04-4ae1-b13c-11d8c1127e8b/REPORT.md; 59053b4f032b416dc1fd5808f0962ea77d126c8b, lab/factory/reviews/F001-U1/2026-11-15T0130Z/REVIEW.md: exact center-valued partial swap has pair-energy defect +4; independent pure-gauge representatives give 0 to 40. Independent review supplies the continuity/positive-Haar-neighborhood qualification for nonzero beta, and notes gauge covariance is not required for the weighted integral identity. Retire free weight-preserving/intrinsically gauge-quotient-compatible raw swap, not all auxiliary weighted or averaged couplings.
+
+The existing definition already requires a predeclared falsifier, admissibility, fixed domain, retaining rejected controls and stopping when the scoped question is decided. Its negative-memory boundary is adequate: a stronger conclusion requires a stronger source argument, not repeated surrogate tests. No new transport or method revision, no new evaluation of these reviewed claims. Do not treat the quoted archived computational results as newly executed here.
+
+## Disposition
+
+Both prospect items inspected and disposed under their exact admitted dependency fingerprints. No scientific assessment, new method, experiment request, or graph promotion. No additional paid or experimental work. Alias read failures resolved by exact stable repository identity, not by changing pins. No quiescence claim.

@@ -1355,6 +1355,15 @@
       }
     },
     {
+      "id": "artifact:e9de507db9407c7d9b763ed776435da8108a05e85452748d9162428864d53b92",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "9f36533d35155522c722a943bd2106813514800e",
+        "path": "lab/factory/work/BRACKET26-A1/W1-BRACKET26-A1-20261129-r715-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:ea2a72e0d571953c077b3cc2e41793eb481947048ae2a63fcea0e634e92a3671",
       "kind": "ArtifactRevision",
       "ref": {
@@ -5840,6 +5849,42 @@
       ]
     },
     {
+      "id": "claim:6b7e0011816569c2cad223cae3d058b4cb4ca2a454d0408d7e8929c8be3371a5",
+      "kind": "ClaimRevision",
+      "logical_id": "BRACKET26-A1-negative-smoothing",
+      "statement": "Negative smoothing uses an exact inclusive partial-series correction to restore psi, followed by domination by the nonnegative summable full Dirichlet series. The negative log derivative expansion cancels the x^lambda terms in the spectral formula, leaving the RH-dependent W(lambda-1/2) norm bound with numerator sqrt(x).",
+      "scope": {
+        "domain": "pinned existing Lean source",
+        "target": "psi_sub_le_of_RH",
+        "x": "natural x>=2",
+        "lambda": "real lambda>2"
+      },
+      "assumptions": [
+        "RH for zero-norm comparison",
+        "positive scaling factor x^lambda",
+        "summability and nonnegative Dirichlet terms",
+        "source cancellation and endpoint identity"
+      ],
+      "limitations": [
+        "Full-series correction is a one-sided comparison, not exact recovery",
+        "No estimate of omitted arithmetic tail alone",
+        "No new theorem or unconditional bound"
+      ],
+      "evidence_level": "literature-synthesis",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "4885089b87a4c266ae927b686275f67d2e3ea460",
+          "path": "lab/factory/work/BRACKET26-A1/W1-BRACKET26-A1-20261129-r715-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "b79ffaf95c27107fb7553736dfc74bdd2161b122",
+          "path": "lab/factory/work/BRACKET26-A1/W1-BRACKET26-A1-20261129-r715-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
       "id": "claim:6dcd09a2d9f99b61fb01b92ba68ac2afc461a78e99f5c7582d06fca2d2f1a800",
       "kind": "ClaimRevision",
       "logical_id": "DT26-T1-safe-domain",
@@ -7453,6 +7498,42 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
           "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/EXECUTION.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:d3683b9296683fab16dc62c033eada1a12d3355ad8e5678d960151c162506bf7",
+      "kind": "ClaimRevision",
+      "logical_id": "BRACKET26-A1-positive-smoothing",
+      "statement": "The pinned source uses positive smoothing and termwise nonnegativity to obtain a lower bound on psi. The strict smoothed sum may include n=x without changing its value; the noncollision guard excludes positive even lambda, and RH licenses the critical-line norm comparison with W(lambda+1/2).",
+      "scope": {
+        "domain": "pinned existing Lean source",
+        "target": "sub_psi_le_of_RH",
+        "x": "natural x>=2",
+        "lambda": "real lambda>2, lambda not even"
+      },
+      "assumptions": [
+        "RH for zero-norm comparison",
+        "positive smoothing exponent",
+        "nonnegative von Mangoldt weights",
+        "trivial-zero noncollision"
+      ],
+      "limitations": [
+        "No reconstruction",
+        "No unconditional RH or numerical bound",
+        "No independent Lean compilation"
+      ],
+      "evidence_level": "literature-synthesis",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "4885089b87a4c266ae927b686275f67d2e3ea460",
+          "path": "lab/factory/work/BRACKET26-A1/W1-BRACKET26-A1-20261129-r715-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "b79ffaf95c27107fb7553736dfc74bdd2161b122",
+          "path": "lab/factory/work/BRACKET26-A1/W1-BRACKET26-A1-20261129-r715-v1/SOURCE-MANIFEST.json"
         }
       ]
     },
@@ -15790,6 +15871,11 @@
       "question_id": "rh26-prime-error-converse-contract"
     },
     {
+      "id": "question:rh26-smoothed-prime-error-bracket",
+      "kind": "Question",
+      "question_id": "rh26-smoothed-prime-error-bracket"
+    },
+    {
       "id": "question:rh26-source-pole-localization",
       "kind": "Question",
       "question_id": "rh26-source-pole-localization"
@@ -20272,6 +20358,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:2581b3529b6d77cdf85a2ef4e06485bc6bd8cab5c6cea0c21070eaa552abf653",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:d3683b9296683fab16dc62c033eada1a12d3355ad8e5678d960151c162506bf7"
+        ],
+        "artifact": [
+          "artifact:e9de507db9407c7d9b763ed776435da8108a05e85452748d9162428864d53b92"
+        ],
+        "question": [
+          "question:rh26-smoothed-prime-error-bracket"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "9f36533d35155522c722a943bd2106813514800e",
+        "path": "lab/factory/work/BRACKET26-A1/W1-BRACKET26-A1-20261129-r715-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-29T04:08:19.895623Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:26bc68fc7c768452b77804fc0b2177e76e8877baabd2260df3b0c1033e213385",
       "predicate": "indexed_by",
       "roles": {
@@ -23458,6 +23568,30 @@
           "method_sha256": "c6a2948c7898dd2ddbc5c2ebf7d4719cbf54ab5f1592308ecf0b568855e74ffb"
         }
       ]
+    },
+    {
+      "id": "assertion:642a0791bb96979d362eaefee573943587e605ea6f137aa66b1516f4aafc2056",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:6b7e0011816569c2cad223cae3d058b4cb4ca2a454d0408d7e8929c8be3371a5"
+        ],
+        "artifact": [
+          "artifact:e9de507db9407c7d9b763ed776435da8108a05e85452748d9162428864d53b92"
+        ],
+        "question": [
+          "question:rh26-smoothed-prime-error-bracket"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "9f36533d35155522c722a943bd2106813514800e",
+        "path": "lab/factory/work/BRACKET26-A1/W1-BRACKET26-A1-20261129-r715-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-29T04:08:19.895623Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:64d0acbe293fcd596b60dda1d8d3c4cc8a2087098123abbb7cba0e7e8de8f789",
@@ -31264,5 +31398,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "27a3951cbb8f0096e7c5a03c59c2bc55cfd048e68bf69f00300d16a700ee7752",
-  "content_sha256": "522ab48fe945d1d5e40b51cb2b813342a52a78027be2d327f019c0f25c45cbad"
+  "content_sha256": "1c55da3d4791d1d34289c65eb7469a6653b1ed88f72acf02400a9adc38b3f6a7"
 }

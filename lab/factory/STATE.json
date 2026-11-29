@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 748,
-  "updated_at": "2026-11-29T08:45:10.533759Z",
+  "revision": 749,
+  "updated_at": "2026-11-29T09:52:04.069898Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Preparing one proposal slate for new research; authorized work, cultivation and independent visitors continue.",
+  "summary": "New research awaits explicit selection of proposal options: CHEB26-B. Authorized work, cultivation and independent visitors continue; no new agenda is activated.",
   "active_assignment": null,
   "questions": [
     {
@@ -755,33 +755,43 @@
   "latest_synthesis_url": "https://github.com/bombadil-labs/research-lab/blob/9acde23351577402f66c420694f45fc39e827db8/lab/factory/decisions/SLACK26-A1-R-7daa6b84-S/W1-SLACK26-synthesis-r741-20261129-v1/REPORT.md",
   "outbox_status_counts": {
     "not-required": 13,
-    "pending": 8,
+    "pending": 9,
     "superseded": 17,
     "verified": 88
   },
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
-    "ordinary": 1,
+    "ordinary": 0,
     "maintenance": 0,
     "visitor": 0,
     "with_accepted_checkpoints": 0,
     "ready_tasks": 1,
-    "admissions": [
-      {
-        "task_id": "ideate:W3-ideate-post-slack-r747-20261129-v1",
-        "worker_id": "W3",
-        "pool": "ordinary",
-        "kind": "ideate",
-        "admission_status": "held",
-        "accepted_checkpoints": 0,
-        "progress_status": "no-checkpoint-recorded",
-        "runtime_status": "not-established-by-admission"
-      }
-    ]
+    "admissions": []
   },
   "proposal_gate": {
-    "status": "preparing_proposal",
+    "status": "awaiting_selection",
     "scope": "new-research",
-    "task_id": "ideate:W3-ideate-post-slack-r747-20261129-v1"
+    "proposal_commit": "af30e247800527c10f0db313f530d0140d4ffdd6",
+    "proposed_ids": [
+      "CHEB26-B"
+    ],
+    "background_obligations": [
+      {
+        "kind": "review",
+        "question_id": "graph-validation",
+        "status": "ready",
+        "target_commit": "853e5a74c3437921cd0a067a0951206ac1f702c0",
+        "target_methods": [
+          {
+            "commit": "853e5a74c3437921cd0a067a0951206ac1f702c0",
+            "method_id": "fixed-lattice-prime-filtration",
+            "method_sha256": "5b3295bdbcfbadd20f6f29b6fcf39552edaa9cdb28bb78525c9b780afc2303d9",
+            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-1e6c9ea1-ac80-8333-9b42-dbf35d584152-retry2-r631/1e6c9ea1-ac80-8333-9b42-dbf35d584152/METHODS.json",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ],
+        "task_id": "method-review:c117f42bdfe39c779cbdfa49"
+      }
+    ]
   }
 }

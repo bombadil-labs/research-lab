@@ -169,3 +169,14 @@ historical shared/ordinary accounting remains, including in journal replay.
 Display summaries report visitor admissions separately using the same gate
 classification. They do not assert execution liveness. See VISITORS.md for
 actual fresh-context provisioning and immutable one-review grants.
+
+
+## Earlier continuation for protected maintenance
+
+The November 29 [bounded recovery-wake policy](RECOVERY_WAKES.md) arranges an
+acknowledged temporary hourly CURATOR schedule before starting a new protected
+lease, then restores normal cadence. Resume the original task only under the
+same checks above. This is an earlier opportunity, not guaranteed scheduling
+or permission to revive expired rights. Preserve partial evidence at phase
+boundaries. See [gateway diagnostics](GATEWAY_RELIABILITY.md) for durable inbox
+reconciliation when a command has no receipt.

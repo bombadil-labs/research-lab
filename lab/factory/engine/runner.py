@@ -14,7 +14,7 @@ import secrets
 import sys
 import time
 from urllib.request import Request,urlopen
-from urllib.error import HTTPError
+from urllib.error import HTTPError,URLError
 from urllib.parse import quote
 from datetime import datetime,timezone
 from machine import Principal,Facts,Rejected,bootstrap,apply,require,digest,canonical,SHA,ID
@@ -36,16 +36,31 @@ class API:
         self.token=token
         self.repository=repository
         self._archive_cache={}
+        self.archive_cache_dir=os.environ.get('LAB_ARCHIVE_CACHE_DIR')
+        self.archive_cache_hits=0
+        self.request_count=0
+        self.read_retries=0
+        self.invocation_authorized=False
     def request(self,method,path,body=None):
         req=Request('https://api.github.com/repos/'+self.repository+'/'+path,
                     data=None if body is None else json.dumps(body).encode(),method=method,
                     headers={'Authorization':'Bearer '+self.token,'Accept':'application/vnd.github+json',
                              'X-GitHub-Api-Version':'2022-11-28','User-Agent':'research-lab-admission-v3'})
-        try:
-            with urlopen(req,timeout=30) as r:return json.load(r)
-        except HTTPError as e:
-            if e.code==404:return None
-            raise
+        # Reads can be retried safely. A write can have committed before a
+        # transport failure: never retry one blindly or fabricate rejection.
+        for attempt in range(3):
+            self.request_count=getattr(self,'request_count',0)+1
+            try:
+                with urlopen(req,timeout=30) as r:return json.load(r)
+            except HTTPError as e:
+                if e.code==404:return None
+                delay=read_retry_delay(e,attempt)
+                if method!='GET' or delay is None or attempt==2:raise
+            except (URLError,TimeoutError):
+                if method!='GET' or attempt==2:raise
+                delay=2**attempt
+            self.read_retries=getattr(self,'read_retries',0)+1
+            time.sleep(delay)
     def read(self,ref,path):
         immutable=isinstance(ref,str) and SHA.fullmatch(ref) is not None
         cache=getattr(self,'_immutable_reads',None)
@@ -97,9 +112,30 @@ class API:
             cache=self._archive_cache={}
         def read_archive(path):
             if path not in cache:
-                text,_=self.read(pinned,path)
-                require(text is not None,'Referenced archive is missing')
-                cache[path]=json.loads(text)
+                cached=None
+                directory=getattr(self,'archive_cache_dir',None)
+                if directory and path.startswith(STORAGE_PREFIX):
+                    # Only validated content-addressed objects may bypass a
+                    # network read. Corrupt/missing cache falls back to GitHub;
+                    # unpack still checks all descriptors and logical hashes.
+                    try:
+                        relative=Path(path.removeprefix(STORAGE_PREFIX))
+                        root=Path(directory).resolve()
+                        candidate=(root/relative).resolve()
+                        if (not relative.is_absolute() and '..' not in relative.parts
+                                and candidate.is_relative_to(root) and candidate.is_file()
+                                and not (root/relative).is_symlink()
+                                and candidate.stat().st_size<MAX_OBJECT_BYTES):
+                            value=json.loads(candidate.read_text(encoding='utf-8'))
+                            if digest(value)==relative.stem:cached=value
+                    except (OSError,UnicodeError,ValueError,RuntimeError):pass
+                if cached is not None:
+                    cache[path]=cached
+                    self.archive_cache_hits=getattr(self,'archive_cache_hits',0)+1
+                else:
+                    text,_=self.read(pinned,path)
+                    require(text is not None,'Referenced archive is missing')
+                    cache[path]=json.loads(text)
             return cache[path]
         return unpack(manifest,read_archive)
     def json(self,ref,path):
@@ -112,11 +148,13 @@ class API:
     def blob_sha(content):
         raw=content.encode('utf-8')
         return hashlib.sha1(('blob '+str(len(raw))).encode()+bytes([0])+raw).hexdigest()
-    def put_pool(self,data,sha,message):
+    def put_pool(self,data,sha,message,expected_head=None):
         # Expected-blob CAS against an exact current branch-head snapshot.
         # Non-forced ref update of a child of that head protects against all
         # intervening commits, including other writers of unrelated artifacts.
         old,current_sha,head=self.raw_pool()
+        if expected_head is not None and head!=expected_head:
+            raise HTTPError('POOL',409,'Coordination snapshot changed',None,None)
         if current_sha!=sha:
             raise HTTPError('POOL',409,'Stale POOL blob',None,None)
         require(old is not None,'Canonical pool missing')
@@ -172,9 +210,10 @@ class API:
         except Exception as exc:
             raise RuntimeError('Atomic commit published; readback uncertain; recover from embedded receipt') from exc
         return {'commit':{'sha':commit_sha},'content':{'sha':persisted_sha}}
-    def put(self,branch,path,data,sha=None,message='lab: admitted state transition'):
+    def put(self,branch,path,data,sha=None,message='lab: admitted state transition',expected_head=None):
         if branch==COORD and path==POOL and '_engine' in data:
-            return self.put_pool(data,sha,message)
+            return self.put_pool(data,sha,message,expected_head=expected_head)
+        require(expected_head is None,'Head precondition only supported for canonical state')
         body={'branch':branch,'message':message,'content':base64.b64encode(((canonical(data) if branch==COORD and path==POOL else json.dumps(data,indent=2))+'\n').encode()).decode()}
         if sha:body['sha']=sha
         result=self.request('PUT','contents/'+quote(path,safe='/'),body)
@@ -183,6 +222,77 @@ class API:
 
 
 def now(): return datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
+
+
+def read_retry_delay(error,attempt):
+    """Bound read retry waits; do not turn permission failures into retry storms."""
+    headers=error.headers or {}
+    limited=(error.code==429 or (error.code==403 and
+             (headers.get('Retry-After') is not None or headers.get('X-RateLimit-Remaining')=='0')))
+    if limited:
+        try:
+            delay=(float(headers['Retry-After']) if headers.get('Retry-After') is not None
+                   else max(0,float(headers['X-RateLimit-Reset'])-time.time()))
+        except (KeyError,TypeError,ValueError):return None
+        # A long reset is left for the durable next sweep, not truncated into
+        # an early request that ignores the server's throttle.
+        return max(1,delay) if 0<=delay<=30 else None
+    if error.code in {500,502,503,504}:return 2**attempt
+    return None
+
+
+def safe_failure(error):
+    """Diagnostics deliberately exclude payloads, URLs, headers and tracebacks."""
+    if isinstance(error,HTTPError):
+        headers=error.headers or {}
+        limited=(error.code==429 or (error.code==403 and
+                 (headers.get('Retry-After') is not None or headers.get('X-RateLimit-Remaining')=='0')))
+        out={'kind':'rate_limit' if limited else 'permission_or_policy' if error.code==403 else 'http_error',
+             'http_status':error.code}
+        for name,key in (('Retry-After','retry_after_seconds'),('X-RateLimit-Reset','rate_reset_epoch'),
+                         ('X-RateLimit-Remaining','rate_remaining')):
+            value=headers.get(name)
+            if isinstance(value,str) and value.isdigit():out[key]=int(value)
+        return out
+    return {'kind':'integrity_or_input_guard' if isinstance(error,Rejected)
+            else 'network_error' if isinstance(error,(URLError,TimeoutError))
+            else 'invalid_json' if isinstance(error,json.JSONDecodeError) else 'runtime_error'}
+
+
+class Diagnostics:
+    """Progress sidecar survives loss of Actions logs; it is never admission."""
+    def __init__(self,path):
+        self.path=Path(path)
+        self.data={'schema':'lab-gateway-diagnostics-v1','started_at':now(),
+                   'run_id':os.environ.get('GITHUB_RUN_ID',''),
+                   'run_attempt':os.environ.get('GITHUB_RUN_ATTEMPT',''),
+                   'event':os.environ.get('GITHUB_EVENT_NAME',''),
+                   'status':'running','stage':'initializing','failures':[],
+                   'commands_processed':0}
+        self.save()
+    def save(self):
+        self.data['updated_at']=now()
+        self.path.write_text(json.dumps(self.data,indent=2)+'\n',encoding='utf-8')
+    def stage(self,name):
+        self.data['stage']=name;self.save()
+    def fail(self,error,**identity):
+        # The caller supplies only fixed role IDs, validated command IDs and
+        # immutable blob/commit hashes, never command contents or lease data.
+        self.data['failures'].append({'stage':self.data['stage'],**safe_failure(error),**identity})
+        self.save()
+    def finish(self,api,status):
+        self.data.update(status=status,completed_at=now(),
+                         requests=getattr(api,'request_count',0),
+                         read_retries=getattr(api,'read_retries',0),
+                         archive_cache_hits=getattr(api,'archive_cache_hits',0))
+        self.save()
+    def publish(self,api):
+        rid=self.data['run_id'];attempt=self.data['run_attempt']
+        if not (rid.isdigit() and attempt.isdigit()):return
+        path='lab/factory/diagnostics/gateway/'+rid+'-'+attempt+'.json'
+        previous,sha=api.json(COORD,path)
+        if previous!=self.data:
+            api.put(COORD,path,self.data,sha,'lab: record sanitized gateway diagnostics')
 
 def verified_artifact(api,ref,task,state=None):
     require(isinstance(ref,dict) and SHA.fullmatch(ref.get('commit','')),'Exact artifact ref required')
@@ -493,7 +603,7 @@ def _refresh_views_once(api,state):
                 'verdict':mode.upper(),'summary':summary,'next_priority':'Use the current admitted queue; preserve review and approval gates.','synthesis_url':url})
 
 
-def host_facts(api,command,state,control,source):
+def host_facts(api,command,state,control,source,coordination_commit=None):
     seeds,_=api.json('main','lab/factory/INBOX.json')
     from method_host import rollout_source
     source=rollout_source(api,source,command.get('type'))
@@ -621,17 +731,9 @@ def host_facts(api,command,state,control,source):
                   expected_id=state['_engine']['cultivation']['config']['automation_id'])
         f=replace(f,cultivation={'snapshot':current_snapshot(api,state),'scheduler':observed})
     elif kind=='cultivation_fence_empty':
-        from cultivation import recoverable
-        # Pure transition verifies the actor and elapsed time. The host only
-        # proves this exact namespace has no artifacts; an existing checkpoint
-        # or partial result is a blocker, never permission to repeat it.
-        t=next((x for x in state['tasks'] if x['id']==command.get('task_id')),None)
-        require(t and t.get('kind')=='maintenance' and t.get('owner'),'Maintenance owner missing')
-        owner=t['owner']; pinned=api.head(COORD)
-        path='lab/factory/cultivation/runs/'+t['id']+'/'+owner['run_id']
-        observed=api.request('GET','contents/'+quote(path,safe='/')+'?ref='+pinned)
-        require(observed is None,'Original maintenance artifacts exist; inspect for recovery')
-        f=replace(f,cultivation={'empty_namespace':{'commit':pinned,'path':path,'run_id':owner['run_id'],'generation':owner['generation']}})
+        from cultivation_host import verify_empty_namespace
+        require(coordination_commit,'Pinned state snapshot required for maintenance fencing')
+        f=replace(f,cultivation=verify_empty_namespace(api,state,command,coordination_commit))
     elif kind in {'cultivation_schedule_prepare','cultivation_schedule_ack','cultivation_schedule_ack_matching','cultivation_rearm','cultivation_cancel_intent'}:
         from cultivation_host import current_snapshot,scheduler_observation,pending_commands
         require(state['_engine'].get('cultivation'),'Cultivation is not installed')
@@ -654,7 +756,10 @@ def process(api,command,worker,source,config):
         return previous
     for attempt in range(3):
         control,_=api.json('main','lab/factory/CONTROL.json')
-        s,sha=api.json(COORD,POOL);require(s is not None,'Queue unavailable')
+        # Namespace absence is meaningful only at the same snapshot as state,
+        # and only if no coordination artifact appears before publication.
+        pinned=api.head(COORD) if command.get('type')=='cultivation_fence_empty' else None
+        s,sha=api.json(pinned or COORD,POOL);require(s is not None,'Queue unavailable')
         try:
             require(config.get('enabled') is True,'Gateway not enabled')
             require('_engine' in s,'Migration not installed')
@@ -664,9 +769,12 @@ def process(api,command,worker,source,config):
             if command['id'] in s['_engine']['receipts']:
                 f=Facts(now=now(),control=control)
             else:
-                f=host_facts(api,command,s,control,source)
+                f=(host_facts(api,command,s,control,source,coordination_commit=pinned)
+                   if pinned else host_facts(api,command,s,control,source))
             next_state,receipt=apply(s,command,p,f)
-            if next_state!=s: api.put(COORD,POOL,next_state,sha)
+            if next_state!=s:
+                if pinned:api.put(COORD,POOL,next_state,sha,expected_head=pinned)
+                else:api.put(COORD,POOL,next_state,sha)
             receipt={**receipt,'command_hash':digest(command),'source':source}
         except Rejected as e:
             receipt={'schema':'lab-command-receipt-v1','id':command['id'],'command_hash':digest(command),
@@ -681,12 +789,146 @@ def process(api,command,worker,source,config):
     raise RuntimeError('State contention; do not start work without accepted receipt')
 
 
-def main():
-    repository=runtime_repository(os.environ)
-    api=API(os.environ['GH_TOKEN'],repository=repository)
+def validate_command_envelope(command,command_id):
+    require(isinstance(command_id,str) and ID.fullmatch(command_id),'Invalid command filename')
+    require(isinstance(command,dict) and command.get('id')==command_id,'Command filename/ID mismatch')
+    require(command.get('schema')=='lab-command-v1','Unknown command schema')
+    require(isinstance(command.get('type'),str),'Command type must be text')
+    require(type(command.get('expected_revision')) is int,'Expected revision must be integer')
+    require(isinstance(command.get('data',{}),dict),'Data must be object')
+    require(not any(k in command for k in ('actor','principal','role','facts','control','user_decision')),
+            'Command cannot supply authority/facts')
+    require(len(canonical(command).encode('utf-8'))<100_000,'Oversized command')
+    for key in ('task_id','run_id','attempt_id','lease_token'):
+        if command.get(key) is not None:require(isinstance(command[key],str),'Command identity must be text')
+    if command.get('generation') is not None:require(type(command['generation']) is int,'Generation must be integer')
+    data=command.get('data',{});kind=command['type']
+    if kind in {'claim','speculate'}:
+        require(isinstance(command.get('run_id'),str) and ID.fullmatch(command['run_id']),
+                'Admission requires a valid run identity')
+        require(isinstance(command.get('task_id'),str) and command['task_id'],'Admission requires an exact task')
+    artifact_required=(kind in {'complete','fail','decision','late_evidence','recover_complete',
+                         'recover_handoff','cultivation_recover','propose','checkpoint','adopt_checkpoint'}
+                       or (kind=='enqueue' and data.get('finalize') is True))
+    if artifact_required:
+        artifact=data.get('artifact')
+        require(isinstance(artifact,dict),'Required immutable artifact reference')
+        require(isinstance(artifact.get('branch'),str),'Artifact branch must be text')
+        commit=artifact.get('commit')
+        require(isinstance(commit,str) and SHA.fullmatch(commit),'Artifact commit must be exact')
+        keys=('path',) if kind in {'checkpoint','adopt_checkpoint'} else ('report_path','result_path')
+        for key in keys:require(isinstance(artifact.get(key),str) and artifact[key],'Required artifact path')
+        for key,value in artifact.items():
+            if key.endswith('_path') or key=='path':require(isinstance(value,str),'Artifact path must be text')
+    if kind in {'cultivation_open','cultivation_schedule_prepare','cultivation_schedule_ack',
+                'cultivation_schedule_ack_matching','cultivation_rearm','cultivation_cancel_intent'}:
+        ref=data.get('scheduler_ref')
+        require(isinstance(ref,dict) and isinstance(ref.get('commit'),str)
+                and SHA.fullmatch(ref['commit']) and isinstance(ref.get('path'),str),
+                'Required immutable scheduler observation')
+
+
+def scan_inbox(api,config,diagnostics):
+    """Drain original immutable inputs; a malformed file cannot stop other lanes."""
+    from visitors import command_lanes
+    receipts=[]
+    index,index_sha=api.json(COORD,'lab/factory/receipts/INDEX.json')
+    index=index or {'schema':'lab-receipt-index-v1','commands':{}}
+    original_index=deepcopy(index)
+    control,_=api.json('main','lab/factory/CONTROL.json')
+    for branch,worker in command_lanes(control, LANES).items():
+        head=api.request('GET','git/ref/heads/'+quote(branch,safe='/'))
+        if not head:continue
+        commit=head['object']['sha']
+        tree=api.request('GET','git/trees/'+commit+'?recursive=1')
+        require(tree and not tree.get('truncated'),'Command tree truncated; reconcile before continuing')
+        items=[i for i in tree['tree'] if i.get('type')=='blob' and i['path'].startswith(INBOX+'/') and i['path'].endswith('.json')]
+        for item in sorted(items,key=lambda i:i['path']):
+            command_id=Path(item['path']).stem;index_key=worker+'/'+command_id
+            source={'branch':branch,'commit':commit,'path':item['path'],'blob_sha':item['sha'],'github_actor':os.environ.get('GITHUB_ACTOR','')}
+            identity={'worker':worker,'blob_sha':item['sha']}
+            if ID.fullmatch(command_id):identity['command_id']=command_id
+            seen=index['commands'].get(index_key)
+            if seen:
+                if seen['blob_sha']!=item['sha']:
+                    diagnostics.fail(Rejected('Previously consumed command was modified'),**identity)
+                continue
+            command=None
+            if item.get('mode')!='100644':
+                diagnostics.fail(Rejected('Command must be a regular text file'),**identity)
+                index['commands'][index_key]={'blob_sha':item['sha'],'status':'quarantined','source':source}
+                continue
+            # Authenticating the committed bytes is an operational requirement,
+            # not an input rejection. Integrity/read failures remain pending.
+            raw,blob=api.read(commit,item['path'])
+            require(raw is not None and blob==item['sha'],'Committed command unavailable or changed')
+            try:
+                command=json.loads(raw)
+                validate_command_envelope(command,command_id)
+            except (Rejected,json.JSONDecodeError,UnicodeError,TypeError,ValueError) as error:
+                # Quarantine is only an input-format disposition. It never
+                # asserts that an operational/API failure rejected a command.
+                diagnostics.fail(error,**identity)
+                if isinstance(command,dict) and command.get('id')==command_id and ID.fullmatch(command_id):
+                    try:command_hash=digest(command)
+                    except (TypeError,ValueError):command_hash=None
+                    if command_hash:
+                        path='lab/factory/receipts/'+worker+'/'+command_id+'.json'
+                        previous,_=api.json(COORD,path)
+                        # A newer validator must never retroactively reject a
+                        # command accepted before a receipt/index crash. Check
+                        # the canonical embedded record before creating any
+                        # new terminal disposition, then use normal replay.
+                        recorded=previous
+                        if recorded is None:
+                            state,_=api.json(COORD,POOL)
+                            require(isinstance(state,dict) and isinstance(state.get('_engine',{}).get('receipts'),dict),
+                                    'Canonical command history unavailable')
+                            recorded=state['_engine']['receipts'].get(command_id)
+                            if recorded is not None:
+                                role='health' if worker=='HEALTH' else 'maintenance' if worker=='CURATOR' else 'worker'
+                                if recorded.get('fingerprint')!=digest({'command':command,'principal':[worker,role]}):
+                                    continue
+                        elif recorded.get('command_hash')!=command_hash:
+                            continue
+                        if recorded is not None:
+                            recovered=process(api,command,worker,source,config)
+                            index['commands'][index_key]={'blob_sha':item['sha'],'status':recovered['status'],'source':source}
+                            receipts.append({'worker':worker,'id':command_id,'status':recovered['status']})
+                            diagnostics.data['commands_processed']+=1;diagnostics.save()
+                            continue
+                        if previous is None:
+                            api.put(COORD,path,{'schema':'lab-command-receipt-v1','id':command_id,
+                                'command_hash':command_hash,'worker_id':worker,'status':'rejected',
+                                'reason':'Malformed command envelope; preserve this input and submit a corrected new ID',
+                                'source':source,'recorded_at':now()},message='lab: reject malformed immutable command')
+                index['commands'][index_key]={'blob_sha':item['sha'],'status':'quarantined','source':source}
+                continue
+            try:
+                receipt=process(api,command,worker,source,config)
+            except Rejected as error:
+                # E.g. a changed duplicate ID. Preserve its original receipt
+                # and keep this anomaly visible without starving other lanes.
+                diagnostics.fail(error,**identity);continue
+            index['commands'][index_key]={'blob_sha':item['sha'],'status':receipt['status'],'source':source}
+            receipts.append({'worker':worker,'id':command_id,'status':receipt['status']})
+            diagnostics.data['commands_processed']+=1;diagnostics.save()
+        # Checkpoint the input index at lane boundaries. Accepted embedded or
+        # standalone receipts still recover a crash before this index write.
+        if index!=original_index:
+            result=api.put(COORD,'lab/factory/receipts/INDEX.json',index,index_sha,'lab: index consumed immutable commands')
+            index_sha=(result.get('content') or {}).get('sha')
+            if not index_sha:_,index_sha=api.json(COORD,'lab/factory/receipts/INDEX.json')
+            original_index=deepcopy(index)
+    return receipts
+
+
+def main(api,diagnostics):
+    diagnostics.stage('configuration')
     config,_=api.json('main','lab/factory/ADMISSION.json');require(config,'Admission config missing')
     event_name=os.environ.get('GITHUB_EVENT_NAME');event=json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
     require(os.environ.get('GITHUB_ACTOR') in config['allowed_github_actors'],'Untrusted GitHub invocation')
+    api.invocation_authorized=True
     if event_name=='workflow_dispatch':
         inputs=event.get('inputs',{});op=inputs.get('operation','inspect')
         state,sha=api.json(COORD,POOL)
@@ -706,6 +948,7 @@ def main():
             live=bootstrap(live,{'branch':COORD,'blob':lsha,'imported_at':now()})
             api.put(COORD,POOL,live,lsha,'lab: guarded migration of drained pool; no research replay')
     if config.get('enabled'):
+        diagnostics.stage('storage-and-frontdesk')
         # User-authorized storage-only migration. No new command, lease,
         # revision, scientific status, or approval transition. Preflight and
         # exact commit readback are performed by the same atomic writer.
@@ -718,37 +961,13 @@ def main():
             print('Storage migration verified at logical revision',raw['revision'])
         from frontdesk import run as apply_frontdesk_authorizations
         admin_receipts=apply_frontdesk_authorizations(api)
-        if admin_receipts:print('Front-desk receipts:',json.dumps(admin_receipts))
+        if admin_receipts:print('Front-desk receipt count:',len(admin_receipts))
     # Every wake scans the durable inbox, so coalesced workflow triggers don't lose commands.
     receipts=[]
-    index,index_sha=api.json(COORD,'lab/factory/receipts/INDEX.json')
-    index=index or {'schema':'lab-receipt-index-v1','commands':{}}
-    original_index=deepcopy(index)
     if config.get('enabled'):
-        from visitors import command_lanes
-        control,_=api.json('main','lab/factory/CONTROL.json')
-        for branch,worker in command_lanes(control, LANES).items():
-            head=api.request('GET','git/ref/heads/'+quote(branch,safe='/'))
-            if not head:continue
-            commit=head['object']['sha']
-            tree=api.request('GET','git/trees/'+commit+'?recursive=1')
-            require(tree and not tree.get('truncated'),'Command tree truncated; reconcile before continuing')
-            items=[i for i in tree['tree'] if i.get('type')=='blob' and i['path'].startswith(INBOX+'/') and i['path'].endswith('.json')]
-            for item in sorted(items,key=lambda i:i['path']):
-                require(item.get('mode')=='100644','Command must be a regular text file')
-                command_id=Path(item['path']).stem;index_key=worker+'/'+command_id
-                seen=index['commands'].get(index_key)
-                if seen:
-                    require(seen['blob_sha']==item['sha'],'Previously consumed command was modified')
-                    continue
-                cmd,_=api.json(commit,item['path'])
-                require(isinstance(cmd,dict) and cmd.get('id')==command_id,'Command filename/ID mismatch')
-                require(len(canonical(cmd))<100_000,'Oversized command')
-                source={'branch':branch,'commit':commit,'path':item['path'],'blob_sha':item['sha'],'github_actor':os.environ['GITHUB_ACTOR']}
-                r=process(api,cmd,worker,source,config)
-                index['commands'][index_key]={'blob_sha':item['sha'],'status':r['status'],'source':source}
-                receipts.append({'worker':worker,'id':cmd['id'],'status':r['status']})
-        if index!=original_index:api.put(COORD,'lab/factory/receipts/INDEX.json',index,index_sha,'lab: index consumed immutable commands')
+        diagnostics.stage('durable-inbox')
+        receipts=scan_inbox(api,config,diagnostics)
+        diagnostics.stage('projections')
         s,ssha=api.json(COORD,POOL)
         if '_engine' in s:
             graph=project_outbox(api,s)
@@ -758,11 +977,31 @@ def main():
             # cannot consume scientific slots or mutate POOL. A broken feed
             # must not stop the ordinary gateway from admitting useful work.
             try:
+                diagnostics.stage('discovery')
                 from discovery_host import run as ingest_discovery
                 discovery_control,_=api.json('main','lab/factory/CONTROL.json')
                 print('Discovery:',json.dumps(ingest_discovery(api,s,discovery_control,config,now())))
             except Exception as error:
-                print('Discovery operational blocker:',type(error).__name__,str(error))
+                diagnostics.fail(error)
     print(json.dumps({'receipts':receipts}))
 
-if __name__=='__main__':main()
+def run_with_diagnostics():
+    diagnostics=Diagnostics(os.environ.get('LAB_GATEWAY_DIAGNOSTICS','gateway-diagnostics.json'))
+    api=None;status='success'
+    try:
+        api=API(os.environ['GH_TOKEN'],repository=runtime_repository(os.environ))
+        main(api,diagnostics)
+        if diagnostics.data['failures']:status='degraded'
+    except Exception as error:
+        diagnostics.fail(error);status='failed'
+    diagnostics.finish(api,status)
+    try:
+        if api is not None and getattr(api,'invocation_authorized',False):diagnostics.publish(api)
+    except Exception as error:
+        diagnostics.data['diagnostic_publication_failure']=safe_failure(error);diagnostics.save()
+    print(json.dumps({'gateway_status':status,'diagnostics':'gateway-diagnostics.json'}))
+    return 0 if status=='success' else 1
+
+
+if __name__=='__main__':sys.exit(run_with_diagnostics())
+

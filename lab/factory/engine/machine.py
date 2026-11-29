@@ -401,7 +401,7 @@ def revision_rebase(old, c, p, f):
     typ = c.get('type')
     maintenance = (p.role == 'maintenance' and p.worker == 'CURATOR'
                    and typ in ({'cultivation_open', 'claim', 'heartbeat', 'complete'}
-                               | _REBASE_SCHEDULE))
+                               | _REBASE_SCHEDULE | {'cultivation_fence_empty'}))
     ordinary_owner = (p.role == 'worker' and p.worker in f.control.get('workers', {})
                       and typ in {'heartbeat', 'checkpoint'})
     require(maintenance or ordinary_owner,
@@ -419,6 +419,28 @@ def revision_rebase(old, c, p, f):
             result = (f.cultivation or {}).get('pass') or {}
             require(result and result.get('outcome') != 'no-op',
                     'Stale expected revision: no-op completion needs exact revision')
+        if typ == 'cultivation_fence_empty':
+            # Only the exact expired admission and a fresh empty-namespace
+            # proof may cross unrelated activity. The host binds this proof
+            # and the state to one branch head and CAS-publishes against that
+            # head, so a newly written partial artifact forces revalidation.
+            from cultivation import recoverable
+            current = recoverable(old, c, p, f)
+            owner = current['owner']; data = c.get('data', {})
+            require(type(data.get('source_generation')) is int
+                    and data['source_generation'] == owner['generation'] == current['generation']
+                    and data.get('source_run_id') == owner['run_id'],
+                    'Stale expected revision: exact maintenance source identity required')
+            verified = f.cultivation or {}
+            observed = verified.get('empty_namespace')
+            pinned = verified.get('state_snapshot_commit')
+            namespace = 'lab/factory/cultivation/runs/' + current['id'] + '/' + owner['run_id']
+            require(isinstance(pinned, str) and SHA.fullmatch(pinned)
+                    and isinstance(observed, dict) and observed.get('commit') == pinned
+                    and observed.get('path') == namespace
+                    and observed.get('run_id') == owner['run_id']
+                    and observed.get('generation') == owner['generation'],
+                    'Stale expected revision: exact snapshot empty-namespace proof required')
         if typ in _REBASE_SCHEDULE or typ == 'cultivation_open':
             observed = (f.cultivation or {}).get('scheduler') or {}
             from repository_identity import same_ref
@@ -477,7 +499,8 @@ def revision_rebase(old, c, p, f):
             require(event['command'].get('task_id') != c['task_id'],
                     'Stale expected revision: intervening operation on same task')
     return {'expected_revision': expected, 'applied_on_revision': actual,
-            'policy': 'guarded-operation-v1'}
+            'policy': ('guarded-maintenance-fence-v1' if typ == 'cultivation_fence_empty'
+                       else 'guarded-operation-v1')}
 
 
 def apply(old,c,p,f):
@@ -499,6 +522,7 @@ def apply(old,c,p,f):
     if prior:
         require(prior['fingerprint']==fp,'Command ID collision with changed payload/actor')
         return deepcopy(old),deepcopy(prior)
+    require(isinstance(c.get('data', {}), dict), 'Data must be object')
     rebase = revision_rebase(old,c,p,f)
     require(f.control.get('enabled') or p.role=='front_desk','Lab disabled')
     from cultivation import identity_gate
@@ -543,6 +567,12 @@ def apply(old,c,p,f):
     elif typ=='cultivation_open':
         from cultivation import open_pass
         response=open_pass(s,c,p,f)
+    elif typ=='cultivation_arm_recovery':
+        from cultivation import arm_recovery
+        response=arm_recovery(s,c,p,f)
+    elif typ=='cultivation_recovery_backoff':
+        from cultivation import recovery_backoff
+        response=recovery_backoff(s,c,p,f)
     elif typ=='cultivation_schedule_prepare':
         from cultivation import schedule_prepare
         response=schedule_prepare(s,c,p,f)
@@ -687,6 +717,9 @@ def apply(old,c,p,f):
         require(p.role!='front_desk','Front desk does not masquerade as worker')
         require(p.role!='health' or t['kind']=='reconcile','Health cannot run science')
         require(t['status']=='ready','Task is not ready')
+        if t['kind']=='maintenance':
+            from cultivation import claim_ready
+            claim_ready(s,t,f)
         if t['kind'] not in {'reconcile','review','publish','synthesis','maintenance'}: admitted_question(s,t['question_id'],f)
         running=[x for x in s['tasks'] if x['status']=='running']
         occupants=live_owners(s)
@@ -975,6 +1008,9 @@ def apply(old,c,p,f):
                 t['authored_by']=sorted(set(t.get('authored_by',[]))|inherited)
                 result['contributors']=sorted(set(result.get('contributors',[]))|inherited)
             if typ=='fail':
+                if t['kind']=='maintenance':
+                    from cultivation import finish_interrupted_schedule
+                    finish_interrupted_schedule(s,t,f)
                 done(t,result);t['status']='blocked';t['failure_kind']='execution';response={'status':'blocked'}
             else:
                 if t['kind']=='review':
@@ -1502,3 +1538,4 @@ def replay(anchor_state, journal, contexts):
         s,_=apply(s,entry['command'],Principal(entry['actor'],entry['role'],entry['authority_ref']),facts)
         require(s['_engine']['journal'][-1]['hash']==claimed_hash,'Replay divergence')
     return s
+

@@ -308,3 +308,14 @@ Changed/unknown configuration, disabled or manually paused jobs, global holds,
 disable/rearm, and real cadence changes retain their existing gates and the full
 prepare/update/readback/ack handshake. Enabled-job run-start `updated_at` changes
 continue to use the existing fingerprint policy; no new exclusion is introduced.
+
+
+## November 29 recovery-wake amendment
+
+The explicitly enabled `CONTROL.cultivation_recovery_wakes` policy adds a
+temporary hourly continuation opportunity before each new maintenance claim.
+Follow [RECOVERY_WAKES.md](RECOVERY_WAKES.md) for the exact arm, acknowledgement,
+continuation, restoration and backoff ordering. A newly opened ready task may
+now have a pending recovery scheduling intent: deliver it before claiming.
+Completion still computes the normal adaptive cadence. The policy changes no
+lease length, scientific scope or ordinary worker schedule.

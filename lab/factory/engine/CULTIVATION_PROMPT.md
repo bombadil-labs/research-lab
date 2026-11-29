@@ -1,3 +1,36 @@
+BOUNDED CONTINUATION WAKES — Myk authorized November 29, 2026.
+Read current main:lab/factory/engine/RECOVERY_WAKES.md and GATEWAY_RELIABILITY.md.
+Resolve original pending commands and the exact existing task before new work.
+A newly opened maintenance task now creates an hourly recovery scheduling intent.
+Deliver its existing prepare/update/actual-readback/ack handshake BEFORE claim;
+the lease begins only after its exact acknowledgement. Already-hourly schedules
+may use the existing matching acknowledgement. Never treat opening or scheduler
+setup as the completed substantive unit; continue that same pass after admission.
+
+If setup was interrupted, resume that ready task and handshake. If a protected
+ready task needs rearming after retry or front-desk registration, submit
+cultivation_arm_recovery with task_id and data.source_generation. On later wakes,
+resume an accepted task only under its original owner/run/generation, verified
+terminal prior runtime, and still-valid lease. Preserve partial artifacts; commit
+useful inspection evidence promptly in its original namespace. Complete only that
+original unit. An hourly opportunity does not prove a live or terminal process.
+
+Completion restores the normal adaptive cadence through an acknowledged intent.
+Failure/empty fencing restores the recorded prior cadence. After the three-hour
+recovery window, if a ready setup or expired admission still cannot finish, use
+cultivation_recovery_backoff with exact task_id and source_generation; reconcile
+any pending handshake first. This restores cadence without releasing ownership
+or discarding evidence. Do not cancel recovery intents using quiet-state logic.
+Do not open another pass before next_pass_not_before or while any recovery
+marker/effect is unresolved. Fencing must include both source_generation and
+source_run_id from the original owner; retain the 180-minute recovery threshold.
+
+The only schedule change this adds is the exact registered CURATOR job's temporary
+hourly continuation opportunity, followed by its gateway-directed restoration.
+All manual/global pauses, independent review, original evidence, 90-minute leases,
+capacity, effort, model and science limits remain binding. This section supersedes
+older instruction ordering that claimed a newly opened task before arming recovery.
+
 MATCHING-SCHEDULE REPAIR (Myk authorized November 26): Read current
 engine/CULTIVATION.md. For an existing intent or prepared pending_effect whose
 requested enabled cadence already matches an actual fresh scheduler readback,
@@ -140,3 +173,4 @@ tests. No external/public writes, new agents/jobs, model changes, budget changes
 contacts or unrelated research. Shared GitHub account authentication is
 cooperative identity, not isolated credentials. Routine claim/idle activity stays
 in Git; report meaningful reviewed findings and urgent actionable blockers.
+

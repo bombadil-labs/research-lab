@@ -653,6 +653,15 @@
       }
     },
     {
+      "id": "artifact:39b057bd277839b4f95dd69d4e501d8220b5faeb87233b7e2b0894126efe13a2",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "7daa6b843000b7e452b036c90f86c1bc7223a6ec",
+        "path": "lab/factory/work/SLACK26-A1/W1-SLACK26-A1-20261129-r734-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:3b71d7272c2f3721e03463e565d4b1d97329871b5f7a24d589f2aecd0a6f4522",
       "kind": "ArtifactRevision",
       "ref": {
@@ -6718,6 +6727,40 @@
       ]
     },
     {
+      "id": "claim:9520914e0475a2665ecc55b33e7cad7da937eab8b649eec51775cb32b095c32f",
+      "kind": "ClaimRevision",
+      "logical_id": "SLACK26-A1-aligned-supplier",
+      "statement": "The pinned abstract consumer chooses lambda_U=sqrt(n)+1/2 and lambda_L=sqrt(n)-1/2 so the two directional contracts use the same W argument. The threshold B>=50, nonnegative W and lower-branch noncollision are distinct source obligations.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "domain": "pinned existing Lean source",
+        "target": "Large.nat_bound",
+        "n": "natural n>=30000"
+      },
+      "assumptions": [
+        "abstract hU, hL, hZ, hW",
+        "source square-root domain bounds",
+        "lower branch sqrt_ne guard"
+      ],
+      "limitations": [
+        "No new optimization or proof",
+        "No unconditional availability of the contracts",
+        "No independent compilation"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f8aee2bd09d11eafe19f8de35169bd1f70d19557",
+          "path": "lab/factory/work/SLACK26-A1/W1-SLACK26-A1-20261129-r734-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "90f083a34e637f513d9544a2a2e323a6480a8928",
+          "path": "lab/factory/work/SLACK26-A1/W1-SLACK26-A1-20261129-r734-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
       "id": "claim:9c6f21b385b9c1de592c923952896db878af5141f78451900a4c42ea44861c2c",
       "kind": "ClaimRevision",
       "logical_id": "IG26-B-U1:prior-art-stop:v1",
@@ -7031,6 +7074,41 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "3f584165a6b4c6c3bb3a0d4db321f33787f17406",
           "path": "lab/factory/work/RELAY26-B1/W1-RELAY26-B1-20261128T0707Z-v1/SOURCE-EVIDENCE.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:b2b9cfee44ca7b02b40c97881311df607e46044eba5e91add5487a5a5ddfbd83",
+      "kind": "ClaimRevision",
+      "logical_id": "SLACK26-A1-strict-floor-allowance",
+      "statement": "The source uses +4 and +3 upper envelopes for the two natural-input errors, with the extra one-unit allowance covering the floor displacement in the second branch; a separate strict margin and nondecreasing target envelope license the strict real-input inequality.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "domain": "pinned existing Lean source",
+        "target": "schoenfeld_large_of_contracts",
+        "x": "real x>=30000"
+      },
+      "assumptions": [
+        "four abstract contracts",
+        "Large.key strict inequality",
+        "psi floor equality",
+        "floor inequalities and monotone positive target"
+      ],
+      "limitations": [
+        "No new margin calculation",
+        "No universal theorem about discretization",
+        "No unconditional RH or bound"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f8aee2bd09d11eafe19f8de35169bd1f70d19557",
+          "path": "lab/factory/work/SLACK26-A1/W1-SLACK26-A1-20261129-r734-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "90f083a34e637f513d9544a2a2e323a6480a8928",
+          "path": "lab/factory/work/SLACK26-A1/W1-SLACK26-A1-20261129-r734-v1/SOURCE-MANIFEST.json"
         }
       ]
     },
@@ -15899,6 +15977,11 @@
       "question_id": "rh26-source-pole-localization"
     },
     {
+      "id": "question:rh26-strict-bound-slack-contract",
+      "kind": "Question",
+      "question_id": "rh26-strict-bound-slack-contract"
+    },
+    {
       "id": "question:rh26-versioned-proof-ledger",
       "kind": "Question",
       "question_id": "rh26-versioned-proof-ledger"
@@ -21035,6 +21118,30 @@
           "method_sha256": "8671c08fe8073664af65a97e17629f65545f44e49dcfe455cd7105bf6d337338"
         }
       ]
+    },
+    {
+      "id": "assertion:334520abfb5311f63cbca1c08bfdb6700321216d54f0fa0abf7d7d886f6dcadd",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:b2b9cfee44ca7b02b40c97881311df607e46044eba5e91add5487a5a5ddfbd83"
+        ],
+        "artifact": [
+          "artifact:39b057bd277839b4f95dd69d4e501d8220b5faeb87233b7e2b0894126efe13a2"
+        ],
+        "question": [
+          "question:rh26-strict-bound-slack-contract"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "7daa6b843000b7e452b036c90f86c1bc7223a6ec",
+        "path": "lab/factory/work/SLACK26-A1/W1-SLACK26-A1-20261129-r734-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-29T07:17:24.140603Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:3381fcc3e727e8a2507c123b90c29bf81df4c395e374e52a83b9bf5b8ecab76b",
@@ -28197,6 +28304,30 @@
       ]
     },
     {
+      "id": "assertion:bd505ba30bb1f0ec1a128976cbcdf48c2450369fbc2345ac9f98745ff689662d",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:9520914e0475a2665ecc55b33e7cad7da937eab8b649eec51775cb32b095c32f"
+        ],
+        "artifact": [
+          "artifact:39b057bd277839b4f95dd69d4e501d8220b5faeb87233b7e2b0894126efe13a2"
+        ],
+        "question": [
+          "question:rh26-strict-bound-slack-contract"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "7daa6b843000b7e452b036c90f86c1bc7223a6ec",
+        "path": "lab/factory/work/SLACK26-A1/W1-SLACK26-A1-20261129-r734-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-11-29T07:17:24.140603Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:be321d8196b85497babde380942dc6d4582cd72573b43eba3b68e005df58d3ee",
       "predicate": "broader_concept",
       "roles": {
@@ -31436,5 +31567,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "27a3951cbb8f0096e7c5a03c59c2bc55cfd048e68bf69f00300d16a700ee7752",
-  "content_sha256": "b0835f248bec33f7c212ea5047893561338ac1b2f107b3be1499d83e5b45ac3e"
+  "content_sha256": "bdc743b53106e366b1c7cd7cb2222b7cd43f0597efaa6ebc1bda0f69bc8bc6d3"
 }

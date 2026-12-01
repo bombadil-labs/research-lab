@@ -22,10 +22,12 @@ sufficient prime-count budget cannot reach the actual centering scales.
 The newer [layer selection](three-point-transfer/QUADRATIC-LAYERS.md)
 and [tower argument](three-point-transfer/QUADRATIC-TOWER.md) use positional
 RH expansion to obtain a different iteration whose budget fits those
-scales for supplied configurations of fixed positive density. The next
-target is leading-coefficient rationalization toward global phase
-structure. Arithmetic centering and the full twisted moment remain
-separate missing estimates.
+scales for supplied configurations of fixed positive density.
+[Leading-coefficient rationalization](three-point-transfer/QUADRATIC-RATIONALIZATION.md)
+now supplies a common denominator on a component retaining edge density,
+and a GRH-conditional bound for that modulus. The next target is the
+remaining real leading-coefficient error. Derivative coupling, arithmetic
+centering and the full twisted moment remain separate missing estimates.
 
 ## Origin and intended result
 

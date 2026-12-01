@@ -198,6 +198,13 @@ It leaves quantitative long propagation and the arithmetic conclusion open;
 the earlier extraction question should not be read as claiming that
 polynomial large-spectrum or CRT results do not already exist.
 
+Further follow-up: [QUADRATIC-RATIONALIZATION.md](QUADRATIC-RATIONALIZATION.md)
+now supplies unit residues with one common polynomially bounded modulus
+and sufficiently many squared-congruence edges for a supplied top
+configuration. Its GRH corollary applies the count above to bound that
+modulus by the density. This does not supply Liouville extraction or the
+coupled derivative/global-phase argument.
+
 The analytic source machinery remains attributed to Pilatte and Walsh.
 Brooklyn supplied the Chowla/RH research direction. In session
 `codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a`, `/root` proposed the squared

@@ -19,6 +19,11 @@ below tracks density by a lower bound even when restrictions increase it;
 no equality between density and accumulated loss factors is assumed.
 No novelty claim is made.
 
+**Follow-up:** [QUADRATIC-RATIONALIZATION.md](QUADRATIC-RATIONALIZATION.md)
+now proves the common-denominator consequence for leading coefficients,
+including its retained-edge and precision bounds. The coupled derivative
+coordinate and complete global phase structure remain unresolved.
+
 ## Fixed inputs and one uniform budget
 
 Let `A^(0)` be a finite nonempty 1-separated subset of `[Y/10,10Y]`.

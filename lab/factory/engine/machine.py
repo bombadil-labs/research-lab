@@ -607,9 +607,12 @@ def apply(old,c,p,f):
                   'counts':{k:sum(u['status']==k for u in updates)
                             for k in sorted({u['status'] for u in updates})}}
     elif typ=='authorize_portfolio':
+        from ideation_supersession import enabled as supersession_enabled, supersede_for_portfolio
         human()
         require(f.control.get('enabled') is True,'Disabled lab must remain untouched')
-        require(m['mode'] in {'running','awaiting_approval'},'Cannot bypass a user pause')
+        supersession_policy=supersession_enabled(f.control)
+        require(m['mode'] in {'running','awaiting_approval'}
+                or (supersession_policy and m['mode']=='ideating'),'Cannot bypass a user pause')
         items=data.get('questions')
         require(isinstance(items,list) and 1<=len(items)<=4,'One to four explicit bounded questions')
         qids=[x.get('question_id') for x in items if isinstance(x,dict)]
@@ -647,6 +650,7 @@ def apply(old,c,p,f):
              'question_ids':qids,'kind':'explicit-portfolio','program_id':program,
              'packet_ref':deepcopy(ref),'target_hours':data['target_hours'],
              'review_target_at':iso(now+timedelta(hours=data['target_hours']))})
+        superseded=supersede_for_portfolio(s,c,p,f) if supersession_policy else None
         if m['mode']=='awaiting_approval' or parallel_proposal_gate(s,'awaiting_selection'):
             gate=s.get('approval_gate') or {}
             gate['status']='superseded-by-explicit-intake'
@@ -654,6 +658,12 @@ def apply(old,c,p,f):
             emit('ResumeGateSuspendedWorkers',worker_ids=gate.get('suspended_worker_ids',[]))
         response={'question_ids':qids,'task_ids':['plan:'+qid+':'+c['id'] for qid in qids],
                   'program_id':program,'review_target_at':m['authorizations'][-1]['review_target_at']}
+        if superseded is not None:
+            response['superseded_ideation']=superseded
+    elif typ=='supersede_ideation':
+        from ideation_supersession import recover
+        human()
+        response=recover(s,c,p,f)
     elif typ=='open_reconcile':
         # Health can create one genuine, due reconciliation obligation, including
         # during an intentional approval hold. It cannot claim research or clear it.

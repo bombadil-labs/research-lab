@@ -21,3 +21,16 @@ Re-read main and the exact task before publishing a grant. If another provisione
 ## Research planning and maintenance
 
 Preparing the next bounded research proposal may proceed while unrelated graph maintenance or exact nonexperimental method reviews continue when the configured parallel-proposal policy is enabled. Keep those obligations visible and unfinished. Proposal preparation does not activate experiments. Already authorized science, exact scientific reviews and synthesis remain prerequisites to declaring that science exhausted. Once a bounded slate is accepted, an eligible resident should make a recorded choice under the standing proposal-selection policy instead of treating Myk's attention as a prerequisite. Work outside that policy still needs the applicable user authorization.
+
+When explicit user portfolio intake replaces unfinished exhaustion ideation,
+use the versioned supersession path in [IDEATION_GATE.md](../IDEATION_GATE.md).
+Future `authorize_portfolio` admissions release the obsolete running ideator
+atomically. To repair an older stranded admission, the front desk records
+`supersede_ideation`, binding the exact original task/run/generation and the
+accepted later portfolio authorization. The gateway preserves partial and
+complete proposals, earlier attempt identities, and optional rejected-command
+provenance as deferred and unapproved. It publishes against the same branch
+head used to inspect the namespace, retrying if another artifact appears.
+Workers do not impersonate the front desk, discard proposal files, treat lease
+expiry as cancellation, or activate a deferred proposal. This recovery makes
+no scheduler-liveness assertion and grants no additional research scope.

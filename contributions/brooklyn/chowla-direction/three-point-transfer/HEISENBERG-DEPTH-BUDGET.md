@@ -14,6 +14,11 @@ directed conclusion, then audits its precise certificate. Failure of a
 lower-bound prescription is NOT an upper bound on actual retained density
 or attainable height. No general impossibility claim is made.
 
+**Follow-up:** [HEISENBERG-COVERING.md](HEISENBERG-COVERING.md) supplies
+the fixed-parameter cover and regular-union interface, including roots
+coherent with constructed cover clusters outside an explicit O(N) set.
+Its combination with transport exceptions and growing depth remains open.
+
 The comparison strategy is Pilatte,
 [arXiv:2604.26564v1, Lemmas A.3--A.4](https://arxiv.org/html/2604.26564v1#A1.SS2),
 which uses almost lossless lifts together with suitable restrictions.

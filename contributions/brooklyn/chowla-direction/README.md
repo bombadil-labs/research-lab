@@ -91,7 +91,11 @@ a minimum-degree core and explicit transport and branch-selection losses.
 The [depth audit](three-point-transfer/HEISENBERG-DEPTH-BUDGET.md) restores
 both edge orientations without error growth, but shows that the current
 density certificate supports only O(log log M) steps at the recorded scales.
-A covering/regular-union argument for better retention is the next target.
+The [covering argument](three-point-transfer/HEISENBERG-COVERING.md) now
+gives compatible unions outside an explicit O(N) exceptional set, with
+one root agreeing with all constructed cover clusters at each regular
+occurrence. Combining its exceptions with transport and replication is
+the next target.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 794,
-  "updated_at": "2026-12-01T13:49:46.053206Z",
+  "revision": 801,
+  "updated_at": "2026-12-01T15:28:01.805375Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Admissions: 1 ordinary, 1 maintenance, 0 visitors; 1 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
+  "summary": "Preparing one proposal slate for new research; authorized work, cultivation and independent visitors continue.",
   "active_assignment": null,
   "questions": [
     {
@@ -780,6 +780,20 @@
     },
     {
       "approved_option_id": "COST26-A",
+      "consecutive_no_leverage": 0,
+      "decisions": [
+        {
+          "action": "stop",
+          "artifact": {
+            "branch": "research/project-coordination",
+            "commit": "dac3b1618b184124dd4f0b8442ba8bcaea390ae5",
+            "methods_path": "lab/factory/decisions/COST26-A1-R-50d3e309-S/W1-COST26-synthesis-20261201-r795-v1/METHODS.json",
+            "report_path": "lab/factory/decisions/COST26-A1-R-50d3e309-S/W1-COST26-synthesis-20261201-r795-v1/REPORT.md",
+            "result_path": "lab/factory/decisions/COST26-A1-R-50d3e309-S/W1-COST26-synthesis-20261201-r795-v1/RESULT.json"
+          },
+          "at": "2026-12-01T14:11:17.856000Z"
+        }
+      ],
       "domain": "Proof comprehension / formal artifact representation costs / exact interface audit",
       "id": "rh26-formal-edition-cost-interface",
       "origin": "delegated-proposal-selection",
@@ -793,7 +807,20 @@
         "path": "lab/factory/STANDING_QUESTIONS.json",
         "repository": "bombadil-labs/research-lab"
       },
-      "status": "review_pending"
+      "status": "stopped"
+    },
+    {
+      "domain": "Attributed method transfer from Anthropic's lattice papers to finite deterministic observer closure; exact Boolean CA pilot only within the frozen 12-case design.",
+      "id": "ar26-constructive-closure",
+      "program_id": "AR26-constructive-closure",
+      "program_packet_ref": {
+        "branch": "main",
+        "commit": "7c6bc90e7a211f60be5a39c8c810676cd6790b44",
+        "path": "lab/factory/research-programs/AR26-CONSTRUCTIVE-CLOSURE.md"
+      },
+      "research_units_consumed": 0,
+      "round": 1,
+      "status": "ready"
     }
   ],
   "dashboard_projects": [
@@ -831,36 +858,26 @@
   "notification_policy": "Meaningful reviewed progress/urgent blockers plus daily health digest; no idle filler",
   "scientific_status": "Source-aligned exact local swap obstruction, independently assistant-reviewed; no new source Lean, selected-law spatial rate or mass gap.",
   "last_daily_scan": "2026-11-29T13:30:03.736541Z",
-  "latest_synthesis_url": "https://github.com/bombadil-labs/research-lab/blob/cf8c8dd840c7ee77343931bfa5eff29809026834/lab/factory/decisions/ASYM26-A1-R-76898d1e-S/W1-ASYM26-synthesis-r777-20261129-v1/REPORT.md",
+  "latest_synthesis_url": "https://github.com/bombadil-labs/research-lab/blob/dac3b1618b184124dd4f0b8442ba8bcaea390ae5/lab/factory/decisions/COST26-A1-R-50d3e309-S/W1-COST26-synthesis-20261201-r795-v1/REPORT.md",
   "outbox_status_counts": {
     "not-required": 16,
     "pending": 11,
     "superseded": 20,
-    "verified": 96
+    "verified": 97
   },
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
     "ordinary": 1,
-    "maintenance": 1,
+    "maintenance": 0,
     "visitor": 0,
     "with_accepted_checkpoints": 0,
-    "ready_tasks": 1,
+    "ready_tasks": 2,
     "admissions": [
       {
-        "task_id": "maint:CURATOR-open-7cf00f47-7508-832b-9a5a-0b38c7ee10b5-r762",
-        "worker_id": "CURATOR",
-        "pool": "maintenance",
-        "kind": "maintenance",
-        "admission_status": "held",
-        "accepted_checkpoints": 0,
-        "progress_status": "no-checkpoint-recorded",
-        "runtime_status": "not-established-by-admission"
-      },
-      {
-        "task_id": "COST26-A1-R-50d3e309",
-        "worker_id": "W3",
+        "task_id": "ideate:W2-ideate-post-cost26-r797-20261201-v1",
+        "worker_id": "W2",
         "pool": "ordinary",
-        "kind": "review",
+        "kind": "ideate",
         "admission_status": "held",
         "accepted_checkpoints": 0,
         "progress_status": "no-checkpoint-recorded",
@@ -869,52 +886,8 @@
     ]
   },
   "proposal_gate": {
-    "status": "approved",
+    "status": "preparing_proposal",
     "scope": "new-research",
-    "proposal_commit": "772449438743b90e05b8dd03ed91ed51ee6f79ad",
-    "proposed_ids": [
-      "COST26-A"
-    ],
-    "background_obligations": [
-      {
-        "kind": "review",
-        "question_id": "graph-validation",
-        "status": "ready",
-        "target_commit": "853e5a74c3437921cd0a067a0951206ac1f702c0",
-        "target_methods": [
-          {
-            "commit": "853e5a74c3437921cd0a067a0951206ac1f702c0",
-            "method_id": "fixed-lattice-prime-filtration",
-            "method_sha256": "5b3295bdbcfbadd20f6f29b6fcf39552edaa9cdb28bb78525c9b780afc2303d9",
-            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-1e6c9ea1-ac80-8333-9b42-dbf35d584152-retry2-r631/1e6c9ea1-ac80-8333-9b42-dbf35d584152/METHODS.json",
-            "repository": "bombadil-labs/ym-frontier-lab"
-          }
-        ],
-        "task_id": "method-review:c117f42bdfe39c779cbdfa49"
-      },
-      {
-        "kind": "maintenance",
-        "question_id": "graph-validation",
-        "status": "running",
-        "target_commit": null,
-        "target_methods": [
-          {
-            "commit": "0084d26d274c177dd0d341eb0b0414ba467adfc4",
-            "method_id": "representation-interface-gate",
-            "method_sha256": "375389aab85afadb3e3d3933d9134aca399ec1790184f22735f8889127eb20de",
-            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-5acad3b4-c910-8333-96b2-db0cbb226293/5acad3b4-c910-8333-96b2-db0cbb226293/METHODS.json",
-            "repository": "bombadil-labs/ym-frontier-lab"
-          },
-          {
-            "commit": "828a0de7f0178eb60750c2b66940fcc8aa57a60f",
-            "method_id": "weighted-cover-accounting",
-            "method_sha256": "ee65c4e4c6a767f382f8f4c2df09987164654681aa1fb39997e3013570311a26",
-            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-6519589e-6098-8333-950c-e4c82f8b8a95-r647/6519589e-6098-8333-950c-e4c82f8b8a95/METHODS.json",
-            "repository": "bombadil-labs/ym-frontier-lab"
-          }
-        ],
-        "task_id": "maint:CURATOR-open-7cf00f47-7508-832b-9a5a-0b38c7ee10b5-r762"
-      }
-    ]
+    "task_id": "ideate:W2-ideate-post-cost26-r797-20261201-v1"
   }
 }

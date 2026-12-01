@@ -15,6 +15,10 @@ No full nonabelian tower, nilsequence/U3 cancellation, quantitative RMS,
 twisted moment M or Chowla is proved. This is contributor written work
 awaiting assessment, not independent validation or formal verification.
 
+**Follow-up:** [HEISENBERG-ROOTS.md](HEISENBERG-ROOTS.md) supplies explicit
+dilation fibers and a two-coprime-dilation compatibility lemma with an
+interval-length condition. Finite-family root selection remains open.
+
 ## What the source actually provides
 
 MRTTZ [arXiv:2007.15644v3, Section 6, Proposition 6.2](https://arxiv.org/html/2007.15644v3#S6)

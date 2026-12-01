@@ -68,8 +68,10 @@ primes on a common interval. The
 [path-budget audit](three-point-transfer/HEISENBERG-PATH-BUDGET.md) bounds
 left-error growth polynomially but finds that the published growing-cycle
 witness certificate does not reach the recorded bins. That direct extension
-is stopped; the next target is a local Heisenberg dilation-root compatibility
-lemma. Arithmetic centering,
+is stopped. The [local root lemma](three-point-transfer/HEISENBERG-ROOTS.md)
+now counts the exact dilation fibers and retains the sharper of two
+coprime-dilation errors on a sufficiently long common interval. The next
+target is selecting those roots compatibly for a finite family. Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 
 ## Origin and intended result

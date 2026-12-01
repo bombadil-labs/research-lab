@@ -28,9 +28,13 @@ now supplies a common denominator on a component retaining edge density,
 and a GRH-conditional bound for that modulus. The
 [real-part argument](three-point-transfer/QUADRATIC-REAL-PART.md) adds a
 controlled inverse-square formula for the remaining leading coefficient
-under positional RH expansion. The next target is the coupled derivative
-coordinate. Arithmetic centering and the full twisted moment remain
-separate missing estimates.
+under positional RH expansion. The
+[derivative argument](three-point-transfer/QUADRATIC-DERIVATIVE.md)
+rationalizes `2b-a`, retains its missing parity bit, and splits the full phase
+into an exactly compatible rational part and a sharply controlled real
+residual. The next target is the derivative's global formula and its
+compatibility with the leading coefficient. Arithmetic centering and the
+full twisted moment remain separate missing estimates.
 
 ## Origin and intended result
 

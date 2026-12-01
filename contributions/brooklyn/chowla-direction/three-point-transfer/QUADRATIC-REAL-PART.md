@@ -8,6 +8,12 @@ the multiset occupancy and allowed tolerance range accounted for.
 This does not settle the coupled derivative coordinate or yield a
 Liouville correlation bound.
 
+**Follow-up:** [QUADRATIC-DERIVATIVE.md](QUADRATIC-DERIVATIVE.md) now
+rationalizes the scalar derivative coordinate, retains its parity data,
+and obtains a rational/real split of the full phase with the original
+sharp real derivative tolerance. A global derivative formula and descent
+remain unresolved.
+
 The scalar models are Pilatte's
 [arXiv:2604.26564v1, Lemma 4.8 and its use in Lemmas 5.6/A.5](https://arxiv.org/html/2604.26564v1).
 We derive the squared transport and the changed powers of precision

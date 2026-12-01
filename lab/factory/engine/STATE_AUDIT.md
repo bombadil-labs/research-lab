@@ -1,0 +1,42 @@
+# Recurring state-machine and progress audit — December 1, 2026
+
+Every already-scheduled trusted gateway invocation now executes a **read-only**
+`liveness_audit.inspect` over the exact hydrated canonical state and saves its
+small sanitized observations in the existing durable gateway diagnostics.
+This adds no automation, model, schedule, compute purchase, science unit,
+receipt, admission, or canonical POOL write. It is event-triggered monitoring,
+not a guaranteed real-time wall-clock watchdog; the existing DAILY HEALTH
+automation should read these diagnostics and compare them with fresh scheduler
+readback when it runs.
+
+## What to check and how to resolve
+
+- **Safety:** duplicate exclusive resources, slots without matching running
+  owners, missing clocks and mismatched admissions require investigation.
+- **Liveness:** expired admissions, ready work blocked behind exclusive
+  resources, and a proposal gate without an ideator receive precise identifiers.
+  A running admission never proves a running process; scheduler termination
+  needs independently verified evidence when relevant.
+- **Recoverability:** classify the task as empty original namespace,
+  immutable partial namespace, complete original handoff/result, or missing/
+  ambiguous evidence. Use only the *existing* corresponding gateway command.
+  Every recovery must preserve source identity, immutable artifacts, accepted
+  history, reviewer exclusions, control and user-intent boundaries.
+- **Verification:** re-read a NEW coordination head after each recovery,
+  authenticate the exact accepted receipt, then inspect the changed canonical
+  task, released slot and previously blocked task. A triggered workflow or
+  successful test suite is not proof that work resumed.
+- **Recurrence:** compare weekly clusters of identical issue codes. When an
+  issue repeats, add a deterministic reducer/host regression and a reviewed
+  engineering PR; do not silently repeat a manual workaround.
+
+The operational auditor cannot perform scientific choices, infer a missing
+result, clear manual holds, or create scheduler evidence. Questions requiring
+different authority are reported as explicit blockers, not marked healthy.
+For interrupted partial planners, see PARTIAL_PLANNER_RECOVERY.md.
+
+The next engineering phase is a **source-pinned event replay and recovery-route
+coverage audit** performed independently of the gateway path, with property
+tests that each reachable nonterminal state has a bounded resolution or a
+named evidence dependency. This is a planned improvement, not yet a deployed
+guarantee.

@@ -235,6 +235,11 @@ argument. A long tower, global structure, full nilsequence control,
 weighted RMS centering and the full twisted moment M remain unproved.
 No arithmetic cancellation estimate is established here.
 
+[QUADRATIC-LIFT-OR-RESTRICT.md](QUADRATIC-LIFT-OR-RESTRICT.md) now supplies
+the density alternative and a uniform sufficient cost calculation. It
+tracks the original sharp graph and exposes the large depth dependence;
+an iteration compatible with the required arithmetic scales is still pending.
+
 ## Attribution and requested check
 
 Brooklyn supplied the direction. In source session

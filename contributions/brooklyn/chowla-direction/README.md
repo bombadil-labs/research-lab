@@ -75,7 +75,9 @@ coprime-dilation errors on a sufficiently long common interval. The
 roots without a fiber-size loss and constructs many initial clusters from
 the one-layer graph. The [edge lift](three-point-transfer/HEISENBERG-EDGE-LIFT.md)
 preserves an old edge exactly when a compatible member-pair witness is supplied.
-Finding those witnesses coherently for many edges is the next target. Arithmetic centering,
+The [covered-edge count](three-point-transfer/HEISENBERG-COVERED-EDGES.md)
+bounds failures for the actual fixed clusters. Proving that many old edges
+have both endpoints covered at the same lifting label is the next target. Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 
 ## Origin and intended result

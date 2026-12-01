@@ -7,6 +7,11 @@ For the actual initial-cluster windows, explicit extrapolation makes a
 smaller FIXED extraction tolerance sufficient. This does not select the
 member-pair witnesses needed for many edges simultaneously.
 
+**Follow-up:** [HEISENBERG-COVERED-EDGES.md](HEISENBERG-COVERED-EDGES.md)
+counts failures of such witnesses for the actual fixed initial clusters.
+The remaining incidence gap is obtaining many edges whose two endpoints
+are covered at one lifting label.
+
 This continues [HEISENBERG-FAMILY-LIFT.md](HEISENBERG-FAMILY-LIFT.md) at
 `cda821c94272b0992e56f3e246527229e5c34941` and uses
 [HEISENBERG-ROOTS.md](HEISENBERG-ROOTS.md). The scalar supplied-witness

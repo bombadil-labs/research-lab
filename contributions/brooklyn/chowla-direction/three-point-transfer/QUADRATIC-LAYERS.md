@@ -16,6 +16,12 @@ using the modulus-one case of Lemma A.1 for positional edges. The source
 states that RH suffices for that case. No quadratic phase estimate or
 novelty claim is imported from it.
 
+**Follow-up:** [QUADRATIC-TOWER.md](QUADRATIC-TOWER.md) now proves
+iteration to `floor((log Y)^10)` lifts with a fixed positive density
+floor, under the stated uniform budgets and expansion input. This
+completes the iteration proposed below, not the remaining global phase
+or arithmetic estimates.
+
 ## Inputs and quantitative conditions
 
 Assume all inputs of [QUADRATIC-REGION-LIFT.md](QUADRATIC-REGION-LIFT.md),

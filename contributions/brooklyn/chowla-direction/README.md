@@ -20,10 +20,12 @@ Neither input nor Chowla is proved. The
 proves a conditional quadratic tower construction but finds that its
 sufficient prime-count budget cannot reach the actual centering scales.
 The newer [layer selection](three-point-transfer/QUADRATIC-LAYERS.md)
-uses positional RH expansion to obtain a different one-step alternative
-whose budget fits those scales at a fixed positive density floor.
-Iterating that alternative is the next target. Arithmetic centering and
-the full twisted moment remain separate missing estimates.
+and [tower argument](three-point-transfer/QUADRATIC-TOWER.md) use positional
+RH expansion to obtain a different iteration whose budget fits those
+scales for supplied configurations of fixed positive density. The next
+target is leading-coefficient rationalization toward global phase
+structure. Arithmetic centering and the full twisted moment remain
+separate missing estimates.
 
 ## Origin and intended result
 

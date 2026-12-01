@@ -12,6 +12,11 @@ prove a nonabelian lifting theorem, full nilsequence cancellation, local U3
 decay, weighted RMS, the full twisted moment M, or Chowla. In particular,
 removing the bad alternatives is not the whole nilsequence argument.
 
+**Follow-up:** [HEISENBERG-EXTRACTION.md](HEISENBERG-EXTRACTION.md) now
+uses this conditional exception estimate to construct an initial graph on
+the original orbits, with the ordered relation and fixed-tolerance smooth
+bounds. It does not yet prove a lifting theorem.
+
 The source model is MRTTZ,
 [arXiv:2007.15644v3, Propositions 4.4--4.8 and 4.11](https://arxiv.org/html/2007.15644v3).
 We replace its fixed-power auxiliary interval with a short sliding-window

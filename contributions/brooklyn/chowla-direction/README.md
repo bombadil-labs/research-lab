@@ -54,8 +54,12 @@ additional two-step nilsequence input. The
 [Heisenberg exception argument](three-point-transfer/HEISENBERG-EXCEPTIONS.md)
 now removes the two lower-dimensional large-sieve alternatives in that model,
 conditionally on the quadratic chain, with the enlarged scale range and
-partial-interval estimates checked. The next target is initial Heisenberg
-relation extraction with ordered smooth and lattice factors. Arithmetic centering,
+partial-interval estimates checked. The
+[Heisenberg extraction](three-point-transfer/HEISENBERG-EXTRACTION.md) now
+gives a fixed-density graph on the original correlated orbits, with ordered
+smooth and integral factors and a finite refinement at any fixed tolerance.
+The next target is a one-step Heisenberg lifting interface with explicit
+costs and preservation of integer orbit values. Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 
 ## Origin and intended result

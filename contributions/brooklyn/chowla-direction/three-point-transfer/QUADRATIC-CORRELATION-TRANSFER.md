@@ -15,6 +15,12 @@ from arbitrary large quadratic sums. That extraction premise, full
 nilsequence/RMS control, the full twisted moment M and Chowla remain open
 within this contribution.
 
+**Follow-up:** [QUADRATIC-EXTRACTION.md](QUADRATIC-EXTRACTION.md) now derives
+the initial sharp graph from a supplied fixed-strength separated family of
+quadratic correlations, without changing its phases. The next obligation is
+a full composition audit across the extraction, tower and analytic handoff;
+no higher-uniformity or Chowla conclusion is imported by that link.
+
 The analytic consumer is Pilatte,
 [arXiv:2604.26564v1, Theorem C.14](https://arxiv.org/html/2604.26564v1).
 The uniform Liouville check below uses Walsh,

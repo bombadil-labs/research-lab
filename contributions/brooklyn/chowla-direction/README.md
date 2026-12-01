@@ -40,9 +40,13 @@ expansion hypotheses. The
 preserves fixed correlation strength on many shorter pieces and matches
 an existing multiplicative-function theorem. Under GRH this excludes
 fixed-strength Liouville correlations on configurations already satisfying
-the supplied structure. The next target is initial extraction of that sharp
-graph from actual large quadratic sums. Arithmetic centering, full nilsequence
-control and the full twisted moment remain separate missing estimates.
+the supplied structure. The
+[initial extraction](three-point-transfer/QUADRATIC-EXTRACTION.md) now supplies
+a sharp graph from a fixed-strength separated family of quadratic correlations,
+using a fine polynomial cover and a selected prime scale. The next target is
+a complete composition audit of these claims before stating a quadratic
+uniformity consequence. Arithmetic centering, full nilsequence control and the
+full twisted moment remain separate missing estimates.
 
 ## Origin and intended result
 

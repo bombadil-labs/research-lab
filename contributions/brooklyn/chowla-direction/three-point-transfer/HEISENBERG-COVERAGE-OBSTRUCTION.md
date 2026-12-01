@@ -13,6 +13,11 @@ The required escape is precise: a successful general construction must be
 able to add occurrences that are inactive in the supplied edge graph, or
 use an additional graph hypothesis not preserved by the thinning.
 
+**Follow-up:** [HEISENBERG-REPLICATION.md](HEISENBERG-REPLICATION.md)
+supplies a one-step compatible transported family under explicit transport,
+failure-count and tolerance conditions. It allows inactive target occurrences;
+root coherence across different incoming families remains open.
+
 This follows [HEISENBERG-COVERED-EDGES.md](HEISENBERG-COVERED-EDGES.md) at
 `2ad19e204e132ac15e29d9f4dbeeca346f9c3d66`. It is a finite combinatorial
 deduction about its actual graph and occurrence conventions, not an

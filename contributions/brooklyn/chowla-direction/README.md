@@ -79,8 +79,10 @@ The [covered-edge count](three-point-transfer/HEISENBERG-COVERED-EDGES.md)
 bounds failures for the actual fixed clusters. A
 [coloring obstruction](three-point-transfer/HEISENBERG-COVERAGE-OBSTRUCTION.md)
 shows that selecting only active initial occurrences cannot guarantee any
-covered edges. The next target is compatible transported families that admit
-inactive occurrences. Arithmetic centering,
+covered edges. A [one-step replication lemma](three-point-transfer/HEISENBERG-REPLICATION.md)
+now produces compatible transported families, allowing inactive occurrences,
+under explicit transport and failure-count hypotheses. Reconciling roots
+from different incoming families is the next target. Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 
 ## Origin and intended result

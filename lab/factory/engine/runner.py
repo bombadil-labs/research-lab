@@ -979,6 +979,19 @@ def main(api,diagnostics):
             graph=project_outbox(api,s)
             s=reconcile_projected_outbox(api,s,ssha,graph)
             refresh_views(api,s);print('Graph projection:',json.dumps(graph))
+            # A read-only state audit on every existing gateway invocation.
+            # It diagnoses blocked progress; it never executes recovery or
+            # asserts that a remote scheduler process has terminated.
+            from liveness_audit import inspect as inspect_liveness
+            diagnostics.stage('state-audit')
+            diagnostics.data['state_audit']=inspect_liveness(s,now())
+            diagnostics.save()
+            if diagnostics.data['state_audit']['issue_count']:
+                print('State audit:',json.dumps({
+                    'revision':s['revision'],
+                    'issue_count':diagnostics.data['state_audit']['issue_count'],
+                    'issues':diagnostics.data['state_audit']['issues'][:8]}))
+
             # Discovery is a separately authorized, proposal-only feed. It
             # cannot consume scientific slots or mutate POOL. A broken feed
             # must not stop the ordinary gateway from admitting useful work.

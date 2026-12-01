@@ -85,7 +85,10 @@ under explicit transport and failure-count hypotheses. The
 [merge interface](three-point-transfer/HEISENBERG-MERGE.md) now reconciles
 families sharing a second occurrence, bounds the remaining root branches
 under size and geometry hypotheses, and gives conditional branch selection.
-Counting enough edges with transport witnesses is the next target.
+The [incidence construction](three-point-transfer/HEISENBERG-INCIDENCE.md)
+now supplies enough witnesses for a positive-density one-step lift, using
+a minimum-degree core and explicit transport and branch-selection losses.
+Controlling those losses through the required lifting depth is the next target.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

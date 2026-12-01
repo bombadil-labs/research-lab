@@ -7,6 +7,10 @@ every member's left error literally. Without that overlap, different roots
 can persist. Bounded geometry and sufficiently large families nevertheless
 bound the number of root branches independently of the prime scale.
 
+**Follow-up:** [HEISENBERG-INCIDENCE.md](HEISENBERG-INCIDENCE.md) supplies
+positive eligible-edge mass and a one-step fixed-root lift under explicit
+thresholds. Its density loss is not a growing-height iteration theorem.
+
 This continues [HEISENBERG-REPLICATION.md](HEISENBERG-REPLICATION.md), at
 `4c899f78fd48bfb15102592e1f57b29afb5a477d`. It is a written contributor
 deduction awaiting lab assessment, not independent validation or a formal

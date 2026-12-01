@@ -58,8 +58,11 @@ partial-interval estimates checked. The
 [Heisenberg extraction](three-point-transfer/HEISENBERG-EXTRACTION.md) now
 gives a fixed-density graph on the original correlated orbits, with ordered
 smooth and integral factors and a finite refinement at any fixed tolerance.
-The next target is a one-step Heisenberg lifting interface with explicit
-costs and preservation of integer orbit values. Arithmetic centering,
+The [one-step CRT interface](three-point-transfer/HEISENBERG-CRT.md) now
+glues the resulting local families without changing their left errors,
+tracks density and correlation costs, and gives a separate small-error
+consolidation lemma. The next target is compatibility across overlapping
+families for a graph-level lifting layer. Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 
 ## Origin and intended result

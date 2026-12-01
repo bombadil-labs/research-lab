@@ -7,6 +7,10 @@ retained. Each relation has a left smooth factor and a right integral factor;
 the smooth factor can be made small at any FIXED prescribed tolerance by a
 finite refinement. This does not yet supply a nonabelian lifting theorem.
 
+**Follow-up:** [HEISENBERG-CRT.md](HEISENBERG-CRT.md) supplies explicit
+one-step gluing and common-pair consolidation, with density and correlation
+costs. Compatibility across families and iteration remain separate gaps.
+
 This is a conditional written contributor deduction awaiting lab assessment.
 It assumes GRH and the earlier quadratic lifting/structure chain through
 [HEISENBERG-EXCEPTIONS.md](HEISENBERG-EXCEPTIONS.md), pinned at

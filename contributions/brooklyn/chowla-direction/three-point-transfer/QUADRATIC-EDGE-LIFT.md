@@ -171,8 +171,10 @@ It does not alone show that roots chosen separately at all vertices have
 the member-error bounds in (2) for those particular occurrences.
 Finite propagation and regular unions must make those root choices
 compatible while retaining two labels and satisfying the enlarged
-smallness conditions. That is the next task before a local structure
-theorem or a graph-wide lifted-edge retention statement.
+smallness conditions. [QUADRATIC-REGION-LIFT.md](QUADRATIC-REGION-LIFT.md)
+now does this on a finite reachable region using common terminal unions.
+It preserves internal retained edges with fixed roots, but leaves
+quantitative depth, boundary and iteration losses to be assessed.
 
 A counterexample satisfying all displayed assumptions but violating (3)
 would refute this implication. The bounded investigation stops at this

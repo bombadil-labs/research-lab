@@ -222,10 +222,11 @@ selection estimate and its conditional replication consequence.
 
 [QUADRATIC-EDGE-LIFT.md](QUADRATIC-EDGE-LIFT.md) now proves the sharp
 actual lifted-edge comparison from a supplied replicated witness.
-Next, fit finite propagation and root normalization into one consistent
-set of scale and size budgets so that the required member errors hold
-for graph-wide root choices. Near-all retention of lifted relations is
-still unproved. A long tower, global structure, full nilsequence control,
+[QUADRATIC-REGION-LIFT.md](QUADRATIC-REGION-LIFT.md) supplies compatible
+fixed roots on a finite reachable region, under explicit terminal-scale
+and size conditions. It preserves every internal retained edge and gives
+an absolute boundary bound. Quantitative depth and iteration losses
+remain to be assessed. A long tower, global structure, full nilsequence control,
 weighted RMS centering and the full twisted moment M also remain open
 obligations of this research route. No new arithmetic cancellation is
 established here.

@@ -10,6 +10,12 @@ one common logarithmic phase, with interval-dependent rational parts and
 constants. Small error on the larger original correlation interval and
 Liouville extraction are not established.
 
+**Follow-up:** [QUADRATIC-CORRELATION-TRANSFER.md](QUADRATIC-CORRELATION-TRANSFER.md)
+uses the physical-scale derivative bound to partition correlated intervals
+without losing a power of the logarithm in correlation strength. It closes
+the conditional arithmetic handoff for supplied correlated configurations;
+initial sharp-graph extraction remains unresolved.
+
 The scalar models are Pilatte,
 [arXiv:2604.26564v1, Lemmas 4.8 and A.1/A.5](https://arxiv.org/html/2604.26564v1).
 We use A.1 on its stated support and adapt the finite path argument directly;

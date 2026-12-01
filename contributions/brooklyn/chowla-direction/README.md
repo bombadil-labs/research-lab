@@ -35,9 +35,14 @@ into an exactly compatible rational part and a sharply controlled real
 residual. The [coupled global formula](three-point-transfer/QUADRATIC-GLOBAL-PHASE.md)
 uses a corrected scalar coordinate to control both errors together and
 descends to a common logarithmic phase on comparison windows, under its
-expansion hypotheses. The next target is the actual extraction step and
-its larger physical-interval requirements. Arithmetic centering and the
-full twisted moment remain separate missing estimates.
+expansion hypotheses. The
+[physical-interval transfer](three-point-transfer/QUADRATIC-CORRELATION-TRANSFER.md)
+preserves fixed correlation strength on many shorter pieces and matches
+an existing multiplicative-function theorem. Under GRH this excludes
+fixed-strength Liouville correlations on configurations already satisfying
+the supplied structure. The next target is initial extraction of that sharp
+graph from actual large quadratic sums. Arithmetic centering, full nilsequence
+control and the full twisted moment remain separate missing estimates.
 
 ## Origin and intended result
 

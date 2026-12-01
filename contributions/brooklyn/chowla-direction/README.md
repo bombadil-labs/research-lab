@@ -110,8 +110,12 @@ depth and tolerance cannot satisfy their certificates together. The
 now retains finer designated-anchor comparisons through one step, with a
 separate transport-error budget. Exact local controls show why unchanged
 star error and geometry-independent transport cost cannot be assumed.
-The remaining interface is retaining the required fine stars and witness
-domains through covering without recreating the seed-density loss.
+The [actual-domain selection test](three-point-transfer/HEISENBERG-DOMAIN-SELECTION.md)
+now gives exact containment gates and displacement-independent error bounds
+when they hold. A fixed-geometry control leaves only the prescribed anchor
+inside those domains. Small-diameter cells give many candidate pairs with
+freely chosen anchors; joint incidence with fine stars and actual transports
+remains missing, as do the coarse budgets needed to repair the depth loss.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

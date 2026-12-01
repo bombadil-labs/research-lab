@@ -19,6 +19,11 @@ the polynomial comparison framework remains MRTTZ,
 These are contributor dependencies, not independently re-proved source
 theorems. No novelty claim is made.
 
+**Follow-up:** [DOMAIN-SELECTION](HEISENBERG-DOMAIN-SELECTION.md) now
+tests the actual extraction intervals. It gives conditional gated error
+bounds, a fixed-geometry obstruction to prescribed-anchor retention,
+and a free-anchor cell count. Joint incidence remains an additional input.
+
 Evidence is written contributor mathematics awaiting lab assessment,
 including explicit abstract polynomial controls. It is not an experiment,
 compiled formal proof or independent validation. None of the controls is

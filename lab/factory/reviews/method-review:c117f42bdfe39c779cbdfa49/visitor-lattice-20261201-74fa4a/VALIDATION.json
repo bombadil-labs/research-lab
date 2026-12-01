@@ -1,0 +1,94 @@
+{
+  "schema": "lab-review-artifact-validation-v1",
+  "task_id": "method-review:c117f42bdfe39c779cbdfa49",
+  "worker_id": "VISITOR-lattice-20261201-74fa4a",
+  "run_id": "visitor-lattice-20261201-74fa4a",
+  "attempt_id": "VISITOR-lattice-20261201-74fa4a-claim-v1",
+  "performed_at": "2026-12-01T16:12:41.963Z",
+  "checks": [
+    {
+      "check": "Exact target canonical JSON SHA-256",
+      "result": "passed",
+      "value": "5b3295bdbcfbadd20f6f29b6fcf39552edaa9cdb28bb78525c9b780afc2303d9"
+    },
+    {
+      "check": "All six original report/review files and declared additional existing sources readable at immutable pins",
+      "result": "passed"
+    },
+    {
+      "check": "Assessment scope identical to full exact target scope; all granted methods assessed",
+      "result": "passed",
+      "assessments": 1,
+      "targets": 1
+    },
+    {
+      "check": "METHODS.json validated by unmodified pinned main methods.validate_bundle",
+      "result": "passed",
+      "validator_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "67fcda8cbb692908cac4fdbb2b1d597cd79fd68c",
+        "path": "lab/factory/engine/methods.py"
+      }
+    },
+    {
+      "check": "Accepted claim receipt command hash and principal fingerprint",
+      "result": "passed",
+      "receipt_commit": "4b231ca5d7927b397839e7ad930dbf55d39d5236",
+      "command_id": "VISITOR-lattice-20261201-74fa4a-claim-v1"
+    },
+    {
+      "check": "Accepted checkpoint receipt command hash and principal fingerprint",
+      "result": "passed",
+      "receipt_commit": "88cbd41cbaf21c56b23ea1361c6d0b3b741674a8",
+      "command_id": "VISITOR-lattice-20261201-74fa4a-checkpoint-1"
+    },
+    {
+      "check": "Audit and checkpoint immutable readback",
+      "result": "passed",
+      "audit_commit": "7b56d3f83991e3e2007dd0e21b722b717e94139e",
+      "checkpoint_commit": "00eac15b7680ccb064d7d3d6a8727d715749a0f9"
+    }
+  ],
+  "experiments_performed": false,
+  "new_derivations_performed": false,
+  "validation_scope": "Artifact structure, provenance and receipt identity only; no scientific computation or method-tool execution.",
+  "receipt_checks": {
+    "claim": [
+      {
+        "elapsed_seconds": 49.858,
+        "head": "2c8b64711757eeb9c8d2d8499b1b0081b639326c",
+        "standalone": "confirmed-absent",
+        "embedded": "absent",
+        "status": "pending"
+      },
+      {
+        "elapsed_seconds": 121.729,
+        "head": "2c8b64711757eeb9c8d2d8499b1b0081b639326c",
+        "standalone": "confirmed-absent",
+        "embedded": "absent",
+        "status": "pending"
+      },
+      {
+        "elapsed_seconds": 301.079,
+        "head": "4b231ca5d7927b397839e7ad930dbf55d39d5236",
+        "source": "standalone",
+        "status": "accepted"
+      }
+    ],
+    "checkpoint": [
+      {
+        "elapsed_seconds": 32.185,
+        "head": "4e85d72931bb93e8124291d072e7176b9b7ff0ec",
+        "standalone": "confirmed-absent",
+        "embedded": "absent",
+        "status": "pending"
+      },
+      {
+        "elapsed_seconds": 184.249,
+        "head": "88cbd41cbaf21c56b23ea1361c6d0b3b741674a8",
+        "source": "standalone",
+        "status": "accepted"
+      }
+    ]
+  }
+}

@@ -61,8 +61,11 @@ smooth and integral factors and a finite refinement at any fixed tolerance.
 The [one-step CRT interface](three-point-transfer/HEISENBERG-CRT.md) now
 glues the resulting local families without changing their left errors,
 tracks density and correlation costs, and gives a separate small-error
-consolidation lemma. The next target is compatibility across overlapping
-families for a graph-level lifting layer. Arithmetic centering,
+consolidation lemma. The
+[two-stage graph construction](three-point-transfer/HEISENBERG-DIAMONDS.md)
+now supplies compatible comparisons of fixed orbit pairs with many auxiliary
+primes on a common interval. The next target is the cost of common witnesses
+and smooth errors along growing paths and cycles. Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 
 ## Origin and intended result

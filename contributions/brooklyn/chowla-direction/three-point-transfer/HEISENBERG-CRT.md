@@ -14,6 +14,10 @@ not a formal proof or independent lab validation. No iterated nonabelian
 tower, full nilsequence cancellation, U3 decay, quantitative RMS, full
 twisted moment M or Chowla proof is established.
 
+**Follow-up:** [HEISENBERG-DIAMONDS.md](HEISENBERG-DIAMONDS.md) now obtains
+compatible common-pair comparisons from two extraction stages. It constructs
+one dense graph layer; growing-path witness and error budgets remain open.
+
 The CRT principle and subgroup intersection are existing results of MRTTZ,
 [arXiv:2007.15644v3, Lemma 4.13, Proposition 4.14 and Appendix C](https://arxiv.org/html/2007.15644v3#A3).
 Their first CRT operation changes a representative by an integral right

@@ -206,7 +206,9 @@ and precise scale conventions. Its smallness condition must be checked
 at the actual expanded cluster parameter.
 [QUADRATIC-INITIAL-CLUSTERS.md](QUADRATIC-INITIAL-CLUSTERS.md) supplies
 initial clusters from a dense graph with sharp positional relations.
-The simultaneous exceptional-edge estimates must still be checked before
+[QUADRATIC-EXCEPTIONS.md](QUADRATIC-EXCEPTIONS.md) supplies simultaneous
+exception budgets and conditional replication along the selected edges.
+Finite propagation and actual lifted-edge preservation remain before
 claiming near-all retention. Long propagation, global structure, full
 nilsequence control and arithmetic T/M remain unproved.
 

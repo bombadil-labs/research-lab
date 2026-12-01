@@ -177,11 +177,12 @@ A finite configuration satisfying (1)-(2) and the scale conditions but
 violating (3) would refute it. The bounded investigation stops at this
 written extraction and its contributor checks.
 
-Next, combine the candidate-prime supply with the regularity and
-exceptional-pattern counts, and separately control pointwise transport
-failures inside the cluster cover. Those simultaneous estimates are
-needed before asserting near-all edge retention or a local structure
-theorem. Long propagation, global structure, full nilsequence control,
+[QUADRATIC-EXCEPTIONS.md](QUADRATIC-EXCEPTIONS.md) now combines this
+candidate-prime supply with regularity, pattern counts and transport
+failures in the cover. It selects one prime under explicit combined
+budgets. Finite propagation and actual lifted-edge preservation still
+require proof before a local structure theorem. Long propagation,
+global structure, full nilsequence control,
 weighted RMS centering and the full twisted moment M remain unproved.
 
 ## Attribution and requested check

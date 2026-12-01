@@ -1,0 +1,34 @@
+# Unassessed lead — Noether, observer closure, and invariance across descriptions
+
+**2026-12-01. Status: conceptual synthesis, not a verified lab result, admitted task, or modification of any frozen prediction.**
+
+## Provenance and guiding question
+
+The originating user identified symmetry/conservation (Noether) as central to their Wet Math intuition, and related it to a personal summer-2026 vision of psychophysical unity. This is autobiographical motivation, **not scientific evidence**. Brooklyn authored the user-provided 56-page *Fine and coarse are dual* following the user's “theta lifts are wet as hell” intuition. The original PDF is not reproduced in this repository. Our observer counterexample, repair, and proposed tests are subsequent assistant-derived analyses, not claims from Brooklyn or the cited papers. The Jung–Pauli *unus mundus* project is philosophical/historical context; the term predates them.
+
+> What remains invariant when we change the very description of a system? When something appears lost, was it destroyed, transported across an unobserved boundary, omitted by a coarse observer, or made costly to reconstruct?
+
+Different mathematical questions must stay distinct: (1) invariant under evolution; (2) equivariant under description changes; (3) predictively closed observer; (4) locality and price of reconstructing it; (5) actual Noether conservation, which needs an appropriate continuous variational symmetry of an action. These are **not** four new Wolfram classes.
+
+## Primary external strands
+
+- **Riemann / theta:** Poisson duality and the Mellin transform of theta account for the zeta functional equation; the Alpöge/Claude RH formal proof uses a substantially more structured chain of iterated theta lifts for multiplicity. The functional equation alone does not prove RH. Brooklyn's *Fine and coarse are dual*, §§5–6, 8, 10, 56 pages (conversation upload; attribution supplied by the user); [Lean FRO / Mathlib certification, Nov 21, 2026](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) and [Alpöge's note](https://alpo.ge/remark.pdf).
+- **Anthropic / quantum lattice work:** A November 30 research release includes a theoretical quasi-polynomial quantum algorithm for certain structured-lattice problems, plus a companion method using a failure/success diagnostic to expose a direction for changing the sampling geometry. It does **not** establish a practical break of deployed cryptography or an experiment on quantum gravity. [Primary four papers](https://github.com/anthropics/formal-math/tree/main/lattices); [independent cryptographic assessment](https://cirg.org/statements/1/).
+- **OpenAI / tensor geometry:** A November 24 preprint introduces compatible algebraic tensor prices where a shared bit between sites costs Euclidean distance, and shared labels among many sites cost normalized mean width. Site-local monotonicity and composition rules matter. Price is not automatically energy or communication bits; the paper does not prove a Groovy cost advantage. [Preprint](https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026); [formalization scope](https://github.com/openai/math/blob/main/lean/docs/379.md).
+
+## Exact worked mathematical footholds
+
+- For a full-rank lattice L, covolume V and dual L*, theta duality is `Θ_L(t)=V⁻¹ t⁻ᵈ⸍² Θ_L*(1/t)`. Its logarithmic derivative gives the exact balance `u_L(t)+u_L*(1/t)=d/2` for `u_L(t)=-d log Θ_L(t)/d log t`. This is a duality identity, **not a Noether current**. For a self-dual lattice, `F(t)=t^(d/4)Θ_L(t)` satisfies `F(t)=F(1/t)`, forcing odd derivatives in logarithmic scale to vanish at the self-dual point.
+- Radial theta data can lose orientation required to predict a fixed anisotropic stretch: a lattice and its rotation have the same theta function but their stretched images need not. An expanded Gaussian-probe observer `Q_L(B)=Σ_v exp(-π vᵀ B v)` satisfies the exact update `Q_(AL)(B)=Q_L(Aᵀ B A)`; closure is recovered at potentially large representation cost.
+- For Boolean CA `D(s)=s XOR E(s)` and `G(s)=D(E(s)) XOR E(D(s))`, the pairs `(D,G)` and `(D,D(E(s)))` are globally invertibly related, but may differ in conversion *under a specified site-local resource model*. Same global state partition => same existence of exact whole-observer closure. This is already the baseline in [AR26](../../lab/factory/research-programs/AR26-CONSTRUCTIVE-CLOSURE.md) and [ET26](../../lab/factory/research-programs/ET26-LOCAL-OBSERVER-COST.md).
+- Particle count `N` obeys `N(E(s))-N(s)=Σ_i (1-2s_i)D_i(s)`. A genuine local current demands `E_i(s)-s_i=j_(i-1)(s)-j_i(s)` for every state; rule 184 is a positive control. Symmetry-equivariant erasure is a negative control.
+
+## Research questions and stop gates (not activated)
+
+1. **Missing flux or genuine production?** Fix a local density, CA rule and radius budget; exhaustively test for a bounded-radius continuity current. A nonzero total change in one state falsifies the conservation claim. Failure of the fixed-radius search remains a negative result, not permission to retrofit a current.
+2. **Does failure identify a useful repair?** Compare residual-guided observer refinement with ordinary partition refinement and extra history. Require whole-observer closure and charge its construction/update cost. The radial-vs-shaped Gaussian observer is a rigorous positive/negative toy model, not a native Groovy theorem.
+3. **What is the cost of preserving recognizability?** Reuse ET26's fixed-reference, site-local model to distinguish global equivalence, zero-communication conversion, finite-radius conversion, tensor prices, and total computational resources. A local obstruction alone does not show a spectral-price gap.
+4. **Does the Class III/IV boundary involve economical intermediate-scale closure?** Speculative. Pre-register a Pareto frontier of closure error, observer complexity, and local maintenance cost, with fixed rule families and strong controls. Class III systems can have useful coarse observers; Class IV is not defined by this proposal.
+5. **Can Noether proper enter?** Only if someone supplies an explicit action functional, variational group symmetry, and derivation of a local conserved current. Without those, call the results balance laws, invariant/equivariant structures, or resource monotones—not “Noether's theorem for Wet Math.”
+
+**Disposition:** Store as an attributed, **unassessed conceptual lead**. Do not change AR26/ET26's frozen scope, directly mutate the canonical graph, activate a task, declare novel results, or alter the prediction registry. The research factory may propose a separate bounded and independently reviewed test if authorized; an honest no-transfer/no-novelty outcome is useful. The user's philosophical vision motivates questions but is not itself empirical confirmation.

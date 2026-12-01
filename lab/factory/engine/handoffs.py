@@ -208,6 +208,98 @@ def fence_empty_planner(state, command, principal, facts):
     return {'task_id':t['id'], 'status':'ready', 'source_generation':o['generation'],
             'generation':t['generation'], 'source_run_id':o['run_id']}
 
+def fence_partial_planner(state, command, principal, facts):
+    """Fence a silent expired planner while retaining its immutable partial files.
+
+    This is a recovery of *admission*, not a completed planning result.
+    No research packet is enqueued; a new owner must inspect the saved
+    evidence and finish the same frozen original planning obligation.
+    """
+    from machine import require, task as get_task, admitted_question, dt, SHA, ID
+    m = state['_engine']
+    require(m.get('attempt_mode') == 'v4' and m.get('mode') == 'running'
+            and facts.control.get('enabled') is True
+            and principal.role in {'health', 'front_desk'},
+            'Partial planner recovery requires operational authority')
+    require((state.get('approval_gate') or {}).get('status') not in
+            {'paused', 'awaiting_approval', 'ideating'},
+            'Manual or approval hold blocks planner recovery')
+    t = get_task(state, command.get('task_id'))
+    owner = t.get('owner') or {}
+    d = command.get('data', {})
+    require(t.get('kind') in PLANNERS and t.get('status') == 'running'
+            and not t.get('result') and not t.get('attempts_v4'),
+            'Not an unfinished original planner')
+    require(isinstance(owner.get('run_id'), str)
+            and ID.fullmatch(owner['run_id']) is not None
+            and d.get('source_run_id') == owner['run_id']
+            and type(d.get('source_generation')) is int
+            and d['source_generation'] == owner.get('generation') == t.get('generation'),
+            'Stale original planner generation')
+    if principal.role == 'front_desk':
+        decision = facts.user_decision or {}
+        require(decision.get('task_id') == t['id']
+                and decision.get('source_run_id') == owner['run_id']
+                and decision.get('source_generation') == owner['generation'],
+                'Front-desk recovery decision must bind exact original admission')
+    require(dt(owner['lease_expires_at']) <= dt(facts.now)
+            and (dt(facts.now) - dt(owner['heartbeat_at'])).total_seconds() >= 10800,
+            'Original planner not expired and silent for three hours')
+    admitted_question(state, t['question_id'], facts)
+    require(not any(e.get('command', {}).get('task_id') == t['id']
+                    and e.get('command', {}).get('generation') == owner['generation']
+                    and e.get('type') in {'enqueue', 'decision', 'complete', 'fail', 'recover_handoff'}
+                    for e in m['journal']), 'Accepted original handoff/result requires reconciliation')
+    require(not any(t['id'] in x.get('depends_on', []) for x in state['tasks']),
+            'Existing child task requires planner handoff assessment')
+    require(t.get('attempt', 0) <= facts.control['budgets']['max_execution_retries'],
+            'Planner recovery retry budget exhausted')
+    observation = (facts.artifact or {}).get('partial_planner_namespace') or {}
+    prefix = 'lab/factory/decisions/' + t['id'] + '/' + owner['run_id'] + '/'
+    artifacts = observation.get('artifacts')
+    require(observation.get('task_id') == t['id']
+            and observation.get('worker_id') == owner['worker_id']
+            and observation.get('run_id') == owner['run_id']
+            and observation.get('generation') == owner['generation']
+            and observation.get('branch') == 'research/project-coordination'
+            and isinstance(observation.get('observed_commit'), str)
+            and SHA.fullmatch(observation['observed_commit']) is not None
+            and isinstance(artifacts, list) and 0 < len(artifacts) <= 128,
+            'Host-verified original partial namespace required')
+    paths = []
+    for item in artifacts:
+        require(isinstance(item, dict) and isinstance(item.get('path'), str)
+                and item['path'].startswith(prefix)
+                and '..' not in item['path'].split('/')
+                and item.get('mode') == '100644' and item.get('type') == 'blob'
+                and isinstance(item.get('sha'), str) and SHA.fullmatch(item['sha'])
+                and type(item.get('size')) is int and item['size'] >= 0,
+                'Invalid immutable partial planner artifact')
+        require(item['path'].split('/')[-1] not in {'RESULT.json', 'REPORT.md'},
+                'Final planner artifact exists; use handoff recovery')
+        paths.append(item['path'])
+    require(paths == sorted(set(paths)), 'Partial namespace must be complete and unique')
+    worker = state['workers'].get(owner['worker_id'])
+    require(worker is not None and worker.get('current_task') == t['id'],
+            'Original planner ownership mismatch')
+    original = deepcopy(owner)
+    original.update(disposition='partial-planner-fenced', fenced_at=facts.now,
+                    fenced_by=principal.worker, observed_commit=observation['observed_commit'],
+                    scheduler_liveness='not asserted')
+    t.setdefault('attempt_history', []).append(original)
+    t.setdefault('partial_planner_recoveries', []).append(deepcopy(observation))
+    t.update(status='ready', owner=None, generation=t['generation'] + 1)
+    t.pop('method_policy_version', None)
+    worker['current_task'] = None
+    return {'task_id': t['id'], 'status': 'ready',
+            'source_run_id': owner['run_id'],
+            'source_generation': owner['generation'],
+            'generation': t['generation'],
+            'saved_artifact_count': len(artifacts),
+            'observed_commit': observation['observed_commit'],
+            'scheduler_liveness': 'not asserted'}
+
+
 def fence_empty_ideation(state, command, principal, facts):
     """Fence only a silent ideation attempt with a host-verified empty proposal namespace.
 

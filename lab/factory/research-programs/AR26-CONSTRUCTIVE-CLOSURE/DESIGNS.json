@@ -1,0 +1,181 @@
+{
+  "artifact_kind": "frozen proposed task designs; not admitted tasks or completed findings",
+  "program_id": "AR26-constructive-closure",
+  "question_id": "ar26-constructive-closure",
+  "status": "requires accepted front-desk authorization and normal task admission",
+  "scientific_unit_cap": 3,
+  "target_hours": 48,
+  "source_packet": "lab/factory/research-programs/AR26-CONSTRUCTIVE-CLOSURE.md",
+  "units": [
+    {
+      "label": "AR26-SOURCE",
+      "mode": "source audit; no experiments",
+      "question": "Which source mechanisms and constraints survive faithful extraction, and which wet comparisons remain analogies?",
+      "inputs": [
+        "Paper 2 overview pp. 3-6 and Lemmas 5.5/5.7",
+        "Paper 1 pp. 8-13, 92-100 and Lemma 15.11",
+        "Hopcroft 1971 introduction/correctness",
+        "Exact related method revisions and relevant stopped-program results"
+      ],
+      "outputs": [
+        "Source-to-claim/hypothesis table",
+        "Preserved/lost information and failed-transport record",
+        "Scoped BUNDLE and optional METHODS/cartography or explicit no-change"
+      ],
+      "stop": "Specified source passages and duplicate check only; no full proof audit, Lean build, experiment or cryptanalysis."
+    },
+    {
+      "label": "AR26-BASELINE",
+      "mode": "bounded written argument and explicit finite witness",
+      "question": "Does raw-G augmentation add anything beyond future-observation refinement, and what does full closure require?",
+      "required_checks": [
+        "Q=(P,h) closes iff equal Q states have equal entire successor Q",
+        "Verify (D,G) and (D,D o E) induce the same partition via (d,g)->(d,E(d) XOR g)",
+        "Give an exact finite witness showing prediction of old P alone does not close Q",
+        "Compare future-observation sequence to known stable partition refinement",
+        "State conditions and costs for a genuine finite progress quantity"
+      ],
+      "null_hypothesis": "Raw G carries exactly one future-D observation; no partition-cardinality advantage over that baseline.",
+      "outputs": [
+        "Self-contained attributed argument",
+        "Explicit finite counterexample to the insufficient old-coordinate criterion",
+        "Clear novelty and finite/infinite scope disposition",
+        "Scoped BUNDLE and optional METHODS/cartography"
+      ],
+      "stop": "No empirical CA classification or radius/infinite-state claim; known-baseline equivalence is a successful outcome."
+    },
+    {
+      "label": "AR26-PILOT",
+      "mode": "conditional exact finite experiment",
+      "requires": [
+        "Accepted independent exact-result review of AR26-SOURCE",
+        "Accepted independent exact-result review of AR26-BASELINE",
+        "Source-pinned synthesis identifies a distinct remaining cost or representation question not already settled by existing work"
+      ],
+      "question": "Can current-closure-witness-guided feature selection yield an exactly closed, useful representation at a defensible cost on the fixed corpus?",
+      "corpus": {
+        "eca_rules": [
+          30,
+          90,
+          110,
+          184
+        ],
+        "ring_lengths": [
+          6,
+          8,
+          10
+        ],
+        "boundary": "periodic",
+        "update": "synchronous",
+        "states": "all binary states 0..2^n-1 in each case",
+        "case_count": 12,
+        "bit_convention": "bit i is site i; E(s)_i = (rule >> (4*s_(i-1)+2*s_i+s_(i+1))) & 1; indices modulo n",
+        "seed": "D(s)=s XOR E(s)"
+      },
+      "feature_dictionary": [
+        {
+          "id": "adjacent-parity",
+          "formula": "h(s)_i=s_i XOR s_(i+1)",
+          "radius": 1,
+          "evolution_calls": 0
+        },
+        {
+          "id": "birth-mask",
+          "formula": "h(s)_i=(1-s_i) AND E(s)_i",
+          "radius": 1,
+          "evolution_calls": 1
+        },
+        {
+          "id": "pair-product",
+          "formula": "h(s)_i=s_i AND s_(i+1)",
+          "radius": 1,
+          "evolution_calls": 0
+        },
+        {
+          "id": "two-step-change",
+          "formula": "h(s)_i=s_i XOR E(E(s))_i",
+          "radius": 2,
+          "evolution_calls": 2
+        }
+      ],
+      "selector": {
+        "max_added_channels": 2,
+        "start": "Q=D",
+        "violation_pairs": "unordered distinct states x<y with Q(x)=Q(y) and Q(E(x))!=Q(E(y)); entire current Q is used on both sides",
+        "score": "For each unused candidate h, count current violation pairs with h(x)!=h(y); choose largest count",
+        "tie_break": "ascending feature ID lexicographically",
+        "update": "append the selected channel to Q and recheck the entire new Q successor over all states",
+        "stop": "Stop when full closure holds, two channels were added, or the best score is zero; preserve witnesses and every stage.",
+        "interpretation": "A frozen candidate heuristic, not a proved monotone or efficient algorithm. Candidate evaluation/search costs are charged; no future-partition oracle is available to this selector."
+      },
+      "baselines": [
+        {
+          "id": "seed-only",
+          "definition": "Q=D"
+        },
+        {
+          "id": "future-output",
+          "definition": "Q_t=(D,D o E,...,D o E^t), t=0,1,2; charge temporal lookahead and all coordinate updates"
+        },
+        {
+          "id": "raw-g",
+          "definition": "Q=(D,G), G=D o E XOR E o D; verify partition equality with future-output t=1"
+        },
+        {
+          "id": "stable-partition",
+          "definition": "Generic exact successor partition refinement from D until stable; record implementation, state/edge operations, passes and construction/storage cost; do not impute Hopcroft complexity"
+        },
+        {
+          "id": "fixed-feature-order",
+          "definition": "Append up to two features in ascending feature-ID order, rechecking full closure after each; same channel budget"
+        },
+        {
+          "id": "best-of-dictionary",
+          "definition": "Evaluate every subset of 0,1,2 features (11 subsets total); retain Pareto-optimal closed candidates and all full-closure statuses; explicitly label as hindsight baseline and charge enumeration/verification"
+        },
+        {
+          "id": "full-state",
+          "definition": "Q=s; closed with no compression; upper control"
+        },
+        {
+          "id": "constant",
+          "definition": "Q=0; closed but inadmissible if it fails to preserve nonconstant D; degeneracy control, never a successful seed-preserving repair"
+        }
+      ],
+      "metrics": [
+        "domain_state_count",
+        "seed_preservation",
+        "full_observer_closure",
+        "explicit_collision_witness_if_false",
+        "attainable_observer_states",
+        "encoded_bits_and_information_partition",
+        "feature_radius",
+        "temporal_lookahead",
+        "observation_operation_counts",
+        "quotient_update_operations_or_table_size",
+        "discovery_search_cost",
+        "verification_cost",
+        "separate_optional_wall_time_and_environment"
+      ],
+      "missing_metrics": "null/unmeasured, never zero; no adding incompatible units",
+      "progress_reporting": [
+        "Separate a refinement that adds information from a cheaper computation on an unchanged partition",
+        "Do not infer monotonic decrease of one-step closure collisions",
+        "Full closure is always certified directly on the entire enlarged observer",
+        "Any stable-future-partition diagnostic is paid analysis and alone does not certify closure for arbitrary finer observations"
+      ],
+      "outputs": [
+        "Frozen implementation and environment",
+        "Exact per-case/per-stage data",
+        "Collision witnesses for all failed closure claims",
+        "Pareto comparison including construction/storage/search/verification",
+        "Negative outcomes and scoped graph candidates"
+      ],
+      "stop": "After exactly the frozen 12 cases; no post-outcome feature/rule/ring tuning, larger sweep, infinite-CA inference or claim of cryptographic advantage.",
+      "cost_accounting": "Feature evolution_calls are naive standalone indications, not measured results. Record total and incremental E evaluations and charge shared subexpressions once under the same policy for every candidate/baseline. Report the operation model and actual costs separately."
+    }
+  ],
+  "independence": "Every admitted scientific result requires eligible exact-result review; source authors/import preparers and adopted contributors remain recorded. This file grants no identity or admission.",
+  "completion": "At most three scientific units; terminal synthesis after reviews, no_continuation=true. If conditional pilot gate fails, close after the two audits with reasons.",
+  "graph_policy": "Accepted BUNDLE/METHODS plus separate review and trusted projection only; external source methods and proposed wet generalizations are distinct; analogy is not evidence of equivalence."
+}

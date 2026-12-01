@@ -12,6 +12,11 @@ a new inverse theorem, nilsequence cancellation estimate or Chowla proof.
 The quadratic composition remains conditional on GRH and the earlier
 contributor lifting claims. All work here awaits lab assessment.
 
+**Follow-up:** [HEISENBERG-EXCEPTIONS.md](HEISENBERG-EXCEPTIONS.md) gives the
+conditional exception-removal argument for the first Heisenberg model,
+including the enlarged scale regime and partial-interval bounds. It does
+not supply the remaining nonabelian extraction or lifting steps.
+
 ## Exact normalization, including the growing prime modulus
 
 Let `D>=1` be an integer, let `5D<p<10D` be prime, and let `u:[1,D]->C`

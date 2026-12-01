@@ -50,9 +50,12 @@ consequence at the recorded scales, subject to validity of the earlier
 structural claims. This composed claim awaits lab assessment. The
 [local U3 bridge](three-point-transfer/LOCAL-U3-BRIDGE.md) now matches the exact
 cyclic normalization to the interval inverse theorem and identifies the
-additional two-step nilsequence input. The next target is short-scale
-exception removal in the first Heisenberg model, including the enlarged
-scale range and partial-interval estimates it needs. Arithmetic centering,
+additional two-step nilsequence input. The
+[Heisenberg exception argument](three-point-transfer/HEISENBERG-EXCEPTIONS.md)
+now removes the two lower-dimensional large-sieve alternatives in that model,
+conditionally on the quadratic chain, with the enlarged scale range and
+partial-interval estimates checked. The next target is initial Heisenberg
+relation extraction with ordered smooth and lattice factors. Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 
 ## Origin and intended result

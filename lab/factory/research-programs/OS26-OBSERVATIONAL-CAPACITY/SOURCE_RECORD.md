@@ -11,7 +11,7 @@
 
 ## Existing source-pinned lab materials
 
-- Prior [Noether/observer-duality note](../../../docs/research-notes/2026-12-01-noether-observer-duality.md), *unassessed*.
+- Prior [Noether/observer-duality note](../../../../docs/research-notes/2026-12-01-noether-observer-duality.md), *unassessed*.
 - [AR26 packet](../AR26-CONSTRUCTIVE-CLOSURE.md), original source-pinned program.
 - [ET26 packet](../ET26-LOCAL-OBSERVER-COST.md), original source-pinned program.
 - [HP26 spectral program](../HP26-SPECTRAL-STRUCTURE.md), stopped: source atlas and controls on spectral carriers, marked functionals and input dependence. Do not revive.

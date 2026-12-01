@@ -76,8 +76,11 @@ roots without a fiber-size loss and constructs many initial clusters from
 the one-layer graph. The [edge lift](three-point-transfer/HEISENBERG-EDGE-LIFT.md)
 preserves an old edge exactly when a compatible member-pair witness is supplied.
 The [covered-edge count](three-point-transfer/HEISENBERG-COVERED-EDGES.md)
-bounds failures for the actual fixed clusters. Proving that many old edges
-have both endpoints covered at the same lifting label is the next target. Arithmetic centering,
+bounds failures for the actual fixed clusters. A
+[coloring obstruction](three-point-transfer/HEISENBERG-COVERAGE-OBSTRUCTION.md)
+shows that selecting only active initial occurrences cannot guarantee any
+covered edges. The next target is compatible transported families that admit
+inactive occurrences. Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 
 ## Origin and intended result

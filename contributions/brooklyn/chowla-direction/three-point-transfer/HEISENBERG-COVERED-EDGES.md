@@ -28,6 +28,11 @@ Their Liouville production retains the earlier GRH and contributor-claim
 dependencies. No tower, full nilsequence/U3 cancellation, quantitative RMS,
 full twisted moment M or Chowla is established.
 
+**Follow-up:** [HEISENBERG-COVERAGE-OBSTRUCTION.md](HEISENBERG-COVERAGE-OBSTRUCTION.md)
+constructs a dense subgraph preserving original analytic data but giving zero
+coverage for EVERY selection supported on its active occurrences. The next
+route must admit additional occurrences through proved compatibility.
+
 ## Fixed data and covered edges
 
 Let A be a finite 1-separated set of normalized positions, N=|A|, with

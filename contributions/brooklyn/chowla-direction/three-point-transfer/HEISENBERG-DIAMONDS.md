@@ -21,6 +21,11 @@ successive paths. We supply explicit short-scale domains, constants and
 witness counts. This is not the earlier scalar root-lifting construction,
 and no novelty claim is made.
 
+**Follow-up:** [HEISENBERG-PATH-BUDGET.md](HEISENBERG-PATH-BUDGET.md) now
+audits growing paths. It gives polynomial left-error growth, but stops the
+direct extension of the published cycle certificate at the recorded bins.
+It does not show that actual common-prime intersections are empty.
+
 ## Inputs and statement
 
 Use the Heisenberg model and H_d=Poly((1/d)Z -> Gamma) from HEISENBERG-CRT.

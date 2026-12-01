@@ -1,0 +1,61 @@
+{
+  "schema": "lab-visitor-review-block-observation-v1",
+  "recorded_by": "FRONT_DESK",
+  "recorded_at": "2026-12-01T15:55:24.890Z",
+  "reason": "reviewer-unavailable",
+  "task_id": "method-review:c117f42bdfe39c779cbdfa49",
+  "target_commit": "853e5a74c3437921cd0a067a0951206ac1f702c0",
+  "target_methods": [
+    {
+      "commit": "853e5a74c3437921cd0a067a0951206ac1f702c0",
+      "method_id": "fixed-lattice-prime-filtration",
+      "method_sha256": "5b3295bdbcfbadd20f6f29b6fcf39552edaa9cdb28bb78525c9b780afc2303d9",
+      "path": "lab/factory/cultivation/runs/maint:CURATOR-open-1e6c9ea1-ac80-8333-9b42-dbf35d584152-retry2-r631/1e6c9ea1-ac80-8333-9b42-dbf35d584152/METHODS.json",
+      "repository": "bombadil-labs/ym-frontier-lab"
+    }
+  ],
+  "coordination_commit": "661d49f3b67fe6a2551043d77599a09c9001e524",
+  "revision": 802,
+  "canonical_observation": {
+    "status": "ready",
+    "owner": null,
+    "attempt": 0,
+    "target_authors": [
+      "CURATOR",
+      "W2"
+    ],
+    "existing_grant": false,
+    "live_visitor": false,
+    "created_at": "2026-11-28T16:39:05.293190Z"
+  },
+  "runtime_observations": [
+    {
+      "worker_id": "W1",
+      "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
+      "run_id": "903917f1-e5a4-8321-84de-8338ba55634b",
+      "recorded_status": "completed",
+      "completed_at": "2026-12-01T15:03:12.088887Z",
+      "source": "automations.peek",
+      "reported_blocker": "The fixed-lattice method review remains visitor-dependent. Fresh independent subagent spawning remains unavailable."
+    },
+    {
+      "worker_id": "W3",
+      "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
+      "run_id": "1a37a096-d0b0-8331-ac1b-38c60519f7ed",
+      "recorded_status": "in_progress",
+      "source": "automations.peek",
+      "canonical_current_task": "plan:ar26-constructive-closure:frontdesk:authorize-ar26-constructive-closure-20261201-v1"
+    }
+  ],
+  "contributor_exclusions": {
+    "excluded_residents": [
+      "W2"
+    ],
+    "other_target_authors": [
+      "CURATOR"
+    ],
+    "source": "canonical target_authors; no contributor exclusion inferred for W1/W3"
+  },
+  "user_request": "I'm seeing some gateway failures reported by workers, and it looks like we need some visitors. Take a look?",
+  "decision": "Provision one fresh context for the existing ready exact method review under standing recovery authority. Preserve actual author exclusions. No live attempt is replaced and no new research is activated."
+}

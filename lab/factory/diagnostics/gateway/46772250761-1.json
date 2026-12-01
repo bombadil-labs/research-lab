@@ -1,0 +1,58 @@
+{
+  "schema": "lab-gateway-diagnostics-v1",
+  "started_at": "2026-12-01T23:42:37.407608Z",
+  "run_id": "46772250761",
+  "run_attempt": "1",
+  "event": "push",
+  "status": "success",
+  "stage": "discovery",
+  "failures": [],
+  "commands_processed": 1,
+  "updated_at": "2026-12-01T23:44:55.210889Z",
+  "state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 832,
+    "observed_at": "2026-12-01T23:44:52.684532Z",
+    "mode": "running",
+    "running_admissions": 1,
+    "ready_tasks": 2,
+    "issue_count": 3,
+    "issues": [
+      {
+        "code": "expired-admission",
+        "task_id": "plan:ar26-constructive-closure:frontdesk:authorize-ar26-constructive-closure-20261201-v1",
+        "worker_id": "W1",
+        "kind": "plan",
+        "silent_seconds": 5827,
+        "recovery_candidate": false,
+        "next_check": "inspect-partial-namespace-and-accepted-handoffs"
+      },
+      {
+        "code": "ready-task-resource-blocked",
+        "task_id": "ET26-AUDIT-R-64c0882d-S",
+        "blocked_by": [
+          "plan:ar26-constructive-closure:frontdesk:authorize-ar26-constructive-closure-20261201-v1"
+        ],
+        "resource_keys": [
+          "publication"
+        ]
+      },
+      {
+        "code": "ready-task-resource-blocked",
+        "task_id": "plan:os26-capacity-under-observation:frontdesk:authorize-os26-observational-capacity-20261201-v1",
+        "blocked_by": [
+          "plan:ar26-constructive-closure:frontdesk:authorize-ar26-constructive-closure-20261201-v1"
+        ],
+        "resource_keys": [
+          "publication"
+        ]
+      }
+    ],
+    "truncated": false,
+    "observation_only": true
+  },
+  "completed_at": "2026-12-01T23:44:55.210856Z",
+  "requests": 565,
+  "read_retries": 0,
+  "archive_cache_hits": 103
+}

@@ -101,8 +101,13 @@ and terminal conditions placing source and target families under fixed
 regular roots. The [finite-region lift](three-point-transfer/HEISENBERG-REGION-LIFT.md)
 now preserves every internal retained edge with its original error, using
 one fixed terminal root per vertex and an explicit finite tolerance ladder.
-It also bounds an absolute boundary cut. The next task is to establish
-enough internal edge density for a lift-or-restrict argument.
+It also bounds an absolute boundary cut. The
+[density and tolerance audit](three-point-transfer/HEISENBERG-LIFT-OR-RESTRICT.md)
+now gives a conditional lift-or-restrict alternative, but stops the
+recorded extraction/seed/backward-tolerance prescription: its required
+depth and tolerance cannot satisfy their certificates together. The next
+task is to test an anchored-error propagation mechanism that could remove
+that dependency; larger prime counts alone do not repair it.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

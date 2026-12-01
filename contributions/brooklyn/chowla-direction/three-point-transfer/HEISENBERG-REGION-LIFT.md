@@ -7,6 +7,12 @@ inside the same terminal eligible class. A cut of the region also has a
 controlled absolute boundary. Neither internal edge density nor growing
 tower height follows from this statement alone.
 
+**Follow-up:** [HEISENBERG-LIFT-OR-RESTRICT.md](HEISENBERG-LIFT-OR-RESTRICT.md)
+proves a conditional density alternative with a sharper density-weighted
+boundary budget, then shows that the recorded extraction/seed and backward-
+tolerance certificates cannot close their coupled depth prescription.
+That limitation concerns those sufficient certificates, not actual density.
+
 This continues [HEISENBERG-LIFT-EXCEPTIONS.md](HEISENBERG-LIFT-EXCEPTIONS.md),
 at `43710916fa79ccc90e797573859a513889f7e24f`, using the contributor
 [COVERING](HEISENBERG-COVERING.md), [REPLICATION](HEISENBERG-REPLICATION.md)

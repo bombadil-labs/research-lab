@@ -16,6 +16,13 @@ Appendix C](https://arxiv.org/html/2007.15644v3). The finite group deduction
 below is contributor written mathematics awaiting assessment, not a claim
 from that source, a numerical experiment, a formal build or a novelty claim.
 
+**Follow-up:** [COMMON-FIXED-POINT](HEISENBERG-COMMON-FIXED-POINT.md)
+stops full-rank coverage using ONLY balanced cycles at fixed density:
+the retained directed Q graph would have fewer than16NM(ceil(log_2 N)+1)
+edges. The criterion here remains valid, but the next target is a shared
+fixed point, permitting nonidentity cycle actions. Exact congruences for
+that target are given there; feasibility remains unproved.
+
 ## Actual edge permutations in a common coordinate system
 
 Fix an ODD prime t, absent from every used prime label. Let Lambda consist

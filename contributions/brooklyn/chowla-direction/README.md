@@ -133,8 +133,12 @@ forcing identity on every root class. The
 now proves that the actual transports form a finite solvable group, so
 integer cycle-lattice coverage is sufficient for compatibility. Exact
 extraction buckets compress the remaining independent obligations to
-O(NM), without dropping their original edges. Producing enough certified
-mixed cycles, or repairing the rest at small weighted cost, remains open.
+O(NM), without dropping their original edges. The
+[common-fixed-point audit](three-point-transfer/HEISENBERG-COMMON-FIXED-POINT.md)
+now shows that balanced cycles alone cannot provide full-rank coverage
+at fixed graph density. It gives exact horizontal and central congruences
+for a shared root choice, allowing nonidentity cycle actions. Establishing
+their feasibility on useful weighted mass is the next obligation.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

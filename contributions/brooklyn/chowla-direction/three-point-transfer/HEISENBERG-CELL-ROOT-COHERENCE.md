@@ -18,6 +18,12 @@ certification, with their original/transitive MRTTZ and Pilatte/Walsh
 attribution. These are written contributor deductions awaiting assessment,
 not an experiment, compiled proof, independent validation or novelty claim.
 
+**Follow-up:** [FLEXIBLE-ROOTS](HEISENBERG-FLEXIBLE-ROOTS.md) removes
+the lifting-prime label at an explicit O(NM) edge/pair cost. Remaining
+cells extend any one prescribed root uniquely, and actual edges become
+bijective constraints. Compatibility around inter-cell cycles remains
+unproved; this cut does not retain the prior selected-anchor certificate.
+
 ## A coherent lift of one fine-complete cell
 
 Supply a finite cell B={(x_i,r_i)} with at least two distinct prime

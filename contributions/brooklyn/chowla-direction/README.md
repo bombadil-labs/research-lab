@@ -122,7 +122,10 @@ and repairing the depth budget remain separate obligations. The
 [cell-root compatibility audit](three-point-transfer/HEISENBERG-CELL-ROOT-COHERENCE.md)
 now lifts one cell with all fine errors exactly retained, while a finite
 control distinguishes those local choices from globally graph-compatible
-roots. The next target is a quantitative budget for resolving those conflicts.
+roots. The [flexible-root reduction](three-point-transfer/HEISENBERG-FLEXIBLE-ROOTS.md)
+now removes pinned labels at O(NM) edge/pair cost and expresses the
+remaining choices as bijections. The next target is compatibility around
+cycles, with graph-edge, cell-mass and degree costs counted together.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

@@ -118,7 +118,11 @@ freely chosen anchors. The [joint incidence bound](three-point-transfer/HEISENBE
 now counts actual co-transports with explicit fine-pair and selection losses.
 After coarse completion, one transport path certifies the finer target error.
 Producing the required cells and fine-pair bounds, choosing compatible roots,
-and repairing the depth budget remain separate obligations.
+and repairing the depth budget remain separate obligations. The
+[cell-root compatibility audit](three-point-transfer/HEISENBERG-CELL-ROOT-COHERENCE.md)
+now lifts one cell with all fine errors exactly retained, while a finite
+control distinguishes those local choices from globally graph-compatible
+roots. The next target is a quantitative budget for resolving those conflicts.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

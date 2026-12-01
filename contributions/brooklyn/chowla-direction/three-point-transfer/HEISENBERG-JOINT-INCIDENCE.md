@@ -22,6 +22,12 @@ These contributor dependencies are not independently re-proved here.
 The evidence is written mathematics awaiting lab assessment, not an
 experiment, formal build, independent validation or novelty claim.
 
+**Follow-up:** [CELL-ROOT-COHERENCE](HEISENBERG-CELL-ROOT-COHERENCE.md)
+separates these old-map target cells from cells among the next root maps.
+It lifts a single fine cell with its errors exactly preserved, but gives
+a finite control showing why graph-compatible choices need not preserve
+other old cells. Shared-root compatibility needs a quantitative budget.
+
 ## Cell inputs and the joint quantity
 
 Use N normalized 1-separated positions, centers c_x=d x, d=P ell,

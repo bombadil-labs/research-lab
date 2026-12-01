@@ -1,6 +1,10 @@
 name: Lab admission gateway
 
 on:
+  # Reconcile the original durable inbox even after a failed/coalesced push.
+  # This does not create research work or wake a worker identity.
+  schedule:
+    - cron: '17 * * * *'
   push:
     branches:
       - main
@@ -9,15 +13,21 @@ on:
       - research/commands-w3
       - research/commands-health
       - research/commands-curator
+      - research/discovery-scout
+      - 'research/commands-visitor-*'
     paths:
       - 'lab/factory/commands/**'
+      - 'lab/factory/discovery/scans/**'
+      - 'lab/factory/DISCOVERY.json'
       - 'lab/factory/engine/**'
       - 'lab/factory/tests/**'
       - 'lab/factory/knowledge/seed-records.json'
       - 'lab/factory/knowledge/methods/**'
       - 'lab/factory/ADMISSION.json'
+      - 'lab/factory/CONTROL.json'
       - 'lab/factory/authorizations/**'
       - '.github/workflows/lab-admission.yml'
+      - '.github/workflows/lab-admission-runner.yml'
   workflow_dispatch:
     inputs:
       operation:
@@ -35,26 +45,9 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: lab-admission-gateway-v3
-  cancel-in-progress: false
-
+# Push workflows are read from the pushed branch. Keep this caller stable;
+# execution settings live on trusted main even when a command lane is old.
 jobs:
   admit:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Checkout trusted main code, never command-branch code
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: main
-          persist-credentials: false
-      - name: Run control, knowledge and crash-recovery tests
-        run: python3 -m unittest discover -s lab/factory/tests -v
-      - name: Exercise repeatable local graph projection
-        run: |
-          python3 lab/factory/engine/knowledge.py lab/factory/knowledge/seed-records.json --output /tmp/lab-graph.json --sqlite /tmp/lab-graph.sqlite --related intuition:IP-09
-      - name: Admit durable commands and rebuild projections
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 lab/factory/engine/runner.py
+    uses: bombadil-labs/research-lab/.github/workflows/lab-admission-runner.yml@main
+

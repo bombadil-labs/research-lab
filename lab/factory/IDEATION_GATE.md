@@ -167,3 +167,32 @@ the existing two-execution-retry cap; repeated failure requires assessment of
 a smaller ideation pass rather than silent extension. Parallel recovery retains
 `preparing_proposal` and engine mode `running`, leaving recorded background
 work intact. No approval hold or schedule change is implied.
+
+## Explicit portfolio supersession (December 1, operational repair)
+
+With CONTROL's `on_exhaustion.ideation_supersession` set to
+`explicit-portfolio-v1`, a new authenticated `authorize_portfolio` decision
+atomically supersedes an unfinished running ideation admission. The gateway
+inventories every file in its current and earlier proposal run namespaces at
+the exact coordination commit used for state publication. It preserves those
+immutable references as **deferred-unapproved**, retains the original owner in
+attempt history, advances the generation, cancels the obsolete task, and frees
+only that owner's matching worker slot. The newly authorized portfolio and the
+supersession enter the same accepted transition. Old recorded CONTROL contexts
+retain their original behavior during replay.
+
+For a portfolio already admitted by the older implementation, the front desk
+can record `supersede_ideation` with the exact task, source run and generation,
+and the ID of the accepted `authorize_portfolio` event that followed that
+admission. This requires an actual user-backed recovery decision and the same
+pinned namespace evidence. An optional original rejected proposal command and
+receipt can be pinned and verified as provenance; their rejection is unchanged.
+
+Supersession revokes logical admission without asserting that a process has
+died. Any later writes remain in the original run namespace; the old owner
+cannot complete or revive the cancelled task. Preserved proposals are neither
+accepted slates nor activated research. Do not resubmit the old `propose`
+command after supersession. A later choice of that work needs its own normal
+accepted authorization. Manual pauses, other approval holds, and accepted
+proposal slates retain their existing rules. Ready or unowned preparation
+tasks require separate assessment and fail closed on this path.

@@ -14,6 +14,11 @@ retention or a growing-height lifting tower. The density certificate is a
 constant times delta^36, so repeated use introduces a serious density cost.
 No correlation on an enlarged parent interval is inferred.
 
+**Follow-up:** [HEISENBERG-DEPTH-BUDGET.md](HEISENBERG-DEPTH-BUDGET.md)
+retains both supplied edge orientations without increasing the error,
+then shows that blind iteration of this density floor certifies only
+O(log log M) levels. This is a certificate limit, not actual impossibility.
+
 The source strategy is Pilatte,
 [arXiv:2604.26564v1, Section 8.4](https://arxiv.org/html/2604.26564v1#S8.SS4),
 including its transport-failure count. The finite averaging mechanism is

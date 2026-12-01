@@ -18,6 +18,11 @@ those notes remain in force. This is written contributor work awaiting
 assessment, not an experiment, compiled proof, independent validation
 or novelty claim. No near-all compatible assignment is asserted.
 
+**Follow-up:** [CYCLE-CERTIFICATE](HEISENBERG-CYCLE-CERTIFICATE.md)
+gives a sufficient test for an actual balanced cycle to act identically
+on every root class, with primitive integer dilations and explicit
+error/length costs. Coverage by such cycles remains unproved.
+
 ## Uniform loss and degree budget
 
 Let Q be a supplied sharp graph on N normalized 1-separated vertices,

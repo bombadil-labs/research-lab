@@ -126,6 +126,10 @@ roots. The [flexible-root reduction](three-point-transfer/HEISENBERG-FLEXIBLE-RO
 now removes pinned labels at O(NM) edge/pair cost and expresses the
 remaining choices as bijections. The next target is compatibility around
 cycles, with graph-edge, cell-mass and degree costs counted together.
+The [cycle certificate](three-point-transfer/HEISENBERG-CYCLE-CERTIFICATE.md)
+now gives explicit balance, ordered-error and primitive-length tests
+forcing identity on every root class. Showing that enough cycles pass
+these tests, or repairing the rest at small cost, remains open.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

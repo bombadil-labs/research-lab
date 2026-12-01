@@ -70,8 +70,11 @@ left-error growth polynomially but finds that the published growing-cycle
 witness certificate does not reach the recorded bins. That direct extension
 is stopped. The [local root lemma](three-point-transfer/HEISENBERG-ROOTS.md)
 now counts the exact dilation fibers and retains the sharper of two
-coprime-dilation errors on a sufficiently long common interval. The next
-target is selecting those roots compatibly for a finite family. Arithmetic centering,
+coprime-dilation errors on a sufficiently long common interval. The
+[family lift](three-point-transfer/HEISENBERG-FAMILY-LIFT.md) selects common
+roots without a fiber-size loss and constructs many initial clusters from
+the one-layer graph. Retaining comparisons between different lifted clusters
+is the next target. Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 
 ## Origin and intended result

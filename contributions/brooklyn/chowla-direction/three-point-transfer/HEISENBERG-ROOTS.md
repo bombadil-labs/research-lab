@@ -4,7 +4,11 @@ Integer dilation has exactly s^5 roots of each integer orbit in the standard
 Heisenberg polynomial space. Comparisons at two coprime dilations recover
 an undilated comparison with the sharper error UNCHANGED, provided the
 errors are small on a sufficiently long common interval. Selecting compatible
-roots across a graph remains open.
+roots across a graph remains open at this stage.
+
+**Follow-up:** [HEISENBERG-FAMILY-LIFT.md](HEISENBERG-FAMILY-LIFT.md)
+selects roots for finite families without a p^5 loss and supplies many
+initial clusters. Retention between lifted clusters remains unresolved.
 
 This begins the alternative identified in
 [HEISENBERG-PATH-BUDGET.md](HEISENBERG-PATH-BUDGET.md), at

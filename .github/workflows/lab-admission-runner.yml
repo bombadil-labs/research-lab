@@ -1,0 +1,68 @@
+name: Trusted lab admission runner
+
+# Invoked by the stable entry workflow on main and every command lane.
+# The caller's event, actor and repository context retain the existing guards.
+on:
+  workflow_call:
+
+permissions:
+  contents: write
+
+# Keep serialization here only. Repeating this group in the caller can block
+# the caller on its own nested workflow. Existing older callers share the group.
+concurrency:
+  group: lab-admission-gateway-v3
+  cancel-in-progress: false
+
+jobs:
+  admit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout trusted main code, never command-branch code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Warm immutable archive cache without per-object REST reads
+        continue-on-error: true
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: research/project-coordination
+          path: .lab-coordination-cache
+          persist-credentials: false
+          sparse-checkout: lab/factory/storage
+          fetch-depth: 1
+      - name: Run control, knowledge and crash-recovery tests
+        run: python3 -m unittest discover -s lab/factory/tests -v
+      - name: Exercise repeatable local graph projection
+        run: |
+          python3 lab/factory/engine/knowledge.py lab/factory/knowledge/seed-records.json --output /tmp/lab-graph.json --sqlite /tmp/lab-graph.sqlite --related intuition:IP-09
+      - name: Admit durable commands and rebuild projections
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LAB_ARCHIVE_CACHE_DIR: ${{ github.workspace }}/.lab-coordination-cache/lab/factory/storage
+          LAB_GATEWAY_DIAGNOSTICS: ${{ github.workspace }}/gateway-diagnostics.json
+        run: python3 lab/factory/engine/runner.py
+      - name: Preserve sanitized gateway diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gateway-diagnostics-${{ github.run_id }}-${{ github.run_attempt }}
+          path: gateway-diagnostics.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Show sanitized diagnostic summary
+        if: always()
+        run: |
+          if [ -f gateway-diagnostics.json ]; then
+            python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          data = json.loads(Path('gateway-diagnostics.json').read_text())
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+              out.write('### Gateway diagnostic\n\n```json\n' + json.dumps(data, indent=2) + '\n```\n')
+          PY
+          fi
+
+

@@ -220,9 +220,11 @@ A supplied configuration violating (4) under these hypotheses would
 refute the selection claim. This bounded investigation stops at the
 selection estimate and its conditional replication consequence.
 
+[QUADRATIC-EDGE-LIFT.md](QUADRATIC-EDGE-LIFT.md) now proves the sharp
+actual lifted-edge comparison from a supplied replicated witness.
 Next, fit finite propagation and root normalization into one consistent
-set of scale and size budgets, then prove the sharp auxiliary comparison
-for the actual lifted phases. Near-all retention of lifted relations is
+set of scale and size budgets so that the required member errors hold
+for graph-wide root choices. Near-all retention of lifted relations is
 still unproved. A long tower, global structure, full nilsequence control,
 weighted RMS centering and the full twisted moment M also remain open
 obligations of this research route. No new arithmetic cancellation is

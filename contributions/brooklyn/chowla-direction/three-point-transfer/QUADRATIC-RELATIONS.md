@@ -148,6 +148,12 @@ where `s,r` are primes in `[P,2P]`, (13) gives
 correctly dilated comparison interval. **Producing the witness bound for
 enough edges is still required.** It does not follow merely from (13).
 
+[QUADRATIC-EDGE-LIFT.md](QUADRATIC-EDGE-LIFT.md) derives the auxiliary
+comparison from an explicit transported member pair with a distinct
+prime label. It preserves separate coefficient budgets at real physical
+anchors. Supplying compatible roots and witnesses throughout the graph
+remains a separate obligation.
+
 The source's normalization matters. In Pilatte Section 2.5 an original
 physical interval of length `ell` gives normalized positions
 `x=c_x/ell` and configuration precision `h=ell/P`. During the source's

@@ -6,6 +6,11 @@ then retains ALL its members and the first anchor's error exactly. A
 second lemma constructs the required comparisons from two external common
 neighbors. Both statements require explicitly aligned physical domains.
 
+**Follow-up:** [HEISENBERG-EDGE-LIFT.md](HEISENBERG-EDGE-LIFT.md) preserves
+cross-cluster edges from supplied compatible member-pair witnesses, with
+explicit domain and fixed-tolerance costs. Selecting enough such witnesses
+remains unresolved.
+
 This continues [HEISENBERG-ROOTS.md](HEISENBERG-ROOTS.md), pinned at
 `3b4685680fc5765a04bf1817e1bbeebf5e29267a`. It is local written contributor
 work awaiting assessment, not independent lab validation or formal proof.

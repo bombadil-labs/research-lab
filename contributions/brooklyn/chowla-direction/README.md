@@ -73,8 +73,9 @@ now counts the exact dilation fibers and retains the sharper of two
 coprime-dilation errors on a sufficiently long common interval. The
 [family lift](three-point-transfer/HEISENBERG-FAMILY-LIFT.md) selects common
 roots without a fiber-size loss and constructs many initial clusters from
-the one-layer graph. Retaining comparisons between different lifted clusters
-is the next target. Arithmetic centering,
+the one-layer graph. The [edge lift](three-point-transfer/HEISENBERG-EDGE-LIFT.md)
+preserves an old edge exactly when a compatible member-pair witness is supplied.
+Finding those witnesses coherently for many edges is the next target. Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 
 ## Origin and intended result

@@ -15,6 +15,12 @@ transitive attributions remain. This is written contributor mathematics
 awaiting assessment, not an experiment, formal build, independent
 validation or novelty claim.
 
+**Follow-up:** [CYCLE-COVERAGE](HEISENBERG-CYCLE-COVERAGE.md) identifies
+the finite solvable group containing the actual root transports. Integer
+cycle-lattice coverage, or its specified modular relaxation, suffices for
+global compatibility; exact extraction buckets compress the residual
+obligations. Coverage of that residual graph remains unproved.
+
 ## Ordered comparisons and primitive integer dilations
 
 Supply a closed walk x_0,...,x_k=x_0, k>=2, with the SAME polynomial

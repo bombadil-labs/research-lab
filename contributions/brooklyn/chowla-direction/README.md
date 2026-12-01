@@ -128,8 +128,13 @@ remaining choices as bijections. The next target is compatibility around
 cycles, with graph-edge, cell-mass and degree costs counted together.
 The [cycle certificate](three-point-transfer/HEISENBERG-CYCLE-CERTIFICATE.md)
 now gives explicit balance, ordered-error and primitive-length tests
-forcing identity on every root class. Showing that enough cycles pass
-these tests, or repairing the rest at small cost, remains open.
+forcing identity on every root class. The
+[cycle coverage reduction](three-point-transfer/HEISENBERG-CYCLE-COVERAGE.md)
+now proves that the actual transports form a finite solvable group, so
+integer cycle-lattice coverage is sufficient for compatibility. Exact
+extraction buckets compress the remaining independent obligations to
+O(NM), without dropping their original edges. Producing enough certified
+mixed cycles, or repairing the rest at small weighted cost, remains open.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

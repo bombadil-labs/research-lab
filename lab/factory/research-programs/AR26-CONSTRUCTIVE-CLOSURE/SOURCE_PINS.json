@@ -1,0 +1,225 @@
+{
+  "retrieved_at": "2026-12-01T15:15:43.350781+00:00",
+  "external_sources": [
+    {
+      "repository": "anthropics/formal-math",
+      "commit": "487d55985d80f85f6b749248c513ec43eae38336",
+      "path": "lattices/README.md",
+      "url": "https://raw.githubusercontent.com/anthropics/formal-math/487d55985d80f85f6b749248c513ec43eae38336/lattices/README.md",
+      "sha256": "646a341e253ee4ec388eaa2ea25fc81d8c5284d1838b74d12b96c40da096f4bf",
+      "bytes": 7102,
+      "title": "Four papers on lattices: a Lean 4 formalization",
+      "role": "Authorship and formalization claims; no local Lean build"
+    },
+    {
+      "repository": "anthropics/formal-math",
+      "commit": "487d55985d80f85f6b749248c513ec43eae38336",
+      "path": "lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf",
+      "url": "https://raw.githubusercontent.com/anthropics/formal-math/487d55985d80f85f6b749248c513ec43eae38336/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf",
+      "sha256": "7b71950d47bea41760b3e32908c7f90f470074d2d8e289c5daec01c139559b22",
+      "bytes": 2777948,
+      "title": "Galactic quasi-polynomial quantum algorithms for integral and module lattices",
+      "pages_read": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        43,
+        92,
+        93,
+        94,
+        95,
+        100
+      ],
+      "claim_sections": [
+        "Overview",
+        "14.2",
+        "Lemma 15.11"
+      ],
+      "authors": [
+        "Anthropic"
+      ],
+      "publication": "November 2026",
+      "announced": "2026-11-30"
+    },
+    {
+      "repository": "anthropics/formal-math",
+      "commit": "487d55985d80f85f6b749248c513ec43eae38336",
+      "path": "lattices/papers/02-search-svp-to-sis-and-lwe.pdf",
+      "url": "https://raw.githubusercontent.com/anthropics/formal-math/487d55985d80f85f6b749248c513ec43eae38336/lattices/papers/02-search-svp-to-sis-and-lwe.pdf",
+      "sha256": "98374475fc7853a167716b524bef3ac093ca60a5c93b27e9af8b3974aaa78eb3",
+      "bytes": 1478704,
+      "title": "Approximate search SVP reduces to SIS and SIVP and, quantumly, to LWE and GapSVP",
+      "pages_read": [
+        3,
+        4,
+        5,
+        6,
+        29,
+        30,
+        31,
+        35
+      ],
+      "claim_sections": [
+        "Overview",
+        "Lemma 5.5",
+        "Lemma 5.7"
+      ],
+      "authors": [
+        "Anthropic"
+      ],
+      "publication": "November 2026",
+      "announced": "2026-11-30"
+    },
+    {
+      "title": "An n log n algorithm for minimizing states in a finite automaton",
+      "authors": [
+        "John Hopcroft"
+      ],
+      "publication": "January 1971",
+      "report": "STAN-CS-71-190",
+      "url": "https://www.cs.cmu.edu/~cdm/resources/Hopcroft1971.pdf",
+      "sha256": "2e21b62a19167da72ba546d1572db53a42c4bd6632d6907a78e39fdf4e600706",
+      "bytes": 554130,
+      "source_sections": [
+        "Introduction",
+        "Formal description",
+        "Correctness"
+      ],
+      "role": "Established successor partition-refinement baseline; no complexity claim for an unimplemented variant"
+    }
+  ],
+  "artifact_kind": "source identity and retrieval context; not scientific verification",
+  "source_record": "SOURCE_RECORD.md",
+  "context_sources": [
+    {
+      "title": "Initial Assessment of Anthropic’s Findings on Lattice Cryptography",
+      "authors": [
+        "Cryptography Incident Review Group"
+      ],
+      "date": "2026-11-30",
+      "url": "https://cirg.org/statements/1/",
+      "role": "External assessment and concrete-security limitations",
+      "immutable_version": null,
+      "verification": "Read at this URL during the source conversation; no independent full-proof or cost verification"
+    }
+  ],
+  "related_method_context": {
+    "coordination_commit": "15e575a07f753e6bad4a0c86b604773b4bb817d4",
+    "catalog_path": "lab/factory/knowledge/METHODS.json",
+    "methods": [
+      {
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "summary-collision",
+          "method_sha256": "f3bb97cdad000146ec72408531e4d975697535d098e3a1613c3adeeccd818928"
+        },
+        "title": "Find a same-summary, different-answer witness",
+        "scope": "A supplied finite state collection with deterministic exact summaries and deterministic exact target answers. Exhaustive adequacy applies only if the collection exhausts the declared domain.",
+        "review_state_at_snapshot": "supported-within-scope",
+        "limitations": [
+          "A sampled collision-free set is not a proof for unseen states.",
+          "Adequacy is relative to the chosen answer and context, not universal information preservation."
+        ]
+      },
+      {
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "gram-versus-index",
+          "method_sha256": "6c94fec651ea20991573d0b0c71895af55b39435630a3cd468c2e2276d8406d4"
+        },
+        "title": "Challenge geometric summaries with equal-Gram arithmetic controls",
+        "scope": "Explicit finite integer frames with a fixed ambient lattice and comparable real Gram/frame data.",
+        "review_state_at_snapshot": "supported-within-scope",
+        "limitations": [
+          "No geometric-to-arithmetic reconstruction follows from a positive frame bound alone."
+        ]
+      },
+      {
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "eee7ddc6bc2a6b0f1a9d9d5342d239829e7ada8a",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-d08a9822-7f10-8333-b2ee-b52578546530-r584/d08a9822-7f10-8333-b2ee-b52578546530/METHODS.json",
+          "method_id": "lift-class-quotient",
+          "method_sha256": "383ee31114e8366a2dcc772953453e0963e6e9dac2d3ae4c1321a0aa99b667c2"
+        },
+        "title": "First mod-four commutator coefficient modulo coefficient-even local lift changes",
+        "scope": "A fixed periodic binary ring of length n>=4, fixed radius-one translation-equivariant integer polynomial lift E and forward linear difference D_i=s_(i+1)-s_i, a fixed binary state s with even defect g_E(s)=D E(s)-E(Ds), and the affine family E+2H for radius-one translation-equivariant integer local polynomial H, with the full eight-Boolean-function perturbation image taken modulo 2.",
+        "review_state_at_snapshot": "supported-within-scope",
+        "limitations": [
+          "Not arbitrary bounded non-additive perturbation classes, arbitrary integer polynomial extensions, coordinate-specific perturbations, all higher coefficients, or a common lift across all states.",
+          "Even-valued changes need not be coefficient-even; the recorded rule 110 obstruction is erased by E-c(c-1) despite identical binary values.",
+          "Odd-unit conjugacy is separate. No RH, general p-adic, formal proof, novelty or measured cost claim."
+        ]
+      },
+      {
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "equivariance-uniqueness-gate",
+          "method_sha256": "0f6e887ec648bfb98d8a3d2313bc69d1b3de5237972d23a44b88aea4b0c5a5c4"
+        },
+        "title": "Use uniqueness to transport a chosen minimizer",
+        "scope": "A specified group action, invariant optimization problem, admissible branch and a proved unique minimizer in the claimed parameter range.",
+        "review_state_at_snapshot": "supported-within-scope",
+        "limitations": [
+          "Equivariance of an algebraic slice does not imply it has positive posterior mass."
+        ]
+      },
+      {
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "joint-liftability-quotient",
+          "method_sha256": "23dda11e46a50c49adc0456c1b778e9cdd3b5ec1d0c65f0d35763afaf2a7af46"
+        },
+        "title": "Measure the failure of image to commute with intersection",
+        "scope": "A fixed homomorphism and two specified submodules/lattices, with quotient groups defined on the actual common image.",
+        "review_state_at_snapshot": "supported-within-scope",
+        "limitations": [
+          "A toy same-prime obstruction does not identify the obstruction in an uninstantiated source family."
+        ]
+      },
+      {
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "survivor-obstruction-recursion",
+          "method_sha256": "81fed232776b5469647c369130ad603d73398864c2466b1b351774cd8326b624"
+        },
+        "title": "Track survivor sets separately from equation rank",
+        "scope": "A fixed finite state space, dynamics E and first obstruction set K1.",
+        "review_state_at_snapshot": "supported-within-scope",
+        "limitations": [
+          "Equation independence is not arithmetic vanishing multiplicity."
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "source_session_label": "anthropic-wet-intake-20261201-ab2b262fffb1",
+    "label_kind": "opaque archival label, not provider conversation ID or lab identity",
+    "contributors": [
+      "/root",
+      "/root/crypto_mechanism",
+      "/root/wet_bridge",
+      "/root/adversarial_bridge"
+    ],
+    "source_role": "import preparation and cross-domain interpretation",
+    "lab_review_state": "unassessed",
+    "experiments_performed": false,
+    "lean_build_performed": false,
+    "resident_identity_assumed": false,
+    "intake_quality_review": "Source-contributor documentation QA completed; not independent scientific assessment. JSON/design counts, whole-observer criterion, source distinctions and bounded scope checked."
+  },
+  "scope_warning": "Related-method assessments concern exact pre-existing definitions only. They do not assess this source packet or transfer. Paper matrix is a second-moment contrast, not generally conditional covariance; no native Groovy D/E/I identification established."
+}

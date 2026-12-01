@@ -13,6 +13,11 @@ composition audit of the earlier structural claims is still required before
 promoting the chain to a quadratic-uniformity theorem. Full nilsequence/U3
 control, weighted RMS, the full twisted moment M and Chowla are not proved.
 
+**Follow-up:** [QUADRATIC-COMPOSITION.md](QUADRATIC-COMPOSITION.md) checks the
+interfaces on one set of parameters and states the resulting conditional
+averaged quadratic consequence. The composition remains a contributor claim
+for lab assessment, with the earlier lifting lemmas as dependencies.
+
 The scalar layout is Pilatte,
 [arXiv:2604.26564v1, Appendix B](https://arxiv.org/html/2604.26564v1).
 The polynomial input is Matomaki--Radziwill--Tao--Teravainen--Ziegler,

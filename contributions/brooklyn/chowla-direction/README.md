@@ -43,10 +43,14 @@ fixed-strength Liouville correlations on configurations already satisfying
 the supplied structure. The
 [initial extraction](three-point-transfer/QUADRATIC-EXTRACTION.md) now supplies
 a sharp graph from a fixed-strength separated family of quadratic correlations,
-using a fine polynomial cover and a selected prime scale. The next target is
-a complete composition audit of these claims before stating a quadratic
-uniformity consequence. Arithmetic centering, full nilsequence control and the
-full twisted moment remain separate missing estimates.
+using a fine polynomial cover and a selected prime scale. The
+[composition audit](three-point-transfer/QUADRATIC-COMPOSITION.md) now matches
+these interfaces and states their GRH-conditional averaged quadratic
+consequence at the recorded scales, subject to validity of the earlier
+structural claims. This composed claim awaits lab assessment. The next target
+is the exact inverse-theorem bridge from the cyclic local U3 model to the
+additional phase family it requires. Arithmetic centering, quantitative RMS
+control and the full twisted moment remain separate missing estimates.
 
 ## Origin and intended result
 

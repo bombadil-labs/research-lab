@@ -1,0 +1,26 @@
+# CURATOR prospect pass — 2026-12-01
+
+Task: maint:CURATOR-open-d510beeb-105c-8331-bcf4-6f559631e21d-r825
+Run: d510beeb-105c-8331-bcf4-6f559631e21d. Admitted revision 829; mode prospect; inventory policy 2; epoch 8e281750ce8e3e6789c630ae3825ddc41e5b8f8dc16cef5e9f69f5a181db609c. Existing evidence only. No new assessments, derivations, tests, method executions, or cost measurements.
+
+## 1. Weighted cover accounting (qualified revision)
+
+Exact target 828a0de7f0178eb60750c2b66940fcc8aa57a60f:lab/factory/cultivation/runs/maint:CURATOR-open-6519589e-6098-8333-950c-e4c82f8b8a95-r647/6519589e-6098-8333-950c-e4c82f8b8a95/METHODS.json, digest ee65c4e4c6a767f382f8f4c2df09987164654681aa1fb39997e3013570311a26. Contributors CURATOR and W2; independent W1 assessment 301fd22b668928862d8864dd6471a987f180564e, as recorded in pinned catalog b1cb4b6f4a61133a5e5a4fa0f2cae198b54eb6ad. This is a prospect inspection, not reassessment.
+
+Read the three exact source reports in the admitted packet. The 06:00 source has a four-dimensional nondegenerate torus (side >=4), 24 private chords in the local site star and read multiplicity 14. The good-ball Haar mass h(t) and rho24=(exp(-2 kappa) h(t))^24 are conditional uniform floors under the complete fine-field plus joint-tag conditioning state. The predetermined-region read-k result survives integrating this bound, not the conditional independence itself. The 03:33 source uses h(t) for the complementary BAD ball; it is a distinct event and a separate finite-energy/flag-density estimate at fixed stage. The B checkpoint's fixed interior-event two-boundary comparison is not the exterior-dependent strip-repair event; it supplies no physical separation rate.
+
+Separate the two ledgers: probability of a fixed eligible inventory, and a pointwise coefficient bound with a summable KBound support majorant. The already recorded annealed bound cannot be divided by the signed exact-cover gas to get normalized physical covariance; an optional-empty vacuum gas is not that gas. At 0<t<=1 the stored universal rate is far below log 2 path entropy, and it tends to zero at fine scale. No new rate or contour theorem. The exact qualified definition already carries the conditioning, incidence, predetermined-region and uniform-floor guards and separates eligibility, summability and entropy. Retain it and the W1 assessment unchanged; no new directed edge. A proposed route to a normalized law would require its own relative normalizer and shared-tag response certificate, not a concept-name connection.
+
+## 2. Summary collision
+
+Exact target c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1:lab/factory/knowledge/methods/seeds/20261125.json, digest f3bb97cdad000146ec72408531e4d975697535d098e3a1613c3adeeccd818928. Existing independent visitor-pilot assessment e78de586a47ab3ad7a0392b9d8bfb6b8ead301d5 (catalog attribution); retained, not reapproved.
+
+Read all six admitted reports and independent result reviews. IG26-D's four-state deterministic toy has a,b with the same summary and first answer but distinct joint two-step answers (1,0) and (1,1). Initial restricted-prior Brier gap 0 at one step versus 1/2 at two; uniform-prior one-step gap already 1/4. S3 separates hidden a/b, not a causal observable history channel, and fails global adequacy. IG26-A supplies a different example: 11 orbit states are exact for the specified responses, two 9-state maps trade errors across joins, and the recorded S_rel Z2 pairwise TV 1/200 is not its summary-reconstruction error 1/300. Constant row sums 60 remove the back-reweighting test; neither finite case establishes general compositional closure. For a law-valued answer, compare the exact deterministic response-law value, not sampled output or separate marginals. RH26-B3 independently records equal normalized and raw Gram sums for two column families with saturation indices 1 and 25, illustrating target-specific information loss even after retaining that second moment. It is not a new proof about RH, nor a transport from real Gram data to lattice invariants.
+
+The seed already explicitly requires finite collection, exact deterministic answer/equality, certified coverage for exhaustive absence, and target/context-specific adequacy. Existing assessment distinguishes visited-state counters from actual dictionary probes. Do not silently strengthen to sampled or stochastic answers, general lumpability, quantum reconstruction, or arbitrary dynamics. No new edge or qualified definition is necessary. In a cross-domain route, carry the exact declared target and coverage certificate; absence on a subset is not evidence of universal adequacy. Preserve sparse bridges without treating common tags as usable directed transports.
+
+## Disposition
+
+Both admitted prospect items inspected, retained unchanged. No additional scientific review, graph candidate, experiment request, application, or measurement. Neither item is a no-op empty inventory. No physical Yang–Mills mass gap or RH theorem inferred. Historical negative findings and exact prior independent assessments remain visible.
+
+Source references: all nine evidence references in the admitted inventory at coordination b1cb4b6f4a61133a5e5a4fa0f2cae198b54eb6ad, plus both exact definition pins and existing catalog assessments above.

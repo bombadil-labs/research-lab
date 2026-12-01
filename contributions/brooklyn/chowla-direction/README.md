@@ -105,9 +105,13 @@ It also bounds an absolute boundary cut. The
 [density and tolerance audit](three-point-transfer/HEISENBERG-LIFT-OR-RESTRICT.md)
 now gives a conditional lift-or-restrict alternative, but stops the
 recorded extraction/seed/backward-tolerance prescription: its required
-depth and tolerance cannot satisfy their certificates together. The next
-task is to test an anchored-error propagation mechanism that could remove
-that dependency; larger prime counts alone do not repair it.
+depth and tolerance cannot satisfy their certificates together. The
+[anchored replication test](three-point-transfer/HEISENBERG-ANCHORED-REPLICATION.md)
+now retains finer designated-anchor comparisons through one step, with a
+separate transport-error budget. Exact local controls show why unchanged
+star error and geometry-independent transport cost cannot be assumed.
+The remaining interface is retaining the required fine stars and witness
+domains through covering without recreating the seed-density loss.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

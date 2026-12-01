@@ -8,6 +8,12 @@ improvement, the recorded extraction, seed and backward-tolerance
 certificates cannot be chosen self-consistently. This stops that particular
 prescription before iteration, not the underlying research direction.
 
+**Follow-up:** [HEISENBERG-ANCHORED-REPLICATION.md](HEISENBERG-ANCHORED-REPLICATION.md)
+gives a mixed-error one-step statement retaining fine outgoing stars,
+alongside exact controls showing unavoidable transport and displacement
+costs. It does not remove the coarse covering/root requirements or repair
+the stopped coupled prescription.
+
 This continues [HEISENBERG-REGION-LIFT.md](HEISENBERG-REGION-LIFT.md), at
 `d71914adaf2bcd2099aeaa4d09dbf204ac0fc42c`. The density-partition mechanism
 is Cedric Pilatte,

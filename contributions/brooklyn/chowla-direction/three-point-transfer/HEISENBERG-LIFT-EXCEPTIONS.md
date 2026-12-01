@@ -7,6 +7,11 @@ edge replicates every applicable cover cluster to a target family, and
 explicit terminal parameters put source and target families under fixed
 regular roots. This does not yet prove that those roots preserve the edges.
 
+**Follow-up:** [HEISENBERG-REGION-LIFT.md](HEISENBERG-REGION-LIFT.md)
+supplies fixed roots on a finite reachable region, preserves every internal
+retained edge with its original error and gives an absolute boundary bound,
+under an explicit finite-depth tolerance and size schedule.
+
 The scalar selection mechanism is Cedric Pilatte,
 [arXiv:2604.26564v1, Section 8.4, equations (42)--(45)](https://arxiv.org/html/2604.26564v1#S8.SS4),
 as organized in [QUADRATIC-EXCEPTIONS.md](QUADRATIC-EXCEPTIONS.md).

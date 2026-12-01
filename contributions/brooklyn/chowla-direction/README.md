@@ -98,8 +98,11 @@ occurrence. The [simultaneous lifting exceptions](three-point-transfer/HEISENBER
 now choose one prime across a fixed finite parameter family, with explicit
 old-graph loss, replication for every applicable retained edge and cover,
 and terminal conditions placing source and target families under fixed
-regular roots. Preserving actual lifted edges on a finite region is next;
-small exceptional sets in the old graph do not yet prove that handoff.
+regular roots. The [finite-region lift](three-point-transfer/HEISENBERG-REGION-LIFT.md)
+now preserves every internal retained edge with its original error, using
+one fixed terminal root per vertex and an explicit finite tolerance ladder.
+It also bounds an absolute boundary cut. The next task is to establish
+enough internal edge density for a lift-or-restrict argument.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

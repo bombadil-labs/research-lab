@@ -72,3 +72,52 @@ commit-workflow connector helper returns only pull-request-triggered runs and
 cannot establish that a push-triggered gateway invocation is absent. Preserve
 the exact input and examine its receipt, independent diagnostic report and actual
 workflow run before deciding on a bounded rerun or repair.
+
+## Deploy the job definition as well as the code
+
+December 1 diagnosed an incomplete workflow rollout: old command lanes still
+contained a five-minute job definition without the archive cache or diagnostic
+steps. Checking out main loaded the new Python code but did not replace the job
+GitHub had already created from the pushed branch. W2 run `46678844723` and W3
+run `46683155888` were cancelled at that old limit, while main run
+`46678520989` completed with the new definition.
+
+`.github/workflows/lab-admission.yml` is now a stable entry workflow. Its job
+calls `bombadil-labs/research-lab/.github/workflows/lab-admission-runner.yml@main`.
+The reusable workflow on trusted main owns the existing fifteen-minute bound,
+verified archive cache, diagnostic preservation and the single non-cancelling
+`lab-admission-gateway-v3` concurrency group. Do not duplicate that group in the
+caller. A relative reusable-workflow path would resolve at the old command-lane
+commit and recreate this deployment problem.
+
+Deploy the reusable workflow on main first. Then copy the exact main entry
+workflow into every existing registered command lane, including retained visitor
+lanes that can submit late evidence, preserving each branch's current ancestry
+and every immutable command. Re-read the branch before updating; never reset a
+lane to main. New lanes start from current trusted main. Changes to trigger
+filters or caller permissions still require the same lane rollout; changes to
+the reusable job are picked up from main by a new invocation. Verify actual
+push-run job steps and an accepted original receipt after deployment. Local
+workflow checks alone cannot prove that all live branches were upgraded.
+
+The called workflow retains the caller's event payload and actor/repository
+context. It receives the ordinary `GITHUB_TOKEN` automatically and requests only
+the existing `contents: write` permission; no blanket secret inheritance is
+needed. The code still comes from trusted main, and the gateway's repository-ID,
+actor, command-lane, admission and immutable-evidence gates remain unchanged.
+This is the production lab's explicit trusted-main deployment policy, not a
+claim that a moving branch reference is an immutable build. Actions records the
+resolved reusable-workflow commit in its run metadata. A rerun of failed jobs
+can reuse that old resolved version; use a new authorized invocation after a
+rollout when verifying the new definition.
+
+The qualified repository path is intentional. GitHub does not redirect reusable
+workflow references after a repository rename; a future rename must update the
+callers. Forks do not acquire lab authority: the existing immutable repository-ID
+guard rejects them. An independent deployment needs its own reviewed repository
+identity and workflow reference; it must not inherit production admission.
+
+GitHub's primary references: [reuse workflows](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows),
+[caller context, token permissions and reruns](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations),
+and [workflow-call event payloads](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_call).
+

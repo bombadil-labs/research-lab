@@ -26,7 +26,7 @@ Read [SOURCE_RECORD.md](OS26-OBSERVATIONAL-CAPACITY/SOURCE_RECORD.md) first; pre
 
 ## Relationship to canonical programs
 
-- [Noether observer-duality lead](../../docs/research-notes/2026-12-01-noether-observer-duality.md): earlier *unassessed* conceptual synthesis. This packet targets **intervention-conditioned potential behavior**, not a second copy of its examples.
+- [Noether observer-duality lead](../../../docs/research-notes/2026-12-01-noether-observer-duality.md): earlier *unassessed* conceptual synthesis. This packet targets **intervention-conditioned potential behavior**, not a second copy of its examples.
 - [AR26 constructive closure](../AR26-CONSTRUCTIVE-CLOSURE.md): failure-sensitive observer repair and whole-observer closure; preserve its frozen scope and use exact reviewed baselines when available.
 - [ET26 local observer cost](../ET26-LOCAL-OBSERVER-COST.md): information-equivalent native Boolean observers under fixed-reference site-local conversion; preserve its pending/accepted reviews, do not borrow its second unit or infer spectral lower bounds.
 - [HP26 spectral structure](../HP26-SPECTRAL-STRUCTURE.md) and [DT26 partial transport](../DT26-DOMAIN-TRANSPORT.md) are **stopped** with reviewed findings. HP26's significant lesson is that an unmarked operator spectrum, a marked trace/functional, and input independence are different observables. DT26 already checks whether transported partial operations retain their domains. Do **not** reopen either or repeat their controls. Hilbert–Pólya offers a method comparison, not an additional spectral experiment authorized by OS26.

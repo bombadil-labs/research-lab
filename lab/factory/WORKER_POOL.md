@@ -45,7 +45,7 @@ remove that exclusion. Assistant review is not external human review.
 |---|---|---|
 | Ordinary | Three admissions, at most two scientific | W1–W3 and permitted HEALTH work; includes Graph Validation experiments and their independent reviews |
 | Maintenance | One admission | CURATOR's separately registered nonexperimental cultivation pass |
-| Visitors | At most three admissions | Front-desk-granted exact method reviews only |
+| Visitors | At most three admissions | Exact method reviews under trusted visitor grants |
 
 The one-task-per-identity rule, resource locks and global/manual holds still
 apply. The shared publication/planning resource remains exclusive. Older
@@ -56,16 +56,25 @@ cannot activate research or create review debt.
 
 Repository or shared-project access does not register a worker. A visitor must
 have an actual distinct execution, immutable exact-task grant, dedicated command
-lane and accepted admission under [VISITORS.md](engine/VISITORS.md). Only front
-desk provisions those bounded executions. Resident and maintenance workers may
-not create agents, schedules or grants, and a changed identity label cannot
+lane and accepted admission under [VISITORS.md](engine/VISITORS.md). Under
+[standing operational recovery](engine/RECOVERY_POLICY.md), the front desk and
+the provisioners explicitly named in
+`CONTROL.visitor_policy.standing_authorization.delegated_provisioners` may
+provision fresh visitors for blocked existing exact reviews. Follow the focused
+grant/observation merge procedure, retain the real provisioner identity and
+preserve contributor exclusions and admission gates. This narrow exception does
+not authorize new scientific scope or schedules.
+
+The runtime must actually support the distinct execution required by the visitor
+adapter. If it cannot, promptly report that specific capability blocker. Renaming
+a resident or creating another automation in the same conversation does not
 establish review independence.
 
 ## Canonical state and permissions
 
 | Record | Authority and use |
 |---|---|
-| `main:lab/factory/CONTROL.json` | User/front-desk-owned limits, enablement and registered identities; no worker edits |
+| `main:lab/factory/CONTROL.json` | User/front-desk-owned limits, enablement and registered identities; only the narrow delegated visitor-provisioning exception in VISITORS.md permits resident edits through a reviewed merge |
 | `main:lab/factory/INBOX.json` | User/front-desk submissions; preserve original words and research/fallow/hold intent |
 | `main:lab/factory/STANDING_QUESTIONS.json` | Front-desk-owned durable curiosities; proposal context, not experimental authorization |
 | `research/project-coordination:lab/factory/POOL.json` | Single authoritative logical queue and admission register, with monotonic revision; gateway writes only |

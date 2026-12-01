@@ -47,10 +47,13 @@ using a fine polynomial cover and a selected prime scale. The
 [composition audit](three-point-transfer/QUADRATIC-COMPOSITION.md) now matches
 these interfaces and states their GRH-conditional averaged quadratic
 consequence at the recorded scales, subject to validity of the earlier
-structural claims. This composed claim awaits lab assessment. The next target
-is the exact inverse-theorem bridge from the cyclic local U3 model to the
-additional phase family it requires. Arithmetic centering, quantitative RMS
-control and the full twisted moment remain separate missing estimates.
+structural claims. This composed claim awaits lab assessment. The
+[local U3 bridge](three-point-transfer/LOCAL-U3-BRIDGE.md) now matches the exact
+cyclic normalization to the interval inverse theorem and identifies the
+additional two-step nilsequence input. The next target is short-scale
+exception removal in the first Heisenberg model, including the enlarged
+scale range and partial-interval estimates it needs. Arithmetic centering,
+quantitative RMS control and the full twisted moment remain missing.
 
 ## Origin and intended result
 

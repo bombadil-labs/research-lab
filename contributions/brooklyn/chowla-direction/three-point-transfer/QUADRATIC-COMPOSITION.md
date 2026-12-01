@@ -15,6 +15,11 @@ It supplies neither a quantitative decay rate nor full nilsequence/U3
 control, weighted-RMS centering, the full twisted moment M, or Chowla.
 No novelty claim is made.
 
+**Follow-up:** [LOCAL-U3-BRIDGE.md](LOCAL-U3-BRIDGE.md) matches the exact
+cyclic/interval inverse theorem and isolates a short-scale nilsequence
+exception-removal target. It does not turn this quadratic consequence into
+full U3 control.
+
 ## Precise composed claim
 
 For positive integers `X,D`, with `D<=X`, define

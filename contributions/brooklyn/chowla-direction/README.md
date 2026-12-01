@@ -25,9 +25,12 @@ RH expansion to obtain a different iteration whose budget fits those
 scales for supplied configurations of fixed positive density.
 [Leading-coefficient rationalization](three-point-transfer/QUADRATIC-RATIONALIZATION.md)
 now supplies a common denominator on a component retaining edge density,
-and a GRH-conditional bound for that modulus. The next target is the
-remaining real leading-coefficient error. Derivative coupling, arithmetic
-centering and the full twisted moment remain separate missing estimates.
+and a GRH-conditional bound for that modulus. The
+[real-part argument](three-point-transfer/QUADRATIC-REAL-PART.md) adds a
+controlled inverse-square formula for the remaining leading coefficient
+under positional RH expansion. The next target is the coupled derivative
+coordinate. Arithmetic centering and the full twisted moment remain
+separate missing estimates.
 
 ## Origin and intended result
 

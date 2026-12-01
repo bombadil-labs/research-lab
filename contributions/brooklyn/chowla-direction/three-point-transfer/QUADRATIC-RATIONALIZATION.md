@@ -15,6 +15,12 @@ We give the squared-prime argument and its changed bounds explicitly.
 We use a coarse polynomial denominator bound, not the source's sharper
 scalar denominator estimate. No novelty claim is made.
 
+**Follow-up:** [QUADRATIC-REAL-PART.md](QUADRATIC-REAL-PART.md) now
+derives an inverse-square formula for these real leading-coefficient
+residuals on a graph ball retaining edge density, with a positional
+RH bound on its real parameter. The full derivative coordinate remains
+unresolved.
+
 ## Finite claim and explicit thresholds
 
 Let `P>=1000`, `Y>=P^3`, and let `A subset [Y/10,10Y]` be finite,

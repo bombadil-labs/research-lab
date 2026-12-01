@@ -1,8 +1,8 @@
 {
   "schema": "lab-discovery-backlog-v1",
   "authority": "proposal-only",
-  "version": 4,
-  "updated_at": "2026-11-29T14:29:47.667968Z",
+  "version": 5,
+  "updated_at": "2026-12-01T13:51:55.734206Z",
   "items": {
     "discovery:9966e36ce8568bbb7b63ef6e": {
       "id": "discovery:9966e36ce8568bbb7b63ef6e",
@@ -1336,6 +1336,395 @@
         "path": "lab/factory/discovery/scans/SCOUT-20261129-four-lane-v1.json",
         "blob_sha": "252081a0f6101af3bdbc3508202b9f89cfd009af"
       }
+    },
+    "discovery:68dd51bc990e59c90869183f": {
+      "id": "discovery:68dd51bc990e59c90869183f",
+      "work_id": "doi:10.1073/pnas.2617301123",
+      "aliases": [],
+      "history": [
+        {
+          "scan_id": "SCOUT-20261201-four-lane-v1",
+          "observed_at": "2026-12-01T13:49:53.447Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "b13b30959a1151a48363ccdcd527265dcda0a85e",
+            "path": "lab/factory/discovery/scans/SCOUT-20261201-four-lane-v1.json",
+            "blob_sha": "126360bbda013d44253ba182de1d83d5843c581f"
+          },
+          "candidate_digest": "5d6a4cdafde3b77ad40793c5af7e3c53c8a221fe0cd698530e6e3638a3013ab9",
+          "source_id": "doi:10.1073/pnas.2617301123",
+          "source_version": "PNAS 123(45) e2617301123",
+          "claim_status": "published",
+          "disposition": "new"
+        }
+      ],
+      "current": {
+        "source": {
+          "id": "doi:10.1073/pnas.2617301123",
+          "title": "The limits of scaling in aggregation-driven patterning of cell collectives",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13752360/",
+          "version": "PNAS 123(45) e2617301123",
+          "published_at": "2026-11-02",
+          "accessed_at": "2026-12-01T13:49:53.447Z",
+          "locator": "Main article Results: Fig. 1 and Fig. 4 (including 4A\u2013F), Discussion and Materials and Methods. Main text inspected; 58 MB supplement and raw data not inspected. Version identified by volume/issue/article and DOI.",
+          "primary_read": "full-text",
+          "confidence": "primary-inspected"
+        },
+        "claim_status": "published",
+        "source_claim": "Zhao, Rombouts, Stokkermans, Erzberger and Aulehla report that ex vivo presomitic mesoderm aggregates exhibit a bounded unipolar scaling regime. Larger disks can initially host multiple spots that merge slowly; time to merge limits effective scaling over developmental windows. Fig. 4 reports the >=50% unipolar criterion at 80\u2013144 \u03bcm experimentally and 100\u2013160 \u03bcm in simulations at the specified window. Increasing motility mainly speeds dynamics; increasing interaction range changes spatial and temporal scales. The 80 \u03bcm prediction has a discrepancy. This is reported evidence, not independent reproduction.",
+        "prior_art_baseline": "Finite-domain mode selection, nonlocal aggregation models and nonlinear coarsening are established; the article explicitly contrasts size-coupled regulatory mechanisms with emergent finite-time scaling. The lab's prior scale-quantifier-budget and survivor-set analyses are distinct, not biological results.",
+        "lab_inference": "A useful negative control for claims that a spatial lift preserves identity across scale: apparent failure may be a mismatch in observation horizon, rather than impossibility or failure of an invariant. Conversely, late convergence can conceal distinct early accessible configurations. Track scale and horizon together rather than infer an invariant from one endpoint; no implication for RH or general CA.",
+        "contribution_kind": "negative-result",
+        "concepts": [
+          "physical-scaling",
+          "dynamics",
+          "smooth-observer",
+          "recurrence",
+          "adequacy",
+          "complexity",
+          "negative-knowledge"
+        ],
+        "algorithm_anchors": [
+          "pareto-frontier"
+        ],
+        "standing_question_ids": [],
+        "mappings": [
+          {
+            "from": "size-indexed aggregation model and time-resolved spot counts",
+            "to": "scale/time-dependent observable adequacy domain",
+            "relation": "hypothesized cross-domain finite-window control",
+            "preconditions": [
+              "fixed interaction model and domain shape",
+              "declared time horizon and observable",
+              "separate parameter calibration"
+            ],
+            "losses": [
+              "spot count discards morphology, spatial identity and histories",
+              "biological mechanisms do not transfer to CA without independent modeling"
+            ]
+          }
+        ],
+        "wetness": {
+          "axes": {
+            "memory_futurity": {
+              "level": 2,
+              "rationale": "Different transient aggregate configurations can precede the same late pattern; history-dependent state memory itself is not shown."
+            },
+            "remainder_closure": {
+              "level": 2,
+              "rationale": "Coarsening can remove extra spots given sufficient time; finite-time residual persists."
+            },
+            "observer_representation": {
+              "level": 3,
+              "rationale": "The chosen horizon and criterion change the measured scaling region."
+            },
+            "compositional_structure": {
+              "level": 2,
+              "rationale": "Spatial scaling and temporal evolution are jointly constrained, not a proven compositional invariant."
+            },
+            "cross_domain_transfer": {
+              "level": 3,
+              "rationale": "Concrete scale/horizon negative control for scoped lift or transport hypotheses."
+            }
+          },
+          "exclusions": {
+            "frozen_short_cycle": {
+              "status": "pass",
+              "rationale": "Time-resolved aggregation and merging distinguish the route from a static endpoint."
+            },
+            "noise": {
+              "status": "pass",
+              "rationale": "Reported structured size/time patterns rather than noise alone."
+            },
+            "ahistorical": {
+              "status": "unknown",
+              "rationale": "Explicit dependence on prior histories at matched state not tested."
+            },
+            "trivial_reencoding": {
+              "status": "pass",
+              "rationale": "Interventions and independent parameter predictions go beyond relabeling."
+            }
+          }
+        },
+        "first_test": {
+          "question": "Does an apparent scale-transport failure survive a predeclared horizon change?",
+          "test": "If separately approved, read model supplement and choose one small finite aggregation surrogate with two sizes and two fixed observation horizons. Compare spot-count and one morphology-sensitive observer; declare thresholds before running. Stop if model or parameter interpretation cannot be pinned.",
+          "control": "Matched initial density, same interaction range and motility; a time-rescaling control and a fixed horizon control.",
+          "falsifier": "No horizon-dependent difference at matched parameters, or all observed differences follow trivially from the endpoint definition; do not infer a general scaling obstruction.",
+          "cost_estimate": "Documentary scoping may be modest, but supplement retrieval, model adaptation, calibration, repeated trajectories, validation and comparison of horizons have unknown total cost; no biological wet-lab reproduction proposed."
+        },
+        "disposition": "candidate",
+        "update_reason": "New exact journal article with a source-inspected finite-time scaling limit; distinct from existing temporal-memory and causal individuality leads.",
+        "aliases": []
+      },
+      "observed_at": "2026-12-01T13:49:53.447Z",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "b13b30959a1151a48363ccdcd527265dcda0a85e",
+        "path": "lab/factory/discovery/scans/SCOUT-20261201-four-lane-v1.json",
+        "blob_sha": "126360bbda013d44253ba182de1d83d5843c581f"
+      }
+    },
+    "discovery:86ceb1b1805e8ad708f85955": {
+      "id": "discovery:86ceb1b1805e8ad708f85955",
+      "work_id": "doi:10.64898/2026.11.18.767733",
+      "aliases": [],
+      "history": [
+        {
+          "scan_id": "SCOUT-20261201-four-lane-v1",
+          "observed_at": "2026-12-01T13:49:53.447Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "b13b30959a1151a48363ccdcd527265dcda0a85e",
+            "path": "lab/factory/discovery/scans/SCOUT-20261201-four-lane-v1.json",
+            "blob_sha": "126360bbda013d44253ba182de1d83d5843c581f"
+          },
+          "candidate_digest": "d678dfee528dc934a1e35dee4987136fc25d9d25181258ecb0adb65c3feb9138",
+          "source_id": "doi:10.64898/2026.11.18.767733",
+          "source_version": "v1",
+          "claim_status": "preprint",
+          "disposition": "new"
+        }
+      ],
+      "current": {
+        "source": {
+          "id": "doi:10.64898/2026.11.18.767733",
+          "title": "Common organization of collective dynamics across divergent self-organized neural architectures",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13803369/",
+          "version": "v1",
+          "published_at": "2026-11-19",
+          "accessed_at": "2026-12-01T13:49:53.447Z",
+          "locator": "PMC preprint version 1 metadata and author abstract, lines 72\u201375; PDF link returned a download interstitial, no full text inspected.",
+          "primary_read": "abstract-only",
+          "confidence": "uncertain"
+        },
+        "claim_status": "preprint",
+        "source_claim": "Zehui Zhao, Liang Yang, Ilya Nemenman and Andre Levchenko report collective activity in layered organoids and clusters joined by axonal cables. Recurrent sequences describe only part of population organization; participation is graded, overlapping neuronal groups exhibit propagation-like order, and broader organization is reported across architectures and under pharmacological activity increases.",
+        "prior_art_baseline": "Neural population sequences, burst dynamics and collective representations are existing research themes. The abstract does not establish novelty over alternative population-state methods.",
+        "lab_inference": "A potential observer-adequacy test: compare a recurrent-sequence summary to a graded population representation when asking which collective organization survives architectural change. Do not confuse broad organizational similarity with identity of particular patterns or causal equivalence.",
+        "contribution_kind": "method",
+        "concepts": [
+          "dynamics",
+          "information-loss",
+          "adequacy",
+          "compression",
+          "boundary-summary",
+          "composition"
+        ],
+        "algorithm_anchors": [
+          "summary-collision",
+          "causal-states"
+        ],
+        "standing_question_ids": [],
+        "mappings": [
+          {
+            "from": "graded overlapping population activity patterns",
+            "to": "sequence-only observer",
+            "relation": "hypothesized lossy abstraction",
+            "preconditions": [
+              "same activity recording and defined sequence extraction",
+              "matched evaluation target and perturbations"
+            ],
+            "losses": [
+              "rarely participating neurons and graded overlap",
+              "causal direction and future-law equivalence not established"
+            ]
+          }
+        ],
+        "wetness": {
+          "axes": {
+            "memory_futurity": {
+              "level": 1,
+              "rationale": "Recurrent patterns may carry information but memory/future discrimination is untested in abstract."
+            },
+            "remainder_closure": {
+              "level": 2,
+              "rationale": "Low sequence participation does not imply irrelevance to collective dynamics."
+            },
+            "observer_representation": {
+              "level": 3,
+              "rationale": "Direct comparison of sequence-only versus broader organizational description."
+            },
+            "compositional_structure": {
+              "level": 1,
+              "rationale": "Overlapping groups and different architectures suggest but do not establish compositional invariance."
+            },
+            "cross_domain_transfer": {
+              "level": 2,
+              "rationale": "Potential summary-collision control for graph/CA observers."
+            }
+          },
+          "exclusions": {
+            "frozen_short_cycle": {
+              "status": "unknown",
+              "rationale": "Full time-resolved dynamics unavailable."
+            },
+            "noise": {
+              "status": "unknown",
+              "rationale": "Noise controls not inspected."
+            },
+            "ahistorical": {
+              "status": "unknown",
+              "rationale": "No matched-history test read."
+            },
+            "trivial_reencoding": {
+              "status": "unknown",
+              "rationale": "Need full methods to determine how nontrivial the representation is."
+            }
+          }
+        },
+        "first_test": {
+          "question": "Does a sequence-only summary collapse distinguishable collective activity regimes?",
+          "test": "First retrieve exact v1 methods. If approved, inspect one author-defined sequence summary and one broader population metric; specify a bounded held-out perturbation or toy comparison only after reproducing definitions.",
+          "control": "Equal sequence count or overlap, same recording duration, shuffled participation baseline.",
+          "falsifier": "The richer observer gives no incremental held-out discrimination at matched cost or is an invertible restatement of the sequence statistic.",
+          "cost_estimate": "PDF access, metric definition, data availability, adaptation, validation and any future computation unknown; no experimental work done."
+        },
+        "disposition": "watch",
+        "update_reason": "New adjacent-domain preprint; exact version and abstract verified via NIH archive, but full text unavailable.",
+        "aliases": []
+      },
+      "observed_at": "2026-12-01T13:49:53.447Z",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "b13b30959a1151a48363ccdcd527265dcda0a85e",
+        "path": "lab/factory/discovery/scans/SCOUT-20261201-four-lane-v1.json",
+        "blob_sha": "126360bbda013d44253ba182de1d83d5843c581f"
+      }
+    },
+    "discovery:539ff1eb4f6aa0ff61ad8efc": {
+      "id": "discovery:539ff1eb4f6aa0ff61ad8efc",
+      "work_id": "arxiv:2611.19128",
+      "aliases": [],
+      "history": [
+        {
+          "scan_id": "SCOUT-20261201-four-lane-v1",
+          "observed_at": "2026-12-01T13:49:53.447Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "b13b30959a1151a48363ccdcd527265dcda0a85e",
+            "path": "lab/factory/discovery/scans/SCOUT-20261201-four-lane-v1.json",
+            "blob_sha": "126360bbda013d44253ba182de1d83d5843c581f"
+          },
+          "candidate_digest": "20ac02f2ec0fc60220b73a8df88515aeb5643f9965e3a6087ca0aa53fd026330",
+          "source_id": "arxiv:2611.19128",
+          "source_version": "unverified",
+          "claim_status": "preprint",
+          "disposition": "new"
+        }
+      ],
+      "current": {
+        "source": {
+          "id": "arxiv:2611.19128",
+          "title": "Efficient simulation of the generalized Langevin equation using a basis of dynamically relevant histories for memory and noise",
+          "url": "https://arxiv.org/abs/2611.19128",
+          "version": "unverified",
+          "published_at": "2026-11-14",
+          "accessed_at": "2026-12-01T13:49:53.447Z",
+          "locator": "Indexed arXiv author abstract via search (Kondaurov and Polyakov), plus mirror discovery metadata; direct arXiv failed DisabledError. Version not independently retrieved.",
+          "primary_read": "abstract-only",
+          "confidence": "uncertain"
+        },
+        "claim_status": "preprint",
+        "source_claim": "Authors describe decomposing trajectories into dynamically relevant and irrelevant components, representing the former in a small history basis. Abstract claims O(d\u00b2) numerical cost for d patterns instead of full history, and extends the construction to colored noise generation for representative kernels including power-law tails.",
+        "prior_art_baseline": "Generalized Langevin equations, Mori\u2013Zwanzig memory kernels and finite auxiliary-state approximations are established. No exact method comparison or complexity interpretation can be confirmed from abstract alone.",
+        "lab_inference": "Candidate for checking whether a history compression can serve both future-response prediction and colored noise generation while preserving the required joint law. This would distinguish useful remainder from just retained history; claimed reduced cost is not an end-to-end cost result.",
+        "contribution_kind": "method",
+        "concepts": [
+          "memory",
+          "compression",
+          "information-loss",
+          "adequacy",
+          "joint-law",
+          "complexity",
+          "operator"
+        ],
+        "algorithm_anchors": [
+          "mori-zwanzig",
+          "sufficient-statistic"
+        ],
+        "standing_question_ids": [],
+        "mappings": [
+          {
+            "from": "full trajectory and memory kernel",
+            "to": "finite relevant-history coordinates",
+            "relation": "proposed approximate prediction and noise-generation transport",
+            "preconditions": [
+              "specified kernel, tolerance and horizon",
+              "basis construction and noise law specified"
+            ],
+            "losses": [
+              "irrelevant-history residual and possible long-tail error",
+              "joint path law not certified by marginal accuracy"
+            ]
+          }
+        ],
+        "wetness": {
+          "axes": {
+            "memory_futurity": {
+              "level": 3,
+              "rationale": "Source explicitly selects histories by future dynamical contribution."
+            },
+            "remainder_closure": {
+              "level": 3,
+              "rationale": "Proposed finite coordinates replace full convolution history."
+            },
+            "observer_representation": {
+              "level": 2,
+              "rationale": "History-basis projection changes observable representation."
+            },
+            "compositional_structure": {
+              "level": 2,
+              "rationale": "Same construction reportedly used for memory and colored noise; joint correctness unverified."
+            },
+            "cross_domain_transfer": {
+              "level": 3,
+              "rationale": "Direct method comparison with memory-capacity-control and Mori\u2013Zwanzig."
+            }
+          },
+          "exclusions": {
+            "frozen_short_cycle": {
+              "status": "unknown",
+              "rationale": "Full dynamics not inspected."
+            },
+            "noise": {
+              "status": "unknown",
+              "rationale": "Noise is modeled, but verification not read."
+            },
+            "ahistorical": {
+              "status": "pass",
+              "rationale": "History dependence is central to the stated problem."
+            },
+            "trivial_reencoding": {
+              "status": "unknown",
+              "rationale": "Actual basis construction and loss not inspected."
+            }
+          }
+        },
+        "first_test": {
+          "question": "Does the compressed basis preserve joint response and noise statistics at matched full cost?",
+          "test": "First retrieve exact paper and isolate one published kernel and tolerance. If separately approved, compare a tiny finite-basis run against full-history convolution and matched exponential auxiliary-state baseline.",
+          "control": "Same time discretization, horizon, noise covariance target and error metric; include basis setup and memory costs.",
+          "falsifier": "No improvement at matched error and total cost, or good mean trajectory but wrong noise covariance or joint response.",
+          "cost_estimate": "Unknown basis setup, rank selection, discretization, memory, simulation, verification and reproducibility costs; abstract complexity claim insufficient."
+        },
+        "disposition": "watch",
+        "update_reason": "Previously retained only as discovery pointer; now indexed primary author abstract available. Direct version and full text still unverified.",
+        "aliases": []
+      },
+      "observed_at": "2026-12-01T13:49:53.447Z",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "b13b30959a1151a48363ccdcd527265dcda0a85e",
+        "path": "lab/factory/discovery/scans/SCOUT-20261201-four-lane-v1.json",
+        "blob_sha": "126360bbda013d44253ba182de1d83d5843c581f"
+      }
     }
   },
   "receipts": {
@@ -1682,6 +2071,107 @@
         "path": "lab/factory/DISCOVERY.json",
         "blob_sha": "b825de87ce89d9fdec253291f8f145d3edabda0f"
       }
+    },
+    "SCOUT-20261201-four-lane-v1": {
+      "schema": "lab-discovery-receipt-v1",
+      "scan_id": "SCOUT-20261201-four-lane-v1",
+      "status": "accepted",
+      "scan_digest": "17ff86980d2a270cd5d4be437203ab2059ff9b0b7f3f01fc863dcf5c4bfffb9f",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "b13b30959a1151a48363ccdcd527265dcda0a85e",
+        "path": "lab/factory/discovery/scans/SCOUT-20261201-four-lane-v1.json",
+        "blob_sha": "126360bbda013d44253ba182de1d83d5843c581f"
+      },
+      "recorded_at": "2026-12-01T13:51:55.734206Z",
+      "backlog_version": 5,
+      "counts": {
+        "new": 3,
+        "updated": 0,
+        "unchanged": 0,
+        "stale": 0,
+        "blocked_reopen": 0
+      },
+      "coverage": {
+        "window_start": "2026-11-01T13:49:53.447Z",
+        "window_end": "2026-12-01T13:49:53.447Z",
+        "status": "partial",
+        "queries": [
+          "Riemann hypothesis Alp\u00f6ge Lean proof December 1 November 30 2026 Rubinstein correction exposition formalization",
+          "arxiv November 2026 compositional abstraction partial operation quotient bisimulation representation information loss predictive states",
+          "arxiv November 2026 non Markovian coarse graining memory closure history basis prediction 2611",
+          "November 2026 computational biology adaptive memory morphogenesis collective behavior learning primary paper",
+          "arxiv 2611.29287 OR 2611.03003 correction withdrawal revision",
+          "arxiv 2611.12022 OR 2611.22251 OR 2611.05211 revision correction withdrawal",
+          "site:arxiv.org November 2026 \"coarse-graining\" \"memory\" dynamical systems closure",
+          "November 2026 \"predictive\" \"coarse-graining\" dynamical systems information theory primary manuscript",
+          "\"Common organization of collective dynamics\" Zhao correction withdrawal OR \"limits of scaling in aggregation-driven patterning\" correction",
+          "\"Storing long-lived memories via molecular error correction\" OR \"Neuromodulation-inspired gated associative memory networks\" correction retraction",
+          "November 2026 computational mechanics predictive state representation information loss causal states lumpability arxiv preprint November 2026",
+          "November 2026 \"generalized Langevin\" Kondaurov Polyakov dynamically relevant histories author manuscript"
+        ],
+        "primary_sources_checked": 13,
+        "limitations": [
+          "Pinned main and coordination: CONTROL/ADMISSION/DISCOVERY enabled; POOL revision 793 running, paused_from null. COST26-A completed research with independent review ready; its approved scope in POOL read. Reviewed standing registry, RH26/HP26/DT26 context and method/concept indexes; no archived work reopened.",
+          "All four original scans have embedded accepted receipts; standalone Nov 29 receipt accepted at 14:29:47Z, exact original commit 5c568300992b079a0ddde836c524638a67718283. No replacement or rerun. Scout branch head is original November 29 scan. Backlog watermark null; 30-day bootstrap window, no claim of complete coverage of older days.",
+          "All four lanes searched; 12 queries. Method-specific results sparse or older; no manufactured RH link. Counts 13 distinct inspected or attempted primary works: five existing arXiv IDs, GLE work, two new biology papers, MIT report, roadmap release, Emmerson preprint, two existing memory articles. Incidental index results not treated as inspected.",
+          "Direct arXiv access failed DisabledError for 2611.29287, 2611.03003, 2611.12022, 2611.22251, 2611.05211 and 2611.19128; search correction queries established no adverse notice, but absence is unverified. GLE indexed abstract now accessible; watch only. Predictive holonomy result still has inconsistent ID/date; no promotion.",
+          "MIT report remains November 27 17:27 UTC and already in COST26 scope. Roadmap page still v45 Nov 28, same concept DOI and version DOI 10.5281/zenodo.24623004; full book and alternate Gaussian proof not inspected. No material upgrade.",
+          "Emmerson preprint v1 posted Nov 24, abstract and opening sections inspected: https://www.preprints.org/manuscript/202611.2463 argues formal derivation needs metatheoretic soundness and questions interpretation; it explicitly grants checks. Not an author correction, retraction, or established source-specific error in the cost report or Schoenfeld artifact. No adjudication of remaining assertions or novelty, no new RH lead.",
+          "Existing molecular error correction and gated associative memory PubMed abstracts rechecked; no correction/retraction established; full text not re-inspected. No substantive change to watch assessments.",
+          "Cell collective scaling article main text selected Results, Discussion and Methods read; supplement, data, figures as images and code not checked. Neural collective preprint abstract and v1 metadata read; PDF retrieval returned interstitial. No independent replication.",
+          "No experiments, new derivations, downloaded code execution, research activation or changes to scientific records. All first tests proposals only."
+        ],
+        "context_refs": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "971224153da31ad2dd3442110d5244f217170576",
+            "path": "lab/factory/STANDING_QUESTIONS.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "def7c12a4b079e1b7290006059c58104e094c530",
+            "path": "lab/factory/POOL.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "def7c12a4b079e1b7290006059c58104e094c530",
+            "path": "lab/factory/discovery/BACKLOG.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "def7c12a4b079e1b7290006059c58104e094c530",
+            "path": "lab/factory/knowledge/METHODS.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "def7c12a4b079e1b7290006059c58104e094c530",
+            "path": "lab/factory/knowledge/GRAPH.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "971224153da31ad2dd3442110d5244f217170576",
+            "path": "lab/factory/research-programs/RH26-ARITHMETIC-OF-THE-REMAINDER.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "971224153da31ad2dd3442110d5244f217170576",
+            "path": "lab/factory/research-programs/HP26-SPECTRAL-STRUCTURE.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "971224153da31ad2dd3442110d5244f217170576",
+            "path": "lab/factory/research-programs/DT26-DOMAIN-TRANSPORT.md"
+          }
+        ]
+      },
+      "policy_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "971224153da31ad2dd3442110d5244f217170576",
+        "path": "lab/factory/DISCOVERY.json",
+        "blob_sha": "b825de87ce89d9fdec253291f8f145d3edabda0f"
+      }
     }
   },
   "ranking": [
@@ -1698,6 +2188,12 @@
       "pareto_tier": 2
     },
     {
+      "id": "discovery:68dd51bc990e59c90869183f",
+      "readiness": "ready-to-scope",
+      "pareto_scope": "ready-to-scope",
+      "pareto_tier": 3
+    },
+    {
       "id": "discovery:dc0db32cfd1c4474b38a4d4a",
       "readiness": "watch",
       "pareto_scope": "watch",
@@ -1710,13 +2206,7 @@
       "pareto_tier": 1
     },
     {
-      "id": "discovery:cc3a79cba1d3b552de296eea",
-      "readiness": "watch",
-      "pareto_scope": "watch",
-      "pareto_tier": 1
-    },
-    {
-      "id": "discovery:4d52bb42167c2c86a91f5a9c",
+      "id": "discovery:539ff1eb4f6aa0ff61ad8efc",
       "readiness": "watch",
       "pareto_scope": "watch",
       "pareto_tier": 1
@@ -1734,16 +2224,34 @@
       "pareto_tier": 1
     },
     {
-      "id": "discovery:df25e246fa577a848db59f7f",
+      "id": "discovery:cc3a79cba1d3b552de296eea",
       "readiness": "watch",
       "pareto_scope": "watch",
       "pareto_tier": 2
     },
     {
-      "id": "discovery:d2df506682e669db4ee2b355",
+      "id": "discovery:4d52bb42167c2c86a91f5a9c",
+      "readiness": "watch",
+      "pareto_scope": "watch",
+      "pareto_tier": 2
+    },
+    {
+      "id": "discovery:86ceb1b1805e8ad708f85955",
+      "readiness": "watch",
+      "pareto_scope": "watch",
+      "pareto_tier": 2
+    },
+    {
+      "id": "discovery:df25e246fa577a848db59f7f",
       "readiness": "watch",
       "pareto_scope": "watch",
       "pareto_tier": 3
+    },
+    {
+      "id": "discovery:d2df506682e669db4ee2b355",
+      "readiness": "watch",
+      "pareto_scope": "watch",
+      "pareto_tier": 4
     }
   ],
   "latest_successful_scan": null,
@@ -1757,5 +2265,5 @@
     },
     "policy_digest": "73442ffce7e2820301df98e3e32297b34150c43641766d567c9e73a8626020b4"
   },
-  "digest": "7cdd021717ae50c72321e3996b27774d1eb0f53aafea06669bb4e1e8c0a65c3a"
+  "digest": "ead6b28b0a3294f8b0ee77a7d7f5d9f679aa96eb2c55a5563e57e77d17e56f0a"
 }

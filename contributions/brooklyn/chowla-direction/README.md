@@ -81,8 +81,12 @@ bounds failures for the actual fixed clusters. A
 shows that selecting only active initial occurrences cannot guarantee any
 covered edges. A [one-step replication lemma](three-point-transfer/HEISENBERG-REPLICATION.md)
 now produces compatible transported families, allowing inactive occurrences,
-under explicit transport and failure-count hypotheses. Reconciling roots
-from different incoming families is the next target. Arithmetic centering,
+under explicit transport and failure-count hypotheses. The
+[merge interface](three-point-transfer/HEISENBERG-MERGE.md) now reconciles
+families sharing a second occurrence, bounds the remaining root branches
+under size and geometry hypotheses, and gives conditional branch selection.
+Counting enough edges with transport witnesses is the next target.
+Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 
 ## Origin and intended result

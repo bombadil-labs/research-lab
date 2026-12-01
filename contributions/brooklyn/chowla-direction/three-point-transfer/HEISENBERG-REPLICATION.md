@@ -8,6 +8,11 @@ stronger fixed tolerance, the target family also admits a common root
 exact at its designated occurrence. Roots obtained from DIFFERENT incoming
 families are not yet reconciled.
 
+**Follow-up:** [HEISENBERG-MERGE.md](HEISENBERG-MERGE.md) gives exact
+merging with a second shared occurrence and a bounded branch list under
+additional size and geometry hypotheses. Enough eligible transport edges
+and global iteration remain unresolved.
+
 This addresses the escape required by
 [HEISENBERG-COVERAGE-OBSTRUCTION.md](HEISENBERG-COVERAGE-OBSTRUCTION.md),
 at `630f2009ef2f905d695ef170ba7230aa626e3d32`. It does not revive an

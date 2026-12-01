@@ -6,6 +6,12 @@ compatible rational part and a real residual satisfying the original sharp
 inequalities. This closes the scalarization and lattice-reconstruction step;
 it does not give a global formula for the derivative or a Liouville estimate.
 
+**Follow-up:** [QUADRATIC-GLOBAL-PHASE.md](QUADRATIC-GLOBAL-PHASE.md) bounds
+the remaining rational denominator and uses a corrected real scalar to give
+a coupled phase formula and logarithmic Taylor reduction. Its error bounds
+survive descent at the comparison scale; the larger physical interval and
+Liouville extraction remain separate obligations.
+
 The scalar path/collision and maximal-denominator method is Pilatte's
 [arXiv:2604.26564v1, Lemmas 4.4-4.7](https://arxiv.org/html/2604.26564v1).
 We adapt that finite argument directly. We do not invoke Lemma A.5 unchanged:

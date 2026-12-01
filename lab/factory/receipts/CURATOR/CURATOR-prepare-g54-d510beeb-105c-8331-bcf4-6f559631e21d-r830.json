@@ -1,0 +1,84 @@
+{
+  "schema": "lab-command-receipt-v1",
+  "id": "CURATOR-prepare-g54-d510beeb-105c-8331-bcf4-6f559631e21d-r830",
+  "fingerprint": "2ea16dae22066f59c4ce9220fc5e031909f85d5b7318619ee4e2f3fb3d3009fc",
+  "status": "accepted",
+  "type": "cultivation_schedule_prepare",
+  "worker_id": "CURATOR",
+  "revision": 831,
+  "recorded_at": "2026-12-01T23:40:44.631346Z",
+  "response": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-12-01T23:38:19.673301Z",
+    "enabled": true,
+    "epoch": "8e281750ce8e3e6789c630ae3825ddc41e5b8f8dc16cef5e9f69f5a181db609c",
+    "generation": 54,
+    "hours": 3,
+    "reason": "waiting-for-research",
+    "recovery_action": "restore",
+    "recovery_task_id": "maint:CURATOR-open-d510beeb-105c-8331-bcf4-6f559631e21d-r825",
+    "status": "prepared",
+    "trust": "intent-only-not-scheduler-delivery",
+    "prepared_at": "2026-12-01T23:40:44.631346Z",
+    "before": {
+      "schema": "lab-cultivation-scheduler-observation-v1",
+      "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+      "enabled": true,
+      "hours": 1,
+      "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/New_York:20261125T152500\nRRULE:FREQ=HOURLY;INTERVAL=1\nEND:VEVENT",
+      "prompt_sha256": "1d2e09c724c3aafb2dba087986c1b37b1f45fb6b172cbafc172fdac00e8ee4c4",
+      "timing_mode": "exact_schedule",
+      "timezone": "America/New_York",
+      "observed_at": "2026-12-01T23:39:35.262Z",
+      "updated_at": "2026-12-01T23:30:45.268544+00:00",
+      "receipt_ref": "automations.peek:Automation_9f9266668fa8819182d7bc2512642bf6:2026-12-01T23:39:35.262Z",
+      "own_run_id": "d510beeb-105c-8331-bcf4-6f559631e21d",
+      "runs": [
+        {
+          "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+          "state": "running",
+          "run_id": "d510beeb-105c-8331-bcf4-6f559631e21d",
+          "receipt_ref": "automations.peek:Automation_9f9266668fa8819182d7bc2512642bf6:2026-12-01T23:39:35.262Z",
+          "started_at": "2026-12-01T23:24:19.684436Z",
+          "completed_at": null
+        }
+      ],
+      "pending_commands": [],
+      "adapter_readback": {
+        "id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+        "is_enabled": true,
+        "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/New_York:20261125T152500\nRRULE:FREQ=HOURLY;INTERVAL=1\nEND:VEVENT",
+        "timing_mode": "exact_schedule",
+        "default_timezone": "America/New_York",
+        "updated_at": "2026-12-01T23:30:45.268544+00:00",
+        "environment_selection": "inherited",
+        "environments": null,
+        "run_details": {
+          "last_run": {
+            "id": "d510beeb-105c-8331-bcf4-6f559631e21d",
+            "recorded_status": "in_progress",
+            "scheduled_for": "2026-12-01T23:25:00Z",
+            "started_at": "2026-12-01T23:24:19.684436Z",
+            "completed_at": null,
+            "chat_ref": null
+          }
+        }
+      },
+      "artifact_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "cc2b6a4ba55cb04962f56a26521651e1a38e97ff",
+        "path": "lab/factory/cultivation/observations/d510beeb-105c-8331-bcf4-6f559631e21d-prepare-g54-r830.json"
+      },
+      "trust": "cooperative adapter snapshot; external runtime not independently authenticated by GitHub"
+    },
+    "prepared_revision": 831
+  },
+  "command_hash": "69d038216f0a6708bab726da930de827f6882d18c2da42d9ff569f5535f5ac59",
+  "source": {
+    "branch": "research/commands-curator",
+    "commit": "92c601288e3b5d0c6f97af9425d73448ab14b02f",
+    "path": "lab/factory/commands/CURATOR-prepare-g54-d510beeb-105c-8331-bcf4-6f559631e21d-r830.json",
+    "blob_sha": "9debae5146c166c6bd7d8285e6d3376241ac0787",
+    "github_actor": "mbilokonsky"
+  }
+}

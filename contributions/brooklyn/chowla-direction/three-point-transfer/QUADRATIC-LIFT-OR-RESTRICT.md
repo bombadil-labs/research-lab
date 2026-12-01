@@ -12,6 +12,11 @@ We use the previously proved quadratic region and exception estimates,
 not either source lemma with its scalar constants unchanged. No novelty
 claim or new arithmetic cancellation estimate is made.
 
+**Follow-up:** [QUADRATIC-ITERATION.md](QUADRATIC-ITERATION.md) proves the
+conditional finite iteration proposed below and audits its cost. This
+particular sufficient prescription falls short of the centering scales;
+the proposed next step at the end of this note is now completed there.
+
 ## Density split using the original sharp graph
 
 Assume all hypotheses of [QUADRATIC-REGION-LIFT.md](QUADRATIC-REGION-LIFT.md)

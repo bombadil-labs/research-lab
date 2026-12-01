@@ -15,8 +15,13 @@ remains a proposal. These are contributor results awaiting lab assessment.
 repairs the dilation sign and isolates two distinct missing inputs in the
 ordinary two-point method: triple rough-shift centering and a midpoint-twisted
 graph moment bound. Exact controls rule out automatic spectral inheritance.
-Neither input nor Chowla is proved; the next priority is the explicit centering
-estimate in that note.
+Neither input nor Chowla is proved. The latest
+[finite-iteration audit](three-point-transfer/QUADRATIC-ITERATION.md)
+proves a conditional quadratic tower construction but finds that its
+sufficient prime-count budget cannot reach the actual centering scales.
+The next target is a layered selection argument that avoids depth
+proportional to the inverse lift error. Arithmetic centering and the full
+twisted moment remain separate missing estimates.
 
 ## Origin and intended result
 

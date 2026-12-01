@@ -114,8 +114,11 @@ The [actual-domain selection test](three-point-transfer/HEISENBERG-DOMAIN-SELECT
 now gives exact containment gates and displacement-independent error bounds
 when they hold. A fixed-geometry control leaves only the prescribed anchor
 inside those domains. Small-diameter cells give many candidate pairs with
-freely chosen anchors; joint incidence with fine stars and actual transports
-remains missing, as do the coarse budgets needed to repair the depth loss.
+freely chosen anchors. The [joint incidence bound](three-point-transfer/HEISENBERG-JOINT-INCIDENCE.md)
+now counts actual co-transports with explicit fine-pair and selection losses.
+After coarse completion, one transport path certifies the finer target error.
+Producing the required cells and fine-pair bounds, choosing compatible roots,
+and repairing the depth budget remain separate obligations.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

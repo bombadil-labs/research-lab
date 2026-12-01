@@ -21,6 +21,12 @@ attributions remain in force, including the MRTTZ comparison framework,
 These are written contributor deductions awaiting lab assessment, not an
 experiment, a compiled proof, independent validation or a novelty claim.
 
+**Follow-up:** [JOINT-INCIDENCE](HEISENBERG-JOINT-INCIDENCE.md) counts
+actual co-transports with weighted fine-pair defects, charges coarse
+selection loss, and certifies fine target errors from a single path once
+a coarse integral comparison exists. Its cell/defect inputs and global
+root compatibility remain separate obligations.
+
 ## Target and supplied metadata
 
 Use the previous finite normalized 1-separated set A, physical centers

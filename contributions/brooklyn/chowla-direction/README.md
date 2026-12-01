@@ -94,8 +94,12 @@ density certificate supports only O(log log M) steps at the recorded scales.
 The [covering argument](three-point-transfer/HEISENBERG-COVERING.md) now
 gives compatible unions outside an explicit O(N) exceptional set, with
 one root agreeing with all constructed cover clusters at each regular
-occurrence. Combining its exceptions with transport and replication is
-the next target.
+occurrence. The [simultaneous lifting exceptions](three-point-transfer/HEISENBERG-LIFT-EXCEPTIONS.md)
+now choose one prime across a fixed finite parameter family, with explicit
+old-graph loss, replication for every applicable retained edge and cover,
+and terminal conditions placing source and target families under fixed
+regular roots. Preserving actual lifted edges on a finite region is next;
+small exceptional sets in the old graph do not yet prove that handoff.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

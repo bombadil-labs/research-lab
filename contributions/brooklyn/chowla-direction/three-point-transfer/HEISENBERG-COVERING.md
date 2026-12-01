@@ -15,6 +15,11 @@ not yet construct a near-lossless graph lift, a finite propagated region
 or a growing-height tower. Fixed-parameter estimates must not be used
 uniformly over growing parameters without checking their displayed costs.
 
+**Follow-up:** [HEISENBERG-LIFT-EXCEPTIONS.md](HEISENBERG-LIFT-EXCEPTIONS.md)
+combines regularity, transport and pattern failures for one prime across
+a fixed finite parameter family. It supplies replicated targets and explicit
+terminal-root eligibility, stopping before actual lifted-edge preservation.
+
 The covering and regularity strategy is Pilatte,
 [arXiv:2604.26564v1, Lemmas 6.9 and 7.1--7.4](https://arxiv.org/html/2604.26564v1#S7),
 also written for the earlier graded relation in

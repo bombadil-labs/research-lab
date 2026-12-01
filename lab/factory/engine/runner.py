@@ -679,6 +679,11 @@ def host_facts(api,command,state,control,source,coordination_commit=None):
         f=replace(f,artifact={'empty_ideation_namespace':{
             'task_id':t['id'],'run_id':o['run_id'],'generation':o['generation']},
             'observed_commit':pinned})
+    elif kind=='fence_partial_planner':
+        from planner_partial_host import snapshot
+        pinned=coordination_commit or api.head(COORD)
+        f=replace(f,artifact={'partial_planner_namespace':
+                             snapshot(api,state,command,pinned)})
     elif kind=='fence_empty_planner':
         t=next((x for x in state['tasks'] if x['id']==command.get('task_id')),None)
         require(t and t.get('kind') in {'plan','synthesis'},'Planner missing')
@@ -758,7 +763,8 @@ def process(api,command,worker,source,config):
         control,_=api.json('main','lab/factory/CONTROL.json')
         # Namespace absence is meaningful only at the same snapshot as state,
         # and only if no coordination artifact appears before publication.
-        pinned=api.head(COORD) if command.get('type')=='cultivation_fence_empty' else None
+        pinned=api.head(COORD) if command.get('type') in {
+            'cultivation_fence_empty', 'fence_partial_planner'} else None
         s,sha=api.json(pinned or COORD,POOL);require(s is not None,'Queue unavailable')
         try:
             require(config.get('enabled') is True,'Gateway not enabled')

@@ -15,6 +15,12 @@ barrier. The finite result here uses our quadratic lemmas with their
 actual costs; it does not import the source's improved scalar estimates.
 No novelty claim is made.
 
+**Follow-up:** [QUADRATIC-LAYERS.md](QUADRATIC-LAYERS.md) now supplies
+the one-step layered alternative proposed below. Its different selection
+rule has a compatible fixed-density budget under positional RH expansion;
+iteration of that alternative remains pending. The obstruction in this
+note continues to apply to this note's direct iteration prescription.
+
 ## One uniform prescription
 
 Start with a finite nonempty 1-separated normalized configuration `A_0`,

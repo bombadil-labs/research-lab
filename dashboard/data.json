@@ -2,37 +2,37 @@
   "schema": "bombadil-observatory-v1",
   "meta": {
     "repository": "bombadil-labs/research-lab",
-    "coordination_commit": "5a43e239e64804abe58cfa298cd767b7bb6ca31c",
+    "coordination_commit": "5986e965b294d9b60bcb8bea2b31189535efbc53",
     "main_commit": "f39fa42e909b3dcd23c1f5699b12b96d3149076d",
-    "revision": 908,
-    "snapshot_at": "2026-12-02T11:10:56Z",
-    "state_updated_at": "2026-12-02T11:10:33.568785Z",
-    "evidence_at": "2026-12-02T11:08:52.094963Z",
-    "last_result_at": "2026-12-02T11:08:52.094963Z",
-    "feed_total": 247,
+    "revision": 918,
+    "snapshot_at": "2026-12-02T12:23:53Z",
+    "state_updated_at": "2026-12-02T12:23:15.196555Z",
+    "evidence_at": "2026-12-02T11:32:00.264828Z",
+    "last_result_at": "2026-12-02T12:09:27.704469Z",
+    "feed_total": 249,
     "feed_limit": 60,
     "feed_count": 60,
     "sources": [
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "5a43e239e64804abe58cfa298cd767b7bb6ca31c",
+        "commit": "5986e965b294d9b60bcb8bea2b31189535efbc53",
         "path": "lab/factory/POOL.json",
         "label": "Canonical queue",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/5a43e239e64804abe58cfa298cd767b7bb6ca31c/lab/factory/POOL.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/5986e965b294d9b60bcb8bea2b31189535efbc53/lab/factory/POOL.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "5a43e239e64804abe58cfa298cd767b7bb6ca31c",
+        "commit": "5986e965b294d9b60bcb8bea2b31189535efbc53",
         "path": "lab/factory/knowledge/METHODS.json",
         "label": "Method catalog",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/5a43e239e64804abe58cfa298cd767b7bb6ca31c/lab/factory/knowledge/METHODS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/5986e965b294d9b60bcb8bea2b31189535efbc53/lab/factory/knowledge/METHODS.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "5a43e239e64804abe58cfa298cd767b7bb6ca31c",
+        "commit": "5986e965b294d9b60bcb8bea2b31189535efbc53",
         "path": "lab/factory/knowledge/GRAPH.json",
         "label": "Knowledge graph",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/5a43e239e64804abe58cfa298cd767b7bb6ca31c/lab/factory/knowledge/GRAPH.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/5986e965b294d9b60bcb8bea2b31189535efbc53/lab/factory/knowledge/GRAPH.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
@@ -52,27 +52,27 @@
   "lab": {
     "mode": "running",
     "enabled": true,
-    "approval_gate": "superseded-by-explicit-intake",
+    "approval_gate": "approved",
     "counts": {
-      "programs_total": 34,
+      "programs_total": 35,
       "programs_open": 1,
-      "tasks_total": 270,
+      "tasks_total": 274,
       "tasks_ready": 1,
-      "tasks_admitted": 0,
+      "tasks_admitted": 1,
       "tasks_blocked": 0,
-      "tasks_completed": 266,
+      "tasks_completed": 269,
       "review_pending": 0,
       "accepted_checkpoints": 0,
-      "pending_effects": 11
+      "pending_effects": 12
     },
     "checkpoint_coverage": "current-admissions",
     "pools": {
       "ordinary": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 3
       },
       "scientific": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 2
       },
       "maintenance": {
@@ -169,11 +169,11 @@
       {
         "id": "W2",
         "role": "research",
-        "state": "unassigned",
-        "task_id": null,
+        "state": "admitted",
+        "task_id": "TRUST26-A1",
         "runtime": "unknown",
-        "progress_at": null,
-        "checkpoint_count": null
+        "progress_at": "2026-12-02T12:23:15.196555Z",
+        "checkpoint_count": 0
       },
       {
         "id": "W3",
@@ -263,6 +263,13 @@
         "status": "pending",
         "summary": "",
         "task_id": ""
+      },
+      {
+        "id": "W3-select-trust26-20261202-r913-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "status": "pending",
+        "summary": "",
+        "task_id": ""
       }
     ],
     "health": {
@@ -273,37 +280,32 @@
   },
   "programs": [
     {
-      "id": "an26-symbolic-observer-discovery",
-      "code": "AN26",
-      "title": "Symbolic Observer Discovery",
-      "domain": "Bounded symbolic program induction for exact finite Boolean-CA observer closure, local charges and phase-two invariants, with source-authentic AlexNot method audit and counterexample-guided grammar design.",
-      "status": "review_pending",
+      "id": "rh26-public-theorem-trust-boundary",
+      "code": "RH26",
+      "title": "Public Theorem Trust Boundary",
+      "domain": "Formal proof comprehension / theorem interface and trust boundary",
+      "status": "ready",
       "standing_project": false,
-      "phase": "Synthesis ready",
-      "summary": "correct-with-scope",
+      "phase": "Research admitted",
+      "summary": "not-applicable: frozen TRUST26-A documentary design unchanged; no scientific result",
       "task_ids": [
-        "plan:an26-symbolic-observer-discovery:frontdesk:authorize-an26-extra-question-slot-20261201-v2",
-        "AN26-AUDIT",
-        "AN26-AUDIT-R-2aba46d9",
-        "AN26-AUDIT-R-2aba46d9-S",
-        "AN26-PILOT",
-        "AN26-PILOT-R-89a35fa6",
-        "AN26-PILOT-R-89a35fa6-S"
+        "plan:rh26-public-theorem-trust-boundary:W3-select-trust26-20261202-r913-v1",
+        "TRUST26-A1"
       ],
       "active_tasks": [
-        "AN26-PILOT-R-89a35fa6-S"
+        "TRUST26-A1"
       ],
-      "latest_at": "2026-12-02T11:08:52.094963Z",
+      "latest_at": "2026-12-02T12:23:15.196555Z",
       "latest_finding": {
-        "title": "AN26 PILOT R 89a35fa6",
-        "summary": "correct-with-scope",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/4c1c3e29150d67189e38b85d1fc5c223c0bda327/lab/factory/reviews/AN26-PILOT-R-89a35fa6/W1-AN26-PILOT-REVIEW-20261202-r905-v1/REPORT.md",
-        "at": "2026-12-02T11:08:52.094963Z",
-        "type": "review"
+        "title": "Can a source-aligned map of the five public theorem statements, the challenge/solution boundary and the reported axiom/checker contract explain which mathematical claims the compact and readable artifacts establish as reported, and which conclusions about their proof mechanisms remain outside that contract?",
+        "summary": "not-applicable: frozen TRUST26-A documentary design unchanged; no scientific result",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/762f47b2cf957f3c988c9973fb1db2030be002be/lab/factory/decisions/plan%3Arh26-public-theorem-trust-boundary%3AW3-select-trust26-20261202-r913-v1/W1-TRUST26-plan-20261202-r915-v1/REPORT.md",
+        "at": "2026-12-02T12:09:27.704469Z",
+        "type": "plan"
       },
       "links": {
-        "packet": "https://github.com/bombadil-labs/research-lab/blob/3931cf442a32a432fd4c69dbe3ba9752e5a77df9/lab/factory/research-programs/AN26-SYMBOLIC-OBSERVER-DISCOVERY.md",
-        "synthesis": "https://github.com/bombadil-labs/research-lab/blob/1000686a5253fd2c42601fb5c328ca39046514d8/lab/factory/decisions/AN26-AUDIT-R-2aba46d9-S/W2-AN26-audit-synthesis-20261202-r899-v1/REPORT.md"
+        "packet": null,
+        "synthesis": null
       },
       "milestones": [
         {
@@ -314,21 +316,23 @@
         {
           "id": "research",
           "label": "Investigate",
-          "state": "recorded"
+          "state": "admitted"
         },
         {
           "id": "review",
           "label": "Review",
-          "state": "recorded"
+          "state": "not-recorded"
         },
         {
           "id": "synthesis",
           "label": "Synthesize",
-          "state": "pending"
+          "state": "not-recorded"
         }
       ],
-      "standing_question_ids": [],
-      "units_consumed": 2,
+      "standing_question_ids": [
+        "SQ-RH-UNDERSTANDING"
+      ],
+      "units_consumed": 0,
       "units_limit": null,
       "decision": null
     },
@@ -339,7 +343,7 @@
       "domain": "Existing-evidence maintenance of the admitted research method graph; bounded experiments by W1–W3 only to validate exact graph claims, guards, transports, representations and composition boundaries. No unrelated scientific agenda, stopped-question reopening, or HP26 activation.",
       "status": "ready",
       "standing_project": true,
-      "phase": "Ready",
+      "phase": "Maintenance ready",
       "summary": "Existing exact definitions retained with prior scoped assessments; prospect only.",
       "task_ids": [
         "maint:CURATOR-open-4fd844ec-b6c8-8333-a2f9-3b0b7c8f9bdc",
@@ -406,9 +410,12 @@
         "maint:CURATOR-open-7cf00f47-7508-832b-9a5a-0b38c7ee10b5-r762",
         "maint:CURATOR-open-e78b6a5d-07e8-8321-944c-048b97a68900-r805",
         "maint:CURATOR-open-d510beeb-105c-8331-bcf4-6f559631e21d-r825",
-        "maint:CURATOR-open-61073ce9-aa34-8331-8ce7-0187ba38ed5d-r857"
+        "maint:CURATOR-open-61073ce9-aa34-8331-8ce7-0187ba38ed5d-r857",
+        "maint:CURATOR-open-2225268e-da20-832d-9e7d-63aad7c50957-r908"
       ],
-      "active_tasks": [],
+      "active_tasks": [
+        "maint:CURATOR-open-2225268e-da20-832d-9e7d-63aad7c50957-r908"
+      ],
       "latest_at": "2026-12-02T05:47:55.275717Z",
       "latest_finding": {
         "title": "Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation.",
@@ -447,6 +454,68 @@
       "units_consumed": 0,
       "units_limit": null,
       "decision": null
+    },
+    {
+      "id": "an26-symbolic-observer-discovery",
+      "code": "AN26",
+      "title": "Symbolic Observer Discovery",
+      "domain": "Bounded symbolic program induction for exact finite Boolean-CA observer closure, local charges and phase-two invariants, with source-authentic AlexNot method audit and counterexample-guided grammar design.",
+      "status": "stopped",
+      "standing_project": false,
+      "phase": "Closed",
+      "summary": "correct-with-scope: exact finite grammar census; no observed coverage gain; strict comparative cost inconclusive",
+      "task_ids": [
+        "plan:an26-symbolic-observer-discovery:frontdesk:authorize-an26-extra-question-slot-20261201-v2",
+        "AN26-AUDIT",
+        "AN26-AUDIT-R-2aba46d9",
+        "AN26-AUDIT-R-2aba46d9-S",
+        "AN26-PILOT",
+        "AN26-PILOT-R-89a35fa6",
+        "AN26-PILOT-R-89a35fa6-S"
+      ],
+      "active_tasks": [],
+      "latest_at": "2026-12-02T11:32:00.264828Z",
+      "latest_finding": {
+        "title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+        "summary": "correct-with-scope: exact finite grammar census; no observed coverage gain; strict comparative cost inconclusive",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/ef1fc95b73d6abef40b42ea40fdb8a22ed137143/lab/factory/decisions/AN26-PILOT-R-89a35fa6-S/W2-AN26-terminal-synthesis-20261202-r909-v1/REPORT.md",
+        "at": "2026-12-02T11:32:00.264828Z",
+        "type": "synthesis"
+      },
+      "links": {
+        "packet": "https://github.com/bombadil-labs/research-lab/blob/3931cf442a32a432fd4c69dbe3ba9752e5a77df9/lab/factory/research-programs/AN26-SYMBOLIC-OBSERVER-DISCOVERY.md",
+        "synthesis": "https://github.com/bombadil-labs/research-lab/blob/ef1fc95b73d6abef40b42ea40fdb8a22ed137143/lab/factory/decisions/AN26-PILOT-R-89a35fa6-S/W2-AN26-terminal-synthesis-20261202-r909-v1/REPORT.md"
+      },
+      "milestones": [
+        {
+          "id": "plan",
+          "label": "Plan",
+          "state": "recorded"
+        },
+        {
+          "id": "research",
+          "label": "Investigate",
+          "state": "recorded"
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "state": "recorded"
+        },
+        {
+          "id": "synthesis",
+          "label": "Synthesize",
+          "state": "recorded"
+        }
+      ],
+      "standing_question_ids": [],
+      "units_consumed": 2,
+      "units_limit": null,
+      "decision": {
+        "action": "stop",
+        "at": "2026-12-02T11:32:00.264828Z",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/ef1fc95b73d6abef40b42ea40fdb8a22ed137143/lab/factory/decisions/AN26-PILOT-R-89a35fa6-S/W2-AN26-terminal-synthesis-20261202-r909-v1/REPORT.md"
+      }
     },
     {
       "id": "ar26-constructive-closure",
@@ -593,7 +662,7 @@
       "active_tasks": [],
       "latest_at": "2026-12-02T03:27:31.884438Z",
       "latest_finding": {
-        "title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+        "title": "OS26 AUDIT R 0b7d6e3a S",
         "summary": "correct-with-scope: action-forgotten capacity is established finite output-language equivalence; equivariance sufficient, not necessary; repertoire preservation does not preserve labeled responses or passive history; no distinct unresolved pilot hypothesis",
         "url": "https://github.com/bombadil-labs/research-lab/blob/288ba4ec5ca463fedbf5fa6abe49a77c16449caa/lab/factory/decisions/OS26-AUDIT-R-0b7d6e3a-S/W2-OS26-terminal-synthesis-20261201-r842-v1/REPORT.md",
         "at": "2026-12-02T03:27:31.884438Z",
@@ -18600,7 +18669,7 @@
     {
       "id": "OS26-AUDIT",
       "question_id": "os26-capacity-under-observation",
-      "title": "Audit observational symmetry of available future output histories under specified state/action relabeling; compare unlabeled capacity sets, labeled response maps, passive traces, classical trace equivalence/bisimulation/coalgebras/viability and observer closure.",
+      "title": "OS26 AUDIT",
       "kind": "research",
       "status": "completed",
       "canonical_status": "completed",
@@ -18613,7 +18682,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-02T03:02:09.222676Z",
       "progress_at": "2026-12-02T02:54:58.979576Z",
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "Correct equivariance theorem under stated total finite controlled-transition assumptions. Capacity is exactly bounded output-language equivalence after action forgetting. Hand witness separates capacity from labeled response even modulo action permutations, and passive trajectory. Standard trace/language semantics already explains the distinction; no distinctive open hypothesis warrants the frozen optional pilot. Recommend terminal source-only synthesis after eligible independent exact review.",
       "verdict": "Correct equivariance theorem under stated total finite controlled-transition assumptions. Capacity is exactly bounded output-language equivalence after action forgetting. Hand witness separates capacity from labeled response even modulo action permutations, and passive trajectory. Standard trace/language semantics already explains the distinction; no distinctive open hypothesis warrants the frozen optional pilot. Recommend terminal source-only synthesis after eligible independent exact review.",
@@ -18661,8 +18730,8 @@
         "url": "https://github.com/bombadil-labs/research-lab/blob/f83f5642bc4eb9133e5b8524b7593890497e4146/lab/factory/reviews/OS26-AUDIT-R-0b7d6e3a/W1-OS26-review-20261201-r839-v1/REPORT.md"
       },
       "blocker": "",
-      "stop": "Stop after source/argument audit and independent exact review. Missing premise/source access, false lemma, duplication or known baseline is a valid negative result. Optional OS26-PILOT only if exact eligible independent review finds a distinct unresolved finite semantic question; bind original result and review, keep the eight frozen cases. At most two science units total. No new spectral program, Noether/quantum/ontology claim, additional sweep, scope/budget/model changes or stopped route reopening; terminal synthesis no_continuation=true.",
-      "success": "Read immutable OS26 packet and source record, primary source definitions and exact reviewed prior evidence. Check the supplied finite controlled-system definitions, elementary equivariance theorem, nonclaimed converse and one explicit hand derivation with quantifiers; separate Noether/Stone, gauge and observational relabeling, conserved scalar versus marked spectral data, Deacon's philosophical analogy and its limits. Return source-to-method/negative-transport table, prior coverage and a genuine semantic distinction or known-baseline outcome. No experiment, new spectral search or Lean proof; preserve contributors and exact independent review.",
+      "stop": "",
+      "success": "",
       "depends_on": [
         "plan:os26-capacity-under-observation:frontdesk:authorize-os26-observational-capacity-20261201-v1"
       ],
@@ -18672,7 +18741,7 @@
       "target_task": "",
       "target_commit": "",
       "priority": 30,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "OS26-AUDIT-R-0b7d6e3a",
@@ -18690,7 +18759,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-02T03:13:47.324493Z",
       "progress_at": "2026-12-02T03:09:36.450579Z",
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "correct-with-scope",
       "verdict": "correct-with-scope",
@@ -18736,7 +18805,7 @@
       "target_task": "OS26-AUDIT",
       "target_commit": "0b7d6e3a2f6c642b7e10d76bee5e46d7efa5f5ba",
       "priority": 20,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "plan:an26-symbolic-observer-discovery:frontdesk:authorize-an26-extra-question-slot-20261201-v2",
@@ -18809,7 +18878,7 @@
     {
       "id": "OS26-AUDIT-R-0b7d6e3a-S",
       "question_id": "os26-capacity-under-observation",
-      "title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "title": "OS26 AUDIT R 0b7d6e3a S",
       "kind": "synthesis",
       "status": "completed",
       "canonical_status": "completed",
@@ -18822,7 +18891,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-02T03:27:31.884438Z",
       "progress_at": null,
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "correct-with-scope: action-forgotten capacity is established finite output-language equivalence; equivariance sufficient, not necessary; repertoire preservation does not preserve labeled responses or passive history; no distinct unresolved pilot hypothesis",
       "verdict": "correct-with-scope: action-forgotten capacity is established finite output-language equivalence; equivariance sufficient, not necessary; repertoire preservation does not preserve labeled responses or passive history; no distinct unresolved pilot hypothesis",
@@ -18868,7 +18937,7 @@
       "target_task": "",
       "target_commit": "",
       "priority": 30,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "AN26-AUDIT",
@@ -20116,8 +20185,8 @@
       "question_id": "an26-symbolic-observer-discovery",
       "title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
       "kind": "synthesis",
-      "status": "ready",
-      "canonical_status": "ready",
+      "status": "completed",
+      "canonical_status": "completed",
       "owner": null,
       "recorded_owner": null,
       "admitted_workers": [],
@@ -20125,19 +20194,42 @@
       "runtime": "unknown",
       "created_at": null,
       "admitted_at": null,
-      "completed_at": null,
+      "completed_at": "2026-12-02T11:32:00.264828Z",
       "progress_at": null,
       "checkpoint_count": 0,
       "admitted_checkpoint_count": 0,
-      "summary": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
-      "verdict": "",
-      "review_status": "unreviewed",
-      "recorded_review_status": "",
-      "contributors": [],
-      "evidence_class": "",
-      "no_continuation": null,
-      "url": null,
-      "artifact": null,
+      "summary": "correct-with-scope: exact finite grammar census; no observed coverage gain; strict comparative cost inconclusive",
+      "verdict": "correct-with-scope: exact finite grammar census; no observed coverage gain; strict comparative cost inconclusive",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "W2"
+      ],
+      "evidence_class": "Source-pinned terminal synthesis of two exact independently reviewed bounded units; no new experiments or derivations",
+      "no_continuation": true,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/ef1fc95b73d6abef40b42ea40fdb8a22ed137143/lab/factory/decisions/AN26-PILOT-R-89a35fa6-S/W2-AN26-terminal-synthesis-20261202-r909-v1/REPORT.md",
+      "artifact": {
+        "commit": "ef1fc95b73d6abef40b42ea40fdb8a22ed137143",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/ef1fc95b73d6abef40b42ea40fdb8a22ed137143/lab/factory/decisions/AN26-PILOT-R-89a35fa6-S/W2-AN26-terminal-synthesis-20261202-r909-v1/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/ef1fc95b73d6abef40b42ea40fdb8a22ed137143/lab/factory/decisions/AN26-PILOT-R-89a35fa6-S/W2-AN26-terminal-synthesis-20261202-r909-v1/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "ef1fc95b73d6abef40b42ea40fdb8a22ed137143",
+            "path": "lab/factory/decisions/AN26-PILOT-R-89a35fa6-S/W2-AN26-terminal-synthesis-20261202-r909-v1/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/ef1fc95b73d6abef40b42ea40fdb8a22ed137143/lab/factory/decisions/AN26-PILOT-R-89a35fa6-S/W2-AN26-terminal-synthesis-20261202-r909-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "ef1fc95b73d6abef40b42ea40fdb8a22ed137143",
+            "path": "lab/factory/decisions/AN26-PILOT-R-89a35fa6-S/W2-AN26-terminal-synthesis-20261202-r909-v1/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/ef1fc95b73d6abef40b42ea40fdb8a22ed137143/lab/factory/decisions/AN26-PILOT-R-89a35fa6-S/W2-AN26-terminal-synthesis-20261202-r909-v1/RESULT.json"
+          }
+        ]
+      },
       "packet": null,
       "review": null,
       "blocker": "",
@@ -20151,9 +20243,259 @@
       "target_commit": "",
       "priority": 30,
       "archived_detail": false
+    },
+    {
+      "id": "maint:CURATOR-open-2225268e-da20-832d-9e7d-63aad7c50957-r908",
+      "question_id": "graph-validation",
+      "title": "Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation.",
+      "kind": "maintenance",
+      "status": "ready",
+      "canonical_status": "ready",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": null,
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation.",
+      "verdict": "",
+      "review_status": "unreviewed",
+      "recorded_review_status": "",
+      "contributors": [],
+      "evidence_class": "",
+      "no_continuation": null,
+      "url": null,
+      "artifact": null,
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "Missing evidence, new experiment, incomplete scan or permission issue is not a no-op.",
+      "success": "Immutable REPORT, RESULT, METHODS and CULTIVATION dispositions; all uncertainty and contrary evidence retained.",
+      "depends_on": [],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 40,
+      "archived_detail": false
+    },
+    {
+      "id": "ideate:W3-ideate-post-an26-20261202-r911-v1",
+      "question_id": "",
+      "title": "Ideate:W3 Ideate Post An26 20261202 R911 V1",
+      "kind": "ideate",
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-02T11:50:48.409738Z",
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "",
+      "verdict": "",
+      "review_status": "unreviewed",
+      "recorded_review_status": "",
+      "contributors": [
+        "W3"
+      ],
+      "evidence_class": "",
+      "no_continuation": null,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/d8031d5bcbe872721f3a4d3be78fa8be0d8ee6d0/lab/factory/proposals/exhaustion-20261202-r911/W3-ideate-post-an26-20261202-r911-v1/PROPOSALS.md",
+      "artifact": {
+        "commit": "d8031d5bcbe872721f3a4d3be78fa8be0d8ee6d0",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/d8031d5bcbe872721f3a4d3be78fa8be0d8ee6d0/lab/factory/proposals/exhaustion-20261202-r911/W3-ideate-post-an26-20261202-r911-v1/PROPOSALS.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/d8031d5bcbe872721f3a4d3be78fa8be0d8ee6d0/lab/factory/proposals/exhaustion-20261202-r911/W3-ideate-post-an26-20261202-r911-v1/PROPOSALS.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "d8031d5bcbe872721f3a4d3be78fa8be0d8ee6d0",
+            "path": "lab/factory/proposals/exhaustion-20261202-r911/W3-ideate-post-an26-20261202-r911-v1/PROPOSALS.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/d8031d5bcbe872721f3a4d3be78fa8be0d8ee6d0/lab/factory/proposals/exhaustion-20261202-r911/W3-ideate-post-an26-20261202-r911-v1/PROPOSALS.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "d8031d5bcbe872721f3a4d3be78fa8be0d8ee6d0",
+            "path": "lab/factory/proposals/exhaustion-20261202-r911/W3-ideate-post-an26-20261202-r911-v1/PROPOSALS.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/d8031d5bcbe872721f3a4d3be78fa8be0d8ee6d0/lab/factory/proposals/exhaustion-20261202-r911/W3-ideate-post-an26-20261202-r911-v1/PROPOSALS.json"
+          }
+        ]
+      },
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "",
+      "success": "",
+      "depends_on": [],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": null,
+      "archived_detail": false
+    },
+    {
+      "id": "plan:rh26-public-theorem-trust-boundary:W3-select-trust26-20261202-r913-v1",
+      "question_id": "rh26-public-theorem-trust-boundary",
+      "title": "Can a source-aligned map of the five public theorem statements, the challenge/solution boundary and the reported axiom/checker contract explain which mathematical claims the compact and readable artifacts establish as reported, and which conclusions about their proof mechanisms remain outside that contract?",
+      "kind": "plan",
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-02T12:09:27.704469Z",
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "not-applicable: frozen TRUST26-A documentary design unchanged; no scientific result",
+      "verdict": "not-applicable: frozen TRUST26-A documentary design unchanged; no scientific result",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "W1"
+      ],
+      "evidence_class": "administrative source-pinned frozen-option copy and duplicate/access screen",
+      "no_continuation": false,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/762f47b2cf957f3c988c9973fb1db2030be002be/lab/factory/decisions/plan%3Arh26-public-theorem-trust-boundary%3AW3-select-trust26-20261202-r913-v1/W1-TRUST26-plan-20261202-r915-v1/REPORT.md",
+      "artifact": {
+        "commit": "762f47b2cf957f3c988c9973fb1db2030be002be",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/762f47b2cf957f3c988c9973fb1db2030be002be/lab/factory/decisions/plan%3Arh26-public-theorem-trust-boundary%3AW3-select-trust26-20261202-r913-v1/W1-TRUST26-plan-20261202-r915-v1/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/762f47b2cf957f3c988c9973fb1db2030be002be/lab/factory/decisions/plan%3Arh26-public-theorem-trust-boundary%3AW3-select-trust26-20261202-r913-v1/W1-TRUST26-plan-20261202-r915-v1/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "762f47b2cf957f3c988c9973fb1db2030be002be",
+            "path": "lab/factory/decisions/plan:rh26-public-theorem-trust-boundary:W3-select-trust26-20261202-r913-v1/W1-TRUST26-plan-20261202-r915-v1/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/762f47b2cf957f3c988c9973fb1db2030be002be/lab/factory/decisions/plan%3Arh26-public-theorem-trust-boundary%3AW3-select-trust26-20261202-r913-v1/W1-TRUST26-plan-20261202-r915-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "762f47b2cf957f3c988c9973fb1db2030be002be",
+            "path": "lab/factory/decisions/plan:rh26-public-theorem-trust-boundary:W3-select-trust26-20261202-r913-v1/W1-TRUST26-plan-20261202-r915-v1/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/762f47b2cf957f3c988c9973fb1db2030be002be/lab/factory/decisions/plan%3Arh26-public-theorem-trust-boundary%3AW3-select-trust26-20261202-r913-v1/W1-TRUST26-plan-20261202-r915-v1/RESULT.json"
+          }
+        ]
+      },
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "One documentary unit, independent exact review and terminal synthesis. Stop earlier if exact source mapping or reported evidence is unavailable, public scope cannot be resolved within the cap, or the result merely restates README with no independently checkable source alignment. No new method, continuation or dependency expansion.",
+      "success": "One bounded source-only audit at lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207: inspect both editions' src/Statements.lean, public declaration headers in src/Main.lean (no proof bodies), Challenge.lean, comparator.json and scripts/PrintAxioms.lean, plus the root/edition READMEs and Sutherland report dated Nov 27. Tabulate exactly five targets, their explicit guards, scope and corresponding challenge names, any differences in visible source interfaces, which files are declared challenge versus solution, what the reported axiom and checker outputs attach to, and what is unknown without replay. At most one direct Mathlib definition lookup, at the pinned 56a005855ea17e0b0958f73ec801ae140b0a1679, only if RiemannHypothesis wording is otherwise ambiguous. Controls: a placeholder in a challenge is not evidence of a placeholder in a checked solution; a matching name is not a matching elaborated type; the conditional Schoenfeld equivalence is not unconditional RH; matching public targets do not identify internal proofs or human comprehension. Report exact source or report gaps as unknown. No executing scripts, compiling, benchmarking, new derivations, general proof verification or inference of full trust from syntax alone. Design contributor W2; independent reviewer excludes W2 and actual investigators; administrative copying and reference-only prior evidence do not imply authorship.",
+      "depends_on": [],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
+    },
+    {
+      "id": "TRUST26-A1",
+      "question_id": "rh26-public-theorem-trust-boundary",
+      "title": "Can a source-aligned map of the five public theorem statements, the challenge/solution boundary and the reported axiom/checker contract explain which mathematical claims the compact and readable artifacts establish as reported, and which conclusions about their proof mechanisms remain outside that contract?",
+      "kind": "research",
+      "status": "admitted",
+      "canonical_status": "running",
+      "owner": "W2",
+      "recorded_owner": "W2",
+      "admitted_workers": [
+        "W2"
+      ],
+      "active_attempt_count": 1,
+      "runtime": "unknown",
+      "created_at": "2026-12-02T12:09:27.704469Z",
+      "admitted_at": "2026-12-02T12:23:15.196555Z",
+      "completed_at": null,
+      "progress_at": "2026-12-02T12:23:15.196555Z",
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "Can a source-aligned map of the five public theorem statements, the challenge/solution boundary and the reported axiom/checker contract explain which mathematical claims the compact and readable artifacts establish as reported, and which conclusions about their proof mechanisms remain outside that contract?",
+      "verdict": "",
+      "review_status": "unreviewed",
+      "recorded_review_status": "",
+      "contributors": [
+        "W2"
+      ],
+      "evidence_class": "",
+      "no_continuation": null,
+      "url": null,
+      "artifact": null,
+      "packet": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "762f47b2cf957f3c988c9973fb1db2030be002be",
+        "path": "lab/factory/decisions/plan:rh26-public-theorem-trust-boundary:W3-select-trust26-20261202-r913-v1/W1-TRUST26-plan-20261202-r915-v1/PACKET-TRUST26-A1.md",
+        "label": "Frozen packet",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/762f47b2cf957f3c988c9973fb1db2030be002be/lab/factory/decisions/plan%3Arh26-public-theorem-trust-boundary%3AW3-select-trust26-20261202-r913-v1/W1-TRUST26-plan-20261202-r915-v1/PACKET-TRUST26-A1.md"
+      },
+      "review": null,
+      "blocker": "",
+      "stop": "One documentary unit, independent exact review and terminal synthesis. Stop earlier if exact source mapping or reported evidence is unavailable, public scope cannot be resolved within the cap, or the result merely restates README with no independently checkable source alignment. No new method, continuation or dependency expansion.",
+      "success": "One bounded source-only audit at lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207: inspect both editions' src/Statements.lean, public declaration headers in src/Main.lean (no proof bodies), Challenge.lean, comparator.json and scripts/PrintAxioms.lean, plus the root/edition READMEs and Sutherland report dated Nov 27. Tabulate exactly five targets, their explicit guards, scope and corresponding challenge names, any differences in visible source interfaces, which files are declared challenge versus solution, what the reported axiom and checker outputs attach to, and what is unknown without replay. At most one direct Mathlib definition lookup, at the pinned 56a005855ea17e0b0958f73ec801ae140b0a1679, only if RiemannHypothesis wording is otherwise ambiguous. Controls: a placeholder in a challenge is not evidence of a placeholder in a checked solution; a matching name is not a matching elaborated type; the conditional Schoenfeld equivalence is not unconditional RH; matching public targets do not identify internal proofs or human comprehension. Report exact source or report gaps as unknown. No executing scripts, compiling, benchmarking, new derivations, general proof verification or inference of full trust from syntax alone. Design contributor W2; independent reviewer excludes W2 and actual investigators; administrative copying and reference-only prior evidence do not imply authorship.",
+      "depends_on": [
+        "plan:rh26-public-theorem-trust-boundary:W3-select-trust26-20261202-r913-v1"
+      ],
+      "parent_task_ids": [
+        "plan:rh26-public-theorem-trust-boundary:W3-select-trust26-20261202-r913-v1"
+      ],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
     }
   ],
   "feed": [
+    {
+      "id": "result:plan:rh26-public-theorem-trust-boundary:W3-select-trust26-20261202-r913-v1:762f47b2cf957f3c988c9973fb1db2030be002be",
+      "task_id": "plan:rh26-public-theorem-trust-boundary:W3-select-trust26-20261202-r913-v1",
+      "question_id": "rh26-public-theorem-trust-boundary",
+      "type": "plan",
+      "title": "Public Theorem Trust Boundary · Plan",
+      "task_title": "Can a source-aligned map of the five public theorem statements, the challenge/solution boundary and the reported axiom/checker contract explain which mathematical claims the compact and readable artifacts establish as reported, and which conclusions about their proof mechanisms remain outside that contract?",
+      "summary": "not-applicable: frozen TRUST26-A documentary design unchanged; no scientific result",
+      "status": "completed",
+      "verdict": "not-applicable: frozen TRUST26-A documentary design unchanged; no scientific result",
+      "at": "2026-12-02T12:09:27.704469Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/762f47b2cf957f3c988c9973fb1db2030be002be/lab/factory/decisions/plan%3Arh26-public-theorem-trust-boundary%3AW3-select-trust26-20261202-r913-v1/W1-TRUST26-plan-20261202-r915-v1/REPORT.md",
+      "evidence_class": "administrative source-pinned frozen-option copy and duplicate/access screen",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": false
+    },
+    {
+      "id": "result:AN26-PILOT-R-89a35fa6-S:ef1fc95b73d6abef40b42ea40fdb8a22ed137143",
+      "task_id": "AN26-PILOT-R-89a35fa6-S",
+      "question_id": "an26-symbolic-observer-discovery",
+      "type": "synthesis",
+      "title": "Symbolic Observer Discovery · Synthesis",
+      "task_title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "summary": "correct-with-scope: exact finite grammar census; no observed coverage gain; strict comparative cost inconclusive",
+      "status": "completed",
+      "verdict": "correct-with-scope: exact finite grammar census; no observed coverage gain; strict comparative cost inconclusive",
+      "at": "2026-12-02T11:32:00.264828Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/ef1fc95b73d6abef40b42ea40fdb8a22ed137143/lab/factory/decisions/AN26-PILOT-R-89a35fa6-S/W2-AN26-terminal-synthesis-20261202-r909-v1/REPORT.md",
+      "evidence_class": "Source-pinned terminal synthesis of two exact independently reviewed bounded units; no new experiments or derivations",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": true
+    },
     {
       "id": "result:AN26-PILOT-R-89a35fa6:4c1c3e29150d67189e38b85d1fc5c223c0bda327",
       "task_id": "AN26-PILOT-R-89a35fa6",
@@ -20547,7 +20889,7 @@
       "question_id": "os26-capacity-under-observation",
       "type": "synthesis",
       "title": "Observational Capacity · Synthesis",
-      "task_title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "task_title": "OS26 AUDIT R 0b7d6e3a S",
       "summary": "correct-with-scope: action-forgotten capacity is established finite output-language equivalence; equivariance sufficient, not necessary; repertoire preservation does not preserve labeled responses or passive history; no distinct unresolved pilot hypothesis",
       "status": "completed",
       "verdict": "correct-with-scope: action-forgotten capacity is established finite output-language equivalence; equivariance sufficient, not necessary; repertoire preservation does not preserve labeled responses or passive history; no distinct unresolved pilot hypothesis",
@@ -20581,7 +20923,7 @@
       "question_id": "os26-capacity-under-observation",
       "type": "research",
       "title": "Observational Capacity · Research",
-      "task_title": "Audit observational symmetry of available future output histories under specified state/action relabeling; compare unlabeled capacity sets, labeled response maps, passive traces, classical trace equivalence/bisimulation/coalgebras/viability and observer closure.",
+      "task_title": "OS26 AUDIT",
       "summary": "Correct equivariance theorem under stated total finite controlled-transition assumptions. Capacity is exactly bounded output-language equivalence after action forgetting. Hand witness separates capacity from labeled response even modulo action permutations, and passive trajectory. Standard trace/language semantics already explains the distinction; no distinctive open hypothesis warrants the frozen optional pilot. Recommend terminal source-only synthesis after eligible independent exact review.",
       "status": "completed",
       "verdict": "Correct equivariance theorem under stated total finite controlled-transition assumptions. Capacity is exactly bounded output-language equivalence after action forgetting. Hand witness separates capacity from labeled response even modulo action permutations, and passive trajectory. Standard trace/language semantics already explains the distinction; no distinctive open hypothesis warrants the frozen optional pilot. Recommend terminal source-only synthesis after eligible independent exact review.",
@@ -21209,40 +21551,6 @@
         "url": "https://github.com/bombadil-labs/research-lab/blob/0a8cbd6975979fadad835ae5929123cb8fd6687e/lab/factory/reviews/MELLIN26-A1-R-f6eceb5b/W3-MELLIN26-A1-review-20261129-r698-v1/REPORT.md"
       },
       "no_continuation": true
-    },
-    {
-      "id": "result:plan:rh26-prime-error-converse-contract:W2-select-mellin26-a-r684-20261128-v1:32adbd4b542ef57049fbb960b729157df407afa2",
-      "task_id": "plan:rh26-prime-error-converse-contract:W2-select-mellin26-a-r684-20261128-v1",
-      "question_id": "rh26-prime-error-converse-contract",
-      "type": "plan",
-      "title": "Prime Error Converse Contract · Plan",
-      "task_title": "Plan:Rh26 Prime Error Converse Contract:W2 Select Mellin26 A R684 20261128 V1",
-      "summary": "not-applicable: unchanged approved source audit; no new mathematical result",
-      "status": "completed",
-      "verdict": "not-applicable: unchanged approved source audit; no new mathematical result",
-      "at": "2026-11-28T22:42:43.175539Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/32adbd4b542ef57049fbb960b729157df407afa2/lab/factory/decisions/plan%3Arh26-prime-error-converse-contract%3AW2-select-mellin26-a-r684-20261128-v1/W2-mellin26-a-plan-20261128-v2/REPORT.md",
-      "evidence_class": "administrative source-pinned frozen-design copy",
-      "review_status": "not-applicable",
-      "review": null,
-      "no_continuation": false
-    },
-    {
-      "id": "result:maint:CURATOR-open-f955f8b4-0388-832f-9dc2-eb6aa12ea63b-r681:b062c2e97a7af4f90b6bddef8f0fb9c370b73fc5",
-      "task_id": "maint:CURATOR-open-f955f8b4-0388-832f-9dc2-eb6aa12ea63b-r681",
-      "question_id": "graph-validation",
-      "type": "maintenance",
-      "title": "Graph Validation · Maintenance",
-      "task_title": "Maint:CURATOR Open F955f8b4 0388 832f 9dc2 Eb6aa12ea63b R681",
-      "summary": "Both supported exact definitions retained unchanged after source-pinned prospect inspection; no new validated or candidate connection.",
-      "status": "completed",
-      "verdict": "Both supported exact definitions retained unchanged after source-pinned prospect inspection; no new validated or candidate connection.",
-      "at": "2026-11-28T22:37:42.644178Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/b062c2e97a7af4f90b6bddef8f0fb9c370b73fc5/lab/factory/cultivation/runs/maint%3ACURATOR-open-f955f8b4-0388-832f-9dc2-eb6aa12ea63b-r681/f955f8b4-0388-832f-9dc2-eb6aa12ea63b/REPORT.md",
-      "evidence_class": "existing-evidence-audit",
-      "review_status": "not-applicable",
-      "review": null,
-      "no_continuation": false
     }
   ],
   "methods": [
@@ -50566,8 +50874,8 @@
         "kind": "Question",
         "label": "Symbolic Observer Discovery",
         "title": "Symbolic Observer Discovery",
-        "status": "review_pending",
-        "summary": "correct-with-scope",
+        "status": "stopped",
+        "summary": "correct-with-scope: exact finite grammar census; no observed coverage gain; strict comparative cost inconclusive",
         "scope": "",
         "url": null,
         "evidence": [],
@@ -119759,9 +120067,9 @@
       }
     ],
     "backlog_at": "2026-12-01T13:51:55.734206Z",
-    "approval_gate": "superseded-by-explicit-intake",
+    "approval_gate": "approved",
     "authority": "Literature leads and standing questions are proposal material; they do not authorize research.",
-    "url": "https://github.com/bombadil-labs/research-lab/blob/5a43e239e64804abe58cfa298cd767b7bb6ca31c/lab/factory/discovery/BACKLOG.json"
+    "url": "https://github.com/bombadil-labs/research-lab/blob/5986e965b294d9b60bcb8bea2b31189535efbc53/lab/factory/discovery/BACKLOG.json"
   },
   "cultivation": {
     "installed": true,
@@ -119787,9 +120095,9 @@
       "no-gain": 3
     },
     "uses_with_measured_cost": 0,
-    "inventory_items": 9,
+    "inventory_items": 8,
     "next_pass_not_before": "2026-12-02T08:47:55.275717Z",
-    "pending_effect": false,
+    "pending_effect": true,
     "latest_pass": {
       "task_id": "maint:CURATOR-open-61073ce9-aa34-8331-8ce7-0187ba38ed5d-r857",
       "mode": "prospect",

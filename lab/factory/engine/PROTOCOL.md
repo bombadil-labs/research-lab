@@ -267,3 +267,13 @@ evidence blocks fencing. This narrow cancellation does not prove scheduler
 death, repeat the work, grant a replacement claim or enable other recovery
 operations to rebase. HEALTH recovery remains strict.
 
+
+## Planner publication isolation and evidence waits (December 1)
+
+Read [EVIDENCE_WAIT.md](EVIDENCE_WAIT.md). New opted-in plan/synthesis claims
+hold only their question-local planner resource; use atomic finalization.
+An original planner blocked on a frozen checksum-pinned source can preserve
+its partial report and yield through the exact evidence-wait command. Do not
+hold a lease while repeating inaccessible evidence acquisition. An expired
+admission still needs authorized recovery; a parked task is nonterminal and
+must not be reclaimed without a verified source cache and accepted resume.

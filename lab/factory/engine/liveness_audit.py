@@ -18,7 +18,7 @@ def _dt(value):
         return None
 
 
-def inspect(state, observed_at):
+def inspect(state, observed_at, control=None):
     """List precise anomalies and candidate follow-ups; no authority transfer."""
     timestamp=_dt(observed_at)
     tasks=state.get('tasks',[])
@@ -27,6 +27,9 @@ def inspect(state, observed_at):
     workers=state.get('workers',{})
     active=[t for t in tasks if t.get('status')=='running']
     waiting=[t for t in tasks if t.get('status')=='ready']
+    evidence_waiting=[t for t in tasks if t.get('status')=='blocked'
+                      and t.get('phase')=='waiting_for_evidence']
+    from machine import resources
     issues=[]
     def note(code,task_id=None,**extra):
         record={'code':code}
@@ -44,7 +47,7 @@ def inspect(state, observed_at):
         wid=owner['worker_id']
         if workers.get(wid,{}).get('current_task')!=tid:
             note('worker-task-mismatch',tid,worker_id=wid)
-        for key in t.get('resource_keys',[]):
+        for key in resources(t):
             held[key].append(tid)
         end=_dt(owner.get('lease_expires_at'))
         heartbeat=_dt(owner.get('heartbeat_at'))
@@ -74,12 +77,23 @@ def inspect(state, observed_at):
                  holders=sorted(owners))
     for t in waiting:
         conflicts=sorted(set(
-            owner for key in t.get('resource_keys',[])
+            owner for key in resources(t,control)
             for owner in held.get(key,[])
             if owner!=t.get('id')))
         if conflicts:
             note('ready-task-resource-blocked',t.get('id'),
-                 blocked_by=conflicts,resource_keys=sorted(set(t.get('resource_keys',[]))))
+                 blocked_by=conflicts,resource_keys=sorted(resources(t,control)))
+    for t in evidence_waiting:
+        record=t.get('evidence_wait') or {}
+        due=_dt(record.get('check_after'))
+        if t.get('owner') is not None or any(w.get('current_task')==t.get('id') for w in workers.values()):
+            note('evidence-wait-retains-owner',t.get('id'))
+        if not due or not record.get('missing_sources'):
+            note('invalid-evidence-wait',t.get('id'))
+        elif timestamp and timestamp>=due:
+            note('evidence-wait-check-due',t.get('id'),
+                 missing_source_count=len(record['missing_sources']),
+                 next_check='inspect-exact-source-cache-without-admission')
     gate=state.get('approval_gate') or {}
     if gate.get('status')=='preparing_proposal':
         tid=gate.get('task_id')
@@ -94,6 +108,7 @@ def inspect(state, observed_at):
             'mode':(state.get('_engine') or {}).get('mode'),
             'running_admissions':len(active),
             'ready_tasks':len(waiting),
+            'waiting_for_evidence':len(evidence_waiting),
             'issue_count':len(issues),
             'issues':issues[:64],
             'truncated':len(issues)>64,

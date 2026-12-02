@@ -25,9 +25,9 @@ def admit(api,auth,commit,path,blob_sha):
     principal=Principal('FRONT_DESK','front_desk',commit+':'+path)
     for attempt in range(3):
         control,_=api.json('main','lab/factory/CONTROL.json')
-        pinned=(api.head(COORD) if enabled(control) and command.get('type') in
-                {'authorize_portfolio','supersede_ideation'} or
-                command.get('type')=='fence_partial_planner' else None)
+        pinned=(api.head(COORD) if (enabled(control) and command.get('type') in
+                {'authorize_portfolio','supersede_ideation'}) or
+                command.get('type') in {'fence_partial_planner','wait_for_evidence','resume_evidence_wait'} else None)
         pool,sha=api.json(pinned or COORD,POOL)
         recorded_now=datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
         try:
@@ -47,10 +47,12 @@ def admit(api,auth,commit,path,blob_sha):
                                     followon_policy=data['followon_policy'])
                 if command.get('type')=='authorize_intake':
                     decision['question_id']=data.get('question_id')
-                if command.get('type')=='fence_partial_planner':
+                if command.get('type') in {'fence_partial_planner','wait_for_evidence','resume_evidence_wait'}:
                     decision.update(task_id=command.get('task_id'),
                                     source_run_id=data.get('source_run_id'),
                                     source_generation=data.get('source_generation'))
+                    if command.get('type') in {'wait_for_evidence','resume_evidence_wait'}:
+                        decision['evidence_command_hash']=digest(data)
                 if command.get('type')=='supersede_ideation':
                     decision.update(task_id=command.get('task_id'),
                                     superseding_authorization_id=data.get('superseding_authorization_id'))
@@ -82,11 +84,17 @@ def admit(api,auth,commit,path,blob_sha):
                     packet,_=api.read(ref['commit'],packet_path)
                     require(isinstance(packet,str) and packet.strip(),'Missing immutable portfolio packet')
                     artifact={'program_packet_ref':ref}
-                if command.get('type')=='fence_partial_planner':
+                if command.get('type') in {'fence_partial_planner','wait_for_evidence'}:
                     from planner_partial_host import snapshot
-                    artifact={'partial_planner_namespace':
-                              snapshot(api,pool,command,pinned)}
-                if pinned and target(pool) is not None:
+                    observation=snapshot(api,pool,command,pinned)
+                    artifact={'partial_planner_namespace':observation}
+                    if command.get('type')=='wait_for_evidence':
+                        from evidence_wait_host import capture_blocker
+                        artifact['evidence_wait']=capture_blocker(api,pool,command,pinned,observation)
+                if command.get('type')=='resume_evidence_wait':
+                    from evidence_wait_host import capture_access
+                    artifact={'evidence_access':capture_access(api,pool,command,pinned)}
+                if pinned and command.get('type') in {'authorize_portfolio','supersede_ideation'} and target(pool) is not None:
                     from ideation_supersession_host import snapshot
                     artifact={**(artifact or {}),
                               'ideation_supersession':snapshot(api,pool,command,pinned)}
@@ -130,7 +138,7 @@ def run(api):
             require(prior.get('authorization_blob')==item['sha'],'Consumed authorization changed')
             continue
         command=auth.get('command',{})
-        require(command.get('id')=='frontdesk:'+aid and command.get('type') in {'approve','pause','resume','migrate_v4','arm_followon','authorize_intake','authorize_portfolio','supersede_ideation','fence_partial_planner','install_cultivation','cultivation_register_scheduler'},'Unsupported admin command')
+        require(command.get('id')=='frontdesk:'+aid and command.get('type') in {'approve','pause','resume','migrate_v4','arm_followon','authorize_intake','authorize_portfolio','supersede_ideation','fence_partial_planner','wait_for_evidence','resume_evidence_wait','install_cultivation','cultivation_register_scheduler'},'Unsupported admin command')
         require(isinstance(auth.get('user_decision_ref'),str) and auth['user_decision_ref'],'Real user decision reference required')
         require(isinstance(auth.get('user_words'),str) and auth['user_words'],'Preserve actual user wording')
         receipt=admit(api,auth,commit,path,item['sha'])

@@ -208,7 +208,7 @@ def fence_empty_planner(state, command, principal, facts):
     return {'task_id':t['id'], 'status':'ready', 'source_generation':o['generation'],
             'generation':t['generation'], 'source_run_id':o['run_id']}
 
-def fence_partial_planner(state, command, principal, facts):
+def fence_partial_planner(state, command, principal, facts, *, wait_for_evidence=False):
     """Fence a silent expired planner while retaining its immutable partial files.
 
     This is a recovery of *admission*, not a completed planning result.
@@ -219,7 +219,9 @@ def fence_partial_planner(state, command, principal, facts):
     m = state['_engine']
     require(m.get('attempt_mode') == 'v4' and m.get('mode') == 'running'
             and facts.control.get('enabled') is True
-            and principal.role in {'health', 'front_desk'},
+            and (principal.role in {'health', 'front_desk'} or
+                 (wait_for_evidence and principal.role == 'worker'
+                  and principal.worker in facts.control.get('workers', {}))),
             'Partial planner recovery requires operational authority')
     require((state.get('approval_gate') or {}).get('status') not in
             {'paused', 'awaiting_approval', 'ideating'},
@@ -242,9 +244,17 @@ def fence_partial_planner(state, command, principal, facts):
                 and decision.get('source_run_id') == owner['run_id']
                 and decision.get('source_generation') == owner['generation'],
                 'Front-desk recovery decision must bind exact original admission')
-    require(dt(owner['lease_expires_at']) <= dt(facts.now)
-            and (dt(facts.now) - dt(owner['heartbeat_at'])).total_seconds() >= 10800,
-            'Original planner not expired and silent for three hours')
+    if wait_for_evidence and principal.role == 'worker':
+        from machine import owned
+        require(owned(state,command,principal,facts)['id']==t['id'],
+                'Only the exact live owner can voluntarily yield')
+    else:
+        require(dt(owner['lease_expires_at']) <= dt(facts.now)
+                and (dt(facts.now) - dt(owner['heartbeat_at'])).total_seconds() >= 10800,
+                'Original planner not expired and silent for three hours')
+    if wait_for_evidence:
+        from evidence_wait import verified_wait
+        evidence_wait=verified_wait(t,command,principal,facts)
     admitted_question(state, t['question_id'], facts)
     require(not any(e.get('command', {}).get('task_id') == t['id']
                     and e.get('command', {}).get('generation') == owner['generation']
@@ -252,8 +262,9 @@ def fence_partial_planner(state, command, principal, facts):
                     for e in m['journal']), 'Accepted original handoff/result requires reconciliation')
     require(not any(t['id'] in x.get('depends_on', []) for x in state['tasks']),
             'Existing child task requires planner handoff assessment')
-    require(t.get('attempt', 0) <= facts.control['budgets']['max_execution_retries'],
-            'Planner recovery retry budget exhausted')
+    if not wait_for_evidence:
+        require(t.get('attempt', 0) <= facts.control['budgets']['max_execution_retries'],
+                'Planner recovery retry budget exhausted')
     observation = (facts.artifact or {}).get('partial_planner_namespace') or {}
     prefix = 'lab/factory/decisions/' + t['id'] + '/' + owner['run_id'] + '/'
     artifacts = observation.get('artifacts')
@@ -283,21 +294,33 @@ def fence_partial_planner(state, command, principal, facts):
     require(worker is not None and worker.get('current_task') == t['id'],
             'Original planner ownership mismatch')
     original = deepcopy(owner)
-    original.update(disposition='partial-planner-fenced', fenced_at=facts.now,
-                    fenced_by=principal.worker, observed_commit=observation['observed_commit'],
+    original.update(disposition=('waiting-for-evidence' if wait_for_evidence else 'partial-planner-fenced'),
+                    fenced_at=facts.now, fenced_by=principal.worker,
+                    observed_commit=observation['observed_commit'],
                     scheduler_liveness='not asserted')
     t.setdefault('attempt_history', []).append(original)
     t.setdefault('partial_planner_recoveries', []).append(deepcopy(observation))
     t.update(status='ready', owner=None, generation=t['generation'] + 1)
     t.pop('method_policy_version', None)
     worker['current_task'] = None
-    return {'task_id': t['id'], 'status': 'ready',
+    if wait_for_evidence:
+        # Keep the longstanding nonterminal blocked status for all historical
+        # exhaustion, dependency, scheduling and storage readers. The explicit
+        # substate distinguishes missing evidence from an execution failure.
+        t.update(status='blocked', failure_kind='evidence',
+                 phase='waiting_for_evidence', evidence_wait=evidence_wait)
+    result={'task_id': t['id'], 'status': t['status'],
             'source_run_id': owner['run_id'],
             'source_generation': owner['generation'],
             'generation': t['generation'],
             'saved_artifact_count': len(artifacts),
             'observed_commit': observation['observed_commit'],
             'scheduler_liveness': 'not asserted'}
+    if wait_for_evidence:
+        result.update(phase='waiting_for_evidence',
+                      missing_source_count=len(evidence_wait['missing_sources']),
+                      check_after=evidence_wait['check_after'])
+    return result
 
 
 def fence_empty_ideation(state, command, principal, facts):

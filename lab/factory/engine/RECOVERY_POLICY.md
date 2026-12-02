@@ -34,3 +34,13 @@ head used to inspect the namespace, retrying if another artifact appears.
 Workers do not impersonate the front desk, discard proposal files, treat lease
 expiry as cancellation, or activate a deferred proposal. This recovery makes
 no scheduler-liveness assertion and grants no additional research scope.
+
+## Planner publication isolation and evidence waits (December 1)
+
+Read [EVIDENCE_WAIT.md](EVIDENCE_WAIT.md). New opted-in plan/synthesis claims
+hold only their question-local planner resource; use atomic finalization.
+An original planner blocked on a frozen checksum-pinned source can preserve
+its partial report and yield through the exact evidence-wait command. Do not
+hold a lease while repeating inaccessible evidence acquisition. An expired
+admission still needs authorized recovery; a parked task is nonterminal and
+must not be reclaimed without a verified source cache and accepted resume.

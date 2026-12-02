@@ -626,7 +626,9 @@ def host_facts(api,command,state,control,source,coordination_commit=None):
         t=next((x for x in state['tasks'] if x['id']==command.get('task_id')),None)
         require(t,'Task missing')
         verified=verified_artifact(api,data.get('artifact'),t,state)
-        if kind=='recover_handoff' or (kind in {'enqueue','decision'} and data.get('finalize') is True):
+        from machine import split_planner
+        if (kind=='recover_handoff' or (kind in {'enqueue','decision'} and data.get('finalize') is True)
+                or (kind=='complete' and split_planner(t))):
             verified=verified_planner_artifact(api,data.get('artifact'),t,verified)
         # For v4, every new attempt's result resides in that exact run's
         # namespace. Legacy migrated v3 results retain v3 compatibility.
@@ -679,11 +681,19 @@ def host_facts(api,command,state,control,source,coordination_commit=None):
         f=replace(f,artifact={'empty_ideation_namespace':{
             'task_id':t['id'],'run_id':o['run_id'],'generation':o['generation']},
             'observed_commit':pinned})
-    elif kind=='fence_partial_planner':
+    elif kind in {'fence_partial_planner','wait_for_evidence'}:
         from planner_partial_host import snapshot
         pinned=coordination_commit or api.head(COORD)
-        f=replace(f,artifact={'partial_planner_namespace':
-                             snapshot(api,state,command,pinned)})
+        observation=snapshot(api,state,command,pinned)
+        artifact={'partial_planner_namespace':observation}
+        if kind=='wait_for_evidence':
+            from evidence_wait_host import capture_blocker
+            artifact['evidence_wait']=capture_blocker(api,state,command,pinned,observation)
+        f=replace(f,artifact=artifact)
+    elif kind=='resume_evidence_wait':
+        from evidence_wait_host import capture_access
+        pinned=coordination_commit or api.head(COORD)
+        f=replace(f,artifact={'evidence_access':capture_access(api,state,command,pinned)})
     elif kind=='fence_empty_planner':
         t=next((x for x in state['tasks'] if x['id']==command.get('task_id')),None)
         require(t and t.get('kind') in {'plan','synthesis'},'Planner missing')
@@ -764,7 +774,8 @@ def process(api,command,worker,source,config):
         # Namespace absence is meaningful only at the same snapshot as state,
         # and only if no coordination artifact appears before publication.
         pinned=api.head(COORD) if command.get('type') in {
-            'cultivation_fence_empty', 'fence_partial_planner'} else None
+            'cultivation_fence_empty', 'fence_partial_planner',
+            'wait_for_evidence','resume_evidence_wait'} else None
         s,sha=api.json(pinned or COORD,POOL);require(s is not None,'Queue unavailable')
         try:
             require(config.get('enabled') is True,'Gateway not enabled')
@@ -984,7 +995,8 @@ def main(api,diagnostics):
             # asserts that a remote scheduler process has terminated.
             from liveness_audit import inspect as inspect_liveness
             diagnostics.stage('state-audit')
-            diagnostics.data['state_audit']=inspect_liveness(s,now())
+            audit_control,_=api.json('main','lab/factory/CONTROL.json')
+            diagnostics.data['state_audit']=inspect_liveness(s,now(),audit_control)
             diagnostics.save()
             if diagnostics.data['state_audit']['issue_count']:
                 print('State audit:',json.dumps({

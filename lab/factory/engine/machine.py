@@ -273,13 +273,43 @@ def enable_v4(s):
     return True
 
 
-def resources(t):
+PLANNER_PUBLICATION_POLICY = 'atomic-finalize-v1'
+PLANNER_KINDS = {'plan','synthesis'}
+
+
+def split_planner(t, control=None):
+    """An accepted admission retains its recorded contract across rollouts."""
+    if t.get('kind') not in PLANNER_KINDS:
+        return False
+    if t.get('status') == 'running':
+        return (t.get('owner') or {}).get('publication_policy') == PLANNER_PUBLICATION_POLICY
+    return (t.get('status') == 'ready'
+            and (control or {}).get('planner_publication_policy') == PLANNER_PUBLICATION_POLICY)
+
+
+def resources(t, control=None):
     r=set(t.get('resource_keys',[]))
-    if (t['kind'] in {'synthesis','plan','publish','reconcile'} or
-        (t['kind']=='ideate' and t.get('proposal_preparation')!=PARALLEL_PROPOSALS)):
+    if split_planner(t, control):
+        r.discard('publication')
+        r.add('planner-question:'+t['question_id'])
+    elif (t['kind'] in {'synthesis','plan','publish','reconcile'} or
+          (t['kind']=='ideate' and t.get('proposal_preparation')!=PARALLEL_PROPOSALS)):
         r.add('publication')
     if t['kind']=='ideate': r.add('ideation')
     return r
+
+
+def planner_finalization(s,t, data, *, handoff=False):
+    # Shared publication is serialized by the trusted gateway's revision/CAS.
+    # Legacy owners of the exclusive publication resource still take precedence.
+    if not split_planner(t):
+        return
+    require(not any(x['id'] != t['id'] and x.get('status') == 'running'
+                    and 'publication' in resources(x) for x in s['tasks']),
+            'Legacy publisher busy; retain draft and retry atomic finalization')
+    if handoff:
+        require(data.get('finalize') is True,
+                'Split planner must publish handoff and finish in one atomic command')
 
 
 PARALLEL_PROPOSALS = 'parallel-maintenance-v1'
@@ -737,7 +767,13 @@ def apply(old,c,p,f):
         used,limit,pool_name=capacity(s,t,f.control,p.worker)
         require(used<limit,'Pool capacity: '+pool_name)
         require(not any(a.get('worker_id')==p.worker for _,a in occupants),'Worker busy')
-        require(not any(resources(t)&resources(x) for x in running),'Resource already leased')
+        desired_resources=resources(t,f.control)
+        require(not any(desired_resources&resources(x) for x in running),'Resource already leased')
+        if t['kind'] in PLANNER_KINDS and (split_planner(t,f.control)
+                or any(split_planner(x) for x in running)):
+            require(not any(x.get('kind') in PLANNER_KINDS
+                            and x.get('question_id')==t.get('question_id') for x in running),
+                    'Question already has an active planner')
         if t['kind'] in SCIENCE:
             require(sum(x['kind'] in SCIENCE for x,_ in occupants)<budget['max_concurrent_research_tasks'],'Research capacity')
             q=question(s,t['question_id'])
@@ -775,7 +811,9 @@ def apply(old,c,p,f):
             t['owner']={'worker_id':p.worker,'run_id':c['run_id'],'token':f.lease_token,
                         'generation':t['generation'],'claimed_at':f.now,'heartbeat_at':f.now,
                         'lease_expires_at':iso(now+timedelta(minutes=budget['lease_minutes']))}
-            t['resource_keys']=sorted(resources(t));t['status']='running'
+            if split_planner(t,f.control):
+                t['owner']['publication_policy']=PLANNER_PUBLICATION_POLICY
+            t['resource_keys']=sorted(desired_resources);t['status']='running'
             if method_policy:
                 t['owner']['method_policy_version']=method_policy
                 t['method_policy_version']=method_policy
@@ -921,11 +959,16 @@ def apply(old,c,p,f):
              scientific_verdict=f.artifact.get('scientific_verdict'),evidence_class=f.artifact.get('evidence_class'),
              canonical_winner=t.get('winning_attempt_id'))
         response={'recorded':True,'canonical':False,'artifact':evidence}
-    elif typ=='fence_partial_planner':
+    elif typ in {'fence_partial_planner','wait_for_evidence'}:
         from handoffs import fence_partial_planner
         if p.role == 'front_desk':
             human()
-        response=fence_partial_planner(s,c,p,f)
+        response=fence_partial_planner(s,c,p,f,wait_for_evidence=(typ=='wait_for_evidence'))
+    elif typ=='resume_evidence_wait':
+        from evidence_wait import resume
+        if p.role == 'front_desk':
+            human()
+        response=resume(s,c,p,f)
     elif typ=='fence_empty_planner':
         from handoffs import fence_empty_planner
         response=fence_empty_planner(s,c,p,f)
@@ -952,6 +995,12 @@ def apply(old,c,p,f):
                     {'fallow','hold','retired','stopped','cancelled','paused'},
                     'Research question no longer admits recovery')
         require(f.artifact and f.artifact.get('ref')==data.get('artifact'), 'Verified immutable artifact required')
+        if typ=='complete' and split_planner(t):
+            planner_finalization(s,t,data)
+            require(f.artifact.get('planner_identity_verified') is True
+                    and f.artifact.get('worker_id')==p.worker
+                    and f.artifact.get('run_id')==(t.get('owner') or {}).get('run_id'),
+                    'Split planner requires verified exact original artifact')
         a=f.artifact; result=dict(a['ref']);result.update(evidence_class=a.get('evidence_class','reported'),
                      scientific_verdict=a.get('scientific_verdict','unreviewed'),no_continuation=a.get('no_continuation',False),review_status='pending' if t['kind'] in SCIENCE else 'not-applicable')
         v4=v4_task(s,t)
@@ -1078,6 +1127,7 @@ def apply(old,c,p,f):
     elif typ=='enqueue':
         parent=owned(s,c,p,f)
         require(m['mode']=='running' and parent['kind'] in {'synthesis','plan'},'Only running planner may enqueue')
+        planner_finalization(s,parent,data,handoff=True)
         require(type(data.get('finalize',False)) is bool,'finalize must be boolean')
         items=data.get('tasks');require(isinstance(items,list) and 0<len(items)<=4,'One to four bounded descendants')
         for raw in items:
@@ -1117,6 +1167,7 @@ def apply(old,c,p,f):
     elif typ=='decision':
         parent=owned(s,c,p,f)
         require(m['mode']=='running' and parent['kind'] in {'synthesis','plan'},'Owned planner required')
+        planner_finalization(s,parent,data,handoff=True)
         require(type(data.get('finalize',False)) is bool,'finalize must be boolean')
         require(f.artifact and f.artifact.get('ref')==data.get('artifact'),'Read-back decision artifact required')
         action=data.get('action');q=question(s,parent['question_id'])

@@ -197,9 +197,10 @@ genuine additional analytic obligations.
 ## Next gate and limitations
 
 The follow-up below pays a stronger normalization and model-level
-comparison. The next unproved handoff is a product-specific component
-selection and descent that preserves the original difference's correlation
-with the same phase. Do not promote interval discrepancy to product U3.
+comparison. The subsequent [component-selection note](TWO-PRIME-SELECTION.md)
+now handles both product and model branches while preserving the same phase.
+Geometric correlation transfer and the larger-modulus progression comparison
+remain to be matched. Do not promote interval discrepancy to product U3.
 
 The previously checked nonabelian input is
 [Teravainen, arXiv:2610.03707v2, Proposition 5.2](https://arxiv.org/html/2610.03707v2#S5).
@@ -338,7 +339,7 @@ in the permitted range. Constants may depend on tau and J. The discarded
 mass (9) is then handled by taking tau to zero. This proves a comparison
 between two sieve MODELS, not between the prime product and either model.
 
-## Inverse-theorem ledger and the first unsupported handoff
+## Inverse-theorem ledger and subsequent component selection
 
 The weights in (11) retain the actual origin prefix Y_g. The usual origin
 translation over h terms costs O(h/Y_g)=O(1/X0) and produces the same
@@ -371,7 +372,7 @@ R -> R^((D0+2)^C) would preserve that class. This is a conditional
 parameter calculation, not permission to reuse the prime-specific
 step-descent Proposition 7.1 for a different arithmetic function.
 
-The first missing product handoff is to select a valid Type II product
+The first product handoff isolated by this ledger was to select a valid Type II product
 component OR a Type I model component correlated with the same new
 vertical phase, while retaining correlation of the original difference
 with that phase. Removing the common harmonic factor by partial summation
@@ -379,12 +380,12 @@ can select a prefix. Splitting product from model then gives a branch;
 it does not guarantee the product branch. The model's trivial mass bound
 cannot exclude it at the small correlation scale in (14).
 
-The next bounded task is to prove this component-selection statement,
-paying the density envelope, dyadic factor splits, mod-5 restriction,
-subinterval lengths and any sieve truncation. Only then choose a
-progression estimate and intermediate sieve level that cover the actual
-parameter range. Neither full product U3, arithmetic RMS nor M follows
-from the normalization and model comparisons above.
+The subsequent [selection statement](TWO-PRIME-SELECTION.md) pays this
+step using separate progression witnesses with the same phase, including
+the density envelope, dyadic factor splits, mod-5 restriction and sieve
+truncation. It does not complete geometric correlation transfer or the
+progression comparison at the resulting parameter range. Neither full
+product U3, arithmetic RMS nor M follows from these refinements.
 
 Prepared on 2026-12-02 in source session
 `codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a`. /root derived and synthesized

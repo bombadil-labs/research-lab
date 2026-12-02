@@ -35,8 +35,11 @@ restricted additive and Mellin twists. This model comparison is
 unconditional; product U3 cancellation and the moment remain unresolved. The
 same note's [shape-cut refinement](three-point-transfer/TWO-PRIME-MODEL.md#shape-cut-with-a-controlled-mass-cost)
 now discards a controlled amount of endpoint mass to stabilize normalization.
-Under GRH, this permits comparison between sieve models; the actual
-prime-product comparison still needs a same-phase component-selection step. The
+Under GRH, this permits comparison between sieve models. A subsequent
+[component-selection statement](three-point-transfer/TWO-PRIME-SELECTION.md)
+handles both the product and model correlation branches without changing
+the phase; geometric transfer and the larger-modulus arithmetic comparison
+remain unproved. The
 [finite-iteration audit](three-point-transfer/QUADRATIC-ITERATION.md)
 proves a conditional quadratic tower construction but finds that its
 sufficient prime-count budget cannot reach the actual centering scales.

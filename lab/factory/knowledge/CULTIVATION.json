@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 908,
+  "revision": 909,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -61,11 +61,23 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-12-02T11:24:22.626971Z",
+    "enabled": true,
+    "epoch": "1d1a507855fea4dceef256fe6b84195b32455200f70c6b41762f377c4a885c25",
+    "generation": 57,
+    "hours": 1,
+    "reason": "unfinished-pass-recovery",
+    "recovery_action": "arm",
+    "recovery_task_id": "maint:CURATOR-open-2225268e-da20-832d-9e7d-63aad7c50957-r908",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
-    "catalog_digest": "86853442e68e45597538682fca72a9934f0184e9f8f7d3274c2614efc90b69a2",
-    "epoch": "05e7589e00e1af026e46f1a54e5df17dfa80d3bdb2e101f0a2964765e70623f8",
-    "evidence_epoch": "ac3785fc8cd6951c068f0a9102688fed6ee4c48ddd01bbd3e08b67b56180233c",
+    "catalog_digest": "99248b9147a1b2d0e7e0eeb60fe9f9bf12dcc8c25080ba340ca6b52b8cd408e6",
+    "epoch": "1d1a507855fea4dceef256fe6b84195b32455200f70c6b41762f377c4a885c25",
+    "evidence_epoch": "6f5a2964cef90364b3663b203122b7ca96319b2b46c7f693b662e3dcb92afd14",
     "inventory_policy_version": 2,
     "items": [
       {
@@ -106,7 +118,7 @@
         ],
         "falsifier": "Contrary existing evidence or an unstated guard invalidates the stated scope.",
         "id": "prospect:method:288f61fa07cbe37d0e2794c1f3e2be34583d0401fa35824397a06cf01af4c43a",
-        "inspection_fingerprint": "e44d071b8700af120e8c3f9c14d8afd1a28240de220199d53d036b1cd7fdfdc3",
+        "inspection_fingerprint": "1dc9a9793bd77ad2c59c54346052382358a58b5e0c61f221f8d007e54fd0a2df",
         "method_ref": {
           "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
           "method_id": "summary-collision",
@@ -116,48 +128,9 @@
         },
         "mode": "prospect",
         "previously_inspected": true,
-        "priority": 70,
+        "priority": 90,
         "review_state": "supported-within-scope",
         "scope": "A supplied finite state collection with deterministic exact summaries and deterministic exact target answers. Exhaustive adequacy applies only if the collection exhausts the declared domain.",
-        "status": "eligible",
-        "stop": "No trials. New evidence needed -> bounded Graph Validation request."
-      },
-      {
-        "contributors": [
-          "W2"
-        ],
-        "evidence": [
-          {
-            "commit": "4dd9143cc029af422bfc2b423d5fc069b996c505",
-            "path": "lab/factory/work/IG26-F-U1/W2-IG26F-U1-20261119T1125Z-q8v2m6/REPORT.md",
-            "repository": "bombadil-labs/ym-frontier-lab"
-          },
-          {
-            "commit": "44a419ca6aa3f15bd5acf6799032e403ef79f503",
-            "path": "lab/factory/reviews/IG26-F-U1-R-4dd9143c/W3-IG26F-U1R-20261119T1141Z-5p8k2q/REVIEW.md",
-            "repository": "bombadil-labs/ym-frontier-lab"
-          },
-          {
-            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
-            "path": "runs/ym_phase_ii_synthesis/SYNTHESIS.md",
-            "repository": "bombadil-labs/ym-frontier-lab"
-          }
-        ],
-        "falsifier": "Contrary existing evidence or an unstated guard invalidates the stated scope.",
-        "id": "prospect:method:75e264a42e9263757a458e825dffc75036dbd19bd1841932e666e9477c8652b3",
-        "inspection_fingerprint": "868357713bb22e0c1bfc203458722a08119442a82d37ff9cd67a4d6ea49c3d8b",
-        "method_ref": {
-          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
-          "method_id": "source-contract-cutset",
-          "method_sha256": "4742f738577f8e58fd1a204ce46634e93179128e36d42880384bd5ab6f6d0911",
-          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
-          "repository": "bombadil-labs/ym-frontier-lab"
-        },
-        "mode": "prospect",
-        "previously_inspected": true,
-        "priority": 60,
-        "review_state": "supported-within-scope",
-        "scope": "A source-pinned dependency audit of a specified observable, phase, domain and quantifier order; it establishes what the inspected declarations supply, not the truth of an absent theorem.",
         "status": "eligible",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
@@ -406,10 +379,7 @@
       }
     ],
     "research_obligations": [
-      "AN26-AUDIT",
-      "AR26-SOURCE",
-      "AR26-BASELINE-R-df2bb9a4-S",
-      "ET26-PILOT"
+      "AN26-PILOT-R-89a35fa6-S"
     ],
     "unresolved_references": 0
   },

@@ -154,6 +154,10 @@ separates them exactly into weight-two and weight-one scalar affine systems.
 Any failure for fixed horizontal roots has a certificate using at most two
 fundamental-cycle constraints. This finite test does not establish existence
 or an affordable graph repair.
+The [scalar chart audit](three-point-transfer/HEISENBERG-SCALAR-CHART.md)
+rules out a universal continuous scalar phase with the required right-factor
+law. An explicit discontinuous chart has dilation carries that still need
+control; this does not obstruct graph-specific compatible roots.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

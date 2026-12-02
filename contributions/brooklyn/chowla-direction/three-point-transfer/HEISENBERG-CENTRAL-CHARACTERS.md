@@ -8,6 +8,11 @@ is witnessed by at most two fundamental-cycle constraints in ONE system.
 This gives an explicit diagnostic, not a proof that central completion
 exists or that inconsistent edges can be removed at affordable cost.
 
+**Follow-up:** [SCALAR-CHART](HEISENBERG-SCALAR-CHART.md) rules out a
+universal continuous scalar realization of the weight-one right character.
+It gives an explicit discontinuous chart and its dilation carries; local
+transition control and useful-mass completion remain unresolved.
+
 Use the SAME odd prime t and canonical B_x,E_x supplied by
 [HORIZONTAL-LIFT](HEISENBERG-HORIZONTAL-LIFT.md), pinned at
 `294ff9116b3517e28f7f050b469f7d92edec92c5`. Remove edges labelled t as

@@ -21,6 +21,9 @@ J,W. The far, all-shared-divisible signed aggregate remains unproved.
 The later [soft cutoff](SOFT-PADDING-CUTOFF.md) gives an alternative
 construction with the same row bounds and a paid correlation loss;
 its tested cross bound is also unproved.
+A [relative-kernel refinement](RELATIVE-PADDING-CUTOFF.md) now pays
+freezing the gates within log-label cells in the full weighted cross sum.
+Cancellation and aggregation of the resulting pieces remain unproved.
 
 ## Source, parameters and the actual test vector
 

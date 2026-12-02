@@ -11,6 +11,11 @@ old tested moment. The original two-row weighted cross sum remains
 uncontrolled. In particular, the one-site estimate below does not prove
 the required four-factor cancellation or Chowla.
 
+**Subsequent refinement:** [RELATIVE-PADDING-CUTOFF.md](RELATIVE-PADDING-CUTOFF.md)
+uses a strictly positive kernel with bounded relative derivative. It pays
+gate freezing in the actual two-row integer sum using a finite partition.
+The arithmetic cancellation, normalization and cell-aggregation costs remain.
+
 ## Source and definitions
 
 The parent is b96f259daece9372441f3479c78289628b923ca6. Retain the

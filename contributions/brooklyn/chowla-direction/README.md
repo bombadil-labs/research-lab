@@ -16,6 +16,11 @@ repairs the dilation sign and isolates two distinct missing inputs in the
 ordinary two-point method: triple rough-shift centering and a midpoint-twisted
 graph moment bound. Exact controls rule out automatic spectral inheritance.
 Neither input nor Chowla is proved. The
+latest [centering refinement](three-point-transfer/CENTERING.md#retain-the-shift-weight-in-the-first-cauchy--schwarz-step)
+retains the shift weight through Cauchy--Schwarz and counts the actual bins.
+It weakens a sufficient local-U3 rate without assuming a lower bound on
+individual bin masses; arithmetic cancellation and the moment input remain
+unproved. The
 [finite-iteration audit](three-point-transfer/QUADRATIC-ITERATION.md)
 proves a conditional quadratic tower construction but finds that its
 sufficient prime-count budget cannot reach the actual centering scales.

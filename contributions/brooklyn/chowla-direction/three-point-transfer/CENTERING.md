@@ -150,6 +150,115 @@ individual Fourier bound automatically supplies it. E excludes the
 full-divisibility cutoff comparison; passing to
 `sum_j C3_j-S0 F3(X)` still adds `O(S V_* (eta+X^(-1)))`.
 
+## Retain the shift weight in the first Cauchy--Schwarz step
+
+This follow-up sharpens (U) and its sufficient input for (R). It is a finite
+weighted inequality, not an arithmetic cancellation estimate. Keep the
+same normalized field averages. The first Cauchy--Schwarz step above gives
+
+```text
+T = E_{m,d} f0(m) f1(m+d) f2(m+2d) w(d),
+|T|^2 <= ||w||_2^2 A,
+A = E_{a,b} |E_c f0(a+b+c) f1(b/2+c) f2(-a+c)|^2,
+A^4 <= ||f0||_U3^8.
+```
+
+The second inequality follows by expanding the square, applying
+Cauchy--Schwarz over (a,c,c') to remove f2, then over (b,b',c,c') to remove
+f1. The remaining six-variable product is precisely the cube displayed
+above. Consequently `|T|<=||w||_2 ||f0||_U3`. For the actual nonnegative
+shift weight, writing m=H_Z,
+
+```text
+||w||_2^2 = (D^2/p) sum_{d in Z} 1/d^2 <= (D/p) m,
+|S(Y,Z)| <= (p/D)^(3/2) sqrt(m) U(Y,D,p) + (D+1)m/Y,       (UW)
+U(Y,D,p) = (1/Y) sum_{1<=v<=Y} ||f_v||_U3.
+```
+
+The prefix boundary retains its original harmonic mass. These formulas
+also hold for real Y>=1 with integer summation indices and denominator Y;
+the shift comparison has at most 2m_translation endpoint terms. For
+example, empty Z gives zero and the field inequality with all functions
+and w equal to one gives equality. No Liouville property was used in this
+finite deduction. The earlier quadratic-phase control still prevents
+replacing U3 by generic U2 in this argument.
+
+Return to the **unsplit** groups g in (W). Split each Z_g into its at most
+two dyadic pieces with parameters D_{g,i}, p_{g,i}, and let
+
+```text
+u_* = max_{g,i} U(Y_g,D_{g,i},p_{g,i}),
+b_* = max_{g,i} (D_{g,i}+1)/Y_g,
+Mtot = (2^J-1) S0.
+```
+
+Since p/D<10, Cauchy--Schwarz over the two pieces in (UW) gives
+`|R_g|<=sqrt(2000/m_g) u_*+b_*`. Minkowski in the probability law nu then
+yields
+
+```text
+(E_nu |R_g|^2)^(1/2)
+ <= sqrt((2000/Mtot) sum_g a_g) u_* + b_*.                 (RW)
+```
+
+In particular, there is no individual lower bound on m_g to establish.
+There is still a total group cost, which must be counted.
+
+Use the source supply endpoints Y_i and harmonic masses V_i from [B,
+(2.1)--(2.5)], as pinned in [FINDINGS.md](FINDINGS.md). These Y_i are supply
+parameters, distinct from the prefix cutoffs Y_g. For nonempty I put
+
+```text
+V_I = product_{i in I} V_i,
+ell_I = sum_{i in I} (Y_i-Y_(i-1)),   B_I = 2+ell_I/eta.
+```
+
+For fixed I,q,d', log z lies in an interval of width ell_I. The condition
+`T_j<=X qd'z<T_j exp(eta)` therefore allows at most B_I nonempty bins.
+Dropping the q and bin cutoffs gives `sum_q u(q)/q<=S` and the reciprocal
+sum over d' equals V_*/V_I. Hence, using the source retained-mass lower
+bound S0>=S V_*/2,
+
+```text
+sum_g a_g <= S V_* sum_{I nonempty} B_I/V_I,
+(E_nu |R_g|^2)^(1/2)
+ <= sqrt(4000/(2^J-1) sum_{I nonempty} B_I/V_I) u_* + b_*.
+                                                               (RB)
+```
+
+This deduction preserves those attributed source mass bounds as inputs.
+It does not independently audit the entire source construction. Since
+V_i>=W and ell_I<=Y_J-Y_0<=L,
+
+```text
+sum_{I nonempty} B_I/V_I
+ <= (2+L/eta) ((1+1/W)^J-1).                              (BC)
+```
+
+For the modified construction in [PARAMETERS.md](PARAMETERS.md),
+J=floor(kappa loglog L) and eta=exp(-J). Substitution in (R) bounds its
+centering contribution by
+
+```text
+O(sqrt(L) exp(J(1+log 2+log(1+1/W))/2) u_* + 2^J b_*).
+```
+
+The boundary is negligible at the actual bins: every z in a group satisfies
+`X exp(-eta) z<Y_g<=Xz`, so b_*=O(X^(-1)) for eta<=1. A uniform estimate
+`u_*=O(L^(-1/2)(log L)^(-b))` would therefore make this contribution tend
+to zero if `b>kappa(1+log 2+log(1+1/W))/2`. This is a weaker sufficient
+local-U3 rate than the old arbitrary-bin absolute prescription. It is not
+available from qualitative fixed-complexity nilsequence cancellation or
+from a linear Fourier theorem. Neither the actual u_*, arithmetic RMS,
+nor the separate twisted moment M has been bounded here.
+
+This 2026-12-02 refinement was derived by /root and checked against the
+actual written section by /root/derivative_check and
+/root/binary_transfer_audit, all in source session
+`codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a`. They are preparation
+contributors, not independent lab reviewers. It is written mathematics,
+not a numerical experiment or compiled formal proof; no novelty is claimed.
+
 ## A concrete GRH bridge and its limits
 
 Cedric Pilatte's [*Improved bounds for the Fourier uniformity conjecture*,

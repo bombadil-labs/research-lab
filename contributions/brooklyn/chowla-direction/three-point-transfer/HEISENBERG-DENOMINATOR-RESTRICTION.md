@@ -9,6 +9,12 @@ The denominator bound alone does not construct scalar roots. A final
 corollary supplies a joint tower under the additional unit-error budget
 and the previously recorded conditional scalar tower hypotheses.
 
+**Follow-up:** [CENTRAL-ERROR-TOWER](HEISENBERG-CENTRAL-ERROR-TOWER.md)
+removes D rho<=1 by auditing a common analytic error factor through the
+scalar chain. It strengthens the initial precision requirement, while
+retaining the same geometry and density estimates. Variable horizontal
+error components remain outside that extension.
+
 The inputs are the exact path-counting mechanism already written in
 [QUADRATIC-DERIVATIVE](QUADRATIC-DERIVATIVE.md) and Pilatte's GRH
 [Lemma A.1, arXiv:2604.26564v1](https://arxiv.org/html/2604.26564v1#A1.SS1).

@@ -176,8 +176,12 @@ the common-denominator factor must be paid. The
 [denominator restriction](three-point-transfer/HEISENBERG-DENOMINATOR-RESTRICTION.md)
 now bounds that factor independently of scale after one controlled edge
 deletion. It yields a joint tower if the resulting error fits the unit
-scalar budget and the earlier scalar finite hypotheses hold. Handling a
-larger fixed budget without a circular extraction-parameter choice remains open.
+scalar budget and the earlier scalar finite hypotheses hold. The
+[central-error tower](three-point-transfer/HEISENBERG-CENTRAL-ERROR-TOWER.md)
+now handles any fixed error budget by increasing the required initial
+precision, with unchanged geometry and density estimates. This completes
+the supplied-configuration tower for constant horizontal error components
+under the stated conditional inputs. Variable horizontal errors remain open.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

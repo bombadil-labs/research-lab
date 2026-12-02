@@ -11,8 +11,10 @@ is established here, so this is not a positive-error lifting theorem.
 **Follow-up:** [DENOMINATOR-RESTRICTION](HEISENBERG-DENOMINATOR-RESTRICTION.md)
 bounds D independently of Y after a controlled one-time edge deletion.
 It also gives a conditional joint tower when D rho<=1 and the earlier
-scalar tower's finite hypotheses hold. Larger fixed scalar budgets and
-variable horizontal errors still need a separate argument.
+scalar tower's finite hypotheses hold. The further
+[CENTRAL-ERROR-TOWER](HEISENBERG-CENTRAL-ERROR-TOWER.md) handles larger
+fixed scalar budgets by paying additional initial precision. Variable
+horizontal errors remain unresolved.
 
 Use the graph, GRH hypotheses and one-time core Q_* for the prescribed
 finite prime set S in [CONSTANT-ERROR-TOWER](HEISENBERG-CONSTANT-ERROR-TOWER.md),

@@ -1373,6 +1373,15 @@
       }
     },
     {
+      "id": "artifact:a42362b99070d52dfc53074c4d0efe6848aedfc4ee2e11346406ebef11bdd5dd",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "545aa3d66923495b06a018e5df5ba1adb174407b",
+        "path": "lab/factory/work/GERM26-A1/W2-GERM26-A1-20261202-r971-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:a46d6f90d00a0b3da5f1ec9b2a5441164fcacab1b6259d299f7a51a6d4b3c50e",
       "kind": "ArtifactRevision",
       "ref": {
@@ -4569,6 +4578,42 @@
       ]
     },
     {
+      "id": "claim:15c1994ab6487b92d6c5d338e816606fa8ba6c542bc8e62271dd0d9323369fc6",
+      "kind": "ClaimRevision",
+      "logical_id": "GERM26-A1-evaluated-field-chain",
+      "statement": "The exact source chain from PairSt through unit_of and valuation_eq_pair_of_pairing, valuation_eq_pair_of_unit_germ, and valuation_eq_pair_of_cuts supplies ValEqPSt, whose conclusion is existence of an integral f with equality of evaluated field elements; val_prod then uses additive valuation of the product and the bounded-below infimum to derive an inequality.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "source": "pinned written Lean mirror",
+        "declarations": [
+          "unit_of",
+          "valuation_eq_pair_of_pairing",
+          "valuation_eq_pair_of_cuts",
+          "ValEqPSt",
+          "val_prod"
+        ]
+      },
+      "assumptions": [
+        "PairsSep, projections, BiaddSt, CrossSt, raw TCoordSt, polynomial image and RowsOK, IsT and IntGerm, bounded-below valSet for val_prod."
+      ],
+      "limitations": [
+        "Intermediate contract definitions and leaf proofs not all reconstructed; not a general theorem about discarding units.",
+        "No transport to LinkDIV, no mirror/release equivalence or independent verification."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "af93d6d6b3146974b78cb69a9e876b3aad58e918",
+          "path": "lab/factory/work/GERM26-A1/W2-GERM26-A1-20261202-r971-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "af93d6d6b3146974b78cb69a9e876b3aad58e918",
+          "path": "lab/factory/work/GERM26-A1/W2-GERM26-A1-20261202-r971-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
       "id": "claim:175d1afc7ab22851dc86b7353bc068aff793941a61986a1a477701ddaf114255",
       "kind": "ClaimRevision",
       "logical_id": "IG26-B-U1:finite-census:v1",
@@ -7487,6 +7532,41 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "872dd868594a93ead1162875c76307629dc73731",
           "path": "lab/factory/work/AN26-PILOT/W3-AN26-PILOT-20261202-r901-v1/pilot.js"
+        }
+      ]
+    },
+    {
+      "id": "claim:7d872fab051d96bb2c0f1a69a596f219be0607cb8381fbf57b0afa9a29b3de58",
+      "kind": "ClaimRevision",
+      "logical_id": "GERM26-A1-integral-pair-factor",
+      "statement": "In the pinned written proof, pair_holds obtains the integral factor W^Y.k with valuation-zero constant coefficient from three substituted sy/ad/ph2 factors and pair_id; PairSt states an exact pulled-back series equality retaining the exponential row factor, not generic valuation invariance under an arbitrary series unit.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "source": "CocoSgt/riemann-hypothesis-lean@7cbf7a0c32fca1badf05931879a37c3f8a2b03b4",
+        "declarations": [
+          "pair_holds",
+          "VP.pair_id",
+          "IsIU",
+          "PairSt"
+        ]
+      },
+      "assumptions": [
+        "IsProj supplies integral zero-constant coordinates and pullback compatibility; Y supplies integrality and formal gauge/action laws."
+      ],
+      "limitations": [
+        "IntS defining body not located; no independent compilation or generic valuation theorem.",
+        "No claim exponential necessarily contributes nonzero valuation."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "af93d6d6b3146974b78cb69a9e876b3aad58e918",
+          "path": "lab/factory/work/GERM26-A1/W2-GERM26-A1-20261202-r971-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "af93d6d6b3146974b78cb69a9e876b3aad58e918",
+          "path": "lab/factory/work/GERM26-A1/W2-GERM26-A1-20261202-r971-v1/SOURCE-MANIFEST.json"
         }
       ]
     },
@@ -17999,6 +18079,11 @@
       "question_id": "rh26-formal-edition-cost-interface"
     },
     {
+      "id": "question:rh26-formal-germ-unit-factor",
+      "kind": "Question",
+      "question_id": "rh26-formal-germ-unit-factor"
+    },
+    {
       "id": "question:rh26-lattice-core-interface",
       "kind": "Question",
       "question_id": "rh26-lattice-core-interface"
@@ -27264,6 +27349,30 @@
       "scope": "Retrieval vocabulary hierarchy"
     },
     {
+      "id": "assertion:6ddff207c302151a5b390bc879128bf43d3c2ab8fb9953c78b561bb6f186222a",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:7d872fab051d96bb2c0f1a69a596f219be0607cb8381fbf57b0afa9a29b3de58"
+        ],
+        "artifact": [
+          "artifact:a42362b99070d52dfc53074c4d0efe6848aedfc4ee2e11346406ebef11bdd5dd"
+        ],
+        "question": [
+          "question:rh26-formal-germ-unit-factor"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "545aa3d66923495b06a018e5df5ba1adb174407b",
+        "path": "lab/factory/work/GERM26-A1/W2-GERM26-A1-20261202-r971-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-02T21:36:48.396053Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:6e53d49da470720fb61171692529653b1f05a3bce7d940d7ebe15d176a733c16",
       "predicate": "indexed_by",
       "roles": {
@@ -30457,6 +30566,30 @@
           "method_sha256": "3db28a87d161cf91d6f4376c70bffc477149bb084c40020d882e7492c94b4c74"
         }
       ]
+    },
+    {
+      "id": "assertion:a18e9cfed1e4db449a22a5322f70d4bd69ae06c868a17159803167021936b65a",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:15c1994ab6487b92d6c5d338e816606fa8ba6c542bc8e62271dd0d9323369fc6"
+        ],
+        "artifact": [
+          "artifact:a42362b99070d52dfc53074c4d0efe6848aedfc4ee2e11346406ebef11bdd5dd"
+        ],
+        "question": [
+          "question:rh26-formal-germ-unit-factor"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "545aa3d66923495b06a018e5df5ba1adb174407b",
+        "path": "lab/factory/work/GERM26-A1/W2-GERM26-A1-20261202-r971-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-02T21:36:48.396053Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:a29b21c803dec268d7636af194afeefecc5f4d8155df2fee9c74892ba462a85e",
@@ -35449,5 +35582,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "99248b9147a1b2d0e7e0eeb60fe9f9bf12dcc8c25080ba340ca6b52b8cd408e6",
-  "content_sha256": "5f80a0c9b29a2fdaf6eceb8d54255c77825a24f8e25a26f69b0769fec938b055"
+  "content_sha256": "c16959a62cc76d732a04a6676a3e2e065ea0a3f2713580300de13068295e4a4c"
 }

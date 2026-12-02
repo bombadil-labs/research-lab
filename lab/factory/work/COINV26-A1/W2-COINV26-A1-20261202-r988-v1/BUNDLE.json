@@ -1,0 +1,91 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "task_id": "COINV26-A1",
+  "question_id": "rh26-theta-coinvariant-descent",
+  "claims": [
+    {
+      "id": "COINV26-A1-commuting-quotient-descent",
+      "statement": "The written coinvSub_le_comap proof shows preservation of the supremum of shifted operator ranges by a linear endomorphism commuting with each family member, and coinvOp uses this preservation to define a quotient endomorphism by mapQ. This is distinct from the intersection-of-kernels joint eigenspace.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "source": "CocoSgt/riemann-hypothesis-lean@7cbf7a0c32fca1badf05931879a37c3f8a2b03b4",
+        "declarations": [
+          "coinvSub",
+          "jointEig",
+          "Coinv",
+          "coinvSub_le_comap",
+          "coinvOp"
+        ]
+      },
+      "assumptions": [
+        "Complex module M, family of linear endomorphisms Y_i, shifts μ_i, T linear, ∀ i Commute T (Y i)."
+      ],
+      "limitations": [
+        "No assertion that full commutation is necessary, quotient and eigenspace are isomorphic, or a specific theta action descends.",
+        "Written source only; no independent Lean compilation."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "eb128d5f8f74b7ada8d51c417803c2f4ac21df29",
+          "path": "lab/factory/work/COINV26-A1/W2-COINV26-A1-20261202-r988-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "eb128d5f8f74b7ada8d51c417803c2f4ac21df29",
+          "path": "lab/factory/work/COINV26-A1/W2-COINV26-A1-20261202-r988-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "COINV26-A1-specialized-index-distinction",
+      "statement": "RealTh defines polChi by jointEig restricted to the block-diagonal KCMat subtype, but ThC by Coinv over all matrices; thMkC is its canonical quotient map. jHarm is the span of Jset, not identified with either. The inspected declarations do not establish a specific specialized commutation proof or a global consumer.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "source": "same pinned Lean mirror",
+        "declarations": [
+          "chiTr",
+          "KCMat",
+          "act1",
+          "polChi",
+          "jHarm",
+          "ThC",
+          "thMkC",
+          "Jset",
+          "H1",
+          "H2",
+          "FamComm"
+        ]
+      },
+      "assumptions": [
+        "Source-defined polynomial and matrix types and fock actions."
+      ],
+      "limitations": [
+        "Six-file audit, not evidence of global disconnection or a defect in the proof.",
+        "H1 and H2 are propositions; no claim of their proofs or of a dimension equality."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "eb128d5f8f74b7ada8d51c417803c2f4ac21df29",
+          "path": "lab/factory/work/COINV26-A1/W2-COINV26-A1-20261202-r988-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "eb128d5f8f74b7ada8d51c417803c2f4ac21df29",
+          "path": "lab/factory/work/COINV26-A1/W2-COINV26-A1-20261202-r988-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    }
+  ],
+  "relations": [],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "no-change",
+    "rationale": "Preserve source-specific claims and missing specialization edge; no new general method or transport justified by this documentary audit.",
+    "transitions": [],
+    "constraints": [],
+    "frontier": [],
+    "encounters": []
+  }
+}

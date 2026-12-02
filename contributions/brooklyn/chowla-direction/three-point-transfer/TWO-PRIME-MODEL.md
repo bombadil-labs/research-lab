@@ -196,12 +196,10 @@ genuine additional analytic obligations.
 
 ## Next gate and limitations
 
-The product profile and its normalization are now available. The next
-bounded task is to compare these modulus-dependent profiles with one
-fixed small-prime model in the abelian alternatives of the applicable
-Type II theorem, paying the large-prime local-factor discrepancy and
-frequency ranges. Stop at a checked comparison or the first missing
-inequality. Do not promote the present interval-discrepancy bound to U3.
+The follow-up below pays a stronger normalization and model-level
+comparison. The next unproved handoff is a product-specific component
+selection and descent that preserves the original difference's correlation
+with the same phase. Do not promote interval discrepancy to product U3.
 
 The previously checked nonabelian input is
 [Teravainen, arXiv:2610.03707v2, Proposition 5.2](https://arxiv.org/html/2610.03707v2#S5).
@@ -224,6 +222,170 @@ slice into a field at product scale can lose sqrt(r) in U3. Neither loss
 is paid by the singleton certificates. These failed substitutions are
 not impossibility results for the product problem.
 
+## Shape cut with a controlled mass cost
+
+The exponentially small cutoff used for (6) is adequate for mass comparison,
+but can permit huge pointwise heights. Even the alternative m0_g>=L^(-K),
+K>1 fixed, only gives polynomial height: its discarded mass is
+O(L^(1-K)+L E), and retained relative mass error is O(L^K E). A stronger
+cut controls the smooth multiplier independently of L, which is useful
+when a small sieve level is fixed before the scale limit.
+
+Fix tau>0, J,W and w>=5, and put P_w=product_(ell<=w) ell. In this section
+m0_g is the exact model mass for b_(P_w). Write r(s)=rho(exp(s)). In
+addition to the bounds above, convolution of the distributional derivatives
+gives
+
+```text
+Lip(r) <= TV(f_i)||f_j||_infinity/16 << B^(-2),
+TV(r') <= TV(f_i)TV(f_j)/16 << B^(-2).                    (8)
+```
+
+These allow derivative kinks; no unproved smoothness is assumed. Work
+with each full real source bin K=[a,a exp(eta)), before integer rounding.
+Discard the bin if inf_{s in log K} r(s)<tau/B. On such a bin,
+
+```text
+r(s) <= tau/B + O(eta/B^2).
+```
+
+For fixed padding q,d', the log bins are disjoint. The support of r has
+length O_{J,W}(B), so the continuous harmonic mass of all discarded bins
+is O_{J,W}(tau+B^(-1)). Multiply by the original a_g, sum q,d', and use
+S0>=S V_*/2 and V_i,V_j>=W. The original actual discarded mass obeys
+
+```text
+(1/S0) sum_{discarded g} a_g m_g
+ <<_{J,W} tau+B^(-1)+L E(L).                            (9)
+```
+
+The last term uses the uniform absolute interval comparison. It also pays
+integer endpoints and bins meeting a support boundary. Thus (9) bounds
+the discarded centering contribution and, since |R_g|<=1, the discarded
+RMS-square numerator. Division by the full-law mass (2^J-1)S0 gives its
+corresponding probability-law bound. This is a mass cut, not cancellation.
+
+Every surviving full bin has h=|K intersect Z| comparable to eta*a and
+rho(n)>=tau/B. Periodic quadrature and (3), at fixed w, imply
+
+```text
+m0_g >= c*tau*eta/B,  m_g/m0_g = 1+O_{J,W,tau,w}(B E(L)). (10)
+```
+
+Here and below L is sufficiently large depending on the fixed parameters.
+Choose a prime field size p with 5h<p<10h and translate its supported
+coordinate to k=n-ceil(a). The two mean-one weights are
+
+```text
+nu_g(k) = p*1_{n=rp', r in P_i, p' in P_j}/(m_g*n),
+sigma_g,w(k) = p*b_(P_w)(n)*rho(n)/(m0_g*n),              (11)
+```
+
+on the bin, zero elsewhere. They have heights O_{J,W,tau}(B) and
+O_{J,W,tau}(log(2w)), respectively. The density envelope
+Omega_g(k)=p*rho(n)/(m0_g*n), on the bin, has an extension to the field
+with Fourier coefficient sum O_{J,W,tau}(1), independent of L and w
+once the periodic mass estimate holds. To see this, use a smooth cutoff
+equal to one on the bin and supported in a surrounding interval of
+length O(h), inside the field. Equations (8), (10), and h comparable to a
+give size and total first difference O_{J,W,tau}(1), and total second
+difference O_{J,W,tau}(1/h). Two discrete summations by parts give a
+summable inverse-square Fourier bound. The distributional estimate in
+(8) pays the possible derivative kinks.
+
+This envelope bound applies to retained FULL bins. Subintervals selected
+later by an inverse or factorization argument must retain this original
+normalization; they cannot be renormalized at no cost.
+
+## Conditional comparison of sieve levels
+
+This paragraph assumes Dirichlet GRH and the source prime-uniformity
+theorem, unlike the unconditional mass statements (1)--(10). Let z>=w
+be a larger sieve cutoff with z<=exp((log a)^(.1)). Write b_z for
+4*1_{n=1 mod5}*Lambda_z(n), and likewise b_w. The source
+[Theorem 1.1](https://arxiv.org/html/2610.03707v2#S1) and triangle give
+
+```text
+||Lambda_z-Lambda_w||_U3(K)
+ << w^(-1/32)+z^(-1/32)+exp(-(log a)^c).                 (12)
+```
+
+Retained full bins have a fixed positive width ratio, so the theorem's
+a^(5/8+epsilon)<=h<=a condition holds. Under GRH its exceptional models
+are the pure Cramer models. A possible integer shift of a changes neither
+the permitted scale nor the constants.
+
+Apply the mod-5 mask as a sum of five integer linear phases, then transfer
+the sharply supported integer cubes to F_p as in the singleton proof.
+Multiplication by Omega_g costs its bounded Fourier sum. Consequently,
+with the SAME denominator m0_g from the w-model,
+
+```text
+||1_K p*rho(n)(b_z(n)-b_w(n))/(m0_g*n)||_U3(F_p)
+ <= C_{J,W,tau} [w^(-1/32)+z^(-1/32)+exp(-(log a)^c)].    (13)
+```
+
+No huge-primorial quadrature is used for the z-model. The bound of the
+mean by U3 also bounds |m_z/m0_g-1| by the right side, where m_z is its
+exact harmonic model mass. If that bound is less than 1/2, adjusting
+the z-model to mean one costs at most that bound in field L1. This pays
+normalization in correlations against bounded tests; it is not an
+inference from small L1 to small U3.
+
+Thus model-level replacement costs tend to zero by fixing tau, choosing
+w sufficiently large, and then taking L sufficiently large and z>=w
+in the permitted range. Constants may depend on tau and J. The discarded
+mass (9) is then handled by taking tau to zero. This proves a comparison
+between two sieve MODELS, not between the prime product and either model.
+
+## Inverse-theorem ledger and the first unsupported handoff
+
+The weights in (11) retain the actual origin prefix Y_g. The usual origin
+translation over h terms costs O(h/Y_g)=O(1/X0) and produces the same
+three bounded progression factors as in the singleton proof. A small U3
+norm for nu_g-sigma_g,w would therefore be a sufficient replacement
+input. It is still unproved.
+
+One can also apply the following ledger to nu_g minus the z-model with
+the COMMON denominator m0_g: (13) transfers a fixed failed threshold
+after w is chosen sufficiently large. If log z<=B^theta for fixed
+0<theta<.1, its pointwise height is still O_{J,W,tau}(B). This avoids
+inferring a U3 normalization repair from the separate L1 estimate.
+
+If that field norm exceeds a fixed epsilon>0 on a retained bin, divide
+the difference by H0=C_{J,W,tau,w} B to make it 1-bounded. Exact cube
+lifting gives an interval-norm lower bound at least epsilon/H0; no growing
+field-modulus factor is lost. Source Lemma 3.9 then supplies degree and
+step at most two, with
+
+```text
+D0 <= [log(2H0/epsilon)]^A3,
+log M0, log(rho0^(-1)) <= [log(2H0/epsilon)]^A3.          (14)
+```
+
+Source Lemma 3.10 applies to this normalized difference and costs at most
+(M0/rho0)^(D0^C3) in its vertical reduction. Hence the dimension is a
+power of log L, while complexity and inverse correlation are generally
+exp((log L)^C), not a fixed power of L. A fixed number of further costs
+R -> R^((D0+2)^C) would preserve that class. This is a conditional
+parameter calculation, not permission to reuse the prime-specific
+step-descent Proposition 7.1 for a different arithmetic function.
+
+The first missing product handoff is to select a valid Type II product
+component OR a Type I model component correlated with the same new
+vertical phase, while retaining correlation of the original difference
+with that phase. Removing the common harmonic factor by partial summation
+can select a prefix. Splitting product from model then gives a branch;
+it does not guarantee the product branch. The model's trivial mass bound
+cannot exclude it at the small correlation scale in (14).
+
+The next bounded task is to prove this component-selection statement,
+paying the density envelope, dyadic factor splits, mod-5 restriction,
+subinterval lengths and any sieve truncation. Only then choose a
+progression estimate and intermediate sieve level that cover the actual
+parameter range. Neither full product U3, arithmetic RMS nor M follows
+from the normalization and model comparisons above.
+
 Prepared on 2026-12-02 in source session
 `codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a`. /root derived and synthesized
 the growing-modulus and twist formulation; /root/binary_transfer_audit
@@ -233,3 +395,9 @@ derived and checked harmonic convolution, residue counts and mass truncation;
 These are preparation contributors, not independent lab reviewers. Source
 authors retain their attribution. This is written mathematics, not an
 experiment, compiled formal proof or full audit of the cited source proofs.
+
+For the shape-cut follow-up, /root/binary_transfer_audit and
+/root/derivative_check derived and checked the discarded mass and stable
+envelope bounds; /root/derivative_audit checked the actual inverse and
+vertical-reduction parameters and the missing same-phase handoff; /root
+synthesized the model-level comparison and the stated limits.

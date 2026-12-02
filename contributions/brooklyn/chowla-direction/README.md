@@ -138,7 +138,12 @@ O(NM), without dropping their original edges. The
 now shows that balanced cycles alone cannot provide full-rank coverage
 at fixed graph density. It gives exact horizontal and central congruences
 for a shared root choice, allowing nonidentity cycle actions. Establishing
-their feasibility on useful weighted mass is the next obligation.
+their feasibility on useful weighted mass remains open. The
+[anchor coverage theorem](three-point-transfer/HEISENBERG-ANCHOR-COVERAGE.md)
+now retains near-all edge, cell-pair, occurrence and vertex mass in
+components with one forced full root candidate. The next obligation is
+agreement with their other constraints; candidate coverage is not a
+compatible-root retention theorem.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

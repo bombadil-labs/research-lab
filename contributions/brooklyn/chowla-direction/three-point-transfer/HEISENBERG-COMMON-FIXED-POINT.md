@@ -18,6 +18,12 @@ Original and transitive attributions remain. Evidence is written contributor
 mathematics awaiting assessment, not an experiment, formal build or novelty
 claim.
 
+**Follow-up:** [ANCHOR-COVERAGE](HEISENBERG-ANCHOR-COVERAGE.md) chooses
+short witnesses at every vertex before selecting the lifting prime. It
+retains near-all weighted mass in components with a unique full root
+candidate, even after the prime-label cut changes connectivity. Whether
+those candidates satisfy the other constraints remains unproved.
+
 ## Why balanced loops cannot supply full-rank coverage here
 
 For an oriented edge D_q g_x=E_e D_p g_y gamma_e, assign the integer

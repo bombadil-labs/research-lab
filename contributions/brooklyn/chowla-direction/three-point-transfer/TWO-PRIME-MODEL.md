@@ -199,8 +199,10 @@ genuine additional analytic obligations.
 The follow-up below pays a stronger normalization and model-level
 comparison. The subsequent [component-selection note](TWO-PRIME-SELECTION.md)
 now handles both product and model branches while preserving the same phase.
-Geometric correlation transfer and the larger-modulus progression comparison
-remain to be matched. Do not promote interval discrepancy to product U3.
+The later [progression comparison](TWO-PRIME-PROGRESSIONS.md) pays the
+larger-modulus arithmetic estimate under Dirichlet GRH. Its assembly with
+geometric correlation transfer and the abelian terminal case remains open.
+Do not promote interval discrepancy to product U3.
 
 The previously checked nonabelian input is
 [Teravainen, arXiv:2610.03707v2, Proposition 5.2](https://arxiv.org/html/2610.03707v2#S5).
@@ -383,9 +385,11 @@ cannot exclude it at the small correlation scale in (14).
 The subsequent [selection statement](TWO-PRIME-SELECTION.md) pays this
 step using separate progression witnesses with the same phase, including
 the density envelope, dyadic factor splits, mod-5 restriction and sieve
-truncation. It does not complete geometric correlation transfer or the
-progression comparison at the resulting parameter range. Neither full
-product U3, arithmetic RMS nor M follows from these refinements.
+truncation. The [progression follow-up](TWO-PRIME-PROGRESSIONS.md) now gives
+the arithmetic comparison at the resulting parameter range, under Dirichlet
+GRH. A complete descent with geometric transfer and the abelian terminal
+case remains to be assembled. Neither full product U3, arithmetic RMS nor
+M follows from these refinements.
 
 Prepared on 2026-12-02 in source session
 `codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a`. /root derived and synthesized

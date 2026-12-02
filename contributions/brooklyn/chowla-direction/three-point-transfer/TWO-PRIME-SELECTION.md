@@ -211,13 +211,19 @@ that proposition is stated for a different arithmetic function and is
 not applied unchanged here. Preserve P0's certificate until a valid
 transfer has been shown. Do not renormalize descendants for free.
 
-The next arithmetic gate is comparison on the resulting partial
+The subsequent [progression comparison](TWO-PRIME-PROGRESSIONS.md) proves,
+under Dirichlet GRH, the arithmetic gate described below. The geometric
+transfer and abelian terminal case must still be assembled with this
+selection statement before concluding a cancellation estimate.
+
+The arithmetic gate was comparison on the resulting partial
 progressions, whose moduli and inverse correlation parameters can be
 exp((log L)^C). The published polynomial-modulus product profile does
 not cover that range. A GRH progression estimate and a sieve calculation
 for the intermediate model must retain the restricted supply density,
 nonreduced residue classes, harmonic normalization and original mass law.
-These remain to be proved and matched to the geometric transfer.
+The follow-up pays these arithmetic obligations; their use in the complete
+descent still needs to be matched to the geometric transfer.
 
 No product U3 estimate, two-supply Liouville cancellation, full arithmetic
 RMS, midpoint moment M or Chowla proof is established here.

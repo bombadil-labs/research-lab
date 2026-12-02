@@ -1274,6 +1274,15 @@
       }
     },
     {
+      "id": "artifact:ac7089d998c562f664bea274b86ca6505817e5913fed1b585c44246198d77100",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "df2bb9a4427f3ded4655dca6a3ecc36ea64346de",
+        "path": "lab/factory/work/AR26-BASELINE/W3-AR26-BASELINE-20261202-r849-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:af71d408da9d44daebe07eb96b5e3832890df46e8f368f017187114b81b82240",
       "kind": "ArtifactRevision",
       "ref": {
@@ -7494,6 +7503,29 @@
       ]
     },
     {
+      "id": "claim:a4e4f4d2b9fc9b805940bfc33515610736c90e4cc9565ee7dc5e965c627a61bb",
+      "kind": "ClaimRevision",
+      "logical_id": "AR26-baseline-refinement",
+      "statement": "Stable future-observation refinement gives the coarsest exact seed-preserving deterministic quotient; the block-count deficit decreases on strict standard refinement, while raw one-step collision count need not decrease for arbitrary refinements.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "finite total deterministic transition and exact seed"
+      },
+      "assumptions": [
+        "Finite complete domain; monotone refinement for progress count"
+      ],
+      "limitations": [
+        "Standard automata mathematics; stable-target deficit is not sufficient for closure without no-oversplitting guard; costs unmeasured"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "b734613f26f339209a00029533cb9a7b48760bd8",
+          "path": "lab/factory/work/AR26-BASELINE/W3-AR26-BASELINE-20261202-r849-v1/REPORT.md"
+        }
+      ]
+    },
+    {
       "id": "claim:a5e350553cb2ea5642ed845a1791c8215c180e975c02c0c46339fc263e3653fc",
       "kind": "ClaimRevision",
       "logical_id": "RESIDUE26-A1-common-factor",
@@ -7905,6 +7937,52 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "3f584165a6b4c6c3bb3a0d4db321f33787f17406",
           "path": "lab/factory/work/RELAY26-B1/W1-RELAY26-B1-20261128T0707Z-v1/SOURCE-EVIDENCE.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:bd219ce73f1e9a1c295b76204a888c1f8ac8cb2288cda76ab02bad66040ffef2",
+      "kind": "ClaimRevision",
+      "logical_id": "AR26-baseline-raw-g-null",
+      "statement": "Under the temporal Boolean definitions, (D,G) and (D,D\u2218E) induce identical partitions and have equivalent global deterministic closure via the XOR involution; no raw-G partition-cardinality advantage.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "full finite Boolean state domain, raw exact observers"
+      },
+      "assumptions": [
+        "E is total on F2^n; D=x XOR E(x); G=D(E(x)) XOR E(D(x))"
+      ],
+      "limitations": [
+        "No local representation or cost equality; not novel; reviewed ET26 overlap"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "b734613f26f339209a00029533cb9a7b48760bd8",
+          "path": "lab/factory/work/AR26-BASELINE/W3-AR26-BASELINE-20261202-r849-v1/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:beb545bddf11e787b29deed1ddcb62e01d5377a05de83ab3d2bd0904debed128",
+      "kind": "ClaimRevision",
+      "logical_id": "AR26-baseline-full-q",
+      "statement": "A full autonomous successor on Q(X) exists iff equal Q fibers have equal full Q successors; the explicit four-state witness shows old-coordinate prediction does not imply it.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "finite total deterministic transition, Q=(P,h)"
+      },
+      "assumptions": [
+        "Exact equality; total deterministic E"
+      ],
+      "limitations": [
+        "No empirical CA or infinite-domain claim"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "b734613f26f339209a00029533cb9a7b48760bd8",
+          "path": "lab/factory/work/AR26-BASELINE/W3-AR26-BASELINE-20261202-r849-v1/REPORT.md"
         }
       ]
     },
@@ -16755,6 +16833,11 @@
       ]
     },
     {
+      "id": "question:ar26-constructive-closure",
+      "kind": "Question",
+      "question_id": "ar26-constructive-closure"
+    },
+    {
       "id": "question:bk26-collaborator-validation",
       "kind": "Question",
       "question_id": "bk26-collaborator-validation"
@@ -18040,6 +18123,73 @@
           "path": "lab/factory/work/RESIDUE26-A1/W3-RESIDUE26-A1-20261128T1445Z-v1/METHODS.json"
         },
         "task_id": "RESIDUE26-A1",
+        "contributors": [
+          "W3"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "conditions-satisfied",
+        "mismatched": [],
+        "unknown": []
+      }
+    },
+    {
+      "kind": "MethodUse",
+      "id": "use:12923ac3d0b734ad627b77e61516d681d143a8e13bba19674e88831a7c8587ea",
+      "use": {
+        "id": "ar26-baseline-summary-reference",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "summary-collision",
+          "method_sha256": "f3bb97cdad000146ec72408531e4d975697535d098e3a1613c3adeeccd818928"
+        },
+        "selection": "selected",
+        "use_mode": "reference",
+        "outcome": "useful-positive",
+        "rationale": "Whole successor target must be Q(E(x)), not P(E(x)); hand-checked exact witness independently establishes distinction.",
+        "scope": "Four-state full deterministic finite domain; written check only.",
+        "context": {
+          "finite_domain": true,
+          "exact_target": true
+        },
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "b734613f26f339209a00029533cb9a7b48760bd8",
+            "path": "lab/factory/work/AR26-BASELINE/W3-AR26-BASELINE-20261202-r849-v1/REPORT.md"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": null
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "df2bb9a4427f3ded4655dca6a3ecc36ea64346de",
+          "path": "lab/factory/work/AR26-BASELINE/W3-AR26-BASELINE-20261202-r849-v1/METHODS.json"
+        },
+        "task_id": "AR26-BASELINE",
         "contributors": [
           "W3"
         ],
@@ -22034,6 +22184,26 @@
       "asserted_by": "W3",
       "recorded_at": "2026-11-26T18:50:30.636993Z",
       "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:2e96c7b850afa187e4841210bd013fedd431a1c5db49ac3fc4aabe657b88876a",
+      "predicate": "used_method",
+      "roles": {
+        "record": [
+          "use:12923ac3d0b734ad627b77e61516d681d143a8e13bba19674e88831a7c8587ea"
+        ],
+        "method": [
+          "method:288f61fa07cbe37d0e2794c1f3e2be34583d0401fa35824397a06cf01af4c43a"
+        ]
+      },
+      "scope": "Four-state full deterministic finite domain; written check only.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "b734613f26f339209a00029533cb9a7b48760bd8",
+          "path": "lab/factory/work/AR26-BASELINE/W3-AR26-BASELINE-20261202-r849-v1/REPORT.md"
+        }
+      ]
     },
     {
       "id": "assertion:2eab1137f84e091adb55524c1710cd4fa8dbeec7125ce6f6eaf7fb98d34ac2be",
@@ -28534,6 +28704,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:a476891ebd3a260a5e38e758b0cac731459cf93ad9801904ec779fe3bccbf92c",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:beb545bddf11e787b29deed1ddcb62e01d5377a05de83ab3d2bd0904debed128"
+        ],
+        "artifact": [
+          "artifact:ac7089d998c562f664bea274b86ca6505817e5913fed1b585c44246198d77100"
+        ],
+        "question": [
+          "question:ar26-constructive-closure"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "df2bb9a4427f3ded4655dca6a3ecc36ea64346de",
+        "path": "lab/factory/work/AR26-BASELINE/W3-AR26-BASELINE-20261202-r849-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-02T04:55:01.692517Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:a4dc4ee7cee299d2f819a4e050cf1c3504795b36d57ca7c5a611daaee7fd8e85",
       "predicate": "assessed_method",
       "roles": {
@@ -28812,6 +29006,30 @@
       },
       "asserted_by": "W3",
       "recorded_at": "2026-11-24T07:47:04.252089Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:a80ef57a0a1c9062160a81ee71dbdcd66473236af353d41d026f8a44f3dbb172",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:bd219ce73f1e9a1c295b76204a888c1f8ac8cb2288cda76ab02bad66040ffef2"
+        ],
+        "artifact": [
+          "artifact:ac7089d998c562f664bea274b86ca6505817e5913fed1b585c44246198d77100"
+        ],
+        "question": [
+          "question:ar26-constructive-closure"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "df2bb9a4427f3ded4655dca6a3ecc36ea64346de",
+        "path": "lab/factory/work/AR26-BASELINE/W3-AR26-BASELINE-20261202-r849-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-02T04:55:01.692517Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -29495,6 +29713,30 @@
         ]
       },
       "scope": "Retrieval vocabulary hierarchy"
+    },
+    {
+      "id": "assertion:b82b6418cd3b00e14075fbf342128ebdc77dcc6fa224f52bfc28e955eafd333b",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:a4e4f4d2b9fc9b805940bfc33515610736c90e4cc9565ee7dc5e965c627a61bb"
+        ],
+        "artifact": [
+          "artifact:ac7089d998c562f664bea274b86ca6505817e5913fed1b585c44246198d77100"
+        ],
+        "question": [
+          "question:ar26-constructive-closure"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "df2bb9a4427f3ded4655dca6a3ecc36ea64346de",
+        "path": "lab/factory/work/AR26-BASELINE/W3-AR26-BASELINE-20261202-r849-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-02T04:55:01.692517Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:b8826dc76f8349f02559b63db1858c6d601ab38d296c69766c66ca29b2bb75f7",
@@ -33110,6 +33352,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "6f913a60877606a9a9f2581027ce8d30803c5e4597d8eb95ec8f96e60c27fc83",
-  "content_sha256": "adf58fa564d4119aa1ec7068758f1a65b31457e2a28fe6ee800c9346715b905b"
+  "methods_digest": "86853442e68e45597538682fca72a9934f0184e9f8f7d3274c2614efc90b69a2",
+  "content_sha256": "5d75de97f7bced54f7c30ff6678bb98dfcf2662047eea67db5b7cbce3230182a"
 }

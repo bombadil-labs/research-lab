@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 925,
-  "updated_at": "2026-12-02T13:08:07.930952Z",
+  "revision": 926,
+  "updated_at": "2026-12-02T13:28:53.171339Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Admissions: 0 ordinary, 0 maintenance, 0 visitors; 1 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
+  "summary": "Preparing one proposal slate for new research; authorized work, cultivation and independent visitors continue.",
   "active_assignment": null,
   "questions": [
     {
@@ -993,44 +993,27 @@
   },
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
-    "ordinary": 0,
+    "ordinary": 1,
     "maintenance": 0,
     "visitor": 0,
     "with_accepted_checkpoints": 0,
     "ready_tasks": 1,
-    "admissions": []
-  },
-  "proposal_gate": {
-    "status": "approved",
-    "scope": "new-research",
-    "proposal_commit": "d8031d5bcbe872721f3a4d3be78fa8be0d8ee6d0",
-    "proposed_ids": [
-      "TRUST26-A"
-    ],
-    "background_obligations": [
+    "admissions": [
       {
-        "kind": "maintenance",
-        "question_id": "graph-validation",
-        "status": "ready",
-        "target_commit": null,
-        "target_methods": [
-          {
-            "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
-            "method_id": "summary-collision",
-            "method_sha256": "f3bb97cdad000146ec72408531e4d975697535d098e3a1613c3adeeccd818928",
-            "path": "lab/factory/knowledge/methods/seeds/20261125.json",
-            "repository": "bombadil-labs/ym-frontier-lab"
-          },
-          {
-            "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
-            "method_id": "operator-change-of-representation",
-            "method_sha256": "c45fac2146e75727d8ad4f166acb6fe1fb112f43c8d5cce28a915c874c368467",
-            "path": "lab/factory/knowledge/methods/seeds/20261125.json",
-            "repository": "bombadil-labs/ym-frontier-lab"
-          }
-        ],
-        "task_id": "maint:CURATOR-open-2225268e-da20-832d-9e7d-63aad7c50957-r908"
+        "task_id": "ideate:W2-ideate-post-trust26-20261202-r925-v1",
+        "worker_id": "W2",
+        "pool": "ordinary",
+        "kind": "ideate",
+        "admission_status": "held",
+        "accepted_checkpoints": 0,
+        "progress_status": "no-checkpoint-recorded",
+        "runtime_status": "not-established-by-admission"
       }
     ]
+  },
+  "proposal_gate": {
+    "status": "preparing_proposal",
+    "scope": "new-research",
+    "task_id": "ideate:W2-ideate-post-trust26-20261202-r925-v1"
   }
 }

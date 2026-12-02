@@ -18,6 +18,9 @@ three-factor RMS to this new input is asserted.
 pays the cross terms with at most floor(J/log W) differing columns by
 absolute row estimates. Shared scalar branches are negligible at fixed
 J,W. The far, all-shared-divisible signed aggregate remains unproved.
+The later [soft cutoff](SOFT-PADDING-CUTOFF.md) gives an alternative
+construction with the same row bounds and a paid correlation loss;
+its tested cross bound is also unproved.
 
 ## Source, parameters and the actual test vector
 

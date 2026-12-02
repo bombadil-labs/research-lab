@@ -10,6 +10,11 @@ The remaining signed aggregate involves more differing columns and the
 divisibility branch at every shared prime. No bound for that aggregate,
 the complete tested moment, or Chowla is proved here.
 
+**Subsequent cutoff construction:**
+[SOFT-PADDING-CUTOFF.md](SOFT-PADDING-CUTOFF.md) preserves these row
+bounds with a paid change to the retained correlation. Its one-site
+shift estimate does not yet control the surviving weighted cross sum.
+
 ## Objects and a supported row estimate
 
 The parent is 4c36d358eba5cc2ca4d38feeaf2729af99290977. Retain every

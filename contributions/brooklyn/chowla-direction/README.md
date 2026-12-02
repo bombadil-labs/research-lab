@@ -64,7 +64,11 @@ That arithmetic bound remains unproved. The
 [shared-label bounds](three-point-transfer/SHARED-LABEL-BOUNDS.md) now
 control pairs differing in at most floor(J/log W) columns and make
 shared scalar branches negligible. The remaining signed cross sum
-has more differing labels and divisibility at every shared prime. Earlier
+has more differing labels and divisibility at every shared prime. A
+[smooth padding cutoff](three-point-transfer/SOFT-PADDING-CUTOFF.md) now
+preserves the row bound with a paid correlation cost and gives a
+quantitative one-site label-shift estimate. Its use in the full weighted
+cross sum, including preservation of arithmetic mass, remains unproved. Earlier
 open-input statements above record the preceding stages. The
 [finite-iteration audit](three-point-transfer/QUADRATIC-ITERATION.md)
 proves a conditional quadratic tower construction but finds that its

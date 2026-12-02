@@ -27,8 +27,12 @@ Its rate does not pay the growing supply count. An
 [exact-weight refinement](three-point-transfer/SINGLE-PRIME-CENTERING.md#fixed-count-refinement-with-exact-harmonic-weights)
 now gives vanishing singleton centering for each fixed supply count;
 [the order-of-limits audit](three-point-transfer/PARAMETERS.md#fixed-count-order-of-limits)
-keeps the required uniform moment constant explicit. Omitted products and
-that moment remain unresolved. The
+keeps the required uniform moment constant explicit. A
+[two-prime arithmetic model](three-point-transfer/TWO-PRIME-MODEL.md)
+now matches harmonic mass and residue profiles, including small bin
+fragments, for moduli bounded by any fixed power of L. It also handles
+restricted additive and Mellin twists. This model comparison is
+unconditional; product U3 cancellation and the moment remain unresolved. The
 [finite-iteration audit](three-point-transfer/QUADRATIC-ITERATION.md)
 proves a conditional quadratic tower construction but finds that its
 sufficient prime-count budget cannot reach the actual centering scales.

@@ -13,6 +13,12 @@ Liouville factors. The new [fixed-J RMS result](FIXED-SUBSET-CENTERING.md)
 does not estimate that expression. The reduction and this explicit remainder
 determine the next arithmetic question without inventing a residue model.
 
+**Later alternative:** [TESTED-SECOND-MOMENT.md](TESTED-SECOND-MOMENT.md)
+uses the actual test vector to bypass the high moment altogether. Its
+diagonal contribution is bounded; a signed weighted four-factor cross
+estimate would suffice. That estimate remains unproved. The prefix-only
+high moment studied here remains an alternative sufficient premise.
+
 ## Source and restricted sufficient premise
 
 The parent is c02e9c8cde79fe947037ee21bf731b2bcc2c1897. Source [B] is

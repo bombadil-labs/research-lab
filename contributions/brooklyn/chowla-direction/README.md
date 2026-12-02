@@ -56,7 +56,11 @@ transfer; the uniform midpoint moment remains unproved. A
 [moment-origin audit](three-point-transfer/MOMENT-PREFIX.md) now shows
 that this remaining premise is needed only on the actual origin prefixes,
 and writes the exact singleton forcing as a weighted mixed-slope
-Liouville correlation. It does not bound that correlation. Earlier
+Liouville correlation. It does not bound that correlation. A subsequent
+[test-vector second-moment reduction](three-point-transfer/TESTED-SECOND-MOMENT.md)
+provides an alternative to the high moment: its diagonal is already
+controlled, and a signed weighted four-factor cross bound would suffice.
+That arithmetic bound remains unproved. Earlier
 open-input statements above record the preceding stages. The
 [finite-iteration audit](three-point-transfer/QUADRATIC-ITERATION.md)
 proves a conditional quadratic tower construction but finds that its

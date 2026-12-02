@@ -193,6 +193,12 @@ moment bound only on the actual prefixes [0,floor(T_j)), uniformly over
 the bins. It also records exact integer singleton integration. Neither
 the restricted moment nor its remaining arithmetic correlations are proved.
 
+**Alternative sufficient input:** [TESTED-SECOND-MOMENT.md](TESTED-SECOND-MOMENT.md)
+bypasses this all-vectors high moment by testing a second vector norm on
+the actual Liouville vector. Its diagonal contribution is already bounded;
+the remaining signed cross sum has four distinct Liouville factors.
+That new arithmetic upper bound is unproved.
+
 **Candidate input M (sufficient, unproved here).** With block size
 `M=ceil(exp(103L))`, `k=floor(L)`, the same cutoffs as [B, Theorem 5.4],
 and origins averaged over any integer interval of length at least

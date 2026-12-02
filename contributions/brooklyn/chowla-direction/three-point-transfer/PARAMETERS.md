@@ -184,6 +184,12 @@ assumptions. Thus the RMS term in (FJ) vanishes in the inner limit.
 M with a constant independent of J and W remains unproved; the conditional
 outer-limit implication is not a Chowla proof.
 
+An alternative [tested second-moment route](TESTED-SECOND-MOMENT.md)
+now reaches the same bin bound and (FJ) without the all-vectors moment M.
+It needs (X2), an upper bound on a signed weighted four-factor cross sum,
+with one constant independent of J,W. The diagonal part is already paid.
+Neither (X2) nor M is proved; they are alternative sufficient inputs.
+
 This audit was prepared in session
 `codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a`: /root synthesized the
 quantifiers; /root/binary_transfer_audit checked the actual moment-to-block

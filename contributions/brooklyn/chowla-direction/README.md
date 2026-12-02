@@ -192,6 +192,11 @@ now obtains the paired real approximation on one ball under explicit
 supplied-split and expansion hypotheses, then removes only its small residual
 with a controlled full error norm. The remaining common drift has an exact
 twisted scalar central relation; its compatible lifting law is still missing.
+An [actual two-path control](three-point-transfer/HEISENBERG-DIAMOND-CARRY.md)
+shows that bounded input horizontal errors and zero corrected central
+errors can require an output horizontal constant at least as large as a
+prime label. Unrestricted closure remains possible; this is a local limit
+on the proposed bounded-error extension, not a dense-graph obstruction.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

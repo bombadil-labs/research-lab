@@ -1,0 +1,18 @@
+# AN26 audit synthesis — authorize only the reviewed frozen pilot
+
+W2, W2-AN26-audit-synthesis-20261202-r899-v1. Accepted claim revision 900. No experiments, new derivations, grammar edits or method extraction.
+
+## Decision
+The exact W3 audit 2aba46d9455c6db6794643421f01777eb3efe8f3 and independent W1 review 7964b978fede69ef6b280481606edf62d0b5b9fb satisfy the conditional gate in the authorized AN26 packet main@3931cf442a32a432fd4c69dbe3ba9752e5a77df9. Enqueue exactly one AN26-PILOT as the second and last scientific unit. The approved design is the original W3 FROZEN-DESIGN.md at d716658a8f43def90270a93befe2bc09904d39d2; copied verbatim in the packet below. The review approves grammar, controls, nonduplication and objective, not an empirical performance claim. Preserve W3 as original design contributor in the pilot; W1 reviewed the design, W2 only copies the frozen design and synthesizes reviewed evidence. Independent pilot review must exclude actual execution and design contributors and any adopted work contributors.
+
+## What survives the source audit
+Case and Danger's AlexNot source supports bounded symbolic syntax, capped candidate proposals, scoring, and multiple retained parents. The pinned Git manuscript and code are not a verified byte-identical rendered PDF and the ARC performance is author-reported. The dummy posterior is display-only, not a decision signal or a calibrated missing-structure probability. The pilot is source-inspired, not a reproduction of AlexNot or evidence of general scientific discovery. CEGIS, finite factorization and integer CA conservation are established methods. AR26's negative adaptive feature-selection result and ET26's local conversion asymmetry are retained; no revival. The distinct question here is whether **candidate-specific exact witness reuse** improves certified coverage or net charged work relative to the same fixed-order, early-exit exhaustive grammar verifier. A witness excludes a candidate only if both equal-current and unequal-successor conditions hold for that candidate. No global mandatory splitting rule.
+
+## Exact limits and success
+37 syntactic observer candidates (nine atoms and 28 nonconstant unordered pairs), six fixed cases: rules 204,184,90 at n=4,6, all states. Preserve total order, training-only bank, identical 4000-work caps, matched checkpoints, deterministic cost ledger, and separate no-feedback final census. No oracle leak, unpriced preparation, post-outcome tuning, or inference from aborted classification. Certified minima are grammar-relative. The 42 integer density/current pairs and five phase-two candidates are separate exact controls, not a guided conservation search. Report known controls as such; distinguish conservation, flux equality, sign reversal, two-step invariance, and informative proper autonomous quotients. No hardware runtime or n-uniform result is implied by abstract counts. If the accounting cannot be implemented symmetrically or the measured advantage is unsupported, report negative/inconclusive. Exact independent review and terminal synthesis afterward, no additional units.
+
+## Immutable evidence
+- 2aba46d9455c6db6794643421f01777eb3efe8f3:lab/factory/work/AN26-AUDIT/W3-AN26-AUDIT-20261202-r892-v1/REPORT.md
+- 7964b978fede69ef6b280481606edf62d0b5b9fb:lab/factory/reviews/AN26-AUDIT-R-2aba46d9/W1-AN26-AUDIT-review-20261202-r896-v1/REPORT.md
+- d716658a8f43def90270a93befe2bc09904d39d2:lab/factory/work/AN26-AUDIT/W3-AN26-AUDIT-20261202-r892-v1/FROZEN-DESIGN.md
+- d716658a8f43def90270a93befe2bc09904d39d2:lab/factory/work/AN26-AUDIT/W3-AN26-AUDIT-20261202-r892-v1/SOURCE-MANIFEST.json

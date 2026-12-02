@@ -471,21 +471,11 @@ def reconcile_projected_outbox(api,state,state_sha,graph):
     inferred from the projection.
     """
     from outbox_reconcile import plan, PROJECT_KINDS, GRAPH_PATH
-    def publish_receipts(snapshot):
-        for e in snapshot['_engine']['journal']:
-            if e.get('role')!='projector' or e.get('type')!='reconcile_outbox':
-                continue
-            receipt=snapshot['_engine']['receipts'][e['id']]
-            path='lab/factory/receipts/GATEWAY/'+e['id']+'.json'
-            expected={**receipt,'command_hash':digest(e['command']),
-                      'source':e['command_ref']}
-            old,sha=api.json(COORD,path)
-            if old is None:
-                api.put(COORD,path,expected,message='lab: publish exact projector reconciliation receipt')
-            else:
-                require(old==expected,'Conflicting projector receipt')
-    publish_receipts(state)
+    from projector_receipts import publish as publish_projector_receipts
     control,_=api.json('main','lab/factory/CONTROL.json')
+    published=publish_projector_receipts(api,state,control)
+    if published['read'] or published['created']:
+        print('Projector receipt recovery:',json.dumps(published))
     if not control.get('enabled'):
         return state
     # Read the exact graph back; confirm the computed content digest,
@@ -509,7 +499,7 @@ def reconcile_projected_outbox(api,state,state_sha,graph):
                 artifact={'graph_ref':ref},command_ref=source)
     after,receipt=apply(state,command,principal,facts)
     api.put(COORD,POOL,after,state_sha,'lab: admit read-back outbox reconciliation')
-    publish_receipts(after)
+    publish_projector_receipts(api,after,control)
     print('Outbox reconciliation:',json.dumps(receipt['response']))
     return after
 

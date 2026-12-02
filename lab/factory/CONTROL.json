@@ -526,5 +526,7 @@
   "planner_publication_policy": "atomic-finalize-v1",
   "planner_evidence_wait_policy": "pinned-source-cache-v1",
   "graph_projection_policy": "immutable-input-cursor-v1",
-  "graph_projection_policy_note": "Immutable source/output checksum cursor for graph projections only; daily full rebuild; no admission, receipt, source, model, schedule or budget changes. See engine/PROJECTION_CACHE.md."
+  "graph_projection_policy_note": "Immutable source/output checksum cursor for graph projections only; daily full rebuild; no admission, receipt, source, model, schedule or budget changes. See engine/PROJECTION_CACHE.md.",
+  "projector_receipt_policy": "verified-projector-receipt-index-v1",
+  "projector_receipt_policy_note": "Verify historical graph projector standalone receipts via exact Git blob hashes and canonical logical receipts at a pinned coordination tree; missing or changed entries still read the original bytes. Operational only."
 }

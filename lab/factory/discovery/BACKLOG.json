@@ -1,8 +1,8 @@
 {
   "schema": "lab-discovery-backlog-v1",
   "authority": "proposal-only",
-  "version": 5,
-  "updated_at": "2026-12-01T13:51:55.734206Z",
+  "version": 6,
+  "updated_at": "2026-12-02T14:24:11.687842Z",
   "items": {
     "discovery:9966e36ce8568bbb7b63ef6e": {
       "id": "discovery:9966e36ce8568bbb7b63ef6e",
@@ -1725,6 +1725,272 @@
         "path": "lab/factory/discovery/scans/SCOUT-20261201-four-lane-v1.json",
         "blob_sha": "126360bbda013d44253ba182de1d83d5843c581f"
       }
+    },
+    "discovery:7889d25bdd81ebae3a04d157": {
+      "id": "discovery:7889d25bdd81ebae3a04d157",
+      "work_id": "arxiv:2611.07396",
+      "aliases": [],
+      "history": [
+        {
+          "scan_id": "SCOUT-20261202-four-lane-v1",
+          "observed_at": "2026-12-02T14:23:03.013Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "bd940c35a0d4cafa94225817a526d162b8522d46",
+            "path": "lab/factory/discovery/scans/SCOUT-20261202-four-lane-v1.json",
+            "blob_sha": "8760c81dbe5f894463883a4f3869afe538810597"
+          },
+          "candidate_digest": "bd1e1807638e0702f279808570e48c5082ee7cadae9a88cbc97b01f583ee6306",
+          "source_id": "arxiv:2611.07396",
+          "source_version": "unverified",
+          "claim_status": "preprint",
+          "disposition": "new"
+        }
+      ],
+      "current": {
+        "source": {
+          "id": "arxiv:2611.07396",
+          "title": "Discrete history operators: Exact state-space realization for sequence memory",
+          "url": "https://arxiv.org/abs/2611.07396",
+          "version": "unverified",
+          "published_at": "2026-11-05",
+          "accessed_at": "2026-12-02T14:23:03.013Z",
+          "locator": "Zhou, Gao, Li; unversioned primary arXiv text rendering, \u00a71 Eq. (1), \u00a73.1 Theorem 3.3 and Proposition 3.4 Eqs. (8),(10)\u2013(13), \u00a73.2 Theorem 3.5 proof, \u00a74 Theorem 4.1 and Corollary 4.2 Eqs. (25)\u2013(27), coordinate-dependence discussion. Exact v1 HTML and abstract URLs inaccessible; version unverified. Selected sections only.",
+          "primary_read": "full-text",
+          "confidence": "primary-inspected"
+        },
+        "claim_status": "preprint",
+        "source_claim": "For prescribed linear histories, the authors characterize recursive closure by kernel inclusion. They distinguish reachable future-task minimal state dimension from full-history exact realization with mandatory current analyses; propagated defect rank restricted to the present kernel measures minimum additional independent linear directions at a fixed horizon. Overlapping defects cannot simply have their ranks added. Orthogonal projection defects depend on coordinates, whereas the stated restricted rank does not under invertible history-coordinate changes.",
+        "prior_art_baseline": "Classical linear observability, invariant subspaces and minimal realization; AR26 already established finite whole-observer partition refinement and no witness-guided selector advantage in its frozen pilot. OS26 stopped after established finite language semantics; ET26 separately establishes local conversion cost can differ despite equivalent partitions. This is not claimed as a novel general closure theorem.",
+        "lab_inference": "A particularly precise potential cross-domain reference for the difference between a remainder that leaks into future observables and a minimal repair. The distinction between reachable-task sufficiency and compulsory full-history recovery could prevent our graph from conflating observer adequacy with expensive state reconstruction. The orthogonal defect is only an analogy to Groovy, not a Boolean or nonlinear identification.",
+        "contribution_kind": "method",
+        "concepts": [
+          "memory",
+          "rank",
+          "operator",
+          "adequacy",
+          "information-loss",
+          "composition",
+          "compression",
+          "recurrence"
+        ],
+        "algorithm_anchors": [
+          "partition-refinement",
+          "quotient-obstruction",
+          "causal-states",
+          "linear observability",
+          "rank-nullity",
+          "explicit-cost-minimax"
+        ],
+        "mappings": [
+          {
+            "from": "time-varying linear history transport and prescribed analyses",
+            "to": "reachable future-task quotient or backward invariant envelope",
+            "relation": "Two distinct minimality contracts; propagated closure defects identify missing independent directions within the full-history linear class.",
+            "preconditions": [
+              "Pin version and exact hypotheses, finite horizon, input insertion maps, reachable space, mandatory output set and admissible linear class.",
+              "For orthogonal projection fix the inner product and coordinate conventions; do not transport real orthogonality to GF(2) without a separate audit."
+            ],
+            "losses": [
+              "Quotient deliberately discards directions irrelevant to selected future tasks; no recovery of hidden histories, nonlinear guarantee, local implementation minimum or cost optimality."
+            ]
+          }
+        ],
+        "wetness": {
+          "axes": {
+            "memory_futurity": {
+              "level": 3,
+              "rationale": "Explicit fixed-horizon task preservation under entering inputs."
+            },
+            "remainder_closure": {
+              "level": 3,
+              "rationale": "Propagated invisible directions determine a minimum augmentation rank."
+            },
+            "observer_representation": {
+              "level": 3,
+              "rationale": "Reachable and full-space contracts differ; coordinate-dependent projection versus invariant rank."
+            },
+            "compositional_structure": {
+              "level": 3,
+              "rationale": "Defect propagation and overlap distinguish cumulative from independent losses."
+            },
+            "cross_domain_transfer": {
+              "level": 3,
+              "rationale": "Direct benchmark for closure/refinement method contracts with strict domain caveats."
+            }
+          },
+          "exclusions": {
+            "frozen_short_cycle": {
+              "status": "not-applicable",
+              "rationale": "Linear realization theorem, not a claim of complex sustained dynamics."
+            },
+            "noise": {
+              "status": "not-applicable",
+              "rationale": "Deterministic prescribed linear transport, not a stochastic complexity claim."
+            },
+            "ahistorical": {
+              "status": "pass",
+              "rationale": "History and remaining horizon enter the stated dimensions explicitly."
+            },
+            "trivial_reencoding": {
+              "status": "unknown",
+              "rationale": "Rank saving need not yield total runtime, locality or storage saving."
+            }
+          }
+        },
+        "first_test": {
+          "question": "Can the two minimality contracts be cleanly distinguished in one source-defined finite example, and is the distinction already in the graph?",
+          "test": "After exact version retrieval and approval, audit the author's finite example and compare reachable-task rank, full-history rank, retained current coordinates and restricted propagated defect rank; first source-only comparison to standard observability and AR26/OS26/ET26.",
+          "control": "Standard observability row-stack and full-state baseline, fixed input/horizon; include overlapping defect directions and a fully reachable case.",
+          "falsifier": "Stop if the distinction is already captured by reviewed methods without added explanatory leverage, or if assumptions do not match the proposed domain; reject any Groovy identification absent an explicit valid mapping.",
+          "cost_estimate": "Full computational cost uncertain; source's linear dimension results do not price basis construction, transport, precision, history storage, communication or setup. Small documentary audit first, no experiment or new derivation."
+        },
+        "disposition": "watch",
+        "update_reason": "New source with unusually specific closure-defect and task-quotient mechanisms; primary unversioned text inspected but version-specific retrieval failed. No stopped program reopened.",
+        "standing_question_ids": [],
+        "aliases": []
+      },
+      "observed_at": "2026-12-02T14:23:03.013Z",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "bd940c35a0d4cafa94225817a526d162b8522d46",
+        "path": "lab/factory/discovery/scans/SCOUT-20261202-four-lane-v1.json",
+        "blob_sha": "8760c81dbe5f894463883a4f3869afe538810597"
+      }
+    },
+    "discovery:aea54e7a4a29c959d67555d2": {
+      "id": "discovery:aea54e7a4a29c959d67555d2",
+      "work_id": "arxiv:2611.07882",
+      "aliases": [],
+      "history": [
+        {
+          "scan_id": "SCOUT-20261202-four-lane-v1",
+          "observed_at": "2026-12-02T14:23:03.013Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "bd940c35a0d4cafa94225817a526d162b8522d46",
+            "path": "lab/factory/discovery/scans/SCOUT-20261202-four-lane-v1.json",
+            "blob_sha": "8760c81dbe5f894463883a4f3869afe538810597"
+          },
+          "candidate_digest": "e751858f68aabac772352c702f1dc6c1833a3e8250a87ff9d066389584fe8eae",
+          "source_id": "arxiv:2611.07882",
+          "source_version": "unverified",
+          "claim_status": "preprint",
+          "disposition": "new"
+        }
+      ],
+      "current": {
+        "source": {
+          "id": "arxiv:2611.07882",
+          "title": "Compositional Loop Invariant Inference for Multiphase Programs via Structured Neurosymbolic Reasoning",
+          "url": "https://arxiv.org/abs/2611.07882",
+          "version": "unverified",
+          "published_at": "2026-11-05",
+          "accessed_at": "2026-12-02T14:23:03.013Z",
+          "locator": "Wang et al.; unversioned primary arXiv rendering \u00a71, \u00a74.3 tree-structured search, \u00a74.4.1 proof obligations, \u00a75.4 Table III and ablations. Version-specific HTML and abstract unavailable; version not verified from primary. No code inspected or run.",
+          "primary_read": "full-text",
+          "confidence": "primary-inspected"
+        },
+        "claim_status": "preprint",
+        "source_claim": "CLOVER decomposes multiphase loops by symbolic branch conditions, assembles disjunctive candidates using beam search, and uses SMT counterexamples to target a failing component for repair. On 54 multiphase tasks authors report 35 solved versus 27 without localization and 20 with width-one generation; full method reports higher average time and dollar cost than either ablation. Final assembled candidates are checked against initialization, preservation and termination obligations.",
+        "prior_art_baseline": "CEGAR, SMT-based invariant synthesis, beam search, branch/path-sensitive analysis and ICE are established; AN26's exact witness bank was sound but gave no frozen coverage advantage and its strict cost comparison was inconclusive. AR26 also stopped with no adaptive selector advantage. No novelty claim on behalf of this lab.",
+        "lab_inference": "Different from retaining rejection witnesses: a failure is routed to a phase-local candidate, protecting other candidates from gratuitous regeneration while requiring global validation. This could be an adjacent source for designing a future localized repair grammar, especially across phase transitions, rather than repeating AN26's stopped global search.",
+        "contribution_kind": "method",
+        "concepts": [
+          "verification",
+          "counterexample",
+          "composition",
+          "optimization",
+          "adequacy",
+          "complexity"
+        ],
+        "algorithm_anchors": [
+          "counterexample-guided abstraction refinement",
+          "program-slicing",
+          "beam search",
+          "SMT",
+          "partition-refinement",
+          "explicit-cost-minimax"
+        ],
+        "mappings": [
+          {
+            "from": "branch-indexed invariant candidates with SMT failure attribution",
+            "to": "guard-indexed candidate observer hypotheses with targeted repair",
+            "relation": "Proposed transfer of search structure, not invariant or solver equivalence; global closure checking remains mandatory.",
+            "preconditions": [
+              "Pin source version; predeclare guards and a checkable failure attribution relation, candidate grammar, transition obligations and matched complete budget.",
+              "Respect cross-guard dependencies; a local failure assignment may not uniquely determine a sufficient repair."
+            ],
+            "losses": [
+              "Branch decomposition may be unavailable or expensive for CA; local repair cannot guarantee preservation of globally correct behavior without rechecking; beam pruning can discard useful candidates."
+            ]
+          }
+        ],
+        "wetness": {
+          "axes": {
+            "memory_futurity": {
+              "level": 1,
+              "rationale": "Retaining prior valid components is an algorithmic history analogy, not a physical future-capacity result."
+            },
+            "remainder_closure": {
+              "level": 2,
+              "rationale": "Counterexamples direct correction of a selected unresolved component."
+            },
+            "observer_representation": {
+              "level": 2,
+              "rationale": "Explicit phase decomposition changes the search representation."
+            },
+            "compositional_structure": {
+              "level": 3,
+              "rationale": "Global disjunction and cross-phase verification expose composition requirements."
+            },
+            "cross_domain_transfer": {
+              "level": 3,
+              "rationale": "Specific comparator to recent stopped search pilot, with different repair mechanism."
+            }
+          },
+          "exclusions": {
+            "frozen_short_cycle": {
+              "status": "not-applicable",
+              "rationale": "Search procedure not a claim about dynamical complexity."
+            },
+            "noise": {
+              "status": "unknown",
+              "rationale": "LLM proposal variability and selection effects require controls."
+            },
+            "ahistorical": {
+              "status": "not-applicable",
+              "rationale": "No physical historical-memory claim; search retains candidate components."
+            },
+            "trivial_reencoding": {
+              "status": "unknown",
+              "rationale": "Higher source-reported time and cost; verify attribution and full accounting."
+            }
+          }
+        },
+        "first_test": {
+          "question": "Does branch-local repair offer genuinely distinct leverage compared with AN26's global candidate rejection?",
+          "test": "After version retrieval and approval, first audit one multiphase source benchmark and failure-attribution rule; only propose a new small finite guarded grammar if its obligations differ materially from AN26.",
+          "control": "Same grammar, guards, proposal budget and verifier, global repair versus localized repair, with width-one and identity/no-repair controls; ledger all generation, verification and bookkeeping.",
+          "falsifier": "Stop if phase attribution is ambiguous, global rechecks erase any benefit, or existing method already captures the mechanism; no performance conclusion with incomplete costs.",
+          "cost_estimate": "Uncertain: source reports full average 167.48 s and $0.226 on its multiphase benchmark versus cheaper ablations, not matched cost or a lab estimate. No paid compute authorized; source audit only until separate approval."
+        },
+        "disposition": "watch",
+        "update_reason": "New adjacent verification lead with measured local-repair ablation, different from the stopped AN26 witness-reuse mechanism. Unversioned primary text inspected; no verified version.",
+        "standing_question_ids": [],
+        "aliases": []
+      },
+      "observed_at": "2026-12-02T14:23:03.013Z",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "bd940c35a0d4cafa94225817a526d162b8522d46",
+        "path": "lab/factory/discovery/scans/SCOUT-20261202-four-lane-v1.json",
+        "blob_sha": "8760c81dbe5f894463883a4f3869afe538810597"
+      }
     }
   },
   "receipts": {
@@ -2172,6 +2438,120 @@
         "path": "lab/factory/DISCOVERY.json",
         "blob_sha": "b825de87ce89d9fdec253291f8f145d3edabda0f"
       }
+    },
+    "SCOUT-20261202-four-lane-v1": {
+      "schema": "lab-discovery-receipt-v1",
+      "scan_id": "SCOUT-20261202-four-lane-v1",
+      "status": "accepted",
+      "scan_digest": "c79779d455d96c88343c5d5aae210020bfd2848fac3258ee613e1d89db95e359",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "bd940c35a0d4cafa94225817a526d162b8522d46",
+        "path": "lab/factory/discovery/scans/SCOUT-20261202-four-lane-v1.json",
+        "blob_sha": "8760c81dbe5f894463883a4f3869afe538810597"
+      },
+      "recorded_at": "2026-12-02T14:24:11.687842Z",
+      "backlog_version": 6,
+      "counts": {
+        "new": 2,
+        "updated": 0,
+        "unchanged": 0,
+        "stale": 0,
+        "blocked_reopen": 0
+      },
+      "coverage": {
+        "window_start": "2026-11-02T14:23:03.013Z",
+        "window_end": "2026-12-02T14:23:03.013Z",
+        "status": "partial",
+        "primary_sources_checked": 14,
+        "queries": [
+          "Alp\u00f6ge Riemann hypothesis Lean proof December 2 2026 correction exposition roadmap after:2026-11-25",
+          "arxiv November December 2026 observer closure partition refinement causal states symbolic program synthesis counterexample dynamical systems after:2026-11-02",
+          "arxiv November 2026 non Markovian coarse graining memory closure history predictive state dynamical systems after:2026-11-02",
+          "November 2026 biological collective adaptive dynamics memory information processing constraints primary paper after:2026-11-02",
+          "arxiv 2611.29287 OR 2611.03003 revision correction withdrawn",
+          "arxiv 2611.12022 OR 2611.22251 OR 2611.05211 OR 2611.19128 correction revision withdrawal",
+          "\"Discrete history operators\" \"Zhou\" arxiv 2611.07396",
+          "\"Compositional Loop Invariant Inference for Multiphase Programs\" arxiv 2611.07882",
+          "November 2026 biological adaptation memory hysteresis collective cell dynamics site:pubmed.ncbi.nlm.nih.gov after:2026-11-02",
+          "November 2026 predictive representation compositional control bisimulation abstraction site:arxiv.org after:2026-11-02",
+          "\"Individuality from information and intervention\" OR \"Noise-resilient collective order through temporal memory\" correction withdrawal",
+          "\"Discrete history operators\" OR \"Compositional Loop Invariant Inference\" correction withdrawn revision"
+        ],
+        "limitations": [
+          "CONTROL/ADMISSION/DISCOVERY enabled, pinned POOL r928 running, no global pause; gate preparing_proposal, ordinary literature intake only. All five original scans in pinned scout directory have accepted embedded receipts; no pending ID. No complete watermark; rolling 30-day initial window, earlier days remain unverified.",
+          "All four lanes searched including adjacent program verification and biology. Count conservatively includes two new arXiv works, six prior arXiv checks, MIT report, roadmap, Nature article, two prior biology indexed abstracts and previously noted critique indexed excerpt; incidental other search results not treated as inspected documents. Search coverage is bounded and sparse, not exhaustive.",
+          "Version-specific primary HTML and abs retrieval failed for both new arXiv works; unversioned primary arXiv renderings included substantive sections. Mirror v1 metadata not treated as primary version verification; both watch. No corrections/withdrawals established from queries; absence unverified.",
+          "Existing CA individuality arXiv primary submission history confirms only v1; collective order primary unversioned rendering accessible, current version not reverified. Direct arXiv 2611.12022, 2611.22251, 2611.05211, 2611.19128 inaccessible; no revision or correction confirmed. No changes solely because of access failure.",
+          "MIT verification report still Nov 27 17:27 UTC; roadmap landing page still 1687 pages same DOI, no full manuscript inspection. Prior critique indexed again; not adjudicated, no source-author correction. TRUST26 reviewed terminal synthesis already covers public theorem/trust interface. No new RH link.",
+          "Biology adjacent query surfaced prior neural collective and gated memory papers; no meaningful changed evidence. Nature prefrontal population codes direct access failed; no candidate promoted. Older August coarse upwind and October training coarse-graining hits not advanced.",
+          "Reviewed recent AR26, ET26, OS26, AN26 terminal synthesis reports as well as current program packets and method/concept indexes; all stopped. New candidates are distinct source-led proposals only, not continuation authorizations. No experiment, new derivation or downloaded code executed."
+        ],
+        "context_refs": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "286b225db067128687ec8a47d77f97808f57bfe1",
+            "path": "lab/factory/STANDING_QUESTIONS.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "286b225db067128687ec8a47d77f97808f57bfe1",
+            "path": "lab/factory/research-programs/RH26-ARITHMETIC-OF-THE-REMAINDER.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "286b225db067128687ec8a47d77f97808f57bfe1",
+            "path": "lab/factory/research-programs/HP26-SPECTRAL-STRUCTURE.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "286b225db067128687ec8a47d77f97808f57bfe1",
+            "path": "lab/factory/research-programs/AR26-CONSTRUCTIVE-CLOSURE.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "286b225db067128687ec8a47d77f97808f57bfe1",
+            "path": "lab/factory/research-programs/ET26-LOCAL-OBSERVER-COST.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "286b225db067128687ec8a47d77f97808f57bfe1",
+            "path": "lab/factory/research-programs/OS26-OBSERVATIONAL-CAPACITY.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "286b225db067128687ec8a47d77f97808f57bfe1",
+            "path": "lab/factory/research-programs/AN26-SYMBOLIC-OBSERVER-DISCOVERY.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "496eab5f6710e7e72977fe3d9f39f6f8c99d35ec",
+            "path": "lab/factory/POOL.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "496eab5f6710e7e72977fe3d9f39f6f8c99d35ec",
+            "path": "lab/factory/discovery/BACKLOG.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "496eab5f6710e7e72977fe3d9f39f6f8c99d35ec",
+            "path": "lab/factory/knowledge/METHODS.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "496eab5f6710e7e72977fe3d9f39f6f8c99d35ec",
+            "path": "lab/factory/knowledge/GRAPH.json"
+          }
+        ]
+      },
+      "policy_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "286b225db067128687ec8a47d77f97808f57bfe1",
+        "path": "lab/factory/DISCOVERY.json",
+        "blob_sha": "b825de87ce89d9fdec253291f8f145d3edabda0f"
+      }
     }
   },
   "ranking": [
@@ -2194,64 +2574,76 @@
       "pareto_tier": 3
     },
     {
-      "id": "discovery:dc0db32cfd1c4474b38a4d4a",
+      "id": "discovery:7889d25bdd81ebae3a04d157",
       "readiness": "watch",
       "pareto_scope": "watch",
       "pareto_tier": 1
+    },
+    {
+      "id": "discovery:dc0db32cfd1c4474b38a4d4a",
+      "readiness": "watch",
+      "pareto_scope": "watch",
+      "pareto_tier": 2
+    },
+    {
+      "id": "discovery:aea54e7a4a29c959d67555d2",
+      "readiness": "watch",
+      "pareto_scope": "watch",
+      "pareto_tier": 2
     },
     {
       "id": "discovery:9966e36ce8568bbb7b63ef6e",
       "readiness": "watch",
       "pareto_scope": "watch",
-      "pareto_tier": 1
+      "pareto_tier": 2
     },
     {
       "id": "discovery:539ff1eb4f6aa0ff61ad8efc",
       "readiness": "watch",
       "pareto_scope": "watch",
-      "pareto_tier": 1
+      "pareto_tier": 2
     },
     {
       "id": "discovery:f591d6f72be8dcbe529e14d8",
       "readiness": "watch",
       "pareto_scope": "watch",
-      "pareto_tier": 1
+      "pareto_tier": 2
     },
     {
       "id": "discovery:a52d712ead7dc990577821ff",
       "readiness": "watch",
       "pareto_scope": "watch",
-      "pareto_tier": 1
+      "pareto_tier": 2
     },
     {
       "id": "discovery:cc3a79cba1d3b552de296eea",
       "readiness": "watch",
       "pareto_scope": "watch",
-      "pareto_tier": 2
+      "pareto_tier": 3
     },
     {
       "id": "discovery:4d52bb42167c2c86a91f5a9c",
       "readiness": "watch",
       "pareto_scope": "watch",
-      "pareto_tier": 2
+      "pareto_tier": 3
     },
     {
       "id": "discovery:86ceb1b1805e8ad708f85955",
       "readiness": "watch",
       "pareto_scope": "watch",
-      "pareto_tier": 2
+      "pareto_tier": 3
     },
     {
       "id": "discovery:df25e246fa577a848db59f7f",
       "readiness": "watch",
       "pareto_scope": "watch",
-      "pareto_tier": 3
+      "pareto_tier": 4
     },
     {
       "id": "discovery:d2df506682e669db4ee2b355",
       "readiness": "watch",
       "pareto_scope": "watch",
-      "pareto_tier": 4
+      "pareto_tier": 5
     }
   ],
   "latest_successful_scan": null,
@@ -2265,5 +2657,5 @@
     },
     "policy_digest": "73442ffce7e2820301df98e3e32297b34150c43641766d567c9e73a8626020b4"
   },
-  "digest": "ead6b28b0a3294f8b0ee77a7d7f5d9f679aa96eb2c55a5563e57e77d17e56f0a"
+  "digest": "08e5d363ee9b4d94548ad07743db640082e12ad20e58e196d23e51375fa304aa"
 }

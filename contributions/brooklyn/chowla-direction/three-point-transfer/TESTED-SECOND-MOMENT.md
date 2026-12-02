@@ -14,6 +14,11 @@ with floor(L), and the Hilbert--Schmidt dimension factor. The arithmetic
 bound, and Chowla, remain unproved. No implication from the existing
 three-factor RMS to this new input is asserted.
 
+**Subsequent bounds:** [SHARED-LABEL-BOUNDS.md](SHARED-LABEL-BOUNDS.md)
+pays the cross terms with at most floor(J/log W) differing columns by
+absolute row estimates. Shared scalar branches are negligible at fixed
+J,W. The far, all-shared-divisible signed aggregate remains unproved.
+
 ## Source, parameters and the actual test vector
 
 The parent is 10829763a4b683f40973137b614d17c7269d88cb.

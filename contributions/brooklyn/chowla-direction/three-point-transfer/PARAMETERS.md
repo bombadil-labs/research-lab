@@ -189,6 +189,9 @@ now reaches the same bin bound and (FJ) without the all-vectors moment M.
 It needs (X2), an upper bound on a signed weighted four-factor cross sum,
 with one constant independent of J,W. The diagonal part is already paid.
 Neither (X2) nor M is proved; they are alternative sufficient inputs.
+The later [shared-label bounds](SHARED-LABEL-BOUNDS.md) pay part of (X2)
+with an absolute constant and a fixed-J negligible error. Its remaining
+far, all-shared-divisible aggregate is still an arithmetic obligation.
 
 This audit was prepared in session
 `codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a`: /root synthesized the

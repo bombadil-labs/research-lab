@@ -1,0 +1,29 @@
+# AN26-PILOT — finite exact results; cost verdict inconclusive, no observed guide gain
+
+## Admission and scope
+W3, AN26-PILOT, original design contributor W3; accepted claim revision 902. Exact frozen W3 design d716658a8f43def90270a93befe2bc09904d39d2, audit 2aba46d9455c6db6794643421f01777eb3efe8f3, independent W1 review 7964b978fede69ef6b280481606edf62d0b5b9fb, W2 verbatim handoff 1000686a5253fd2c42601fb5c328ca39046514d8. No extra cases, syntax, radius, ARC trials or tuning. Code and accounting conventions frozen at 872dd868594a93ead1162875c76307629dc73731 before outcomes; data at 99a8a72f1a7381ba51118f85aa2685612bd425c2 read back. 6 cases, 240 state instances, 222 syntactic candidate-case combinations, 56,448 local continuity comparisons (42 pairs across all sites), 1,200 phase candidate-state instances. This is the second and final authorized scientific unit.
+
+## Comparative observed search
+Both arms reached exactly 4,000 abstract charged work per case; no arm completed the whole grammar under cap. Training T uses x mod 4 != 3 and first six non-Z atoms in sorted order; every bank exclusion re-evaluates both present and successor labels for that candidate. Each completed search outcome agrees with the separate full census; every retained witness rechecked. The two full censuses execute the same separate pairwise audit algorithm independently of each arm, with lexicographic witness and every-row quotient verification, not two independent reviewers.
+
+| Rule | n | baseline classified | guide classified | baseline distinct informative | guide distinct informative | bank rejects | training work | separate audit work/arm |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 204 | 4 | 13 | 12 | 12 | 11 | 0 | 768 | 28366 |
+| 204 | 6 | 4 | 0 | 3 | 0 | 0 | 3771 | 243419 |
+| 184 | 4 | 29 | 17 | 2 | 2 | 8 | 652 | 16481 |
+| 184 | 6 | 5 | 4 | 1 | 0 | 3 | 3058 | 80810 |
+| 90 | 4 | 36 | 24 | 2 | 1 | 15 | 454 | 16157 |
+| 90 | 6 | 16 | 5 | 1 | 0 | 4 | 1534 | 70717 |
+
+Guide rejects 30 candidate-case instances via bank; nonetheless it has lower classified coverage in all six cases, lower distinct informative coverage in five and equal in one. Across cases (not unique across domains), baseline 103 classified and 21 informative distinct partitions, guide 62 and 14. All four fixed checkpoints are retained in data; no guide coverage advantage at any recorded checkpoint. Empty-bank identity case is an informative overhead control. Training is costly, especially n=6. Every baseline/guide candidate classification and verified full census is stored, including failures, signatures, maps, syntax and counters.
+
+Strict frozen cost verdict **inconclusive/no demonstrated advantage**, not a rigorous negative theorem about witness reuse. The pre-outcome code records completed-search-candidate verifier counts at checkpoints, not all starts including incomplete work and training at each prefix. Total calls, training rows and per-completed candidate costs are recorded, but exact prefix start events are missing. The implementation also performs an unused native ASCII sort before replacing it by fixed declared ASCII order; that is not in the synthetic cost ledger. Search-vs-census validation assertions and host/reporting overhead are not priced as end-to-end work; output bookkeeping is not uniformly instrumented. No attempt to tune or rerun after seeing outcomes. Independent exact review should distinguish exact mathematical outcomes from this incomplete performance-accounting contract. The observed no-gain pattern is descriptive of this implementation only. No wall-clock, asymptotic speedup, CEGIS novelty or superiority claim.
+
+## Full exact census
+Identity: B0 is cheapest informative closure, invariant, 2 labels at each size; 31/32 distinct informative closed partitions at n=4/6. Rule 184: N is cheapest, invariant (5/7 labels); two distinct informative partitions, both sizes. Rule 90: P is cheapest, 2 labels, constant successor; proper dynamic P+X only at n=4 in this grammar, 4 labels with exact map (0,0)->(0,0), (0,1)->(0,0), (1,0)->(0,1), (1,1)->(0,1); no genuinely dynamic informative closed candidate at n=6. This is a finite ring-size distinction and not an n-uniform statement. Retain the counterexamples and exact maps; no extension proposed. Closure, invariance, constant successor, dynamic quotient and injectivity remain distinct.
+
+## Integer continuity and phase controls
+Density order: 0, x_i, x_i+x_(i+1), XOR, product, difference. Current order: 0, x_i, product, x_i(1-x_(i+1)), (1-x_i)x_(i+1), x_i-x_(i+1), -x_(i+1)(1-x_i). In both sizes rule204 conserves all six total charges and each density pairs with j=0; rule184 conserves indices 0,1,2,5, only pairs (0,0),(1,3) certify local equality; rule90 conserves 0,5 and only (0,0) passes. The zero/telescoping charge does not guarantee local continuity in the restricted grammar. Rule184 number current is known, not discovered novelty. Phase list 0,M,2M-n,alternating bits,alternating products: only zero candidate anti-invariant in each case; rule204 all two-step invariant, rule184 0,M,2M-n, rule90 zero only. Exact first failure and range in data. No general conservation law or anti-invariance inferred.
+
+## Methods and stopping
+Pinned catalog b86beabded73e45c1f6e5105452dd36edfc1c179; inspected summary-collision and explicit-cost-minimax definitions. Existing finite factorization criterion is referenced (independently implemented from frozen design, no code/derivation adopted); explicit-cost-minimax is not the fixed-grammar comparison. No generic new method. No transfer, source-proof or physical/RH inference. No further scientific unit; independent exact review then terminal synthesis. Unmeasured cost phases remain unmeasured. Preserve negative observations and the cost-accounting limitation rather than promote a performance finding.

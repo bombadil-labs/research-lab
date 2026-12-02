@@ -1,76 +1,131 @@
-# Research dashboard
+# Bombadil Observatory
 
-**URL:** https://ym-frontier-dashboard.vercel.app — private Vercel SSO protection enabled on all deployments. Project: `ym-frontier-dashboard` in the authenticated Vercel account; GitHub source `bombadil-labs/research-lab`, root directory `dashboard/`.
+A private research workspace for Myk, Brooklyn and collaborators, at the existing
+[protected dashboard](https://ym-frontier-dashboard.vercel.app).
 
-The dashboard is a static HTML + JSON site with **no client-side GitHub credential**. The payload `dashboard/data.json` contains only curated claim text and evidence links; it is deployed from a private repo. Never expose GitHub tokens, private credentials, connector data, or unredacted sensitive files.
+The interface answers five everyday questions:
 
-The lab works across domains. The dashboard combines coordination updates with recorded project snapshots and findings, including the original Yang–Mills program. Its project cards are not a complete inventory of active work: the gateway retains `STATE.json`'s `dashboard_projects` as historical fields. Read the [canonical queue](https://github.com/bombadil-labs/research-lab/blob/research/project-coordination/lab/factory/POOL.json) for current assignments and program coverage; hydrate its segments as described in [segmented storage](../lab/factory/engine/SEGMENTED_STORAGE.md). The Yang–Mills proof gates and scientific status describe that program, not a lab-wide research target.
+| Workspace | What it makes visible |
+| --- | --- |
+| Overview | Open questions, ready work, recent findings and decisions, attention items, cultivation |
+| Portfolio | Each question's original packet, recorded stages, tasks, findings and latest synthesis |
+| Atlas | Searchable methods and graph neighborhoods, exact-definition assessments, scope, conditions, preserved/lost information and source evidence |
+| Frontier | Standing questions, source-backed literature leads, proposal and follow-on records |
+| Operations | Recorded admissions, capacity, accepted progress, unresolved obligations and source freshness |
 
-## Update contract
+Global search, record links, keyboard navigation, responsive layouts, and a
+list alternative to the graph support ordinary use. Pins and the previous-visit
+timestamp are stored only in that browser. They are not shared annotations or
+lab instructions. Record links still require the existing collaborator access.
 
-The input sources are:
+## What the display means
 
-| Source | Branch | Output |
-|---|---|---|
-| Lab mission, historical project records and evidence | `main` | `lab/projects/PORTFOLIO.json` |
-| P1 recorded research snapshot | `research/selected-response` | `lab/projects/selected-response/LATEST.json` |
-| P2 recorded research snapshot | `research/branches-formalization` | `lab/projects/branches-formalization/LATEST.json` |
-| Retained workshop card definitions | `research/project-coordination` | `lab/factory/STATE.json` → `dashboard_projects` |
-| Workshop cards' latest completed reports | `research/factory-work` | `lab/projects/<project-id>/LATEST.json` |
-| Independent assistant review | `research/new-project-review` | `lab/reviews/LATEST.json` |
-| Research steering | `research/project-coordination` | `lab/projects/COORDINATION.json` |
+This is a read-only projection of recorded evidence. It cannot admit a task,
+select a proposal, retry a gateway command, change a schedule, or edit research
+state. A task marked **Admitted** holds permission to work; its live process
+state remains **unknown**. Accepted checkpoints and accepted results are
+separate observations. Notification effects are follow-through obligations,
+not automatically scientific blockers.
 
-Each displayed report must have a dated, immutable checkpoint + `RESULT.json` + executed reproducibility evidence **first**. Its `LATEST.json` pointer is published **last**, after the exact commit and path are verified. The dashboard builder reads that pointer, never assumes a scheduled task ran or passed, and does not assert a novel theorem from task completion.
+Milestones indicate recorded stages, not estimated percentage completion.
+Independent-review labels bind an exact result commit. An assistant assessment
+is not human peer review. A negative result or stopped route remains visible.
+Methods retain separate definitions, assessments, references, adoption records,
+and recorded costs; a graph link or positive reference does not establish a
+speedup. Literature leads are visibly unapproved and retain their read depth.
 
-The current gateway writes workshop report pointers, review assessments and coordination projections after accepting the corresponding artifacts. Those projections are display inputs; they do not authorize work. The synthesis link prefers the coordination record and falls back to the explicitly labeled historical sprint synthesis when no coordination link is available. Historical `ym-*` schema identifiers remain supported compatibility contracts.
+Graph nodes and assertions come from the recorded graph. Multiway assertions
+are displayed as intermediate records with their named roles. Role-map order
+does not imply direction: these incidence links have no arrowheads. A mapping's
+directional meaning, conditions, retained information and losses live in its
+explicit semantic contract. Layout distance and neighborhood density have no
+scientific meaning. The diagram is bounded to keep it readable; relationship
+lists retain the full inspectable inventory.
 
-**Automatic refresh:** `.github/workflows/refresh-lab-dashboard.yml` rebuilds the projection on relevant branch pushes and as a fallback twice per hour. It checks out `main`, fetches only the named research branches, runs `node dashboard/build-data.mjs`, then commits only `dashboard/data.json` if it changed. Vercel Git integration deploys the refreshed `main` automatically. This is the sole explicit exception allowing a bot to write to `main`; research workers must not. Review changes in source and isolate GitHub workflow edits. No expensive research Actions jobs are allowed.
+## Sources and freshness
 
-**Refresh status:** The site shows the latest evidence timestamp, not an implicit claim of being perfectly realtime. GitHub Actions and Vercel can be delayed/disabled; check the workflow run and the newest artifact commit if the dashboard appears stale.
+`build-data.mjs` reads a single immutable `research/project-coordination` commit
+and a trusted main input commit. The projection consumes:
 
-## Minimal research handoff schema
+- `lab/factory/POOL.json`, including compact task indexes and verified archive
+  shards for the most recent 24 completed records;
+- `lab/factory/knowledge/METHODS.json` and `GRAPH.json`;
+- the optional discovery backlog;
+- main's `CONTROL.json`, `ADMISSION.json`, and `STANDING_QUESTIONS.json`.
 
-An individual project branch maintains `lab/projects/<project-id>/LATEST.json`:
+The whole task inventory is retained. Older compact records may have less
+expanded detail, and the latest-result feed is capped at 60 records. Their
+immutable source links remain available. Missing optional sources are reported;
+failed reads, malformed JSON, or digest mismatches fail the build rather than
+pretending the queue is empty. The projector has no canonical write path.
 
-```json
-{
-  "schema": "ym-project-handoff-v1",
-  "project_id": "selected-response",
-  "updated_at": "2026-11-14T17:00:00Z",
-  "status": "complete",
-  "headline": "Precise, evidence-grounded result",
-  "summary": "What was tested and established, without claiming more.",
-  "next_gate": "Next bounded falsifier",
-  "evidence": "Written source proof / Lean replay / exact finite test / etc.",
-  "limitations": "No full selected-law physical rate, if still true",
-  "checkpoint_url": "https://github.com/bombadil-labs/research-lab/blob/<immutable-commit>/lab/projects/selected-response/runs/<timestamp>/CHECKPOINT.md",
-  "commit": "<40-digit-actual-artifact-commit>",
-  "findings": [{
-    "title": "Novel observation",
-    "summary": "Scope and reason it matters",
-    "type": "written",
-    "label": "Source-specific · unreviewed",
-    "url": "https://github.com/bombadil-labs/research-lab/blob/<immutable-commit>/lab/projects/selected-response/runs/<timestamp>/CHECKPOINT.md",
-    "date": "2026-11-14T17:00:00Z"
-  }]
-}
-```
+The existing `Refresh lab dashboard` workflow retains its push triggers and
+`:17` / `:47` hourly fallback schedule. It commits only changed `data.json` to
+main; Vercel's existing Git integration deploys main. No worker schedule was
+changed for the Observatory. GitHub and deployment queues can delay delivery.
 
-Keep JSON valid and source evidence links immutable. The projector validates status and limits string sizes; it does not verify theorem correctness. Reviewer branch `lab/reviews/LATEST.json` holds separate per-project scope verdicts with reviewed commit SHA. Coordinator `lab/projects/COORDINATION.json` holds the concise steering verdict and handoff link.
+While visible, the page checks the published snapshot every minute. It displays
+the source snapshot time, canonical revision, and the time the browser checked.
+Operations separately shows the latest recorded scientific evidence and health
+scan. A snapshot older than 90 minutes is flagged. A failed refresh retains the
+last readable snapshot with a warning; it never relabels old data as fresh.
 
-## Local build
+The main input pin is the latest commit affecting the projector or its main
+source files, excluding generated `data.json`. A data-only commit therefore
+cannot create an endless refresh loop. Builds of unchanged input are stable.
+
+## Privacy and deployment
+
+Keep the existing Vercel protection on **all deployments**. Deployment protection
+is enforced by Vercel, not by the app's private-workspace label. `vercel.json`
+builds a clean `dist/` and serves only these eight files:
+
+`index.html`, `mark.svg`, `observatory.css`, `atlas.css`, `app.mjs`, `atlas.mjs`,
+`view-model.mjs`, and `data.json`.
+
+The read model is explicitly allowlisted. It excludes ownership tokens, raw
+receipts, journals, scheduler credentials, and effect payloads. Build validation
+also rejects credential/state-container keys. The browser has no GitHub token,
+analytics, remote fonts, or third-party script dependency. Source strings are
+escaped, links are validated, and CSP permits scripts and data requests only
+from the app's origin. Evidence links open the user's existing authenticated
+GitHub access; the Observatory does not extend that access to a collaborator.
+
+## Development
+
+There are no npm dependencies. With the repository's coordination ref fetched,
+run from the repository root:
 
 ```sh
 git fetch --no-tags origin \
-  '+refs/heads/research/selected-response:refs/remotes/origin/research/selected-response' \
-  '+refs/heads/research/branches-formalization:refs/remotes/origin/research/branches-formalization' \
-  '+refs/heads/research/new-project-review:refs/remotes/origin/research/new-project-review' \
-  '+refs/heads/research/project-coordination:refs/remotes/origin/research/project-coordination' \
-  '+refs/heads/research/factory-work:refs/remotes/origin/research/factory-work'
+  '+refs/heads/research/project-coordination:refs/remotes/origin/research/project-coordination'
 node dashboard/build-data.mjs
-# Open dashboard/index.html via a local static HTTP server if desired
+node --test dashboard/test-*.mjs
+node dashboard/build-site.mjs
 ```
 
-Run from the repository root after fetching all five refs. The builder reads `refs/remotes/origin/...` directly; missing refs can remove report or review detail from the generated snapshot. Edit mission and portfolio presentation in `lab/projects/PORTFOLIO.json`, then regenerate `dashboard/data.json` with these inputs. The refresh workflow's `lab/projects/**` trigger includes that source file.
+The static host should serve `dashboard/dist`, never the repository root. The
+Vercel project retains `dashboard` as its root directory and uses the checked-in
+build settings. The old `factory-portfolio.mjs` and repository-link helpers are
+retained for compatibility and historical tests; the active entry point is
+`build-data.mjs` → `observatory-data.mjs`.
 
-The dashboard reads a versioned snapshot rather than querying GitHub in the browser. No claim of physical Yang–Mills mass gap exists in the retained program data.
+For an offline connector snapshot, `build-data.mjs --inputs /absolute/directory`
+uses a `snapshot.json` containing `coordinationCommit`, `mainCommit`, and
+`sourceTimestamp`. Coordination files live below `coord/` in that directory;
+main source files must be the verified versions in the checkout. Missing files
+must mean confirmed absence, not an API failure. This adapter does not establish
+provenance by itself: the caller must verify the immutable input pins first.
+
+Tests cover exact review targets, secret exclusion, segmented-storage digests,
+missing-source failures, independent clocks, admission accounting, semantic
+contracts, graph topology and bounded rendering, URL/HTML handling, local pins,
+and deep links. Browser checks cover the five workspaces, inspection, search,
+pins, graph-to-record navigation and narrow-screen layout.
+
+## Deliberate first-release limits
+
+The Observatory has no shared notes, collaborative pin lists, historical graph
+replay, automated hypothesis generation, or live scheduler probe. Those need
+separate contracts and evidence sources. This release makes the existing record
+usable without creating a second source of research authority.

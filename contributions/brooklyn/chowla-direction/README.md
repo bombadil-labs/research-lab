@@ -204,6 +204,11 @@ errors vanish. The full slopes enter a bounded-denominator rational part,
 with fixed positive retained mass under the stated finite and GRH hypotheses.
 This excludes the control's arbitrary split from that exact-input output;
 stability for nonzero derivative errors remains open.
+A [mixed two-path closure](three-point-transfer/HEISENBERG-MIXED-CLOSURE.md)
+now preserves fine original horizontal provenance while paying the central
+connection defect with a separate, possibly larger intermediate budget.
+It reconstructs an actual integral output factor under explicit precision
+conditions. Repeated tolerance control and witness mass remain unpaid.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

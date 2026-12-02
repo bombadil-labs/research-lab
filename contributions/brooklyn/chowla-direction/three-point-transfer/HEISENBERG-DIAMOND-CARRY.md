@@ -18,6 +18,11 @@ The existing small-error theorem in
 strict smallness hypothesis that this example does not satisfy.
 The ordinary untwisted scalar hypotheses are not being asserted either.
 
+**Follow-up:** [MIXED-CLOSURE](HEISENBERG-MIXED-CLOSURE.md) supplies one
+positive two-path closure with separately retained fine original horizontal
+errors and larger corrected-central budgets. Its strict horizontal smallness
+excludes this control; it does not establish repeated closure or a tower.
+
 This is an exact written contributor control, not an executed experiment,
 compiled formal proof, independent lab assessment or novelty claim.
 The ordered two-path diagram is the one used in that Heisenberg note

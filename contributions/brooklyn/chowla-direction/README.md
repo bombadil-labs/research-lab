@@ -45,8 +45,11 @@ with the original normalization. The sieve half has an elementary
 inclusion-exclusion proof. The [finite descent assembly](three-point-transfer/TWO-PRIME-DESCENT.md)
 now gives a Dirichlet-GRH-conditional U3 comparison for two distinct
 omitted supplies on retained bins, using the cited structural theorems.
-The coupled Liouville centering step, larger omitted sets and uniform
-midpoint moment remain open. The
+The [two-supply centering deduction](three-point-transfer/TWO-PRIME-CENTERING.md)
+now uses that comparison to prove vanishing absolute centering and
+RMS-square contribution for omitted pairs in the original group law,
+for fixed J. Larger omitted sets and the uniform midpoint moment
+remain open. The
 [finite-iteration audit](three-point-transfer/QUADRATIC-ITERATION.md)
 proves a conditional quadratic tower construction but finds that its
 sufficient prime-count budget cannot reach the actual centering scales.

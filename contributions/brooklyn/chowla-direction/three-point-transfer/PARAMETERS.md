@@ -171,9 +171,12 @@ limsup RMS tends to zero in the outer J limit.
 The [exact-weight single-prime refinement](SINGLE-PRIME-CENTERING.md#fixed-count-refinement-with-exact-harmonic-weights)
 does give vanishing singleton centering for each fixed J under its GRH
 and source assumptions. It removes the earlier O(eta) freezing error;
-eta is constant in the inner limit. It does not control subsets with
-two or more omitted supplies. Most of the RMS law remains there when J
-is large. M also remains an independent arithmetic obligation.
+eta is constant in the inner limit. The subsequent
+[two-supply deduction](TWO-PRIME-CENTERING.md) also proves vanishing
+centering and RMS-square contribution for omitted pairs, under its
+stated GRH and source inputs. Subsets with at least three omitted
+supplies remain open. Most of the RMS law lies there when J is large;
+M also remains an independent arithmetic obligation.
 
 This audit was prepared in session
 `codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a`: /root synthesized the

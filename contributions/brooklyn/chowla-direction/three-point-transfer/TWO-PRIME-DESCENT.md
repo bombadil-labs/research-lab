@@ -272,10 +272,11 @@ original mass remains O_{J,W}(tau)+o_L(1), from the earlier shape proof.
 Take L to infinity, then w to infinity, then tau to zero when using
 this result in the original weighted law. Thresholds may depend on J,W.
 
-The next bounded task is to insert (2) into the exact coupled-origin
-Liouville average and prove the corresponding two-supply centering and
-RMS contribution, including the structured model term and discarded
-mass. That implication is not asserted here. Larger omitted sets,
+The subsequent [centering deduction](TWO-PRIME-CENTERING.md) inserts (2)
+into the exact coupled-origin Liouville average and proves the
+two-supply centering and RMS contribution, separately paying the
+structured model and discarded mass. Those conclusions require that
+additional argument, not U3 replacement alone. Larger omitted sets,
 full arithmetic RMS and a midpoint moment M with a constant independent
 of J and W remain separate requirements for the Chowla direction.
 

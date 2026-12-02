@@ -15,6 +15,12 @@ combines a prime-uniformity theorem at the shift scale with GRH-conditional
 Liouville Fourier uniformity. It gives cancellation in sufficiently long
 single-prime bins, but its rate does not pay the growing supply count.
 
+**Fixed-count continuation:** the later exact-weight singleton refinement
+and [two-supply centering result](TWO-PRIME-CENTERING.md) give vanishing
+RMS contributions from omitted sets of sizes one and two for every
+fixed J, under their stated GRH and source assumptions. Larger omitted
+sets and the uniform midpoint moment remain unproved.
+
 ## A finite local U3 bound
 
 For integers D,Y>=1 and any set Z of integers in [D,2D), put

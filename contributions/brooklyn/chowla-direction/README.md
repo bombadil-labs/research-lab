@@ -149,6 +149,11 @@ provides a different partial handoff: the existing scalar lifting chain,
 under its expansion and budget hypotheses, solves both horizontal root
 systems at one selected prime on fixed positive Q mass. The central carry
 equations at that same prime remain unresolved.
+The [central character reduction](three-point-transfer/HEISENBERG-CENTRAL-CHARACTERS.md)
+separates them exactly into weight-two and weight-one scalar affine systems.
+Any failure for fixed horizontal roots has a certificate using at most two
+fundamental-cycle constraints. This finite test does not establish existence
+or an affordable graph repair.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

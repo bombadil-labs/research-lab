@@ -205,6 +205,11 @@ AFTER the lift. This is why no new fine-tolerance/seed-depth loop is used.
 
 ## The remaining central problem
 
+**Follow-up:** [CENTRAL-CHARACTERS](HEISENBERG-CENTRAL-CHARACTERS.md)
+separates the fixed-horizontal central equations into two independent scalar
+systems and gives one/two-cycle infeasibility certificates. Feasibility or
+useful-mass repair still needs a new estimate.
+
 For the resulting t, B_x,E_x and graph, form the actual
 Delta_e=e_e+qE_x-pE_y and substitute these canonical horizontal values in
 COMMON-FIXED-POINT(5)--(6). The remaining equations in R_x modulo t^2

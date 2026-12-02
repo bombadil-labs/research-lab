@@ -144,6 +144,11 @@ now retains near-all edge, cell-pair, occurrence and vertex mass in
 components with one forced full root candidate. The next obligation is
 agreement with their other constraints; candidate coverage is not a
 compatible-root retention theorem.
+The [simultaneous horizontal lift](three-point-transfer/HEISENBERG-HORIZONTAL-LIFT.md)
+provides a different partial handoff: the existing scalar lifting chain,
+under its expansion and budget hypotheses, solves both horizontal root
+systems at one selected prime on fixed positive Q mass. The central carry
+equations at that same prime remain unresolved.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

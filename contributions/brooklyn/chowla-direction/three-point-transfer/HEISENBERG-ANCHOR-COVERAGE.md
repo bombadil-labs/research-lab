@@ -21,6 +21,13 @@ mathematics awaiting assessment, not an experiment, formal build,
 independent validation or novelty claim. Original/transitive attribution
 in those notes remains.
 
+**Alternative follow-up:** [HORIZONTAL-LIFT](HEISENBERG-HORIZONTAL-LIFT.md)
+uses the existing scalar lifting chain jointly on the two horizontal
+coordinates. Under its expansion and finite-budget hypotheses, it solves
+both horizontal systems at its own selected prime on fixed positive Q
+mass. It does not automatically use the prime or graph chosen here;
+central feasibility and full candidate agreement remain open.
+
 ## Inputs and conclusion
 
 Supply a symmetric loopless sharp Q graph on N vertices with M>1 available

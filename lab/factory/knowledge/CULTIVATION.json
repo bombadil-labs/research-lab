@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 861,
+  "revision": 862,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -61,7 +61,19 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-12-02T05:47:55.275717Z",
+    "enabled": true,
+    "epoch": "05e7589e00e1af026e46f1a54e5df17dfa80d3bdb2e101f0a2964765e70623f8",
+    "generation": 56,
+    "hours": 3,
+    "reason": "waiting-for-research",
+    "recovery_action": "restore",
+    "recovery_task_id": "maint:CURATOR-open-61073ce9-aa34-8331-8ce7-0187ba38ed5d-r857",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "catalog_digest": "86853442e68e45597538682fca72a9934f0184e9f8f7d3274c2614efc90b69a2",
     "epoch": "05e7589e00e1af026e46f1a54e5df17dfa80d3bdb2e101f0a2964765e70623f8",
@@ -417,26 +429,6 @@
     {
       "artifact": {
         "branch": "research/project-coordination",
-        "commit": "cb44018221d8eff9bd1258e8ab02df807fa8f101",
-        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-8dc93ebc-9748-8333-9883-e563b51b03ac-retry-r610/8dc93ebc-9748-8333-9883-e563b51b03ac/CULTIVATION.json",
-        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-8dc93ebc-9748-8333-9883-e563b51b03ac-retry-r610/8dc93ebc-9748-8333-9883-e563b51b03ac/METHODS.json",
-        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-8dc93ebc-9748-8333-9883-e563b51b03ac-retry-r610/8dc93ebc-9748-8333-9883-e563b51b03ac/REPORT.md",
-        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-8dc93ebc-9748-8333-9883-e563b51b03ac-retry-r610/8dc93ebc-9748-8333-9883-e563b51b03ac/RESULT.json"
-      },
-      "coverage_complete": true,
-      "epoch": "1eeef1772d0430c41b2cc8a051a5a4a7f9e66d6851523b923c0f65474e6aea71",
-      "experiment_tasks": [],
-      "hours": 1,
-      "mode": "prospect",
-      "outcome": "waiting-for-research",
-      "remaining_eligible": 24,
-      "review_tasks": [],
-      "task_id": "maint:CURATOR-open-8dc93ebc-9748-8333-9883-e563b51b03ac-retry-r610",
-      "useful": false
-    },
-    {
-      "artifact": {
-        "branch": "research/project-coordination",
         "commit": "853e5a74c3437921cd0a067a0951206ac1f702c0",
         "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-1e6c9ea1-ac80-8333-9b42-dbf35d584152-retry2-r631/1e6c9ea1-ac80-8333-9b42-dbf35d584152/CULTIVATION.json",
         "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-1e6c9ea1-ac80-8333-9b42-dbf35d584152-retry2-r631/1e6c9ea1-ac80-8333-9b42-dbf35d584152/METHODS.json",
@@ -663,20 +655,29 @@
       "review_tasks": [],
       "task_id": "maint:CURATOR-open-d510beeb-105c-8331-bcf4-6f559631e21d-r825",
       "useful": false
+    },
+    {
+      "artifact": {
+        "branch": "research/project-coordination",
+        "commit": "cc8333b8079b1577da4545694c1839a808fe6994",
+        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-61073ce9-aa34-8331-8ce7-0187ba38ed5d-r857/61073ce9-aa34-8331-8ce7-0187ba38ed5d/CULTIVATION.json",
+        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-61073ce9-aa34-8331-8ce7-0187ba38ed5d-r857/61073ce9-aa34-8331-8ce7-0187ba38ed5d/METHODS.json",
+        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-61073ce9-aa34-8331-8ce7-0187ba38ed5d-r857/61073ce9-aa34-8331-8ce7-0187ba38ed5d/REPORT.md",
+        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-61073ce9-aa34-8331-8ce7-0187ba38ed5d-r857/61073ce9-aa34-8331-8ce7-0187ba38ed5d/RESULT.json"
+      },
+      "coverage_complete": true,
+      "epoch": "05e7589e00e1af026e46f1a54e5df17dfa80d3bdb2e101f0a2964765e70623f8",
+      "experiment_tasks": [],
+      "hours": 3,
+      "mode": "prospect",
+      "outcome": "waiting-for-research",
+      "remaining_eligible": 7,
+      "review_tasks": [],
+      "task_id": "maint:CURATOR-open-61073ce9-aa34-8331-8ce7-0187ba38ed5d-r857",
+      "useful": false
     }
   ],
   "request_lineage": {},
   "noops": [],
-  "admissions": [
-    {
-      "task_id": "maint:CURATOR-open-61073ce9-aa34-8331-8ce7-0187ba38ed5d-r857",
-      "worker_id": "CURATOR",
-      "pool": "maintenance",
-      "kind": "maintenance",
-      "admission_status": "held",
-      "accepted_checkpoints": 0,
-      "progress_status": "no-checkpoint-recorded",
-      "runtime_status": "not-established-by-admission"
-    }
-  ]
+  "admissions": []
 }

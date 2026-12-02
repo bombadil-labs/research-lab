@@ -24,6 +24,10 @@ its tested cross bound is also unproved.
 A [relative-kernel refinement](RELATIVE-PADDING-CUTOFF.md) now pays
 freezing the gates within log-label cells in the full weighted cross sum.
 Cancellation and aggregation of the resulting pieces remain unproved.
+The later [padding-modulus split](PADDING-MODULUS-SPLIT.md) shows that
+an aggregate over the actual bins suffices, and pays the small residual
+padding-modulus sector at that aggregate scale. It does not prove the
+remaining aggregate or the uniform per-bin estimate stated below.
 
 ## Source, parameters and the actual test vector
 

@@ -71,7 +71,10 @@ quantitative one-site label-shift estimate. A
 [positive-kernel refinement](three-point-transfer/RELATIVE-PADDING-CUTOFF.md)
 now pays gate freezing directly in the full weighted integer cross sum.
 Arithmetic cancellation and its aggregation across the resulting cells
-remain unproved. Earlier
+remain unproved. A [padding-modulus split](three-point-transfer/PADDING-MODULUS-SPLIT.md)
+now pays the small residual-modulus sector in the sum over all bins and
+shows that an aggregate tested moment suffices. The large-modulus
+arithmetic estimate remains open. Earlier
 open-input statements above record the preceding stages. The
 [finite-iteration audit](three-point-transfer/QUADRATIC-ITERATION.md)
 proves a conditional quadratic tower construction but finds that its

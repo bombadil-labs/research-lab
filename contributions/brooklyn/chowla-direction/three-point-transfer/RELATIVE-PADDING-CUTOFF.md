@@ -11,6 +11,10 @@ particular, the finite partition used here has a cost that cannot be
 discarded when seeking a constant independent of J,W. No Chowla proof
 or complete tested-moment bound is claimed.
 
+**Subsequent bound:** [PADDING-MODULUS-SPLIT.md](PADDING-MODULUS-SPLIT.md)
+pays the small residual-padding-modulus sector in an aggregate over
+bins. The large-modulus arithmetic cancellation remains unproved.
+
 ## A strictly positive kernel
 
 The parent is 578ba3f5db11bad40151075d75c8cacfba46de44. Retain its

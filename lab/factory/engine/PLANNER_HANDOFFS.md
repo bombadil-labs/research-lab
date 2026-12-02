@@ -96,8 +96,12 @@ commands remain supported for backward compatibility, with recovery as above.
 If a gateway crashes after committing POOL but before writing the standalone
 receipt, replay the **identical command ID/content**. The host recovers its embedded
 accepted receipt before trying to re-open a now-completed owner. It does not execute
-its effect twice. A stale unrelated revision requires a new command after re-reading;
-a missing receipt is not authorization to start work.
+its effect twice. Atomic `enqueue`/`decision` can cross narrowly verified
+unrelated activity under the [guarded resident rule](PROTOCOL.md#guarded-operation-specific-revision-rebasing).
+The host rebuilds facts and preserves the exact original command and artifacts.
+If the command is rejected, reread state and submit any revised request with a
+new ID; resolve an unknown receipt before resubmitting. A missing receipt is
+not authorization to start work. Non-atomic handoffs and recovery remain strict.
 
 ## Scope and verification
 

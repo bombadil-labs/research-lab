@@ -13,6 +13,11 @@ universal continuous scalar realization of the weight-one right character.
 It gives an explicit discontinuous chart and its dilation carries; local
 transition control and useful-mass completion remain unresolved.
 
+**Prescribed-prime follow-up:** [PRESCRIBED-PRIME](HEISENBERG-PRESCRIBED-PRIME.md)
+uses GRH modular expansion and a small directed-edge cut to obtain unit
+cycle pivots at the SAME supplied prime. Candidates are then unique, but
+their remaining constraints may still fail.
+
 Use the SAME odd prime t and canonical B_x,E_x supplied by
 [HORIZONTAL-LIFT](HEISENBERG-HORIZONTAL-LIFT.md), pinned at
 `294ff9116b3517e28f7f050b469f7d92edec92c5`. Remove edges labelled t as

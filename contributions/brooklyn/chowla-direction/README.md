@@ -158,6 +158,10 @@ The [scalar chart audit](three-point-transfer/HEISENBERG-SCALAR-CHART.md)
 rules out a universal continuous scalar phase with the required right-factor
 law. An explicit discontinuous chart has dilation carries that still need
 control; this does not obstruct graph-specific compatible roots.
+The [prescribed-prime core](three-point-transfer/HEISENBERG-PRESCRIBED-PRIME.md)
+uses GRH modular expansion to force a unique central candidate at that same
+prime after a summably small Q-edge cut. General candidate agreement remains
+open; a special pure-central rational control does admit repair on the core.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

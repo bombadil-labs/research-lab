@@ -8,6 +8,12 @@ Its quantitative cost is a common horizontal denominator D: the scalar
 derivative tolerance becomes D rho. No useful uniform bound on that cost
 is established here, so this is not a positive-error lifting theorem.
 
+**Follow-up:** [DENOMINATOR-RESTRICTION](HEISENBERG-DENOMINATOR-RESTRICTION.md)
+bounds D independently of Y after a controlled one-time edge deletion.
+It also gives a conditional joint tower when D rho<=1 and the earlier
+scalar tower's finite hypotheses hold. Larger fixed scalar budgets and
+variable horizontal errors still need a separate argument.
+
 Use the graph, GRH hypotheses and one-time core Q_* for the prescribed
 finite prime set S in [CONSTANT-ERROR-TOWER](HEISENBERG-CONSTANT-ERROR-TOWER.md),
 pinned at `54415a95c34e47d1615780f92d66e1eb76bd4f55`. Keep the original

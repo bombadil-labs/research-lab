@@ -172,7 +172,12 @@ input remains open. For constant horizontal error components, the
 [central-error reduction](three-point-transfer/HEISENBERG-CENTRAL-ERROR-REDUCTION.md)
 identifies full lifting exactly with an additive scalar root problem at
 the same prime. It preserves all retained edges and actual errors, but
-the common-denominator factor in the scalar tolerance is not controlled.
+the common-denominator factor must be paid. The
+[denominator restriction](three-point-transfer/HEISENBERG-DENOMINATOR-RESTRICTION.md)
+now bounds that factor independently of scale after one controlled edge
+deletion. It yields a joint tower if the resulting error fits the unit
+scalar budget and the earlier scalar finite hypotheses hold. Handling a
+larger fixed budget without a circular extraction-parameter choice remains open.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

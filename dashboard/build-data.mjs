@@ -1,72 +1,48 @@
 #!/usr/bin/env node
-// Dashboard projection: reviewed portfolio, bounded workshop queue, immutable handoffs.
-import {execFileSync} from "node:child_process";
-import {readFileSync,writeFileSync} from "node:fs";
-import {resolve} from "node:path";
-import {workshopProjects} from "./factory-portfolio.mjs";
-import {validLink} from "./repository-links.mjs";
-const ROOT=process.cwd();
-const portfolio=JSON.parse(readFileSync(resolve(ROOT,"lab/projects/PORTFOLIO.json"),"utf8"));
-const target=resolve(ROOT,"dashboard/data.json");
-const parsedOld=JSON.parse(readFileSync(target,"utf8"));
-const permittedStatus=new Set(["ready","active","working","paused","complete","completed","reviewed","blocked","stopped","failed"]);
-function str(x,max=1200){return typeof x==="string"?x.slice(0,max):""}
-function readBranch(branch,path){
- if(!/^research\/[a-z0-9-/]+$/.test(branch)) throw Error("Invalid branch "+branch);
- if(!/^lab\/projects\/[a-z0-9-/]+\/LATEST\.json$/.test(path)) throw Error("Invalid checkpoint path "+path);
- try{return JSON.parse(execFileSync("git",["show","refs/remotes/origin/"+branch+":"+path],{encoding:"utf8",timeout:15000,maxBuffer:1000000}))}
- catch(e){if((e.stderr||"").toString().includes("does not exist"))return null; console.error("Missing/invalid branch handoff",branch,path);return null}
-}
-const changes=[];
-let coordination=null;
-try {
-  coordination=JSON.parse(execFileSync("git",["show","refs/remotes/origin/research/project-coordination:lab/projects/COORDINATION.json"],{encoding:"utf8",timeout:15000,maxBuffer:1000000}));
-  if(coordination.schema!=="ym-coordination-v1") throw Error("Coordination schema mismatch");
-  coordination={verdict:str(coordination.verdict,70),summary:str(coordination.summary,1500),next_priority:str(coordination.next_priority,700),updated_at:str(coordination.updated_at,60),synthesis_url:validLink(coordination.synthesis_url)};
-} catch(e){console.warn("Coordinator handoff unavailable:",String(e.message).slice(0,100));coordination=null}
-let review=null;
-try {
-  review=JSON.parse(execFileSync("git",["show","refs/remotes/origin/research/new-project-review:lab/reviews/LATEST.json"],{encoding:"utf8",timeout:15000,maxBuffer:1000000}));
-  if(review.schema!=="ym-project-review-v1") throw Error("Reviewer handoff schema mismatch");
-} catch(e) {console.warn("Reviewer handoff unavailable; mark unreviewed:",String(e.message).slice(0,100));review=null}
-const projects=workshopProjects(portfolio.projects||[]).map(p=>{
- let latest=null;
- const raw=readBranch(p.branch,"lab/projects/"+p.id+"/LATEST.json");
- if(raw){
-  if(raw.schema!=="ym-project-handoff-v1"||raw.project_id!==p.id)throw Error("Bad handoff identity for "+p.id);
-  const status=str(raw.status,30).toLowerCase();
-  if(!permittedStatus.has(status))throw Error("Invalid status "+status);
-  latest={
-   status, updated_at:str(raw.updated_at,60), headline:str(raw.headline,180),
-   summary:str(raw.summary,2000), next_gate:str(raw.next_gate,900),
-   evidence:str(raw.evidence,350), limitations:str(raw.limitations,750),
-   checkpoint_url:validLink(raw.checkpoint_url),commit:str(raw.commit,50),
-   findings:(Array.isArray(raw.findings)?raw.findings:[]).slice(0,6).map(f=>({
-     title:str(f.title,200),summary:str(f.summary,650),type:str(f.type,40),
-     url:validLink(f.url),date:str(f.date,60),label:str(f.label,90)
-   }))
+// Only produces the dashboard read model. Never writes canonical research state.
+import {execFileSync} from 'node:child_process';
+import {readFileSync,writeFileSync,renameSync,existsSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {buildObservatory} from './observatory-data.mjs';
+const root=process.cwd();
+const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8',timeout:20000,maxBuffer:32*1024*1024,stdio:['ignore','pipe','pipe']}).trim();
+const sourcePaths=['dashboard/observatory-data.mjs','dashboard/build-data.mjs','lab/factory/CONTROL.json','lab/factory/ADMISSION.json','lab/factory/STANDING_QUESTIONS.json'];
+let coordinationCommit,mainCommit,sourceTimestamp,readJson;
+const fixtureIndex=process.argv.indexOf('--inputs');
+if(fixtureIndex!==-1){
+  // Explicit offline adapter for immutable snapshots obtained through a connector.
+  const dir=resolve(process.argv[fixtureIndex+1]||'');
+  const manifest=JSON.parse(readFileSync(join(dir,'snapshot.json'),'utf8'));
+  ({coordinationCommit,mainCommit,sourceTimestamp}=manifest);
+  readJson=async(commit,path)=>{
+    validateRead(commit,path);
+    const base=commit===coordinationCommit?join(dir,'coord'):commit===mainCommit?root:null;
+    if(!base)throw new Error('Offline source commit is not in the snapshot manifest');
+    const file=join(base,path);
+    if(!existsSync(file))return null;
+    return JSON.parse(readFileSync(file,'utf8'));
   };
-  if(latest.updated_at && Number.isNaN(Date.parse(latest.updated_at)))throw Error("Bad handoff date for "+p.id);
-  changes.push({id:p.id,updated_at:latest.updated_at});
- }
- const a=review?.assessments?.[p.id];
- let independent_review=null;
- if(a){
-  const status=str(a.status,50).toLowerCase();
-  if(!["pending","approve-with-scope","narrow","fail","blocked","not-reviewed"].includes(status))throw Error("Invalid review status for "+p.id);
-  const matches=!!latest?.commit && a.target_commit===latest.commit;
-  independent_review={status:matches?status:"pending",updated_at:str(a.updated_at||review.updated_at,60),verdict:matches?str(a.verdict,180):"Prior review does not cover current artifact",summary:matches?str(a.summary,1000):"A review exists for a different commit; the current result remains unreviewed.",narrative_verdict:matches?str(a.narrative_verdict,80):"",target_commit:str(a.target_commit,50),url:validLink(a.url)};
- }
- return {...p,latest,independent_review};
-});
-const latestProjectFindings=projects.flatMap(p=>(p.latest?.findings||[]).map(f=>({
- id:p.id+":"+f.title,type:f.type||"written",title:f.title,label:f.label||(p.code+" · "+(p.latest?.evidence||"Research update")),
- detail:f.summary,impact:f.summary,url:f.url||p.latest?.checkpoint_url,date:f.date||p.latest?.updated_at
-})));
-const data={...portfolio,projects,coordination,
- recent_findings:[...latestProjectFindings,...(portfolio.historical_findings||[])].sort((a,b)=>String(b.date||"").localeCompare(String(a.date||""))),
- evidence_updated_at:[portfolio.updated_at,...changes.map(c=>c.updated_at),review?.updated_at,coordination?.updated_at].filter(Boolean).sort().at(-1),
- pipeline:{kind:"git-branch-handoffs",mode:"GitHub Actions refresh on branch push, with periodic fallback",source:"Reviewed portfolio + bounded workshop queue + exact-commit project/review handoffs"}};
-if(JSON.stringify(data)===JSON.stringify(parsedOld)){console.log("Dashboard unchanged; no data commit needed.");process.exit(0)}
-writeFileSync(target,JSON.stringify(data,null,2)+"\n");
-console.log("Dashboard updated:",projects.length,"projects,",data.recent_findings.length,"findings. Latest:",data.evidence_updated_at);
+}else{
+  coordinationCommit=git('rev-parse','refs/remotes/origin/research/project-coordination');
+  // The generated data commit must not become a new source input to itself.
+  mainCommit=git('log','-1','--format=%H','HEAD','--',...sourcePaths);
+  sourceTimestamp=git('show','-s','--format=%cI',coordinationCommit);
+  readJson=async(commit,path)=>{
+    validateRead(commit,path);
+    try{return JSON.parse(git('show',`${commit}:${path}`));}
+    catch(error){
+      const diagnostic=String(error.stderr||'');
+      if(/fatal: path .+ does not exist in /.test(diagnostic))return null;
+      throw new Error(`Unable to read required projection source ${path}: ${error instanceof SyntaxError?'invalid JSON':'Git read failed'}`);
+    }
+  };
+}
+function validateRead(commit,path){
+  if(!/^[a-f0-9]{40}$/.test(commit)||!/^lab\//.test(path)||path.split('/').includes('..')||/[\u0000-\u001f]/.test(path))throw new Error('Invalid immutable projection source');
+}
+validateRead(coordinationCommit,'lab/factory/POOL.json');validateRead(mainCommit,'lab/factory/CONTROL.json');
+const payload=await buildObservatory({readJson,coordinationCommit,mainCommit,sourceTimestamp});
+const content=JSON.stringify(payload,null,2)+'\n';
+const target=resolve(root,'dashboard/data.json');
+if(existsSync(target)&&readFileSync(target,'utf8')===content){console.log('Observatory unchanged; no data commit needed.');}
+else{const pending=target+'.tmp';writeFileSync(pending,content);renameSync(pending,target);console.log(`Observatory revision ${payload.meta.revision}: ${payload.programs.length} programs, ${payload.methods.length} methods, ${payload.feed.length} recent results.`);}

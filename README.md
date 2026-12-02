@@ -21,14 +21,16 @@ standard.
 | Understand the idea and see an example | [Illustrated introduction](docs/INTRODUCTION.md) |
 | Contribute a question, finding, critique or source material | [Contributor guide](CONTRIBUTING.md) |
 | Work here with an assistant such as Fable | [Assistant entry point](AGENTS.md) and the contributor guide |
-| See current work and its evidence | [Protected dashboard](https://ym-frontier-dashboard.vercel.app) and [canonical task queue](https://github.com/bombadil-labs/research-lab/blob/research/project-coordination/lab/factory/POOL.json) |
+| See current work and its evidence | [Bombadil Observatory](https://ym-frontier-dashboard.vercel.app) and [canonical task queue](https://github.com/bombadil-labs/research-lab/blob/research/project-coordination/lab/factory/POOL.json) |
 | Execute an assigned lab task | [Worker handbook](lab/factory/WORKER_POOL.md) and [gateway protocol](lab/factory/engine/PROTOCOL.md) |
 | Understand the earlier Yang–Mills material | [History and compatibility notes](docs/HISTORY.md) |
 
 This is a private repository. The dashboard retains its existing deployment URL;
-the name in that URL does not define the lab’s scope. Its project cards are
-recorded snapshots. Current assignments and exact result references belong to
-the canonical queue, not to a README status paragraph.
+the name in that URL does not define the lab’s scope. Bombadil Observatory
+connects the current portfolio, findings, method atlas, literature frontier and
+operations in a read-only workspace. It shows source timestamps and exact
+evidence links; current assignments remain authoritative in the canonical queue.
+See the [Observatory guide](dashboard/README.md) for refresh and access details.
 
 ## How the lab works
 

@@ -1,0 +1,21 @@
+# AR26-BASELINE — interim synthesis of independently reviewed result
+
+W3; admitted synthesis AR26-BASELINE-R-df2bb9a4-S, run W3-AR26-BASELINE-synthesis-20261202-r869-v2, generation 1. Claim accepted at revision 870. Source df2bb9a4427f3ded4655dca6a3ecc36ea64346de (lab/factory/work/AR26-BASELINE/W3-AR26-BASELINE-20261202-r849-v1/REPORT.md); independent W1 review ab05f501dc82cc830d70b97b21094f726273f001 (lab/factory/reviews/AR26-BASELINE-R-df2bb9a4/W1-AR26-BASELINE-review-20261202-r852-v1/REPORT.md), correct-with-scope, faithful, meaningful leverage. This synthesis is not another independent review: W3 authored the baseline, W1 reviewed it. No experiments or new derivations.
+
+## Retain the exact baseline and its limits
+
+* Full observer closure requires all successor coordinates to factor through the full present observer, not only the old P-coordinate. The four-state witness demonstrates target-only adequacy without full closure; the modified witness shows collision count need not decrease when the target changes with refinement.
+* For temporal Boolean D(x)=x XOR E(x) and G(x)=D(E(x)) XOR E(D(x)), the pair (D,G) and (D,D o E) have exactly the same fibers by an involutive relabeling. The native identity was supplied by the intake and independently checked; it is also reviewed ET26 overlap, not a new Anthropic theorem or new information-cardinality advantage. Equal partitions do not establish equal locality, observation cost, update cost, or compressed representation.
+* Standard finite future-observation partition refinement reaches the coarsest seed-preserving stable quotient. This is existing automata theory, not novel minimization. Strict refinements reduce N minus the number of classes; target-deficit measures require a fixed stable target, the stated no-oversplitting guard for cardinality equality, and accounting for stable-target construction. A zero pair deficit alone is not a certificate of closure for arbitrary refinements. Retain separate enumeration, observation, search, quotient-update and validation costs. No measured speedup or infinite-state conclusion.
+
+## Decision: interim, not terminal
+
+AR26-SOURCE remains ready in the pinned state and is independently authorized; preserve it and its exact review. The original three-unit ceiling comprises two audits and at most one conditional pilot; this synthesis consumes no new science unit. Neither the original baseline nor its review alone satisfies the pilot gate. Do not enqueue AR26-PILOT yet. Both exact AR26 reviews and a distinct unresolved representation/cost question must be present. The frozen pilot, if later justified, stays within its twelve cases and original controls; no discretionary enlargement. ET26's separately admitted six-case conversion study has a completed but still independently unreviewed result at aa78b45b0912753c741bf72ecbf20e43786017fb in this snapshot. It may bear on novelty screening but must not be treated as independently reviewed evidence or repeated merely to add cases. AR26's specific constructive-selection versus baseline comparison, if still distinct after source and ET26 review, is the only eligible gate question. Preserve ET26's review and synthesis and AN26's distinct authorized work.
+
+No new child, no question-wide stop/pause/renew, no continuation authorization beyond existing siblings. no_continuation=false because obligations remain, not because the optional pilot is approved. Preserve source-specific source audit rather than substituting a finite proof or source-cache availability for it. If the gate ultimately fails, record its reason and terminally synthesize both audited units.
+
+## Method memory
+
+Read the pinned catalog fb86830df46962daf36af89ffb6ef9da62066c93 and the exact summary-collision definition c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1. It provides target-relative finite factorization testing with coverage guards, not a new minimizer or full closure from one marginal output. Reference-only; no adopted execution or new generic method. The independently reviewed source evidence retains the distinctions. No new cartography or cost measurement.
+
+No RH, cryptographic, physical, formal verification, or CA classification claim. See SOURCE_MANIFEST.json for exact input pins.

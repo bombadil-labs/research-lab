@@ -174,9 +174,12 @@ and source assumptions. It removes the earlier O(eta) freezing error;
 eta is constant in the inner limit. The subsequent
 [two-supply deduction](TWO-PRIME-CENTERING.md) also proves vanishing
 centering and RMS-square contribution for omitted pairs, under its
-stated GRH and source inputs. Subsets with at least three omitted
-supplies remain open. Most of the RMS law lies there when J is large;
-M also remains an independent arithmetic obligation.
+stated GRH and source inputs. The later
+[fixed-subset extension](FIXED-SUBSET-CENTERING.md) covers all nonempty
+omitted subsets, proving epsilon_J(L)->0 for every fixed J under those
+assumptions. Thus the RMS term in (FJ) vanishes in the inner limit.
+M with a constant independent of J and W remains unproved; the conditional
+outer-limit implication is not a Chowla proof.
 
 This audit was prepared in session
 `codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a`: /root synthesized the

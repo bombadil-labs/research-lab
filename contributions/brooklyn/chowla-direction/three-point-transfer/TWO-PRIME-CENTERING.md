@@ -6,8 +6,10 @@ to the original RMS square. This uses Dirichlet GRH and the adopted
 source inputs, including the [two-supply U3 deduction](TWO-PRIME-DESCENT.md)
 at 8566347ba495ac4d69a17c3bafba3ab2e6fe51ea. The coupled origin cutoff,
 harmonic weights and group masses are unchanged. This is a written
-contributor deduction awaiting lab assessment; larger omitted sets and
-the uniform midpoint moment M are still open.
+contributor deduction awaiting lab assessment. A subsequent
+[fixed-subset extension](FIXED-SUBSET-CENTERING.md) now covers every
+fixed omitted subset and the full fixed-J RMS. The uniform midpoint
+moment M remains open; this note retains its pair-only proof and scope.
 
 ## Exact claim and observable
 

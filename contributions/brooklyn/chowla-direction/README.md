@@ -168,7 +168,11 @@ coprime to the selected primes, and one core supports arbitrary finite
 lifting height. The [constant-error extension](three-point-transfer/HEISENBERG-CONSTANT-ERROR-TOWER.md)
 now preserves every constant left error literally, even without a global
 gauge removing the errors. Extending this to errors that vary with the real
-input remains open.
+input remains open. For constant horizontal error components, the
+[central-error reduction](three-point-transfer/HEISENBERG-CENTRAL-ERROR-REDUCTION.md)
+identifies full lifting exactly with an additive scalar root problem at
+the same prime. It preserves all retained edges and actual errors, but
+the common-denominator factor in the scalar tolerance is not controlled.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

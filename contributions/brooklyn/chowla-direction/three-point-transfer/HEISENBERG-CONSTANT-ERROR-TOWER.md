@@ -155,7 +155,10 @@ interval do not erase that factor or force rational coefficients.
 The next task is to control these genuinely nonconstant errors and the
 resulting candidate rejections with a summable edge cost. A useful bounded
 subcase is variable central errors with constant horizontal components,
-but no theorem for that subcase is asserted here. No general-error
+but no theorem for that subcase is asserted here. The follow-up
+[CENTRAL-ERROR-REDUCTION](HEISENBERG-CENTRAL-ERROR-REDUCTION.md) gives an
+exact same-prime scalar equivalence for this subcase; its denominator
+cost and scalar-root existence remain unpaid. No general-error
 Heisenberg tower, nilsequence/U3 cancellation, RMS, full M or Chowla proof
 is obtained. The earlier positive-error stops retain their precise scope.
 

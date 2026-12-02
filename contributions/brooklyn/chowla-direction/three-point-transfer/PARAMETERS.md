@@ -145,9 +145,12 @@ trace constant. These checks explain the source's uniformity. They do
 independent of both J and W; uncontrolled constants C_M(J) would not
 justify the outer limit or the fixed choice of W.
 
-The integer-origin averaging interval must still have length at least
-exp(L^A/2). The much smaller block size exp(103L) cannot replace that
-requirement. Absolute residue/deletion comparisons remain valid for their
+The later [prefix-only moment reduction](MOMENT-PREFIX.md) shows that
+the new moment is needed only on [0,floor(T_j)), uniformly over the
+actual bins, with log T_j=L^A+O(L). These prefixes exceed exp(L^A/2).
+The much smaller block size exp(103L) cannot replace their origin scale.
+The existing untwisted weight comparison still covers its own translated
+intervals. Absolute residue/deletion comparisons remain valid for their
 stated tests; they do not turn midpoint Liouville factors into residue tests.
 
 Accordingly, conditional on the attributed mass/deletion bounds and M

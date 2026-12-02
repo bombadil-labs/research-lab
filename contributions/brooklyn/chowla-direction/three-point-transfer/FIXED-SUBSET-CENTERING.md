@@ -304,6 +304,10 @@ words with up to 2 floor(L) midpoint Liouville factors and the original
 deletions; (13) concerns three-factor progression averages. They are
 different observables.
 
+A later [origin-quantifier audit](MOMENT-PREFIX.md) shows that M can
+be weakened to the actual source prefixes, uniformly over bins. The
+same constant requirement remains, and even this weaker M is unproved.
+
 The next bounded task is the large-singleton trace remainder: integrate
 one actual midpoint product on integer origins and conditional residue
 classes, retaining the source deletions. No independent residue model

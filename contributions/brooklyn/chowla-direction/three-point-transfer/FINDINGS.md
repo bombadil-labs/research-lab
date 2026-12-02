@@ -187,6 +187,12 @@ The abstract transfer Lemma 8.1 remains available. It does not provide its
 own bound on the new nonbacktracking operator
 `H3_{d,d'}=1_{d!=d'} A3_{d'}`.
 
+**Later quantifier reduction:** [MOMENT-PREFIX.md](MOMENT-PREFIX.md)
+shows that the stronger M stated below can be replaced by the same
+moment bound only on the actual prefixes [0,floor(T_j)), uniformly over
+the bins. It also records exact integer singleton integration. Neither
+the restricted moment nor its remaining arithmetic correlations are proved.
+
 **Candidate input M (sufficient, unproved here).** With block size
 `M=ceil(exp(103L))`, `k=floor(L)`, the same cutoffs as [B, Theorem 5.4],
 and origins averaged over any integer interval of length at least

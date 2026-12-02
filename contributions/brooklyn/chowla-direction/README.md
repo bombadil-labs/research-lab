@@ -52,7 +52,11 @@ for fixed J. The [fixed-subset extension](three-point-transfer/FIXED-SUBSET-CENT
 now covers every nonempty omitted subset and gives vanishing full
 arithmetic RMS for each fixed J, under Dirichlet GRH and the adopted
 source inputs. This supplies the centering premise of the fixed-count
-transfer; the uniform midpoint moment remains unproved. Earlier
+transfer; the uniform midpoint moment remains unproved. A
+[moment-origin audit](three-point-transfer/MOMENT-PREFIX.md) now shows
+that this remaining premise is needed only on the actual origin prefixes,
+and writes the exact singleton forcing as a weighted mixed-slope
+Liouville correlation. It does not bound that correlation. Earlier
 open-input statements above record the preceding stages. The
 [finite-iteration audit](three-point-transfer/QUADRATIC-ITERATION.md)
 proves a conditional quadratic tower construction but finds that its

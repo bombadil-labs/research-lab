@@ -2,11 +2,11 @@
   "schema": "bombadil-observatory-v1",
   "meta": {
     "repository": "bombadil-labs/research-lab",
-    "coordination_commit": "77faae46f1a4614bcabb9c2c3741fc8292c49d8b",
+    "coordination_commit": "57e621eba9f731216004f285f9ba962d6902e014",
     "main_commit": "f39fa42e909b3dcd23c1f5699b12b96d3149076d",
-    "revision": 987,
-    "snapshot_at": "2026-12-02T23:10:17Z",
-    "state_updated_at": "2026-12-02T23:08:44.689737Z",
+    "revision": 989,
+    "snapshot_at": "2026-12-02T23:27:30Z",
+    "state_updated_at": "2026-12-02T23:26:49.565730Z",
     "evidence_at": "2026-12-02T22:30:21.234900Z",
     "last_result_at": "2026-12-02T23:08:44.689737Z",
     "feed_total": 267,
@@ -15,24 +15,24 @@
     "sources": [
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "77faae46f1a4614bcabb9c2c3741fc8292c49d8b",
+        "commit": "57e621eba9f731216004f285f9ba962d6902e014",
         "path": "lab/factory/POOL.json",
         "label": "Canonical queue",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/77faae46f1a4614bcabb9c2c3741fc8292c49d8b/lab/factory/POOL.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/57e621eba9f731216004f285f9ba962d6902e014/lab/factory/POOL.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "77faae46f1a4614bcabb9c2c3741fc8292c49d8b",
+        "commit": "57e621eba9f731216004f285f9ba962d6902e014",
         "path": "lab/factory/knowledge/METHODS.json",
         "label": "Method catalog",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/77faae46f1a4614bcabb9c2c3741fc8292c49d8b/lab/factory/knowledge/METHODS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/57e621eba9f731216004f285f9ba962d6902e014/lab/factory/knowledge/METHODS.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "77faae46f1a4614bcabb9c2c3741fc8292c49d8b",
+        "commit": "57e621eba9f731216004f285f9ba962d6902e014",
         "path": "lab/factory/knowledge/GRAPH.json",
         "label": "Knowledge graph",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/77faae46f1a4614bcabb9c2c3741fc8292c49d8b/lab/factory/knowledge/GRAPH.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/57e621eba9f731216004f285f9ba962d6902e014/lab/factory/knowledge/GRAPH.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
@@ -54,11 +54,11 @@
     "enabled": true,
     "approval_gate": "approved",
     "counts": {
-      "programs_total": 39,
-      "programs_open": 1,
-      "tasks_total": 295,
+      "programs_total": 40,
+      "programs_open": 2,
+      "tasks_total": 296,
       "tasks_ready": 1,
-      "tasks_admitted": 0,
+      "tasks_admitted": 1,
       "tasks_blocked": 0,
       "tasks_completed": 291,
       "review_pending": 0,
@@ -68,11 +68,11 @@
     "checkpoint_coverage": "current-admissions",
     "pools": {
       "ordinary": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 3
       },
       "scientific": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 2
       },
       "maintenance": {
@@ -169,11 +169,11 @@
       {
         "id": "W2",
         "role": "research",
-        "state": "unassigned",
-        "task_id": null,
+        "state": "admitted",
+        "task_id": "COINV26-A1",
         "runtime": "unknown",
-        "progress_at": null,
-        "checkpoint_count": null
+        "progress_at": "2026-12-02T23:26:49.565730Z",
+        "checkpoint_count": 0
       },
       {
         "id": "W3",
@@ -314,7 +314,7 @@
       "domain": "Theta representations, linear operator descent, source-local proof comprehension",
       "status": "ready",
       "standing_project": false,
-      "phase": "Research ready",
+      "phase": "Research admitted",
       "summary": "not-applicable: unchanged COINV26-A documentary design, no scientific result",
       "task_ids": [
         "plan:rh26-theta-coinvariant-descent:W3-select-coinv26-20261202-r983-v1",
@@ -323,7 +323,7 @@
       "active_tasks": [
         "COINV26-A1"
       ],
-      "latest_at": "2026-12-02T23:08:44.689737Z",
+      "latest_at": "2026-12-02T23:26:49.565730Z",
       "latest_finding": {
         "title": "What does the written theta/real-coinvariant construction actually forget, and which commutation hypotheses let another operator act on the quotient without confusing it with the simultaneous eigenspace?",
         "summary": "not-applicable: unchanged COINV26-A documentary design, no scientific result",
@@ -344,7 +344,7 @@
         {
           "id": "research",
           "label": "Investigate",
-          "state": "pending"
+          "state": "admitted"
         },
         {
           "id": "review",
@@ -470,6 +470,54 @@
           "id": "review",
           "label": "Review",
           "state": "recorded"
+        },
+        {
+          "id": "synthesis",
+          "label": "Synthesize",
+          "state": "not-recorded"
+        }
+      ],
+      "standing_question_ids": [],
+      "units_consumed": 0,
+      "units_limit": null,
+      "decision": null
+    },
+    {
+      "id": "hb26-hilbertbench",
+      "code": "HB26",
+      "title": "Hilbertbench",
+      "domain": "Adversarial proof/observer-closure benchmark grounded in Anthropic's claimed Lean-formalized ℓ² invariant-subspace counterexample; finite shadows versus actual infinite-dimensional linear operator.",
+      "status": "ready",
+      "standing_project": false,
+      "phase": "Plan ready",
+      "summary": "Adversarial proof/observer-closure benchmark grounded in Anthropic's claimed Lean-formalized ℓ² invariant-subspace counterexample; finite shadows versus actual infinite-dimensional linear operator.",
+      "task_ids": [
+        "plan:hb26-hilbertbench:frontdesk:authorize-hb26-hilbertbench-20261202-v1"
+      ],
+      "active_tasks": [
+        "plan:hb26-hilbertbench:frontdesk:authorize-hb26-hilbertbench-20261202-v1"
+      ],
+      "latest_at": null,
+      "latest_finding": null,
+      "links": {
+        "packet": "https://github.com/bombadil-labs/research-lab/blob/36c9b15918d42cae9ab113ce876830bb18c33765/lab/factory/research-programs/HB26-HILBERTBENCH.md",
+        "synthesis": null
+      },
+      "milestones": [
+        {
+          "id": "plan",
+          "label": "Plan",
+          "state": "pending"
+        },
+        {
+          "id": "research",
+          "label": "Investigate",
+          "state": "not-recorded"
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "state": "not-recorded"
         },
         {
           "id": "synthesis",
@@ -22087,17 +22135,19 @@
       "question_id": "rh26-theta-coinvariant-descent",
       "title": "What does the written theta/real-coinvariant construction actually forget, and which commutation hypotheses let another operator act on the quotient without confusing it with the simultaneous eigenspace?",
       "kind": "research",
-      "status": "ready",
-      "canonical_status": "ready",
-      "owner": null,
-      "recorded_owner": null,
-      "admitted_workers": [],
-      "active_attempt_count": 0,
+      "status": "admitted",
+      "canonical_status": "running",
+      "owner": "W2",
+      "recorded_owner": "W2",
+      "admitted_workers": [
+        "W2"
+      ],
+      "active_attempt_count": 1,
       "runtime": "unknown",
       "created_at": "2026-12-02T23:08:44.689737Z",
-      "admitted_at": null,
+      "admitted_at": "2026-12-02T23:26:49.565730Z",
       "completed_at": null,
-      "progress_at": null,
+      "progress_at": "2026-12-02T23:26:49.565730Z",
       "checkpoint_count": 0,
       "admitted_checkpoint_count": 0,
       "summary": "What does the written theta/real-coinvariant construction actually forget, and which commutation hypotheses let another operator act on the quotient without confusing it with the simultaneous eigenspace?",
@@ -22128,6 +22178,51 @@
       "parent_task_ids": [
         "plan:rh26-theta-coinvariant-descent:W3-select-coinv26-20261202-r983-v1"
       ],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
+    },
+    {
+      "id": "plan:hb26-hilbertbench:frontdesk:authorize-hb26-hilbertbench-20261202-v1",
+      "question_id": "hb26-hilbertbench",
+      "title": "Can an observer-search method correctly distinguish exact nontrivial closed linear invariant reductions from finite-stage invariant flags and approximate subspace leakage, while respecting the formal theorem's scope and source-verification boundary?",
+      "kind": "plan",
+      "status": "ready",
+      "canonical_status": "ready",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": null,
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "Can an observer-search method correctly distinguish exact nontrivial closed linear invariant reductions from finite-stage invariant flags and approximate subspace leakage, while respecting the formal theorem's scope and source-verification boundary?",
+      "verdict": "",
+      "review_status": "unreviewed",
+      "recorded_review_status": "",
+      "contributors": [],
+      "evidence_class": "",
+      "no_continuation": null,
+      "url": null,
+      "artifact": null,
+      "packet": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "36c9b15918d42cae9ab113ce876830bb18c33765",
+        "path": "lab/factory/research-programs/HB26-HILBERTBENCH.md",
+        "label": "Frozen packet",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/36c9b15918d42cae9ab113ce876830bb18c33765/lab/factory/research-programs/HB26-HILBERTBENCH.md"
+      },
+      "review": null,
+      "blocker": "",
+      "stop": "At most two scientific units including a mandatory source/logic audit and only if independently reviewed a synthetic rational Jordan n=2,3,4 pilot. No numerical approximation of the actual infinite operator, no inference from finite to ℓ² without a uniform bridge, no claim of local Lean build or independent theorem reproduction without evidence. Explicit negative controls and witness correctness; ordinary review and terminal no_continuation=true. Preserve completed AN26, AR26, ET26 and normal budgets; no additional cases, schedules, external repository writes, unreviewed graph projection, or automatic follow-on.",
+      "success": "Read source-pinned HB26 packet at exact main commit, check selected Anthropic Statement/Solution/Limit/DEVIATIONS and any existing reviewed math method; independently establish kernel obstruction with precise operator, observer and finite-codomain assumptions. Freeze HB26-AUDIT only; independently review before optional synthetic-matrix pilot, and stop if source or novelty fails.",
+      "depends_on": [],
+      "parent_task_ids": [],
       "target_task": "",
       "target_commit": "",
       "priority": 30,
@@ -125029,7 +125124,7 @@
     "backlog_at": "2026-12-02T14:24:11.687842Z",
     "approval_gate": "approved",
     "authority": "Literature leads and standing questions are proposal material; they do not authorize research.",
-    "url": "https://github.com/bombadil-labs/research-lab/blob/77faae46f1a4614bcabb9c2c3741fc8292c49d8b/lab/factory/discovery/BACKLOG.json"
+    "url": "https://github.com/bombadil-labs/research-lab/blob/57e621eba9f731216004f285f9ba962d6902e014/lab/factory/discovery/BACKLOG.json"
   },
   "cultivation": {
     "installed": true,

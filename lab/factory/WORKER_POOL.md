@@ -48,7 +48,11 @@ remove that exclusion. Assistant review is not external human review.
 | Visitors | At most three admissions | Exact method reviews under trusted visitor grants |
 
 The one-task-per-identity rule, resource locks and global/manual holds still
-apply. The shared publication/planning resource remains exclusive. Older
+apply. Shared publication remains exclusive at finalization. New plan/synthesis
+claims follow [engine/EVIDENCE_WAIT.md](engine/EVIDENCE_WAIT.md): independent
+question-local planning, original-run immutable drafts, atomic finalization,
+and a nonterminal evidence-wait phase that consumes no worker/publication slot.
+Older
 recorded controls without separate maintenance or visitor budget fields retain
 their historical accounting for replay. SCOUT's separately authorized,
 proposal-only literature feed consumes no research or maintenance slot; it

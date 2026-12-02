@@ -23,8 +23,12 @@ individual bin masses; arithmetic cancellation and the moment input remain
 unproved. A [single-prime-bin pilot](three-point-transfer/SINGLE-PRIME-CENTERING.md)
 now gives a GRH-conditional cancellation estimate using prime uniformity
 at the shift scale and Liouville Fourier uniformity at the origin scale.
-Its rate does not pay the growing supply count, and omitted products remain
-outside the result. The
+Its rate does not pay the growing supply count. An
+[exact-weight refinement](three-point-transfer/SINGLE-PRIME-CENTERING.md#fixed-count-refinement-with-exact-harmonic-weights)
+now gives vanishing singleton centering for each fixed supply count;
+[the order-of-limits audit](three-point-transfer/PARAMETERS.md#fixed-count-order-of-limits)
+keeps the required uniform moment constant explicit. Omitted products and
+that moment remain unresolved. The
 [finite-iteration audit](three-point-transfer/QUADRATIC-ITERATION.md)
 proves a conditional quadratic tower construction but finds that its
 sufficient prime-count budget cannot reach the actual centering scales.

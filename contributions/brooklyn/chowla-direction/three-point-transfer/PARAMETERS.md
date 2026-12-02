@@ -108,7 +108,85 @@ it does not turn that Fourier theorem into the arithmetic RMS premise.
 The premise must be proved at the chosen kappa, or uniformly over a range
 that includes it; a bound for a different J cannot simply be reused.
 
-## Stop planning the rate; address the arithmetic input
+## Fixed-count order of limits
+
+**Later fixed-count audit (2026-12-02).** The following order of limits
+removes a rate requirement in the conditional implication. It does not
+supply its arithmetic premises. Fix A and W once, then an integer J>=1,
+and let L tend to infinity with
+
+```text
+eta=exp(-J), K=exp(4J), k=floor(L), M=ceil(exp(103L)).
+```
+
+The prime supplies, bins, padding, trace exponent and matrices still
+depend on L: fixing their count does not freeze the graph or the shifts.
+The upper requirements 6WJ<=delta log L, J=O(log L), and
+J<L^(1/15) eventually hold for each fixed J. There is no new lower
+requirement that J grow in the inspected structural calculations.
+
+The relevant constant audit is more specific than just substituting
+fixed J into (P):
+
+| Interface in [B] | Dependence retained in the adapted implication |
+| --- | --- |
+| (2.3), Lemma 2.2 | V_i in [W,2W] and S0>=S V_*/2 retain absolute mass factors. |
+| Lemmas 3.1, 4.5, 4.6 | Slot/circuit counts use the upper bounds on J; padding uses eta<=1. Deletion losses keep their explicit 2^J(K^(-1)+L^(-100)+exp(-2WJ)). |
+| Lemma 8.2 | The midpoint signs preserve absolute entries: row bounds are 2K and 4K^2(8W)^J, with no additional J-dependent prefactor. |
+| Lemma 8.1 and Proposition 8.3 | Assuming M with a single absolute constant C_M, Markov gives exceptional fraction exp(-2k), and C3=3 max{2,2 sqrt(8),e C_M} works for every J>=1, W>=10. |
+| Proposition 8.4 | Each retained bin is bounded by O(SK(C3 sqrt(W))^J/L+exp(-L)). The exceptional-block and endpoint factors are polynomial in L and are absorbed by exponential savings. |
+| (8.14)--(8.15) | At most 1+100L/eta bins and S0>=S V_*/2 yield (K/eta)(C3/sqrt(W))^J. The declared outer constant depends on fixed h,l,W, not J. |
+
+The binary trace bookkeeping absorbs exp(CJk) into C^J after the 2k-th
+root. Absorbing exp(108L) uses J>=1 and k>=L/2; absorbing
+(2W)^(L^(1/4)/2) enlarges the threshold for fixed W, not the absolute
+trace constant. These checks explain the source's uniformity. They do
+**not** prove the new midpoint-twisted M. That premise must have C_M
+independent of both J and W; uncontrolled constants C_M(J) would not
+justify the outer limit or the fixed choice of W.
+
+The integer-origin averaging interval must still have length at least
+exp(L^A/2). The much smaller block size exp(103L) cannot replace that
+requirement. Absolute residue/deletion comparisons remain valid for their
+stated tests; they do not turn midpoint Liouville factors into residue tests.
+
+Accordingly, conditional on the attributed mass/deletion bounds and M
+with the above uniform constant, (P) has an outer constant C_W independent
+of J, for all sufficiently large L depending on J,W. Choose W once so
+exp(5)C3/sqrt(W)<=exp(-1). If epsilon_J(L) is the actual relative RMS
+for this fixed-J family, then
+
+```text
+limsup_{L->infinity} |F3(exp(L^A))|
+ <= C_W [exp(-J)+2^J limsup_{L->infinity} epsilon_J(L)].    (FJ)
+```
+
+Thus proving epsilon_J(L)->0 for **every fixed J**, together with the
+uniform moment premise, would allow J->infinity and prove the target.
+The convergence rate and threshold for each J may depend on J. The
+inequalities must hold at all sufficiently large scales, not merely on
+a selected subsequence. More generally (FJ) suffices if the amplified
+limsup RMS tends to zero in the outer J limit.
+
+The [exact-weight single-prime refinement](SINGLE-PRIME-CENTERING.md#fixed-count-refinement-with-exact-harmonic-weights)
+does give vanishing singleton centering for each fixed J under its GRH
+and source assumptions. It removes the earlier O(eta) freezing error;
+eta is constant in the inner limit. It does not control subsets with
+two or more omitted supplies. Most of the RMS law remains there when J
+is large. M also remains an independent arithmetic obligation.
+
+This audit was prepared in session
+`codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a`: /root synthesized the
+quantifiers; /root/binary_transfer_audit checked the actual moment-to-block
+transfer and constants; /root/derivative_audit checked source mass,
+deletion, slot and trace bookkeeping. These are preparation checks,
+not independent lab review or a full source-proof audit.
+
+## Earlier next-step decision
+
+The historical next-step discussion below is superseded by (FJ) and the
+single-prime pilot; the remaining work is arithmetic, not another choice
+of kappa.
 
 The original power-of-L centering rate is no longer the first obstacle in
 this conditional budget. The next bounded task should expand the weighted

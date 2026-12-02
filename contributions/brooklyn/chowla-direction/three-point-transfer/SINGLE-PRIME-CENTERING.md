@@ -253,6 +253,99 @@ The next question is whether the residual model/prime comparison cost can
 be reduced enough to pay this J factor. Multiple omitted supplies and M
 are separate obligations. No choice of parameters is silently changed.
 
+## Fixed-count refinement with exact harmonic weights
+
+The preceding quantitative pilot let J grow. For the fixed-J order of
+limits in [PARAMETERS.md, (FJ)](PARAMETERS.md), eta=exp(-J) is constant,
+so its O(eta) freezing error cannot simply be dropped. We now remove that
+error rather than assume it vanishes. The source theorems and GRH remain
+the same. For each fixed J, good bins still satisfy a/L<=h<a/2 eventually.
+
+Put r(n)=1/(n log n) and use the exact, positive model mass
+
+```text
+m0 = sum_{n in I_g, n=1 mod5} Lambda_w(n) r(n)
+   = (1/4) sum_{n in I_g} b_w(n) r(n).
+```
+
+Periodic summation and partial summation give
+
+```text
+m0 = (1/4) integral_a^(a+h) dt/(t log t) + O(Q/(a log a))
+   = (1/4) log(log(a+h)/log a) + O(Q/(a log a))
+   comparable to h/(a log a),                            (8)
+```
+
+uniformly when Q/h tends to zero. Indeed b_w has period sum Q, so every
+partial sum of b_w-1 has magnitude O(Q). This supplies the needed
+normalization without replacing the harmonic weight by a constant.
+
+On 0<=k<h define omega(k)=a log a/((a+k)log(a+k)). Extend omega to a
+smooth function on the circle F_p by a cutoff equal to one on [0,h]
+and supported in [-h,2h], interpreted periodically, with 5h<p<10h.
+Since h<a/2, its size, total first difference and total second difference
+are O(1), O(1), O(1/h). Its normalized field Fourier coefficients are
+O((1+|xi|)^(-2)), where |xi| uses centered field representatives, so their
+sum of magnitudes is O(1). Multiplying a field
+function by this extension therefore multiplies its U3 norm by at most
+an absolute constant: expand in field characters and use the triangle
+inequality and invariance under linear phases.
+
+Apply that multiplier to the already transferred, sharply supported
+mod-5-restricted Lambda-minus-Lambda_w discrepancy. With
+delta_G=w^(-1/32)+exp(-(log a)^c), its weighted U3 norm is O(delta_G).
+The bound of the mean by U3, and the prime-power error, imply
+
+```text
+m_g/m0 = 1+O(delta_G+a^(1/2)(log a)^2/h).                 (9)
+```
+
+For clarity, the prime-power mass is bounded by O(a^(-1/2)log a);
+division by (8) gives the displayed safe relative bound. No inference
+from small L1 to small U3 is used.
+
+Replace the earlier sharp model (3) by the exactly normalized profile
+
+```text
+sigma_exact(k) = p/(m0(a+k)log(a+k))
+                 * 1_[0,h)(k) 1_{a+k=1 mod5} Lambda_w(a+k).
+```
+
+It has field mean one. First compare the prime weight to the weighted
+Lambda expression normalized by m0, paying (9) and prime powers in L1;
+then pay the weighted Lambda-to-model discrepancy in U3. The resulting
+replacement cost is O(delta_G+a^(1/2)(log a)^2/h), with no eta term.
+
+Taper only this model as before. Its smooth harmonic envelope has size
+O(1), total first difference O(1), and total second difference
+O(1/(epsilon*h)), so the same Fourier coefficient bound and endpoint
+cost O(epsilon+Q/h) apply. The Liouville prefix estimate is unchanged:
+for fixed J, log a is of order L^.995 with constants allowed to depend
+on J,W, and log Y=L^A0+O(L). The same choices of w and epsilon give
+
+```text
+sup_{good singleton groups} |R_g| << (loglog L)^(-1/32)
+for each fixed J and all sufficiently large L.           (10)
+```
+
+All small-group costs in (6) remain valid. Consequently
+
+```text
+|sum_{|I|=1} a_g m_g R_g|/S0 -> 0  as L->infinity
+for every fixed J.                                     (11)
+```
+
+For completeness, the singleton contribution to the full RMS square is
+at most J/(2^J-1) times the square of the good-bin bound, plus
+4J/((2^J-1)WL) for bad groups, and hence also tends to zero. This does
+not control the other omitted subsets. It removes the pilot's rate
+obstacle in the fixed-count regime, not the missing multi-supply or
+moment inputs in (FJ).
+
+The exact-weight refinement was derived by /root/derivative_check and
+synthesized and checked by /root in the source session below. Its actual
+normalization and scope were also checked by the preparation contributors.
+
 ## Preparation checks and attribution
 
 Written on 2026-12-02 in source session

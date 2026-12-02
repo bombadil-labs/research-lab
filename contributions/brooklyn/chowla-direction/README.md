@@ -224,6 +224,16 @@ now produces every ordered comparison from two supplied mixed stars and,
 with two distinct internal labels, feeds the same-denominator root theorem.
 The explicit budgets do not yet count eligible stars or pay propagation
 through a growing region from one fixed original tolerance.
+A [horizontal tolerance audit](three-point-transfer/HEISENBERG-HORIZONTAL-TOLERANCE.md)
+now refines only the four horizontal coefficients, leaving a fixed coarse
+central bound. Its guaranteed density is proportional to the inverse of
+the resulting four-dimensional cover size. Affine horizontal bookkeeping
+improves the propagation costs, but the tested cover/replication tolerance
+prescription still cannot meet the current layer-depth requirement using
+that density guarantee. This stops that sufficient parameter prescription;
+it is not a lower bound on actual errors or a general lifting obstruction.
+Literal retention at a final root does not pay the internal comparisons
+needed to construct that root.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

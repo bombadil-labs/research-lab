@@ -182,6 +182,11 @@ now handles any fixed error budget by increasing the required initial
 precision, with unchanged geometry and density estimates. This completes
 the supplied-configuration tower for constant horizontal error components
 under the stated conditional inputs. Variable horizontal errors remain open.
+The [value-transport reduction](three-point-transfer/HEISENBERG-VALUE-TRANSPORT.md)
+removes a vertex contribution from the central gauge derivative and isolates
+the remaining actual integer-displacement transport. Its exact-common-drift
+subcase has no real-part remainder; the approximate case has explicit unpaid
+costs. It does not supply the missing compatible central correction.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

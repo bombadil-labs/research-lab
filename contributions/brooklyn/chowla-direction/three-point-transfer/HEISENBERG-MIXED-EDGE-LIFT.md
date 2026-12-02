@@ -6,6 +6,12 @@ witness budget. The actual three-factor witness has a controlled connection
 defect, and a finite rational-mesh test supplies the parallel member slopes
 needed for that estimate. Exact rootness alone would not supply them.
 
+**Follow-up:** [MIXED-FAMILY-LIFT](HEISENBERG-MIXED-FAMILY-LIFT.md)
+constructs one root and its member certificates from supplied mixed
+two-anchor comparisons. Its selected second-anchor equality keeps the
+same rational denominator exactly and removes the need for a member mesh
+test in that construction. Producing the old family inputs remains separate.
+
 This is a conditional written local argument, not a construction of roots
 or witnesses on a dense graph. It continues
 [MIXED-CLOSURE](HEISENBERG-MIXED-CLOSURE.md), pinned at

@@ -214,6 +214,11 @@ now preserves the entire sharp old error literally from supplied exact roots
 and mixed member witnesses. It pays member rational compatibility and the
 auxiliary connection defect explicitly; constructing those witnesses and
 their central certificates on useful graph mass remains open.
+A [mixed two-anchor family lift](three-point-transfer/HEISENBERG-MIXED-FAMILY-LIFT.md)
+now constructs one root serving every supplied member with unchanged
+first-anchor errors and budgets. The selected second-anchor identity keeps
+the same rational denominator exactly, without a new mesh test. Producing
+the old family comparisons from graph data remains a separate obligation.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

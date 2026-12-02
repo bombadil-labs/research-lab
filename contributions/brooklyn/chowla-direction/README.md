@@ -20,7 +20,11 @@ latest [centering refinement](three-point-transfer/CENTERING.md#retain-the-shift
 retains the shift weight through Cauchy--Schwarz and counts the actual bins.
 It weakens a sufficient local-U3 rate without assuming a lower bound on
 individual bin masses; arithmetic cancellation and the moment input remain
-unproved. The
+unproved. A [single-prime-bin pilot](three-point-transfer/SINGLE-PRIME-CENTERING.md)
+now gives a GRH-conditional cancellation estimate using prime uniformity
+at the shift scale and Liouville Fourier uniformity at the origin scale.
+Its rate does not pay the growing supply count, and omitted products remain
+outside the result. The
 [finite-iteration audit](three-point-transfer/QUADRATIC-ITERATION.md)
 proves a conditional quadratic tower construction but finds that its
 sufficient prime-count budget cannot reach the actual centering scales.

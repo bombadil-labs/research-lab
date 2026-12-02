@@ -10,6 +10,11 @@ instead of charging every bin the same absolute error. No novelty is claimed.
 prime supplies and gives its conditional error budget. The rate can be
 weakened, but the arithmetic RMS and midpoint moment inputs remain unproved.
 
+**Arithmetic pilot:** [SINGLE-PRIME-CENTERING.md](SINGLE-PRIME-CENTERING.md)
+combines a prime-uniformity theorem at the shift scale with GRH-conditional
+Liouville Fourier uniformity. It gives cancellation in sufficiently long
+single-prime bins, but its rate does not pay the growing supply count.
+
 ## A finite local U3 bound
 
 For integers D,Y>=1 and any set Z of integers in [D,2D), put

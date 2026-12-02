@@ -7,6 +7,11 @@ specified small set of lifting primes, including repetitions. The retained
 graph is unchanged through all lifts. This theorem does NOT apply to small
 nonzero left errors, which are what the general extraction supplies.
 
+**Follow-up:** [CONSTANT-ERROR-TOWER](HEISENBERG-CONSTANT-ERROR-TOWER.md)
+extends the same one-core construction to every constant left error,
+including errors that cannot be removed by a global gauge. The dependence
+of the actual errors on the real variable remains unresolved.
+
 The graph input is the GRH modular expansion and prescribed-prime core in
 [PRESCRIBED-PRIME](HEISENBERG-PRESCRIBED-PRIME.md), pinned at
 `808630554586e8238173f44c5e7cc37d49a5d01b`, based on Pilatte,

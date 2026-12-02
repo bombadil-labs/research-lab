@@ -165,7 +165,10 @@ open; a special pure-central rational control does admit repair on the core.
 For [literal zero-error relations](three-point-transfer/HEISENBERG-ZERO-ERROR-TOWER.md),
 the full completion now follows: normalized coefficients have denominators
 coprime to the selected primes, and one core supports arbitrary finite
-lifting height. Extending this to the actual small nonzero errors remains open.
+lifting height. The [constant-error extension](three-point-transfer/HEISENBERG-CONSTANT-ERROR-TOWER.md)
+now preserves every constant left error literally, even without a global
+gauge removing the errors. Extending this to errors that vary with the real
+input remains open.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

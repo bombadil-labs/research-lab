@@ -68,3 +68,35 @@ reduce front-desk repeated receipt reads (currently dozens per wake), the
 historical graph-reconciliation receipt sweep, and display projection reads
 through their own source-verified immutable indexes. These improvements must
 not weaken verification of original commands or conceal failures.
+
+
+## Phase two: historical gateway receipt verification
+
+The live cold-run diagnostic (December 2, gateway 46828046577) recorded
+**584 total requests**, broken out into 335 for graph projection and
+**94 for outbox reconciliation**. The latter was mostly a separate GET for
+every old, unchanged trusted projector receipt, despite immutable Git blob
+identities.
+
+`CONTROL.projector_receipt_policy = verified-projector-receipt-index-v1`
+enables `projector_receipts.py`. On the first enabled run, every historical
+projector receipt is still parsed and compared to the canonical journal
+command, accepted receipt and trusted source record. The gateway then records
+its exact Git blob SHA plus a canonical, order-independent digest of the
+expected logical receipt in
+`lab/factory/receipts/GATEWAY/VERIFIED_INDEX.json`.
+
+On later runs, a single **pinned complete Git tree** verifies the unchanged
+blob SHA for each receipt alongside the canonical expected logical digest.
+If the index is absent, an entry changed, or the physical receipt is missing,
+the gateway re-reads the original receipt or republished the exact accepted
+one. Conflicting bytes, wrong modes, incomplete trees or changed original
+commands fail closed. An interrupted index write only costs another cold
+check; it never creates, admits, fabricates, or loses a research command.
+
+The index is replaceable performance metadata, not authority. Legacy recorded
+control snapshots retain their original exact-read path. Full journal/archive
+hydration, accepted effect reconciliation, original standalone receipt recovery,
+and the protected publication CAS are unchanged. The distinct
+`verified-cursor` graph mode and request-phase counters remain available to
+measure both improvements under real Actions runs.

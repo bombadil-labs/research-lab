@@ -1,0 +1,90 @@
+{
+  "schema": "research-method-bundle-v1",
+  "task_id": "ET26-PILOT",
+  "question_id": "et26-local-observer-cost",
+  "retrieval": {
+    "outcome": "candidates-found",
+    "queries": [
+      "summary-collision",
+      "fixed-reference local functional dependence",
+      "representation cost"
+    ],
+    "rationale": "Exact finite summary-collision contract is the appropriate criterion. Read catalog and exact definition, used reference only. Independently enumerated all unordered pairs to preserve lexicographically first witnesses and explicit maps. No code or derivation adopted.",
+    "catalog_ref": {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "63728c31e66a0a71c25185c1c30042b1b6648c22",
+      "path": "lab/factory/knowledge/METHODS.json"
+    }
+  },
+  "methods": [],
+  "uses": [
+    {
+      "id": "et26-pilot-summary-reference",
+      "method_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+        "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+        "method_id": "summary-collision",
+        "method_sha256": "f3bb97cdad000146ec72408531e4d975697535d098e3a1613c3adeeccd818928"
+      },
+      "selection": "selected",
+      "use_mode": "reference",
+      "outcome": "useful-positive",
+      "rationale": "Certified finite domain and exact deterministic local target. Exhaustive fiber check returns exact obstruction or explicit site map, both directions; no claim of performance improvement.",
+      "scope": "Six declared exact finite ECA cases, per-site two-bit source and target labels.",
+      "context": {
+        "finite_domain": true,
+        "exact_target": true
+      },
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e87b2a54e748a8c3420c8f8ac999b452a3bf07ca",
+          "path": "lab/factory/work/ET26-PILOT/W3-ET26-PILOT-20261202-r862-v1/PILOT-DATA.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e87b2a54e748a8c3420c8f8ac999b452a3bf07ca",
+          "path": "lab/factory/work/ET26-PILOT/W3-ET26-PILOT-20261202-r862-v1/pilot.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "59fb6d6c335dc83cb4438af852efb534b6863d14",
+          "path": "lab/factory/work/ET26-PILOT/W3-ET26-PILOT-20261202-r862-v1/PREFLIGHT.json"
+        }
+      ],
+      "costs": {
+        "discovery": {
+          "seconds": null
+        },
+        "retrieval": {
+          "seconds": null
+        },
+        "adaptation": {
+          "seconds": null
+        },
+        "execution": {
+          "seconds": null,
+          "pair_comparisons": 75456
+        },
+        "validation": {
+          "seconds": null,
+          "one_hop_checks": 2688,
+          "basis_map_checks": 1344,
+          "co_location_checks": 480,
+          "global_pair_checks": 6408
+        }
+      }
+    }
+  ],
+  "assessments": [],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "no-change",
+    "rationale": "The exact fixed-reference per-site collision test is already covered by summary-collision. The case-specific directional locality result is retained in the finding bundle, not generalized into an unassessed transport or new method.",
+    "transitions": [],
+    "constraints": [],
+    "frontier": [],
+    "encounters": []
+  }
+}

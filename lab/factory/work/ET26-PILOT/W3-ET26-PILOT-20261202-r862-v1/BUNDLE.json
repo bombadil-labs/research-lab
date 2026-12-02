@@ -1,0 +1,145 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "task_id": "ET26-PILOT",
+  "question_id": "et26-local-observer-cost",
+  "claims": [
+    {
+      "id": "ET26-local-radius-zero-control",
+      "statement": "Rule 204 admits radius-zero conversion in both directions on both n=4 and n=6; all local labels are zero.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "ECA 204,90,110 on periodic rings n=4,6; all states; exact F2 fixed reference and two-bit site labels"
+      },
+      "assumptions": [
+        "Temporal D=x XOR E(x), G=D(E(x)) XOR E(D(x)); fixed reference identity, no intersite resources for radius zero",
+        "All 2^n inputs enumerated; same reference labels and grouping"
+      ],
+      "limitations": [
+        "Identity control, not novel."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e87b2a54e748a8c3420c8f8ac999b452a3bf07ca",
+          "path": "lab/factory/work/ET26-PILOT/W3-ET26-PILOT-20261202-r862-v1/PILOT-DATA.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e87b2a54e748a8c3420c8f8ac999b452a3bf07ca",
+          "path": "lab/factory/work/ET26-PILOT/W3-ET26-PILOT-20261202-r862-v1/pilot.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "59fb6d6c335dc83cb4438af852efb534b6863d14",
+          "path": "lab/factory/work/ET26-PILOT/W3-ET26-PILOT-20261202-r862-v1/PREFLIGHT.json"
+        }
+      ]
+    },
+    {
+      "id": "ET26-directional-local-rule90",
+      "statement": "Rule 90 on periodic n=4 and n=6 admits zero-communication F-to-G conversion (drop second coordinate); G-to-F has exact collision at every site and minimal observation radius one via the verified neighbor circuit, despite globally identical partitions.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "ECA 204,90,110 on periodic rings n=4,6; all states; exact F2 fixed reference and two-bit site labels"
+      },
+      "assumptions": [
+        "Temporal D=x XOR E(x), G=D(E(x)) XOR E(D(x)); fixed reference identity, no intersite resources for radius zero",
+        "All 2^n inputs enumerated; same reference labels and grouping"
+      ],
+      "limitations": [
+        "Not a tensor spectral-price or optimal communication cost; no generalization beyond tested sizes."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e87b2a54e748a8c3420c8f8ac999b452a3bf07ca",
+          "path": "lab/factory/work/ET26-PILOT/W3-ET26-PILOT-20261202-r862-v1/PILOT-DATA.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e87b2a54e748a8c3420c8f8ac999b452a3bf07ca",
+          "path": "lab/factory/work/ET26-PILOT/W3-ET26-PILOT-20261202-r862-v1/pilot.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "59fb6d6c335dc83cb4438af852efb534b6863d14",
+          "path": "lab/factory/work/ET26-PILOT/W3-ET26-PILOT-20261202-r862-v1/PREFLIGHT.json"
+        }
+      ]
+    },
+    {
+      "id": "ET26-local-rule110",
+      "statement": "Rule 110 on periodic n=4 and n=6 has fixed-layout radius-zero collisions at every site in both directions; the supplied one-hop conversion succeeds for all inputs, so minimal observation radius is one in each direction.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "ECA 204,90,110 on periodic rings n=4,6; all states; exact F2 fixed reference and two-bit site labels"
+      },
+      "assumptions": [
+        "Temporal D=x XOR E(x), G=D(E(x)) XOR E(D(x)); fixed reference identity, no intersite resources for radius zero",
+        "All 2^n inputs enumerated; same reference labels and grouping"
+      ],
+      "limitations": [
+        "No general classification, compression or autonomy claim."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e87b2a54e748a8c3420c8f8ac999b452a3bf07ca",
+          "path": "lab/factory/work/ET26-PILOT/W3-ET26-PILOT-20261202-r862-v1/PILOT-DATA.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e87b2a54e748a8c3420c8f8ac999b452a3bf07ca",
+          "path": "lab/factory/work/ET26-PILOT/W3-ET26-PILOT-20261202-r862-v1/pilot.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "59fb6d6c335dc83cb4438af852efb534b6863d14",
+          "path": "lab/factory/work/ET26-PILOT/W3-ET26-PILOT-20261202-r862-v1/PREFLIGHT.json"
+        }
+      ]
+    },
+    {
+      "id": "ET26-global-local-separation",
+      "statement": "All six exact finite cases have identical global observer partitions and verified reversible co-location and one-hop conversion; this does not imply product-site local conversion. Local directionality is distinct from global information equivalence.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "ECA 204,90,110 on periodic rings n=4,6; all states; exact F2 fixed reference and two-bit site labels"
+      },
+      "assumptions": [
+        "Temporal D=x XOR E(x), G=D(E(x)) XOR E(D(x)); fixed reference identity, no intersite resources for radius zero",
+        "All 2^n inputs enumerated; same reference labels and grouping"
+      ],
+      "limitations": [
+        "Co-location changes grouping, not a free operation in fixed layout; no measured implementation speedup."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e87b2a54e748a8c3420c8f8ac999b452a3bf07ca",
+          "path": "lab/factory/work/ET26-PILOT/W3-ET26-PILOT-20261202-r862-v1/PILOT-DATA.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e87b2a54e748a8c3420c8f8ac999b452a3bf07ca",
+          "path": "lab/factory/work/ET26-PILOT/W3-ET26-PILOT-20261202-r862-v1/pilot.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "59fb6d6c335dc83cb4438af852efb534b6863d14",
+          "path": "lab/factory/work/ET26-PILOT/W3-ET26-PILOT-20261202-r862-v1/PREFLIGHT.json"
+        }
+      ]
+    }
+  ],
+  "relations": [],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "no-change",
+    "rationale": "The exact fixed-reference per-site collision test is already covered by summary-collision. The case-specific directional locality result is retained in the finding bundle, not generalized into an unassessed transport or new method.",
+    "transitions": [],
+    "constraints": [],
+    "frontier": [],
+    "encounters": []
+  }
+}

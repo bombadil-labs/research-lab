@@ -199,8 +199,16 @@ def verify_pass(api, artifact, task, result, state, now, *, recovery=False):
     scheduler = None
     if body.get('scheduler_ref') and not recovery:
         scheduler = scheduler_observation(api, body['scheduler_ref'], now, expected_id=state['_engine']['cultivation']['config']['automation_id'])
+    # Record the exact sidecar's semantic disposition for later resident
+    # rebasing. Validation alone does not imply no graph change: even an empty
+    # method extraction can carry new constraints, reframings or frontiers.
+    inspection_only = (body['outcome'] == 'inspected'
+                       and not any((requests, review_requests, amendments, new_methods, assessments))
+                       and not methods_bundle.get('uses')
+                       and (not cartography or cartography.get('disposition') == 'no-change'))
     return {'pass': body, 'pass_ref': artifact, 'pass_path': artifact['cultivation_path'],
             'snapshot': current_snapshot(api,state), 'scheduler': scheduler,
+            'inspection_only': inspection_only,
             'assessments': assessments, 'review_requests': reviews, 'amendments': amendments,
             'new_methods': [{'repository': methods.REPO, 'commit': artifact['commit'], 'path': artifact['methods_path'],
                              'method_id': m['id'], 'method_sha256': digest(m)} for m in new_methods]}

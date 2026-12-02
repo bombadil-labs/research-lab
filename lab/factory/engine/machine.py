@@ -411,6 +411,100 @@ _REBASE_SCHEDULE = {
 }
 
 
+def resident_rebase_scope(s, c, f):
+    """Explicit opt-in; the normal transition still checks every admission guard.
+
+    Scientific completion/publication is safe only across the narrow background
+    events below. Different task IDs alone do not establish independence: review
+    completion, for example, also changes its source task and question.
+    """
+    typ = c.get('type')
+    if typ in {'claim', 'complete'}:
+        return task(s, c.get('task_id'))['kind'] in SCIENCE | PLANNER_KINDS | {'review'}
+    if typ in {'enqueue', 'decision'}:
+        return (c.get('data', {}).get('finalize') is True
+                and task(s, c.get('task_id'))['kind'] in PLANNER_KINDS)
+    if typ == 'ideate':
+        return f.control.get('on_exhaustion', {}).get('proposal_preparation') == PARALLEL_PROPOSALS
+    if typ == 'propose':
+        t = task(s, c.get('task_id'))
+        return t['kind'] == 'ideate' and t.get('proposal_preparation') == PARALLEL_PROPOSALS
+    if typ == 'select_proposal':
+        gate = s.get('approval_gate') or {}
+        return (gate.get('scope') == 'new-research'
+                and gate.get('proposal_preparation') == PARALLEL_PROPOSALS)
+    return False
+
+
+def maintenance_rebase_background(s, event):
+    """Prove an accepted CURATOR event did not change a resident's work basis.
+
+    Use recorded host facts and the matching embedded receipt, never current
+    scheduler state or a worker-authored claim that an old event was harmless.
+    Missing historical facts fail closed for this newly supported crossing.
+    """
+    cultivation = s['_engine'].get('cultivation') or {}
+    if (event.get('role') != 'maintenance' or event.get('actor') != 'CURATOR'
+            or cultivation.get('config', {}).get('enabled') is not True):
+        return False
+    command = event['command']
+    typ = event.get('type')
+    receipt = s['_engine']['receipts'].get(event.get('id')) or {}
+    if not (receipt.get('status') == 'accepted'
+            and receipt.get('id') == command.get('id') == event.get('id')
+            and receipt.get('type') == command.get('type') == typ
+            and receipt.get('worker_id') == 'CURATOR'
+            and receipt.get('revision') == event['revision']
+            and receipt.get('fingerprint') == digest({
+                'command': command, 'principal': ['CURATOR', 'maintenance']})):
+        return False
+    response = receipt.get('response') or {}
+    verified = event.get('verified_inputs') or {}
+    facts = verified.get('cultivation') or {}
+    observed = facts.get('scheduler') or {}
+    if typ in {'cultivation_open', 'claim', 'heartbeat'}:
+        tid = response.get('task_id') if typ == 'cultivation_open' else command.get('task_id')
+        matches = [t for t in s['tasks'] if t['id'] == tid]
+        return (len(matches) == 1 and proposal_background(s, matches[0])
+                and matches[0]['kind'] == 'maintenance'
+                and (typ != 'cultivation_open' or observed.get('enabled') is True))
+    if typ in _REBASE_SCHEDULE:
+        if observed.get('enabled') is not True:
+            return False
+        # An idle-disable prepare also observes an enabled scheduler. Its
+        # intended effect, not that preflight observation, decides eligibility.
+        effect = response if typ == 'cultivation_schedule_prepare' else observed
+        return (effect.get('enabled') is True and type(effect.get('hours')) is int
+                and effect['hours'] in {1, 3, 6, 12}
+                and (typ == 'cultivation_schedule_prepare'
+                     or (response.get('acknowledged') is True
+                         and response.get('stale') is False
+                         and response.get('reconciliation_required') is False)))
+    if typ == 'complete':
+        artifact = verified.get('artifact') or {}
+        ref = command.get('data', {}).get('artifact')
+        published = response.get('artifact') or {}
+        result = published.get('cultivation') or {}
+        body = facts.get('pass') or {}
+        return (isinstance(ref, dict) and bool(ref)
+                and facts.get('pass_ref') == artifact.get('ref') == ref
+                and all(published.get(k) == v for k, v in ref.items())
+                and facts.get('inspection_only') is True
+                and all(facts.get(k) == [] for k in
+                        ('new_methods', 'amendments', 'assessments', 'review_requests', 'contributors'))
+                and artifact.get('method_contributors') == []
+                and artifact.get('method_assessments_verified') is False
+                and body.get('experiments_performed') is False
+                and body.get('new_derivations_performed') is False
+                and body.get('outcome') == result.get('outcome') == 'inspected'
+                and all(body.get(k, []) == [] for k in
+                        ('experiment_requests', 'review_requests', 'amendments'))
+                and result.get('useful') is False
+                and result.get('experiment_tasks') == result.get('review_tasks') == []
+                and type(result.get('hours')) is int and result['hours'] in {1, 3, 6, 12})
+    return False
+
+
 def revision_rebase(old, c, p, f):
     """Return audit metadata for a compatible stale command, or reject.
 
@@ -434,7 +528,10 @@ def revision_rebase(old, c, p, f):
                                | _REBASE_SCHEDULE | {'cultivation_fence_empty'}))
     ordinary_owner = (p.role == 'worker' and p.worker in f.control.get('workers', {})
                       and typ in {'heartbeat', 'checkpoint'})
-    require(maintenance or ordinary_owner,
+    resident = (p.role == 'worker' and p.worker in {'W1', 'W2', 'W3'}
+                and p.worker in f.control.get('workers', {})
+                and resident_rebase_scope(old, c, f))
+    require(maintenance or ordinary_owner or resident,
             'Stale expected revision: operation requires exact revision')
     if maintenance:
         require(engine.get('cultivation', {}).get('config', {}).get('enabled') is True,
@@ -513,24 +610,28 @@ def revision_rebase(old, c, p, f):
     require(history[0].get('to') == 'running',
             'Stale expected revision: base was not running')
     allowed = _REBASE_BACKGROUND if maintenance else _REBASE_OWNER_BACKGROUND
+    extended = resident
     for event in history[1:]:
         require(event.get('from') == event.get('to') == 'running',
                 'Stale expected revision: intervening hold or mode change')
         require(event.get('actor') != p.worker,
                 'Stale expected revision: intervening command by same actor')
-        require(event.get('type') == 'reconcile_outbox' and event.get('role') == 'projector'
-                and event.get('actor') == 'GATEWAY' or
-                event.get('role') == 'worker' and event.get('actor') in f.control.get('workers', {})
-                and event.get('type') in allowed,
-                'Stale expected revision: incompatible intervening operation')
         require(isinstance(event.get('command'), dict),
                 'Stale expected revision: missing intervening command')
+        background = (event.get('type') == 'reconcile_outbox' and event.get('role') == 'projector'
+                      and event.get('actor') == 'GATEWAY' or
+                      event.get('role') == 'worker' and event.get('actor') in f.control.get('workers', {})
+                      and event.get('type') in allowed)
+        if not background and not maintenance:
+            background = maintenance_rebase_background(old, event)
+            extended = extended or background
+        require(background, 'Stale expected revision: incompatible intervening operation')
         if c.get('task_id') is not None:
             require(event['command'].get('task_id') != c['task_id'],
                     'Stale expected revision: intervening operation on same task')
     return {'expected_revision': expected, 'applied_on_revision': actual,
             'policy': ('guarded-maintenance-fence-v1' if typ == 'cultivation_fence_empty'
-                       else 'guarded-operation-v1')}
+                       else 'guarded-resident-v1' if extended else 'guarded-operation-v1')}
 
 
 def apply(old,c,p,f):

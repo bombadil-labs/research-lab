@@ -56,6 +56,7 @@ class GuardedRevisionRebase(TestCase):
         s,r = apply(advanced,c,CURATOR,f)
         self.assertEqual(r['revision_rebase']['expected_revision'],anchor['revision'])
         self.assertEqual(r['revision_rebase']['applied_on_revision'],advanced['revision'])
+        self.assertEqual(r['revision_rebase']['policy'],'guarded-operation-v1')
         self.assertEqual(r['fingerprint'],digest({'command':c,'principal':['CURATOR','maintenance']}))
         self.assertEqual(apply(s,c,CURATOR,FACT),(s,r))
         changed = {**c,'data':{**c['data'],'scheduler_run_id':'other'}}
@@ -209,7 +210,7 @@ class GuardedRevisionRebase(TestCase):
         with self.assertRaises(Rejected):
             apply(advanced,c,CURATOR,f)
 
-    def test_ordinary_owner_heartbeat_but_not_stale_claim(self):
+    def test_ordinary_owner_heartbeat_and_stale_claim_capacity_guard(self):
         s = state()
         s,_ = apply(s,cmd(s,'claim','a'),W1,FACT)
         c = cmd(s,'heartbeat','a')
@@ -217,6 +218,7 @@ class GuardedRevisionRebase(TestCase):
         advanced,_ = apply(s,cmd(s,'claim','b'),W2,FACT)
         out,r = apply(advanced,c,W1,FACT)
         self.assertIn('revision_rebase',r)
+        self.assertEqual(r['revision_rebase']['policy'],'guarded-operation-v1')
         self.assert_replay(s,out)
-        with self.assertRaises(Rejected):
+        with self.assertRaisesRegex(Rejected, 'Research capacity'):
             apply(advanced,stale_claim,Principal('W3','worker'),FACT)

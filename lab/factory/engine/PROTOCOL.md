@@ -228,21 +228,64 @@ Loam remains a candidate, not a live dependency. Its actual README/package were 
 
 The original command, expected revision, fingerprint, actor and ID are never
 rewritten. The gateway may admit an otherwise stale command against the latest
-hydrated state only under the explicit guarded-operation-v1 rule. A successful
+hydrated state only under an explicit operation-specific rule. A successful
 receipt records expected_revision, applied_on_revision and policy in
 revision_rebase; the journal preserves the original command and verified facts.
 The atomic state CAS and exact duplicate-command receipt behavior are unchanged.
 
-The initial allowlist is deliberately narrow: CURATOR open, claim, heartbeat,
+The original `guarded-operation-v1` allowlist covers CURATOR open, claim, heartbeat,
 non-no-op completion and enabled schedule prepare/ack/matching-ack; resident
 worker heartbeat and checkpoint (only across inspect, unrelated claim,
 heartbeat, checkpoint or trusted projector reconciliation). CURATOR may
 additionally cross unrelated resident completion, planner enqueue/decision,
 parallel ideation, proposal and delegated selection, provided lab mode remains
 running. Current host facts are rebuilt before each apply, including the exact
-inventory/dependency view and immutable artifact checks. No-op completion,
-disable/rearm, general recovery/fencing, authority/control operations, ordinary claim
-and ordinary scientific completion retain strict revision equality.
+inventory/dependency view and immutable artifact checks. These existing paths
+and their receipt metadata retain their historical replay behavior.
+
+The December 2 user-authorized `guarded-resident-v1` extension admits these
+additional W1/W2/W3 operations across the narrow background activity below:
+
+| Operation | Eligible scope; existing transition checks still apply |
+| --- | --- |
+| `claim` | Research, discovery, review, plan or synthesis; current readiness, dependencies, independence, worker/resource/capacity limits and round budgets |
+| `complete` | Those same task kinds; live original owner/attempt, fencing generation, exact immutable artifact, typed findings and required method evidence |
+| `enqueue`, `decision` | Owned plan/synthesis with `data.finalize: true`; exact original artifact/run, frozen packets and lineage, question/round checks and atomic parent finalization |
+| `ideate`, `propose`, `select_proposal` | The parallel-maintenance proposal policy only; original live gate, current scientific exhaustion, exact source/evidence pins, standing-question and delegated selection checks |
+| `heartbeat`, `checkpoint` | Existing resident owner operations may also cross verified routine maintenance |
+
+Eligible background events are another resident's `inspect`, `claim`,
+`heartbeat` or `checkpoint` on a different explicit task, trusted GATEWAY
+projection reconciliation, and installed CURATOR open/claim/heartbeat or an
+enabled schedule prepare/ack/matching-ack. The recorded accepted receipt must
+match each maintenance event. In particular, schedule preparation is classified
+by its **intended effect**, since a disable preparation can still observe a
+currently enabled scheduler.
+
+A CURATOR completion is eligible background only when its recorded host facts
+include `inspection_only: true`: the host read the exact pass and method
+sidecar and found no new methods, uses, assessments, amendments, experiment or
+review requests, or cartography changes. The matching receipt must also report
+an actual `inspected` outcome, no useful-change claim, no created tasks and an
+enabled cadence. Contributors must be empty. An old event without that host
+proof is not eligible for this new crossing. A maintenance label or successful
+artifact validation alone does not establish that the work basis is unchanged.
+
+Resident completions, planner publications, proposal publications/selections,
+new science or method obligations, and meaningful graph changes are **not**
+background for resident rebasing, even if their explicit task ID differs.
+They can change another task's evidence, question state or exhaustion basis.
+No-op/idle-disable, rearm, recovery/fencing (apart from the separately reviewed
+maintenance fence below), authority/control operations, unclassified commands,
+external publication/reconciliation tasks, non-atomic planner handoffs and
+legacy global ideation retain strict revision equality.
+
+The extension does not rewrite an admitted standing-question pin: `propose`
+still verifies the ideator's original register and exact cited evidence;
+`select_proposal` still checks that the frozen option serves questions open in
+the freshly read current register. On a publication conflict the host rereads
+state, rebuilds verified facts and retries the **original unchanged command**.
+It never replaces the submitted expected revision or silently renews a lease.
 
 The expected revision must have a retained event, and every intervening event
 must be contiguous, within 32 revisions, on the same control/intake context,
@@ -253,7 +296,10 @@ generation and phase, and unchanged configuration under the existing guards.
 This is not permission to override a manual pause or skip scheduler preflight,
 nor to infer quietness from old observations. Current operation-specific
 authorization, ownership, lease, capacity, source and artifact guards still
-apply in full. Only an accepted receipt grants execution or delivery authority.
+apply in full. A conflict that is harmless for one operation need not be
+harmless for another. Only an accepted receipt grants execution or delivery
+authority. A rejected command needs a newly considered request with a new ID;
+an unknown outcome still requires resolving the original receipt first.
 
 The separate `guarded-maintenance-fence-v1` rule permits only CURATOR's
 `cultivation_fence_empty` to cross the same bounded unrelated events. The

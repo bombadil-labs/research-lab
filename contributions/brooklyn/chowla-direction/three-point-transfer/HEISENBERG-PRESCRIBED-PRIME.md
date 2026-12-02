@@ -7,6 +7,11 @@ pivot giving that candidate at the SAME prescribed lifting prime. The
 remaining constraints may reject the candidate; existence is not proved.
 The loss is summable across the prescribed horizontal tower.
 
+**Zero-error follow-up:** [ZERO-ERROR-TOWER](HEISENBERG-ZERO-ERROR-TOWER.md)
+proves full completion for general polynomial input when every left error
+is literally identity. One core works for arbitrary finite sequences from
+a specified small prime set. No extension to positive errors is asserted.
+
 This strengthens the candidate-selection interface: unlike
 [ANCHOR-COVERAGE](HEISENBERG-ANCHOR-COVERAGE.md), it does not select a new
 prime. It uses the exact central systems in

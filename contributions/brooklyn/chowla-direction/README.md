@@ -162,6 +162,10 @@ The [prescribed-prime core](three-point-transfer/HEISENBERG-PRESCRIBED-PRIME.md)
 uses GRH modular expansion to force a unique central candidate at that same
 prime after a summably small Q-edge cut. General candidate agreement remains
 open; a special pure-central rational control does admit repair on the core.
+For [literal zero-error relations](three-point-transfer/HEISENBERG-ZERO-ERROR-TOWER.md),
+the full completion now follows: normalized coefficients have denominators
+coprime to the selected primes, and one core supports arbitrary finite
+lifting height. Extending this to the actual small nonzero errors remains open.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

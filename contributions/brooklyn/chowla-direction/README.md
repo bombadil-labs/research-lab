@@ -42,8 +42,11 @@ the phase. The [larger-modulus progression comparison](three-point-transfer/TWO-
 now gives, under Dirichlet GRH, an absolute error O(H exp(-c B^(1/3)))
 on every partial progression at the required quasipolynomial moduli,
 with the original normalization. The sieve half has an elementary
-inclusion-exclusion proof. Assembly with geometric transfer and the
-abelian terminal case remains open; product U3 is not concluded. The
+inclusion-exclusion proof. The [finite descent assembly](three-point-transfer/TWO-PRIME-DESCENT.md)
+now gives a Dirichlet-GRH-conditional U3 comparison for two distinct
+omitted supplies on retained bins, using the cited structural theorems.
+The coupled Liouville centering step, larger omitted sets and uniform
+midpoint moment remain open. The
 [finite-iteration audit](three-point-transfer/QUADRATIC-ITERATION.md)
 proves a conditional quadratic tower construction but finds that its
 sufficient prime-count budget cannot reach the actual centering scales.

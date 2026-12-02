@@ -203,6 +203,11 @@ about arbitrary nilsequences.
 
 ## Remaining step and stopping point
 
+Subsequent result: [the finite descent assembly](TWO-PRIME-DESCENT.md)
+now pays the geometric and abelian obligations below and obtains a
+two-supply U3 comparison under Dirichlet GRH and the cited structural
+inputs. This selection statement remains only one part of that proof.
+
 To continue descent, the geometric factorization must be converted into
 a smaller-step correlation of the ORIGINAL D while paying subdivision,
 smooth-factor freezing, rational-period and basis-change losses. The

@@ -196,6 +196,12 @@ genuine additional analytic obligations.
 
 ## Next gate and limitations
 
+Subsequent result: [the finite descent assembly](TWO-PRIME-DESCENT.md)
+now gives the two-supply U3 replacement input under Dirichlet GRH and
+the cited structural theorems. It combines this note with selection and
+progression comparison. The open gates described here record the
+scope before that assembly; full centering, RMS and M remain separate.
+
 The follow-up below pays a stronger normalization and model-level
 comparison. The subsequent [component-selection note](TWO-PRIME-SELECTION.md)
 now handles both product and model branches while preserving the same phase.

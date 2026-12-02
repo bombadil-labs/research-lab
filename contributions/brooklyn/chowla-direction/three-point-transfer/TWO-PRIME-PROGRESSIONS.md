@@ -259,6 +259,11 @@ not changed, and no descendant bin has been renormalized.
 
 ## Next check and limits
 
+Subsequent result: [the finite descent assembly](TWO-PRIME-DESCENT.md)
+now carries out the bounded check below and obtains the two-supply U3
+comparison under Dirichlet GRH and the cited structural inputs. The
+progression estimate alone does not imply that conclusion.
+
 The arithmetic estimate now beats the quasipolynomial correlation
 thresholds in [the selection ledger](TWO-PRIME-SELECTION.md#matching-the-structural-consumers).
 The next task is to assemble selection, geometric correlation transfer

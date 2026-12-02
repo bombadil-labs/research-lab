@@ -20,6 +20,12 @@ using the earlier horizontal construction retains its conditional inputs.
 This is written contributor mathematics awaiting assessment, with no
 experiment, compiled formal proof or novelty claim.
 
+**Follow-up:** [DRIFT-NORMALIZATION](HEISENBERG-DRIFT-NORMALIZATION.md)
+removes the small residual FIRST, on one common graph ball under explicit
+supplied-split and expansion hypotheses. Its controlled full error norm
+allows use of this note's exact-common-drift subcase without the generic
+large remainder below. The remaining lattice connection is still unpaid.
+
 ## Supplied split and actual value data
 
 Use the group and integral-polynomial conventions of

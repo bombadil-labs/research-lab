@@ -187,6 +187,11 @@ removes a vertex contribution from the central gauge derivative and isolates
 the remaining actual integer-displacement transport. Its exact-common-drift
 subcase has no real-part remainder; the approximate case has explicit unpaid
 costs. It does not supply the missing compatible central correction.
+The [staged drift normalization](three-point-transfer/HEISENBERG-DRIFT-NORMALIZATION.md)
+now obtains the paired real approximation on one ball under explicit
+supplied-split and expansion hypotheses, then removes only its small residual
+with a controlled full error norm. The remaining common drift has an exact
+twisted scalar central relation; its compatible lifting law is still missing.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

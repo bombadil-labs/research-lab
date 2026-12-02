@@ -626,6 +626,15 @@
       }
     },
     {
+      "id": "artifact:249d26f85d9116f0105268a9430330c6a01cd43774f978bb8a306578ae2277f1",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ba15f4bf0a6556d8d7808185be32c09de68806e9",
+        "path": "lab/factory/work/AR26-PILOT/W3-AR26-PILOT-20261202-r883-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:24b1d9bc07097e583a2ffb40b684264f72594fa578d62848900118075f3d77d9",
       "kind": "ArtifactRevision",
       "ref": {
@@ -5585,6 +5594,34 @@
       ]
     },
     {
+      "id": "claim:45c45d41f1c2c6346dc76a6d67810b24b4067cf08ef78ed3e7e460ba265c69b2",
+      "kind": "ClaimRevision",
+      "logical_id": "AR26-closed-seed-refinement-failure",
+      "statement": "For rule 90 n=6, D is closed, but D plus birth-mask and D plus pair-product each fail full successor closure (6 and 3 conflicting pairs).",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "ECA rules 30,90,110,184; periodic rings n=6,8,10; all 5376 states across twelve cases; frozen AR26 selector and dictionary"
+      },
+      "assumptions": [
+        "Temporal D=x XOR E(x); fixed features and tie order; exhaustive full-observer successor checks"
+      ],
+      "limitations": [
+        "Exact finite example, not a general refinement theorem."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "bd022d440a49dae635d7b92cf20f15f08ec8858b",
+          "path": "lab/factory/work/AR26-PILOT/W3-AR26-PILOT-20261202-r883-v1/PILOT-DATA.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3dbb856341c6bcd81d352afa414dd130381f13ce",
+          "path": "lab/factory/work/AR26-PILOT/W3-AR26-PILOT-20261202-r883-v1/pilot.js"
+        }
+      ]
+    },
+    {
       "id": "claim:47a0ddbd3ad924b902c8db38b0dfdba6f91556978af29695b218f690e3fb7b06",
       "kind": "ClaimRevision",
       "logical_id": "ET26-global-local-separation",
@@ -7302,6 +7339,34 @@
       ]
     },
     {
+      "id": "claim:8fb7c2e6044c1dd4b5458580921e78be810125470e90be8a8b730c5aa0174899",
+      "kind": "ClaimRevision",
+      "logical_id": "AR26-rule184-depth",
+      "statement": "For rule 184 n=8,10 the D plus adjacent-parity observer is fully closed at 254 and 1022 classes, respectively, equal in class count to stable refinement; D plus two future-D channels fails closure.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "ECA rules 30,90,110,184; periodic rings n=6,8,10; all 5376 states across twelve cases; frozen AR26 selector and dictionary"
+      },
+      "assumptions": [
+        "Temporal D=x XOR E(x); fixed features and tie order; exhaustive full-observer successor checks"
+      ],
+      "limitations": [
+        "Finite representation/temporal-depth distinction; no adaptive or compression advantage."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "bd022d440a49dae635d7b92cf20f15f08ec8858b",
+          "path": "lab/factory/work/AR26-PILOT/W3-AR26-PILOT-20261202-r883-v1/PILOT-DATA.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3dbb856341c6bcd81d352afa414dd130381f13ce",
+          "path": "lab/factory/work/AR26-PILOT/W3-AR26-PILOT-20261202-r883-v1/pilot.js"
+        }
+      ]
+    },
+    {
       "id": "claim:92d1cb99093bf43a15add61e855cd24cbcf3fe3f3dd63a3eb9c80fa38986cc41",
       "kind": "ClaimRevision",
       "logical_id": "RH26-A2-coarse-fine",
@@ -7533,6 +7598,34 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "a87f1a8a2678923695ddb8ed0d9576935e1f6686",
           "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/eca54_output.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:9cdd93687343598cd9195baa2d85ef13e8dd950477f182413e2cd75cb392d4b6",
+      "kind": "ClaimRevision",
+      "logical_id": "AR26-guided-fixed-null",
+      "statement": "All 12 guided and fixed-order outcomes coincide and close; the nine nontrivial cases select adjacent parity on a tie with two-step-change. Guided adds 29208 score pair comparisons with no outcome advantage.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "ECA rules 30,90,110,184; periodic rings n=6,8,10; all 5376 states across twelve cases; frozen AR26 selector and dictionary"
+      },
+      "assumptions": [
+        "Temporal D=x XOR E(x); fixed features and tie order; exhaustive full-observer successor checks"
+      ],
+      "limitations": [
+        "No general efficiency theorem; costs in declared explicit word/lookup model."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "bd022d440a49dae635d7b92cf20f15f08ec8858b",
+          "path": "lab/factory/work/AR26-PILOT/W3-AR26-PILOT-20261202-r883-v1/PILOT-DATA.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3dbb856341c6bcd81d352afa414dd130381f13ce",
+          "path": "lab/factory/work/AR26-PILOT/W3-AR26-PILOT-20261202-r883-v1/pilot.js"
         }
       ]
     },
@@ -19513,6 +19606,80 @@
     },
     {
       "kind": "MethodUse",
+      "id": "use:c8c92638416fd7354b76c9fb7f6a22e6ff966b876c3f1931262299985263c2da",
+      "use": {
+        "id": "ar26-pilot-summary-reference",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "summary-collision",
+          "method_sha256": "f3bb97cdad000146ec72408531e4d975697535d098e3a1613c3adeeccd818928"
+        },
+        "selection": "selected",
+        "use_mode": "reference",
+        "outcome": "useful-positive",
+        "rationale": "Exact finite joint Q(E(x)) criterion, independently implemented pair enumeration; no method code adoption.",
+        "scope": "ECA rules 30,90,110,184; periodic rings n=6,8,10; all 5376 states across twelve cases; frozen AR26 selector and dictionary",
+        "context": {
+          "finite_domain": true,
+          "exact_target": true
+        },
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "bd022d440a49dae635d7b92cf20f15f08ec8858b",
+            "path": "lab/factory/work/AR26-PILOT/W3-AR26-PILOT-20261202-r883-v1/PILOT-DATA.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "3dbb856341c6bcd81d352afa414dd130381f13ce",
+            "path": "lab/factory/work/AR26-PILOT/W3-AR26-PILOT-20261202-r883-v1/pilot.js"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": null,
+            "score_pair_checks": 29208
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ba15f4bf0a6556d8d7808185be32c09de68806e9",
+          "path": "lab/factory/work/AR26-PILOT/W3-AR26-PILOT-20261202-r883-v1/METHODS.json"
+        },
+        "task_id": "AR26-PILOT",
+        "contributors": [
+          "W3"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "score_pair_checks": null,
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "conditions-satisfied",
+        "mismatched": [],
+        "unknown": []
+      }
+    },
+    {
+      "kind": "MethodUse",
       "id": "use:d0dd73cc01a32858f7108a132f8215ab173b982f12429516d59d4d2ad5f18dc8",
       "use": {
         "id": "DT26-T2-summary-collision-reference",
@@ -24947,6 +25114,30 @@
           "method_sha256": "5ca92d5ce8a80b2aad0907d25d638f5d24730757f68e656be093e1f5aa2fb5a3"
         }
       ]
+    },
+    {
+      "id": "assertion:5801f9cca5515200d74347e36d196c6433d29e31670b0f7ef8fd43570d7c3ac3",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:8fb7c2e6044c1dd4b5458580921e78be810125470e90be8a8b730c5aa0174899"
+        ],
+        "artifact": [
+          "artifact:249d26f85d9116f0105268a9430330c6a01cd43774f978bb8a306578ae2277f1"
+        ],
+        "question": [
+          "question:ar26-constructive-closure"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ba15f4bf0a6556d8d7808185be32c09de68806e9",
+        "path": "lab/factory/work/AR26-PILOT/W3-AR26-PILOT-20261202-r883-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-02T08:53:50.916125Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:58b46112e98b3a37548634042a29b8454b66911e37a80ce29ba3603ca0b17cbb",
@@ -31747,6 +31938,30 @@
       "scope": "Retrieval vocabulary hierarchy"
     },
     {
+      "id": "assertion:cfca6859c878508482c33815d055c3d08aea44aa3551bdb1c0676e106a7d498c",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:9cdd93687343598cd9195baa2d85ef13e8dd950477f182413e2cd75cb392d4b6"
+        ],
+        "artifact": [
+          "artifact:249d26f85d9116f0105268a9430330c6a01cd43774f978bb8a306578ae2277f1"
+        ],
+        "question": [
+          "question:ar26-constructive-closure"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ba15f4bf0a6556d8d7808185be32c09de68806e9",
+        "path": "lab/factory/work/AR26-PILOT/W3-AR26-PILOT-20261202-r883-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-02T08:53:50.916125Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:d00346442b1422055b9345d4b420045846a8894eece591cc8c67671933fcf7e4",
       "predicate": "algorithm_anchor",
       "roles": {
@@ -31912,6 +32127,30 @@
         }
       ],
       "authority": "attributed revision relation; no automatic replacement or support"
+    },
+    {
+      "id": "assertion:d296c0aca92851c276baeaeffe1a9364e3a45d1bf244f10e945656badf6aa7d0",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:45c45d41f1c2c6346dc76a6d67810b24b4067cf08ef78ed3e7e460ba265c69b2"
+        ],
+        "artifact": [
+          "artifact:249d26f85d9116f0105268a9430330c6a01cd43774f978bb8a306578ae2277f1"
+        ],
+        "question": [
+          "question:ar26-constructive-closure"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ba15f4bf0a6556d8d7808185be32c09de68806e9",
+        "path": "lab/factory/work/AR26-PILOT/W3-AR26-PILOT-20261202-r883-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-02T08:53:50.916125Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:d2da519495e103b00dca68aff85ce455a579c44a415a3e6e66c50659243f5c12",
@@ -32974,6 +33213,31 @@
       "asserted_by": "W2",
       "recorded_at": "2026-12-01T21:33:06.825789Z",
       "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:ede0264d1cf05d36169f166eacde447f757dc8d8611a5d76a8ad8c57c8eb2bdd",
+      "predicate": "used_method",
+      "roles": {
+        "record": [
+          "use:c8c92638416fd7354b76c9fb7f6a22e6ff966b876c3f1931262299985263c2da"
+        ],
+        "method": [
+          "method:288f61fa07cbe37d0e2794c1f3e2be34583d0401fa35824397a06cf01af4c43a"
+        ]
+      },
+      "scope": "ECA rules 30,90,110,184; periodic rings n=6,8,10; all 5376 states across twelve cases; frozen AR26 selector and dictionary",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "bd022d440a49dae635d7b92cf20f15f08ec8858b",
+          "path": "lab/factory/work/AR26-PILOT/W3-AR26-PILOT-20261202-r883-v1/PILOT-DATA.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3dbb856341c6bcd81d352afa414dd130381f13ce",
+          "path": "lab/factory/work/AR26-PILOT/W3-AR26-PILOT-20261202-r883-v1/pilot.js"
+        }
+      ]
     },
     {
       "id": "assertion:ef0b44ab6261d7a5e90d7f3db3d798cf03e15106da1ae202c120e15d02b1cc65",
@@ -34052,6 +34316,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "333353f89adebae25c72b389b78e9a2cc16b0b5b15bca078479b62126484ea24",
-  "content_sha256": "91cfb3e63edab35fe32b67c130a97e60183322b5428948ae8f3216f16532382f"
+  "methods_digest": "99248b9147a1b2d0e7e0eeb60fe9f9bf12dcc8c25080ba340ca6b52b8cd408e6",
+  "content_sha256": "5a486533ea8b1359486665e24ac23a6cf93612c980645e51cdb3551fc1c3879c"
 }

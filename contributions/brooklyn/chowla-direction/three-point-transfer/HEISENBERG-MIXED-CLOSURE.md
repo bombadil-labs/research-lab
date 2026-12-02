@@ -8,6 +8,11 @@ This extends the local input class of
 [REPLICATION](HEISENBERG-REPLICATION.md)(5)--(6); it does not establish a
 whole tower, reusable cluster construction or a Chowla estimate.
 
+**Follow-up:** [MIXED-EDGE-LIFT](HEISENBERG-MIXED-EDGE-LIFT.md) preserves
+the sharp original error literally in the asymmetric supplied-witness
+diagram, with a paid rational-mesh test and auxiliary connection bound.
+Mixed member construction and graph retention remain separate obligations.
+
 This is written contributor mathematics awaiting lab assessment, not an
 experiment, compiled formal proof or novelty claim. The group conventions,
 common-grid argument and polynomial lattice are those of

@@ -209,6 +209,11 @@ now preserves fine original horizontal provenance while paying the central
 connection defect with a separate, possibly larger intermediate budget.
 It reconstructs an actual integral output factor under explicit precision
 conditions. Repeated tolerance control and witness mass remain unpaid.
+The [mixed asymmetric edge lift](three-point-transfer/HEISENBERG-MIXED-EDGE-LIFT.md)
+now preserves the entire sharp old error literally from supplied exact roots
+and mixed member witnesses. It pays member rational compatibility and the
+auxiliary connection defect explicitly; constructing those witnesses and
+their central certificates on useful graph mass remains open.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

@@ -1643,6 +1643,15 @@
       }
     },
     {
+      "id": "artifact:e6329b66cf9b22f6793187489b15c3855c0858270765b8d5df478c365124732e",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "89a35fa6dd25cd5abffee7da78a3ef5def089d4c",
+        "path": "lab/factory/work/AN26-PILOT/W3-AN26-PILOT-20261202-r901-v1/BUNDLE-v2.json"
+      }
+    },
+    {
       "id": "artifact:e6a42dd9e5fab82567c371f9d1c973f9c7a89d544d070ce03db3a01c802aa93d",
       "kind": "ArtifactRevision",
       "ref": {
@@ -6761,6 +6770,44 @@
       ]
     },
     {
+      "id": "claim:6d75aa9879a9ce8bb2cb6254f65363c0e5232495c76e4b5dc6833768bc1f8852",
+      "kind": "ClaimRevision",
+      "logical_id": "AN26-pilot-continuity-controls",
+      "statement": "Rule184 reproduces the known particle-number density/current pair; no nonzero candidate in the frozen phase list is anti-invariant in the six cases. Two-step invariance alone is not anti-invariance.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "rules": [
+          204,
+          184,
+          90
+        ],
+        "ring_sizes": [
+          4,
+          6
+        ],
+        "candidate_count": 37,
+        "search_work_cap": 4000
+      },
+      "assumptions": [
+        "Integer equality and periodic sites"
+      ],
+      "limitations": [
+        "Restricted grammar only; known control, not novel conservation law"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "99a8a72f1a7381ba51118f85aa2685612bd425c2",
+          "path": "lab/factory/work/AN26-PILOT/W3-AN26-PILOT-20261202-r901-v1/PILOT-DATA.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "872dd868594a93ead1162875c76307629dc73731",
+          "path": "lab/factory/work/AN26-PILOT/W3-AN26-PILOT-20261202-r901-v1/pilot.js"
+        }
+      ]
+    },
+    {
       "id": "claim:6dcd09a2d9f99b61fb01b92ba68ac2afc461a78e99f5c7582d06fca2d2f1a800",
       "kind": "ClaimRevision",
       "logical_id": "DT26-T1-safe-domain",
@@ -6831,6 +6878,41 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "a87f1a8a2678923695ddb8ed0d9576935e1f6686",
           "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/eca54_output.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:70368fdc472b1d4d090fa11eea4f5d0087b29a339dccf8d6e9e52e120f8a5e3f",
+      "kind": "ClaimRevision",
+      "logical_id": "AN26-pilot-ring-dependent-dynamic",
+      "statement": "Within the frozen grammar, Rule 90 has an informative genuinely dynamic four-label P+X quotient at ring size four, whereas at ring size six no informative genuinely dynamic candidate closes.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "rules": [
+          90
+        ],
+        "ring_sizes": [
+          4,
+          6
+        ],
+        "candidate_count": 37
+      },
+      "assumptions": [
+        "P is global parity; X is x0 XOR x1; periodic ring; exact full census"
+      ],
+      "limitations": [
+        "Grammar and sizes only; no all-size statement"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "99a8a72f1a7381ba51118f85aa2685612bd425c2",
+          "path": "lab/factory/work/AN26-PILOT/W3-AN26-PILOT-20261202-r901-v1/PILOT-DATA.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "872dd868594a93ead1162875c76307629dc73731",
+          "path": "lab/factory/work/AN26-PILOT/W3-AN26-PILOT-20261202-r901-v1/pilot.js"
         }
       ]
     },
@@ -7147,6 +7229,45 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "94bba1938504e0068d86fbe83ba640903ebb2bfc",
           "path": "lab/factory/work/RH26-C1/W1-RH26-C1-20261124T1105Z-d4n7/SOURCE_MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:7cf1d887e047a0acaca3acf474ed07a28c2d66137b901af2b8815152788fcb68",
+      "kind": "ClaimRevision",
+      "logical_id": "AN26-pilot-bank-coverage",
+      "statement": "Under the recorded synthetic cap, witness bank proves 30 candidate-specific rejections but never improves informative distinct-partition coverage over the same-order early-exit baseline at the recorded checkpoints; full accounting verdict is inconclusive.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "rules": [
+          204,
+          184,
+          90
+        ],
+        "ring_sizes": [
+          4,
+          6
+        ],
+        "candidate_count": 37,
+        "search_work_cap": 4000
+      },
+      "assumptions": [
+        "Frozen grammar, exact label equality, fixed training split and synthetic cost weights"
+      ],
+      "limitations": [
+        "Prefix verifier-start counts incomplete; host and validation overhead unpriced",
+        "Not a general inefficacy or speed result"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "99a8a72f1a7381ba51118f85aa2685612bd425c2",
+          "path": "lab/factory/work/AN26-PILOT/W3-AN26-PILOT-20261202-r901-v1/PILOT-DATA.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "872dd868594a93ead1162875c76307629dc73731",
+          "path": "lab/factory/work/AN26-PILOT/W3-AN26-PILOT-20261202-r901-v1/pilot.js"
         }
       ]
     },
@@ -22665,6 +22786,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:299e944b04a31ec590148f27933621e1853a60a07a6905b7b309a6dc9cad3042",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:6d75aa9879a9ce8bb2cb6254f65363c0e5232495c76e4b5dc6833768bc1f8852"
+        ],
+        "artifact": [
+          "artifact:e6329b66cf9b22f6793187489b15c3855c0858270765b8d5df478c365124732e"
+        ],
+        "question": [
+          "question:an26-symbolic-observer-discovery"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "89a35fa6dd25cd5abffee7da78a3ef5def089d4c",
+        "path": "lab/factory/work/AN26-PILOT/W3-AN26-PILOT-20261202-r901-v1/BUNDLE-v2.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-02T10:57:37.154601Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:2a27d2a4a6db5f28f13e048c53db2eb4387a9104df30924ba406240f281cd104",
       "predicate": "representation_mapping",
       "roles": {
@@ -26260,6 +26405,30 @@
       ]
     },
     {
+      "id": "assertion:66fe19b598a2699778cfc792cb750112791a355e96f7f23e80a5282ceece72aa",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:70368fdc472b1d4d090fa11eea4f5d0087b29a339dccf8d6e9e52e120f8a5e3f"
+        ],
+        "artifact": [
+          "artifact:e6329b66cf9b22f6793187489b15c3855c0858270765b8d5df478c365124732e"
+        ],
+        "question": [
+          "question:an26-symbolic-observer-discovery"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "89a35fa6dd25cd5abffee7da78a3ef5def089d4c",
+        "path": "lab/factory/work/AN26-PILOT/W3-AN26-PILOT-20261202-r901-v1/BUNDLE-v2.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-02T10:57:37.154601Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:685d03212a163bc8b4a8d40c045cbfdc483d1651bc3dc99e9c4cffb2b1ce4089",
       "predicate": "indexed_by",
       "roles": {
@@ -28167,6 +28336,30 @@
         ]
       },
       "scope": "Retrieval vocabulary hierarchy"
+    },
+    {
+      "id": "assertion:890c8c5d4289dc4b394c4e340f6d1ad12f0e09ccd69c5db25d897c3e6b4c3047",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:7cf1d887e047a0acaca3acf474ed07a28c2d66137b901af2b8815152788fcb68"
+        ],
+        "artifact": [
+          "artifact:e6329b66cf9b22f6793187489b15c3855c0858270765b8d5df478c365124732e"
+        ],
+        "question": [
+          "question:an26-symbolic-observer-discovery"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "89a35fa6dd25cd5abffee7da78a3ef5def089d4c",
+        "path": "lab/factory/work/AN26-PILOT/W3-AN26-PILOT-20261202-r901-v1/BUNDLE-v2.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-02T10:57:37.154601Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:89326b0c28bcb876b061f38a2a0881951c4fab7fb2311def2512f313a1772c13",
@@ -34621,5 +34814,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "99248b9147a1b2d0e7e0eeb60fe9f9bf12dcc8c25080ba340ca6b52b8cd408e6",
-  "content_sha256": "a52b8386a82fb63575b632b680b4a6b6d160f332554c80c6710ef040989b664f"
+  "content_sha256": "e62259d2e908b13a6d2100c3ff2f04d67ca22a3b3b657c16ccc2ddce7894a4b6"
 }

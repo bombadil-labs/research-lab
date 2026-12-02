@@ -181,12 +181,135 @@ corrected central residual does not by itself pay the cost in (6).
 No general variable-error tower, nilsequence/U3 bound, quantitative
 RMS, full twisted M or Chowla proof follows.
 
+## Exact-input consistency of the actual dense horizontal construction
+
+The arbitrary rational/real split in (1) is not the split produced by the
+dense horizontal construction when all horizontal derivative errors vanish.
+Here is a conditional written consistency check of that ACTUAL algorithm,
+using the earlier contributor claims as dependencies, not re-proving them.
+It gives no stability estimate for nonzero derivative errors.
+
+Supply the input and full finite hypotheses of
+[HORIZONTAL-LIFT](HEISENBERG-HORIZONTAL-LIFT.md), with initial comparison
+precision h_0>1, initial density sigma, and zero horizontal derivative
+errors on every original edge. Horizontal constant errors may be nonzero.
+Write the original real slopes as (alpha_(0,x),zeta_(0,x)). Thus their
+edge differences equal the actual integral right slopes exactly.
+Use the two-coordinate product extension there to run ONE whole
+[QUADRATIC-TOWER](QUADRATIC-TOWER.md), including its LAYERS(2),
+LIFT-OR-RESTRICT(9), and TOWER(1)--(2) hypotheses. Set
+
+```text
+mu=.99 sigma^2/(176 E_pos),  Lprod=product_j t_j,
+h_T=Lprod h_0,              H=h_T/10,
+eta=mu/32,                 d=mu/512.
+```
+
+Here E_pos is the positional expansion constant. The top graph has
+density at least mu. Apply the finite scalar rationalization in
+[QUADRATIC-DERIVATIVE](QUADRATIC-DERIVATIVE.md)(4)--(7) first to alpha_T,
+then to zeta_T on the first retained original directed graph. These are
+linear coordinates themselves, not the quadratic coordinate 2b-a; there
+is no parity reconstruction or extra factor two. Its proof uses only
+the scalar edge tolerance, support, separation and positional geometry.
+For both applications it suffices to assume, for an integer k>=1,
+
+```text
+Q=(2P)^(2k),                 B_1=2k(2P)^(2k-1),
+M>=4/eta,                   k<=eta M/32,
+(eta M^2/16)^k > (k!)^2 11Y,
+2 log Q/log P <= eta M/16,
+H > 2(1+4P B_1)Q^2,         Q<=Y^10.                    (9)
+```
+
+The smaller second-stage density eta makes these sufficient for the
+first stage also, since every domain has size at most 11Y. These are
+top-precision conditions, not conditions imposed directly at h_0.
+
+**Exactness through the selected tower.** At one selected lift t_j,
+t_j alpha_(j,x)=alpha_(j-1,x)+n_x for actual integers n_x.
+The sharp scalar edge relation gives a real residual epsilon_j of size
+at most 1/h_j. If the preceding edge was exact, t_j epsilon_j is an
+integer. Its magnitude is at most 1/h_(j-1)<1, so it is zero.
+Induction gives exact edge relations at every recorded level and after
+every restriction, for both coordinates. This holds for the selected
+root branches; it does not replace them by more favorable roots.
+
+**Exactness of the constructed split.** Every path error in DERIVATIVE's
+collision proof now vanishes. Any of its eligible nontrivial closed
+walks gives (S-R)alpha_(T,x) in Z, with 0<|S-R|<=Q. Its nearest-integer
+construction therefore returns the exact rational torus value, with
+real residual beta_x=0. The same construction for zeta gives gamma_x=0
+on its further restriction. Even a different approximation satisfying
+the published certificate must agree: distinct rational torus values
+of denominator at most Q are at least 1/Q^2 apart, while B_1/H<1/Q^2.
+The residual bound is also less than 1/2, so the real residual is zero.
+
+**Common denominator and retained mass.** The first rationalization
+retains original directed density at least mu/32; the second at least
+mu/1024=d/2. The final undirected graph has minimum degree dM^2. Both
+constant reduced denominators r_1,r_2<=Q and unit-label conditions hold
+on this same final graph; the second restriction preserves the first.
+Assume the GRH congruence expansion input in
+[QUADRATIC-GLOBAL-PHASE](QUADRATIC-GLOBAL-PHASE.md), in its full prime
+range for moduli at most Y^10, with constants E_cong,c_cong and
+
+```text
+E_cong P^(2-c_cong)/M^2 <= d/2,
+E_pos  P^(2-c_pos) /M^2 <= d/2.                         (10)
+```
+
+Its degree-one count on the final graph gives, for i=1,2,
+phi(r_i)<=22 E_cong/d and r_i<=2(22 E_cong/d)^2. Consequently
+
+```text
+D=lcm(r_1,r_2) <= 4(22 E_cong/d)^4.
+```
+
+This is fixed at fixed initial density and expansion constants. Counting
+both traversals of the final undirected graph with positional expansion
+gives N_f>=dY/(2 E_pos). Let N_0 be the original number of vertices.
+At least one original direction per edge remains,
+so its original records number at least
+
+```text
+(d/2) N_f M^2 >= d^2 Y M^2/(4 E_pos)
+               >= d^2 N_0 M^2/(44 E_pos).               (11)
+```
+
+There is no intersection of independently selected coordinate sets here.
+These are sequential restrictions of one graph, with fixed positive mass.
+
+**Actual descent.** Real representatives satisfy
+Lprod alpha_(T,x)=alpha_(0,x)+n_x, and likewise for zeta. Multiplying
+the top rational part by Lprod and subtracting these actual integers
+does not enlarge D. The descended residual is
+U_x=Lprod(beta_x,gamma_x)=0, and the descended rational part equals
+the FULL original real slope vector. Its edge differences therefore
+equal the actual original integral right slopes, not merely congruences.
+No coprimality between Lprod and D is needed for this descent.
+
+In DRIFT-NORMALIZATION's prescribed subsequent construction,
+V=x_0 U_(x_0)=0 and delta_x=0, so its residual and common-drift gauges
+are identities. Thus (1)'s arbitrary zero-rational-part split is not
+the output of this dense exact-input route. This does not dispose of
+the local control, supply a full central lift, or extend to positive
+horizontal derivative errors. The next unresolved interface is whether
+actual nonzero-error provenance supplies useful control of the central
+connection after this selected split; small corrected central errors
+alone are still insufficient by (6)--(8).
+
 Brooklyn supplied the direction. In source session
 `codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a`, `/root` and
 `/root/derivative_audit` independently constructed this diamond and
 the size test; `/root/derivative_check` checked the matrix identities,
 free-output alternative, congruences and quantitative bound.
 They are preparation contributors, not independent lab reviewers.
+The same three preparation contributors derived and checked the exact-input
+consistency argument (9)--(11), including actual branch selection, sequential
+retention, denominator bounds and descent. This remains written mathematics,
+not an experiment, compiled formal proof or independent lab assessment.
 Requested assessment: (1)--(8), especially actual realizability,
 bounded versus unrestricted output, and the fine-provenance/density
-limitations. No canonical lab state or assessment is changed.
+limitations; also the conditional exact-input consistency check (9)--(11).
+No canonical lab state or assessment is changed.

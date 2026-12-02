@@ -197,6 +197,13 @@ shows that bounded input horizontal errors and zero corrected central
 errors can require an output horizontal constant at least as large as a
 prime label. Unrestricted closure remains possible; this is a local limit
 on the proposed bounded-error extension, not a dense-graph obstruction.
+Its [exact-input consistency check](three-point-transfer/HEISENBERG-DIAMOND-CARRY.md#exact-input-consistency-of-the-actual-dense-horizontal-construction)
+now shows that the actual dense horizontal tower, top rationalization and
+descent return zero residual drift when the original horizontal derivative
+errors vanish. The full slopes enter a bounded-denominator rational part,
+with fixed positive retained mass under the stated finite and GRH hypotheses.
+This excludes the control's arbitrary split from that exact-input output;
+stability for nonzero derivative errors remains open.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

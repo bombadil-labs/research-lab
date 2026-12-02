@@ -1,0 +1,63 @@
+{
+  "schema": "lab-frontdesk-authorization-v1",
+  "id": "authorize-an26-extra-question-slot-20261201-v2",
+  "user_decision_ref": "current-chat:2026-12-01:AlexNot-capacity-increase-and-resubmission",
+  "user_words": "Ok. The Alexnote submission was rejected due to no open slots, can we figure that out? It’s high enough prio that I’d add a slot",
+  "authorization_context": "The user explicitly authorizes one additional active-question slot for the previously rejected high-priority AN26 program. Increase only max_active_questions from 4 to 5. Re-submit the exact already authorized AN26 portfolio, with no scientific scope, model, schedule, concurrency, or budget change other than the named capacity limit. Preserve the original rejected authorization and receipt.",
+  "prior_authorization": {
+    "path": "lab/factory/authorizations/authorize-an26-symbolic-observer-discovery-20261201-v1.json",
+    "blob_sha": "4013aa7b3ee28eefd9254a1eb1ebf7a27ca65c56",
+    "original_command_id": "frontdesk:authorize-an26-symbolic-observer-discovery-20261201-v1",
+    "original_command_hash": "7c5f98b7ddd14dc41bcbc083514a8750fb5b49cb7f929855c7e43524634e7e4f",
+    "rejected_receipt": {
+      "commit": "fea181809489d736d3bb5d4742462960d613ce99",
+      "path": "lab/factory/receipts/FRONT_DESK/authorize-an26-symbolic-observer-discovery-20261201-v1.json",
+      "reason": "Active question capacity"
+    }
+  },
+  "execution_bounds": {
+    "scientific_unit_cap": 2,
+    "initial_design": "AN26-AUDIT",
+    "conditional_design": "AN26-PILOT",
+    "pilot_case_cap": 6,
+    "pilot_rules": [
+      204,
+      184,
+      90
+    ],
+    "pilot_ring_sizes": [
+      4,
+      6
+    ],
+    "target_hours": 48,
+    "review_required_per_result": true,
+    "existing_workers_only": true,
+    "terminal_synthesis_required": true,
+    "scope_packet_commit": "3931cf442a32a432fd4c69dbe3ba9752e5a77df9"
+  },
+  "command": {
+    "schema": "lab-command-v1",
+    "id": "frontdesk:authorize-an26-extra-question-slot-20261201-v2",
+    "type": "authorize_portfolio",
+    "expected_revision": 838,
+    "run_id": "frontdesk-AN26-extra-slot-20261201-v2",
+    "data": {
+      "program_id": "AN26-symbolic-observer-discovery",
+      "target_hours": 48,
+      "packet_ref": {
+        "branch": "main",
+        "commit": "3931cf442a32a432fd4c69dbe3ba9752e5a77df9",
+        "path": "lab/factory/research-programs/AN26-SYMBOLIC-OBSERVER-DISCOVERY.md"
+      },
+      "questions": [
+        {
+          "question_id": "an26-symbolic-observer-discovery",
+          "domain": "Bounded symbolic program induction for exact finite Boolean-CA observer closure, local charges and phase-two invariants, with source-authentic AlexNot method audit and counterexample-guided grammar design.",
+          "question": "Can a small frozen symbolic proposal language plus exact counterexamples identify grammar-minimal informative observers that close under CA dynamics, or short conserved density/current laws, with a defensible advantage over exhaustive grammar enumeration? Preserve full-observer closure, physical resource, finite-ring, and source-attribution boundaries.",
+          "first_test": "Read the frozen AN26 packet and source record, pin actual AlexNot primary source/code bytes at an immutable revision, inspect real reviewed prior coverage in AR26/ET26 and method graph, arrange eligible independent review; freeze AN26-AUDIT only. It must fix grammar, exact closure/conservation criteria, minimality objective, negative controls and source fidelity. The pilot is conditional on exact independent review, nonduplication and frozen grammar.",
+          "stop": "At most two scientific units: source/design audit plus, only if independently cleared, one exact six-case pilot (Wolfram rules 204/184/90 × periodic rings 4/6, all 2^n states). Preserve all counterexamples and nulls; rigorous distinction between grammar-relative minimality and general optimality, ring-specific observations and uniform laws, speculation and source proof. Use existing workers, normal review and terminal no_continuation=true. No unbounded search, more CA cases, expensive benchmarks, new schedules, graph mutations outside gateway, resurrection of stopped programs, or unauthorized follow-ons."
+        }
+      ]
+    }
+  }
+}

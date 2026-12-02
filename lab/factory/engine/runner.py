@@ -273,7 +273,15 @@ class Diagnostics:
     def save(self):
         self.data['updated_at']=now()
         self.path.write_text(json.dumps(self.data,indent=2)+'\n',encoding='utf-8')
-    def stage(self,name):
+    def stage(self,name,api=None):
+        # A phase boundary is a local diagnostic, not another network request.
+        if api is not None:
+            count=getattr(api,'request_count',0)
+            prior=getattr(self,'_last_request_sample',0)
+            previous=self.data.get('stage','initializing')
+            phases=self.data.setdefault('request_phases',{})
+            phases[previous]=phases.get(previous,0)+max(0,count-prior)
+            self._last_request_sample=count
         self.data['stage']=name;self.save()
     def fail(self,error,**identity):
         # The caller supplies only fixed role IDs, validated command IDs and
@@ -965,7 +973,7 @@ def main(api,diagnostics):
             live=bootstrap(live,{'branch':COORD,'blob':lsha,'imported_at':now()})
             api.put(COORD,POOL,live,lsha,'lab: guarded migration of drained pool; no research replay')
     if config.get('enabled'):
-        diagnostics.stage('storage-and-frontdesk')
+        diagnostics.stage('storage-and-frontdesk',api)
         # User-authorized storage-only migration. No new command, lease,
         # revision, scientific status, or approval transition. Preflight and
         # exact commit readback are performed by the same atomic writer.
@@ -982,19 +990,23 @@ def main(api,diagnostics):
     # Every wake scans the durable inbox, so coalesced workflow triggers don't lose commands.
     receipts=[]
     if config.get('enabled'):
-        diagnostics.stage('durable-inbox')
+        diagnostics.stage('durable-inbox',api)
         receipts=scan_inbox(api,config,diagnostics)
-        diagnostics.stage('projections')
+        diagnostics.stage('projections',api)
         s,ssha=api.json(COORD,POOL)
         if '_engine' in s:
-            graph=project_outbox(api,s)
+            from projection_cache import project_verified
+            policy,_=api.json('main','lab/factory/CONTROL.json')
+            graph=project_verified(api,s,policy,project_outbox,diagnostics)
+            diagnostics.stage('outbox-reconciliation',api)
             s=reconcile_projected_outbox(api,s,ssha,graph)
+            diagnostics.stage('display-projections',api)
             refresh_views(api,s);print('Graph projection:',json.dumps(graph))
             # A read-only state audit on every existing gateway invocation.
             # It diagnoses blocked progress; it never executes recovery or
             # asserts that a remote scheduler process has terminated.
             from liveness_audit import inspect as inspect_liveness
-            diagnostics.stage('state-audit')
+            diagnostics.stage('state-audit',api)
             audit_control,_=api.json('main','lab/factory/CONTROL.json')
             diagnostics.data['state_audit']=inspect_liveness(s,now(),audit_control)
             diagnostics.save()
@@ -1008,12 +1020,13 @@ def main(api,diagnostics):
             # cannot consume scientific slots or mutate POOL. A broken feed
             # must not stop the ordinary gateway from admitting useful work.
             try:
-                diagnostics.stage('discovery')
+                diagnostics.stage('discovery',api)
                 from discovery_host import run as ingest_discovery
                 discovery_control,_=api.json('main','lab/factory/CONTROL.json')
                 print('Discovery:',json.dumps(ingest_discovery(api,s,discovery_control,config,now())))
             except Exception as error:
                 diagnostics.fail(error)
+    diagnostics.stage('finished',api)
     print(json.dumps({'receipts':receipts}))
 
 def run_with_diagnostics():

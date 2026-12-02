@@ -12,6 +12,11 @@ with exponentially large residual moduli. This lower bound does NOT
 include endpoint gates, P-degree projections or prohibited-site cuts.
 The remaining signed arithmetic estimate, and Chowla, are unproved.
 
+**Subsequent conditional reduction:** [FULLY-LIT-VECTOR.md](FULLY-LIT-VECTOR.md)
+absorbs the complete second row before arithmetic conditioning. Under
+Dirichlet GRH and the adopted uniformity inputs, it removes all nonempty
+omitted-subset terms in aggregate L2. The fully lit moment is still open.
+
 ## Setup and the exact padding law
 
 The parent is f4e3772be2158dd1a199b01a3d425fb286607242. Use the

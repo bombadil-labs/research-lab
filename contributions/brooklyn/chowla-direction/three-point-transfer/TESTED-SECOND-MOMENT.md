@@ -28,6 +28,10 @@ The later [padding-modulus split](PADDING-MODULUS-SPLIT.md) shows that
 an aggregate over the actual bins suffices, and pays the small residual
 padding-modulus sector at that aggregate scale. It does not prove the
 remaining aggregate or the uniform per-bin estimate stated below.
+The later [fully lit vector reduction](FULLY-LIT-VECTOR.md), under
+Dirichlet GRH and the adopted product-uniformity inputs, makes the
+centered and fully lit tested vectors asymptotically equal in aggregate
+L2. It leaves the fully lit aggregate moment unproved.
 
 ## Source, parameters and the actual test vector
 

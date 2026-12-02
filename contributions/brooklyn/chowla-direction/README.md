@@ -73,8 +73,11 @@ now pays gate freezing directly in the full weighted integer cross sum.
 Arithmetic cancellation and its aggregation across the resulting cells
 remain unproved. A [padding-modulus split](three-point-transfer/PADDING-MODULUS-SPLIT.md)
 now pays the small residual-modulus sector in the sum over all bins and
-shows that an aggregate tested moment suffices. The large-modulus
-arithmetic estimate remains open. Earlier
+shows that an aggregate tested moment suffices. A subsequent
+[fully lit vector reduction](three-point-transfer/FULLY-LIT-VECTOR.md)
+shows, under Dirichlet GRH and the adopted product-uniformity inputs,
+that all nonempty omitted-subset terms vanish in aggregate squared norm.
+The fully lit tested-vector bound remains unproved. Earlier
 open-input statements above record the preceding stages. The
 [finite-iteration audit](three-point-transfer/QUADRATIC-ITERATION.md)
 proves a conditional quadratic tower construction but finds that its

@@ -219,6 +219,11 @@ now constructs one root serving every supplied member with unchanged
 first-anchor errors and budgets. The selected second-anchor identity keeps
 the same rational denominator exactly, without a new mesh test. Producing
 the old family comparisons from graph data remains a separate obligation.
+Its [two-external-neighbor construction](three-point-transfer/HEISENBERG-MIXED-FAMILY-LIFT.md#two-external-neighbors-supply-the-old-comparisons)
+now produces every ordered comparison from two supplied mixed stars and,
+with two distinct internal labels, feeds the same-denominator root theorem.
+The explicit budgets do not yet count eligible stars or pay propagation
+through a growing region from one fixed original tolerance.
 Arithmetic centering,
 quantitative RMS control and the full twisted moment remain missing.
 

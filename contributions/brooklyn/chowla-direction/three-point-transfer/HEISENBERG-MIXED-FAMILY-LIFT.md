@@ -6,6 +6,10 @@ root retaining EVERY first-anchor error literally. The root keeps the same
 rational horizontal denominator. Here the actual second-anchor identity
 supplies rational compatibility exactly; no new mesh test is needed.
 
+The second construction below supplies all the old pair comparisons from
+two actual external-neighbor stars, with explicit budgets. It still assumes
+those stars are supplied; it does not count them in an input graph.
+
 This extends the first, two-anchor part of
 [FAMILY-LIFT](HEISENBERG-FAMILY-LIFT.md), using its exact fiber bijection
 and the reconstruction in [MIXED-CLOSURE](HEISENBERG-MIXED-CLOSURE.md).
@@ -206,12 +210,143 @@ therefore survive simultaneously. Covariance makes the intermediate and
 twice-gauged output errors exactly the corresponding first-anchor errors
 pulled back by p. Their budgets and target connection are unchanged.
 
-This is one supplied family operation. It does not produce its old two-anchor
-comparisons from external common neighbors, count enough families, reconcile
-different selected roots, or pay the internal tolerances and graph losses of
-a full tower. In particular the absence of a member/fiber loss here is not
-a positive-density theorem for the original graph. No general variable-error
-tower, nilsequence/U3 bound, quantitative RMS, full twisted M or Chowla follows.
+This first construction assumes the old two-anchor comparisons. The next
+construction supplies them from two external stars. Neither counts enough
+families, reconciles different selected roots, or pays the internal tolerances
+and graph losses of a full tower. The absence of a member/fiber loss is not
+a positive-density theorem for the original graph.
+
+## Two external neighbors supply the old comparisons
+
+Let the members be (g_i,r_i), r_i in[P,2P], and let v,w be two external
+polynomial maps with distinct prime labels p,q in[P,2P], P>=3. Supply
+
+```text
+D_p g_i=a_i D_(r_i)v alpha_i,
+D_q g_i=b_i D_(r_i)w beta_i,      alpha_i,beta_i in Lambda. (9)
+```
+
+Here a_i,b_i denote actual ERROR maps, not the vertex constants used above.
+Their source intervals are J/(p r_i), J/(q r_i), with derivative scales
+equal to those lengths. Give all members and external maps positive
+positions, centers with one common proportionality factor, and shared T,S
+gauges as above. Supply the common drift V, rational parts cleared by the
+same D, actual rational-slope matching on every star edge, normalized
+intermediate vertex constants, and budgets (2) with epsilon,K,B on each
+star edge. There is no requirement for a v-w edge, nor a bound on central
+error values. Write x_v,x_w for the external positions.
+
+Put B_pair=2B+2K(1+K). If
+
+```text
+4epsilon<1,
+H_ij=L/(r_i r_j)>=1000P^2 max(1,B_pair) for all i,j,      (10)
+```
+
+then EVERY ordered member pair has an actual integral comparison
+
+```text
+D_(r_j)g_i=c_ij D_(r_i)g_j gamma_ij,   gamma_ij in Lambda,
+c_ij(z)=a_i(r_j z/p) a_j(r_i z/p)^(-1).                  (11)
+```
+
+On J/(r_i r_j), the original and intermediate horizontal budgets are
+2epsilon and 2K; the corrected-central budget is B_pair, with the actual
+pair connection. The formula retains the entire first-star error product.
+It also covers self-pairs and equal-label pairs; c_ii is the identity.
+
+To prove this, put U=D_(r_j)g_i, W=D_(r_i)g_j. Eliminating the SAME external
+map in the two p-star comparisons gives, in the actual noncommutative order,
+
+```text
+D_p U=[(D_(r_j)a_i)(D_(r_i)a_j)^(-1)] D_p W
+                         [(D_(r_i)alpha_j)^(-1)D_(r_j)alpha_i]. (12)
+```
+
+There is an analogous q-identity. After pullback to J/(r_i r_j), each factor
+matches its old interval and scale exactly. The shared external T gauge,
+and then the shared external S gauge, cancel between the two factors.
+No conjugation by an uncontrolled orbit is introduced. After S the error
+horizontals are constant, so BCH adds only a constant to the central log.
+
+The connection cost is not zero automatically. For the p-star let A_i,A_j
+be the actual right horizontal constants of alpha_i,alpha_j and define
+
+```text
+h_i=(p/x_i-r_i/x_v)V,     h_j=(p/x_j-r_j/x_v)V,
+d_i=(r_j/p)h_i,          d_j=(r_i/p)h_j.
+```
+
+The right constant in (12) is A_i-A_j. With the usual actual pair connection,
+L_pair(A)=-(r_j/x_i+r_i/x_j)[A,V]/2, the pulled connection difference is
+exactly
+
+```text
+Delta=(r_j L_i-r_i L_j)/p-L_pair(A_i-A_j)
+     =([A_i,d_j]-[A_j,d_i])/2.                          (13)
+```
+
+In each star's actual horizontal value equation, the terms at its source
+anchor are parallel to V, and hence disappear in these brackets. The
+normalized vertex constants and native K bounds give
+|d_i|,|d_j|<=K/H_ij and H_ij|Delta|<=2K(1+K). Thus the p-child's corrected
+central budgets are bounded by B_pair. The q-child has the same estimate.
+This derives the two child certificates directly from the stars.
+
+Pair rational compatibility also follows from the stars, rather than being
+assumed for the new complete family. The p-star gives
+
+```text
+p(r_j R_i-r_i R_j)
+ =r_j(pR_i-r_iR_v)-r_i(pR_j-r_jR_v) in Z^2.
+```
+
+The q-star gives the q multiple integral. Bezout implies
+r_jR_i-r_iR_j is integral, with no new denominator or mesh test. The actual
+intermediate slope of (11) is (r_j/x_i-r_i/x_j)V. Consequently that rational
+difference is the ACTUAL output right slope, as required in (1)--(2).
+
+Finally apply the mixed reconstruction to (12) and its q counterpart.
+Each original pulled horizontal bound is at most 2epsilon. Condition (10)
+forces agreement of their horizontal errors and actual right constants,
+then kills the central derivative discrepancies on the original lattice.
+Adjust only the q-child's remaining integer central constant. The p-child
+error remains literally (11), giving an integral gamma_ij. This argument
+does not change any member map, so it works simultaneously for all ordered
+pairs. In particular it has not selected a different representative per pair.
+
+## From the two stars to one root
+
+If the member family has two DISTINCT INTERNAL labels r_a,r_b, select those
+members as the anchors for (1)--(8), using the complete comparisons (11).
+The external p!=q condition alone does not guarantee such internal labels.
+Other repeated labels are permitted. The family input budgets are
+epsilon'=2epsilon, K'=2K, B'=B_pair, so its auxiliary central budget is
+
+```text
+B_star=2B_pair+2(2K)(1+2K)=4B+8K+12K^2.
+```
+
+In addition to (10), require 6epsilon<1 and
+L/r_i>=1000P^2 max(1,B_star) for every member. A convenient sufficient
+joint prescription for both the pair and root steps is
+
+```text
+6epsilon<1,       L>=4000P^4 max(1,B_star).               (14)
+```
+
+Indeed r_i r_j<=4P^2 and r_i<=2P; also B_star>=B_pair. The family theorem
+then supplies one root exact at the selected first internal anchor and
+retains c_ai(z/r_a) literally for every member. Its output budgets remain
+2epsilon,2K,B_pair. B_star pays eligibility only; it is not the output
+central error budget. The root retains the same D and all members.
+
+This constructs the complete-family input and one root from TWO SUPPLIED
+STARS. It does not count eligible stars, ensure two internal labels on
+useful graph mass, or reconcile roots selected from different stars.
+Repeated tolerance costs and all whole-tower graph budgets remain unpaid.
+No general variable-error tower, nilsequence/U3 bound, quantitative RMS,
+full twisted M or Chowla follows.
 
 Brooklyn supplied the direction. In source session
 `codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a`, `/root` proposed using the
@@ -220,6 +355,10 @@ synthesized the statement; `/root/derivative_audit` checked the covariant
 root, native-domain defect and simultaneous selection; `/root/derivative_check`
 checked exact denominator preservation, member compatibility and integral
 reconstruction. These are preparation contributors, not independent lab
-reviewers. Earlier notes retain transitive attribution. Requested assessment:
-(1)--(8), especially construction versus assumed member certificates and
-the same-denominator conclusion. No canonical lab state or assessment changes.
+reviewers. The same three contributors derived and checked the two-external-
+neighbor construction (9)--(14), its actual right factors, connection defect,
+pair rational compatibility and finite composition with the root theorem.
+Earlier notes retain transitive attribution. Requested assessment: (1)--(14),
+especially construction versus assumed certificates, same-denominator
+preservation and supplied stars versus graph-wide availability. No canonical
+lab state or assessment changes.

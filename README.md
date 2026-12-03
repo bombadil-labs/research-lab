@@ -71,6 +71,9 @@ generalization or composition receives its own assessment.
   extraction and independent assessment.
 - [Method cartography](lab/factory/engine/METHOD_CARTOGRAPHY.md): information
   carried across a route, failed transfers and scoped compositions.
+- [Operation cards](lab/factory/engine/OPERATION_CARDS.md): a structurally
+  searchable, non-exclusive repertoire of the same scoped methods and their
+  applications, with original evidence and assessments retained.
 - [Live method catalog](https://github.com/bombadil-labs/research-lab/blob/research/project-coordination/lab/factory/knowledge/METHODS.json)
   and [attributed graph](https://github.com/bombadil-labs/research-lab/blob/research/project-coordination/lab/factory/knowledge/GRAPH.json).
 

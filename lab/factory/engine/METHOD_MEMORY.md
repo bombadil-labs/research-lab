@@ -55,6 +55,13 @@ Workers never edit these shared projections, POOL or archives.
 
 ## Retrieval
 
+The optional [operation-card view](OPERATION_CARDS.md) exposes the same exact
+methods through their structural inputs, outputs, guards and procedures. Use
+`--operation-cards` with the existing query and context flags to search that
+expanded vocabulary. The shared repertoire has non-exclusive concept contexts;
+viewing a method there leaves its original applications and evidence intact.
+It introduces no new mandatory sidecar, inferred equivalence or method assessment.
+
 `engine/methods.py` is a local standard-library CLI. Download the catalog at an
 exact coordination commit, then query the local copy:
 

@@ -240,7 +240,7 @@ def method_key(ref):
     return 'method:' + digest(identity_ref(ref))
 
 
-def project(records, concepts):
+def project(records, concepts, *, include_operation_cards=True):
     records = list(records)
     validate_concepts(concepts)
     methods, uses, assessments = {}, {}, {}
@@ -302,6 +302,9 @@ def project(records, concepts):
               'unresolved_references': unresolved,
               'cartography': project_cartography(records),
               'cost_warning': 'Historical unmeasured costs are unknown. No aggregate improvement is inferred.'}
+    if include_operation_cards:
+        from operation_cards import project as project_operations
+        result['operation_repertoire'] = project_operations(result)
     result['content_sha256'] = digest(result)
     return result
 
@@ -312,7 +315,8 @@ def normalize(value):
 
 
 def search(catalog, query='', *, context=None, concepts=(), source=None, target=None,
-           relation=None, reviewed_only=False, include_inapplicable=False, limit=5):
+           relation=None, reviewed_only=False, include_inapplicable=False, limit=5,
+           structural=False):
     require(catalog.get('schema') == CATALOG_SCHEMA, 'Method catalog schema')
     require(type(limit) is int and 1 <= limit <= 50, 'Bounded result limit')
     require(relation is None or relation in MAPPINGS, 'Unknown mapping relation')
@@ -354,6 +358,9 @@ def search(catalog, query='', *, context=None, concepts=(), source=None, target=
         if (source or target or relation) and not mappings:
             continue
         hay = normalize(' '.join([method['title'], method['purpose'], *method.get('aliases', [])]))
+        if structural:
+            from operation_cards import structural_text
+            hay += ' ' + normalize(structural_text(method))
         score = len(words.intersection(hay.split())) + 4 * len(query_concepts.intersection(expanded))
         matched_anchors = []
         for anchor in method.get('algorithm_anchors', []):
@@ -443,6 +450,9 @@ def extend_graph(graph, catalog):
             aid = 'assertion:' + digest(a); assertions[aid] = {'id': aid, **a}
     from method_cartography import extend_graph as extend_cartography
     extend_cartography(nodes, assertions, catalog)
+    if 'operation_repertoire' in catalog:
+        from operation_cards import extend_graph as extend_operations
+        extend_operations(nodes, assertions, catalog)
     graph.update(nodes=[nodes[k] for k in sorted(nodes)], assertions=[assertions[k] for k in sorted(assertions)],
                  methods_digest=catalog['content_sha256'])
     graph.pop('content_sha256', None)
@@ -463,6 +473,8 @@ if __name__ == '__main__':
     actions.add_argument('--compose-route', help='Return an unregistered candidate with its full expansion')
     actions.add_argument('--find-routes', help='JSON file with initial/goal states and optional bounded budgets')
     actions.add_argument('--interchanges', help='State-sensitive interchange hints with a separate sparse-route lane')
+    actions.add_argument('--operation-cards', action='store_true',
+                         help='Optional structural views of exact methods, with their original conditions and evidence')
     args = parser.parse_args()
     catalog = json.loads(Path(args.catalog).read_text())
     if args.check_route or args.compose_route or args.find_routes or args.interchanges:
@@ -474,6 +486,11 @@ if __name__ == '__main__':
         else:
             action = routes.candidate if args.compose_route else routes.check_route
             output = action(request, routes.catalog_resolver(catalog), reviewed_only=args.reviewed_only)
+    elif args.operation_cards:
+        import operation_cards
+        output = operation_cards.search(catalog, args.query, context=json.loads(args.context),
+                                        concepts=args.concept, source=args.source, target=args.target,
+                                        relation=args.relation, reviewed_only=args.reviewed_only, limit=args.limit)
     else:
         output = search(catalog, args.query, context=json.loads(args.context), concepts=args.concept,
                         source=args.source, target=args.target, relation=args.relation,

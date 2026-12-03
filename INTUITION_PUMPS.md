@@ -15,6 +15,8 @@ An intuition may be worth keeping before we can formalize it. A failed translati
 
 **Purpose:** let Myk’s particular frame help discover standalone rigorous contributions to the actual Yang–Mills problem. Not prove Turtle Beam, vindicate Wet Math, or make every calculation fit a preferred mythology. Distinctive provenance is valuable; mathematical novelty is a separate question to investigate.
 
+**Scope extension, December 3, 2026:** the purpose and YM-facing entries above preserve this notebook’s origin. Section 9 adds questions about a shared repertoire of methods across the lab’s programs, following Myk’s discussion of abstraction, generative addressing, Shadow Walker, and rhizomatic cultivation. These additions are provisional interpretations and proposed discriminating checks. They do not make Wet Math a required explanation, activate a study, or promote a research claim.
+
 ### Start here
 
 - **For orientation:** read “The originating frame” and the quick atlas.
@@ -94,6 +96,12 @@ The titles below are handles, not conclusions. The detailed entries preserve the
 | IP-10 | A rigid link may belong to a flexible block | From microscopic worst cases to collective physical-scale response |
 | IP-11 | Possible is not robustly available | From existence of a repair to its measure and compatibility |
 | IP-12 | A proof failure is information about the chosen story | From repeating an estimate to identifying what its description hid |
+| IP-13 | The operation can become another input | From an implicit commitment to a choice that can be inspected and bound again |
+| IP-14 | A shape might become an address | From finding a described object to constructing through specified relations |
+| IP-15 | A useful move can grow in many places | From one transfer between domains to a shared, non-exclusive repertoire |
+| IP-16 | The walk changes what can be reached | From a collection of conclusions to paths, operations, and situated encounters |
+
+IP-13 through IP-16 belong to the December 3 extension in section 9; their scope is broader than the original YM-facing entries.
 
 **Authorship:** the originating vocabulary and anti-reification orientation are Myk’s. The numbered handles, literature correspondences, and proposed tests below are assistant syntheses developed in conversation. Their usefulness and attribution should be revised openly, not silently.
 
@@ -388,3 +396,107 @@ Current scientific outcomes belong in [the claim registry](CLAIMS.json), immutab
 The lab should be able to move between that question and an exact mathematical obligation without pretending either register exhausts the other.
 
 Keep the strange image. Try the precise translation. Let the result change the story without erasing where the question came from.
+
+---
+
+## 9. December 3 extension — a repertoire that can keep growing
+
+**Origin and status:** Myk’s December 3, 2026 discussion supplies the questions about operators becoming values, abstraction and concretion, generative addressing, and a shared higher-order repertoire. The handles, distinctions, and proposed checks below are assistant formulations offered for further revision. Myk’s essay and the pinned Shadow Walker sources are separate antecedents, identified below. Nothing in this extension reports a new experiment or an assessed general theory.
+
+### IP-13 — The operation can become another input
+
+In *Thinking Like a Function*, Myk presents functions as relations. Abstraction exposes another input column; concretion fixes a value and permits that constant column to become implicit. The original square function remains a slice of the more general exponentiation relation. Operations can themselves occupy input positions, and the essay explores composition through joins between compatible columns. These are the essay’s working representations, not a claim that every use of the word abstraction is identical. [F1]
+
+The present question is what happens when a commitment that previously organized our reasoning becomes something we can reason about. A chosen operation, representation, boundary, or criterion may become an explicit input. Binding it again in a particular situation produces a concrete use. This movement can expose assumptions that were formerly carried implicitly.
+
+**Question:** what can we vary without losing the relation that made the original use work, and what must be supplied again when we bind the operation elsewhere?
+
+**Lab-facing possibility:** preserve both an operation’s situated uses and a candidate reusable description of its inputs, outputs, prerequisites, preserved relations, and procedure. Where context affects the result, include it in the interface or state the restriction. Treat a new abstraction and each materially different instantiation as claims with their own scope; a familiar name does not establish interchangeability.
+
+The relational picture also lets us change which position is unknown: execute an operation on an input, solve for an input, or seek an operation satisfying an input/output/context contract. These are different computational tasks. Changing the unknown does not guarantee existence, uniqueness, or comparable cost. Several realizations may meet the same observable contract; an address may identify that acceptable family rather than one privileged implementation.
+
+**Where the translation can fail:** exposing another parameter can merely move an unresolved choice into an argument. A relation can specify the right answer without providing a way to compute it. Removing a column after fixing its value is different from forgetting a variable that still matters. An operator-valued input is a representational affordance, not evidence that a system discovers useful operators or selects them well.
+
+**Status:** sourced intuition and an open methodological hypothesis. Preserve the return movement into concrete conditions; abstraction alone is not the proposed accomplishment.
+
+### IP-14 — A shape might become an address
+
+An address can help us retrieve something already catalogued. A recipe can also tell us how to make something we have not yet encountered. Myk’s generative-addressing question asks whether a useful relational description can sometimes do the latter: organize a construction through constraints, operations, and composition, so the description participates in reaching its referent.
+
+**Question:** does the proposed address provide a constructive route, or does it only describe what a successful search would eventually find?
+
+Keep four candidate explanations distinguishable, even when a practical system uses several together:
+
+| Candidate source of benefit | What might improve | What would discriminate it |
+| --- | --- | --- |
+| Better search | Candidate ordering, pruning, or navigation through a fixed space | Compare against ordinary search with the same information, tools, and budget; count unsuccessful candidates too |
+| Amortized experience | Earlier training, exploration, or retrieval reduces repeated effort | Report preparation cost and per-use cost separately; check reuse on genuinely new tasks |
+| Composition of available primitives | Known operations combine into a useful procedure | Identify the actual composition, compatible interfaces, inherited assumptions, and the extra work needed to verify it |
+| Constructive addressing | A relational specification and available operations yield a derivation or construction for the target | Supply that construction and its obligations before inspecting the held-out answer; distinguish generation from retrieving a remembered instance |
+
+These are proposed distinctions for assessment, not an ordering from inferior to superior reasoning. Useful search or amortization would still be useful. Their success would not, by itself, establish the stronger constructive claim.
+
+**Lab-facing possibility:** ask for a small, inspectable case in which the same target is approached through ordinary problem formulation and through the proposed relational address. Record what the address makes available, the operations actually executed, and the checks connecting the construction to the original target. Preserve an unsuccessful construction as evidence about the attempted address.
+
+**Where the translation can fail:** a unique specification need not be efficiently constructible. Compactly naming an object can conceal expensive search, unavailable primitives, an undecidable subproblem, or a large precomputed table. A description invented after seeing the answer is not evidence that it would have helped produce the answer. Verification and adaptation can consume the apparent saving.
+
+**Status:** a question about mechanisms and costs. No universal shortcut, new complexity class, or measured research advantage is asserted.
+
+### IP-15 — A useful move can grow in many places
+
+Myk’s correction is essential: an operation belongs to no one territory. Extracting a reusable capacity adds possibilities; it need not remove the operation from its existing uses or erase the conditions in which it became visible. Its provenance still matters for attribution and checking. Provenance does not make the originating domain its exclusive conceptual home.
+
+The cultivation goal is a **shared higher-order repertoire**. We may learn ways to select, compose, adapt, and evaluate operations as well as collecting the operations themselves. A transfer from one named domain to another is one realization of this goal. Other realizations include several domains contributing to one construction, multiple implementations of a related capacity, or a new local use that needs no cross-domain story at all.
+
+**Question:** what becomes possible when a useful capacity is available to several lines of inquiry, and what conditions prevent those uses from being collapsed into a false equivalence?
+
+**Lab-facing possibility:** retain original applications, failed adaptations, scoped generalizations, and newly assessed compositions together. A reusable description should state mechanics and conditions; it may remain partial. Shared use does not require one universal hierarchy, one privileged root, or a compulsory canonical decomposition. Competing abstractions can coexist until a task makes their differences consequential.
+
+“Rhizome” names this non-exclusive, branching and reconnecting cultivation image. It is not a theorem that every domain has the same underlying ontology. Higher-order here means that operations can participate in other operations; it need not imply a final superior level that owns the rest.
+
+Myk also insists that deterritorialization already involves reterritorialization. A shared vocabulary, interface or set of primitives is itself a new organizing context. The question becomes what that context makes possible, what it excludes, and how it can remain revisable. The repertoire is allowed to organize work without claiming to have escaped all organization.
+
+The lab’s initial [operation-card view](lab/factory/engine/OPERATION_CARDS.md) implements a modest part of this direction: structural retrieval over exact existing method revisions, with many-to-many context links and original evidence intact. It does not identify a universal operation behind similar cards or construct a new one from a specification.
+
+The Class IV association remains a question: can a repertoire retain useful organization while leaving room for new combinations and revisions? To make a stronger claim, specify the dynamics, observables, and comparison. Graph growth, semantic richness, or an evocative balance between rigidity and dissolution does not establish a cellular-automaton class, criticality, or a common physical law.
+
+**Where the translation can fail:** over-generalization can strip away the conditions that made a move valid. A growing catalogue can accumulate near-duplicates, incompatible interfaces, and retrieval cost. A successful original application does not validate every later adaptation, and a failed adaptation does not erase the original use.
+
+**Status:** Myk’s cultivation direction, with assistant-proposed assessment questions. It does not require every finding to yield a method or every pair of lines to connect.
+
+### IP-16 — The walk changes what can be reached
+
+Shadow Walker supplies an existing design vocabulary for this question. Its pinned cartography synthesis distinguishes visited arrivals from sensed waypoints, executable operations from resemblances, and situated applications from their reusable descriptions. Encounters may yield correspondence, tension, mismatch, partial overlap, convergence, or none. The accompanying types keep reported semantic shifts separate from externally produced representation measurements and label operations and constraints as candidates. [S1, S2]
+
+**Question:** which path, encounter, or attempted operation changed what was addressable next, and can we preserve that change without pretending to have measured the model’s internal geometry?
+
+**Lab-facing possibility:** use path, provenance, sibling alternatives, observations, constraints, and failed applications as information for later inquiry. Distinguish a proposed connection, an executed application, and an independently verified result. A map can help select a next move without certifying that move or revealing a complete pre-existing territory.
+
+**Where the translation can fail:** a rich narrative about a transition may be post hoc. The walk’s own report is not a hidden-state measurement or a reproducibility guarantee. Recorded affordances may not survive a changed model, task, context, or resource budget. A field in a schema demonstrates representational capacity, not that a scientific benefit was implemented or measured.
+
+**Status:** a source-pinned design connection and a proposed research question. This notebook neither changes Shadow Walker nor imports its candidates into the lab’s accepted knowledge graph.
+
+### Preserve the shape without fitting every case to it
+
+The hypothesis should be allowed to find predecessors. Myk explicitly rejected treating an early case such as AlphaGo as a rebuttal merely because it predates 2026. Historical cases can clarify which relationships were already available and what may later become broader, cheaper, more composable, or more visible. Neither a recent cluster of striking examples nor a list of predecessors establishes that diffusion story by itself.
+
+Two different questions must remain visible in every case: **what relationship makes the resulting artifact work**, and **what evidence shows how that relationship entered the discovery process**. A theorem that reorganizes operators does not, by itself, reveal the process by which its author or model discovered it. Attribution, a retrospective account, a preserved trace, a successful replay, and an intervention support different inferences.
+
+If a bounded study is later authorized, the following would help distinguish a useful hypothesis from a vocabulary that can redescribe anything:
+
+- **Freeze a small corpus before scoring it.** Record inclusion rules, source versions, ordinary cases, and known failures. Keep exploratory examples separate from evaluation cases. Preserve every exclusion and classification change.
+- **Hold out independent domains.** Develop the proposed description on one set of cases, then test it on domains selected without using the favored examples or their answers. Distinguish a genuinely independent holdout from a renamed variant of the same construction.
+- **Keep ordinary controls competitive.** Compare with the domain’s normal explanation, standard problem solving, ordinary retrieval, and available search or composition methods under comparable information and budgets. Name any difference that cannot be matched. Do not require a Wet Math, Turtle Beam, or rhizome interpretation from either condition.
+- **Let mismatch and null results survive.** Permit no useful extraction, no correspondence, a failed adaptation, a cheaper conventional solution, or a claim that remains unclassifiable. Check false connections as well as missed ones. Do not refine definitions against a holdout and continue calling it held out.
+- **Account for the complete cost.** Separate one-time preparation and learning from retrieval, selection, adaptation, execution, verification, and maintenance. Report uncertainty, failures, and human or model effort. A shorter final explanation is not automatically a cheaper discovery process.
+- **Verify independently at the claimed level.** Preserve source and result pins, contributor roles, assumptions, and the actual construction. Obtain the appropriate separate assessment. A correct output, a useful navigation aid, an efficient method, and a measured discovery mechanism require different checks.
+
+The immediate purpose is to preserve questions and their possible discriminators. These notes do not assign experiments, revise admission rules, or set a required result. Existing method-memory, cartography, research-contract, and review boundaries continue to apply.
+
+### Sources for the December 3 extension
+
+- **[F1] Myk, Thinking Like a Function.** [Original essay](https://myk.pub/thinking-like-a-function-16), reopened December 3, 2026. Parts 3–6 provide the abstraction/concretion, operation-as-input, and relational-composition antecedents. The live page is not an immutable publication snapshot; no publication date is inferred here.
+- **[S1] Shadow Walker, latent-space cartography design synthesis.** [Pinned source](https://github.com/bombadil-labs/shadow-walker/blob/d1656bd781fb2f30ecab101aaee4e2f92e103abc/docs/cartography-synthesis.md), read at commit `d1656bd781fb2f30ecab101aaee4e2f92e103abc`. A design source, not evidence of a measured cognitive mechanism.
+- **[S2] Shadow Walker, cartography domain types.** [Pinned source](https://github.com/bombadil-labs/shadow-walker/blob/d1656bd781fb2f30ecab101aaee4e2f92e103abc/packages/domain/src/cartography.ts), read at the same commit. The declarations preserve candidate status, encounter outcomes, and the distinction between reported shift and external measurement; declarations alone do not establish runtime or research outcomes.
+
+The originating December 3 discussion is attributed to Myk; the present extension is an assistant-prepared record of that discussion and the inspected sources. Its status remains generative and unassessed. Future results should cite their own immutable evidence rather than using this notebook as a certificate.

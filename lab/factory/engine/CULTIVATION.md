@@ -272,6 +272,17 @@ the front desk resolves the concrete operational/decomposition problem.
 
 ## Advisory interchange query and projections
 
+The optional [operation-card repertoire](OPERATION_CARDS.md) gives another view
+of the same evidence. Cultivation can make a useful capacity available beyond
+one source setting while preserving that setting and all earlier uses. Shared
+capacities, including operations on operations, are the goal; an additional
+pairwise domain transfer is one possible realization. Context memberships are
+non-exclusive retrieval links, not ownership, proven applicability or a new
+scientific assessment. Alternative abstractions stay separately scoped. Cards
+do not create an extraction quota, change inventory priority or reset budgets;
+no-change and failed/partial connections remain useful dispositions. New evidence
+still goes through Graph Validation, never a maintenance experiment.
+
 `python lab/factory/engine/methods.py METHODS.json --interchanges REQUEST.json`
 takes literal initial/goal states and bounded max_steps/max_expansions/limit.
 It reports reachable states with usable explicit outgoing contracts, distinct

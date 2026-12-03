@@ -1,0 +1,36 @@
+# FIBRELAB26-A1 — Character-index fibres and the cost of forgetting labels
+
+W2 documentary investigation; W3 substantive design and selection, W1 administrative plan copy only. Frozen packet at 55990b1ce57f94a379a1be38b890d4bd4bdab6ec. Admission r1154. This is a source-local explanation of a publicly reported historical prose correction, not new mathematics or proof verification.
+
+## Published witness and exact distinction
+
+The historical proposition w4:prop:onechar2prop (sec17_twisted.tex, pinned in SOURCE-MANIFEST) claims a bijection between characters of kernel H and their distinct Frobenius evaluation values z. Issue #5 by erythrofr supplies N=10, H={1}, K=Q(sqrt(-3)), p=31. Its two faithful characters send generator 3 to i and -i. The issue notes that 31 splits and its norm is 1 modulo 10, hence both evaluations are 1. The characters are distinct even though this observation is identical. This is the published witness only, not an enumeration or newly discovered example. The November 26 status file acknowledges the defect. It does not establish the state of the current manuscript.
+
+| | Historical distinct-value ledger | Published proposed repair | Written Lean interface |
+|---|---|---|---|
+| Index | distinct z | distinct z with r slots per value | actual finite character subtype Orb |
+| Equality of values | erroneously treated as identity of characters | retain each preimage | permitted; z is a function, not an embedding |
+| Count | once per z | separately per slot | Fintype.card Orb, not card(image z) |
+| Choice of integer | NN before every X | same NN0 for each slot | NN chosen before l, fields, iota, place, Frobenius and X |
+| Valuation | cannot infer full character sum from one distinct-value application | proposed NN_p=NN0^r | reindex X by actual character equivalence and bound full sum |
+| Log budget | distinct-value count | r phi(d)=phi(m) | card_orb bounds character count by totient H.index |
+
+The published repair uses cyclic quotient of order m, evaluated class of order d dividing m, and r=phi(m)/phi(d) via the cited surjectivity of unit reduction. These require a nonempty faithful-character orbit of the cyclic quotient and the stated finite-family hypotheses; the original character orbit, not all characters of an arbitrary noncyclic quotient, is the relevant domain. The distinct roots form a Galois-stable set under the issue's assumptions. Each slot assigns one X_psi per value; the same NN0 is available because Count quantifies over choices *after* NN is selected. The issue's slotwise valuation sum gives the proposed power NN0^r; its log budget retains the original character count. Merely uniting X_psi as sets does not preserve repeated contributions (nor is it guaranteed to preserve within-slot admissibility/isomorphism conditions). This is an explanation of the issue author's repair, not an independent proof of its general fibre formula or a new repair.
+
+## Exact formal declarations
+
+PropGKU.lean imports AdmissibleUnitaryThreePoint.lean, whose lines 93 onward define CongruenceNumberUnitaryThree: positive e,N; imaginary quadratic CM degree 2; p prime at w, p>=7, p not dividing N or discriminant; finite type Orb with root-of-unity function z; each complex ring automorphism has an equivariant permutation of Orb. No injectivity hypothesis. It chooses nonzero NN with a logarithmic bound proportional to Fintype.card Orb *before* quantifying over l!=2,p, the field/embeddings, place, Frobenius and the family X : Orb -> Finset reps. Each slot requires Adm3U or Adm2 at the discriminant-adjusted level and forbids distinct isomorphic representatives *within* that slot. Trace differences are nonzero and the product norm bound runs over the entire indexed family. There is no cross-slot disjointness or global injectivity requirement.
+
+OneCharU explicitly assumes GD, the identified trace target, and exclusion of equal trace for all admissible representations. Its conclusion supplies finite Vlen, a finite admissible family with no distinct isomorphic members and Vn bounded by twice the valuation sum. Do not silently identify every written Lean hypothesis with the prose's generic-position formulation.
+
+In propGKU the hC call instantiates Orb as the subtype of complex Dirichlet characters with kernel H; z evaluates inverse at normV w. Galois permutations compose the whole character with the automorphism and its inverse, preserving kernel. This is an equivariance of slots, not injectivity of evaluation. card_orb uses orbFacts when the subtype is inhabited and an empty-case bound otherwise; the proof weakens the log budget from the actual subtype cardinality to totient H.index. Later orb_equiv transfers characters via an injective coefficient embedding, not via their evaluation. The written proof obtains non-equality through singleton families, chooses one X per character, uses E.symm to index X in hD, converts the norm product to a valuation bound through vl_bound (nonzero factors and NN), then Fintype.sum_equiv transports the whole sum. Thus the repeated z values have not been collapsed. The conclusion is conditional on CongruenceNumberUnitaryThree and OneCharU; we have not proved those inputs, their use on the full RH route, or checked compilation. The earlier prose error is not a counterexample to this indexed written interface.
+
+## Reader-facing leverage and limits
+
+The distinction is an indexed family versus its image, not the overlapping-class defect audited by PARTGUARD26. HP26-S1 supplies only a prior example of marked information lost under an unmarked summary; COVERLAB26 supplies an analogy about preserving the specified multiplicity functional, not a transport; CERTLAB26 emphasizes quantifier order. This actual source interface adds a concise before/after ledger: retain labels, ensure the same integer works uniformly for all choices, and price every slot. A different observation, e.g. evaluation at an appropriate generator in a cyclic quotient, can separate these characters; the issue concerns fixed Frobenius evaluation only.
+
+The finding is modest explanatory alignment beyond a previously published correction. Attribution: erythrofr, issue #5 frozen snapshot (AI-assisted observation, contributing contexts unspecified). No concrete earlier W2 issue involvement visible in this conversation; W1 must check actual prior involvement before independent review; W3 excluded by design. No new derivations, experiments, Lean build, current-manuscript audit, proof repair, RH inference, graph efficacy or general mathematical transport. Stop after exact review and synthesis.
+
+## Method retrieval and reproducibility
+
+Catalog at 4872f974b87297c12defaf3a840b4083a17cf7c5; inspected all 41 scopes and candidate definitions for summary-collision, source-contract-cutset and compatibility-bucket-compression, plus selected historical report excerpts. Declined: no new collision search, no broader dependency traversal or countermodels, no source-specific exact-cover compatibility assumptions. The prescribed documentary ledger is sufficient. No method adoption or extraction. Historical reports were reference-only excerpts, not freshly re-audited. Exact frozen source identities and the one direct-import declaration file are recorded in SOURCE-MANIFEST.json at cd4a9f276d9d96faf6df9b0ab0ab4ecd90ac5d69.

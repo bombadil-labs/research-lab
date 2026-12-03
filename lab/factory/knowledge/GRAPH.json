@@ -725,6 +725,15 @@
       }
     },
     {
+      "id": "artifact:25e4a8debf08d26280e65ea6911073692871a8486af765a0d6dc6925cae49297",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "235eeafc9450b9ca5965bf8ae18c74f1bef47323",
+        "path": "lab/factory/work/WEILLAB26-A1/W2-WEILLAB26-A1-20261203-r1097-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:265baf73aee6b5144ffabfd99184a1fdac34ccd19edf3e8f5cc2ce8fcfdcfa09",
       "kind": "ArtifactRevision",
       "ref": {
@@ -11023,6 +11032,50 @@
       ]
     },
     {
+      "id": "claim:f8ca448d8454f28a563c524aa2fc74574b2a22aeb3ced904bdfb01f338f9e508",
+      "kind": "ClaimRevision",
+      "logical_id": "WEILLAB26-A1-guarded-finite-transform",
+      "statement": "For the two nondegenerate phases on Z/3Z, all three cleared Weil matrix contracts hold exactly and the squared Gauss magnitude is three. For the constant phase, IsUQuad holds but Nondeg fails, all columns coincide, all three matrix contracts fail and the squared Gauss magnitude is nine. GaussAbs equivalence holds for all three cases.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "group": "Z/3Z",
+        "phases": [
+          1,
+          2,
+          0
+        ],
+        "basis_labels": [
+          0,
+          1,
+          2
+        ],
+        "fixed_design": true
+      },
+      "assumptions": [
+        "Exact Z[zeta] arithmetic with zeta^2=-1-zeta; positive real sqrt(3); source conjugated polar kernel and ST composition order."
+      ],
+      "limitations": [
+        "No general proof or lattice/analytic realization; outside-guard control is not a counterexample to WeilFinite."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d379ed1dc661b0bfe0db24ca9db65b1f25612fc7",
+          "path": "lab/factory/work/WEILLAB26-A1/W2-WEILLAB26-A1-20261203-r1097-v1/ENUMERATION.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d379ed1dc661b0bfe0db24ca9db65b1f25612fc7",
+          "path": "lab/factory/work/WEILLAB26-A1/W2-WEILLAB26-A1-20261203-r1097-v1/enumerate.mjs"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d379ed1dc661b0bfe0db24ca9db65b1f25612fc7",
+          "path": "lab/factory/work/WEILLAB26-A1/W2-WEILLAB26-A1-20261203-r1097-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
       "id": "claim:f971e946f457e536684cac7d2eb6519f50641741d6b0d33ffece40d1329d7650",
       "kind": "ClaimRevision",
       "logical_id": "lift26-u1-memory-budget",
@@ -18859,6 +18912,11 @@
       "question_id": "rh26-finite-weil-phase-interface"
     },
     {
+      "id": "question:rh26-finite-weil-transform-worked-example",
+      "kind": "Question",
+      "question_id": "rh26-finite-weil-transform-worked-example"
+    },
+    {
       "id": "question:rh26-formal-edition-cost-interface",
       "kind": "Question",
       "question_id": "rh26-formal-edition-cost-interface"
@@ -24213,6 +24271,30 @@
           "path": "lab/factory/work/DT26-E-G/W1-DT26-E-G-20261126T1909Z-v1/PLAN.md"
         }
       ]
+    },
+    {
+      "id": "assertion:2447d5c306fc9f1221935b44d1733b08e617dde26f92b6bce035a15eb80c0ce3",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:f8ca448d8454f28a563c524aa2fc74574b2a22aeb3ced904bdfb01f338f9e508"
+        ],
+        "artifact": [
+          "artifact:25e4a8debf08d26280e65ea6911073692871a8486af765a0d6dc6925cae49297"
+        ],
+        "question": [
+          "question:rh26-finite-weil-transform-worked-example"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "235eeafc9450b9ca5965bf8ae18c74f1bef47323",
+        "path": "lab/factory/work/WEILLAB26-A1/W2-WEILLAB26-A1-20261203-r1097-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-03T13:36:03.230441Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:2476cce7cc4fee784e7e4dbe44cc97c9581bef4c7d22918ee36541da3c7f3251",
@@ -36907,5 +36989,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "99248b9147a1b2d0e7e0eeb60fe9f9bf12dcc8c25080ba340ca6b52b8cd408e6",
-  "content_sha256": "e811a2a714898bf0cec34cbfa46ccc7c26f9c9bf0cc1defbc38612d266661ff6"
+  "content_sha256": "0d9aca6cc37d0beda91a739eccb45cec9d33f5707d0595a56f7df9f6eb94e85b"
 }

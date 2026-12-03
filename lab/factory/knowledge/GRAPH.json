@@ -851,6 +851,15 @@
       }
     },
     {
+      "id": "artifact:40a03a102d79201f105ef5347c00afd7fade10e9088c7eb75a6bdec3a2e31f0f",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "1cfaeefe1a4c393d3a6411ece2a39d62fb5fdea0",
+        "path": "lab/factory/work/LENLAB26-A1/W2-LENLAB26-A1-20261203-r1066-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:444a66ecc412d5f7e4cef232d425345a7d35ec491c14d324e7958ddd3240633f",
       "kind": "ArtifactRevision",
       "ref": {
@@ -4316,6 +4325,49 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "5d49ff958a5c0fbb6a59bfac73c6af5fed93542a",
           "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostic.py"
+        }
+      ]
+    },
+    {
+      "id": "claim:0082717431149efa76c9e302c56f79cb3602c0d3aaf3ae580499c5f1e55ce8da",
+      "kind": "ClaimRevision",
+      "logical_id": "LENLAB26-A1-invalid-controls",
+      "statement": "Frozen case 5 fails stability of R'', so no induced auxiliary map is asserted. Case 6 fails exact kernel of j, despite stability and intertwining; its raw quotient lengths would violate the unguarded bound.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "ring": "Z/4Z",
+        "module": "(Z/4Z)^2",
+        "cases": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "fixed_design": true
+      },
+      "assumptions": [
+        "Frozen invalid configurations only"
+      ],
+      "limitations": [
+        "No general necessity or minimality assertion; not counterexamples to the guarded theorem."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "81833a16ed7a7695cc367aee8bab3a2b8debfd10",
+          "path": "lab/factory/work/LENLAB26-A1/W2-LENLAB26-A1-20261203-r1066-v1/ENUMERATION.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "81833a16ed7a7695cc367aee8bab3a2b8debfd10",
+          "path": "lab/factory/work/LENLAB26-A1/W2-LENLAB26-A1-20261203-r1066-v1/enumerate.mjs"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "81833a16ed7a7695cc367aee8bab3a2b8debfd10",
+          "path": "lab/factory/work/LENLAB26-A1/W2-LENLAB26-A1-20261203-r1066-v1/SOURCE-MANIFEST.json"
         }
       ]
     },
@@ -9858,6 +9910,49 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "126ec5a48a4e053af61b796c248619b0d898981e",
           "path": "lab/factory/work/RELAY26-A1/W3-RELAY26-A1-20261128T0443Z-v1/SOURCE-EVIDENCE.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:d04c8d581d064fc1b0378c18fb057bc04ede8de30ed629a98eee15cf694569d4",
+      "kind": "ClaimRevision",
+      "logical_id": "LENLAB26-A1-strict-first-bound",
+      "statement": "In the four frozen valid configurations, the exact nested-quotient extra lengths are 2,0,1,1, while restricted quotient, range cokernel and ambient auxiliary kernel lengths are each 2,2,1,1. Case 2 strictly separates actual extra length from the first upper bound; other comparisons are tight.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "ring": "Z/4Z",
+        "module": "(Z/4Z)^2",
+        "cases": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "fixed_design": true
+      },
+      "assumptions": [
+        "Finite modules over Z/4Z, exact fixed matrices and quotient maps, all source guards checked"
+      ],
+      "limitations": [
+        "Only four valid configurations; no strict later comparison demonstrated; no generalization, measured comprehension or RH inference."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "81833a16ed7a7695cc367aee8bab3a2b8debfd10",
+          "path": "lab/factory/work/LENLAB26-A1/W2-LENLAB26-A1-20261203-r1066-v1/ENUMERATION.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "81833a16ed7a7695cc367aee8bab3a2b8debfd10",
+          "path": "lab/factory/work/LENLAB26-A1/W2-LENLAB26-A1-20261203-r1066-v1/enumerate.mjs"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "81833a16ed7a7695cc367aee8bab3a2b8debfd10",
+          "path": "lab/factory/work/LENLAB26-A1/W2-LENLAB26-A1-20261203-r1066-v1/SOURCE-MANIFEST.json"
         }
       ]
     },
@@ -18629,6 +18724,11 @@
       "question_id": "rh26-family-pole-noncancellation"
     },
     {
+      "id": "question:rh26-finite-length-worked-example",
+      "kind": "Question",
+      "question_id": "rh26-finite-length-worked-example"
+    },
+    {
       "id": "question:rh26-finite-weil-phase-interface",
       "kind": "Question",
       "question_id": "rh26-finite-weil-phase-interface"
@@ -24308,6 +24408,30 @@
       "scope": "Retrieval vocabulary hierarchy"
     },
     {
+      "id": "assertion:2b46e5b5e0765beaaedeb7fed3e9447f853803466ab530a94b2e661e46d61720",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:0082717431149efa76c9e302c56f79cb3602c0d3aaf3ae580499c5f1e55ce8da"
+        ],
+        "artifact": [
+          "artifact:40a03a102d79201f105ef5347c00afd7fade10e9088c7eb75a6bdec3a2e31f0f"
+        ],
+        "question": [
+          "question:rh26-finite-length-worked-example"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "1cfaeefe1a4c393d3a6411ece2a39d62fb5fdea0",
+        "path": "lab/factory/work/LENLAB26-A1/W2-LENLAB26-A1-20261203-r1066-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-03T09:37:10.851031Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:2b7378b921d090b784a57452f74b3f9c1730e07a4e7402ab50708c9a2cf3f7d9",
       "predicate": "reported_in",
       "roles": {
@@ -28172,6 +28296,30 @@
       },
       "asserted_by": "W1",
       "recorded_at": "2026-11-26T06:19:56.548738Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:6daf602a87f34dcea48d33eb0617bc3e4348a20ce66eb7eb3f9f72668731ae6f",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:d04c8d581d064fc1b0378c18fb057bc04ede8de30ed629a98eee15cf694569d4"
+        ],
+        "artifact": [
+          "artifact:40a03a102d79201f105ef5347c00afd7fade10e9088c7eb75a6bdec3a2e31f0f"
+        ],
+        "question": [
+          "question:rh26-finite-length-worked-example"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "1cfaeefe1a4c393d3a6411ece2a39d62fb5fdea0",
+        "path": "lab/factory/work/LENLAB26-A1/W2-LENLAB26-A1-20261203-r1066-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-03T09:37:10.851031Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -36541,5 +36689,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "99248b9147a1b2d0e7e0eeb60fe9f9bf12dcc8c25080ba340ca6b52b8cd408e6",
-  "content_sha256": "6276691c970b6070b79bf9830172b4a7e7d6fbb10bd49d63d859ef64c3156cf9"
+  "content_sha256": "82b2b3fd9d53111cd45a5e56a64ce40198f9b02b077e672e6eebc8ef0faaa8ff"
 }

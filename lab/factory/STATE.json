@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 1001,
-  "updated_at": "2026-12-03T01:29:40.905597Z",
+  "revision": 1002,
+  "updated_at": "2026-12-03T01:32:15.190956Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Admissions: 1 ordinary, 0 maintenance, 0 visitors; 1 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
+  "summary": "Admissions: 0 ordinary, 0 maintenance, 0 visitors; 1 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
   "active_assignment": null,
   "questions": [
     {
@@ -1044,6 +1044,19 @@
     {
       "approved_option_id": "COINV26-A",
       "consecutive_no_leverage": 0,
+      "decisions": [
+        {
+          "action": "stop",
+          "artifact": {
+            "branch": "research/project-coordination",
+            "commit": "8910aead6a41589f8290179519a203e4622c00b1",
+            "methods_path": "lab/factory/decisions/COINV26-A1-R-b975feb5-S/W2-COINV26-synthesis-20261203-r1000-v1/METHODS.json",
+            "report_path": "lab/factory/decisions/COINV26-A1-R-b975feb5-S/W2-COINV26-synthesis-20261203-r1000-v1/REPORT.md",
+            "result_path": "lab/factory/decisions/COINV26-A1-R-b975feb5-S/W2-COINV26-synthesis-20261203-r1000-v1/RESULT.json"
+          },
+          "at": "2026-12-03T01:32:15.190956Z"
+        }
+      ],
       "domain": "Theta representations, linear operator descent, source-local proof comprehension",
       "id": "rh26-theta-coinvariant-descent",
       "origin": "delegated-proposal-selection",
@@ -1057,7 +1070,7 @@
         "path": "lab/factory/STANDING_QUESTIONS.json",
         "repository": "bombadil-labs/research-lab"
       },
-      "status": "review_pending"
+      "status": "stopped"
     },
     {
       "domain": "Adversarial proof/observer-closure benchmark grounded in Anthropic's claimed Lean-formalized \u2113\u00b2 invariant-subspace counterexample; finite shadows versus actual infinite-dimensional linear operator.",
@@ -1108,7 +1121,7 @@
   "notification_policy": "Meaningful reviewed progress/urgent blockers plus daily health digest; no idle filler",
   "scientific_status": "Source-aligned exact local swap obstruction, independently assistant-reviewed; no new source Lean, selected-law spatial rate or mass gap.",
   "last_daily_scan": "2026-11-29T13:30:03.736541Z",
-  "latest_synthesis_url": "https://github.com/bombadil-labs/research-lab/blob/988fd52accc0c24cbe9027bb273866bcce42a88a/lab/factory/decisions/GERM26-A1-R-545aa3d6-S/W2-GERM26-synthesis-20261202-r979-v1/REPORT.md",
+  "latest_synthesis_url": "https://github.com/bombadil-labs/research-lab/blob/8910aead6a41589f8290179519a203e4622c00b1/lab/factory/decisions/COINV26-A1-R-b975feb5-S/W2-COINV26-synthesis-20261203-r1000-v1/REPORT.md",
   "outbox_status_counts": {
     "not-required": 21,
     "pending": 16,
@@ -1117,23 +1130,12 @@
   },
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
-    "ordinary": 1,
+    "ordinary": 0,
     "maintenance": 0,
     "visitor": 0,
     "with_accepted_checkpoints": 0,
     "ready_tasks": 1,
-    "admissions": [
-      {
-        "task_id": "COINV26-A1-R-b975feb5-S",
-        "worker_id": "W2",
-        "pool": "ordinary",
-        "kind": "synthesis",
-        "admission_status": "held",
-        "accepted_checkpoints": 0,
-        "progress_status": "no-checkpoint-recorded",
-        "runtime_status": "not-established-by-admission"
-      }
-    ]
+    "admissions": []
   },
   "proposal_gate": {
     "status": "approved",

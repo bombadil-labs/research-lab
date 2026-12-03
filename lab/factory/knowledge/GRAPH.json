@@ -1733,6 +1733,15 @@
       }
     },
     {
+      "id": "artifact:d2c712d9933406b4cbc8f413c2dc3103ff3281909aeec5fdc8ba93241939c7bb",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "e2139ff1f3e9caf08c4d50cf19398bfc05ffd682",
+        "path": "lab/factory/work/ALPHALAB26-A1/W2-ALPHALAB26-A1-20261203-r1083-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:d2d5ac6e13d280a48f1fb2430eb86a58fc01bc8c4620b2f553fbe8205e56ca4c",
       "kind": "ArtifactRevision",
       "ref": {
@@ -7897,6 +7906,46 @@
       ]
     },
     {
+      "id": "claim:74372dadb6249015682499689fcc11ab4b149753ceb9e71210de951c22d24d69",
+      "kind": "ClaimRevision",
+      "logical_id": "ALPHALAB26-A1-symmetry-selection",
+      "statement": "The frozen order-three cyclic symmetry satisfies all AlphaRefine/AlphaUnique premises and uniquely selects qRef=(0,1,1,1) in the specified order. Identity fails orbit-sum zero, leaves all four refinements invariant, and its raw qRef=(0,0,0,0) fails refinement; this is an outside-guard control.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "group": "F2^2",
+        "l": 3,
+        "settings": [
+          "cycle",
+          "identity"
+        ],
+        "candidate_functions": 16,
+        "fixed_design": true
+      },
+      "assumptions": [
+        "Exact source qRef i<j range, l=3, two fixed additive endomorphisms."
+      ],
+      "limitations": [
+        "Does not prove AlphaRefine or AlphaUnique as general propositions; no Gauss sign interface instantiation (l mod 4 is 3, not 1)."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f7fbda8e390aef745caa240ddc4c7724fa04c525",
+          "path": "lab/factory/work/ALPHALAB26-A1/W2-ALPHALAB26-A1-20261203-r1083-v1/ENUMERATION.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f7fbda8e390aef745caa240ddc4c7724fa04c525",
+          "path": "lab/factory/work/ALPHALAB26-A1/W2-ALPHALAB26-A1-20261203-r1083-v1/enumerate.mjs"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f7fbda8e390aef745caa240ddc4c7724fa04c525",
+          "path": "lab/factory/work/ALPHALAB26-A1/W2-ALPHALAB26-A1-20261203-r1083-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
       "id": "claim:764814d8162666d0e723e77c0be13811a9b072fa1bf9350ff0516f9ffd412fe6",
       "kind": "ClaimRevision",
       "logical_id": "F001-R1:qualification:v1",
@@ -9693,6 +9742,46 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "b43e82e77c0694785314ad6341c354777bf4c694",
           "path": "lab/factory/work/ATLAS26-A1/W3-ATLAS26-A1-20261128T1647Z-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:c1e1918665e95570f04817087f8416ec091dc30e9f295a13c7b3b508e17384a8",
+      "kind": "ClaimRevision",
+      "logical_id": "ALPHALAB26-A1-phase-contrast",
+      "statement": "Exactly four F2-valued refinements of the fixed alternating bilinear form exist on the frozen four-element group. Their sign phases have identical polar matrices, each passes IsUQuad and Nondeg, but three Gauss sums equal +2 and one equals -2.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "group": "F2^2",
+        "l": 3,
+        "settings": [
+          "cycle",
+          "identity"
+        ],
+        "candidate_functions": 16,
+        "fixed_design": true
+      },
+      "assumptions": [
+        "Fixed F2^2 group and fixed psi; real signs embedded in C."
+      ],
+      "limitations": [
+        "No general theorem, no identification with qDiscr or arithmetic realization; no human comprehension measure."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f7fbda8e390aef745caa240ddc4c7724fa04c525",
+          "path": "lab/factory/work/ALPHALAB26-A1/W2-ALPHALAB26-A1-20261203-r1083-v1/ENUMERATION.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f7fbda8e390aef745caa240ddc4c7724fa04c525",
+          "path": "lab/factory/work/ALPHALAB26-A1/W2-ALPHALAB26-A1-20261203-r1083-v1/enumerate.mjs"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f7fbda8e390aef745caa240ddc4c7724fa04c525",
+          "path": "lab/factory/work/ALPHALAB26-A1/W2-ALPHALAB26-A1-20261203-r1083-v1/SOURCE-MANIFEST.json"
         }
       ]
     },
@@ -18792,6 +18881,11 @@
       "question_id": "rh26-public-theorem-trust-boundary"
     },
     {
+      "id": "question:rh26-quadratic-refinement-worked-example",
+      "kind": "Question",
+      "question_id": "rh26-quadratic-refinement-worked-example"
+    },
+    {
       "id": "question:rh26-quotient-contract-comparison",
       "kind": "Question",
       "question_id": "rh26-quotient-contract-comparison"
@@ -22107,6 +22201,30 @@
           "path": "lab/factory/work/HP26-L1/W2-HP26-L1-20261126T0425Z-v1/DEPENDENCIES.json"
         }
       ]
+    },
+    {
+      "id": "assertion:0602d2e69ddb41c29921f69376293572bbb50d4d3052162aa5aa7f04827148b8",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:c1e1918665e95570f04817087f8416ec091dc30e9f295a13c7b3b508e17384a8"
+        ],
+        "artifact": [
+          "artifact:d2c712d9933406b4cbc8f413c2dc3103ff3281909aeec5fdc8ba93241939c7bb"
+        ],
+        "question": [
+          "question:rh26-quadratic-refinement-worked-example"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "e2139ff1f3e9caf08c4d50cf19398bfc05ffd682",
+        "path": "lab/factory/work/ALPHALAB26-A1/W2-ALPHALAB26-A1-20261203-r1083-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-03T11:30:23.451086Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:065150258641c11639ecd5da86742529bf7afaf6c3d8d64a59cbc6b27a28e4a4",
@@ -27745,6 +27863,30 @@
           "method_sha256": "c6a2948c7898dd2ddbc5c2ebf7d4719cbf54ab5f1592308ecf0b568855e74ffb"
         }
       ]
+    },
+    {
+      "id": "assertion:63d1c6f9366250dd1cf6296a0f94ebc461f839f9bb54dfeda87ae92053da2a3a",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:74372dadb6249015682499689fcc11ab4b149753ceb9e71210de951c22d24d69"
+        ],
+        "artifact": [
+          "artifact:d2c712d9933406b4cbc8f413c2dc3103ff3281909aeec5fdc8ba93241939c7bb"
+        ],
+        "question": [
+          "question:rh26-quadratic-refinement-worked-example"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "e2139ff1f3e9caf08c4d50cf19398bfc05ffd682",
+        "path": "lab/factory/work/ALPHALAB26-A1/W2-ALPHALAB26-A1-20261203-r1083-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-03T11:30:23.451086Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:642a0791bb96979d362eaefee573943587e605ea6f137aa66b1516f4aafc2056",
@@ -36727,5 +36869,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "99248b9147a1b2d0e7e0eeb60fe9f9bf12dcc8c25080ba340ca6b52b8cd408e6",
-  "content_sha256": "68a68a39a2ce5335f1ea168f075aa7e8509d316b6bed328fa12749c5a6fcea9c"
+  "content_sha256": "e24cdc2298e39f41026d719bc780d2060dda0f2741467d507a33df998d6c675f"
 }

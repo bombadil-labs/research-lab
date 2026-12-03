@@ -2,37 +2,37 @@
   "schema": "bombadil-observatory-v1",
   "meta": {
     "repository": "bombadil-labs/research-lab",
-    "coordination_commit": "3c42b366b8932e6f33b24eb9e436d471db1968ec",
+    "coordination_commit": "2ded66cf59ebe3006023eaa444540bae5db1a878",
     "main_commit": "f39fa42e909b3dcd23c1f5699b12b96d3149076d",
-    "revision": 1100,
-    "snapshot_at": "2026-12-03T13:39:06Z",
-    "state_updated_at": "2026-12-03T13:38:34.071977Z",
-    "evidence_at": "2026-12-03T13:36:03.230441Z",
-    "last_result_at": "2026-12-03T13:36:03.230441Z",
-    "feed_total": 298,
+    "revision": 1112,
+    "snapshot_at": "2026-12-03T15:28:07Z",
+    "state_updated_at": "2026-12-03T15:27:13.741071Z",
+    "evidence_at": "2026-12-03T14:30:21.489061Z",
+    "last_result_at": "2026-12-03T15:06:50.390996Z",
+    "feed_total": 301,
     "feed_limit": 60,
     "feed_count": 60,
     "sources": [
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "3c42b366b8932e6f33b24eb9e436d471db1968ec",
+        "commit": "2ded66cf59ebe3006023eaa444540bae5db1a878",
         "path": "lab/factory/POOL.json",
         "label": "Canonical queue",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/3c42b366b8932e6f33b24eb9e436d471db1968ec/lab/factory/POOL.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/2ded66cf59ebe3006023eaa444540bae5db1a878/lab/factory/POOL.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "3c42b366b8932e6f33b24eb9e436d471db1968ec",
+        "commit": "2ded66cf59ebe3006023eaa444540bae5db1a878",
         "path": "lab/factory/knowledge/METHODS.json",
         "label": "Method catalog",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/3c42b366b8932e6f33b24eb9e436d471db1968ec/lab/factory/knowledge/METHODS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/2ded66cf59ebe3006023eaa444540bae5db1a878/lab/factory/knowledge/METHODS.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "3c42b366b8932e6f33b24eb9e436d471db1968ec",
+        "commit": "2ded66cf59ebe3006023eaa444540bae5db1a878",
         "path": "lab/factory/knowledge/GRAPH.json",
         "label": "Knowledge graph",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/3c42b366b8932e6f33b24eb9e436d471db1968ec/lab/factory/knowledge/GRAPH.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/2ded66cf59ebe3006023eaa444540bae5db1a878/lab/factory/knowledge/GRAPH.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
@@ -54,25 +54,25 @@
     "enabled": true,
     "approval_gate": "approved",
     "counts": {
-      "programs_total": 46,
+      "programs_total": 47,
       "programs_open": 1,
-      "tasks_total": 332,
-      "tasks_ready": 1,
-      "tasks_admitted": 0,
+      "tasks_total": 336,
+      "tasks_ready": 0,
+      "tasks_admitted": 1,
       "tasks_blocked": 0,
-      "tasks_completed": 328,
-      "review_pending": 1,
+      "tasks_completed": 332,
+      "review_pending": 0,
       "accepted_checkpoints": 0,
-      "pending_effects": 22
+      "pending_effects": 23
     },
     "checkpoint_coverage": "current-admissions",
     "pools": {
       "ordinary": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 3
       },
       "scientific": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 2
       },
       "maintenance": {
@@ -169,11 +169,11 @@
       {
         "id": "W2",
         "role": "research",
-        "state": "unassigned",
-        "task_id": null,
+        "state": "admitted",
+        "task_id": "PARTGUARD26-A1",
         "runtime": "unknown",
-        "progress_at": null,
-        "checkpoint_count": null
+        "progress_at": "2026-12-03T15:27:13.741071Z",
+        "checkpoint_count": 0
       },
       {
         "id": "W3",
@@ -340,6 +340,13 @@
         "status": "pending",
         "summary": "",
         "task_id": ""
+      },
+      {
+        "id": "W3-select-partguard26-20261203-r1107-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "status": "pending",
+        "summary": "",
+        "task_id": ""
       }
     ],
     "health": {
@@ -350,29 +357,28 @@
   },
   "programs": [
     {
-      "id": "rh26-finite-weil-transform-worked-example",
+      "id": "rh26-term-partition-guard-reconstruction",
       "code": "RH26",
-      "title": "Finite Weil Transform Worked Example",
-      "domain": "Finite cyclic additive group, exact cyclotomic arithmetic; pedagogical example of finite Weil interface only",
-      "status": "review_pending",
+      "title": "Term Partition Guard Reconstruction",
+      "domain": "Bounded documentary audit of a historical conventional reconstruction correction and the pinned written Lean interface; finite published scalar witness only",
+      "status": "ready",
       "standing_project": false,
-      "phase": "Review ready",
-      "summary": "positive-with-scope",
+      "phase": "Research admitted",
+      "summary": "not-applicable: frozen design only",
       "task_ids": [
-        "plan:rh26-finite-weil-transform-worked-example:W3-select-weillab26-20261203-r1093-v1",
-        "WEILLAB26-A1",
-        "WEILLAB26-A1-R-235eeafc"
+        "plan:rh26-term-partition-guard-reconstruction:W3-select-partguard26-20261203-r1107-v1",
+        "PARTGUARD26-A1"
       ],
       "active_tasks": [
-        "WEILLAB26-A1-R-235eeafc"
+        "PARTGUARD26-A1"
       ],
-      "latest_at": "2026-12-03T13:36:03.230441Z",
+      "latest_at": "2026-12-03T15:27:13.741071Z",
       "latest_finding": {
-        "title": "Why do the finite Weil inversion, norm preservation and phase-weighted composition contracts require a nondegenerate polarization, and what does each say about the same tiny transform?",
-        "summary": "positive-with-scope",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/235eeafc9450b9ca5965bf8ae18c74f1bef47323/lab/factory/work/WEILLAB26-A1/W2-WEILLAB26-A1-20261203-r1097-v1/REPORT.md",
-        "at": "2026-12-03T13:36:03.230441Z",
-        "type": "research"
+        "title": "Why does the off-diagonal pair-bound exposition need the identity-implies-zero-Gram guard, and how does the archived formal interface separate classification, cancellation and the norm estimate?",
+        "summary": "not-applicable: frozen design only",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/5d34d0034076b416897b128e96fb5215f5905c1c/lab/factory/decisions/plan%3Arh26-term-partition-guard-reconstruction%3AW3-select-partguard26-20261203-r1107-v1/W1-PARTGUARD26-plan-20261203-r1109-v1/REPORT.md",
+        "at": "2026-12-03T15:06:50.390996Z",
+        "type": "plan"
       },
       "links": {
         "packet": null,
@@ -387,12 +393,12 @@
         {
           "id": "research",
           "label": "Investigate",
-          "state": "recorded"
+          "state": "admitted"
         },
         {
           "id": "review",
           "label": "Review",
-          "state": "pending"
+          "state": "not-recorded"
         },
         {
           "id": "synthesis",
@@ -403,7 +409,7 @@
       "standing_question_ids": [
         "SQ-RH-UNDERSTANDING"
       ],
-      "units_consumed": 1,
+      "units_consumed": 0,
       "units_limit": null,
       "decision": null
     },
@@ -526,6 +532,67 @@
       "units_consumed": 0,
       "units_limit": null,
       "decision": null
+    },
+    {
+      "id": "rh26-finite-weil-transform-worked-example",
+      "code": "RH26",
+      "title": "Finite Weil Transform Worked Example",
+      "domain": "Finite cyclic additive group, exact cyclotomic arithmetic; pedagogical example of finite Weil interface only",
+      "status": "stopped",
+      "standing_project": false,
+      "phase": "Closed",
+      "summary": "positive-with-scope: exact finite explanatory distinctions",
+      "task_ids": [
+        "plan:rh26-finite-weil-transform-worked-example:W3-select-weillab26-20261203-r1093-v1",
+        "WEILLAB26-A1",
+        "WEILLAB26-A1-R-235eeafc",
+        "WEILLAB26-A1-R-235eeafc-S"
+      ],
+      "active_tasks": [],
+      "latest_at": "2026-12-03T14:30:21.489061Z",
+      "latest_finding": {
+        "title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+        "summary": "positive-with-scope: exact finite explanatory distinctions",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/0e327ca6fd6c698c3b747a745dc88b9dcc90a03f/lab/factory/decisions/WEILLAB26-A1-R-235eeafc-S/W2-WEILLAB26-synthesis-20261203-r1103-v1/REPORT.md",
+        "at": "2026-12-03T14:30:21.489061Z",
+        "type": "synthesis"
+      },
+      "links": {
+        "packet": null,
+        "synthesis": "https://github.com/bombadil-labs/research-lab/blob/0e327ca6fd6c698c3b747a745dc88b9dcc90a03f/lab/factory/decisions/WEILLAB26-A1-R-235eeafc-S/W2-WEILLAB26-synthesis-20261203-r1103-v1/REPORT.md"
+      },
+      "milestones": [
+        {
+          "id": "plan",
+          "label": "Plan",
+          "state": "recorded"
+        },
+        {
+          "id": "research",
+          "label": "Investigate",
+          "state": "recorded"
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "state": "recorded"
+        },
+        {
+          "id": "synthesis",
+          "label": "Synthesize",
+          "state": "recorded"
+        }
+      ],
+      "standing_question_ids": [
+        "SQ-RH-UNDERSTANDING"
+      ],
+      "units_consumed": 1,
+      "units_limit": null,
+      "decision": {
+        "action": "stop",
+        "at": "2026-12-03T14:30:21.489061Z",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/0e327ca6fd6c698c3b747a745dc88b9dcc90a03f/lab/factory/decisions/WEILLAB26-A1-R-235eeafc-S/W2-WEILLAB26-synthesis-20261203-r1103-v1/REPORT.md"
+      }
     },
     {
       "id": "rh26-quadratic-refinement-worked-example",
@@ -23434,7 +23501,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-03T04:53:16.360134Z",
       "progress_at": null,
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "",
       "verdict": "",
@@ -23478,12 +23545,12 @@
       "target_task": "",
       "target_commit": "",
       "priority": null,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "plan:rh26-kernel-cokernel-length-loss:W3-select-kerc26-20261203-r1030-v1",
       "question_id": "rh26-kernel-cokernel-length-loss",
-      "title": "How does the written LemmaDJoint bound the length lost when changing a quotient relation by the kernel of an auxiliary endomorphism, and which stability, exact-kernel and finite-length assumptions are indispensable to its stated proof?",
+      "title": "Plan:Rh26 Kernel Cokernel Length Loss:W3 Select Kerc26 20261203 R1030 V1",
       "kind": "plan",
       "status": "completed",
       "canonical_status": "completed",
@@ -23496,7 +23563,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-03T05:14:03.135478Z",
       "progress_at": null,
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "not-applicable: unchanged KERC26-A documentary design, no scientific result",
       "verdict": "not-applicable: unchanged KERC26-A documentary design, no scientific result",
@@ -23533,19 +23600,19 @@
       "packet": null,
       "review": null,
       "blocker": "",
-      "stop": "One six-file documentary audit and exact independent review followed by terminal synthesis. Stop earlier if source pins unavailable, the proof composition cannot be followed, or no meaningful source-local distinction beyond standard exact-sequence bookkeeping survives. Do not reopen earlier stopped routes, derive stronger equality, extend to arbitrary infinite-length modules or claim RH verification. No follow-on or benchmark.",
-      "success": "One documentary audit at CocoSgt/riemann-hypothesis-lean@7cbf7a0c32fca1badf05931879a37c3f8a2b03b4, five frozen files under src/Formalism/JumpKernelCokernel/: Statement.lean (e82b57fc8731abbdc5e1516601833a50ed7711b0), LemmaDJoint.lean (2b86575826d21cc1698be5c4db3d5ef6ddea7f7c), JumpShiftProofs/LemmaDJoint.lean (e90be6ef4a665e42bfdbaf55fa3db538b7979aa9), JumpShiftProofs/LenSplit.lean (b16b30551ea6f3b133328eca3221da3bb84d4628), JumpShiftProofs/KerCoker.lean (461c6b49e8924eb23e98e85c34aa5fb36ed426dc). Trace the actual written proof, not filename matches: the short exact sequence for A=R'+range π and B'=R''+range π; the surjection from the restricted quotient; quot_le's factor through j.quotKerEquivRange and induced surjection; stability of range j; finite length cancellation for restriction of πB; injective comparison with ker πB. Keep module length distinct from vector dimension, index or bit cost; no new derivation. At most one additional exact direct consumer file (six total); if no typed consumer found record unresolved. Explicitly distinguish supplied j, kernel and equivariance from constructed objects; no inference of global proof use from imports. No compiler, experiments or broad source search.",
+      "stop": "",
+      "success": "",
       "depends_on": [],
       "parent_task_ids": [],
       "target_task": "",
       "target_commit": "",
       "priority": 30,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "KERC26-A1",
       "question_id": "rh26-kernel-cokernel-length-loss",
-      "title": "How does the written LemmaDJoint bound the length lost when changing a quotient relation by the kernel of an auxiliary endomorphism, and which stability, exact-kernel and finite-length assumptions are indispensable to its stated proof?",
+      "title": "KERC26 A1",
       "kind": "research",
       "status": "completed",
       "canonical_status": "completed",
@@ -23558,15 +23625,14 @@
       "admitted_at": null,
       "completed_at": "2026-12-03T05:29:50.518895Z",
       "progress_at": "2026-12-03T05:25:46.567709Z",
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "positive-with-scope",
       "verdict": "positive-with-scope",
       "review_status": "correct-with-scope",
       "recorded_review_status": "correct-with-scope",
       "contributors": [
-        "W2",
-        "W3"
+        "W2"
       ],
       "evidence_class": "source-local documentary audit of written Lean proof and typed conjunction consumer",
       "no_continuation": true,
@@ -23607,8 +23673,8 @@
         "url": "https://github.com/bombadil-labs/research-lab/blob/80b5d3a7e5c928bdfc0f6fd1309f5a914f70357f/lab/factory/reviews/KERC26-A1-R-fb09a928/W1-KERC26-review-20261203-r1037-v1/REPORT.md"
       },
       "blocker": "",
-      "stop": "One six-file documentary audit and exact independent review followed by terminal synthesis. Stop earlier if source pins unavailable, the proof composition cannot be followed, or no meaningful source-local distinction beyond standard exact-sequence bookkeeping survives. Do not reopen earlier stopped routes, derive stronger equality, extend to arbitrary infinite-length modules or claim RH verification. No follow-on or benchmark.",
-      "success": "One documentary audit at CocoSgt/riemann-hypothesis-lean@7cbf7a0c32fca1badf05931879a37c3f8a2b03b4, five frozen files under src/Formalism/JumpKernelCokernel/: Statement.lean (e82b57fc8731abbdc5e1516601833a50ed7711b0), LemmaDJoint.lean (2b86575826d21cc1698be5c4db3d5ef6ddea7f7c), JumpShiftProofs/LemmaDJoint.lean (e90be6ef4a665e42bfdbaf55fa3db538b7979aa9), JumpShiftProofs/LenSplit.lean (b16b30551ea6f3b133328eca3221da3bb84d4628), JumpShiftProofs/KerCoker.lean (461c6b49e8924eb23e98e85c34aa5fb36ed426dc). Trace the actual written proof, not filename matches: the short exact sequence for A=R'+range π and B'=R''+range π; the surjection from the restricted quotient; quot_le's factor through j.quotKerEquivRange and induced surjection; stability of range j; finite length cancellation for restriction of πB; injective comparison with ker πB. Keep module length distinct from vector dimension, index or bit cost; no new derivation. At most one additional exact direct consumer file (six total); if no typed consumer found record unresolved. Explicitly distinguish supplied j, kernel and equivariance from constructed objects; no inference of global proof use from imports. No compiler, experiments or broad source search.",
+      "stop": "",
+      "success": "",
       "depends_on": [
         "plan:rh26-kernel-cokernel-length-loss:W3-select-kerc26-20261203-r1030-v1"
       ],
@@ -23618,7 +23684,7 @@
       "target_task": "",
       "target_commit": "",
       "priority": 30,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "KERC26-A1-R-fb09a928",
@@ -23636,7 +23702,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-03T06:11:08.103440Z",
       "progress_at": "2026-12-03T06:08:22.739046Z",
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "correct-with-scope",
       "verdict": "correct-with-scope",
@@ -23682,7 +23748,7 @@
       "target_task": "KERC26-A1",
       "target_commit": "fb09a928c8434d3545527b44fa005a34559aea54",
       "priority": 20,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "KERC26-A1-R-fb09a928-S",
@@ -24944,8 +25010,8 @@
       "admitted_checkpoint_count": 0,
       "summary": "positive-with-scope",
       "verdict": "positive-with-scope",
-      "review_status": "unreviewed",
-      "recorded_review_status": "pending",
+      "review_status": "correct-with-scope",
+      "recorded_review_status": "correct-with-scope",
       "contributors": [
         "W2",
         "W3"
@@ -24982,7 +25048,12 @@
         "label": "Frozen packet",
         "url": "https://github.com/bombadil-labs/research-lab/blob/f1882dc2496e6fe29c2fab6cf6c934b6bc1a9f8c/lab/factory/decisions/plan%3Arh26-finite-weil-transform-worked-example%3AW3-select-weillab26-20261203-r1093-v1/W1-WEILLAB26-plan-20261203-r1095-v1/PACKET-WEILLAB26-A1.md"
       },
-      "review": null,
+      "review": {
+        "task_id": "WEILLAB26-A1-R-235eeafc",
+        "target_commit": "235eeafc9450b9ca5965bf8ae18c74f1bef47323",
+        "status": "correct-with-scope",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/e3624d5e2ead0ea3d0429084be33591e8a05d9f3/lab/factory/reviews/WEILLAB26-A1-R-235eeafc/W1-WEILLAB26-review-20261203-r1100-v1/REPORT.md"
+      },
       "blocker": "",
       "stop": "One unit, three fixed phases on a single order-three group, two already-audited primary files, exact independent review and terminal synthesis. No other group, case, theorem, qDiscr lattice realization, theta analytic bridge, supplier search, or RH/transport experiment; no follow-on. If source sign/order conventions or arithmetic yield mismatch retain negative evidence and close without repairs by changing the source or design. Reviewer excludes W3 and actual result/adopted contributors.",
       "success": "One exact finite unit. Read only CocoSgt/riemann-hypothesis-lean@7cbf7a0c32fca1badf05931879a37c3f8a2b03b4:src/Formalism/HermitianLattices/StatementTheta.lean blob 2684a18b3882d4df1845161ce9ce8f74862ae3ec and src/Formalism/AlphaUniqueness/Statement.lean blob 28ec29f6c8bb4b4951204ae7bc7fd41e3052dcff. Fix D=Z/3Z, order 0,1,2, zeta=exp(2pi i/3), Q_a(x)=zeta^(a*x*x mod 3), exactly a=1,2,0. Check IsUQuad and Nondeg explicitly using every relevant pair/triple and column; compute gsum and polar via the source definitions. Build unnormalized M with entries conj(polar Q_a x y), T=diag(Q_a), R reversal. Represent entries exactly as integer pairs in Z[zeta] using zeta^2=-1-zeta; conjugate accordingly. Since S=M/sqrt(3), check the three source obligations on the three coordinate basis columns using cleared normalizations M^2=3R, M^*M=3I, (MT)^3=3*gsum(Q_a)*R. Report all matrix equalities and any mismatches even for valid cases; check GaussAbs squared modulus separately. Explain one labeled basis input under two successive S applications; compare the a=0 outside-Nondeg control for collision of basis outputs and lost information, not a counterexample to a guarded proposition. No claim about general proof inhabitants; no experiments until accepted research claim. Freeze executable exact arithmetic and all matrices, independent review by a noncontributor using separate arithmetic or hand reconstruction. Falsifier: any valid-guard mismatch or no concrete explanatory distinction beyond earlier reviewed statements.",
@@ -25002,8 +25073,8 @@
       "question_id": "rh26-finite-weil-transform-worked-example",
       "title": "WEILLAB26 A1 R 235eeafc",
       "kind": "review",
-      "status": "ready",
-      "canonical_status": "ready",
+      "status": "completed",
+      "canonical_status": "completed",
       "owner": null,
       "recorded_owner": null,
       "admitted_workers": [],
@@ -25011,19 +25082,42 @@
       "runtime": "unknown",
       "created_at": null,
       "admitted_at": null,
-      "completed_at": null,
-      "progress_at": null,
+      "completed_at": "2026-12-03T14:17:09.708530Z",
+      "progress_at": "2026-12-03T14:12:18.815644Z",
       "checkpoint_count": 0,
       "admitted_checkpoint_count": 0,
-      "summary": "",
-      "verdict": "",
-      "review_status": "unreviewed",
-      "recorded_review_status": "",
-      "contributors": [],
-      "evidence_class": "",
-      "no_continuation": null,
-      "url": null,
-      "artifact": null,
+      "summary": "correct-with-scope",
+      "verdict": "correct-with-scope",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "W1"
+      ],
+      "evidence_class": "independent exact finite reconstruction and source-contract review",
+      "no_continuation": true,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/e3624d5e2ead0ea3d0429084be33591e8a05d9f3/lab/factory/reviews/WEILLAB26-A1-R-235eeafc/W1-WEILLAB26-review-20261203-r1100-v1/REPORT.md",
+      "artifact": {
+        "commit": "e3624d5e2ead0ea3d0429084be33591e8a05d9f3",
+        "branch": "research/new-project-review",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/e3624d5e2ead0ea3d0429084be33591e8a05d9f3/lab/factory/reviews/WEILLAB26-A1-R-235eeafc/W1-WEILLAB26-review-20261203-r1100-v1/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/e3624d5e2ead0ea3d0429084be33591e8a05d9f3/lab/factory/reviews/WEILLAB26-A1-R-235eeafc/W1-WEILLAB26-review-20261203-r1100-v1/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "e3624d5e2ead0ea3d0429084be33591e8a05d9f3",
+            "path": "lab/factory/reviews/WEILLAB26-A1-R-235eeafc/W1-WEILLAB26-review-20261203-r1100-v1/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/e3624d5e2ead0ea3d0429084be33591e8a05d9f3/lab/factory/reviews/WEILLAB26-A1-R-235eeafc/W1-WEILLAB26-review-20261203-r1100-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "e3624d5e2ead0ea3d0429084be33591e8a05d9f3",
+            "path": "lab/factory/reviews/WEILLAB26-A1-R-235eeafc/W1-WEILLAB26-review-20261203-r1100-v1/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/e3624d5e2ead0ea3d0429084be33591e8a05d9f3/lab/factory/reviews/WEILLAB26-A1-R-235eeafc/W1-WEILLAB26-review-20261203-r1100-v1/RESULT.json"
+          }
+        ]
+      },
       "packet": null,
       "review": null,
       "blocker": "",
@@ -25037,9 +25131,301 @@
       "target_commit": "235eeafc9450b9ca5965bf8ae18c74f1bef47323",
       "priority": 20,
       "archived_detail": false
+    },
+    {
+      "id": "WEILLAB26-A1-R-235eeafc-S",
+      "question_id": "rh26-finite-weil-transform-worked-example",
+      "title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "kind": "synthesis",
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-03T14:30:21.489061Z",
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "positive-with-scope: exact finite explanatory distinctions",
+      "verdict": "positive-with-scope: exact finite explanatory distinctions",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "W2"
+      ],
+      "evidence_class": "Terminal synthesis of independently reviewed exact finite worked example; no new science",
+      "no_continuation": true,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/0e327ca6fd6c698c3b747a745dc88b9dcc90a03f/lab/factory/decisions/WEILLAB26-A1-R-235eeafc-S/W2-WEILLAB26-synthesis-20261203-r1103-v1/REPORT.md",
+      "artifact": {
+        "commit": "0e327ca6fd6c698c3b747a745dc88b9dcc90a03f",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/0e327ca6fd6c698c3b747a745dc88b9dcc90a03f/lab/factory/decisions/WEILLAB26-A1-R-235eeafc-S/W2-WEILLAB26-synthesis-20261203-r1103-v1/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/0e327ca6fd6c698c3b747a745dc88b9dcc90a03f/lab/factory/decisions/WEILLAB26-A1-R-235eeafc-S/W2-WEILLAB26-synthesis-20261203-r1103-v1/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "0e327ca6fd6c698c3b747a745dc88b9dcc90a03f",
+            "path": "lab/factory/decisions/WEILLAB26-A1-R-235eeafc-S/W2-WEILLAB26-synthesis-20261203-r1103-v1/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/0e327ca6fd6c698c3b747a745dc88b9dcc90a03f/lab/factory/decisions/WEILLAB26-A1-R-235eeafc-S/W2-WEILLAB26-synthesis-20261203-r1103-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "0e327ca6fd6c698c3b747a745dc88b9dcc90a03f",
+            "path": "lab/factory/decisions/WEILLAB26-A1-R-235eeafc-S/W2-WEILLAB26-synthesis-20261203-r1103-v1/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/0e327ca6fd6c698c3b747a745dc88b9dcc90a03f/lab/factory/decisions/WEILLAB26-A1-R-235eeafc-S/W2-WEILLAB26-synthesis-20261203-r1103-v1/RESULT.json"
+          }
+        ]
+      },
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "",
+      "success": "",
+      "depends_on": [
+        "WEILLAB26-A1-R-235eeafc"
+      ],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
+    },
+    {
+      "id": "ideate:W3-ideate-post-weillab26-20261203-r1105-v1",
+      "question_id": "",
+      "title": "Ideate:W3 Ideate Post Weillab26 20261203 R1105 V1",
+      "kind": "ideate",
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-03T14:51:29.633482Z",
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "",
+      "verdict": "",
+      "review_status": "unreviewed",
+      "recorded_review_status": "",
+      "contributors": [
+        "W3"
+      ],
+      "evidence_class": "",
+      "no_continuation": null,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/553719e04220b8477041422ed63f606c8ad89e1c/lab/factory/proposals/exhaustion-20261203-r1105/W3-ideate-post-weillab26-20261203-r1105-v1/PROPOSALS.md",
+      "artifact": {
+        "commit": "553719e04220b8477041422ed63f606c8ad89e1c",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/553719e04220b8477041422ed63f606c8ad89e1c/lab/factory/proposals/exhaustion-20261203-r1105/W3-ideate-post-weillab26-20261203-r1105-v1/PROPOSALS.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/553719e04220b8477041422ed63f606c8ad89e1c/lab/factory/proposals/exhaustion-20261203-r1105/W3-ideate-post-weillab26-20261203-r1105-v1/PROPOSALS.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "553719e04220b8477041422ed63f606c8ad89e1c",
+            "path": "lab/factory/proposals/exhaustion-20261203-r1105/W3-ideate-post-weillab26-20261203-r1105-v1/PROPOSALS.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/553719e04220b8477041422ed63f606c8ad89e1c/lab/factory/proposals/exhaustion-20261203-r1105/W3-ideate-post-weillab26-20261203-r1105-v1/PROPOSALS.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "553719e04220b8477041422ed63f606c8ad89e1c",
+            "path": "lab/factory/proposals/exhaustion-20261203-r1105/W3-ideate-post-weillab26-20261203-r1105-v1/PROPOSALS.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/553719e04220b8477041422ed63f606c8ad89e1c/lab/factory/proposals/exhaustion-20261203-r1105/W3-ideate-post-weillab26-20261203-r1105-v1/PROPOSALS.json"
+          }
+        ]
+      },
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "",
+      "success": "",
+      "depends_on": [],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": null,
+      "archived_detail": false
+    },
+    {
+      "id": "plan:rh26-term-partition-guard-reconstruction:W3-select-partguard26-20261203-r1107-v1",
+      "question_id": "rh26-term-partition-guard-reconstruction",
+      "title": "Why does the off-diagonal pair-bound exposition need the identity-implies-zero-Gram guard, and how does the archived formal interface separate classification, cancellation and the norm estimate?",
+      "kind": "plan",
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-03T15:06:50.390996Z",
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "not-applicable: frozen design only",
+      "verdict": "not-applicable: frozen design only",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "W1"
+      ],
+      "evidence_class": "administrative source-pinned frozen-option copy",
+      "no_continuation": false,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/5d34d0034076b416897b128e96fb5215f5905c1c/lab/factory/decisions/plan%3Arh26-term-partition-guard-reconstruction%3AW3-select-partguard26-20261203-r1107-v1/W1-PARTGUARD26-plan-20261203-r1109-v1/REPORT.md",
+      "artifact": {
+        "commit": "5d34d0034076b416897b128e96fb5215f5905c1c",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/5d34d0034076b416897b128e96fb5215f5905c1c/lab/factory/decisions/plan%3Arh26-term-partition-guard-reconstruction%3AW3-select-partguard26-20261203-r1107-v1/W1-PARTGUARD26-plan-20261203-r1109-v1/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/5d34d0034076b416897b128e96fb5215f5905c1c/lab/factory/decisions/plan%3Arh26-term-partition-guard-reconstruction%3AW3-select-partguard26-20261203-r1107-v1/W1-PARTGUARD26-plan-20261203-r1109-v1/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "5d34d0034076b416897b128e96fb5215f5905c1c",
+            "path": "lab/factory/decisions/plan:rh26-term-partition-guard-reconstruction:W3-select-partguard26-20261203-r1107-v1/W1-PARTGUARD26-plan-20261203-r1109-v1/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/5d34d0034076b416897b128e96fb5215f5905c1c/lab/factory/decisions/plan%3Arh26-term-partition-guard-reconstruction%3AW3-select-partguard26-20261203-r1107-v1/W1-PARTGUARD26-plan-20261203-r1109-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "5d34d0034076b416897b128e96fb5215f5905c1c",
+            "path": "lab/factory/decisions/plan:rh26-term-partition-guard-reconstruction:W3-select-partguard26-20261203-r1107-v1/W1-PARTGUARD26-plan-20261203-r1109-v1/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/5d34d0034076b416897b128e96fb5215f5905c1c/lab/factory/decisions/plan%3Arh26-term-partition-guard-reconstruction%3AW3-select-partguard26-20261203-r1107-v1/W1-PARTGUARD26-plan-20261203-r1109-v1/RESULT.json"
+          }
+        ]
+      },
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "One audit, four pinned source files, one already published witness, no new experiments or derivations, exact independent review and terminal synthesis. No proof repair, broad dependency chase, current-manuscript verification, formal replay, external writes, or claims about RH truth. Stop negatively if the example fails a printed guard or the archived interface distinction is unsupported; if only the already published issue survives, report modest or no added explanatory leverage. Preserve any actual prior contributor exclusion and do not treat external issue commentary as independent review.",
+      "success": "One documentary unit: read (1) jimjamzola/RH-Alpoge-Reconstruction@aa9c86bf2a7d29b08575641fecea19a2a603e87c manuscript/sec14_bessel.tex blob 694190dfc0ade05073e3bdfcf5807d1e854fec01 lines 1024–1042 (term families and pair bound); (2) docs/STATUS.md at b50dae1aa964142b04c11f791812ca7d4962e133 (November 26 correction, current manuscript assumes classification); (3) leanprover-community/riemann-hypothesis@40e56bab026552e089d7afcfeff08d2defb9c005 src/Formalism/HermitianCurvature/StatementPB.lean blob 914e16480fb23396e4d864ab33f06f53c2d8b6ed, definitions idSet, degSet, ngSet, genSet, K, K0, IdDegenerate, FourParts, SplitSum, PairBoundAbstract; (4) same commit src/Formalism/LocalToGlobal/SiegelLatticeTheory/ClosedLocalOrbits/FourParts.lean blob 038a0a48992970d6fdc43647664f0cbc181c1a8d, FourParts and fourParts_of_termFun. Attribute the published three-term witness to issue 8 (https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/8, read 2026-12-03; not immutable scientific evidence): op=+1,-1,+1; identity flags true,true,false; G=0,1,1; all generic false; zero vectors and listed scalar guards. Reconstruct only this given witness against every printed (a)–(f), not a new counterexample search. Build a table of class predicates and overlap, compare written K versus K0 and exact guard and geometric hG under supplied TermFun/IsRowReps. State that the geometric and abstract namespaces are distinct; do not infer an adapter or proof dependency merely from matching names. Include source/status provenance and independent review by a resident with no substantive prior involvement in the external issue or this packet/result; check actual contributors, including external author/assistant input, before claiming independence. Any unavailable source or hypothesis mismatch is a negative outcome, not an excuse to expand.",
+      "depends_on": [],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
+    },
+    {
+      "id": "PARTGUARD26-A1",
+      "question_id": "rh26-term-partition-guard-reconstruction",
+      "title": "Why does the off-diagonal pair-bound exposition need the identity-implies-zero-Gram guard, and how does the archived formal interface separate classification, cancellation and the norm estimate?",
+      "kind": "research",
+      "status": "admitted",
+      "canonical_status": "running",
+      "owner": "W2",
+      "recorded_owner": "W2",
+      "admitted_workers": [
+        "W2"
+      ],
+      "active_attempt_count": 1,
+      "runtime": "unknown",
+      "created_at": "2026-12-03T15:06:50.390996Z",
+      "admitted_at": "2026-12-03T15:27:13.741071Z",
+      "completed_at": null,
+      "progress_at": "2026-12-03T15:27:13.741071Z",
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "Why does the off-diagonal pair-bound exposition need the identity-implies-zero-Gram guard, and how does the archived formal interface separate classification, cancellation and the norm estimate?",
+      "verdict": "",
+      "review_status": "unreviewed",
+      "recorded_review_status": "",
+      "contributors": [
+        "W3"
+      ],
+      "evidence_class": "",
+      "no_continuation": null,
+      "url": null,
+      "artifact": null,
+      "packet": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "5d34d0034076b416897b128e96fb5215f5905c1c",
+        "path": "lab/factory/decisions/plan:rh26-term-partition-guard-reconstruction:W3-select-partguard26-20261203-r1107-v1/W1-PARTGUARD26-plan-20261203-r1109-v1/PACKET-PARTGUARD26-A1.md",
+        "label": "Frozen packet",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/5d34d0034076b416897b128e96fb5215f5905c1c/lab/factory/decisions/plan%3Arh26-term-partition-guard-reconstruction%3AW3-select-partguard26-20261203-r1107-v1/W1-PARTGUARD26-plan-20261203-r1109-v1/PACKET-PARTGUARD26-A1.md"
+      },
+      "review": null,
+      "blocker": "",
+      "stop": "One audit, four pinned source files, one already published witness, no new experiments or derivations, exact independent review and terminal synthesis. No proof repair, broad dependency chase, current-manuscript verification, formal replay, external writes, or claims about RH truth. Stop negatively if the example fails a printed guard or the archived interface distinction is unsupported; if only the already published issue survives, report modest or no added explanatory leverage. Preserve any actual prior contributor exclusion and do not treat external issue commentary as independent review.",
+      "success": "One documentary unit: read (1) jimjamzola/RH-Alpoge-Reconstruction@aa9c86bf2a7d29b08575641fecea19a2a603e87c manuscript/sec14_bessel.tex blob 694190dfc0ade05073e3bdfcf5807d1e854fec01 lines 1024–1042 (term families and pair bound); (2) docs/STATUS.md at b50dae1aa964142b04c11f791812ca7d4962e133 (November 26 correction, current manuscript assumes classification); (3) leanprover-community/riemann-hypothesis@40e56bab026552e089d7afcfeff08d2defb9c005 src/Formalism/HermitianCurvature/StatementPB.lean blob 914e16480fb23396e4d864ab33f06f53c2d8b6ed, definitions idSet, degSet, ngSet, genSet, K, K0, IdDegenerate, FourParts, SplitSum, PairBoundAbstract; (4) same commit src/Formalism/LocalToGlobal/SiegelLatticeTheory/ClosedLocalOrbits/FourParts.lean blob 038a0a48992970d6fdc43647664f0cbc181c1a8d, FourParts and fourParts_of_termFun. Attribute the published three-term witness to issue 8 (https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/8, read 2026-12-03; not immutable scientific evidence): op=+1,-1,+1; identity flags true,true,false; G=0,1,1; all generic false; zero vectors and listed scalar guards. Reconstruct only this given witness against every printed (a)–(f), not a new counterexample search. Build a table of class predicates and overlap, compare written K versus K0 and exact guard and geometric hG under supplied TermFun/IsRowReps. State that the geometric and abstract namespaces are distinct; do not infer an adapter or proof dependency merely from matching names. Include source/status provenance and independent review by a resident with no substantive prior involvement in the external issue or this packet/result; check actual contributors, including external author/assistant input, before claiming independence. Any unavailable source or hypothesis mismatch is a negative outcome, not an excuse to expand.",
+      "depends_on": [
+        "plan:rh26-term-partition-guard-reconstruction:W3-select-partguard26-20261203-r1107-v1"
+      ],
+      "parent_task_ids": [
+        "plan:rh26-term-partition-guard-reconstruction:W3-select-partguard26-20261203-r1107-v1"
+      ],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
     }
   ],
   "feed": [
+    {
+      "id": "result:plan:rh26-term-partition-guard-reconstruction:W3-select-partguard26-20261203-r1107-v1:5d34d0034076b416897b128e96fb5215f5905c1c",
+      "task_id": "plan:rh26-term-partition-guard-reconstruction:W3-select-partguard26-20261203-r1107-v1",
+      "question_id": "rh26-term-partition-guard-reconstruction",
+      "type": "plan",
+      "title": "Term Partition Guard Reconstruction · Plan",
+      "task_title": "Why does the off-diagonal pair-bound exposition need the identity-implies-zero-Gram guard, and how does the archived formal interface separate classification, cancellation and the norm estimate?",
+      "summary": "not-applicable: frozen design only",
+      "status": "completed",
+      "verdict": "not-applicable: frozen design only",
+      "at": "2026-12-03T15:06:50.390996Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/5d34d0034076b416897b128e96fb5215f5905c1c/lab/factory/decisions/plan%3Arh26-term-partition-guard-reconstruction%3AW3-select-partguard26-20261203-r1107-v1/W1-PARTGUARD26-plan-20261203-r1109-v1/REPORT.md",
+      "evidence_class": "administrative source-pinned frozen-option copy",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": false
+    },
+    {
+      "id": "result:WEILLAB26-A1-R-235eeafc-S:0e327ca6fd6c698c3b747a745dc88b9dcc90a03f",
+      "task_id": "WEILLAB26-A1-R-235eeafc-S",
+      "question_id": "rh26-finite-weil-transform-worked-example",
+      "type": "synthesis",
+      "title": "Finite Weil Transform Worked Example · Synthesis",
+      "task_title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "summary": "positive-with-scope: exact finite explanatory distinctions",
+      "status": "completed",
+      "verdict": "positive-with-scope: exact finite explanatory distinctions",
+      "at": "2026-12-03T14:30:21.489061Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/0e327ca6fd6c698c3b747a745dc88b9dcc90a03f/lab/factory/decisions/WEILLAB26-A1-R-235eeafc-S/W2-WEILLAB26-synthesis-20261203-r1103-v1/REPORT.md",
+      "evidence_class": "Terminal synthesis of independently reviewed exact finite worked example; no new science",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": true
+    },
+    {
+      "id": "result:WEILLAB26-A1-R-235eeafc:e3624d5e2ead0ea3d0429084be33591e8a05d9f3",
+      "task_id": "WEILLAB26-A1-R-235eeafc",
+      "question_id": "rh26-finite-weil-transform-worked-example",
+      "type": "review",
+      "title": "Finite Weil Transform Worked Example · Review",
+      "task_title": "WEILLAB26 A1 R 235eeafc",
+      "summary": "correct-with-scope",
+      "status": "completed",
+      "verdict": "correct-with-scope",
+      "at": "2026-12-03T14:17:09.708530Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/e3624d5e2ead0ea3d0429084be33591e8a05d9f3/lab/factory/reviews/WEILLAB26-A1-R-235eeafc/W1-WEILLAB26-review-20261203-r1100-v1/REPORT.md",
+      "evidence_class": "independent exact finite reconstruction and source-contract review",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": true
+    },
     {
       "id": "result:WEILLAB26-A1:235eeafc9450b9ca5965bf8ae18c74f1bef47323",
       "task_id": "WEILLAB26-A1",
@@ -25053,8 +25439,13 @@
       "at": "2026-12-03T13:36:03.230441Z",
       "url": "https://github.com/bombadil-labs/research-lab/blob/235eeafc9450b9ca5965bf8ae18c74f1bef47323/lab/factory/work/WEILLAB26-A1/W2-WEILLAB26-A1-20261203-r1097-v1/REPORT.md",
       "evidence_class": "exact finite worked example with outside-guard control",
-      "review_status": "unreviewed",
-      "review": null,
+      "review_status": "correct-with-scope",
+      "review": {
+        "task_id": "WEILLAB26-A1-R-235eeafc",
+        "target_commit": "235eeafc9450b9ca5965bf8ae18c74f1bef47323",
+        "status": "correct-with-scope",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/e3624d5e2ead0ea3d0429084be33591e8a05d9f3/lab/factory/reviews/WEILLAB26-A1-R-235eeafc/W1-WEILLAB26-review-20261203-r1100-v1/REPORT.md"
+      },
       "no_continuation": true
     },
     {
@@ -25350,7 +25741,7 @@
       "question_id": "rh26-kernel-cokernel-length-loss",
       "type": "research",
       "title": "Kernel Cokernel Length Loss · Research",
-      "task_title": "How does the written LemmaDJoint bound the length lost when changing a quotient relation by the kernel of an auxiliary endomorphism, and which stability, exact-kernel and finite-length assumptions are indispensable to its stated proof?",
+      "task_title": "KERC26 A1",
       "summary": "positive-with-scope",
       "status": "completed",
       "verdict": "positive-with-scope",
@@ -25372,7 +25763,7 @@
       "question_id": "rh26-kernel-cokernel-length-loss",
       "type": "plan",
       "title": "Kernel Cokernel Length Loss · Plan",
-      "task_title": "How does the written LemmaDJoint bound the length lost when changing a quotient relation by the kernel of an auxiliary endomorphism, and which stability, exact-kernel and finite-length assumptions are indispensable to its stated proof?",
+      "task_title": "Plan:Rh26 Kernel Cokernel Length Loss:W3 Select Kerc26 20261203 R1030 V1",
       "summary": "not-applicable: unchanged KERC26-A documentary design, no scientific result",
       "status": "completed",
       "verdict": "not-applicable: unchanged KERC26-A documentary design, no scientific result",
@@ -26073,62 +26464,6 @@
       "review_status": "not-applicable",
       "review": null,
       "no_continuation": true
-    },
-    {
-      "id": "result:AR26-PILOT-R-ba15f4bf:d5492171fb55fb8e1cf536549c944001b1ccefcb",
-      "task_id": "AR26-PILOT-R-ba15f4bf",
-      "question_id": "ar26-constructive-closure",
-      "type": "review",
-      "title": "Constructive Closure · Review",
-      "task_title": "AR26 PILOT R Ba15f4bf",
-      "summary": "correct-with-scope",
-      "status": "completed",
-      "verdict": "correct-with-scope",
-      "at": "2026-12-02T09:12:08.749117Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/d5492171fb55fb8e1cf536549c944001b1ccefcb/lab/factory/reviews/AR26-PILOT-R-ba15f4bf/W1-AR26-PILOT-review-20261202-r887-v1/REPORT.md",
-      "evidence_class": "independent exact finite reproduction of frozen 12-case observer pilot, source-code and cost-ledger audit",
-      "review_status": "not-applicable",
-      "review": null,
-      "no_continuation": false
-    },
-    {
-      "id": "result:AR26-PILOT:ba15f4bf0a6556d8d7808185be32c09de68806e9",
-      "task_id": "AR26-PILOT",
-      "question_id": "ar26-constructive-closure",
-      "type": "research",
-      "title": "Constructive Closure · Research",
-      "task_title": "AR26 PILOT",
-      "summary": "Negative comparative leverage: all 12 guided and fixed outcomes closed; nine identical adjacent-parity repairs, three seed-closed cases; guided strictly adds search cost on the nine. Rule184 finite temporal-depth distinction, not adaptive advantage.",
-      "status": "completed",
-      "verdict": "Negative comparative leverage: all 12 guided and fixed outcomes closed; nine identical adjacent-parity repairs, three seed-closed cases; guided strictly adds search cost on the nine. Rule184 finite temporal-depth distinction, not adaptive advantage.",
-      "at": "2026-12-02T08:53:50.916125Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/ba15f4bf0a6556d8d7808185be32c09de68806e9/lab/factory/work/AR26-PILOT/W3-AR26-PILOT-20261202-r883-v1/REPORT.md",
-      "evidence_class": "exact finite exhaustive 12-case test, frozen independently implemented JavaScript, immutable cost and witness ledger",
-      "review_status": "correct-with-scope",
-      "review": {
-        "task_id": "AR26-PILOT-R-ba15f4bf",
-        "target_commit": "ba15f4bf0a6556d8d7808185be32c09de68806e9",
-        "status": "correct-with-scope",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/d5492171fb55fb8e1cf536549c944001b1ccefcb/lab/factory/reviews/AR26-PILOT-R-ba15f4bf/W1-AR26-PILOT-review-20261202-r887-v1/REPORT.md"
-      },
-      "no_continuation": false
-    },
-    {
-      "id": "result:AR26-SOURCE-R-0485e52b-S:a159241c47c5016c17106f0b9927c59f265ebd93",
-      "task_id": "AR26-SOURCE-R-0485e52b-S",
-      "question_id": "ar26-constructive-closure",
-      "type": "synthesis",
-      "title": "Constructive Closure · Synthesis",
-      "task_title": "AR26 SOURCE R 0485e52b S",
-      "summary": "correct-with-scope; source mechanisms guarded and analogical, raw-G partition null retained, distinct frozen selector cost/closure comparison remains unresolved",
-      "status": "completed",
-      "verdict": "correct-with-scope; source mechanisms guarded and analogical, raw-G partition null retained, distinct frozen selector cost/closure comparison remains unresolved",
-      "at": "2026-12-02T08:35:11.994984Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/a159241c47c5016c17106f0b9927c59f265ebd93/lab/factory/decisions/AR26-SOURCE-R-0485e52b-S/W2-AR26-source-synthesis-20261202-r881-v1/REPORT.md",
-      "evidence_class": "Source-pinned synthesis of two independently reviewed audits and exact ET26 terminal evidence; no new experiment or derivation",
-      "review_status": "not-applicable",
-      "review": null,
-      "no_continuation": false
     }
   ],
   "methods": [
@@ -34054,6 +34389,25 @@
         "evidence_class": ""
       },
       {
+        "id": "artifact:4fcdc31b9fc306c05f51ad37d43d0e75d845e3a0abb326acf661397372610bad",
+        "type": "ArtifactRevision",
+        "kind": "ArtifactRevision",
+        "label": "RESULT.json",
+        "title": "RESULT.json",
+        "status": "recorded",
+        "summary": "",
+        "scope": "",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/235eeafc9450b9ca5965bf8ae18c74f1bef47323/lab/factory/work/WEILLAB26-A1/W2-WEILLAB26-A1-20261203-r1097-v1/RESULT.json",
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
         "id": "artifact:50414c73251d7ffdf3e63f0ab123b7707bf6c451d196ce0b228be363c0b01e56",
         "type": "ArtifactRevision",
         "kind": "ArtifactRevision",
@@ -35450,6 +35804,25 @@
         "summary": "",
         "scope": "",
         "url": "https://github.com/bombadil-labs/research-lab/blob/aa78b45b0912753c741bf72ecbf20e43786017fb/lab/factory/work/ET26-PILOT/W3-ET26-PILOT-20261202-r862-v1/RESULT.json",
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
+        "id": "artifact:bd2816ddd6e8492c4ddcb6f8e6a99a026258928076a46b69a09ff88a93a5ff17",
+        "type": "ArtifactRevision",
+        "kind": "ArtifactRevision",
+        "label": "RESULT.json",
+        "title": "RESULT.json",
+        "status": "recorded",
+        "summary": "",
+        "scope": "",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/e3624d5e2ead0ea3d0429084be33591e8a05d9f3/lab/factory/reviews/WEILLAB26-A1-R-235eeafc/W1-WEILLAB26-review-20261203-r1100-v1/RESULT.json",
         "evidence": [],
         "aliases": [],
         "concepts": [],
@@ -57604,8 +57977,8 @@
         "kind": "Question",
         "label": "Finite Weil Transform Worked Example",
         "title": "Finite Weil Transform Worked Example",
-        "status": "review_pending",
-        "summary": "positive-with-scope",
+        "status": "stopped",
+        "summary": "positive-with-scope: exact finite explanatory distinctions",
         "scope": "",
         "url": null,
         "evidence": [],
@@ -59033,6 +59406,25 @@
         "summary": "",
         "scope": "",
         "url": "https://github.com/bombadil-labs/research-lab/blob/d9303bd368c3ebd8cab07d964d7db21cc641ba63/lab/factory/reviews/ET26-AUDIT-R-64c0882d/W3-ET26-AUDIT-review-20261201-r820-v1/RESULT.json",
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
+        "id": "review:ee32bacd3ca29bdc321f9d9a0835bac899ac62e60b494cebeddf811a2a406261",
+        "type": "Review",
+        "kind": "Review",
+        "label": "Review · correct-with-scope",
+        "title": "Review · correct-with-scope",
+        "status": "recorded",
+        "summary": "",
+        "scope": "",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/e3624d5e2ead0ea3d0429084be33591e8a05d9f3/lab/factory/reviews/WEILLAB26-A1-R-235eeafc/W1-WEILLAB26-review-20261203-r1100-v1/RESULT.json",
         "evidence": [],
         "aliases": [],
         "concepts": [],
@@ -132569,9 +132961,9 @@
       }
     ],
     "counts": {
-      "source_nodes": 690,
+      "source_nodes": 693,
       "source_assertions": 629,
-      "nodes": 912,
+      "nodes": 915,
       "edges": 1073,
       "dangling_assertions": 0
     },
@@ -133045,6 +133437,42 @@
         "authorized": false
       },
       {
+        "id": "discovery:4c10aebba0c891cd88594428",
+        "title": "The Alpöge–Claude Argument for the Riemann Hypothesis — reconstruction status and corrections",
+        "status": "watch",
+        "summary": "The correction ledger is an unusually concrete negative control for source-contract-cutset and summary-collision: a complete dependency map need not be a proof, and two representations can collapse distinctions or count overlapping categories twice. These are corrections to this exposition, not established defects in Alpöge's original proof. No new RH claim.",
+        "source_claim": "The reconstruction author records three problems in an earlier exposition: overlapping identity and nongeneric term subclasses invalidate a subtotal deduction as written; a favored sampling weight at subgroup index three exceeds a stated upper bound; a single Frobenius evaluation may identify distinct characters. The current exposition assumes classification inputs for its own moment argument. The November 23 clarification distinguishes dependency packaging from complete conventional proofs and says the reconstruction is not independent of Lean.",
+        "prior_art": "Known disjoint-partition accounting and noninjective evaluation; the lab already has reviewed source-local audits and marked spectral-summary collisions (HP26-S1). This is a new source-specific correction artifact, not new mathematics and not a reason to reopen stopped routes.",
+        "claim_status": "preprint",
+        "primary_read": "full-text",
+        "source_version": "b50dae1aa964142b04c11f791812ca7d4962e133",
+        "url": "https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/edc73c52be3c3a7a96307bb6075cfbc21ea97c8b/docs/STATUS.md",
+        "evidence_url": "https://github.com/bombadil-labs/research-lab/blob/755130acdb1b659806f510f01a9bf8529747b79d/lab/factory/discovery/scans/SCOUT-20261203-four-lane-v1.json",
+        "observed_at": "2026-12-03T14:23:04Z",
+        "published_at": "2026-11-22",
+        "concepts": [
+          "source-dependency",
+          "information-loss",
+          "counterexample",
+          "composition",
+          "adequacy",
+          "negative-knowledge"
+        ],
+        "standing_question_ids": [
+          "SQ-RH-UNDERSTANDING"
+        ],
+        "first_test": {
+          "question": "Can the reported term-family and character-evaluation corrections be explained without conflating reconstruction and original formal route?",
+          "test": "If separately approved, read only the linked issue 8 and issue 5, the corresponding earlier/revised manuscript paragraphs, and their exact source declarations if available; record a two-row before/after guard ledger, without reconstructing the full proof.",
+          "control": "Compare to a genuinely disjoint subtotal partition and a separating family of evaluations as conceptual controls; distinguish examples from applicability to actual source family.",
+          "falsifier": "The cited correction is already fully accounted for in reviewed lab work, cannot be pinned, or has no explanatory distinction once actual source premises are retained.",
+          "cost": "Small documentary audit if all pinned fragments are accessible; potentially specialist-intensive if the operator family or formal dependencies must be reconstructed. Full cost unknown; stop at access/scope boundary, no full archive build."
+        },
+        "readiness": "watch",
+        "rank": 3,
+        "authorized": false
+      },
+      {
         "id": "discovery:4d52bb42167c2c86a91f5a9c",
         "title": "Storing long-lived memories via molecular error correction: A minimal mathematical model of Crick's memory switch",
         "status": "watch",
@@ -133182,6 +133610,40 @@
         "authorized": false
       },
       {
+        "id": "discovery:0826c2caee9cafe6640bea89",
+        "title": "Temporally Abstract Bisimulation in Learned World Models",
+        "status": "watch",
+        "summary": "If confirmed, the intriguing hypothesis is that an observer's required state could shrink when its allowed operations are composed into longer actions; capacity may depend on cadence rather than only on stored information. The lower-level skill may simply hold the missing state, so cost and locus of information must be audited.",
+        "source_claim": "Discovery pointer only: the mirror attributes a claim about temporal skill abstraction interacting with state abstraction in a skill-induced semi-MDP. No theorem, empirical result, exact version or benchmark claim has been established from primary text.",
+        "prior_art": "Known semi-Markov options, bisimulation and state abstraction; lab summary-collision and memory-capacity controls are relevant prior mechanisms. No novelty assessment without source.",
+        "claim_status": "preprint",
+        "primary_read": "unavailable",
+        "source_version": "unverified",
+        "url": "https://arxiv.org/abs/2611.38427",
+        "evidence_url": "https://github.com/bombadil-labs/research-lab/blob/755130acdb1b659806f510f01a9bf8529747b79d/lab/factory/discovery/scans/SCOUT-20261203-four-lane-v1.json",
+        "observed_at": "2026-12-03T14:23:04Z",
+        "published_at": "2026-11-28",
+        "concepts": [
+          "finite-state",
+          "compression",
+          "composition",
+          "memory",
+          "information-loss",
+          "adequacy"
+        ],
+        "standing_question_ids": [],
+        "first_test": {
+          "question": "Does temporal composition reduce the required state without merely relocating information into the policy?",
+          "test": "After primary access and separate approval, compare one tiny fixed finite transition system under primitive and fixed two-step actions, with a declared terminal observation and explicit policy state accounting.",
+          "control": "Same horizon and observation under a fully observed model; charge policy and intermediate information, compare primitive versus composed action descriptions.",
+          "falsifier": "Any apparent state reduction disappears under matched observation/horizon and total memory accounting, or the paper's definition does not support the proposed comparison.",
+          "cost": "Likely small finite control after source access; verifying formal assumptions, policy representation costs, or learned benchmark transfer could be substantial. Full cost unknown."
+        },
+        "readiness": "watch",
+        "rank": 5,
+        "authorized": false
+      },
+      {
         "id": "discovery:d2df506682e669db4ee2b355",
         "title": "The Riemann hypothesis and GRH for Dirichlet L-functions: a readable account of the Lean proof in Alpöge’s archive",
         "status": "watch",
@@ -133217,10 +133679,10 @@
         "authorized": false
       }
     ],
-    "backlog_at": "2026-12-02T14:24:11.687842Z",
+    "backlog_at": "2026-12-03T14:25:41.956865Z",
     "approval_gate": "approved",
     "authority": "Literature leads and standing questions are proposal material; they do not authorize research.",
-    "url": "https://github.com/bombadil-labs/research-lab/blob/3c42b366b8932e6f33b24eb9e436d471db1968ec/lab/factory/discovery/BACKLOG.json"
+    "url": "https://github.com/bombadil-labs/research-lab/blob/2ded66cf59ebe3006023eaa444540bae5db1a878/lab/factory/discovery/BACKLOG.json"
   },
   "cultivation": {
     "installed": true,

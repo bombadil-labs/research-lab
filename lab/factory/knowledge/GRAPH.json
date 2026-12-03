@@ -653,6 +653,15 @@
       }
     },
     {
+      "id": "artifact:1a2b3fbacc15ecc123ef94af01c35a0a33ab0f7d0465b1dfd904c36bde45013b",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "a154552577e53f0d46266240d7747de8bf85f4c2",
+        "path": "lab/factory/work/TOPLAB26-A1/W3-TOPLAB26-A1-20261203-r1167-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:1b854c5f80a9c4c4c2d5b235fa309ee2391b7bedb72f589a12a5519f998f65ac",
       "kind": "ArtifactRevision",
       "ref": {
@@ -8349,6 +8358,29 @@
       ]
     },
     {
+      "id": "claim:7cffa0497bed7e2e7ed79a0dee40f5e47cf1f05c2c4245a742cc7615d76c41ba",
+      "kind": "ClaimRevision",
+      "logical_id": "TOPLAB26-rate-versus-share",
+      "statement": "The old source's claimed upper probability multiplier 8/7 fails at subgroup index three, where the published witness is 6/5. The revised source preserves coset share ratios using rates delta1 and 3delta1/4 while changing expected sample size to (3o+1)delta1*n/(4o).",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "domain": "exact historical before/after manuscript sec5_auxiliary.tex and PR #4"
+      },
+      "assumptions": [
+        "Equal sized cosets, fixed index o, source-defined positive delta1"
+      ],
+      "limitations": [
+        "Previously published correction; no new bound or theorem."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "51fe2fd039b5f7b4de6805bd4c1bfb43710a70db",
+          "path": "lab/factory/work/TOPLAB26-A1/W3-TOPLAB26-A1-20261203-r1167-v1/SOURCE-LEDGER.md"
+        }
+      ]
+    },
+    {
       "id": "claim:7d872fab051d96bb2c0f1a69a596f219be0607cb8381fbf57b0afa9a29b3de58",
       "kind": "ClaimRevision",
       "logical_id": "GERM26-A1-integral-pair-factor",
@@ -9585,6 +9617,29 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "80dd430767af992752338d3a9d1b68d254b968e9",
           "path": "lab/factory/work/DIVCHAIN26-A1/W2-DIVCHAIN26-A1-20261202-r952-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:a9c3e67f23b4324cd15a460bb72898c5f8551a7868cadf0c2c0bbc1a37fa451e",
+      "kind": "ClaimRevision",
+      "logical_id": "TOPLAB26-joint-existence-ledger",
+      "statement": "The revised written argument keeps distinct the Chebyshev size/share event, conditional per-orbit failures under independent nonforced residues, disjoint full cyclic tiles, and the weighted expected bad count; Markov and size/share event overlap are used for existence of one common T.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "domain": "the pinned revised tops proposition, shares lemma and goodorbit definition"
+      },
+      "assumptions": [
+        "Source-stated finite prime set, order and window bounds, fixed o and epsilon, independent Bernoulli selection and large x"
+      ],
+      "limitations": [
+        "Documentary account of stated estimates, not formal verification, proof repair or a claim about current manuscript or RH."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "51fe2fd039b5f7b4de6805bd4c1bfb43710a70db",
+          "path": "lab/factory/work/TOPLAB26-A1/W3-TOPLAB26-A1-20261203-r1167-v1/SOURCE-LEDGER.md"
         }
       ]
     },
@@ -23730,6 +23785,11 @@
       "question_id": "rh26-theta-coinvariant-descent"
     },
     {
+      "id": "question:rh26-top-selection-probability-normalization",
+      "kind": "Question",
+      "question_id": "rh26-top-selection-probability-normalization"
+    },
+    {
       "id": "question:rh26-versioned-proof-ledger",
       "kind": "Question",
       "question_id": "rh26-versioned-proof-ledger"
@@ -36119,6 +36179,30 @@
       ]
     },
     {
+      "id": "assertion:693290576c67e09d8758c4272ec202543d9858abda833b748d8b9e9d339e8a78",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:7cffa0497bed7e2e7ed79a0dee40f5e47cf1f05c2c4245a742cc7615d76c41ba"
+        ],
+        "artifact": [
+          "artifact:1a2b3fbacc15ecc123ef94af01c35a0a33ab0f7d0465b1dfd904c36bde45013b"
+        ],
+        "question": [
+          "question:rh26-top-selection-probability-normalization"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "a154552577e53f0d46266240d7747de8bf85f4c2",
+        "path": "lab/factory/work/TOPLAB26-A1/W3-TOPLAB26-A1-20261203-r1167-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-03T23:47:33.570707Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:6945a4a5d7a1c633abf362ec101ad7d53e46335d0b8fb84e5af62bf3799a5ba3",
       "predicate": "broader_concept",
       "roles": {
@@ -40560,6 +40644,30 @@
           "method_sha256": "4742f738577f8e58fd1a204ce46634e93179128e36d42880384bd5ab6f6d0911"
         }
       ]
+    },
+    {
+      "id": "assertion:9dead6cb9052a973a3f648adc522824619673e1413ef344d92a5afb6030d7ca5",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:a9c3e67f23b4324cd15a460bb72898c5f8551a7868cadf0c2c0bbc1a37fa451e"
+        ],
+        "artifact": [
+          "artifact:1a2b3fbacc15ecc123ef94af01c35a0a33ab0f7d0465b1dfd904c36bde45013b"
+        ],
+        "question": [
+          "question:rh26-top-selection-probability-normalization"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "a154552577e53f0d46266240d7747de8bf85f4c2",
+        "path": "lab/factory/work/TOPLAB26-A1/W3-TOPLAB26-A1-20261203-r1167-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-03T23:47:33.570707Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:9e017bc655ea9fb75f99a8227ca244dd718417379b51000b4458b2bfebe2d4a6",
@@ -48414,5 +48522,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "2e173d545d7a2ca9fcaf9f57e5b03d35c2174a31c4fab6ad22bae600866ccd23",
-  "content_sha256": "79701491c97b5d73a0de363b51a2256eff49d2e60adf096ff3d318408daa393f"
+  "content_sha256": "5f2ebd4af19c3effb9239e5dace761a0d9c5cb16eb056c2227da5dc371486e2d"
 }

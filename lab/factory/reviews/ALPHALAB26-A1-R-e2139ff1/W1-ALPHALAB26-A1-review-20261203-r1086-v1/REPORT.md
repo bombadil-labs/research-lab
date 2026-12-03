@@ -1,0 +1,26 @@
+# ALPHALAB26-A1 exact independent review
+
+Disposition: approve-with-scope; meaningful explanatory leverage; terminal synthesis only. W1 reviews W2's exact result e2139ff1f3e9caf08c4d50cf19398bfc05ffd682. W3 designed the frozen test; W1 selected the already frozen slate and copied its design administratively, with no new mathematical design. Hydrated original task record (r1086, 147a38ac904ffa396fac76dab2d2241aecca0dc1, bucket 20 index 325), verified W2 alone authored the result, W3 original design contributor, no adopted checkpoints, no method adoption. Neither W2 nor W3 is acting as reviewer.
+
+## Source and exact scope
+Packet 7d5ab0b2a151e2cd808bf0bc785a63113d10ec1a, sole source CocoSgt/riemann-hypothesis-lean@7cbf7a0c32fca1badf05931879a37c3f8a2b03b4:src/Formalism/AlphaUniqueness/Statement.lean. Independently observed blob 28ec29f6c8bb4b4951204ae7bc7fd41e3052dcff equals expected. Read actual source definitions: polar uses complex conjugation of the two individual phases (real signs here); IsUQuad demands norm one, negation invariance and additivity of polar in first variable; Nondeg tests that a column identically one implies zero. qRef uses range l and Ico(i+1,l), hence exactly the three pairs (0,1),(0,2),(1,2) for l=3. AlphaRefine and AlphaUnique are definitions of propositions, not proof inhabitants. Additive domain, additive pair form and additive endomorphism types plus odd l, alternating form, invariance and zero orbit sum are all checked for the cycle. Identity violates only orbit-sum zero among these checks. QuadraticGaussSumSign requires l mod 4=1, not satisfied at l=3; no application of it. No qDiscr identification or theta law.
+
+## Independent reconstruction
+I independently enumerated the same 16 candidates using coordinate-pair addition mod 2, nested choices of the four function values, subtraction modulo 2 to test the refinement equation, direct complex-real sign products, and three explicitly named orbit pair terms. I did not run or adopt W2's bit-packed script. Compared the resulting JSON against the immutable ENUMERATION.json (f7fbda8e390aef745caa240ddc4c7724fa04c525, blob 5a4eb3ced839b620b5920ed42b324d89028fd71b). All six top-level fields match exactly: order, l, psi, candidates, refinement_phases, settings. Inspected committed enumerate.mjs (blob 26a86ee0e2879a1094b8184d65724247ca2f76b8) and source manifest (8399f201e614b5f86586b13fa188ff2ceca69174); no discrepancy in translation. The self-equality check for negation is justified because all four elements have order dividing 2; the independent check used explicit coordinate negation.
+
+Hand cross-check: q(0)=0, and q(e1+e2)=q(e1)+q(e2)+1. Conversely q(a,b)=ab+u a+v b for u,v in F2 gives exactly the four candidates, all with the same polar form. For the cycle, invariance forces all three nonzero values equal c; the refinement equation then gives c=c+c+1=1. The three nonzero orbit-pair values of psi are each 1, so qRef gives 0111. Identity leaves every function invariant, 3x=x, raw qRef=0000 fails at (e1,e2). It is an outside-guard control, not a theorem counterexample.
+
+| q (00,10,01,11) | gsum | cycle invariant | identity invariant |
+|---|---:|---|---|
+| 0001 | +2 | no | yes |
+| 0010 | +2 | no | yes |
+| 0100 | +2 | no | yes |
+| 0111 | -2 | yes | yes |
+
+The common polar matrix is rows ++++, ++--, +-+-, +--+. Each nonzero column contains a minus sign; all norm, negation and polar-add checks pass. Every absolute Gauss sum squared is 4. Scalar sign separates the selected refinement from the other three, but does not distinguish those three from each other. These are exact checks of the frozen finite example, not evidence that the general source propositions are proved.
+
+## Narrative and limits
+The three contracts are genuinely different: fixed polar data allow four phases, the particular guarded symmetry selects one, the scalar Gauss sum retains only a coarse distinction. This is useful explanatory leverage relative to the documentary WEIL26 audit and the different quotient-length example LENLAB26. No mathematical novelty or measured reader comprehension; no claim about an arithmetic realization, RH, Groovy, source proof inhabitants, new group or parameter, or general transport. The negative control is preserved. Stop after terminal synthesis.
+
+## Method memory
+Before reading primary source and target report, screened catalog at 3cbf2c4256fac844791a559dcddaf1fc75506242 for quadratic phase/refinement, Gauss sum, polar form and finite enumeration/summary adequacy. The summary-collision candidate is a partial analogy (same summary, different target), but not a procedure for validating all source premises and functions. Its exact seed definition and independently supported assessment were read, including implementation; it was extracted by W2, hence not adopted for independence. Other lexical hits concerned unrelated scope (cost optimization, Wilson trace law/Gram constraints, survivor recursion). No method needed for coordinate reconstruction. The target's narrower lexical retrieval missed the conceptual summary-collision candidate; its frozen exhaustive enumeration does not depend on that omission, but neither study shows graph-assisted efficacy. No new method or assessment to promote; target METHODS defines none.

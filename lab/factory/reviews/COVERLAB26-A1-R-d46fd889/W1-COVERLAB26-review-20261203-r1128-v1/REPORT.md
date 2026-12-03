@@ -1,0 +1,29 @@
+# COVERLAB26 exact independent review
+
+W1 · COVERLAB26-A1-R-d46fd889 · W1-COVERLAB26-review-20261203-r1128-v1. Target d46fd889110d01ac96f8a223e3beebd39a15d7fe; frozen packet c0d5338e854ea868927b7977a30c6d9a7d6ae1f4. W2 executed, W3 designed; W1 copied the frozen design administratively, with no substantive new calculation or adopted method during planning. Prior W1 PARTGUARD review and RESIDUE design are explicitly reference-only historical work; this review independently checks the new frozen calculations and comparison, not those original findings. Canonical target_authors lists only W2, but actual W3 design exclusion also applies.
+
+## Verdict
+Correct-with-scope; faithful; meaningful but modest explanatory leverage. Both frozen primary source blob identities match. Independently reconstructed every field of the stored ENUMERATION.json at fcd4ab4acc82f3b7b1054e908e416f100e5cb922 by explicit set membership and direct subtotal evaluation on the four frozen payloads and three coordinate basis vectors, not by running/adopting W2's dot-product script. Full structured comparison matched. Equivalent saved reconstruction: 0ae1834fd175d4c3626b0d02963db0b5ea8c4889:lab/factory/reviews/COVERLAB26-A1-R-d46fd889/W1-COVERLAB26-review-20261203-r1128-v1/independent-reconstruction.mjs. Executed in the invoking JS environment; saved equivalent script is not a separate Node execution.
+
+| payload | unique U | multiplicity M | raw | half | corrected |
+|---|---:|---:|---:|---:|---:|
+| (1,-1,1) | 1 | 0 | 0 | 1 | 1 |
+| (1,0,2) | 3 | 3 | 3 | 3 | 3 |
+| (0,1,0) | 1 | 2 | 2 | 1 | 1 |
+| (1,2,3) | 6 | 8 | 8 | 6 | 6 |
+
+Membership counts yield raw (1,2,1), half (1,1,1), corrected (1,1,1). These coefficient equalities, rather than finite sample agreement, establish preservation of the named linear functional on the rational three-slot domain. The accidental equality input has shared slot zero: it cannot test overlap. Positive control shows discrepancy need not involve cancellation. For a deliberately multiplicity-weighted target, both corrections would change the observable. The first vector is the previously published issue #8 witness, not a new discovery.
+
+Separate source-style paired scalar at a=2: (2,2) gives 4; (2,0) and (0,2) each give 2. The same-label toy has both half weights on the same label, so effective original weight a is counted once; distinct-label toys have different constituent attribution despite the same scalar. Positivity implies a nonzero product only with a defined nonzero common factor; no general complex sign.
+
+## Source fidelity and limits
+StatementPB.lean at 40e56bab026552e089d7afcfeff08d2defb9c005 blob 914e16480fb23396e4d864ab33f06f53c2d8b6ed: Terms.part is an indicator tsum, K full sum, K0 three subtotals; IdDegenerate requires identity implies zero Gram; FourParts explicitly states coverage and six disjointness conditions; SplitSum additionally requires AbsConv and CompleteSpace H, and asserts K=K0+degenerate subtotal; IdZero is separate; PairBoundAbstract estimates K0. These are written abstract declarations, not verified inhabitants. The toy corrections are not substitutions for those hypotheses. 
+
+poleData.lean at 7cbf7a0c32fca1badf05931879a37c3f8a2b03b4 blob 1f7fdc4409d2f1185700764c51d5c17a907d76e1 lines 248–383: the paired character/inverse transforms are combined with a/2; Complex.re_eq_add_conj and Gchi_conj justify projection on the real-axis signal, not a real-part operation on an arbitrary complex meromorphic value. At the relevant zero rho the source proves S>0 from positive family weights, natural multiplicities and a witnessed nonzero multiplicity; rho != 0,1 gives defined nonzero common factor -1/[rho(rho-1)]. For real rho the additional guard 0<rho<1 gives positive real residue; no complex sign claim. The toy is not actual characters or zeros.
+
+Read the three frozen terminal records PARTGUARD (646ff1e2aa7b12b3323477dd52bce01ddb9a018a), RESIDUE (236e76658fee060c3de691be88ffe02ad89a6a29), RELAY-A (274799f7cc608efc275e1c2ca14d142a8b6872a3). RELAY Lo includes IO terms: a caution about overlapping loss bounds, not an exact additive identity, so no inclusion-exclusion is asserted there. Individual source distinctions are known; the incremental pedagogical contribution is the explicit named-target/coefficients comparison and accidental equality control. No empirical comprehension improvement, graph efficacy, transport, proof repair, Lean build, new general theorem or RH verification. Stop after review and terminal synthesis; no extra cases.
+
+## Method and operational evidence
+Read frozen packet then pinned catalog 6065eb073b992b8977d3c411c8a9c693f644d692, screened 41 titles and inspected both weighted-cover-accounting and compatibility-bucket-compression versions and their independent assessment texts before primary-source inspection. Conditional product-law/entropy and mutually exclusive exact-cover guards are not supplied by this scalar toy. No method adopted; historical underlying method source evidence was not reaudited and retrieval was lexical, not exhaustive. Target METHODS has no new definitions or selected uses to assess. No new method or graph transport.
+
+Prior W1 plan enqueue accepted r1125, source blob 7e900944bc0a1eb33e97b1fd730ac3405b932598 and journal hash 43de10af7b888d58aee76d1cfb91065e85c888e46a83fb77faf5c97d54532323 matched exact command and embedded fingerprint. Review claim pushed d4735c7d544b735ca5244964f5c0ba73ccd1ee02 at 2026-12-03T18:05:12.027Z. First paced check at 42.582s, fresh coordination 6065eb073b992b8977d3c411c8a9c693f644d692, standalone accepted r1129. Exact command blob f3ea438ede9ca59b9183f560fc6604af6fb57b96, command content, journal payload hash a41a24ed6cfac50128e9f5b929c12b7d3f2f837ac73acc79ade6bed762e430f2 and embedded fingerprint all matched. No duplicate. No changes to schedules, budgets or scope.

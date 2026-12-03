@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 1006,
+  "revision": 1007,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -61,81 +61,25 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-12-03T02:28:24.794214Z",
+    "enabled": true,
+    "epoch": "56ea1de2b59d1948c42c1ba31bdb3cbfbef9fd9ffa7e637a928a852538552d18",
+    "generation": 61,
+    "hours": 1,
+    "reason": "unfinished-pass-recovery",
+    "recovery_action": "arm",
+    "recovery_task_id": "maint:CURATOR-open-30543466-d6e8-8329-b75b-5bcbd5a538eb-r1006",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "catalog_digest": "99248b9147a1b2d0e7e0eeb60fe9f9bf12dcc8c25080ba340ca6b52b8cd408e6",
-    "epoch": "6ca391f15efbcb3c85b679be1e59aafb5c5ff25c80a0d34d1bfa4fba891e22a5",
-    "evidence_epoch": "957a817fc1f9f096c4985411632283dbfbc863d26387cf14eb76cb6bae8e6a61",
+    "epoch": "56ea1de2b59d1948c42c1ba31bdb3cbfbef9fd9ffa7e637a928a852538552d18",
+    "evidence_epoch": "6f6e2a23cd48855e8974395300037befcdc2751e080438df9194959ef257f6c6",
     "inventory_policy_version": 2,
     "items": [
-      {
-        "contributors": [
-          "W2"
-        ],
-        "evidence": [
-          {
-            "commit": "a9994ab944b10f0d03b86f5a069e546912421945",
-            "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/REPORT.md",
-            "repository": "bombadil-labs/ym-frontier-lab"
-          },
-          {
-            "commit": "3e7ed10e879fdd42a52684a007fac1b1b0b7df6e",
-            "path": "lab/factory/reviews/RH26-C3-R-a9994ab9/W1-RH26-C3R-20261125T0205Z-v1/REPORT.md",
-            "repository": "bombadil-labs/ym-frontier-lab"
-          }
-        ],
-        "falsifier": "Contrary existing evidence or an unstated guard invalidates the stated scope.",
-        "id": "prospect:method:13d029ed1202b329d81532a2035680b5ad69ea8bed8a17e0fd19bd85504df5c9",
-        "inspection_fingerprint": "db6db2fb1d373efdbf29a6f9574843c0e13045018dc12972249a797e430c522a",
-        "method_ref": {
-          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
-          "method_id": "explicit-cost-minimax",
-          "method_sha256": "102f443fe134545373b44296192df0b824a9b09c63f33f670eb67d56b83df49d",
-          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
-          "repository": "bombadil-labs/ym-frontier-lab"
-        },
-        "mode": "prospect",
-        "previously_inspected": true,
-        "priority": 10,
-        "review_state": "supported-within-scope",
-        "scope": "A frozen finite search over error exponents or transport configurations, with endpoint, step, alignment and aggregate costs specified.",
-        "status": "eligible",
-        "stop": "No trials. New evidence needed -> bounded Graph Validation request."
-      },
-      {
-        "contributors": [
-          "W2"
-        ],
-        "evidence": [
-          {
-            "commit": "66eec7540fc167afd4424c956d320aae8b91b785",
-            "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/REPORT.md",
-            "repository": "bombadil-labs/ym-frontier-lab"
-          },
-          {
-            "commit": "a2007394fce62d7caabab68682f61fa364586fb6",
-            "path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/REVIEW.md",
-            "repository": "bombadil-labs/ym-frontier-lab"
-          }
-        ],
-        "falsifier": "Contrary existing evidence or an unstated guard invalidates the stated scope.",
-        "id": "prospect:method:2043e03c48ef10c84712edac293f3bb15ecc380a8312de2f99acbeb6d29bb058",
-        "inspection_fingerprint": "3b6e503b306b6306bb9f2471c66cf7f86b91ee4c286189ace8a7423b68d8977e",
-        "method_ref": {
-          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
-          "method_id": "two-join-pareto",
-          "method_sha256": "c9641a7d28119b884d5bfc073b22bab55217cd70ed954b49d3bbb394a9b72651",
-          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
-          "repository": "bombadil-labs/ym-frontier-lab"
-        },
-        "mode": "prospect",
-        "previously_inspected": true,
-        "priority": 10,
-        "review_state": "supported-within-scope",
-        "scope": "A frozen finite family of candidate summaries and source-defined two-join kernels.",
-        "status": "eligible",
-        "stop": "No trials. New evidence needed -> bounded Graph Validation request."
-      },
       {
         "contributors": [
           "W2"
@@ -279,7 +223,7 @@
       }
     ],
     "research_obligations": [
-      "GERM26-A1"
+      "HB26-AUDIT-R-55a6be9a-S"
     ],
     "unresolved_references": 0
   },

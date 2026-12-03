@@ -1,0 +1,53 @@
+{
+  "schema": "lab-command-v1",
+  "id": "W1-finalize-weillab26-plan-20261203-r1096-v1",
+  "type": "enqueue",
+  "expected_revision": 1096,
+  "task_id": "plan:rh26-finite-weil-transform-worked-example:W3-select-weillab26-20261203-r1093-v1",
+  "lease_token": "eaf4bb76c1ac1027372a8661b5f48875ff4b9127",
+  "generation": 1,
+  "data": {
+    "finalize": true,
+    "artifact": {
+      "branch": "research/project-coordination",
+      "commit": "f1882dc2496e6fe29c2fab6cf6c934b6bc1a9f8c",
+      "report_path": "lab/factory/decisions/plan:rh26-finite-weil-transform-worked-example:W3-select-weillab26-20261203-r1093-v1/W1-WEILLAB26-plan-20261203-r1095-v1/REPORT.md",
+      "result_path": "lab/factory/decisions/plan:rh26-finite-weil-transform-worked-example:W3-select-weillab26-20261203-r1093-v1/W1-WEILLAB26-plan-20261203-r1095-v1/RESULT.json",
+      "methods_path": "lab/factory/decisions/plan:rh26-finite-weil-transform-worked-example:W3-select-weillab26-20261203-r1093-v1/W1-WEILLAB26-plan-20261203-r1095-v1/METHODS.json"
+    },
+    "tasks": [
+      {
+        "id": "WEILLAB26-A1",
+        "kind": "research",
+        "question_id": "rh26-finite-weil-transform-worked-example",
+        "task": "Why do the finite Weil inversion, norm preservation and phase-weighted composition contracts require a nondegenerate polarization, and what does each say about the same tiny transform?",
+        "success": "One exact finite unit. Read only CocoSgt/riemann-hypothesis-lean@7cbf7a0c32fca1badf05931879a37c3f8a2b03b4:src/Formalism/HermitianLattices/StatementTheta.lean blob 2684a18b3882d4df1845161ce9ce8f74862ae3ec and src/Formalism/AlphaUniqueness/Statement.lean blob 28ec29f6c8bb4b4951204ae7bc7fd41e3052dcff. Fix D=Z/3Z, order 0,1,2, zeta=exp(2pi i/3), Q_a(x)=zeta^(a*x*x mod 3), exactly a=1,2,0. Check IsUQuad and Nondeg explicitly using every relevant pair/triple and column; compute gsum and polar via the source definitions. Build unnormalized M with entries conj(polar Q_a x y), T=diag(Q_a), R reversal. Represent entries exactly as integer pairs in Z[zeta] using zeta^2=-1-zeta; conjugate accordingly. Since S=M/sqrt(3), check the three source obligations on the three coordinate basis columns using cleared normalizations M^2=3R, M^*M=3I, (MT)^3=3*gsum(Q_a)*R. Report all matrix equalities and any mismatches even for valid cases; check GaussAbs squared modulus separately. Explain one labeled basis input under two successive S applications; compare the a=0 outside-Nondeg control for collision of basis outputs and lost information, not a counterexample to a guarded proposition. No claim about general proof inhabitants; no experiments until accepted research claim. Freeze executable exact arithmetic and all matrices, independent review by a noncontributor using separate arithmetic or hand reconstruction. Falsifier: any valid-guard mismatch or no concrete explanatory distinction beyond earlier reviewed statements.",
+        "stop": "One unit, three fixed phases on a single order-three group, two already-audited primary files, exact independent review and terminal synthesis. No other group, case, theorem, qDiscr lattice realization, theta analytic bridge, supplier search, or RH/transport experiment; no follow-on. If source sign/order conventions or arithmetic yield mismatch retain negative evidence and close without repairs by changing the source or design. Reviewer excludes W3 and actual result/adopted contributors.",
+        "priority": 30,
+        "depends_on": [
+          "plan:rh26-finite-weil-transform-worked-example:W3-select-weillab26-20261203-r1093-v1"
+        ],
+        "parent_task_ids": [
+          "plan:rh26-finite-weil-transform-worked-example:W3-select-weillab26-20261203-r1093-v1"
+        ],
+        "parent_result_commits": [
+          "f1882dc2496e6fe29c2fab6cf6c934b6bc1a9f8c"
+        ],
+        "origin": "continuation",
+        "lineage_reason": "Exact unchanged first test of accepted delegated option WEILLAB26-A selected by W3. W3 substantive original design contributor; W1 administrative copy only. Eight prior reports reference-only; no method adoption. One fixed Z/3Z example, three phases, two source files, exact independent review excluding W3 and actual result/adopted contributors, terminal synthesis.",
+        "original_design_contributors": [
+          "W3"
+        ],
+        "dedupe_key": "weillab26-a1:finite-weil-transform-worked-example",
+        "resource_keys": [
+          "research:rh26-finite-weil-transform-worked-example"
+        ],
+        "packet_ref": {
+          "branch": "research/project-coordination",
+          "commit": "f1882dc2496e6fe29c2fab6cf6c934b6bc1a9f8c",
+          "path": "lab/factory/decisions/plan:rh26-finite-weil-transform-worked-example:W3-select-weillab26-20261203-r1093-v1/W1-WEILLAB26-plan-20261203-r1095-v1/PACKET-WEILLAB26-A1.md"
+        }
+      }
+    ]
+  }
+}

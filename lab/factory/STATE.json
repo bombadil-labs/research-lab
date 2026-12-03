@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 1061,
-  "updated_at": "2026-12-03T08:44:29.038917Z",
+  "revision": 1062,
+  "updated_at": "2026-12-03T08:49:59.752330Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Preparing one proposal slate for new research; authorized work, cultivation and independent visitors continue.",
+  "summary": "New research awaits explicit selection of proposal options: LENLAB26-A. Authorized work, cultivation and independent visitors continue; no new agenda is activated.",
   "active_assignment": null,
   "questions": [
     {
@@ -1231,13 +1231,13 @@
   "latest_synthesis_url": "https://github.com/bombadil-labs/research-lab/blob/ea20c421d8ae639e174e243c2d367e6ac08ac0f5/lab/factory/decisions/QLEDGER26-A1-R-d7f22444-S/W2-QLEDGER26-synthesis-20261203-r1054-v1/REPORT.md",
   "outbox_status_counts": {
     "not-required": 24,
-    "pending": 19,
+    "pending": 20,
     "superseded": 28,
     "verified": 139
   },
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
-    "ordinary": 1,
+    "ordinary": 0,
     "maintenance": 1,
     "visitor": 0,
     "with_accepted_checkpoints": 0,
@@ -1252,22 +1252,40 @@
         "accepted_checkpoints": 0,
         "progress_status": "no-checkpoint-recorded",
         "runtime_status": "not-established-by-admission"
-      },
-      {
-        "task_id": "ideate:W3-ideate-post-qledger26-20261203-r1060-v1",
-        "worker_id": "W3",
-        "pool": "ordinary",
-        "kind": "ideate",
-        "admission_status": "held",
-        "accepted_checkpoints": 0,
-        "progress_status": "no-checkpoint-recorded",
-        "runtime_status": "not-established-by-admission"
       }
     ]
   },
   "proposal_gate": {
-    "status": "preparing_proposal",
+    "status": "awaiting_selection",
     "scope": "new-research",
-    "task_id": "ideate:W3-ideate-post-qledger26-20261203-r1060-v1"
+    "proposal_commit": "75d83354a0ebe5714cc83c1bd50a3c38cfce42a1",
+    "proposed_ids": [
+      "LENLAB26-A"
+    ],
+    "background_obligations": [
+      {
+        "kind": "maintenance",
+        "question_id": "graph-validation",
+        "status": "running",
+        "target_commit": null,
+        "target_methods": [
+          {
+            "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+            "method_id": "recurrence-window-control",
+            "method_sha256": "d43f162651b6f607ad56451e9fa302c1d35f21eb984e2c2dbd8d61c72ef6ea90",
+            "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          },
+          {
+            "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+            "method_id": "memory-capacity-control",
+            "method_sha256": "4d6c37fd81662488139f6ee17ebe41f470de9291e253e6e646931b631745c629",
+            "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ],
+        "task_id": "maint:CURATOR-open-8d3e365d-53d8-8329-9b55-fc40d1ff397f-r1055"
+      }
+    ]
   }
 }

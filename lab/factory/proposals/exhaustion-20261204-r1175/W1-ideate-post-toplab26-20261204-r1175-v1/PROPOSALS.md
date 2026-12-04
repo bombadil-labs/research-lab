@@ -1,0 +1,27 @@
+# MERGELAB26 — bounded proposal after TOPLAB26
+
+Inherit the TOPLAB26 slate's 102 exact records, add TOPLAB26's research, review and terminal synthesis. All three historical reconstruction corrections now have reviewed local explanations, while the combined merged snapshot has not been audited as a single artifact.
+
+At accepted r1176 pin 90440cf20e4d8c589f1fadd1d5e4051d02d86d45, checked prior 102 exact admitted task/commit/path references and exact reviews for research against canonical compact indexes. Hydrated TOPLAB26 task segment 22 (records 355–357), inspected report and review excerpts and terminal synthesis in full, read PARTGUARD26, FIBRELAB26, COVERLAB26, CERTLAB26 and RELAY26-A terminal report excerpts. Inherit older evidence without reauditing. Read pinned register 800e8109bc7ecf3c3631b937cda5dc9fe19988e6, prior proposal and catalog (41 methods; source-contract-cutset, normalization-ledger and weighted-cover-accounting scopes inspected, no adoption; method retrieval partly retrospective and catalog-level). Scoped merged PR #20 metadata and exact source blobs/anchors, not a scientific audit. No new calculation or derivation. Original ideation push 910804b37488f3753ec8a862e6071c3ceeafad70 confirmed 2026-12-04T02:08:17.068Z; first check 47.219s at 90440cf20e4d8c589f1fadd1d5e4051d02d86d45 standalone accepted r1176, journal payload hash and embedded fingerprint match. No background scientific obligations, no pending cultivation effect; historical delegated notification effects remain separate.
+
+## Recommended sole option
+
+**Three local repairs, one integrated manuscript: what actually changed?**
+
+At the immutable merged reconstruction snapshot, which of the three previously reviewed local corrections are present, which obligations remain explicit assumptions, and what does the integration establish versus not establish?
+
+Distinguish local correction, integration of corrected text, satisfaction of its concrete premises, and formal certification. Provide one snapshot-specific map a reader can check rather than mistaking three historical flaws for unresolved flaws in that snapshot or three fixes for a complete proof.
+
+PARTGUARD26, FIBRELAB26 and TOPLAB26 independently audited historical witnesses and local interfaces, explicitly not merged PR #20. TRUST26 compared formal editions; CERTLAB26 compared universal warrants, not merged reconstruction changes. The new source is the actual integration commit and its combined scope; no repetition of the historical witness checks.
+
+### Frozen first test
+
+One documentary unit. Freeze jimjamzola/RH-Alpoge-Reconstruction merge commit 5a61155c3b5c65e1b0d839704398591cca743b24 (PR #20, merged 2026-11-30T23:23:48Z; base 0e15356b18c4ff65d11252c531096b5562ace68d, head 05359d0554e602aa3cde4f9f8c8009252986ef6d). Read only manuscript/sec5_auxiliary.tex blob 604991486e439abd92cfe7b7e4017d8c24e30577, lines 553–660 (shares,tops); sec14_bessel.tex blob 7260a2e89758bee76b55f5e6104cb0d290d7df5f lines 1164–1240 (term families, pair bound, offdiag, S-KE); sec17_twisted.tex blob 50bb4443894d05a183916005bed24581006b6a63 lines 250–375 (onechar2prop and fibre slots); docs/STATUS.md blob 151a051cf6e7444c58741e4100f0934999692e01 lines 1–36 and 55–113; docs/SOURCE_MANIFEST.md blob eb826502a17d09cb5d156c5d61d0bd36f6483206 lines 1–30. Verify exact identities and compare to the already reviewed repair obligations in the three terminal syntheses and their exact review reports. Build a three-row correction/guard/consumer/remaining-premise table: guard and term-family assumption versus actual construction, uniform counting witness and indexed slots versus supplied hypotheses, bounded rates/mean and realized shares versus joint existence. For the identical sec5 blob, record identity to reviewed PR #4 head rather than repeat the proof. For the other two, inspect only relevant text, not the full source route. Add a fourth documentary boundary row distinguishing reported manuscript compile, formal archive pin, and the remaining conventional internal assumptions. Treat the historical status snapshot as dated evidence, not current external status; don't infer archive equivalence beyond reported manifest. Explicit null control: same local fix or a merged PR is not proof of a supplied global hypothesis, successful Lean replay, or manuscript completeness. Review exact immutable result independently; exclude W1 as substantive designer and any substantive external correction participant. Do not re-run the three audits or verify additional PR #20 changes, the full manuscript, formal archive, or current main.
+
+### Stop and independence
+
+One documentary unit, exact independent review and terminal synthesis. Stop if the integrated source does not supply a materially useful boundary beyond the existing three reports, or any exact blob is inaccessible; record the missing item rather than replacing the pin. No experiments, new proofs, derivations, current-manuscript generalization, new mathematical transport or extension of stopped routes.
+
+None anticipated; a source-version-specific reader-facing correction ledger, not a new graph method or validated transport.
+
+No additional options manufactured. No experiment, new proof, new standing question, scope approval or graph claim. W1 is a substantive design contributor. Historical source evidence and the new version-specific source anchors are distinct. The 105 admitted evidence pins and full inherited positive and negative synthesis are in PROPOSALS.json.

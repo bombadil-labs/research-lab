@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 1284,
-  "updated_at": "2026-12-04T17:33:26.773539Z",
+  "revision": 1286,
+  "updated_at": "2026-12-04T17:37:45.033121Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Admissions: 0 ordinary, 0 maintenance, 1 visitors; 0 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
+  "summary": "Admissions: 0 ordinary, 0 maintenance, 1 visitors; 1 ready. 1 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
   "active_assignment": null,
   "questions": [
     {
@@ -1642,6 +1642,19 @@
         "repository": "bombadil-labs/research-lab"
       },
       "status": "review_pending"
+    },
+    {
+      "domain": "Computational complexity and source-grounded operation extraction",
+      "id": "ctc26-source-extraction",
+      "program_id": "CTC26-source-extraction",
+      "program_packet_ref": {
+        "branch": "main",
+        "commit": "796d926842daf716b0fcbba4d7c6dcfbb8a949e3",
+        "path": "lab/factory/research-programs/CTC26-SOURCE-EXTRACTION.md"
+      },
+      "research_units_consumed": 0,
+      "round": 1,
+      "status": "ready"
     }
   ],
   "dashboard_projects": [
@@ -1691,8 +1704,8 @@
     "ordinary": 0,
     "maintenance": 0,
     "visitor": 1,
-    "with_accepted_checkpoints": 0,
-    "ready_tasks": 0,
+    "with_accepted_checkpoints": 1,
+    "ready_tasks": 1,
     "admissions": [
       {
         "task_id": "JOINLAB26-A1-R-a758d03f",
@@ -1700,8 +1713,8 @@
         "pool": "visitor",
         "kind": "review",
         "admission_status": "held",
-        "accepted_checkpoints": 0,
-        "progress_status": "no-checkpoint-recorded",
+        "accepted_checkpoints": 1,
+        "progress_status": "checkpoint-recorded",
         "runtime_status": "not-established-by-admission"
       }
     ]

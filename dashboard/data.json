@@ -2,37 +2,37 @@
   "schema": "bombadil-observatory-v1",
   "meta": {
     "repository": "bombadil-labs/research-lab",
-    "coordination_commit": "ef2dfb807abdcee839dd318f8f5956f321ebebd3",
+    "coordination_commit": "a9450e6f15d84f05fc758ceb9c055287124a0545",
     "main_commit": "ca655bee4780544731263d62ab7a48fd026716e2",
-    "revision": 1227,
-    "snapshot_at": "2026-12-04T08:38:07Z",
-    "state_updated_at": "2026-12-04T08:36:44.969917Z",
+    "revision": 1236,
+    "snapshot_at": "2026-12-04T09:33:37Z",
+    "state_updated_at": "2026-12-04T09:32:05.821228Z",
     "evidence_at": "2026-12-04T07:54:24.249832Z",
-    "last_result_at": "2026-12-04T08:30:01.371250Z",
-    "feed_total": 332,
+    "last_result_at": "2026-12-04T08:59:10.158750Z",
+    "feed_total": 334,
     "feed_limit": 60,
     "feed_count": 60,
     "sources": [
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "ef2dfb807abdcee839dd318f8f5956f321ebebd3",
+        "commit": "a9450e6f15d84f05fc758ceb9c055287124a0545",
         "path": "lab/factory/POOL.json",
         "label": "Canonical queue",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/ef2dfb807abdcee839dd318f8f5956f321ebebd3/lab/factory/POOL.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/a9450e6f15d84f05fc758ceb9c055287124a0545/lab/factory/POOL.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "ef2dfb807abdcee839dd318f8f5956f321ebebd3",
+        "commit": "a9450e6f15d84f05fc758ceb9c055287124a0545",
         "path": "lab/factory/knowledge/METHODS.json",
         "label": "Method catalog",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/ef2dfb807abdcee839dd318f8f5956f321ebebd3/lab/factory/knowledge/METHODS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/a9450e6f15d84f05fc758ceb9c055287124a0545/lab/factory/knowledge/METHODS.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "ef2dfb807abdcee839dd318f8f5956f321ebebd3",
+        "commit": "a9450e6f15d84f05fc758ceb9c055287124a0545",
         "path": "lab/factory/knowledge/GRAPH.json",
         "label": "Knowledge graph",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/ef2dfb807abdcee839dd318f8f5956f321ebebd3/lab/factory/knowledge/GRAPH.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/a9450e6f15d84f05fc758ceb9c055287124a0545/lab/factory/knowledge/GRAPH.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
@@ -52,15 +52,15 @@
   "lab": {
     "mode": "running",
     "enabled": true,
-    "approval_gate": "awaiting_selection",
+    "approval_gate": "approved",
     "counts": {
-      "programs_total": 54,
-      "programs_open": 0,
-      "tasks_total": 375,
-      "tasks_ready": 1,
-      "tasks_admitted": 0,
+      "programs_total": 55,
+      "programs_open": 1,
+      "tasks_total": 377,
+      "tasks_ready": 0,
+      "tasks_admitted": 1,
       "tasks_blocked": 0,
-      "tasks_completed": 371,
+      "tasks_completed": 373,
       "review_pending": 0,
       "accepted_checkpoints": 0,
       "pending_effects": 31
@@ -68,11 +68,11 @@
     "checkpoint_coverage": "current-admissions",
     "pools": {
       "ordinary": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 3
       },
       "scientific": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 2
       },
       "maintenance": {
@@ -160,11 +160,11 @@
       {
         "id": "W1",
         "role": "research",
-        "state": "unassigned",
-        "task_id": null,
+        "state": "admitted",
+        "task_id": "MESHLAB26-A1",
         "runtime": "unknown",
-        "progress_at": null,
-        "checkpoint_count": null
+        "progress_at": "2026-12-04T09:11:50.217475Z",
+        "checkpoint_count": 0
       },
       {
         "id": "W2",
@@ -398,8 +398,8 @@
         "task_id": ""
       },
       {
-        "id": "W2-propose-MESHLAB26-20261204-r1223-v1:0",
-        "kind": "NotifyProposal",
+        "id": "W3-select-meshlab26-20261204-r1229-v2:2",
+        "kind": "NotifyDelegatedSelection",
         "status": "pending",
         "summary": "",
         "task_id": ""
@@ -413,14 +413,71 @@
   },
   "programs": [
     {
+      "id": "rh26-sparse-mesh-window-transport",
+      "code": "RH26",
+      "title": "Sparse Mesh Window Transport",
+      "domain": "Source-pinned documentary audit of the principal-zeta JustRH reconstruction, not an asserted transport to the formal GRH family",
+      "status": "ready",
+      "standing_project": false,
+      "phase": "Research admitted",
+      "summary": "not-applicable: frozen design only",
+      "task_ids": [
+        "plan:rh26-sparse-mesh-window-transport:W3-select-meshlab26-20261204-r1229-v2",
+        "MESHLAB26-A1"
+      ],
+      "active_tasks": [
+        "MESHLAB26-A1"
+      ],
+      "latest_at": "2026-12-04T09:11:50.217475Z",
+      "latest_finding": {
+        "title": "What additional quantitative control makes a sufficiently dense but sparse mesh of arithmetic witnesses adequate for the continuous-window analytic criterion, and exactly which arithmetic obligations remain?",
+        "summary": "not-applicable: frozen design only",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/39b1f8c50b73b88d63e64a1f4fb3b239dab6ab34/lab/factory/decisions/plan%3Arh26-sparse-mesh-window-transport%3AW3-select-meshlab26-20261204-r1229-v2/W3-MESHLAB26-plan-20261204-r1231-v1/REPORT.md",
+        "at": "2026-12-04T08:59:10.158750Z",
+        "type": "plan"
+      },
+      "links": {
+        "packet": null,
+        "synthesis": null
+      },
+      "milestones": [
+        {
+          "id": "plan",
+          "label": "Plan",
+          "state": "recorded"
+        },
+        {
+          "id": "research",
+          "label": "Investigate",
+          "state": "admitted"
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "state": "not-recorded"
+        },
+        {
+          "id": "synthesis",
+          "label": "Synthesize",
+          "state": "not-recorded"
+        }
+      ],
+      "standing_question_ids": [
+        "SQ-RH-UNDERSTANDING"
+      ],
+      "units_consumed": 0,
+      "units_limit": null,
+      "decision": null
+    },
+    {
       "id": "graph-validation",
       "code": "GRAPH",
       "title": "Graph Validation",
       "domain": "Existing-evidence maintenance of the admitted research method graph; bounded experiments by W1–W3 only to validate exact graph claims, guards, transports, representations and composition boundaries. No unrelated scientific agenda, stopped-question reopening, or HP26 activation.",
       "status": "ready",
       "standing_project": true,
-      "phase": "Maintenance ready",
-      "summary": "Existing scoped assessments and qualified revisions retained; prospect inspection only.",
+      "phase": "Ready",
+      "summary": "Empty admitted audit inventory; awaiting authorized research selection; no new scientific assessment.",
       "task_ids": [
         "maint:CURATOR-open-4fd844ec-b6c8-8333-a2f9-3b0b7c8f9bdc",
         "method-review:13d029ed1202b329d81532a2",
@@ -493,15 +550,13 @@
         "maint:CURATOR-open-8d3e365d-53d8-8329-9b55-fc40d1ff397f-r1055",
         "maint:CURATOR-open-f6681adf-76ac-8321-9fe0-8fb5448b9e83-r1223"
       ],
-      "active_tasks": [
-        "maint:CURATOR-open-f6681adf-76ac-8321-9fe0-8fb5448b9e83-r1223"
-      ],
-      "latest_at": "2026-12-03T09:32:01.493351Z",
+      "active_tasks": [],
+      "latest_at": "2026-12-04T08:46:37.122583Z",
       "latest_finding": {
-        "title": "Maint:CURATOR Open 8d3e365d 53d8 8329 9b55 Fc40d1ff397f R1055",
-        "summary": "Existing scoped assessments and qualified revisions retained; prospect inspection only.",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/7c4a6b9f901060bb5ae9b188622c401504d9c83d/lab/factory/cultivation/runs/maint%3ACURATOR-open-8d3e365d-53d8-8329-9b55-fc40d1ff397f-r1055/8d3e365d-53d8-8329-9b55-fc40d1ff397f/REPORT.md",
-        "at": "2026-12-03T09:32:01.493351Z",
+        "title": "Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation.",
+        "summary": "Empty admitted audit inventory; awaiting authorized research selection; no new scientific assessment.",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/87655f5c54a3f2c1ee2c4a7fe6adf2bfc2798a3e/lab/factory/cultivation/runs/maint%3ACURATOR-open-f6681adf-76ac-8321-9fe0-8fb5448b9e83-r1223/f6681adf-76ac-8321-9fe0-8fb5448b9e83/REPORT.md",
+        "at": "2026-12-04T08:46:37.122583Z",
         "type": "maintenance"
       },
       "links": {
@@ -26796,7 +26851,7 @@
     {
       "id": "FIBRELAB26-A1",
       "question_id": "rh26-character-evaluation-fibre-accounting",
-      "title": "Why does replacing a character-indexed family by its set of Frobenius values lose the multiplicity needed for a valuation bound, and how does the written formal interface retain it?",
+      "title": "FIBRELAB26 A1",
       "kind": "research",
       "status": "completed",
       "canonical_status": "completed",
@@ -26809,7 +26864,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-03T21:35:28.356545Z",
       "progress_at": "2026-12-03T21:30:12.477247Z",
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "positive-with-scope",
       "verdict": "positive-with-scope",
@@ -26857,8 +26912,8 @@
         "url": "https://github.com/bombadil-labs/research-lab/blob/ce6c88fd4d5190c25c9c404c8bd3835d32698d6f/lab/factory/reviews/FIBRELAB26-A1-R-3618c797/W1-FIBRELAB26-review-20261203-r1156-v1/REPORT.md"
       },
       "blocker": "",
-      "stop": "One documentary unit plus exact independent review and terminal synthesis. Stop if the correction is already covered, exact source inaccessible, scope requires new theorem/derivation or actual proof reconstruction, or the supposed uniformity cannot be established from the frozen statements. No new experiment, enumeration, compilation, proof repair, present manuscript audit, arithmetic generalization or RH inference. Preserve W3 substantive design and actual external contributors; W1/W2 not independent if they authored the result or substantive correction.",
-      "success": "One documentary unit. Freeze and read the historical reconstruction at jimjamzola/RH-Alpoge-Reconstruction@aa9c86bf2a7d29b08575641fecea19a2a603e87c manuscript/sec17_twisted.tex lines 260–274 (blob ae4bac5f022f54b25e42d35778e86023e9e20654); status docs/STATUS.md@b50dae1aa964142b04c11f791812ca7d4962e133; publicly reported issue #5 (https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/5, body observed Dec 3, updated Nov 30 23:26:58Z); formal archive leanprover-community/riemann-hypothesis@40e56bab026552e089d7afcfeff08d2defb9c005 src/Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/LinkedUnramifiedChains/WeightInfinitesimalCharacters/PropGKU.lean lines 110–155 (blob 060e4030cbe309eadf469a9a31c2f7329f35ddf4), and at most one exact declaration file for CongruenceNumberUnitaryThree if located by direct import/definition. Reconstruct only the published N=10,H={1},K=Q(sqrt(-3)),p=31 witness (characters generator 3→i and −i, both evaluate to 1). Compare the historical claimed bijection to the written subtype indexed family and Galois-equivariant permutation. Explain the issue author's proposed fibre count r=phi(m)/phi(d), slotwise application and NN_p=NN_0^r with r phi(d)=phi(m); do not assert the repair beyond the supplied quantifier/finite-family hypotheses. Separate source-stated Count/OneChar assumptions and admissibility, uniform NN across choices, valuation sum and log cost, and note any missing guard. A single faithful-character value may separate in a different domain; the counterexample concerns this fixed evaluation, not all observations. Use the reviewed HP26-S1, PARTGUARD26, COVERLAB26 and CERTLAB26 records as reference-only, no new experiment or source chase. Freeze one concise before/after ledger and exact review. Attribute witness and proposed repair to issue #5; verify reviewer exclusion for substantive prior external issue participation. If linked declaration unavailable, retain missing interface as unresolved.",
+      "stop": "",
+      "success": "",
       "depends_on": [
         "plan:rh26-character-evaluation-fibre-accounting:W3-select-fibrelab26-20261203-r1149-v1"
       ],
@@ -26868,7 +26923,7 @@
       "target_task": "",
       "target_commit": "",
       "priority": 30,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "FIBRELAB26-A1-R-3618c797",
@@ -26886,7 +26941,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-03T22:11:40.493740Z",
       "progress_at": "2026-12-03T22:05:18.280376Z",
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "correct-with-scope",
       "verdict": "correct-with-scope",
@@ -26932,7 +26987,7 @@
       "target_task": "FIBRELAB26-A1",
       "target_commit": "3618c7976465bd001b28455c991b03a930fc5804",
       "priority": 20,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "FIBRELAB26-A1-R-3618c797-S",
@@ -28381,8 +28436,8 @@
       "question_id": "graph-validation",
       "title": "Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation.",
       "kind": "maintenance",
-      "status": "ready",
-      "canonical_status": "ready",
+      "status": "completed",
+      "canonical_status": "completed",
       "owner": null,
       "recorded_owner": null,
       "admitted_workers": [],
@@ -28390,19 +28445,42 @@
       "runtime": "unknown",
       "created_at": null,
       "admitted_at": null,
-      "completed_at": null,
+      "completed_at": "2026-12-04T08:46:37.122583Z",
       "progress_at": null,
       "checkpoint_count": 0,
       "admitted_checkpoint_count": 0,
-      "summary": "Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation.",
-      "verdict": "",
-      "review_status": "unreviewed",
-      "recorded_review_status": "",
-      "contributors": [],
-      "evidence_class": "",
-      "no_continuation": null,
-      "url": null,
-      "artifact": null,
+      "summary": "Empty admitted audit inventory; awaiting authorized research selection; no new scientific assessment.",
+      "verdict": "Empty admitted audit inventory; awaiting authorized research selection; no new scientific assessment.",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "CURATOR"
+      ],
+      "evidence_class": "existing-evidence-audit",
+      "no_continuation": false,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/87655f5c54a3f2c1ee2c4a7fe6adf2bfc2798a3e/lab/factory/cultivation/runs/maint%3ACURATOR-open-f6681adf-76ac-8321-9fe0-8fb5448b9e83-r1223/f6681adf-76ac-8321-9fe0-8fb5448b9e83/REPORT.md",
+      "artifact": {
+        "commit": "87655f5c54a3f2c1ee2c4a7fe6adf2bfc2798a3e",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/87655f5c54a3f2c1ee2c4a7fe6adf2bfc2798a3e/lab/factory/cultivation/runs/maint%3ACURATOR-open-f6681adf-76ac-8321-9fe0-8fb5448b9e83-r1223/f6681adf-76ac-8321-9fe0-8fb5448b9e83/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/87655f5c54a3f2c1ee2c4a7fe6adf2bfc2798a3e/lab/factory/cultivation/runs/maint%3ACURATOR-open-f6681adf-76ac-8321-9fe0-8fb5448b9e83-r1223/f6681adf-76ac-8321-9fe0-8fb5448b9e83/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "87655f5c54a3f2c1ee2c4a7fe6adf2bfc2798a3e",
+            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f6681adf-76ac-8321-9fe0-8fb5448b9e83-r1223/f6681adf-76ac-8321-9fe0-8fb5448b9e83/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/87655f5c54a3f2c1ee2c4a7fe6adf2bfc2798a3e/lab/factory/cultivation/runs/maint%3ACURATOR-open-f6681adf-76ac-8321-9fe0-8fb5448b9e83-r1223/f6681adf-76ac-8321-9fe0-8fb5448b9e83/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "87655f5c54a3f2c1ee2c4a7fe6adf2bfc2798a3e",
+            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f6681adf-76ac-8321-9fe0-8fb5448b9e83-r1223/f6681adf-76ac-8321-9fe0-8fb5448b9e83/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/87655f5c54a3f2c1ee2c4a7fe6adf2bfc2798a3e/lab/factory/cultivation/runs/maint%3ACURATOR-open-f6681adf-76ac-8321-9fe0-8fb5448b9e83-r1223/f6681adf-76ac-8321-9fe0-8fb5448b9e83/RESULT.json"
+          }
+        ]
+      },
       "packet": null,
       "review": null,
       "blocker": "",
@@ -28414,9 +28492,156 @@
       "target_commit": "",
       "priority": 40,
       "archived_detail": false
+    },
+    {
+      "id": "plan:rh26-sparse-mesh-window-transport:W3-select-meshlab26-20261204-r1229-v2",
+      "question_id": "rh26-sparse-mesh-window-transport",
+      "title": "What additional quantitative control makes a sufficiently dense but sparse mesh of arithmetic witnesses adequate for the continuous-window analytic criterion, and exactly which arithmetic obligations remain?",
+      "kind": "plan",
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-04T08:59:10.158750Z",
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "not-applicable: frozen design only",
+      "verdict": "not-applicable: frozen design only",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "W3"
+      ],
+      "evidence_class": "administrative source-pinned frozen-option copy",
+      "no_continuation": false,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/39b1f8c50b73b88d63e64a1f4fb3b239dab6ab34/lab/factory/decisions/plan%3Arh26-sparse-mesh-window-transport%3AW3-select-meshlab26-20261204-r1229-v2/W3-MESHLAB26-plan-20261204-r1231-v1/REPORT.md",
+      "artifact": {
+        "commit": "39b1f8c50b73b88d63e64a1f4fb3b239dab6ab34",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/39b1f8c50b73b88d63e64a1f4fb3b239dab6ab34/lab/factory/decisions/plan%3Arh26-sparse-mesh-window-transport%3AW3-select-meshlab26-20261204-r1229-v2/W3-MESHLAB26-plan-20261204-r1231-v1/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/39b1f8c50b73b88d63e64a1f4fb3b239dab6ab34/lab/factory/decisions/plan%3Arh26-sparse-mesh-window-transport%3AW3-select-meshlab26-20261204-r1229-v2/W3-MESHLAB26-plan-20261204-r1231-v1/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "39b1f8c50b73b88d63e64a1f4fb3b239dab6ab34",
+            "path": "lab/factory/decisions/plan:rh26-sparse-mesh-window-transport:W3-select-meshlab26-20261204-r1229-v2/W3-MESHLAB26-plan-20261204-r1231-v1/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/39b1f8c50b73b88d63e64a1f4fb3b239dab6ab34/lab/factory/decisions/plan%3Arh26-sparse-mesh-window-transport%3AW3-select-meshlab26-20261204-r1229-v2/W3-MESHLAB26-plan-20261204-r1231-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "39b1f8c50b73b88d63e64a1f4fb3b239dab6ab34",
+            "path": "lab/factory/decisions/plan:rh26-sparse-mesh-window-transport:W3-select-meshlab26-20261204-r1229-v2/W3-MESHLAB26-plan-20261204-r1231-v1/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/39b1f8c50b73b88d63e64a1f4fb3b239dab6ab34/lab/factory/decisions/plan%3Arh26-sparse-mesh-window-transport%3AW3-select-meshlab26-20261204-r1229-v2/W3-MESHLAB26-plan-20261204-r1231-v1/RESULT.json"
+          }
+        ]
+      },
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "Stop after this one documentary unit, independent review and terminal synthesis. Stop negative or narrow if the six exact pins cannot be retrieved, the new call sites do not instantiate the stated lemma, the explicit-formula dependency cannot be adequately described, or the result adds no distinction beyond existing reviewed whole-window contracts. No proof validation, new arithmetic supplier, wider scan of other JustRH repairs, new analytic derivation, human study or automatic further unit. Preserve open arithmetic realization as open; do not claim the earlier formal theorem has changed.",
+      "success": "One documentary unit, exact independent review and terminal synthesis only. Read the old source at 7d044e21da7faabb3d201017988f4e5554368994 and merged PR #37 snapshot 26359d2c32e95e5a602e051c6d450006950a0317 in jimjamzola/RH-Alpoge-Reconstruction. Freeze these six blob identities before substantive work: old JustRH/sec2_criterion.tex d3c612ba2da4e67f9d4621b822ad8c2945c828dc; old JustRH/sec6_arithmetic_bound.tex 39ab00a3efb933ed404c3a1ccb184d5db499a896; old JustRH/sec18_assembly.tex 6e56f0a5e63397f02d88b2a9d71d3adfeb527f08; merged corresponding files 23d58fee3a7f239d9c0cfa730cd63a54a3983cf2, abc1a76069193cb53328a78b0da5745ca46a6aea, bb32d7bd6829e9e5fad2d506b7a2fbc01d05d067. Read issue #30 (https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/30, mutable discussion; submission attributes Codex assistance) and PR #37 (https://github.com/jimjamzola/RH-Alpoge-Reconstruction/pull/37) as historical provenance, not immutable proof evidence. Audit actual old/merged definitions of G and mesh contracts, theorem thm:window-criterion, lem:sparse-sampling (merged §2 lines 568 onward), cor:power-sampling and call sites in §§6/18. Identify the stated explicit-formula input |psi(t)-t| <= A t^Theta log²(2t) and its cited justification, the exact one-sided G(y)/y propagation identity and sign, the uniform node gap bound K u^(1-kappa), Theta as a supremum not necessarily attained, the intermediate exponent and log absorption in the contradiction, endpoint/inner-window treatment for fixed kth powers, and distinct mesh exponent kappa_epsilon versus positive budget margin delta_epsilon. Read the cited explicit-formula source if accessible; if not, state that premise as cited but not independently audited. Compare the old/merged exact hypotheses and preserve all unchanged arithmetic requirements, fixed primes per window, uniform node bounds and same compatible witnesses at each node. Controls are source-defined guard comparisons only: (i) arbitrary unbounded points do not supply the mesh guard; (ii) kappa=0 does not yield the stated strict exponent improvement; (iii) point-dependent/nonuniform constants do not meet the stated window contract. No new counterexample construction, derivation, experiments, numerical computation, Lean compilation, proof repair or external write. Record whether the previous whole-window consumer remains unchanged while the supplier contract is relaxed; do not equate G with the formal Gm F or claim this applies to the GRH proof without a separate source correspondence. Independent reviewer checks six pinned blobs, the actual merged proof and changed call sites, conditionality, and the explicit source limitations. If source provenance excludes a resident, use visitor-first exact review/fallback only with actual eligible independence. Prior substantive design contributor W2 excluded from independent review.",
+      "depends_on": [],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
+    },
+    {
+      "id": "MESHLAB26-A1",
+      "question_id": "rh26-sparse-mesh-window-transport",
+      "title": "What additional quantitative control makes a sufficiently dense but sparse mesh of arithmetic witnesses adequate for the continuous-window analytic criterion, and exactly which arithmetic obligations remain?",
+      "kind": "research",
+      "status": "admitted",
+      "canonical_status": "running",
+      "owner": "W1",
+      "recorded_owner": "W1",
+      "admitted_workers": [
+        "W1"
+      ],
+      "active_attempt_count": 1,
+      "runtime": "unknown",
+      "created_at": "2026-12-04T08:59:10.158750Z",
+      "admitted_at": "2026-12-04T09:11:50.217475Z",
+      "completed_at": null,
+      "progress_at": "2026-12-04T09:11:50.217475Z",
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "What additional quantitative control makes a sufficiently dense but sparse mesh of arithmetic witnesses adequate for the continuous-window analytic criterion, and exactly which arithmetic obligations remain?",
+      "verdict": "",
+      "review_status": "unreviewed",
+      "recorded_review_status": "",
+      "contributors": [],
+      "evidence_class": "",
+      "no_continuation": null,
+      "url": null,
+      "artifact": null,
+      "packet": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "39b1f8c50b73b88d63e64a1f4fb3b239dab6ab34",
+        "path": "lab/factory/decisions/plan:rh26-sparse-mesh-window-transport:W3-select-meshlab26-20261204-r1229-v2/W3-MESHLAB26-plan-20261204-r1231-v1/PACKET-MESHLAB26-A1.md",
+        "label": "Frozen packet",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/39b1f8c50b73b88d63e64a1f4fb3b239dab6ab34/lab/factory/decisions/plan%3Arh26-sparse-mesh-window-transport%3AW3-select-meshlab26-20261204-r1229-v2/W3-MESHLAB26-plan-20261204-r1231-v1/PACKET-MESHLAB26-A1.md"
+      },
+      "review": null,
+      "blocker": "",
+      "stop": "Stop after this one documentary unit, independent review and terminal synthesis. Stop negative or narrow if the six exact pins cannot be retrieved, the new call sites do not instantiate the stated lemma, the explicit-formula dependency cannot be adequately described, or the result adds no distinction beyond existing reviewed whole-window contracts. No proof validation, new arithmetic supplier, wider scan of other JustRH repairs, new analytic derivation, human study or automatic further unit. Preserve open arithmetic realization as open; do not claim the earlier formal theorem has changed.",
+      "success": "One documentary unit, exact independent review and terminal synthesis only. Read the old source at 7d044e21da7faabb3d201017988f4e5554368994 and merged PR #37 snapshot 26359d2c32e95e5a602e051c6d450006950a0317 in jimjamzola/RH-Alpoge-Reconstruction. Freeze these six blob identities before substantive work: old JustRH/sec2_criterion.tex d3c612ba2da4e67f9d4621b822ad8c2945c828dc; old JustRH/sec6_arithmetic_bound.tex 39ab00a3efb933ed404c3a1ccb184d5db499a896; old JustRH/sec18_assembly.tex 6e56f0a5e63397f02d88b2a9d71d3adfeb527f08; merged corresponding files 23d58fee3a7f239d9c0cfa730cd63a54a3983cf2, abc1a76069193cb53328a78b0da5745ca46a6aea, bb32d7bd6829e9e5fad2d506b7a2fbc01d05d067. Read issue #30 (https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/30, mutable discussion; submission attributes Codex assistance) and PR #37 (https://github.com/jimjamzola/RH-Alpoge-Reconstruction/pull/37) as historical provenance, not immutable proof evidence. Audit actual old/merged definitions of G and mesh contracts, theorem thm:window-criterion, lem:sparse-sampling (merged §2 lines 568 onward), cor:power-sampling and call sites in §§6/18. Identify the stated explicit-formula input |psi(t)-t| <= A t^Theta log²(2t) and its cited justification, the exact one-sided G(y)/y propagation identity and sign, the uniform node gap bound K u^(1-kappa), Theta as a supremum not necessarily attained, the intermediate exponent and log absorption in the contradiction, endpoint/inner-window treatment for fixed kth powers, and distinct mesh exponent kappa_epsilon versus positive budget margin delta_epsilon. Read the cited explicit-formula source if accessible; if not, state that premise as cited but not independently audited. Compare the old/merged exact hypotheses and preserve all unchanged arithmetic requirements, fixed primes per window, uniform node bounds and same compatible witnesses at each node. Controls are source-defined guard comparisons only: (i) arbitrary unbounded points do not supply the mesh guard; (ii) kappa=0 does not yield the stated strict exponent improvement; (iii) point-dependent/nonuniform constants do not meet the stated window contract. No new counterexample construction, derivation, experiments, numerical computation, Lean compilation, proof repair or external write. Record whether the previous whole-window consumer remains unchanged while the supplier contract is relaxed; do not equate G with the formal Gm F or claim this applies to the GRH proof without a separate source correspondence. Independent reviewer checks six pinned blobs, the actual merged proof and changed call sites, conditionality, and the explicit source limitations. If source provenance excludes a resident, use visitor-first exact review/fallback only with actual eligible independence. Prior substantive design contributor W2 excluded from independent review.",
+      "depends_on": [
+        "plan:rh26-sparse-mesh-window-transport:W3-select-meshlab26-20261204-r1229-v2"
+      ],
+      "parent_task_ids": [
+        "plan:rh26-sparse-mesh-window-transport:W3-select-meshlab26-20261204-r1229-v2"
+      ],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
     }
   ],
   "feed": [
+    {
+      "id": "result:plan:rh26-sparse-mesh-window-transport:W3-select-meshlab26-20261204-r1229-v2:39b1f8c50b73b88d63e64a1f4fb3b239dab6ab34",
+      "task_id": "plan:rh26-sparse-mesh-window-transport:W3-select-meshlab26-20261204-r1229-v2",
+      "question_id": "rh26-sparse-mesh-window-transport",
+      "type": "plan",
+      "title": "Sparse Mesh Window Transport · Plan",
+      "task_title": "What additional quantitative control makes a sufficiently dense but sparse mesh of arithmetic witnesses adequate for the continuous-window analytic criterion, and exactly which arithmetic obligations remain?",
+      "summary": "not-applicable: frozen design only",
+      "status": "completed",
+      "verdict": "not-applicable: frozen design only",
+      "at": "2026-12-04T08:59:10.158750Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/39b1f8c50b73b88d63e64a1f4fb3b239dab6ab34/lab/factory/decisions/plan%3Arh26-sparse-mesh-window-transport%3AW3-select-meshlab26-20261204-r1229-v2/W3-MESHLAB26-plan-20261204-r1231-v1/REPORT.md",
+      "evidence_class": "administrative source-pinned frozen-option copy",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": false
+    },
+    {
+      "id": "result:maint:CURATOR-open-f6681adf-76ac-8321-9fe0-8fb5448b9e83-r1223:87655f5c54a3f2c1ee2c4a7fe6adf2bfc2798a3e",
+      "task_id": "maint:CURATOR-open-f6681adf-76ac-8321-9fe0-8fb5448b9e83-r1223",
+      "question_id": "graph-validation",
+      "type": "maintenance",
+      "title": "Graph Validation · Maintenance",
+      "task_title": "Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation.",
+      "summary": "Empty admitted audit inventory; awaiting authorized research selection; no new scientific assessment.",
+      "status": "completed",
+      "verdict": "Empty admitted audit inventory; awaiting authorized research selection; no new scientific assessment.",
+      "at": "2026-12-04T08:46:37.122583Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/87655f5c54a3f2c1ee2c4a7fe6adf2bfc2798a3e/lab/factory/cultivation/runs/maint%3ACURATOR-open-f6681adf-76ac-8321-9fe0-8fb5448b9e83-r1223/f6681adf-76ac-8321-9fe0-8fb5448b9e83/REPORT.md",
+      "evidence_class": "existing-evidence-audit",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": false
+    },
     {
       "id": "result:READCHECK26-A1-R-a413c421-S:d451339f039c2fa91c5b425e77fd8f0c2b1188d2",
       "task_id": "READCHECK26-A1-R-a413c421-S",
@@ -28749,7 +28974,7 @@
       "question_id": "rh26-character-evaluation-fibre-accounting",
       "type": "research",
       "title": "Character Evaluation Fibre Accounting · Research",
-      "task_title": "Why does replacing a character-indexed family by its set of Frobenius values lose the multiplicity needed for a valuation bound, and how does the written formal interface retain it?",
+      "task_title": "FIBRELAB26 A1",
       "summary": "positive-with-scope",
       "status": "completed",
       "verdict": "positive-with-scope",
@@ -29472,40 +29697,6 @@
       "review_status": "not-applicable",
       "review": null,
       "no_continuation": false
-    },
-    {
-      "id": "result:HB26-AUDIT-R-55a6be9a-S:415a3096110665723a9b52e8151fe9ceb223f47d",
-      "task_id": "HB26-AUDIT-R-55a6be9a-S",
-      "question_id": "hb26-hilbertbench",
-      "type": "synthesis",
-      "title": "Hilbertbench · Synthesis",
-      "task_title": "HB26 AUDIT R 55a6be9a S",
-      "summary": "positive-with-scope: conditional exact bounded-linear observer obstruction and source-specific controlled limit bridge; negative added-leverage gate for optional synthetic pilot",
-      "status": "completed",
-      "verdict": "positive-with-scope: conditional exact bounded-linear observer obstruction and source-specific controlled limit bridge; negative added-leverage gate for optional synthetic pilot",
-      "at": "2026-12-03T02:30:26.601427Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/415a3096110665723a9b52e8151fe9ceb223f47d/lab/factory/decisions/HB26-AUDIT-R-55a6be9a-S/W2-HB26-synthesis-20261203-r1005-v1/REPORT.md",
-      "evidence_class": "Terminal source-pinned synthesis of independently reviewed documentary audit, existing conditional written argument and unexecuted rubric",
-      "review_status": "not-applicable",
-      "review": null,
-      "no_continuation": true
-    },
-    {
-      "id": "result:HB26-AUDIT-R-55a6be9a:eed7a9cf5165a5bc6bdb90c410018c3408401224",
-      "task_id": "HB26-AUDIT-R-55a6be9a",
-      "question_id": "hb26-hilbertbench",
-      "type": "review",
-      "title": "Hilbertbench · Review",
-      "task_title": "HB26 AUDIT R 55a6be9a",
-      "summary": "correct-with-scope",
-      "status": "completed",
-      "verdict": "correct-with-scope",
-      "at": "2026-12-03T02:12:39.610752Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/eed7a9cf5165a5bc6bdb90c410018c3408401224/lab/factory/reviews/HB26-AUDIT-R-55a6be9a/W1-HB26-review-20261203-r1002-v1/REPORT.md",
-      "evidence_class": "Independent exact-commit documentary review and verification of existing conditional written argument; eight source blob identities matched; no build or pilot",
-      "review_status": "not-applicable",
-      "review": null,
-      "no_continuation": true
     }
   ],
   "methods": [
@@ -155961,17 +156152,17 @@
       }
     ],
     "backlog_at": "2026-12-03T14:25:41.956865Z",
-    "approval_gate": "awaiting_selection",
+    "approval_gate": "approved",
     "authority": "Literature leads and standing questions are proposal material; they do not authorize research.",
-    "url": "https://github.com/bombadil-labs/research-lab/blob/ef2dfb807abdcee839dd318f8f5956f321ebebd3/lab/factory/discovery/BACKLOG.json"
+    "url": "https://github.com/bombadil-labs/research-lab/blob/a9450e6f15d84f05fc758ceb9c055287124a0545/lab/factory/discovery/BACKLOG.json"
   },
   "cultivation": {
     "installed": true,
     "enabled": true,
-    "mode": "audit",
+    "mode": "prospect",
     "scheduler_state": "enabled",
     "reconciliation_required": false,
-    "passes": 53,
+    "passes": 54,
     "methods": 41,
     "assessments": 41,
     "method_status_counts": {
@@ -155990,15 +156181,15 @@
     },
     "uses_with_measured_cost": 0,
     "inventory_items": 0,
-    "next_pass_not_before": "2026-12-03T21:32:01.493351Z",
+    "next_pass_not_before": "2026-12-04T20:25:00Z",
     "pending_effect": false,
     "latest_pass": {
-      "task_id": "maint:CURATOR-open-8d3e365d-53d8-8329-9b55-fc40d1ff397f-r1055",
-      "mode": "prospect",
-      "outcome": "waiting-for-research",
+      "task_id": "maint:CURATOR-open-f6681adf-76ac-8321-9fe0-8fb5448b9e83-r1223",
+      "mode": "audit",
+      "outcome": "inspected",
       "useful": false,
       "remaining_eligible": 0,
-      "url": "https://github.com/bombadil-labs/research-lab/blob/7c4a6b9f901060bb5ae9b188622c401504d9c83d/lab/factory/cultivation/runs/maint%3ACURATOR-open-8d3e365d-53d8-8329-9b55-fc40d1ff397f-r1055/8d3e365d-53d8-8329-9b55-fc40d1ff397f/REPORT.md"
+      "url": "https://github.com/bombadil-labs/research-lab/blob/87655f5c54a3f2c1ee2c4a7fe6adf2bfc2798a3e/lab/factory/cultivation/runs/maint%3ACURATOR-open-f6681adf-76ac-8321-9fe0-8fb5448b9e83-r1223/f6681adf-76ac-8321-9fe0-8fb5448b9e83/REPORT.md"
     },
     "interpretation": "Recorded reuse and assessment are not a measured research speedup. Missing costs remain unknown."
   }

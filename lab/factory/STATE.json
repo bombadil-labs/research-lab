@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 1190,
-  "updated_at": "2026-12-04T03:50:01.146922Z",
+  "revision": 1191,
+  "updated_at": "2026-12-04T04:06:00.649168Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Admissions: 0 ordinary, 0 maintenance, 0 visitors; 0 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
+  "summary": "Preparing one proposal slate for new research; authorized work, cultivation and independent visitors continue.",
   "active_assignment": null,
   "questions": [
     {
@@ -1516,20 +1516,27 @@
   },
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
-    "ordinary": 0,
+    "ordinary": 1,
     "maintenance": 0,
     "visitor": 0,
     "with_accepted_checkpoints": 0,
     "ready_tasks": 0,
-    "admissions": []
+    "admissions": [
+      {
+        "task_id": "ideate:W1-ideate-post-mergelab26-20261204-r1190-v1",
+        "worker_id": "W1",
+        "pool": "ordinary",
+        "kind": "ideate",
+        "admission_status": "held",
+        "accepted_checkpoints": 0,
+        "progress_status": "no-checkpoint-recorded",
+        "runtime_status": "not-established-by-admission"
+      }
+    ]
   },
   "proposal_gate": {
-    "status": "approved",
+    "status": "preparing_proposal",
     "scope": "new-research",
-    "proposal_commit": "7ea83ad6b8d23573c7e35beb1c1c8994c0a2901f",
-    "proposed_ids": [
-      "MERGELAB26-A"
-    ],
-    "background_obligations": []
+    "task_id": "ideate:W1-ideate-post-mergelab26-20261204-r1190-v1"
   }
 }

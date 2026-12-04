@@ -6310,6 +6310,112 @@
       ]
     },
     {
+      "revision_id": "method:ca833546af2907f1346622a8909af767176f75fdf51ab3fbc0a306302fe2a6c4",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "65f77136fbff4948d62e42c40639c7bdb85804a5",
+        "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/METHODS.json",
+        "method_id": "finite-cptp-fixed-space-retraction",
+        "method_sha256": "1b7434120a941238fc7b35411dd9fdad6e29debb5ffc8b3168c4ab01e33a6926"
+      },
+      "method": {
+        "id": "finite-cptp-fixed-space-retraction",
+        "title": "Construct a finite channel fixed-space retraction",
+        "kind": "algorithm",
+        "purpose": "Construct the operation that maps density states to stationary states of a specified finite quantum channel without selecting one stationary state in advance.",
+        "scope": "Aaronson\u2013Watrous 2008 v1 Theorem 4: finite-dimensional CPTP linear map with explicitly represented rational complex natural superoperator matrix; symbolic exact matrix encoding. Output is a mathematical channel matrix, not an efficient physical circuit or a general infinite-dimensional construction.",
+        "inputs": "Finite dimension N, exact explicit N\u00b2-by-N\u00b2 natural matrix M of a CPTP map; optional valid density input sigma for evaluation.",
+        "outputs": "Matrix R of a CPTP retraction Lambda onto the fixed density states; optionally Lambda(sigma). Existing fixed states are unchanged.",
+        "procedure": "Use the source's Abel resolvent z(I-(1-z)M)^(-1) for 0<z<1. Express each entry using determinant ratios as in AW08 eq. (4), and compute the finite limit z\u21920 using symbolic leading coefficients of numerator and denominator (source Theorem 3). Interpret R in the same vectorization convention. Apply R to sigma only if sigma is a normalized positive density matrix. Retain the source's two fixed-state guarantees and explicit-matrix representation bound. Do not substitute finite-z numerical approximations as exact projections.",
+        "concepts": [
+          "operator",
+          "dynamics",
+          "probability",
+          "algebra",
+          "computation",
+          "information-loss",
+          "complexity"
+        ],
+        "aliases": [
+          "Abel mean",
+          "Abel resolvent",
+          "fixed-point projection",
+          "stationary-state retraction"
+        ],
+        "preconditions": [
+          {
+            "key": "finite_cptp_channel",
+            "equals": true,
+            "meaning": "The supplied map is finite-dimensional, completely positive and trace preserving."
+          },
+          {
+            "key": "explicit_rational_complex_superoperator",
+            "equals": true,
+            "meaning": "Natural matrix representation, vectorization and rational complex coefficients are supplied; succinct circuit access alone is not this input."
+          }
+        ],
+        "assumptions": [
+          "The source's exact symbolic arithmetic and finite encoding model; optional sigma is a valid density matrix."
+        ],
+        "limitations": [
+          "No unique stationary state, ordinary efficient state preparation, polynomial time in qubit count, or universal readout guarantee follows.",
+          "No robustness guarantee for nearby channels; AW08 \u00a75 gives discontinuous fixed-state behavior.",
+          "No infinite-state extension, physical CTC, general structural-address theorem or tested performance; all measured discovery/retrieval/adaptation/execution/validation costs unknown."
+        ],
+        "failure_modes": [
+          "Treating arbitrary positive-looking matrix data as CPTP.",
+          "Confusing an approximate finite-z resolvent with the exact limiting projection.",
+          "Hiding explicit N^4 matrix-entry materialization cost or presuming access to an arbitrary invariant-state oracle."
+        ],
+        "evidence_level": "literature-synthesis",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "7aab47b146d85fb7eed7193cf2c652e873b74f2c",
+            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "91f2dbf1e051bc7ccb4b7525d0f37e394adb899e",
+            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/SOURCE-MANIFEST.json"
+          }
+        ],
+        "mappings": [],
+        "algorithm_anchors": [
+          {
+            "id": "abel-resolvent",
+            "name": "Abel resolvent",
+            "relationship": "uses",
+            "note": "The exact source construction uses a geometric weighted operator average and a symbolic limit.",
+            "aliases": [
+              "Abel mean"
+            ]
+          },
+          {
+            "id": "aw08-theorem-4",
+            "name": "Aaronson\u2013Watrous Theorem 4",
+            "relationship": "implements",
+            "note": "Documentary extraction of the explicit finite CPTP construction; not implemented or experimentally verified.",
+            "aliases": []
+          }
+        ]
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "65f77136fbff4948d62e42c40639c7bdb85804a5",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/METHODS.json"
+        },
+        "task_id": "CTC26-A1",
+        "contributors": [
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "revision_id": "method:d8c69ccb80b725e3fa2fc01021d2f78f60beac359c07068f5071dc431d66f9e6",
       "definition_ref": {
         "repository": "bombadil-labs/ym-frontier-lab",
@@ -7348,6 +7454,76 @@
   ],
   "uses": [
     {
+      "id": "use:0454bfb491203881f637a75d9a425742289283d7162960c795c39042a2acdabe",
+      "use": {
+        "id": "ctc26-comparison-2",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "representation-interface-gate",
+          "method_sha256": "140b409eb8ec5e9f246e5607e0f612d1389195973f25dab46a0d6151b9f622fa"
+        },
+        "selection": "declined",
+        "use_mode": "reference",
+        "outcome": "inapplicable",
+        "rationale": "Same-object smooth density interface is not push-forward to law or fixed-space construction.",
+        "scope": "A specified positive smooth density and an exact piecewise representation of that same density.",
+        "context": {},
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "7aab47b146d85fb7eed7193cf2c652e873b74f2c",
+            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "91f2dbf1e051bc7ccb4b7525d0f37e394adb899e",
+            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/SOURCE-MANIFEST.json"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": null
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "65f77136fbff4948d62e42c40639c7bdb85804a5",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/METHODS.json"
+        },
+        "task_id": "CTC26-A1",
+        "contributors": [
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "needs-preconditions",
+        "mismatched": [],
+        "unknown": [
+          "same_object_representation"
+        ]
+      }
+    },
+    {
       "id": "use:0753223e30c0fe041943114e00b2c834680ac45e4f447eff60eca8782674042d",
       "use": {
         "id": "RELAY26-B1-source-contract-cutset",
@@ -7680,6 +7856,146 @@
       }
     },
     {
+      "id": "use:14714cca16a969aa497015b1da12c7bf839f00c6304352383db5f08e87877e90",
+      "use": {
+        "id": "ctc26-comparison-1",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "explicit-cost-minimax",
+          "method_sha256": "102f443fe134545373b44296192df0b824a9b09c63f33f670eb67d56b83df49d"
+        },
+        "selection": "declined",
+        "use_mode": "reference",
+        "outcome": "inapplicable",
+        "rationale": "Frozen finite objective search does not compute Abel resolvent or its complexity.",
+        "scope": "A frozen finite search over error exponents or transport configurations, with endpoint, step, alignment and aggregate costs specified.",
+        "context": {},
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "7aab47b146d85fb7eed7193cf2c652e873b74f2c",
+            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "91f2dbf1e051bc7ccb4b7525d0f37e394adb899e",
+            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/SOURCE-MANIFEST.json"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": null
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "65f77136fbff4948d62e42c40639c7bdb85804a5",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/METHODS.json"
+        },
+        "task_id": "CTC26-A1",
+        "contributors": [
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "needs-preconditions",
+        "mismatched": [],
+        "unknown": [
+          "cost_model_explicit"
+        ]
+      }
+    },
+    {
+      "id": "use:199b9c3d3cb3b57a86fbe9b8290ce3d2375377affd8e5e33509fd25e9305056c",
+      "use": {
+        "id": "ctc26-comparison-5",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "source-contract-cutset",
+          "method_sha256": "4742f738577f8e58fd1a204ce46634e93179128e36d42880384bd5ab6f6d0911"
+        },
+        "selection": "declined",
+        "use_mode": "reference",
+        "outcome": "inapplicable",
+        "rationale": "Overlapping dependency audit; does not supply fixed-space retraction. No new countermodel or method execution.",
+        "scope": "A source-pinned dependency audit of a specified observable, phase, domain and quantifier order; it establishes what the inspected declarations supply, not the truth of an absent theorem.",
+        "context": {},
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "7aab47b146d85fb7eed7193cf2c652e873b74f2c",
+            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "91f2dbf1e051bc7ccb4b7525d0f37e394adb899e",
+            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/SOURCE-MANIFEST.json"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": null
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "65f77136fbff4948d62e42c40639c7bdb85804a5",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/METHODS.json"
+        },
+        "task_id": "CTC26-A1",
+        "contributors": [
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "needs-preconditions",
+        "mismatched": [],
+        "unknown": [
+          "source_pinned"
+        ]
+      }
+    },
+    {
       "id": "use:20b09f69bf3a2190ecc904c8487543cb0c7c41f8a21357c4f035fed29efb03e4",
       "use": {
         "id": "L1-operator-change-of-representation",
@@ -7816,6 +8132,76 @@
           "observed_history_only"
         ],
         "unknown": []
+      }
+    },
+    {
+      "id": "use:343854cc622bc1290d8544a77424ade55bd365aed123b66c9e6a13747967abd2",
+      "use": {
+        "id": "ctc26-comparison-6",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "operator-change-of-representation",
+          "method_sha256": "c45fac2146e75727d8ad4f166acb6fe1fb112f43c8d5cce28a915c874c368467"
+        },
+        "selection": "declined",
+        "use_mode": "reference",
+        "outcome": "inapplicable",
+        "rationale": "Exact arithmetic retarded transform is a different source operator and domain.",
+        "scope": "The source-defined arithmetic transform, logarithmic coordinate and smoothing operator, with explicit domain and truncation.",
+        "context": {},
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "7aab47b146d85fb7eed7193cf2c652e873b74f2c",
+            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "91f2dbf1e051bc7ccb4b7525d0f37e394adb899e",
+            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/SOURCE-MANIFEST.json"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": null
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "65f77136fbff4948d62e42c40639c7bdb85804a5",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/METHODS.json"
+        },
+        "task_id": "CTC26-A1",
+        "contributors": [
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "needs-preconditions",
+        "mismatched": [],
+        "unknown": [
+          "operator_domain_fixed"
+        ]
       }
     },
     {
@@ -7991,6 +8377,76 @@
       }
     },
     {
+      "id": "use:4f41de5eb22ab37d83e676757751010c140a0d592b107328505158ab4ef26205",
+      "use": {
+        "id": "ctc26-comparison-8",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "17043d89667ba5c3d1ee00bd982c5e1792762e69",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-0601f8cb-e56c-8333-aad9-a7210ed66f0a/0601f8cb-e56c-8333-aad9-a7210ed66f0a/METHODS.json",
+          "method_id": "operator-change-of-representation",
+          "method_sha256": "c6a2948c7898dd2ddbc5c2ebf7d4719cbf54ab5f1592308ecf0b568855e74ffb"
+        },
+        "selection": "declined",
+        "use_mode": "reference",
+        "outcome": "inapplicable",
+        "rationale": "Exact arithmetic retarded transform is a different source operator and domain.",
+        "scope": "The unnormalized, locally finite RH26-C1 ramp R_X f=sum_{n>=1} f(n)(X/n-1)_+ for arithmetic functions on positive integers, in t=log X, with full exact retarded signal and zero-past convention when inversion is requested. The late restriction is an arbitrary exact window wholly after an initial prefix; no reconstruction guarantee. Excludes normalized or centered observations unless handled by their separate source-defined operators and boundary terms.",
+        "context": {},
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "7aab47b146d85fb7eed7193cf2c652e873b74f2c",
+            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "91f2dbf1e051bc7ccb4b7525d0f37e394adb899e",
+            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/SOURCE-MANIFEST.json"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": null
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "65f77136fbff4948d62e42c40639c7bdb85804a5",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/METHODS.json"
+        },
+        "task_id": "CTC26-A1",
+        "contributors": [
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "needs-preconditions",
+        "mismatched": [],
+        "unknown": [
+          "operator_domain_fixed"
+        ]
+      }
+    },
+    {
       "id": "use:5a41f20c1fda5c8149dc779e66ebd572a031ab85c011cb184b062d039dd36f27",
       "use": {
         "id": "decline-explicit-cost-minimax",
@@ -8128,6 +8584,80 @@
         "state": "conditions-satisfied",
         "mismatched": [],
         "unknown": []
+      }
+    },
+    {
+      "id": "use:73d0d53ea7af81afe1126009afbde1d52433cac315f55d0b43121fe8f1497f6a",
+      "use": {
+        "id": "ctc26-comparison-7",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "0084d26d274c177dd0d341eb0b0414ba467adfc4",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-5acad3b4-c910-8333-96b2-db0cbb226293/5acad3b4-c910-8333-96b2-db0cbb226293/METHODS.json",
+          "method_id": "representation-interface-gate",
+          "method_sha256": "375389aab85afadb3e3d3933d9134aca399ec1790184f22735f8889127eb20de"
+        },
+        "selection": "declined",
+        "use_mode": "reference",
+        "outcome": "inapplicable",
+        "rationale": "Same-object smooth density interface is not push-forward to law or fixed-space construction.",
+        "scope": "Source-pinned fundamental SU(2), four-dimensional finite periodic lattice of side at least four, selected nonterminal stage m<N with actual positive smooth pushed density equal to exp(const-T)G; one-link family crossing strict flag threshold 0<t<=1, 14 flagged sites on the immediate bad side, justified finite one-sided action limit and anchored exact-cover bound. The condition is conditional on existence of the selected representation.",
+        "context": {},
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "7aab47b146d85fb7eed7193cf2c652e873b74f2c",
+            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "91f2dbf1e051bc7ccb4b7525d0f37e394adb899e",
+            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/SOURCE-MANIFEST.json"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": null
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "65f77136fbff4948d62e42c40639c7bdb85804a5",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/METHODS.json"
+        },
+        "task_id": "CTC26-A1",
+        "contributors": [
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "needs-preconditions",
+        "mismatched": [],
+        "unknown": [
+          "same_object_representation",
+          "selected_nonterminal_su2_stage",
+          "one_link_14_site_threshold_interface",
+          "finite_one_sided_action_limit_justified",
+          "anchored_exact_cover_bound_available"
+        ]
       }
     },
     {
@@ -8346,6 +8876,77 @@
         "state": "conditions-satisfied",
         "mismatched": [],
         "unknown": []
+      }
+    },
+    {
+      "id": "use:99a4431ac1d56cf1a9cc43108573cb357210f4ac1a7c13379c348cfc40b7ed8a",
+      "use": {
+        "id": "ctc26-comparison-3",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "summary-collision",
+          "method_sha256": "f3bb97cdad000146ec72408531e4d975697535d098e3a1613c3adeeccd818928"
+        },
+        "selection": "declined",
+        "use_mode": "reference",
+        "outcome": "inapplicable",
+        "rationale": "Finite deterministic target and coverage guard does not establish universal mixed-state probability guarantee.",
+        "scope": "A supplied finite state collection with deterministic exact summaries and deterministic exact target answers. Exhaustive adequacy applies only if the collection exhausts the declared domain.",
+        "context": {},
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "7aab47b146d85fb7eed7193cf2c652e873b74f2c",
+            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "91f2dbf1e051bc7ccb4b7525d0f37e394adb899e",
+            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/SOURCE-MANIFEST.json"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": null
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "65f77136fbff4948d62e42c40639c7bdb85804a5",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/METHODS.json"
+        },
+        "task_id": "CTC26-A1",
+        "contributors": [
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "needs-preconditions",
+        "mismatched": [],
+        "unknown": [
+          "finite_domain",
+          "exact_target"
+        ]
       }
     },
     {
@@ -8730,6 +9331,76 @@
         "state": "conditions-satisfied",
         "mismatched": [],
         "unknown": []
+      }
+    },
+    {
+      "id": "use:dbc566e3a13939248f2b6da6ee6ec6873f8d3bd9d734e872c92e024cc30ec77b",
+      "use": {
+        "id": "ctc26-comparison-4",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "equivariance-uniqueness-gate",
+          "method_sha256": "0f6e887ec648bfb98d8a3d2313bc69d1b3de5237972d23a44b88aea4b0c5a5c4"
+        },
+        "selection": "declined",
+        "use_mode": "reference",
+        "outcome": "inapplicable",
+        "rationale": "Requires unique minimizer; fixed-point retraction need not have unique output.",
+        "scope": "A specified group action, invariant optimization problem, admissible branch and a proved unique minimizer in the claimed parameter range.",
+        "context": {},
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "7aab47b146d85fb7eed7193cf2c652e873b74f2c",
+            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "91f2dbf1e051bc7ccb4b7525d0f37e394adb899e",
+            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/SOURCE-MANIFEST.json"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": null
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "65f77136fbff4948d62e42c40639c7bdb85804a5",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/METHODS.json"
+        },
+        "task_id": "CTC26-A1",
+        "contributors": [
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "needs-preconditions",
+        "mismatched": [],
+        "unknown": [
+          "unique_optimizer"
+        ]
       }
     },
     {
@@ -11699,6 +12370,7 @@
           "assessment:c0b56b969945e0b8bfea4a37ae8829a1c7f7fd96b4c37ebc755f7f5bb9d6d1bf"
         ],
         "use_ids": [
+          "use:14714cca16a969aa497015b1da12c7bf839f00c6304352383db5f08e87877e90",
           "use:5a41f20c1fda5c8149dc779e66ebd572a031ab85c011cb184b062d039dd36f27"
         ],
         "projection": "exact-method-view",
@@ -12061,6 +12733,7 @@
           "assessment:14deadfdef0d292ff323bc6e05bd3a1b2d1b6bf6b2278ba84534d41a4f9da4d9"
         ],
         "use_ids": [
+          "use:0454bfb491203881f637a75d9a425742289283d7162960c795c39042a2acdabe",
           "use:9c62902df87693d051ce21670b21c32d5f72d11eb4ef27f665a0df43f7a64895"
         ],
         "projection": "exact-method-view",
@@ -12283,6 +12956,7 @@
           "use:428343aa21d77a846647e1bdfae707c95d05504a98c49fe77c515df1dcca717c",
           "use:46477e78a77267e7eb0535c1bbbaab5f6330902a55ebf6f3785815ba821bf786",
           "use:8daf22ba911e68b7a749e3584c3e50c14efb9cc0f331bfe854580af1276d4cdf",
+          "use:99a4431ac1d56cf1a9cc43108573cb357210f4ac1a7c13379c348cfc40b7ed8a",
           "use:c75ba840f8f41ec0ffae24bc5542a1c5f8ced9a94833e0bd619df9d1598394e0",
           "use:c8c92638416fd7354b76c9fb7f6a22e6ff966b876c3f1931262299985263c2da",
           "use:d0dd73cc01a32858f7108a132f8215ab173b982f12429516d59d4d2ad5f18dc8",
@@ -13836,7 +14510,9 @@
         "assessment_ids": [
           "assessment:8da0432f74a3fdeb873416647726291802630efeb45c60080fc152610e294113"
         ],
-        "use_ids": [],
+        "use_ids": [
+          "use:dbc566e3a13939248f2b6da6ee6ec6873f8d3bd9d734e872c92e024cc30ec77b"
+        ],
         "projection": "exact-method-view",
         "authority": "advisory-only"
       },
@@ -13924,6 +14600,7 @@
           "use:0753223e30c0fe041943114e00b2c834680ac45e4f447eff60eca8782674042d",
           "use:0e79ac1384899e6a3b78c59eeb7ee17375a0f0f397e9cb99213733dd947f3eb6",
           "use:125eaf905759b6bb6dd0f6d0d1d721bafacfe7f7c20bc7ec8dcda22b10df1769",
+          "use:199b9c3d3cb3b57a86fbe9b8290ce3d2375377affd8e5e33509fd25e9305056c",
           "use:de2a5049c0449d46282876a33ef70554b4b3aa948169015715eaefc847808126",
           "use:eb9164d268322451d1877ea7fe2086c791a6d024bf5d19156661d612f7ab5a1d",
           "use:f2cd534a9638a3ef97652c20b20b2e1b69e2a9c8e152e7d995dd5ed562b3266f"
@@ -14358,6 +15035,7 @@
         ],
         "use_ids": [
           "use:20b09f69bf3a2190ecc904c8487543cb0c7c41f8a21357c4f035fed29efb03e4",
+          "use:343854cc622bc1290d8544a77424ade55bd365aed123b66c9e6a13747967abd2",
           "use:91036b5c2b33d63a5b2ee7c4eb10d93aa2d85647d0037627ff72c12c307c64fe"
         ],
         "projection": "exact-method-view",
@@ -14997,6 +15675,93 @@
         "authority": "advisory-only"
       },
       {
+        "id": "operation-card:ca833546af2907f1346622a8909af767176f75fdf51ab3fbc0a306302fe2a6c4",
+        "method_revision_id": "method:ca833546af2907f1346622a8909af767176f75fdf51ab3fbc0a306302fe2a6c4",
+        "definition_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "65f77136fbff4948d62e42c40639c7bdb85804a5",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/METHODS.json",
+          "method_id": "finite-cptp-fixed-space-retraction",
+          "method_sha256": "1b7434120a941238fc7b35411dd9fdad6e29debb5ffc8b3168c4ab01e33a6926"
+        },
+        "title": "Construct a finite channel fixed-space retraction",
+        "method_kind": "algorithm",
+        "purpose": "Construct the operation that maps density states to stationary states of a specified finite quantum channel without selecting one stationary state in advance.",
+        "scope": "Aaronson\u2013Watrous 2008 v1 Theorem 4: finite-dimensional CPTP linear map with explicitly represented rational complex natural superoperator matrix; symbolic exact matrix encoding. Output is a mathematical channel matrix, not an efficient physical circuit or a general infinite-dimensional construction.",
+        "inputs": "Finite dimension N, exact explicit N\u00b2-by-N\u00b2 natural matrix M of a CPTP map; optional valid density input sigma for evaluation.",
+        "outputs": "Matrix R of a CPTP retraction Lambda onto the fixed density states; optionally Lambda(sigma). Existing fixed states are unchanged.",
+        "procedure": "Use the source's Abel resolvent z(I-(1-z)M)^(-1) for 0<z<1. Express each entry using determinant ratios as in AW08 eq. (4), and compute the finite limit z\u21920 using symbolic leading coefficients of numerator and denominator (source Theorem 3). Interpret R in the same vectorization convention. Apply R to sigma only if sigma is a normalized positive density matrix. Retain the source's two fixed-state guarantees and explicit-matrix representation bound. Do not substitute finite-z numerical approximations as exact projections.",
+        "preconditions": [
+          {
+            "key": "finite_cptp_channel",
+            "equals": true,
+            "meaning": "The supplied map is finite-dimensional, completely positive and trace preserving."
+          },
+          {
+            "key": "explicit_rational_complex_superoperator",
+            "equals": true,
+            "meaning": "Natural matrix representation, vectorization and rational complex coefficients are supplied; succinct circuit access alone is not this input."
+          }
+        ],
+        "assumptions": [
+          "The source's exact symbolic arithmetic and finite encoding model; optional sigma is a valid density matrix."
+        ],
+        "limitations": [
+          "No unique stationary state, ordinary efficient state preparation, polynomial time in qubit count, or universal readout guarantee follows.",
+          "No robustness guarantee for nearby channels; AW08 \u00a75 gives discontinuous fixed-state behavior.",
+          "No infinite-state extension, physical CTC, general structural-address theorem or tested performance; all measured discovery/retrieval/adaptation/execution/validation costs unknown."
+        ],
+        "failure_modes": [
+          "Treating arbitrary positive-looking matrix data as CPTP.",
+          "Confusing an approximate finite-z resolvent with the exact limiting projection.",
+          "Hiding explicit N^4 matrix-entry materialization cost or presuming access to an arbitrary invariant-state oracle."
+        ],
+        "context_concepts": [
+          "algebra",
+          "complexity",
+          "computation",
+          "dynamics",
+          "information-loss",
+          "operator",
+          "probability"
+        ],
+        "mappings": [],
+        "transports": [],
+        "composition": null,
+        "revision_of": null,
+        "revision_relation": null,
+        "method_review_state": "unassessed-extraction",
+        "evidence_level": "literature-synthesis",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "7aab47b146d85fb7eed7193cf2c652e873b74f2c",
+            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "91f2dbf1e051bc7ccb4b7525d0f37e394adb899e",
+            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/SOURCE-MANIFEST.json"
+          }
+        ],
+        "origin": {
+          "artifact": {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "65f77136fbff4948d62e42c40639c7bdb85804a5",
+            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/METHODS.json"
+          },
+          "task_id": "CTC26-A1",
+          "contributors": [
+            "W2"
+          ],
+          "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+        },
+        "assessment_ids": [],
+        "use_ids": [],
+        "projection": "exact-method-view",
+        "authority": "advisory-only"
+      },
+      {
         "id": "operation-card:d8c69ccb80b725e3fa2fc01021d2f78f60beac359c07068f5071dc431d66f9e6",
         "method_revision_id": "method:d8c69ccb80b725e3fa2fc01021d2f78f60beac359c07068f5071dc431d66f9e6",
         "definition_ref": {
@@ -15295,7 +16060,9 @@
         "assessment_ids": [
           "assessment:b1ab9f96e89126193bc376186314b24034de6d8f86a55de1617c9b707400a7dc"
         ],
-        "use_ids": [],
+        "use_ids": [
+          "use:73d0d53ea7af81afe1126009afbde1d52433cac315f55d0b43121fe8f1497f6a"
+        ],
         "projection": "exact-method-view",
         "authority": "advisory-only"
       },
@@ -15604,7 +16371,9 @@
         "assessment_ids": [
           "assessment:ca95562d209a7800a0b6196d8b9755c57021caaa72eb675b4306467da298af75"
         ],
-        "use_ids": [],
+        "use_ids": [
+          "use:4f41de5eb22ab37d83e676757751010c140a0d592b107328505158ab4ef26205"
+        ],
         "projection": "exact-method-view",
         "authority": "advisory-only"
       },
@@ -15695,7 +16464,7 @@
         "authority": "advisory-only"
       }
     ],
-    "content_sha256": "26aaa351c042bc4b68e0632894e7cc8176b4fd6f0d15a0fd5e0672be1b6350e2"
+    "content_sha256": "09636fc3785e13598ad27645a0bcdc4a1888b646aaa70a2e7a606f5c7b40308d"
   },
-  "content_sha256": "2e173d545d7a2ca9fcaf9f57e5b03d35c2174a31c4fab6ad22bae600866ccd23"
+  "content_sha256": "8bdfd113fb768eb22188aa95d922e36f96553cb1d3efab9976cff9c5ed67fcd5"
 }

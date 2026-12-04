@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 1243,
-  "updated_at": "2026-12-04T11:10:33.010904Z",
+  "revision": 1244,
+  "updated_at": "2026-12-04T11:32:50.968307Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Admissions: 0 ordinary, 0 maintenance, 0 visitors; 0 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
+  "summary": "Preparing one proposal slate for new research; authorized work, cultivation and independent visitors continue.",
   "active_assignment": null,
   "questions": [
     {
@@ -1609,29 +1609,27 @@
   },
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
-    "ordinary": 0,
+    "ordinary": 1,
     "maintenance": 0,
     "visitor": 0,
     "with_accepted_checkpoints": 0,
     "ready_tasks": 0,
-    "admissions": []
-  },
-  "proposal_gate": {
-    "status": "approved",
-    "scope": "new-research",
-    "proposal_commit": "82e8d6fbbe21d17982a1b93f257396f9ff738f50",
-    "proposed_ids": [
-      "MESHLAB26-A"
-    ],
-    "background_obligations": [
+    "admissions": [
       {
-        "kind": "maintenance",
-        "question_id": "graph-validation",
-        "status": "ready",
-        "target_commit": null,
-        "target_methods": [],
-        "task_id": "maint:CURATOR-open-f6681adf-76ac-8321-9fe0-8fb5448b9e83-r1223"
+        "task_id": "ideate:W2-ideate-slope-20261204-r1243-v1",
+        "worker_id": "W2",
+        "pool": "ordinary",
+        "kind": "ideate",
+        "admission_status": "held",
+        "accepted_checkpoints": 0,
+        "progress_status": "no-checkpoint-recorded",
+        "runtime_status": "not-established-by-admission"
       }
     ]
+  },
+  "proposal_gate": {
+    "status": "preparing_proposal",
+    "scope": "new-research",
+    "task_id": "ideate:W2-ideate-slope-20261204-r1243-v1"
   }
 }

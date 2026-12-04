@@ -2,37 +2,37 @@
   "schema": "bombadil-observatory-v1",
   "meta": {
     "repository": "bombadil-labs/research-lab",
-    "coordination_commit": "5ee168f10d70a7a272b7d75a91398b84a399d3c0",
+    "coordination_commit": "42ad5cedc5b9592e1b0c8c54a714f2c246fcb0ea",
     "main_commit": "ca655bee4780544731263d62ab7a48fd026716e2",
-    "revision": 1281,
-    "snapshot_at": "2026-12-04T17:13:49Z",
-    "state_updated_at": "2026-12-04T17:13:02.512952Z",
-    "evidence_at": "2026-12-04T15:13:33.759055Z",
-    "last_result_at": "2026-12-04T16:01:17.836206Z",
-    "feed_total": 346,
+    "revision": 1282,
+    "snapshot_at": "2026-12-04T17:18:51Z",
+    "state_updated_at": "2026-12-04T17:16:27.835832Z",
+    "evidence_at": "2026-12-04T17:16:27.835832Z",
+    "last_result_at": "2026-12-04T17:16:27.835832Z",
+    "feed_total": 347,
     "feed_limit": 60,
     "feed_count": 60,
     "sources": [
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "5ee168f10d70a7a272b7d75a91398b84a399d3c0",
+        "commit": "42ad5cedc5b9592e1b0c8c54a714f2c246fcb0ea",
         "path": "lab/factory/POOL.json",
         "label": "Canonical queue",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/5ee168f10d70a7a272b7d75a91398b84a399d3c0/lab/factory/POOL.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/42ad5cedc5b9592e1b0c8c54a714f2c246fcb0ea/lab/factory/POOL.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "5ee168f10d70a7a272b7d75a91398b84a399d3c0",
+        "commit": "42ad5cedc5b9592e1b0c8c54a714f2c246fcb0ea",
         "path": "lab/factory/knowledge/METHODS.json",
         "label": "Method catalog",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/5ee168f10d70a7a272b7d75a91398b84a399d3c0/lab/factory/knowledge/METHODS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/42ad5cedc5b9592e1b0c8c54a714f2c246fcb0ea/lab/factory/knowledge/METHODS.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "5ee168f10d70a7a272b7d75a91398b84a399d3c0",
+        "commit": "42ad5cedc5b9592e1b0c8c54a714f2c246fcb0ea",
         "path": "lab/factory/knowledge/GRAPH.json",
         "label": "Knowledge graph",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/5ee168f10d70a7a272b7d75a91398b84a399d3c0/lab/factory/knowledge/GRAPH.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/42ad5cedc5b9592e1b0c8c54a714f2c246fcb0ea/lab/factory/knowledge/GRAPH.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
@@ -56,23 +56,23 @@
     "counts": {
       "programs_total": 58,
       "programs_open": 1,
-      "tasks_total": 392,
-      "tasks_ready": 0,
-      "tasks_admitted": 1,
+      "tasks_total": 393,
+      "tasks_ready": 1,
+      "tasks_admitted": 0,
       "tasks_blocked": 0,
-      "tasks_completed": 388,
-      "review_pending": 0,
-      "accepted_checkpoints": 1,
-      "pending_effects": 34
+      "tasks_completed": 389,
+      "review_pending": 1,
+      "accepted_checkpoints": 0,
+      "pending_effects": 35
     },
     "checkpoint_coverage": "current-admissions",
     "pools": {
       "ordinary": {
-        "admitted": 1,
+        "admitted": 0,
         "capacity": 3
       },
       "scientific": {
-        "admitted": 1,
+        "admitted": 0,
         "capacity": 2
       },
       "maintenance": {
@@ -160,11 +160,11 @@
       {
         "id": "W1",
         "role": "research",
-        "state": "admitted",
-        "task_id": "JOINLAB26-A1",
+        "state": "unassigned",
+        "task_id": null,
         "runtime": "unknown",
-        "progress_at": "2026-12-04T17:13:02.512952Z",
-        "checkpoint_count": 1
+        "progress_at": null,
+        "checkpoint_count": null
       },
       {
         "id": "W2",
@@ -424,6 +424,13 @@
         "status": "pending",
         "summary": "",
         "task_id": ""
+      },
+      {
+        "id": "W1-complete-joinlab26-20261204-r1281-v1:0",
+        "kind": "ProjectFindingBundle",
+        "status": "pending",
+        "summary": "JOINLAB26-A1",
+        "task_id": "JOINLAB26-A1"
       }
     ],
     "health": {
@@ -438,24 +445,25 @@
       "code": "RH26",
       "title": "Three Repair Common Witness Interface",
       "domain": "Documentary audit of the JustRH principal-zeta manuscript at PR37 merge, not the formal GRH archive.",
-      "status": "ready",
+      "status": "review_pending",
       "standing_project": false,
-      "phase": "Research admitted",
-      "summary": "not-applicable: frozen design only",
+      "phase": "Review ready",
+      "summary": "positive-with-scope",
       "task_ids": [
         "plan:rh26-three-repair-common-witness-interface:W3-select-joinlab26-20261204-r1273-v1",
-        "JOINLAB26-A1"
+        "JOINLAB26-A1",
+        "JOINLAB26-A1-R-a758d03f"
       ],
       "active_tasks": [
-        "JOINLAB26-A1"
+        "JOINLAB26-A1-R-a758d03f"
       ],
-      "latest_at": "2026-12-04T17:13:02.512952Z",
+      "latest_at": "2026-12-04T17:16:27.835832Z",
       "latest_finding": {
         "title": "At the exact December 4 JustRH merged version, how do the effective/signed target allowance, conditional base maximum slope bound, and sparse mesh propagation fit into one common-witness and uniform-budget contract, and what obligations are still independent?",
-        "summary": "not-applicable: frozen design only",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/95ad51ef1aa2c044e785dae73d38b6924149b224/lab/factory/decisions/plan%3Arh26-three-repair-common-witness-interface%3AW3-select-joinlab26-20261204-r1273-v1/W3-JOINLAB26-plan-20261204-r1275-v1/REPORT.md",
-        "at": "2026-12-04T16:01:17.836206Z",
-        "type": "plan"
+        "summary": "positive-with-scope",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/REPORT.md",
+        "at": "2026-12-04T17:16:27.835832Z",
+        "type": "research"
       },
       "links": {
         "packet": null,
@@ -470,12 +478,12 @@
         {
           "id": "research",
           "label": "Investigate",
-          "state": "admitted"
+          "state": "recorded"
         },
         {
           "id": "review",
           "label": "Review",
-          "state": "not-recorded"
+          "state": "pending"
         },
         {
           "id": "synthesis",
@@ -486,7 +494,7 @@
       "standing_question_ids": [
         "SQ-RH-UNDERSTANDING"
       ],
-      "units_consumed": 0,
+      "units_consumed": 1,
       "units_limit": null,
       "decision": null
     },
@@ -873,7 +881,7 @@
       "active_tasks": [],
       "latest_at": "2026-12-04T05:46:46.055315Z",
       "latest_finding": {
-        "title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+        "title": "READLAB26 A1 R 748a4731 S",
         "summary": "positive-with-scope: modest editorial leverage",
         "url": "https://github.com/bombadil-labs/research-lab/blob/eb5c267e38b7e1438a9bdcb5689f997b5e27aead/lab/factory/decisions/READLAB26-A1-R-748a4731-S/W3-READLAB26-synthesis-20261204-r1205-v1/REPORT.md",
         "at": "2026-12-04T05:46:46.055315Z",
@@ -28183,7 +28191,7 @@
     {
       "id": "READLAB26-A1-R-748a4731-S",
       "question_id": "rh26-reader-route-and-coverage-map",
-      "title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "title": "READLAB26 A1 R 748a4731 S",
       "kind": "synthesis",
       "status": "completed",
       "canonical_status": "completed",
@@ -28196,7 +28204,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-04T05:46:46.055315Z",
       "progress_at": null,
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "positive-with-scope: modest editorial leverage",
       "verdict": "positive-with-scope: modest editorial leverage",
@@ -28242,7 +28250,7 @@
       "target_task": "",
       "target_commit": "",
       "priority": 30,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "ideate:W1-ideate-post-readlab26-20261204-r1207-v1",
@@ -29751,30 +29759,51 @@
       "question_id": "rh26-three-repair-common-witness-interface",
       "title": "At the exact December 4 JustRH merged version, how do the effective/signed target allowance, conditional base maximum slope bound, and sparse mesh propagation fit into one common-witness and uniform-budget contract, and what obligations are still independent?",
       "kind": "research",
-      "status": "admitted",
-      "canonical_status": "running",
-      "owner": "W1",
-      "recorded_owner": "W1",
-      "admitted_workers": [
-        "W1"
-      ],
-      "active_attempt_count": 1,
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
       "runtime": "unknown",
       "created_at": "2026-12-04T16:01:17.836206Z",
-      "admitted_at": "2026-12-04T16:05:53.458901Z",
-      "completed_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-04T17:16:27.835832Z",
       "progress_at": "2026-12-04T17:13:02.512952Z",
       "checkpoint_count": 1,
-      "admitted_checkpoint_count": 1,
-      "summary": "At the exact December 4 JustRH merged version, how do the effective/signed target allowance, conditional base maximum slope bound, and sparse mesh propagation fit into one common-witness and uniform-budget contract, and what obligations are still independent?",
-      "verdict": "",
+      "admitted_checkpoint_count": 0,
+      "summary": "positive-with-scope",
+      "verdict": "positive-with-scope",
       "review_status": "unreviewed",
-      "recorded_review_status": "",
-      "contributors": [],
-      "evidence_class": "",
-      "no_continuation": null,
-      "url": null,
-      "artifact": null,
+      "recorded_review_status": "pending",
+      "contributors": [
+        "W1"
+      ],
+      "evidence_class": "source-pinned documentary integration; published conditional statements and reviewed local evidence, no new derivation",
+      "no_continuation": true,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/REPORT.md",
+      "artifact": {
+        "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+        "branch": "research/factory-work",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+            "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+            "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/RESULT.json"
+          }
+        ]
+      },
       "packet": {
         "repository": "bombadil-labs/research-lab",
         "commit": "95ad51ef1aa2c044e785dae73d38b6924149b224",
@@ -29796,9 +29825,67 @@
       "target_commit": "",
       "priority": 30,
       "archived_detail": false
+    },
+    {
+      "id": "JOINLAB26-A1-R-a758d03f",
+      "question_id": "rh26-three-repair-common-witness-interface",
+      "title": "JOINLAB26 A1 R A758d03f",
+      "kind": "review",
+      "status": "ready",
+      "canonical_status": "ready",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": null,
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "",
+      "verdict": "",
+      "review_status": "unreviewed",
+      "recorded_review_status": "",
+      "contributors": [],
+      "evidence_class": "",
+      "no_continuation": null,
+      "url": null,
+      "artifact": null,
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "",
+      "success": "",
+      "depends_on": [
+        "JOINLAB26-A1"
+      ],
+      "parent_task_ids": [],
+      "target_task": "JOINLAB26-A1",
+      "target_commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+      "priority": 20,
+      "archived_detail": false
     }
   ],
   "feed": [
+    {
+      "id": "result:JOINLAB26-A1:a758d03fbaa76531c66590a6c2394183777c3cc6",
+      "task_id": "JOINLAB26-A1",
+      "question_id": "rh26-three-repair-common-witness-interface",
+      "type": "research",
+      "title": "Three Repair Common Witness Interface · Research",
+      "task_title": "At the exact December 4 JustRH merged version, how do the effective/signed target allowance, conditional base maximum slope bound, and sparse mesh propagation fit into one common-witness and uniform-budget contract, and what obligations are still independent?",
+      "summary": "positive-with-scope",
+      "status": "completed",
+      "verdict": "positive-with-scope",
+      "at": "2026-12-04T17:16:27.835832Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/REPORT.md",
+      "evidence_class": "source-pinned documentary integration; published conditional statements and reviewed local evidence, no new derivation",
+      "review_status": "unreviewed",
+      "review": null,
+      "no_continuation": true
+    },
     {
       "id": "result:plan:rh26-three-repair-common-witness-interface:W3-select-joinlab26-20261204-r1273-v1:95ad51ef1aa2c044e785dae73d38b6924149b224",
       "task_id": "plan:rh26-three-repair-common-witness-interface:W3-select-joinlab26-20261204-r1273-v1",
@@ -30131,7 +30218,7 @@
       "question_id": "rh26-reader-route-and-coverage-map",
       "type": "synthesis",
       "title": "Reader Route And Coverage Map · Synthesis",
-      "task_title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "task_title": "READLAB26 A1 R 748a4731 S",
       "summary": "positive-with-scope: modest editorial leverage",
       "status": "completed",
       "verdict": "positive-with-scope: modest editorial leverage",
@@ -30871,23 +30958,6 @@
       "review_status": "not-applicable",
       "review": null,
       "no_continuation": false
-    },
-    {
-      "id": "result:QLEDGER26-A1-R-d7f22444-S:ea20c421d8ae639e174e243c2d367e6ac08ac0f5",
-      "task_id": "QLEDGER26-A1-R-d7f22444-S",
-      "question_id": "rh26-quotient-contract-comparison",
-      "type": "synthesis",
-      "title": "Quotient Contract Comparison · Synthesis",
-      "task_title": "QLEDGER26 A1 R D7f22444 S",
-      "summary": "positive-with-scope: modest reader-facing guard/output discrimination only; no typed cross-card implication",
-      "status": "completed",
-      "verdict": "positive-with-scope: modest reader-facing guard/output discrimination only; no typed cross-card implication",
-      "at": "2026-12-03T08:26:02.414967Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/ea20c421d8ae639e174e243c2d367e6ac08ac0f5/lab/factory/decisions/QLEDGER26-A1-R-d7f22444-S/W2-QLEDGER26-synthesis-20261203-r1054-v1/REPORT.md",
-      "evidence_class": "Terminal synthesis of independently reviewed source-pinned documentary comparison; no new science",
-      "review_status": "not-applicable",
-      "review": null,
-      "no_continuation": true
     }
   ],
   "methods": [
@@ -37967,6 +38037,25 @@
         "summary": "",
         "scope": "",
         "url": "https://github.com/bombadil-labs/research-lab/blob/70e8bb0bb3b3175c907991b2e4b43fad81878d28/lab/factory/reviews/HP26-S1-R-cdec6a9a/W1-HP26-S1-review-20261126T0202Z-v1/RESULT.json",
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
+        "id": "artifact:17f3c7795423ad988a8e05125289181897fa4df4258fcccd713c8696d2b03e27",
+        "type": "ArtifactRevision",
+        "kind": "ArtifactRevision",
+        "label": "BUNDLE.json",
+        "title": "BUNDLE.json",
+        "status": "recorded",
+        "summary": "",
+        "scope": "",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
         "evidence": [],
         "aliases": [],
         "concepts": [],
@@ -51448,6 +51537,44 @@
         "evidence_class": "literature-synthesis"
       },
       {
+        "id": "claim:99c6739f2bfde711ef5afbb929a5fefddab1ff176fc2d2bf3e23473cf1f647f6",
+        "type": "ClaimRevision",
+        "kind": "ClaimRevision",
+        "label": "JOINLAB26-version-join",
+        "title": "JOINLAB26-version-join",
+        "status": "recorded",
+        "summary": "The exact PR37 source preserves the PR35 twisted supplier and PR36 base supplier files unchanged and retains their respective explicit assembly call sites while revising the mesh consumer.",
+        "scope": "Domain: JustRH principal-zeta at 26359d2c32e95e5a602e051c6d450006950a0317, frozen five-file source boundary",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/ea691d7b8943921a7b15d1575cbe1886133eef3e/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/REPORT.md",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "ea691d7b8943921a7b15d1575cbe1886133eef3e",
+            "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/REPORT.md",
+            "label": "REPORT.md",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/ea691d7b8943921a7b15d1575cbe1886133eef3e/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "99ed321077b93110fd7b886df7b7e148749267ba",
+            "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/SOURCE-MANIFEST.json",
+            "label": "SOURCE-MANIFEST.json",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/99ed321077b93110fd7b886df7b7e148749267ba/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/SOURCE-MANIFEST.json"
+          }
+        ],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [
+          "Exact frozen version and file identities"
+        ],
+        "limitations": [
+          "Documentary coexistence and declared conditional dependency only, not simultaneous family realization or formal verification."
+        ],
+        "evidence_class": "literature-synthesis"
+      },
+      {
         "id": "claim:9c6f21b385b9c1de592c923952896db878af5141f78451900a4c42ea44861c2c",
         "type": "ClaimRevision",
         "kind": "ClaimRevision",
@@ -52810,6 +52937,44 @@
         "evidence_class": "literature-synthesis"
       },
       {
+        "id": "claim:befd1ccbccf90fc44dc92fe6f9d91c4946b43b14df96aa2d8ab655b92b113cfc",
+        "type": "ClaimRevision",
+        "kind": "ClaimRevision",
+        "label": "JOINLAB26-distinct-supplier-contracts",
+        "title": "JOINLAB26-distinct-supplier-contracts",
+        "status": "recorded",
+        "summary": "The signed/effective allowance supplies an optional sufficient target input to height-norms and height-account; the conditional base maximum and mean bounds enter V_M along with independent auxiliary-prime spread; sparse sampling consumes a uniform pointwise G bound downstream of the assembly arithmetic budget.",
+        "scope": "Domain: Exact current source labels cor:twisted-target, thm:height-account, prop:height-base, prop:height-base-max, hyp:assembly-windows, thm:arithmetic-rh, lem:sparse-sampling",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/ea691d7b8943921a7b15d1575cbe1886133eef3e/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/REPORT.md",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "ea691d7b8943921a7b15d1575cbe1886133eef3e",
+            "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/REPORT.md",
+            "label": "REPORT.md",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/ea691d7b8943921a7b15d1575cbe1886133eef3e/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "99ed321077b93110fd7b886df7b7e148749267ba",
+            "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/SOURCE-MANIFEST.json",
+            "label": "SOURCE-MANIFEST.json",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/99ed321077b93110fd7b886df7b7e148749267ba/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/SOURCE-MANIFEST.json"
+          }
+        ],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [
+          "Actual same-family target frame, source/base lattices and metrics, uniform allowances and source-specific propagation hypotheses"
+        ],
+        "limitations": [
+          "No uniform arithmetic allowance, K7 spread, base realization, Bessel cutoff or other retained premises established; no general transport theorem."
+        ],
+        "evidence_class": "literature-synthesis"
+      },
+      {
         "id": "claim:bfab635abb6b7281164a5e196308e1fc3337829058439c57b03f68a514869b1e",
         "type": "ClaimRevision",
         "kind": "ClaimRevision",
@@ -53723,6 +53888,44 @@
         "limitations": [
           "No build or verification of release equivalence",
           "Underlying level_family and poleData bodies not independently expanded"
+        ],
+        "evidence_class": "literature-synthesis"
+      },
+      {
+        "id": "claim:db04f77259d948de32ed0a2f3b759fa9378ca74186d68eea028a8dc3a1fc99f5",
+        "type": "ClaimRevision",
+        "kind": "ClaimRevision",
+        "label": "JOINLAB26-common-witness-budget",
+        "title": "JOINLAB26-common-witness-budget",
+        "status": "recorded",
+        "summary": "The assembly-window hypothesis fixes constants before arbitrarily large windows, fixes q,d within each window, and uses one T,u0 for every word/lift at each node; the positive budget margin and positive mesh saving are distinct fixed constants. The sparse mesh does not finance the pointwise error budget.",
+        "scope": "Domain: Current sec18 assembly-excess/assembly-windows/assembly-budget/assembly-rh and sec6 one-shift-arithmetic",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/ea691d7b8943921a7b15d1575cbe1886133eef3e/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/REPORT.md",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "ea691d7b8943921a7b15d1575cbe1886133eef3e",
+            "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/REPORT.md",
+            "label": "REPORT.md",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/ea691d7b8943921a7b15d1575cbe1886133eef3e/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "99ed321077b93110fd7b886df7b7e148749267ba",
+            "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/SOURCE-MANIFEST.json",
+            "label": "SOURCE-MANIFEST.json",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/99ed321077b93110fd7b886df7b7e148749267ba/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/SOURCE-MANIFEST.json"
+          }
+        ],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [
+          "All original same-family hypotheses and uniform constants, positive margin, positive mesh saving"
+        ],
+        "limitations": [
+          "Different nodes may choose different witnesses; no joint family constructed, outside-boundary dependencies not reaudited; no proof certification."
         ],
         "evidence_class": "literature-synthesis"
       },
@@ -66757,6 +66960,25 @@
         "evidence_class": ""
       },
       {
+        "id": "question:rh26-three-repair-common-witness-interface",
+        "type": "Question",
+        "kind": "Question",
+        "label": "Three Repair Common Witness Interface",
+        "title": "Three Repair Common Witness Interface",
+        "status": "review_pending",
+        "summary": "positive-with-scope",
+        "scope": "",
+        "url": null,
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "rh26-three-repair-common-witness-interface",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
         "id": "question:rh26-top-selection-probability-normalization",
         "type": "Question",
         "kind": "Question",
@@ -72909,6 +73131,65 @@
         "title": "Reported In"
       },
       {
+        "assertion_id": "assertion:3e0d13152a2ca0e1c4efdd72b28acceca4846ee20cf86fea714625e8632b6562",
+        "type": "Assertion",
+        "relationship": "reported_in",
+        "label": "Reported In",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+            "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:17f3c7795423ad988a8e05125289181897fa4df4258fcccd713c8696d2b03e27"
+          },
+          {
+            "role": "claim",
+            "id": "claim:99c6739f2bfde711ef5afbb929a5fefddab1ff176fc2d2bf3e23473cf1f647f6"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-three-repair-common-witness-interface"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+              "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-04T17:16:27.835832Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "relation:assertion:3e0d13152a2ca0e1c4efdd72b28acceca4846ee20cf86fea714625e8632b6562",
+        "kind": "Assertion",
+        "title": "Reported In"
+      },
+      {
         "assertion_id": "assertion:3e38678e2f9d898e0159bec99e19c92b14785bef8a546f3df711ac07df5effb4",
         "type": "Assertion",
         "relationship": "reported_in",
@@ -73616,6 +73897,65 @@
         "id": "relation:assertion:45a3d35f7aed97df10746efefade4542c727cb3d8d5b623cccd0be7dedfaa098",
         "kind": "Assertion",
         "title": "Connected Cover → Compatibility Bucket · One Way Reduction"
+      },
+      {
+        "assertion_id": "assertion:468e3f9d11d46b87873f739f6aa05a7c13cbbfe22bf97fb0c94369aa7c76219d",
+        "type": "Assertion",
+        "relationship": "reported_in",
+        "label": "Reported In",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+            "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:17f3c7795423ad988a8e05125289181897fa4df4258fcccd713c8696d2b03e27"
+          },
+          {
+            "role": "claim",
+            "id": "claim:db04f77259d948de32ed0a2f3b759fa9378ca74186d68eea028a8dc3a1fc99f5"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-three-repair-common-witness-interface"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+              "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-04T17:16:27.835832Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "relation:assertion:468e3f9d11d46b87873f739f6aa05a7c13cbbfe22bf97fb0c94369aa7c76219d",
+        "kind": "Assertion",
+        "title": "Reported In"
       },
       {
         "assertion_id": "assertion:470b5406b24de3726de165900d8d08020fb8cf1432ef31c816aa5eda26aa36cd",
@@ -83210,6 +83550,65 @@
         "recorded_at": "2026-11-27T07:28:54.705816Z",
         "extraction": "worker-reported, not automatic verification",
         "id": "relation:assertion:eff00de5abacbaa1fa3e1141b2ff1b322e2e847ca3ac14b78d19a3bb11959546",
+        "kind": "Assertion",
+        "title": "Reported In"
+      },
+      {
+        "assertion_id": "assertion:f0843d726e14b2e9630e9108d692fb3296250cf36139e9ba6c2dab005860e83c",
+        "type": "Assertion",
+        "relationship": "reported_in",
+        "label": "Reported In",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+            "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:17f3c7795423ad988a8e05125289181897fa4df4258fcccd713c8696d2b03e27"
+          },
+          {
+            "role": "claim",
+            "id": "claim:befd1ccbccf90fc44dc92fe6f9d91c4946b43b14df96aa2d8ab655b92b113cfc"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-three-repair-common-witness-interface"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+              "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-04T17:16:27.835832Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "relation:assertion:f0843d726e14b2e9630e9108d692fb3296250cf36139e9ba6c2dab005860e83c",
         "kind": "Assertion",
         "title": "Reported In"
       },
@@ -102574,6 +102973,192 @@
         "extraction": ""
       },
       {
+        "assertion_id": "assertion:3e0d13152a2ca0e1c4efdd72b28acceca4846ee20cf86fea714625e8632b6562",
+        "type": "assertion_role",
+        "relationship": "artifact",
+        "label": "Artifact",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+            "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:17f3c7795423ad988a8e05125289181897fa4df4258fcccd713c8696d2b03e27"
+          },
+          {
+            "role": "claim",
+            "id": "claim:99c6739f2bfde711ef5afbb929a5fefddab1ff176fc2d2bf3e23473cf1f647f6"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-three-repair-common-witness-interface"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+              "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-04T17:16:27.835832Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:3e0d13152a2ca0e1c4efdd72b28acceca4846ee20cf86fea714625e8632b6562:artifact:artifact:17f3c7795423ad988a8e05125289181897fa4df4258fcccd713c8696d2b03e27",
+        "source": "artifact:17f3c7795423ad988a8e05125289181897fa4df4258fcccd713c8696d2b03e27",
+        "target": "relation:assertion:3e0d13152a2ca0e1c4efdd72b28acceca4846ee20cf86fea714625e8632b6562",
+        "source_role": "artifact",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
+        "assertion_id": "assertion:3e0d13152a2ca0e1c4efdd72b28acceca4846ee20cf86fea714625e8632b6562",
+        "type": "assertion_role",
+        "relationship": "claim",
+        "label": "Claim",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+            "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:17f3c7795423ad988a8e05125289181897fa4df4258fcccd713c8696d2b03e27"
+          },
+          {
+            "role": "claim",
+            "id": "claim:99c6739f2bfde711ef5afbb929a5fefddab1ff176fc2d2bf3e23473cf1f647f6"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-three-repair-common-witness-interface"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+              "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-04T17:16:27.835832Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:3e0d13152a2ca0e1c4efdd72b28acceca4846ee20cf86fea714625e8632b6562:claim:claim:99c6739f2bfde711ef5afbb929a5fefddab1ff176fc2d2bf3e23473cf1f647f6",
+        "source": "claim:99c6739f2bfde711ef5afbb929a5fefddab1ff176fc2d2bf3e23473cf1f647f6",
+        "target": "relation:assertion:3e0d13152a2ca0e1c4efdd72b28acceca4846ee20cf86fea714625e8632b6562",
+        "source_role": "claim",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
+        "assertion_id": "assertion:3e0d13152a2ca0e1c4efdd72b28acceca4846ee20cf86fea714625e8632b6562",
+        "type": "assertion_role",
+        "relationship": "question",
+        "label": "Question",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+            "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:17f3c7795423ad988a8e05125289181897fa4df4258fcccd713c8696d2b03e27"
+          },
+          {
+            "role": "claim",
+            "id": "claim:99c6739f2bfde711ef5afbb929a5fefddab1ff176fc2d2bf3e23473cf1f647f6"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-three-repair-common-witness-interface"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+              "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-04T17:16:27.835832Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:3e0d13152a2ca0e1c4efdd72b28acceca4846ee20cf86fea714625e8632b6562:question:question:rh26-three-repair-common-witness-interface",
+        "source": "question:rh26-three-repair-common-witness-interface",
+        "target": "relation:assertion:3e0d13152a2ca0e1c4efdd72b28acceca4846ee20cf86fea714625e8632b6562",
+        "source_role": "question",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
         "assertion_id": "assertion:3e38678e2f9d898e0159bec99e19c92b14785bef8a546f3df711ac07df5effb4",
         "type": "assertion_role",
         "relationship": "artifact",
@@ -105830,6 +106415,192 @@
         "asserted_by": "",
         "recorded_at": null,
         "extraction": ""
+      },
+      {
+        "assertion_id": "assertion:468e3f9d11d46b87873f739f6aa05a7c13cbbfe22bf97fb0c94369aa7c76219d",
+        "type": "assertion_role",
+        "relationship": "artifact",
+        "label": "Artifact",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+            "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:17f3c7795423ad988a8e05125289181897fa4df4258fcccd713c8696d2b03e27"
+          },
+          {
+            "role": "claim",
+            "id": "claim:db04f77259d948de32ed0a2f3b759fa9378ca74186d68eea028a8dc3a1fc99f5"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-three-repair-common-witness-interface"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+              "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-04T17:16:27.835832Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:468e3f9d11d46b87873f739f6aa05a7c13cbbfe22bf97fb0c94369aa7c76219d:artifact:artifact:17f3c7795423ad988a8e05125289181897fa4df4258fcccd713c8696d2b03e27",
+        "source": "artifact:17f3c7795423ad988a8e05125289181897fa4df4258fcccd713c8696d2b03e27",
+        "target": "relation:assertion:468e3f9d11d46b87873f739f6aa05a7c13cbbfe22bf97fb0c94369aa7c76219d",
+        "source_role": "artifact",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
+        "assertion_id": "assertion:468e3f9d11d46b87873f739f6aa05a7c13cbbfe22bf97fb0c94369aa7c76219d",
+        "type": "assertion_role",
+        "relationship": "claim",
+        "label": "Claim",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+            "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:17f3c7795423ad988a8e05125289181897fa4df4258fcccd713c8696d2b03e27"
+          },
+          {
+            "role": "claim",
+            "id": "claim:db04f77259d948de32ed0a2f3b759fa9378ca74186d68eea028a8dc3a1fc99f5"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-three-repair-common-witness-interface"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+              "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-04T17:16:27.835832Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:468e3f9d11d46b87873f739f6aa05a7c13cbbfe22bf97fb0c94369aa7c76219d:claim:claim:db04f77259d948de32ed0a2f3b759fa9378ca74186d68eea028a8dc3a1fc99f5",
+        "source": "claim:db04f77259d948de32ed0a2f3b759fa9378ca74186d68eea028a8dc3a1fc99f5",
+        "target": "relation:assertion:468e3f9d11d46b87873f739f6aa05a7c13cbbfe22bf97fb0c94369aa7c76219d",
+        "source_role": "claim",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
+        "assertion_id": "assertion:468e3f9d11d46b87873f739f6aa05a7c13cbbfe22bf97fb0c94369aa7c76219d",
+        "type": "assertion_role",
+        "relationship": "question",
+        "label": "Question",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+            "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:17f3c7795423ad988a8e05125289181897fa4df4258fcccd713c8696d2b03e27"
+          },
+          {
+            "role": "claim",
+            "id": "claim:db04f77259d948de32ed0a2f3b759fa9378ca74186d68eea028a8dc3a1fc99f5"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-three-repair-common-witness-interface"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+              "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-04T17:16:27.835832Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:468e3f9d11d46b87873f739f6aa05a7c13cbbfe22bf97fb0c94369aa7c76219d:question:question:rh26-three-repair-common-witness-interface",
+        "source": "question:rh26-three-repair-common-witness-interface",
+        "target": "relation:assertion:468e3f9d11d46b87873f739f6aa05a7c13cbbfe22bf97fb0c94369aa7c76219d",
+        "source_role": "question",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
       },
       {
         "assertion_id": "assertion:470b5406b24de3726de165900d8d08020fb8cf1432ef31c816aa5eda26aa36cd",
@@ -154681,6 +155452,192 @@
         "extraction": ""
       },
       {
+        "assertion_id": "assertion:f0843d726e14b2e9630e9108d692fb3296250cf36139e9ba6c2dab005860e83c",
+        "type": "assertion_role",
+        "relationship": "artifact",
+        "label": "Artifact",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+            "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:17f3c7795423ad988a8e05125289181897fa4df4258fcccd713c8696d2b03e27"
+          },
+          {
+            "role": "claim",
+            "id": "claim:befd1ccbccf90fc44dc92fe6f9d91c4946b43b14df96aa2d8ab655b92b113cfc"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-three-repair-common-witness-interface"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+              "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-04T17:16:27.835832Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:f0843d726e14b2e9630e9108d692fb3296250cf36139e9ba6c2dab005860e83c:artifact:artifact:17f3c7795423ad988a8e05125289181897fa4df4258fcccd713c8696d2b03e27",
+        "source": "artifact:17f3c7795423ad988a8e05125289181897fa4df4258fcccd713c8696d2b03e27",
+        "target": "relation:assertion:f0843d726e14b2e9630e9108d692fb3296250cf36139e9ba6c2dab005860e83c",
+        "source_role": "artifact",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
+        "assertion_id": "assertion:f0843d726e14b2e9630e9108d692fb3296250cf36139e9ba6c2dab005860e83c",
+        "type": "assertion_role",
+        "relationship": "claim",
+        "label": "Claim",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+            "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:17f3c7795423ad988a8e05125289181897fa4df4258fcccd713c8696d2b03e27"
+          },
+          {
+            "role": "claim",
+            "id": "claim:befd1ccbccf90fc44dc92fe6f9d91c4946b43b14df96aa2d8ab655b92b113cfc"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-three-repair-common-witness-interface"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+              "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-04T17:16:27.835832Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:f0843d726e14b2e9630e9108d692fb3296250cf36139e9ba6c2dab005860e83c:claim:claim:befd1ccbccf90fc44dc92fe6f9d91c4946b43b14df96aa2d8ab655b92b113cfc",
+        "source": "claim:befd1ccbccf90fc44dc92fe6f9d91c4946b43b14df96aa2d8ab655b92b113cfc",
+        "target": "relation:assertion:f0843d726e14b2e9630e9108d692fb3296250cf36139e9ba6c2dab005860e83c",
+        "source_role": "claim",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
+        "assertion_id": "assertion:f0843d726e14b2e9630e9108d692fb3296250cf36139e9ba6c2dab005860e83c",
+        "type": "assertion_role",
+        "relationship": "question",
+        "label": "Question",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+            "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:17f3c7795423ad988a8e05125289181897fa4df4258fcccd713c8696d2b03e27"
+          },
+          {
+            "role": "claim",
+            "id": "claim:befd1ccbccf90fc44dc92fe6f9d91c4946b43b14df96aa2d8ab655b92b113cfc"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-three-repair-common-witness-interface"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+              "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-04T17:16:27.835832Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:f0843d726e14b2e9630e9108d692fb3296250cf36139e9ba6c2dab005860e83c:question:question:rh26-three-repair-common-witness-interface",
+        "source": "question:rh26-three-repair-common-witness-interface",
+        "target": "relation:assertion:f0843d726e14b2e9630e9108d692fb3296250cf36139e9ba6c2dab005860e83c",
+        "source_role": "question",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
         "id": "assertion:f0cbbd858afd2d3137cbc1be81b0922f41996e8155a46ae578ca8e69e1748b28",
         "source": "concept:computation",
         "target": "concept:graph-support",
@@ -159468,10 +160425,10 @@
       }
     ],
     "counts": {
-      "source_nodes": 815,
-      "source_assertions": 915,
-      "nodes": 1063,
-      "edges": 1411,
+      "source_nodes": 820,
+      "source_assertions": 918,
+      "nodes": 1071,
+      "edges": 1420,
       "dangling_assertions": 0
     },
     "dangling": [],
@@ -160227,7 +161184,7 @@
     "backlog_at": "2026-12-04T14:43:28.983486Z",
     "approval_gate": "approved",
     "authority": "Literature leads and standing questions are proposal material; they do not authorize research.",
-    "url": "https://github.com/bombadil-labs/research-lab/blob/5ee168f10d70a7a272b7d75a91398b84a399d3c0/lab/factory/discovery/BACKLOG.json"
+    "url": "https://github.com/bombadil-labs/research-lab/blob/42ad5cedc5b9592e1b0c8c54a714f2c246fcb0ea/lab/factory/discovery/BACKLOG.json"
   },
   "cultivation": {
     "installed": true,

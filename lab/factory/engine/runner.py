@@ -639,6 +639,12 @@ def host_facts(api,command,state,control,source,coordination_commit=None):
             or (kind=='enqueue' and data.get('finalize') is True)):
         t=next((x for x in state['tasks'] if x['id']==command.get('task_id')),None)
         require(t,'Task missing')
+        if kind in {'complete','recover_complete'} and t.get('kind') in {'research','discovery'}:
+            from machine import DESIGN_CONTRIBUTOR_POLICY
+            # Host-selected and journaled: old verified inputs replay without
+            # reinterpreting their previously inert design metadata.
+            f=replace(f,command_ref={**f.command_ref,
+                'review_contributor_policy':DESIGN_CONTRIBUTOR_POLICY})
         verified=verified_artifact(api,data.get('artifact'),t,state)
         from machine import split_planner
         if (kind=='recover_handoff' or (kind in {'enqueue','decision'} and data.get('finalize') is True)

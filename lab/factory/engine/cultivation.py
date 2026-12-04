@@ -16,6 +16,7 @@ CONFIG_PATH = 'lab/factory/engine/CULTIVATION.json'
 SCHEMA = 'lab-cultivation-pass-v1'
 MODES = {'audit', 'prospect'}
 INVENTORY_POLICY_VERSION = 2
+DISPATCH_POLICY = 'backlog-first-v1'
 ALLOWED = {'inspect', 'cultivation_open', 'claim', 'heartbeat', 'complete', 'fail',
            'cultivation_schedule_prepare', 'cultivation_schedule_ack',
            'cultivation_schedule_ack_matching', 'cultivation_cancel_intent',
@@ -149,15 +150,112 @@ def inspection_fingerprint(entry, catalog, state, config):
                    'definitions': dependencies, 'records': records, 'results': results})
 
 
-def disposed_for(prior, row, view):
-    """New admissions use dependency fingerprints; old recorded facts replay as before."""
-    if not prior or prior.get('status') != 'disposed': return False
+def _same_inspection_basis(prior, row, view):
+    if not prior: return False
     if view.get('inventory_policy_version', 1) >= INVENTORY_POLICY_VERSION:
         fingerprint = row.get('inspection_fingerprint')
         # Legacy records have no dependency snapshot. Reinspect them once,
         # behind never-inspected entries, rather than guessing a historical one.
         return fingerprint is not None and prior.get('inspection_fingerprint') == fingerprint
     return prior.get('evidence_epoch') == view['evidence_epoch']
+
+
+def disposed_for(prior, row, view):
+    """New admissions use dependency fingerprints; old recorded facts replay as before."""
+    return bool(prior and prior.get('status') == 'disposed'
+                and _same_inspection_basis(prior, row, view))
+
+
+def deferred_for(prior, row, view):
+    """An unchanged waiting item is a scheduled retry, not productive fast work."""
+    return bool(prior and prior.get('status') in {'blocked', 'waiting-for-research', 'pending-review'}
+                and _same_inspection_basis(prior, row, view))
+
+
+def dispatch_enabled(state, control):
+    """Explicitly opt this installed identity into productive-backlog dispatch."""
+    policy = control.get('cultivation_dispatch')
+    config = state.get('_engine', {}).get('cultivation', {}).get('config', {})
+    return (isinstance(policy, dict) and type(policy.get('version')) is int
+            and policy['version'] == 1 and policy.get('enabled') is True
+            and policy.get('mode') == 'backlog-first' and policy.get('worker_id') == WORKER
+            and isinstance(config.get('automation_id'), str) and bool(config['automation_id'])
+            and policy.get('automation_id') == config['automation_id']
+            and isinstance(policy.get('decision_ref'), str) and bool(policy['decision_ref'].strip()))
+
+
+def eligible_items(view, dispositions=None):
+    """Productive inventory excludes unchanged disposed and deferred fingerprints."""
+    dispositions = dispositions or {}
+    return [row for row in view['items'] if row.get('status') == 'eligible'
+            and not disposed_for(dispositions.get(row['id']), row, view)
+            and not deferred_for(dispositions.get(row['id']), row, view)]
+
+
+def _normal_gate(c):
+    gate = c.get('next_pass_gate') or {}
+    passes = c.get('passes') or []
+    return (gate.get('policy') == DISPATCH_POLICY and gate.get('kind') == 'normal'
+            and isinstance(gate.get('not_before'), str)
+            and gate['not_before'] == c.get('next_pass_not_before')
+            and type(gate.get('effect_generation')) is int
+            and gate['effect_generation'] == c.get('scheduler', {}).get('generation')
+            and bool(passes) and gate.get('task_id') == passes[-1]['task_id'])
+
+
+def normal_cadence_due(c, now, observation=None):
+    """Honor an absolute deadline, with bounded actual-run phase allowance.
+
+    A legacy or recovery-backoff deadline has no early allowance. Optional
+    phase facts are derived by the host from the exact immutable readback.
+    """
+    deadline = c.get('next_pass_not_before')
+    if not deadline:
+        return True
+    try:
+        current = dt(now); due = dt(deadline)
+        if current >= due:
+            return True
+        if not _normal_gate(c) or not isinstance(observation, dict):
+            return False
+        run_id = observation.get('own_run_id')
+        if not (isinstance(run_id, str) and run_id
+                and observation.get('own_run_phase_id') == run_id):
+            return False
+        scheduled = dt(observation['own_run_scheduled_at'])
+        observed_at = dt(observation['observed_at'])
+        return (0 <= (current - observed_at).total_seconds() <= 600
+                and scheduled >= due and 0 <= (scheduled - current).total_seconds() <= 300)
+    except (ValueError, TypeError, AttributeError, KeyError, OverflowError):
+        return False
+
+
+def _dispatch_scheduler_ready(c, observation):
+    scheduler = c.get('scheduler', {}); prior = scheduler.get('last_observation')
+    return (scheduler.get('state') in {'registered', 'enabled'}
+            and not scheduler.get('reconciliation_required') and prior
+            and prior.get('enabled') is True and observation.get('enabled') is True
+            and observation.get('automation_id') == c['config']['automation_id']
+            and scheduler_fingerprint(prior) == scheduler_fingerprint(observation))
+
+
+def _align_normal_gate(c, effect, observation, now):
+    """Align only a new normal gate to a fresh post-delivery provider tick."""
+    if not (_normal_gate(c) and effect.get('enabled') is True
+            and effect['generation'] == c['next_pass_gate']['effect_generation']):
+        return
+    try:
+        next_run = dt(observation['next_run_at'])
+        observed_at = dt(observation['observed_at']); current = dt(now)
+        after = dt(effect.get('prepared_at') or effect['created_at'])
+        if not (0 <= (current - observed_at).total_seconds() <= 600
+                and observed_at >= after and next_run > current):
+            return
+    except (ValueError, TypeError, AttributeError, KeyError, OverflowError):
+        return
+    c['next_pass_not_before'] = iso(next_run)
+    c['next_pass_gate'].update(not_before=iso(next_run), phase_observed_at=observation['observed_at'],
+                              phase_source=deepcopy(observation.get('artifact_ref')))
 
 
 def snapshot(catalog, state, config):
@@ -218,18 +316,33 @@ def open_pass(state, command, principal, facts):
     require(not any(t.get('recovery_wake', {}).get('phase') not in {None, 'restored'}
                     for t in state['tasks'] if t.get('kind') == 'maintenance'),
             'Reconcile the original recovery schedule before opening another pass')
-    require(not c.get('next_pass_not_before') or dt(facts.now) >= dt(c['next_pass_not_before']),
-            'Normal maintenance cadence is not due; this wake grants no new unit')
+    dispatch = dispatch_enabled(state, facts.control)
+    if dispatch:
+        require(_dispatch_scheduler_ready(c, observation),
+                'Reconcile the exact enabled scheduler before backlog dispatch')
+        due = normal_cadence_due(c, facts.now, observation)
+        backlog = bool(eligible_items(view, c['dispositions']))
+        require(due or (_normal_gate(c) and backlog),
+                'Normal maintenance cadence is not due; this wake grants no new unit')
+    else:
+        require(not c.get('next_pass_not_before') or dt(facts.now) >= dt(c['next_pass_not_before']),
+                'Normal maintenance cadence is not due; this wake grants no new unit')
     if view['evidence_epoch'] != c.get('evidence_epoch'):
         c.update(evidence_epoch=view['evidence_epoch'], epoch_units=0, epoch_candidates=0, low_yield_expansions=0)
     require(c['epoch_units'] < c['config']['max_units_per_evidence_epoch'], 'Maintenance effort exhausted; report blocker')
     if c.get('semantic_epoch') != view['epoch']:
         c['noop_runs'] = []
     c['semantic_epoch'] = view['epoch']
-    mode = c['next_mode']; eligible = [i for i in view['items'] if i['status'] == 'eligible' and i['mode'] == mode]
+    inventory = [i for i in view['items'] if i['status'] == 'eligible']
+    if dispatch:
+        # Productive rows take priority. If only unchanged waiting work remains,
+        # a normally due pass can still retry it at the established slow cadence.
+        inventory = eligible_items(view, c['dispositions']) or [i for i in inventory
+            if not disposed_for(c['dispositions'].get(i['id']), i, view)]
+    mode = c['next_mode']; eligible = [i for i in inventory if i['mode'] == mode]
     if not eligible and view.get('inventory_policy_version', 1) >= INVENTORY_POLICY_VERSION:
         other = 'prospect' if mode == 'audit' else 'audit'
-        alternatives = [i for i in view['items'] if i['status'] == 'eligible' and i['mode'] == other]
+        alternatives = [i for i in inventory if i['mode'] == other]
         if alternatives: mode, eligible = other, alternatives
     batch = eligible[:c['config']['batch_size']]
     tid = 'maint:' + command['id']
@@ -242,6 +355,11 @@ def open_pass(state, command, principal, facts):
         success='Immutable REPORT, RESULT, METHODS and CULTIVATION dispositions; all uncertainty and contrary evidence retained.',
         stop='Missing evidence, new experiment, incomplete scan or permission issue is not a no-op.'))
     c['inventory'] = deepcopy(view)
+    if dispatch:
+        # This new admission consumes the previous success's fast-path authority.
+        # Keep its absolute deadline if the new pass fails without recovery wakes;
+        # only a new accepted completion may create another normal gate.
+        c.pop('next_pass_gate', None)
     if recovery_policy(state, facts):
         _arm_recovery(state, task(state, tid), facts)
     return {'task_id': tid, 'mode': mode, 'items': batch, 'epoch': view['epoch']}
@@ -341,6 +459,12 @@ def finish_interrupted_schedule(state, current, facts):
     effect.update(recovery_action='restore', recovery_task_id=current['id'])
     marker.update(phase='restoring', restore_generation=effect['generation'])
     c['next_pass_not_before'] = iso(dt(facts.now) + timedelta(hours=hours))
+    if dispatch_enabled(state, facts.control):
+        c['next_pass_gate'] = {'policy': DISPATCH_POLICY, 'kind': 'recovery-backoff',
+            'task_id': current['id'], 'effect_generation': effect['generation'],
+            'not_before': c['next_pass_not_before']}
+    else:
+        c.pop('next_pass_gate', None)
 
 
 def recovery_backoff(state, command, principal, facts):
@@ -428,6 +552,7 @@ def schedule_intent(state, hours, reason, epoch, now):
 
 def complete_pass(state, command, principal, facts, current):
     verified = facts.cultivation or {}; c = state['_engine']['cultivation']
+    dispatch = dispatch_enabled(state, facts.control)
     data = verified.get('pass'); view = verified.get('snapshot')
     require(data and view and verified.get('pass_ref') == command['data'].get('artifact'), 'Verified maintenance pass required')
     require(principal.role == 'maintenance' and current['kind'] == 'maintenance', 'Maintenance owner required')
@@ -477,6 +602,7 @@ def complete_pass(state, command, principal, facts, current):
     # A partial, blocked, waiting, stale or unreadable pass never increments no-ops.
     remaining = [i for i in view['items'] if i['status'] == 'eligible'
                  and not disposed_for(c['dispositions'].get(i['id']), i, view)]
+    productive = eligible_items(view, c['dispositions']) if dispatch else remaining
     pending = bool(view['unresolved_references'] or any(i['status'] != 'eligible' for i in view['items']))
     blocked = any(r['status'] != 'disposed' for r in records)
     quiet_now = quiet(state, verified.get('scheduler'), facts.control, exclude=current['id'])
@@ -489,13 +615,14 @@ def complete_pass(state, command, principal, facts, current):
                               'scheduler_run_id':current['scheduler_run_id']})
         c['noop_runs'] = c['noop_runs'][-2:]
     modes = {r['mode'] for r in c['noop_runs']}
-    hours = cadence(len(remaining), useful, noop, len(c['noop_runs']) if modes == MODES else 0)
+    hours = 1 if dispatch and productive else cadence(
+        len(remaining), useful, noop, len(c['noop_runs']) if modes == MODES else 0)
     # Hysteresis only for a nonempty eligible backlog. Waiting and quiet states
     # slow immediately; an hourly loop is never retained just to poll science.
     previous_hours = c.get('passes',[])[-1].get('hours') if c.get('passes') else None
     candidate_count = c.get('cadence_candidate_count',0) + 1 if c.get('cadence_candidate') == hours else 1
     c.update(cadence_candidate=hours,cadence_candidate_count=candidate_count)
-    if remaining and previous_hours and hours and hours > previous_hours and candidate_count < 2:
+    if productive and previous_hours and hours and hours > previous_hours and candidate_count < 2:
         hours = previous_hours
     outcome = ('progress' if useful else 'no-op' if noop else 'waiting-for-research' if experiment_tasks or view['research_obligations']
                else 'partial-scan' if not full else 'blocked' if blocked or pending else 'inspected')
@@ -505,6 +632,9 @@ def complete_pass(state, command, principal, facts, current):
         c['low_yield_expansions'] = 0 if useful else c.get('low_yield_expansions',0) + 1
     c['next_mode'] = 'prospect' if current['mode'] == 'audit' else 'audit'
     c['semantic_epoch'] = view['epoch']; c['inventory'] = deepcopy(view)
+    if dispatch:
+        c['inventory']['items'] = [i for i in c['inventory']['items']
+                                  if not disposed_for(c['dispositions'].get(i['id']), i, view)]
     c['passes'].append({'task_id': current['id'], 'artifact': verified['pass_ref'], 'mode': current['mode'],
                        'epoch': view['epoch'], 'outcome': outcome, 'useful': useful,
                        'coverage_complete': full, 'remaining_eligible': len(remaining), 'hours': hours,
@@ -515,7 +645,14 @@ def complete_pass(state, command, principal, facts, current):
         effect = c['pending_effect']
         effect.update(recovery_action='restore', recovery_task_id=current['id'])
         current['recovery_wake'].update(phase='restoring', restore_generation=effect['generation'])
+    if dispatch or current.get('recovery_wake'):
         c['next_pass_not_before'] = None if hours is None else iso(dt(facts.now) + timedelta(hours=hours))
+        if dispatch:
+            c['next_pass_gate'] = {'policy': DISPATCH_POLICY, 'kind': 'normal',
+                'task_id': current['id'], 'effect_generation': c['pending_effect']['generation'],
+                'not_before': c['next_pass_not_before']}
+        else:
+            c.pop('next_pass_gate', None)
     return c['passes'][-1]
 
 
@@ -587,6 +724,8 @@ def schedule_ack(state, command, principal, facts):
                       'last_observation': observed, 'generation': effect['generation'],
                       'dormant_epoch': effect['epoch'] if effect['hours'] is None else None,
                       'reconciliation_required': stale}
+    if not stale:
+        _align_normal_gate(c, effect, observed, facts.now)
     c['pending_effect'] = None
     return {'acknowledged': True, 'generation': effect['generation'], 'stale': stale,
             'reconciliation_required': stale}
@@ -649,6 +788,7 @@ def schedule_ack_matching(state, command, principal, facts):
     c['scheduler'] = {'state': 'enabled', 'last_observation': observed,
                       'generation': effect['generation'], 'dormant_epoch': None,
                       'reconciliation_required': False}
+    _align_normal_gate(c, effect, observed, facts.now)
     c['pending_effect'] = None
     return {'acknowledged': True, 'generation': effect['generation'], 'already_matching': True,
             'external_mutation': False, 'stale': False, 'reconciliation_required': False}

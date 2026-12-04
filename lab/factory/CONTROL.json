@@ -543,5 +543,17 @@
   "graph_projection_policy": "immutable-input-cursor-v1",
   "graph_projection_policy_note": "Immutable source/output checksum cursor for graph projections only; daily full rebuild; no admission, receipt, source, model, schedule or budget changes. See engine/PROJECTION_CACHE.md.",
   "projector_receipt_policy": "verified-projector-receipt-index-v1",
-  "projector_receipt_policy_note": "Verify historical graph projector standalone receipts via exact Git blob hashes and canonical logical receipts at a pinned coordination tree; missing or changed entries still read the original bytes. Operational only."
+  "projector_receipt_policy_note": "Verify historical graph projector standalone receipts via exact Git blob hashes and canonical logical receipts at a pinned coordination tree; missing or changed entries still read the original bytes. Operational only.",
+  "cultivation_dispatch": {
+    "version": 1,
+    "enabled": true,
+    "mode": "backlog-first",
+    "worker_id": "CURATOR",
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "authorization_date": "2026-12-03",
+    "decision_ref": "current-chat:2026-12-03:Myk:prompt-graph-cultivation",
+    "user_words": "Same for graph cultivation tbh, it seems stalled too and that’s a thing where it could be zipping",
+    "policy": "main:lab/factory/engine/CULTIVATION_DISPATCH.md",
+    "scope": "Hourly passes while genuine eligible cultivation inventory remains; bypass only matching normal completion gates for fresh backlog, align normal cadence to acknowledged actual scheduler phase, and project current inventory. Preserve one CURATOR, one unit per actual run, recovery backoff, independent reviews, existing scope and effort limits."
+  }
 }

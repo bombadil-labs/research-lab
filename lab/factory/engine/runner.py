@@ -531,6 +531,22 @@ def _refresh_views_once(api,state):
               'inventory':c.get('inventory'),'recent_passes':c.get('passes',[])[-12:],
               'request_lineage':c.get('requests',{}),'noops':c['noop_runs'],
               'admissions':[x for x in admissions['admissions'] if x['pool']=='maintenance']}
+        from cultivation import dispatch_enabled,snapshot,deferred_for
+        if dispatch_enabled(state,control):
+            from projection_cache import current_catalog
+            catalog=current_catalog(api,state,control)
+            if catalog is None:
+                from method_host import project
+                catalog=project(api,state,write=False)
+            require(catalog is not None,'Canonical method catalog unavailable')
+            body['inventory']=snapshot(catalog,state,c['config'])
+            for row in body['inventory']['items']:
+                prior=c['dispositions'].get(row['id'])
+                if row['status']=='eligible' and deferred_for(prior,row,body['inventory']):
+                    row['status']=prior['status']
+            body['inventory_status']='current'
+            body['inventory_source_revision']=state['revision']
+            body['inventory_catalog_sha256']=catalog['content_sha256']
         put_changed(COORD,'lab/factory/knowledge/CULTIVATION.json',body)
     reviews,review_sha=api.json('research/new-project-review','lab/reviews/LATEST.json')
     reviews=reviews or {'schema':'ym-project-review-v1','assessments':{}}

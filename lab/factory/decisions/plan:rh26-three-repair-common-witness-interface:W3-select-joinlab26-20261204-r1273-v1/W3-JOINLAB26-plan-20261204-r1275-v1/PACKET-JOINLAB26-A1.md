@@ -1,0 +1,37 @@
+# JOINLAB26-A1 — frozen documentary audit
+
+Original accepted option JOINLAB26-A, eddb7a10de43ad66a69916210b80f533325d1af5:lab/factory/proposals/exhaustion-20261204-r1271/W2-JustRH-three-repairs-ideation-20261204-r1271-v1/PROPOSALS.json. W2 substantive design contributor; W3 administrative selector and copier only. Preserve W2 and the actual investigator and all other substantive contributors in exact review exclusions. Visitor-first routing remains binding.
+
+## Question
+At the exact December 4 JustRH merged version, how do the effective/signed target allowance, conditional base maximum slope bound, and sparse mesh propagation fit into one common-witness and uniform-budget contract, and what obligations are still independent?
+
+Domain: Documentary audit of the JustRH principal-zeta manuscript at PR37 merge, not the formal GRH archive.
+
+## First test (verbatim accepted design)
+One source-only audit, using nine frozen file identities (five distinct current files, four historical comparison references) in jimjamzola/RH-Alpoge-Reconstruction: 1d45f30cc37c442eca003329219b623c5df8e90c:JustRH/sec17_twisted_defect.tex blob 78f314b9435a2d38e83df54001df61f61e5f9f9d; 1d45f30cc37c442eca003329219b623c5df8e90c:JustRH/sec18_assembly.tex blob a80f2f8f038aad7c0cde0fb1c7f6d486df16557e; 50f84f5d2a2c18df26d946aafc37a385eb3f14c4:JustRH/sec15_heights.tex blob eb6c1acc86f98e5a9796bbe92ee9baca0d215aa0; 50f84f5d2a2c18df26d946aafc37a385eb3f14c4:JustRH/sec18_assembly.tex blob 8a82e40965f90a66479cd4b1e332fa663cbcb7f5; 26359d2c32e95e5a602e051c6d450006950a0317:JustRH/sec17_twisted_defect.tex blob 78f314b9435a2d38e83df54001df61f61e5f9f9d; 26359d2c32e95e5a602e051c6d450006950a0317:JustRH/sec15_heights.tex blob eb6c1acc86f98e5a9796bbe92ee9baca0d215aa0; 26359d2c32e95e5a602e051c6d450006950a0317:JustRH/sec18_assembly.tex blob bb32d7bd6829e9e5fad2d506b7a2fbc01d05d067; 26359d2c32e95e5a602e051c6d450006950a0317:JustRH/sec6_arithmetic_bound.tex blob abc1a76069193cb53328a78b0da5745ca46a6aea; 26359d2c32e95e5a602e051c6d450006950a0317:JustRH/sec2_criterion.tex blob 23d58fee3a7f239d9c0cfa730cd63a54a3983cf2. Verify exact blobs and compare the two unchanged supplier files and three assembly versions. Read current sec18 assembly-excess, its actual hypotheses (i)-(iii), V_M definition, e1/e2/height references and cor:twisted-target callout, assembly-windows, assembly-budget, assembly-rh and Theorem A; trace only their explicit references into current sec15 height-norms/height-base, sec17 cor:twisted-target, sec6 arithmetic hypothesis/theorem, sec2 sparse-sampling/power-sampling. Use the three reviewed terminal syntheses and exact independent reviews as local proof evidence; do not redo their local derivations. Produce a three-row supplier/consumer matrix with exact source labels, outputs, upstream assumed contracts, parameter quantifiers and cost units, plus common witness ledger. In particular check if the target allowance enters through height-account or is merely an optional sufficient condition; whether base mean and maximum, prime spread and restricted metric are distinct; whether theorem A still requires height-base/norms and budget rather than automatically obtaining them; whether a single q,d window, T/u0 at each node and all word/lift witnesses coexist; and whether fixed kappa, fixed positive delta and uniform constants remain separate. Negative controls: deliberately test source claims 'signed zero implies self-dual', 'base max bound alone discharges V_M', 'mesh density pays for arithmetic error', and 'different shifts can be joined' against actual explicit guards, without new calculations or examples. If a dependency leaves the frozen five-file boundary, label unresolved instead of expanding. Reviewer must independently verify all pins, check the matrix and witness/guard distinctions, retain W2 substantive design exclusion, and not conflate text, sufficient contracts, actual supply or formal proof.
+
+## Stop (verbatim accepted design)
+Stop after one documentary integration audit, exact independent review and terminal synthesis. Negative/narrow if unchanged source identity, target consumer, source quantifiers, metric/domain or budget units do not align. If the source simply assumes all required outputs, report the limited coexistence rather than invent a new supplier. No experiments, fresh derivations, proof repair, archive equivalence, selected-family construction, Lean compilation, global RH verification or additional unit.
+
+## Expected insight
+A source-faithful quantifier and cost ledger separating fixed epsilon constants, window-fixed primes, mesh nodes, node-selected common T and shift, words/lifts, and the independent budgets. Identify whether the final consumer actually substitutes either local supplier or merely assumes its output; distinguish coexistence from compatibility and simultaneous realization.
+
+## Distinction from earlier work
+DUALLAB26, SLOPELAB26 and MESHLAB26 explicitly ended before full post-PR37 integration; each checked a different source-local interface. MERGELAB26 covered November 30 PR20's partition, character fibres and top selection, not these December 3–4 target, base and analytic contracts. READLAB/READCHECK are editorial artifacts, not this source-version join. Do not reopen any of them or re-audit local proofs.
+
+## Graph contribution
+Possible exact common-witness dependency map across these three source-local interfaces; no generalized operation or graph promotion anticipated.
+
+## Scope and provenance
+One documentary research unit, exact independent review, terminal synthesis. No extension, no fresh mathematics. Source pins and controls above are frozen; report unresolved evidence rather than expanding. The prior syntheses and exact reviews are inherited local evidence, not a new proof check. Method sidecar follows admitted policy; no method adoption is required.
+
+- source: eddb7a10de43ad66a69916210b80f533325d1af5:lab/factory/proposals/exhaustion-20261204-r1271/W2-JustRH-three-repairs-ideation-20261204-r1271-v1/PROPOSALS.json
+- source: 9dc77eb4dc636ea83273a709f1fd32e366057bed:lab/factory/STANDING_QUESTIONS.json
+- DUALLAB26-A1-R-6d696005-S: 150f847f76cafde371a52744b7f6830feddacef5:lab/factory/decisions/DUALLAB26-A1-R-6d696005-S/W1-DUALLAB26-synthesis-20261204-r1269-v1/REPORT.md
+- DUALLAB26-A1-R-6d696005: 611d77c59b0aa35c549b164f24e88b0e9c4b2892:lab/factory/reviews/DUALLAB26-A1-R-6d696005/W3-DUALLAB26-review-20261204-r1266-v1/REPORT.md
+- SLOPELAB26-A1-R-2c55bd0a-S: 3703f44f09f066be6b71d6defad64a7b3fd58261:lab/factory/decisions/SLOPELAB26-A1-R-2c55bd0a-S/W1-SLOPELAB26-synthesis-20261204-r1255-v1/REPORT.md
+- SLOPELAB26-A1-R-2c55bd0a: e450e2ae68f3f9ecc63c86283a178858157b818d:lab/factory/reviews/SLOPELAB26-A1-R-2c55bd0a/W3-SLOPELAB26-review-20261204-r1252-v1/REPORT.md
+- MESHLAB26-A1-R-b594cc3b-S: f1427f45f582affb780941ec769ece0aa4f1bbb0:lab/factory/decisions/MESHLAB26-A1-R-b594cc3b-S/W1-MESHLAB26-synthesis-20261204-r1241-v1/REPORT.md
+- MESHLAB26-A1-R-b594cc3b: 1a5fd883ec2b86a9421c6d4e995d77731d288474:lab/factory/reviews/MESHLAB26-A1-R-b594cc3b/W3-MESHLAB26-review-20261204-r1238-v1/REPORT.md
+- MERGELAB26-A1-R-b15a0ccd-S: 0fc8c329734a32f16ca0c1f0df281dbaabb502cf:lab/factory/decisions/MERGELAB26-A1-R-b15a0ccd-S/W3-MERGELAB26-synthesis-20261204-r1188-v1/REPORT.md
+- MERGELAB26-A1-R-b15a0ccd: 19bb28ee8e6d60aa6d07289b39685224b8ca9ca7:lab/factory/reviews/MERGELAB26-A1-R-b15a0ccd/W2-MERGELAB26-review-20261204-r1185-v1/REPORT.md

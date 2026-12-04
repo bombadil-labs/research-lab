@@ -1,0 +1,52 @@
+{
+  "schema": "lab-cultivation-scheduler-observation-v1",
+  "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+  "observed_at": "2026-12-04T04:54:51Z",
+  "enabled": true,
+  "hours": 12,
+  "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/New_York:20261125T152500\nRRULE:FREQ=HOURLY;INTERVAL=12\nEND:VEVENT",
+  "prompt_sha256": "c2a5f5c1694844b5c8077a365cac38c64927179093a02916da6b015d77219653",
+  "timing_mode": "exact_schedule",
+  "timezone": "America/New_York",
+  "updated_at": "2026-12-04T04:54:19.390472+00:00",
+  "receipt_ref": "automations.peek:Automation_9f9266668fa8819182d7bc2512642bf6:2026-12-04T04:54:51Z:cultivation-dispatch-prompt-verification",
+  "runs": [],
+  "adapter_readback": {
+    "id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "is_enabled": true,
+    "schedule": "BEGIN:VEVENT\nDTSTART;TZID=America/New_York:20261125T152500\nRRULE:FREQ=HOURLY;INTERVAL=12\nEND:VEVENT",
+    "timing_mode": "exact_schedule",
+    "default_timezone": "America/New_York",
+    "updated_at": "2026-12-04T04:54:19.390472+00:00",
+    "next_run_time": "2026-12-04T03:25:00-05:00",
+    "run_details": {
+      "last_run": {
+        "id": "2a7eea66-067c-8321-8cce-64359b0a808f",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-03T20:25:00Z",
+        "started_at": "2026-12-03T20:20:57.009326Z",
+        "completed_at": "2026-12-03T20:22:12.770236Z",
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b074525-d15c-83e9-a5ce-3355778f0a3b"
+        }
+      },
+      "latest_result": {
+        "run_id": "2a7eea66-067c-8321-8cce-64359b0a808f",
+        "created_at": "2026-12-03T20:22:12.365639Z",
+        "scheduled_for": "2026-12-03T20:25:00Z",
+        "completed_at": "2026-12-03T20:22:12.770236Z",
+        "content_text": "Verified canonical revision 1145 at coordination commit `802cc29cc5cb0256a55e5dac8a572df301eaae38`. The previous cadence acknowledgement remains accepted at revision 1071; its original source blob, independently calculated command hash and CURATOR principal fingerprint all match.\n\nLive scheduler readback confirms the enabled 12-hour cadence. The maintenance slot is free, with two eligible prospect reinspections and no outstanding scheduling effects or reconciliation requirements.\n\nThis invocation arrived approximately 71 minutes before the canonical backoff expires at 21:32 UTC on December 3. I preserved that backoff. An initial segmented-storage documentation lookup returned 404, resolved by reading its correct engine directory path.\n\nNo commands submitted, schedules changed, experiments conducted or dormancy credit accrued. No intervention required.",
+        "content_truncated": false,
+        "chat_ref": {
+          "type": "chatgpt",
+          "id": "6b074525-d15c-83e9-a5ce-3355778f0a3b"
+        },
+        "is_unread": true,
+        "requires_user_action": false,
+        "is_failure_message": false
+      },
+      "delivery_status": "unknown"
+    }
+  }
+}

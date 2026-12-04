@@ -1,0 +1,5 @@
+# CTC26 minimal planning handoff
+
+W1 administrative freeze under accepted admission W1-CTC26-plan-20261204-r1290-v1, front-desk authorization r1285. The task is the user's concept-mulcher intake: source-backed reusable operations, not CTC engineering or complexity claims for ordinary machines. The frozen packet copies the original authorization verbatim, plus a pinned catalog comparison and artifact checklist. The catalog had 41 method revisions; inspected potential source-contract, summary-collision, representation/uniqueness and cost candidates, without applying them or claiming a new method. Source access, novelty/overlap and attribution are left to the one admitted discovery unit. No substantive design beyond the front-desk packet, experiments or new derivations. Preserve the source-session contributors and actual independence exclusions.
+
+One child only: CTC26-A1 (discovery); exact review and terminal synthesis afterward. Stop at the original boundary, including honest no-extraction or unavailable source. No automatic follow-on.

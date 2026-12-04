@@ -1,0 +1,178 @@
+{
+  "schema": "lab-direct-visitor-tools-rollout-v1",
+  "prompt_readbacks_verified_at": "2026-12-04T17:33:41Z",
+  "implementation": {
+    "pull_request": 73,
+    "merge_commit": "14553bf600a014f7fc97d742c1f397d98286e14b",
+    "ci_run_id": 47387938928,
+    "ci_conclusion": "success"
+  },
+  "diagnosis": {
+    "issue": "Negative functions.exec ALL_TOOLS search was treated as proof that direct collaboration spawning was unavailable.",
+    "boundary": "The nested registry excludes direct collaboration tools. This does not establish whether the workers' scheduled runtimes exposed that separate namespace.",
+    "evidence": [
+      {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "3f6642f3258ec11e24e211326874a7636a29718b",
+        "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/VISITOR-DISPATCH-BLOCKER.md"
+      },
+      {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "7dcc4ea5ecc32f3461663be3b4c4bd32db650a1f",
+        "path": "lab/factory/visitors/blocks/W2-JOINLAB26-20261204-r1283-visitor-capability.json"
+      }
+    ]
+  },
+  "automations": [
+    {
+      "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
+      "title": "Research Pool · Worker 1",
+      "prompt_before_sha256": "192211cdec792fc2144620d64b04a6aef4e9056b74a494e01b042c52f6d10389",
+      "prompt_after_sha256": "8de2d6cda082e4276e895eaf940cb0aa932f79b076b84a7cc48a2441cc46bcf1",
+      "updated_at": "2026-12-04T17:33:32.126040+00:00",
+      "changed_fields": [
+        "prompt"
+      ],
+      "verified_unchanged_fields": [
+        "schedule",
+        "is_enabled",
+        "timing_mode",
+        "default_timezone",
+        "title",
+        "environment_selection",
+        "environments",
+        "thread_mode"
+      ],
+      "exact_readback_verified": true
+    },
+    {
+      "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
+      "title": "Research Pool · Worker 2",
+      "prompt_before_sha256": "870a34ce192c9d8366a2052f324dd4c9282eab30454325dad0e10ece8d868ad3",
+      "prompt_after_sha256": "829b7e5463cea52cd083d3d9b95bb817ca738c1aaf181813fb886ab9781aca48",
+      "updated_at": "2026-12-04T17:33:34.472068+00:00",
+      "changed_fields": [
+        "prompt"
+      ],
+      "verified_unchanged_fields": [
+        "schedule",
+        "is_enabled",
+        "timing_mode",
+        "default_timezone",
+        "title",
+        "environment_selection",
+        "environments",
+        "thread_mode"
+      ],
+      "exact_readback_verified": true
+    },
+    {
+      "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
+      "title": "Research Pool · Worker 3",
+      "prompt_before_sha256": "43caaf0dfe06027d338778bec3c2b4b2225296e9071494d1e7a95a033757b858",
+      "prompt_after_sha256": "01506e190362613bc7738d45740668f61db2ed8a44bfd62d9fe15fa76aa1bce4",
+      "updated_at": "2026-12-04T17:33:36.231298+00:00",
+      "changed_fields": [
+        "prompt"
+      ],
+      "verified_unchanged_fields": [
+        "schedule",
+        "is_enabled",
+        "timing_mode",
+        "default_timezone",
+        "title",
+        "environment_selection",
+        "environments",
+        "thread_mode"
+      ],
+      "exact_readback_verified": true
+    },
+    {
+      "automation_id": "Automation_6671aff3269081919b1815c32a757238",
+      "title": "Research Pool · Daily Health",
+      "prompt_before_sha256": "360ac348be2f96eee27911de48ddc5490301d53daf447a267450fbb9ef37f112",
+      "prompt_after_sha256": "0c2a46bcd40cee5a2f3aca6e70fe928734ed304b3dfe013180522cb532db13d1",
+      "updated_at": "2026-12-04T17:33:37.974198+00:00",
+      "changed_fields": [
+        "prompt"
+      ],
+      "verified_unchanged_fields": [
+        "schedule",
+        "is_enabled",
+        "timing_mode",
+        "default_timezone",
+        "title",
+        "environment_selection",
+        "environments",
+        "thread_mode"
+      ],
+      "exact_readback_verified": true
+    },
+    {
+      "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+      "title": "Research Lab · Graph Cultivation",
+      "prompt_before_sha256": "1e3d17eea4d49b617d383ef126dbd22889459d468dc9f0bad71b66d7703dd19c",
+      "prompt_after_sha256": "c231d32ad35ee0517a7c6ef5302dedba4055c91bfcd02df84108b0763cbaaaa0",
+      "updated_at": "2026-12-04T17:33:40.103275+00:00",
+      "changed_fields": [
+        "prompt"
+      ],
+      "verified_unchanged_fields": [
+        "schedule",
+        "is_enabled",
+        "timing_mode",
+        "default_timezone",
+        "title",
+        "environment_selection",
+        "environments",
+        "thread_mode"
+      ],
+      "exact_readback_verified": true
+    }
+  ],
+  "composition": "Replace the existing WORKER_REPORTING_PROMPT prefix with its updated version; preserve the exact role body beneath it.",
+  "visitor": {
+    "worker_id": "VISITOR-joinlab26-20261204-c2753b",
+    "task_id": "JOINLAB26-A1-R-a758d03f",
+    "target_commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+    "runtime_ref": {
+      "adapter": "codex-fresh-subagent",
+      "task_name": "/root/visitor_joinlab26_20261204_c2753b",
+      "fork_turns": "none",
+      "fresh_context": true,
+      "spawn_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "bb1e75906d654d218cf28a5dd61916f29e378392",
+        "path": "lab/factory/visitors/spawns/visitor-joinlab26-20261204-c2753b.json"
+      }
+    },
+    "excluded_residents": [
+      "W1",
+      "W2"
+    ],
+    "review_status_observed": "running",
+    "canonical_observation": "b3c45ae76aa2b25b1662a19ea3a637178099d124",
+    "canonical_revision": 1284,
+    "completion_not_yet_claimed": true
+  },
+  "cultivation_registration": {
+    "authorization_id": "register-curator-direct-visitor-tools-20261204T173341Z",
+    "observation_ref": {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "b3c45ae76aa2b25b1662a19ea3a637178099d124",
+      "path": "lab/factory/cultivation/observations/direct-visitor-tools-20261204T173341Z.json"
+    },
+    "receipt_branch": "research/project-coordination",
+    "receipt_path": "lab/factory/receipts/FRONT_DESK/register-curator-direct-visitor-tools-20261204T173341Z.json",
+    "completion_rule": "Verify the exact accepted receipt and new prompt hash at a fresh canonical head."
+  },
+  "boundaries": {
+    "changed_scheduler_fields": [
+      "prompt"
+    ],
+    "new_recurring_jobs": false,
+    "model_or_budget_changes": false,
+    "direct_canonical_state_edits": false,
+    "existing_consumed_grants_preserved": 6
+  }
+}

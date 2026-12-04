@@ -34,9 +34,12 @@ W1, W2 and W3 are the three registered hourly worker slots. This provides up to
 or simultaneous execution. Schedules are not dependencies or evidence of live
 work. HEALTH performs daily reconciliation around 8 a.m. America/New_York.
 
-Each ordinary worker can perform research, independent review, source/novelty
-discovery, synthesis or an authorized bounded operational repair. Its stable
-worker ID, original run ID and registered automation identity accompany claims
+Each ordinary worker can perform research, source/novelty discovery, planning,
+synthesis or an authorized bounded operational repair. Under enabled
+[visitor-first dispatch](engine/REVIEW_DISPATCH.md), fresh visitors perform exact
+reviews by default; eligible residents retain a documented fallback for actual
+visitor unavailability and finish their existing review admissions. The worker's
+stable ID, original run ID and registered automation identity accompany claims
 and outputs. An independent reviewer must be outside the result's full
 contributor set, including adopted checkpoint authors; a new run UUID does not
 remove that exclusion. Assistant review is not external human review.
@@ -45,7 +48,7 @@ remove that exclusion. Assistant review is not external human review.
 |---|---|---|
 | Ordinary | Three admissions, at most two scientific | W1–W3 and permitted HEALTH work; includes Graph Validation experiments and their independent reviews |
 | Maintenance | One admission | CURATOR's separately registered nonexperimental cultivation pass |
-| Visitors | At most three admissions | Exact method reviews under trusted visitor grants |
+| Visitors | At most three admissions | Exact method and scientific result reviews under trusted visitor grants |
 
 The one-task-per-identity rule, resource locks and global/manual holds still
 apply. Shared publication remains exclusive at finalization. New plan/synthesis
@@ -64,7 +67,8 @@ lane and accepted admission under [VISITORS.md](engine/VISITORS.md). Under
 [standing operational recovery](engine/RECOVERY_POLICY.md), the front desk and
 the provisioners explicitly named in
 `CONTROL.visitor_policy.standing_authorization.delegated_provisioners` may
-provision fresh visitors for blocked existing exact reviews. Follow the focused
+provision fresh visitors for blocked existing exact reviews and, under the enabled
+visitor-first policy, ready review backlog. Follow the focused
 grant/observation merge procedure, retain the real provisioner identity and
 preserve contributor exclusions and admission gates. This narrow exception does
 not authorize new scientific scope or schedules.
@@ -117,9 +121,12 @@ apply only within their recorded conditions.
    WORKER_HANDOFF's exact identity, lease, enablement and terminal-prior-runtime
    checks. Keep the original run and namespace. Expired or fenced claims need
    their documented recovery path; an unfinished claim blocks a different task.
-3. Prefer ready independent review that unblocks a decision, completed-review
-   synthesis, the highest-priority executable research, bounded source discovery,
-   then permitted intake/operational repair. Age breaks priority ties. Every
+3. Under enabled visitor-first dispatch, provision fresh visitors for ready exact
+   reviews before choosing new resident work. Prefer completed-review synthesis,
+   executable planning/research, bounded source discovery, then permitted
+   intake/operational repair. Use eligible resident review only for documented
+   visitor-unavailable fallback. Without that policy, retain the historical
+   independent-review-first order. Age breaks priority ties. Every
    dependency must be satisfied at its recorded commit; failed dependencies
    block descendants. Perform one substantive task per wake, including the
    admitted continuation of that same task. Do not create cosmetic work.
@@ -154,13 +161,17 @@ apply only within their recorded conditions.
    Research completion means **completed / unreviewed**, never approved. The
    accepted transition creates one deduplicated exact-commit independent review;
    an accepted review leads to synthesis. Workers do not edit downstream queue
-   entries themselves. New result versions require new review.
+   entries themselves. New result versions require new review. Immediately scan
+   and provision the resulting ready review through REVIEW_DISPATCH; do not leave
+   the handoff for another resident's scheduled wake. Follow its actual receipt
+   and preserve unfinished visitor work if execution cannot finish this turn.
 10. Synthesis retains both scientific and narrative verdicts, consumes outcomes
     once and may enqueue materially different bounded continuations within
     authorized scope. Finished plan/synthesis tasks should use atomic
     `enqueue`/`decision` with `data.finalize=true` and their verified artifact,
     as specified in [PLANNER_HANDOFFS.md](engine/PLANNER_HANDOFFS.md). Accepted
-    finalization completes the parent; do not send a second completion.
+    finalization completes the parent; do not send a second completion. Apply the
+    same dispatch check if this accepted handoff creates or releases a review.
 
 The gateway uses optimistic Git concurrency and cooperative fencing. It can
 serialize canonical admission/completion, not guarantee exactly-once physical

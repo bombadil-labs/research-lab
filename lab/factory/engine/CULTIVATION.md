@@ -15,8 +15,9 @@ does not constitute accepted installation.
 
 | Actor | Permitted work |
 |---|---|
-| CURATOR / research/commands-curator | One bounded maintenance task per recorded automation run; existing-evidence audits, source-supported amendments, prospective connections, review/experiment requests; narrowly acknowledged scheduling of itself |
-| W1–W3 / existing lanes | Normal science and exact independent reviews; Graph Validation experiments; standalone exact method reviews |
+| CURATOR / research/commands-curator | One bounded maintenance task per recorded automation run; existing-evidence audits, source-supported amendments, prospective connections, review/experiment requests; delegated visitor provisioning; narrowly acknowledged scheduling of itself |
+| W1–W3 / existing lanes | Normal science and Graph Validation experiments; exact independent result/method reviews as eligible fallback under REVIEW_DISPATCH.md |
+| Fresh visitors / unique granted lanes | One exact independent result or method review per immutable grant and accepted admission |
 | HEALTH / existing lane | Existing duties plus recovery of completed/empty abandoned maintenance runs and narrow re-arm of acknowledged maintenance-owned idle dormancy |
 | Front desk | Genuine user authorization, installation, changed/unknown scheduler configuration reconciliation |
 
@@ -26,9 +27,19 @@ approve proposals, alter budgets, change models, change existing worker cadence,
 or clear a global hold. Myk's later November 25 separate-pool authorization gives
 its maintenance tasks one independent admission slot. The ordinary pool retains
 three slots and at most two scientific tasks. Graph Validation experiments and
-standalone independent reviews use that ordinary pool, not maintenance capacity.
+resident reviews use that ordinary pool. Granted visitor reviews use the existing
+separate visitor capacity, never maintenance capacity.
 See [WORKER_HANDOFF.md](WORKER_HANDOFF.md) for the explicit CONTROL gate and the
 legacy shared-cap replay rule.
+
+When `CONTROL.visitor_policy.review_dispatch` explicitly enables `visitor-first`,
+route ready exact review backlog through [REVIEW_DISPATCH.md](REVIEW_DISPATCH.md).
+CURATOR may provision as its own delegated identity; it does not become a visitor
+or gain permission to claim an ordinary review. Preserve original and transitive
+contributors, the exact target, accepted ownership and every existing cap.
+Eligible resident reviewers remain the documented fallback when a fresh visitor
+is unavailable. Without that opt-in, the existing blocked-review visitor policy
+and resident eligibility rules continue to apply.
 
 **No maintenance experiments, including tiny ones.** No new numerical/symbolic
 trials, counterexample searches, reproduction runs, benchmarks, cost measurements,
@@ -55,32 +66,43 @@ sandbox. The gateway never executes contributed research code.
    When its enabled cadence already matches a fresh scheduler readback, use
    `cultivation_schedule_ack_matching` as described below; no scheduler mutation
    or preparatory command is needed for that exact matching case.
-3. Privately read this automation with `automations.peek(jawbone_id=...)`. Save an
+3. Scan fresh canonical review backlog under REVIEW_DISPATCH.md before opening a
+   new pass. When visitor-first dispatch is enabled, provision eligible ready
+   exact reviews into available visitor capacity using real fresh executions and
+   trusted grants. Check existing grants and live admissions first; never replace
+   an owner or invent a blocker/contributor exclusion. Record a concrete visitor
+   availability blocker for eligible resident fallback. This is delegated
+   provisioning, not an additional cultivation unit or a review by CURATOR.
+4. Privately read this automation with `automations.peek(jawbone_id=...)`. Save an
    immutable scheduler observation on `research/project-coordination` under
    `lab/factory/cultivation/observations/<unique-id>.json`. Bind its actual
    `run_details.last_run.id` as `own_run_id`; do not invent a run ID or infer
    liveness from `last_run_time`. Read each other registered lab job separately
    when quiescence matters. Unknown runtime state is not quiet.
-4. Submit `cultivation_open` on the CURATOR lane with current `expected_revision`
+5. Submit `cultivation_open` on the CURATOR lane with current `expected_revision`
    and `data:{scheduler_run_id, scheduler_ref}`. `scheduler_ref` is a repository,
    exact commit and path. The host derives the current inventory from all admitted
    method records, not a worker-supplied count. Wait for the accepted receipt.
-5. Claim the returned maintenance task with the ordinary `claim` command and a
+6. Claim the returned maintenance task with the ordinary `claim` command and a
    fresh artifact `run_id`. Wait for the accepted owner token/generation. Tokens
    are private operational values; never put them in user messages. The task
    carries its audit/prospect mode, exact targets, evidence, scope and stop rule.
    The gateway allows only one maintenance unit for each scheduler run ID.
-6. Read the exact original definitions and evidence. Audit and prospect alternate
+7. Read the exact original definitions and evidence. Audit and prospect alternate
    when both have eligible work. If the next mode has none, the gateway selects
    the other nonempty mode; empty coverage checks alternate only after both
    eligible queues are empty. Reviewers must reconstruct the argument, retain
    contrary findings, and distinguish known mathematics, finite evidence,
    explanatory usefulness and speculation. A fresh prompt is not a new identity.
-7. Append REPORT.md, RESULT.json, METHODS.json and CULTIVATION.json under
+8. Append REPORT.md, RESULT.json, METHODS.json and CULTIVATION.json under
    `lab/factory/cultivation/runs/<task-id>/<run-id>/` on the coordination branch.
    Verify the exact artifact commit before ordinary `complete`. Use heartbeat
    at phase boundaries if needed; no heartbeat counts as inventory progress.
-8. Verify completion acceptance, then deliver the scheduling intent as below.
+9. Verify completion acceptance. Immediately read fresh canonical state and scan
+   for exact reviews created by that accepted completion or handoff; provision
+   them under REVIEW_DISPATCH.md without waiting for another scheduled wake.
+   Deliver this pass's scheduling intent as below; dispatch does not replace its
+   existing acknowledgement protocol or change the requested cadence.
    Ordinary idle/claim events stay in Git. Report meaningful reviewed outcomes or
    actionable blockers without claiming independent human peer review.
 
@@ -99,7 +121,9 @@ optional fresh scheduler_ref. Each disposition has the exact inventory item_id,
 status=`disposed|blocked|waiting-for-research|pending-review`, and reason. Partial
 coverage preserves the remaining items; it is never an empty scan. An audit item
 can be disposed only with an independent exact method assessment. If CURATOR is
-an excluded contributor, request an eligible W1–W3 review instead.
+an excluded contributor, request a standalone exact review. After the gateway
+accepts that request, use visitor-first dispatch when enabled, with eligible
+resident fallback as documented in REVIEW_DISPATCH.md.
 
 An amendment identifies method_id, target method reference, reason,
 basis=`existing-evidence-only`, validation_status=`unassessed`, and
@@ -146,7 +170,9 @@ bookkeeping and new candidate definitions cannot reset those budgets.
 
 Review tasks with `target_methods` bind actual immutable definitions, including
 registered historical seeds. They have no fabricated target research task.
-W1–W3 use normal claims, v4 checkpoints and exact completion. Respect
+Fresh granted visitors are the default when visitor-first dispatch is enabled;
+eligible W1–W3 remain the documented fallback. Reviewers use normal claims, v4
+checkpoints and exact completion within their own granted role. Respect
 target_authors plus all checkpoint/adopted-definition contributors. This review
 is nonexperimental: RESULT explicitly says no experiments/new derivations, and
 METHODS assesses every target. `supported-within-scope` must cover the exact
@@ -178,7 +204,9 @@ encoding an unrelated agenda as an edge cannot grant it authorization.
 
 W1–W3 execute admitted requests under the original source/algorithm/control/
 falsifier/checkpoint/finding-bundle rules. Independent review excludes the
-executor, adopted contributors and request contributors. Negative results
+executor, adopted contributors and request contributors. Route the resulting
+exact review through REVIEW_DISPATCH.md after accepted research completion;
+visitors do not conduct the experiment. Negative results
 complete normally and preserve obstructions; inconclusive results preserve
 uncertainty. Completion does not prove the requested edge. Research completion,
 review and synthesis retain the exact request → result → review lineage. The

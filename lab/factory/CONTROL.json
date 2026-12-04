@@ -64,7 +64,7 @@
     "public_publication_or_contact": false,
     "pause_registered_research_workers_after_proposal_gate": true,
     "autonomous_resume_after_approval_gate": false,
-    "visitor_exception": "Standing user authorization 2026-11-27: front desk and delegated resident/HEALTH/CURATOR provisioners may record bounded fresh visitor grants for blocked existing exact reviews under engine/RECOVERY_POLICY.md. This narrow main-branch provisioning exception does not authorize new science, arbitrary control changes, schedules or budgets.",
+    "visitor_exception": "Standing user authorization 2026-11-27: front desk and delegated resident/HEALTH/CURATOR provisioners may record bounded fresh visitor grants for blocked existing exact reviews under engine/RECOVERY_POLICY.md. This narrow main-branch provisioning exception does not authorize new science, arbitrary control changes, schedules or budgets. The December 3 versioned visitor-first review_dispatch policy extends the same provisioning authority to ready exact review backlog and accepted-result handoffs.",
     "auto_select_bounded_accepted_proposals": true
   },
   "on_exhaustion": {
@@ -101,7 +101,7 @@
     "p2_generic_symmetry_formalization": "retired upstream duplicate",
     "prediction_watch": "untouched"
   },
-  "enforcement_note": "Cooperative optimistic Git concurrency and recorded budgets; not a hard scheduler/token/spend quota or guaranteed fresh conversation per wake. Front desk controls this file, with the narrow standing visitor-provisioning exception in RECOVERY_POLICY.md. Final ideation exception permits only suspension of registered worker jobs after verified awaiting_approval, never autonomous restart. The explicit November 25 cultivation authorization adds one separately registered maintenance automation with only the narrow scheduling authority in engine/CULTIVATION.md. The later explicit November 25 separate-pool authorization gives maintenance one independent admission slot; max_running_tasks=3 applies to ordinary work, including Graph Validation experiments/reviews, and the two-science cap remains. No worker schedule or model changes. The explicit November 26 swarm authorization adds at most three separately admitted, task-bound independent visitor method reviews; ordinary and maintenance limits remain unchanged. The historical swarm was front-desk provisioned; the November 27 standing authorization adds named delegated provisioners. Myk's November 27 standing operational recovery authorization permits bounded immediate repairs and fresh visitor provisioning for blocked exact reviews, followed by a report of changes and permanent adjustments. The later November 27 proposal-selection delegation permits named ordinary workers to choose one bounded accepted standing-question option through select_proposal and report it; it does not grant legacy hold resumption or scheduler changes.",
+  "enforcement_note": "Cooperative optimistic Git concurrency and recorded budgets; not a hard scheduler/token/spend quota or guaranteed fresh conversation per wake. Front desk controls this file, with the narrow standing visitor-provisioning exception in RECOVERY_POLICY.md. Final ideation exception permits only suspension of registered worker jobs after verified awaiting_approval, never autonomous restart. The explicit November 25 cultivation authorization adds one separately registered maintenance automation with only the narrow scheduling authority in engine/CULTIVATION.md. The later explicit November 25 separate-pool authorization gives maintenance one independent admission slot; max_running_tasks=3 applies to ordinary work, including Graph Validation experiments/reviews, and the two-science cap remains. No worker schedule or model changes. The explicit November 26 swarm authorization adds at most three separately admitted, task-bound independent visitor method reviews; ordinary and maintenance limits remain unchanged. The historical swarm was front-desk provisioned; the November 27 standing authorization adds named delegated provisioners. Myk's November 27 standing operational recovery authorization permits bounded immediate repairs and fresh visitor provisioning for blocked exact reviews, followed by a report of changes and permanent adjustments. The later November 27 proposal-selection delegation permits named ordinary workers to choose one bounded accepted standing-question option through select_proposal and report it; it does not grant legacy hold resumption or scheduler changes. Myk's December 3 visitor-first authorization routes ready exact reviews to fresh visitors, with eligible resident fallback for actual visitor unavailability. Existing visitor/ordinary/maintenance capacities and all schedules, models and scientific budgets remain.",
   "cultivation": {
     "worker_id": "CURATOR",
     "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
@@ -474,6 +474,21 @@
           "decision": "Ready exact method review remains unavailable to the resident executions; provision a fresh independent context under standing recovery authorization, preserving W2/CURATOR authorship."
         }
       }
+    },
+    "review_dispatch": {
+      "version": 1,
+      "enabled": true,
+      "mode": "visitor-first",
+      "authorization_date": "2026-12-03",
+      "decision_ref": "current-chat:2026-12-03:Myk:visitor-first-review-backlog",
+      "user_words": "feels like we're stuck again? We need to be spinning up visitors whenever we have a backlog, the workers should maybe not be doing reviews at all?",
+      "policy": "main:lab/factory/engine/REVIEW_DISPATCH.md",
+      "scope": "Fresh one-shot visitors for ready existing exact method and scientific result reviews, without waiting for resident ineligibility or a stall. Preserve immutable targets, contributor exclusions, actual fresh execution, accepted admission and existing recovery limits.",
+      "dispatch_points": [
+        "wake-after-receipt-and-ownership-resolution",
+        "accepted-review-producing-completion-or-handoff"
+      ],
+      "resident_fallback": "visitor-unavailable"
     }
   },
   "discovery": {

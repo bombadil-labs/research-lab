@@ -162,13 +162,20 @@ guarantee is introduced.
 ## Separate bounded visitor reviews
 
 When trusted CONTROL explicitly sets `budgets.max_running_visitor_tasks`, only
-registered visitors holding an exact method-review grant consume that pool. The
+registered visitors holding an exact method- or result-review grant consume that pool. The
 authorized bound is three. Ordinary workers retain three admissions and the
 two-science cap; maintenance retains one. With the visitor budget absent, the
 historical shared/ordinary accounting remains, including in journal replay.
 Display summaries report visitor admissions separately using the same gate
 classification. They do not assert execution liveness. See VISITORS.md for
 actual fresh-context provisioning and immutable one-review grants.
+
+With the enabled December 3 visitor-first policy, apply
+[REVIEW_DISPATCH.md](REVIEW_DISPATCH.md) in the same invocation after an accepted
+completion or atomic handoff creates/releases a review. Provision its independent
+visitor before returning, within available visitor slots, instead of deferring
+the handoff to another resident's hourly wake. Resolve the original receipt
+first; an unknown completion outcome is not permission to duplicate a review.
 
 
 ## Earlier continuation for protected maintenance

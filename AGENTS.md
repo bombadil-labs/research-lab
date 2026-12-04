@@ -74,6 +74,11 @@ when work is stuck. Myk's November 27 standing authorization permits immediate
 bounded recovery followed by a report, including fresh visitors for blocked
 existing reviews. Named delegated provisioners have the narrow main-branch
 grant/observation exception described there; they retain their real identity.
+The December 3 [visitor-first review policy](lab/factory/engine/REVIEW_DISPATCH.md)
+extends provisioning to ready review backlog, including the same invocation
+that publishes a result. Residents prioritize research, planning and synthesis;
+review fallback requires actual visitor unavailability, not merely an eligible
+resident. Existing review admissions, capacity and contributor gates remain.
 This does not activate new research or permit direct canonical-state edits.
 The separate November 27 [proposal-selection delegation](lab/factory/engine/PROPOSAL_SELECTION.md)
 permits named ordinary workers to choose one bounded option from an accepted

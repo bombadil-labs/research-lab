@@ -9,6 +9,10 @@ POOL, its archives and journal.** Admission rejection or a missing receipt never
 permits a handwritten queue update.
 
 Read the current coordination POOL for mode, assignments, attempts and gates.
+Follow [fresh operational reporting](engine/WORKER_REPORTING.md) at invocation
+start and before the final current-status report. Include the actual invocation,
+fresh canonical commit/revision and observation time; historical recovery
+records and previous scheduler results do not establish a current blocker.
 Use [V4_WORKER_WAKE.md](engine/V4_WORKER_WAKE.md) and
 [SPECULATIVE_V4.md](engine/SPECULATIVE_V4.md) when
 `POOL._engine.attempt_mode == "v4"`; otherwise use the v3 path in PROTOCOL.

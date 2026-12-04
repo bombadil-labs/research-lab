@@ -1,5 +1,11 @@
 # Bounded visitor reviews
 
+Visitor operational reports follow [WORKER_REPORTING.md](WORKER_REPORTING.md):
+include this distinct execution's invocation provenance and a newly read
+canonical commit/revision before describing current status. Preserve the exact
+review target and grant; a new status observation never changes the admitted
+scientific target or creates scheduler identity.
+
 ## Ready-review dispatch — December 3, 2026
 
 Myk now authorizes visitors whenever reviews are waiting. Enabled version 1 of

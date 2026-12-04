@@ -69,6 +69,11 @@ was written by the same human or assistant.
 
 ## Establish the role before acting
 
+Use [fresh operational reporting](lab/factory/engine/WORKER_REPORTING.md) for
+current lab status. Resolve a new canonical snapshot before the final report,
+retain invocation and state provenance, and separate past recovery records
+and previous scheduler output from current observations.
+
 Read [standing operational recovery](lab/factory/engine/RECOVERY_POLICY.md)
 when work is stuck. Myk's November 27 standing authorization permits immediate
 bounded recovery followed by a report, including fresh visitors for blocked

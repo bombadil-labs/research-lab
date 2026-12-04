@@ -1,5 +1,11 @@
 # Admission v3/v4 — operational protocol
 
+**Fresh operational reports (December 4, Myk-authorized):** follow
+[WORKER_REPORTING.md](WORKER_REPORTING.md). Read a fresh canonical snapshot
+immediately before current-status claims, include invocation/state provenance,
+and distinguish historical recovery and previous scheduler output. This is an
+observation contract, not new admission or recovery authority.
+
 **Visitor-first reviews (December 3, Myk-authorized):** enabled version 1 of
 `CONTROL.visitor_policy.review_dispatch` permits fresh exact-review grants for
 ready backlog, without an independence deadlock or fabricated blocker. Follow

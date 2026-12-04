@@ -2,37 +2,37 @@
   "schema": "bombadil-observatory-v1",
   "meta": {
     "repository": "bombadil-labs/research-lab",
-    "coordination_commit": "79a4046efed1a21ce5121051c52aca3b254e8ec0",
+    "coordination_commit": "72fa519c5f8a78681fd048b027bf5f47bc6638df",
     "main_commit": "ca655bee4780544731263d62ab7a48fd026716e2",
-    "revision": 1252,
-    "snapshot_at": "2026-12-04T12:20:40Z",
-    "state_updated_at": "2026-12-04T12:20:30.082864Z",
-    "evidence_at": "2026-12-04T12:18:21.099116Z",
-    "last_result_at": "2026-12-04T12:18:21.099116Z",
-    "feed_total": 339,
+    "revision": 1264,
+    "snapshot_at": "2026-12-04T14:07:03Z",
+    "state_updated_at": "2026-12-04T14:06:16.085507Z",
+    "evidence_at": "2026-12-04T13:14:52.498443Z",
+    "last_result_at": "2026-12-04T13:51:24.225863Z",
+    "feed_total": 342,
     "feed_limit": 60,
     "feed_count": 60,
     "sources": [
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "79a4046efed1a21ce5121051c52aca3b254e8ec0",
+        "commit": "72fa519c5f8a78681fd048b027bf5f47bc6638df",
         "path": "lab/factory/POOL.json",
         "label": "Canonical queue",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/79a4046efed1a21ce5121051c52aca3b254e8ec0/lab/factory/POOL.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/72fa519c5f8a78681fd048b027bf5f47bc6638df/lab/factory/POOL.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "79a4046efed1a21ce5121051c52aca3b254e8ec0",
+        "commit": "72fa519c5f8a78681fd048b027bf5f47bc6638df",
         "path": "lab/factory/knowledge/METHODS.json",
         "label": "Method catalog",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/79a4046efed1a21ce5121051c52aca3b254e8ec0/lab/factory/knowledge/METHODS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/72fa519c5f8a78681fd048b027bf5f47bc6638df/lab/factory/knowledge/METHODS.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "79a4046efed1a21ce5121051c52aca3b254e8ec0",
+        "commit": "72fa519c5f8a78681fd048b027bf5f47bc6638df",
         "path": "lab/factory/knowledge/GRAPH.json",
         "label": "Knowledge graph",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/79a4046efed1a21ce5121051c52aca3b254e8ec0/lab/factory/knowledge/GRAPH.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/72fa519c5f8a78681fd048b027bf5f47bc6638df/lab/factory/knowledge/GRAPH.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
@@ -54,25 +54,25 @@
     "enabled": true,
     "approval_gate": "approved",
     "counts": {
-      "programs_total": 56,
+      "programs_total": 57,
       "programs_open": 1,
-      "tasks_total": 383,
-      "tasks_ready": 1,
-      "tasks_admitted": 0,
+      "tasks_total": 387,
+      "tasks_ready": 0,
+      "tasks_admitted": 1,
       "tasks_blocked": 0,
-      "tasks_completed": 379,
-      "review_pending": 1,
+      "tasks_completed": 383,
+      "review_pending": 0,
       "accepted_checkpoints": 0,
-      "pending_effects": 32
+      "pending_effects": 33
     },
     "checkpoint_coverage": "current-admissions",
     "pools": {
       "ordinary": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 3
       },
       "scientific": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 2
       },
       "maintenance": {
@@ -160,11 +160,11 @@
       {
         "id": "W1",
         "role": "research",
-        "state": "unassigned",
-        "task_id": null,
+        "state": "admitted",
+        "task_id": "DUALLAB26-A1",
         "runtime": "unknown",
-        "progress_at": null,
-        "checkpoint_count": null
+        "progress_at": "2026-12-04T14:06:16.085507Z",
+        "checkpoint_count": 0
       },
       {
         "id": "W2",
@@ -410,6 +410,13 @@
         "status": "pending",
         "summary": "",
         "task_id": ""
+      },
+      {
+        "id": "W3-select-duallab26-20261204-r1259-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "status": "pending",
+        "summary": "",
+        "task_id": ""
       }
     ],
     "health": {
@@ -420,29 +427,28 @@
   },
   "programs": [
     {
-      "id": "rh26-fock-base-maximal-slope-contract",
+      "id": "rh26-twisted-effective-dual-index-contract",
       "code": "RH26",
-      "title": "Fock Base Maximal Slope Contract",
-      "domain": "Source-pinned Arakelov/lattice documentary audit of principal-zeta JustRH, not transport to formal GRH",
-      "status": "review_pending",
+      "title": "Twisted Effective Dual Index Contract",
+      "domain": "Source-pinned documentary audit of JustRH principal-zeta §17, local hermitian duality, not a formal GRH proof or a new experiment",
+      "status": "ready",
       "standing_project": false,
-      "phase": "Review ready",
-      "summary": "positive-with-scope",
+      "phase": "Research admitted",
+      "summary": "not-applicable: frozen design only",
       "task_ids": [
-        "plan:rh26-fock-base-maximal-slope-contract:W3-select-slopelab26-20261204-r1245-v1",
-        "SLOPELAB26-A1",
-        "SLOPELAB26-A1-R-2c55bd0a"
+        "plan:rh26-twisted-effective-dual-index-contract:W3-select-duallab26-20261204-r1259-v1",
+        "DUALLAB26-A1"
       ],
       "active_tasks": [
-        "SLOPELAB26-A1-R-2c55bd0a"
+        "DUALLAB26-A1"
       ],
-      "latest_at": "2026-12-04T12:18:21.099116Z",
+      "latest_at": "2026-12-04T14:06:16.085507Z",
       "latest_finding": {
-        "title": "How can an integral metric pairing constrain the worst destabilizing sublattice rather than just the mean, and what exactly does that remove from the JustRH assembly budget?",
-        "summary": "positive-with-scope",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/2c55bd0a9f20786ee4b2982dbaa69bad53d59779/lab/factory/work/SLOPELAB26-A1/W1-SLOPELAB26-A1-20261204-r1249-v1/REPORT.md",
-        "at": "2026-12-04T12:18:21.099116Z",
-        "type": "research"
+        "title": "When a projected lattice and a restricted lattice are not self-dual, what information survives in a signed determinant index, what is lost by replacing it with an effective positive length, and how does that affect the conditional target-slope bound?",
+        "summary": "not-applicable: frozen design only",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/fba90651f2fa80904c3e458eb37c9fa5d7e8eb55/lab/factory/decisions/plan%3Arh26-twisted-effective-dual-index-contract%3AW3-select-duallab26-20261204-r1259-v1/W3-DUALLAB26-plan-20261204-r1260-v1/REPORT.md",
+        "at": "2026-12-04T13:51:24.225863Z",
+        "type": "plan"
       },
       "links": {
         "packet": null,
@@ -457,12 +463,12 @@
         {
           "id": "research",
           "label": "Investigate",
-          "state": "recorded"
+          "state": "admitted"
         },
         {
           "id": "review",
           "label": "Review",
-          "state": "pending"
+          "state": "not-recorded"
         },
         {
           "id": "synthesis",
@@ -473,7 +479,7 @@
       "standing_question_ids": [
         "SQ-RH-UNDERSTANDING"
       ],
-      "units_consumed": 1,
+      "units_consumed": 0,
       "units_limit": null,
       "decision": null
     },
@@ -597,6 +603,67 @@
       "units_consumed": 0,
       "units_limit": null,
       "decision": null
+    },
+    {
+      "id": "rh26-fock-base-maximal-slope-contract",
+      "code": "RH26",
+      "title": "Fock Base Maximal Slope Contract",
+      "domain": "Source-pinned Arakelov/lattice documentary audit of principal-zeta JustRH, not transport to formal GRH",
+      "status": "stopped",
+      "standing_project": false,
+      "phase": "Closed",
+      "summary": "positive-with-scope: meaningful documentary leverage",
+      "task_ids": [
+        "plan:rh26-fock-base-maximal-slope-contract:W3-select-slopelab26-20261204-r1245-v1",
+        "SLOPELAB26-A1",
+        "SLOPELAB26-A1-R-2c55bd0a",
+        "SLOPELAB26-A1-R-2c55bd0a-S"
+      ],
+      "active_tasks": [],
+      "latest_at": "2026-12-04T13:14:52.498443Z",
+      "latest_finding": {
+        "title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+        "summary": "positive-with-scope: meaningful documentary leverage",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/3703f44f09f066be6b71d6defad64a7b3fd58261/lab/factory/decisions/SLOPELAB26-A1-R-2c55bd0a-S/W1-SLOPELAB26-synthesis-20261204-r1255-v1/REPORT.md",
+        "at": "2026-12-04T13:14:52.498443Z",
+        "type": "synthesis"
+      },
+      "links": {
+        "packet": null,
+        "synthesis": "https://github.com/bombadil-labs/research-lab/blob/3703f44f09f066be6b71d6defad64a7b3fd58261/lab/factory/decisions/SLOPELAB26-A1-R-2c55bd0a-S/W1-SLOPELAB26-synthesis-20261204-r1255-v1/REPORT.md"
+      },
+      "milestones": [
+        {
+          "id": "plan",
+          "label": "Plan",
+          "state": "recorded"
+        },
+        {
+          "id": "research",
+          "label": "Investigate",
+          "state": "recorded"
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "state": "recorded"
+        },
+        {
+          "id": "synthesis",
+          "label": "Synthesize",
+          "state": "recorded"
+        }
+      ],
+      "standing_question_ids": [
+        "SQ-RH-UNDERSTANDING"
+      ],
+      "units_consumed": 1,
+      "units_limit": null,
+      "decision": {
+        "action": "stop",
+        "at": "2026-12-04T13:14:52.498443Z",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/3703f44f09f066be6b71d6defad64a7b3fd58261/lab/factory/decisions/SLOPELAB26-A1-R-2c55bd0a-S/W1-SLOPELAB26-synthesis-20261204-r1255-v1/REPORT.md"
+      }
     },
     {
       "id": "rh26-sparse-mesh-window-transport",
@@ -27467,7 +27534,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-04T02:12:59.417623Z",
       "progress_at": null,
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "",
       "verdict": "",
@@ -27511,12 +27578,12 @@
       "target_task": "",
       "target_commit": "",
       "priority": null,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "plan:rh26-integrated-reconstruction-repair-boundary:W2-select-mergelab26-20261204-r1177-v1",
       "question_id": "rh26-integrated-reconstruction-repair-boundary",
-      "title": "At the immutable merged reconstruction snapshot, which of the three previously reviewed local corrections are present, which obligations remain explicit assumptions, and what does the integration establish versus not establish?",
+      "title": "Plan:Rh26 Integrated Reconstruction Repair Boundary:W2 Select Mergelab26 20261204 R1177 V1",
       "kind": "plan",
       "status": "completed",
       "canonical_status": "completed",
@@ -27529,7 +27596,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-04T02:28:17.087481Z",
       "progress_at": null,
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "not-applicable: frozen design only",
       "verdict": "not-applicable: frozen design only",
@@ -27566,19 +27633,19 @@
       "packet": null,
       "review": null,
       "blocker": "",
-      "stop": "One documentary unit, exact independent review and terminal synthesis. Stop if the integrated source does not supply a materially useful boundary beyond the existing three reports, or any exact blob is inaccessible; record the missing item rather than replacing the pin. No experiments, new proofs, derivations, current-manuscript generalization, new mathematical transport or extension of stopped routes.",
-      "success": "One documentary unit. Freeze jimjamzola/RH-Alpoge-Reconstruction merge commit 5a61155c3b5c65e1b0d839704398591cca743b24 (PR #20, merged 2026-11-30T23:23:48Z; base 0e15356b18c4ff65d11252c531096b5562ace68d, head 05359d0554e602aa3cde4f9f8c8009252986ef6d). Read only manuscript/sec5_auxiliary.tex blob 604991486e439abd92cfe7b7e4017d8c24e30577, lines 553–660 (shares,tops); sec14_bessel.tex blob 7260a2e89758bee76b55f5e6104cb0d290d7df5f lines 1164–1240 (term families, pair bound, offdiag, S-KE); sec17_twisted.tex blob 50bb4443894d05a183916005bed24581006b6a63 lines 250–375 (onechar2prop and fibre slots); docs/STATUS.md blob 151a051cf6e7444c58741e4100f0934999692e01 lines 1–36 and 55–113; docs/SOURCE_MANIFEST.md blob eb826502a17d09cb5d156c5d61d0bd36f6483206 lines 1–30. Verify exact identities and compare to the already reviewed repair obligations in the three terminal syntheses and their exact review reports. Build a three-row correction/guard/consumer/remaining-premise table: guard and term-family assumption versus actual construction, uniform counting witness and indexed slots versus supplied hypotheses, bounded rates/mean and realized shares versus joint existence. For the identical sec5 blob, record identity to reviewed PR #4 head rather than repeat the proof. For the other two, inspect only relevant text, not the full source route. Add a fourth documentary boundary row distinguishing reported manuscript compile, formal archive pin, and the remaining conventional internal assumptions. Treat the historical status snapshot as dated evidence, not current external status; don't infer archive equivalence beyond reported manifest. Explicit null control: same local fix or a merged PR is not proof of a supplied global hypothesis, successful Lean replay, or manuscript completeness. Review exact immutable result independently; exclude W1 as substantive designer and any substantive external correction participant. Do not re-run the three audits or verify additional PR #20 changes, the full manuscript, formal archive, or current main.",
+      "stop": "",
+      "success": "",
       "depends_on": [],
       "parent_task_ids": [],
       "target_task": "",
       "target_commit": "",
       "priority": 30,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "MERGELAB26-A1",
       "question_id": "rh26-integrated-reconstruction-repair-boundary",
-      "title": "At the immutable merged reconstruction snapshot, which of the three previously reviewed local corrections are present, which obligations remain explicit assumptions, and what does the integration establish versus not establish?",
+      "title": "MERGELAB26 A1",
       "kind": "research",
       "status": "completed",
       "canonical_status": "completed",
@@ -27591,7 +27658,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-04T02:47:44.095912Z",
       "progress_at": "2026-12-04T02:45:40.477633Z",
-      "checkpoint_count": 1,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "positive-with-scope",
       "verdict": "positive-with-scope",
@@ -27639,8 +27706,8 @@
         "url": "https://github.com/bombadil-labs/research-lab/blob/19bb28ee8e6d60aa6d07289b39685224b8ca9ca7/lab/factory/reviews/MERGELAB26-A1-R-b15a0ccd/W2-MERGELAB26-review-20261204-r1185-v1/REPORT.md"
       },
       "blocker": "",
-      "stop": "One documentary unit, exact independent review and terminal synthesis. Stop if the integrated source does not supply a materially useful boundary beyond the existing three reports, or any exact blob is inaccessible; record the missing item rather than replacing the pin. No experiments, new proofs, derivations, current-manuscript generalization, new mathematical transport or extension of stopped routes.",
-      "success": "One documentary unit. Freeze jimjamzola/RH-Alpoge-Reconstruction merge commit 5a61155c3b5c65e1b0d839704398591cca743b24 (PR #20, merged 2026-11-30T23:23:48Z; base 0e15356b18c4ff65d11252c531096b5562ace68d, head 05359d0554e602aa3cde4f9f8c8009252986ef6d). Read only manuscript/sec5_auxiliary.tex blob 604991486e439abd92cfe7b7e4017d8c24e30577, lines 553–660 (shares,tops); sec14_bessel.tex blob 7260a2e89758bee76b55f5e6104cb0d290d7df5f lines 1164–1240 (term families, pair bound, offdiag, S-KE); sec17_twisted.tex blob 50bb4443894d05a183916005bed24581006b6a63 lines 250–375 (onechar2prop and fibre slots); docs/STATUS.md blob 151a051cf6e7444c58741e4100f0934999692e01 lines 1–36 and 55–113; docs/SOURCE_MANIFEST.md blob eb826502a17d09cb5d156c5d61d0bd36f6483206 lines 1–30. Verify exact identities and compare to the already reviewed repair obligations in the three terminal syntheses and their exact review reports. Build a three-row correction/guard/consumer/remaining-premise table: guard and term-family assumption versus actual construction, uniform counting witness and indexed slots versus supplied hypotheses, bounded rates/mean and realized shares versus joint existence. For the identical sec5 blob, record identity to reviewed PR #4 head rather than repeat the proof. For the other two, inspect only relevant text, not the full source route. Add a fourth documentary boundary row distinguishing reported manuscript compile, formal archive pin, and the remaining conventional internal assumptions. Treat the historical status snapshot as dated evidence, not current external status; don't infer archive equivalence beyond reported manifest. Explicit null control: same local fix or a merged PR is not proof of a supplied global hypothesis, successful Lean replay, or manuscript completeness. Review exact immutable result independently; exclude W1 as substantive designer and any substantive external correction participant. Do not re-run the three audits or verify additional PR #20 changes, the full manuscript, formal archive, or current main.",
+      "stop": "",
+      "success": "",
       "depends_on": [
         "plan:rh26-integrated-reconstruction-repair-boundary:W2-select-mergelab26-20261204-r1177-v1"
       ],
@@ -27650,7 +27717,7 @@
       "target_task": "",
       "target_commit": "",
       "priority": 30,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "MERGELAB26-A1-R-b15a0ccd",
@@ -27668,7 +27735,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-04T03:34:51.093106Z",
       "progress_at": "2026-12-04T03:31:35.796594Z",
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "correct-with-scope",
       "verdict": "correct-with-scope",
@@ -27714,7 +27781,7 @@
       "target_task": "MERGELAB26-A1",
       "target_commit": "b15a0ccd7dd066c12f2a8f16cd95a463be17747f",
       "priority": 20,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "MERGELAB26-A1-R-b15a0ccd-S",
@@ -28973,8 +29040,8 @@
       "admitted_checkpoint_count": 0,
       "summary": "positive-with-scope",
       "verdict": "positive-with-scope",
-      "review_status": "unreviewed",
-      "recorded_review_status": "pending",
+      "review_status": "correct-with-scope",
+      "recorded_review_status": "correct-with-scope",
       "contributors": [
         "W1"
       ],
@@ -29010,7 +29077,12 @@
         "label": "Frozen packet",
         "url": "https://github.com/bombadil-labs/research-lab/blob/6eec9171a8386e86bc95ecb813d35fd0481704f2/lab/factory/decisions/plan%3Arh26-fock-base-maximal-slope-contract%3AW3-select-slopelab26-20261204-r1245-v1/W3-SLOPELAB26-plan-20261204-r1247-v1/PACKET-SLOPELAB26-A1.md"
       },
-      "review": null,
+      "review": {
+        "task_id": "SLOPELAB26-A1-R-2c55bd0a",
+        "target_commit": "2c55bd0a9f20786ee4b2982dbaa69bad53d59779",
+        "status": "correct-with-scope",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/e450e2ae68f3f9ecc63c86283a178858157b818d/lab/factory/reviews/SLOPELAB26-A1-R-2c55bd0a/W3-SLOPELAB26-review-20261204-r1252-v1/REPORT.md"
+      },
       "blocker": "",
       "stop": "Stop after one documentary audit, its exact independent review and terminal synthesis. Narrow or negative if a frozen source is missing, the normalization/metric descent or signed cost is not supported by the stated premises, the cited theorem cannot be adequately scoped, or §18 does not consume the claimed bound. Do not prove the base hypothesis, derive new maximal-slope theorems, rerun external controls, generalize to formal GRH, reopen LATCORE26 or authorize any further unit.",
       "success": "One documentary comparison only, exact independent review and terminal synthesis. Pin old snapshot 1d45f30cc37c442eca003329219b623c5df8e90c and merged PR #36 snapshot 50f84f5d2a2c18df26d946aafc37a385eb3f14c4 in jimjamzola/RH-Alpoge-Reconstruction. Seven frozen source identities: old JustRH/sec15_heights.tex e020e7584b9ba9457e28393f98810e697662817f, sec18_assembly.tex a80f2f8f038aad7c0cde0fb1c7f6d486df16557e, references.bib 9777981c62e1d0a04173fc609f451afd46210cfc; merged same paths eb6c1acc86f98e5a9796bbe92ee9baca0d215aa0, 8a82e40965f90a66479cd4b1e332fa663cbcb7f5, 425e3b543e2402fac7e19b3ac15e58b03fa42b60; merged audit/base_maximal_slope/README.md ffd6b637148c97e813a2547eafb80a55c44dfeb2. PR #36 description is mutable historical provenance; it reports assistant help, controls and successful LaTeX builds, not independent proof certification. Read the old and merged base hypothesis, mean-slope proof and new prop:height-base-max (§15 lines 468–624), audit README and actual §18 V_M bound. Map the exact published steps: integral global hermitian pairing Dh and determinant ideal in doubled degree convention; unnormalized permanent pairing on the minor span, orthonormal-frame and Cauchy–Binet compatibility, highest-vector norm D_nu bounded by d! k^(2d); product normalization, signed determinant powers and -log T_u sum lambda_rho,k; CM compositum and flat preservation of minor images with metric pullback; cited Bost–Chen Prop 1.2 (arXiv:1203.0216, inspect actual proposition if accessible, record version and citation limitations); invariant sublattice with induced metric, orthogonal direct sum maximum, weight and prime bounds uniform in words/windows. Audit the resulting displayed mu_max estimate and which K7/K8 term is actually replaced in §18, retaining the mean slope estimate and separate auxiliary-prime spread. Source-only guard comparisons: removing integrality/metric compatibility invalidates the stated determinant bound; dropping signs or replacing worst slope by mean changes the contract; flat finite base change alone is not metrized descent. These are premise failures, not newly proved counterexamples. No new calculations, derivations, experiments, code execution, formal compilation, proof repair, or broader manuscript sweep. Reviewer reopens all seven pins and actual source proof, checks cited proposition and guard chain, uniformity and remaining assumptions, preserving W2 substantive design exclusion and actual external-assistance provenance uncertainty.",
@@ -29030,8 +29102,8 @@
       "question_id": "rh26-fock-base-maximal-slope-contract",
       "title": "SLOPELAB26 A1 R 2c55bd0a",
       "kind": "review",
-      "status": "ready",
-      "canonical_status": "ready",
+      "status": "completed",
+      "canonical_status": "completed",
       "owner": null,
       "recorded_owner": null,
       "admitted_workers": [],
@@ -29039,19 +29111,42 @@
       "runtime": "unknown",
       "created_at": null,
       "admitted_at": null,
-      "completed_at": null,
-      "progress_at": null,
+      "completed_at": "2026-12-04T12:54:21.847782Z",
+      "progress_at": "2026-12-04T12:49:35.525852Z",
       "checkpoint_count": 0,
       "admitted_checkpoint_count": 0,
-      "summary": "",
-      "verdict": "",
-      "review_status": "unreviewed",
-      "recorded_review_status": "",
-      "contributors": [],
-      "evidence_class": "",
-      "no_continuation": null,
-      "url": null,
-      "artifact": null,
+      "summary": "correct-with-scope",
+      "verdict": "correct-with-scope",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "W3"
+      ],
+      "evidence_class": "exact source-pinned independent documentary review; published conditional argument",
+      "no_continuation": true,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/e450e2ae68f3f9ecc63c86283a178858157b818d/lab/factory/reviews/SLOPELAB26-A1-R-2c55bd0a/W3-SLOPELAB26-review-20261204-r1252-v1/REPORT.md",
+      "artifact": {
+        "commit": "e450e2ae68f3f9ecc63c86283a178858157b818d",
+        "branch": "research/new-project-review",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/e450e2ae68f3f9ecc63c86283a178858157b818d/lab/factory/reviews/SLOPELAB26-A1-R-2c55bd0a/W3-SLOPELAB26-review-20261204-r1252-v1/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/e450e2ae68f3f9ecc63c86283a178858157b818d/lab/factory/reviews/SLOPELAB26-A1-R-2c55bd0a/W3-SLOPELAB26-review-20261204-r1252-v1/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "e450e2ae68f3f9ecc63c86283a178858157b818d",
+            "path": "lab/factory/reviews/SLOPELAB26-A1-R-2c55bd0a/W3-SLOPELAB26-review-20261204-r1252-v1/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/e450e2ae68f3f9ecc63c86283a178858157b818d/lab/factory/reviews/SLOPELAB26-A1-R-2c55bd0a/W3-SLOPELAB26-review-20261204-r1252-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "e450e2ae68f3f9ecc63c86283a178858157b818d",
+            "path": "lab/factory/reviews/SLOPELAB26-A1-R-2c55bd0a/W3-SLOPELAB26-review-20261204-r1252-v1/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/e450e2ae68f3f9ecc63c86283a178858157b818d/lab/factory/reviews/SLOPELAB26-A1-R-2c55bd0a/W3-SLOPELAB26-review-20261204-r1252-v1/RESULT.json"
+          }
+        ]
+      },
       "packet": null,
       "review": null,
       "blocker": "",
@@ -29065,9 +29160,299 @@
       "target_commit": "2c55bd0a9f20786ee4b2982dbaa69bad53d59779",
       "priority": 20,
       "archived_detail": false
+    },
+    {
+      "id": "SLOPELAB26-A1-R-2c55bd0a-S",
+      "question_id": "rh26-fock-base-maximal-slope-contract",
+      "title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "kind": "synthesis",
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-04T13:14:52.498443Z",
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "positive-with-scope: meaningful documentary leverage",
+      "verdict": "positive-with-scope: meaningful documentary leverage",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "W1"
+      ],
+      "evidence_class": "Terminal synthesis of exact independently reviewed documentary source comparison; no new science",
+      "no_continuation": true,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/3703f44f09f066be6b71d6defad64a7b3fd58261/lab/factory/decisions/SLOPELAB26-A1-R-2c55bd0a-S/W1-SLOPELAB26-synthesis-20261204-r1255-v1/REPORT.md",
+      "artifact": {
+        "commit": "3703f44f09f066be6b71d6defad64a7b3fd58261",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/3703f44f09f066be6b71d6defad64a7b3fd58261/lab/factory/decisions/SLOPELAB26-A1-R-2c55bd0a-S/W1-SLOPELAB26-synthesis-20261204-r1255-v1/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/3703f44f09f066be6b71d6defad64a7b3fd58261/lab/factory/decisions/SLOPELAB26-A1-R-2c55bd0a-S/W1-SLOPELAB26-synthesis-20261204-r1255-v1/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "3703f44f09f066be6b71d6defad64a7b3fd58261",
+            "path": "lab/factory/decisions/SLOPELAB26-A1-R-2c55bd0a-S/W1-SLOPELAB26-synthesis-20261204-r1255-v1/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/3703f44f09f066be6b71d6defad64a7b3fd58261/lab/factory/decisions/SLOPELAB26-A1-R-2c55bd0a-S/W1-SLOPELAB26-synthesis-20261204-r1255-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "3703f44f09f066be6b71d6defad64a7b3fd58261",
+            "path": "lab/factory/decisions/SLOPELAB26-A1-R-2c55bd0a-S/W1-SLOPELAB26-synthesis-20261204-r1255-v1/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/3703f44f09f066be6b71d6defad64a7b3fd58261/lab/factory/decisions/SLOPELAB26-A1-R-2c55bd0a-S/W1-SLOPELAB26-synthesis-20261204-r1255-v1/RESULT.json"
+          }
+        ]
+      },
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "",
+      "success": "",
+      "depends_on": [
+        "SLOPELAB26-A1-R-2c55bd0a"
+      ],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
+    },
+    {
+      "id": "ideate:W2-ideate-effective-index-20261204-r1257-v1",
+      "question_id": "",
+      "title": "Ideate:W2 Ideate Effective Index 20261204 R1257 V1",
+      "kind": "ideate",
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-04T13:34:29.572611Z",
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "",
+      "verdict": "",
+      "review_status": "unreviewed",
+      "recorded_review_status": "",
+      "contributors": [
+        "W2"
+      ],
+      "evidence_class": "",
+      "no_continuation": null,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/c01a2e2ced11854cc1341528e9ea28a3a490ea38/lab/factory/proposals/exhaustion-20261204-r1257/W2-ideate-effective-index-20261204-r1257-v1/PROPOSALS.md",
+      "artifact": {
+        "commit": "c01a2e2ced11854cc1341528e9ea28a3a490ea38",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/c01a2e2ced11854cc1341528e9ea28a3a490ea38/lab/factory/proposals/exhaustion-20261204-r1257/W2-ideate-effective-index-20261204-r1257-v1/PROPOSALS.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/c01a2e2ced11854cc1341528e9ea28a3a490ea38/lab/factory/proposals/exhaustion-20261204-r1257/W2-ideate-effective-index-20261204-r1257-v1/PROPOSALS.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "c01a2e2ced11854cc1341528e9ea28a3a490ea38",
+            "path": "lab/factory/proposals/exhaustion-20261204-r1257/W2-ideate-effective-index-20261204-r1257-v1/PROPOSALS.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/c01a2e2ced11854cc1341528e9ea28a3a490ea38/lab/factory/proposals/exhaustion-20261204-r1257/W2-ideate-effective-index-20261204-r1257-v1/PROPOSALS.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "c01a2e2ced11854cc1341528e9ea28a3a490ea38",
+            "path": "lab/factory/proposals/exhaustion-20261204-r1257/W2-ideate-effective-index-20261204-r1257-v1/PROPOSALS.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/c01a2e2ced11854cc1341528e9ea28a3a490ea38/lab/factory/proposals/exhaustion-20261204-r1257/W2-ideate-effective-index-20261204-r1257-v1/PROPOSALS.json"
+          }
+        ]
+      },
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "",
+      "success": "",
+      "depends_on": [],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": null,
+      "archived_detail": false
+    },
+    {
+      "id": "plan:rh26-twisted-effective-dual-index-contract:W3-select-duallab26-20261204-r1259-v1",
+      "question_id": "rh26-twisted-effective-dual-index-contract",
+      "title": "When a projected lattice and a restricted lattice are not self-dual, what information survives in a signed determinant index, what is lost by replacing it with an effective positive length, and how does that affect the conditional target-slope bound?",
+      "kind": "plan",
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-04T13:51:24.225863Z",
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "not-applicable: frozen design only",
+      "verdict": "not-applicable: frozen design only",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "W3"
+      ],
+      "evidence_class": "administrative source-pinned frozen-option copy",
+      "no_continuation": false,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/fba90651f2fa80904c3e458eb37c9fa5d7e8eb55/lab/factory/decisions/plan%3Arh26-twisted-effective-dual-index-contract%3AW3-select-duallab26-20261204-r1259-v1/W3-DUALLAB26-plan-20261204-r1260-v1/REPORT.md",
+      "artifact": {
+        "commit": "fba90651f2fa80904c3e458eb37c9fa5d7e8eb55",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/fba90651f2fa80904c3e458eb37c9fa5d7e8eb55/lab/factory/decisions/plan%3Arh26-twisted-effective-dual-index-contract%3AW3-select-duallab26-20261204-r1259-v1/W3-DUALLAB26-plan-20261204-r1260-v1/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/fba90651f2fa80904c3e458eb37c9fa5d7e8eb55/lab/factory/decisions/plan%3Arh26-twisted-effective-dual-index-contract%3AW3-select-duallab26-20261204-r1259-v1/W3-DUALLAB26-plan-20261204-r1260-v1/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "fba90651f2fa80904c3e458eb37c9fa5d7e8eb55",
+            "path": "lab/factory/decisions/plan:rh26-twisted-effective-dual-index-contract:W3-select-duallab26-20261204-r1259-v1/W3-DUALLAB26-plan-20261204-r1260-v1/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/fba90651f2fa80904c3e458eb37c9fa5d7e8eb55/lab/factory/decisions/plan%3Arh26-twisted-effective-dual-index-contract%3AW3-select-duallab26-20261204-r1259-v1/W3-DUALLAB26-plan-20261204-r1260-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "fba90651f2fa80904c3e458eb37c9fa5d7e8eb55",
+            "path": "lab/factory/decisions/plan:rh26-twisted-effective-dual-index-contract:W3-select-duallab26-20261204-r1259-v1/W3-DUALLAB26-plan-20261204-r1260-v1/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/fba90651f2fa80904c3e458eb37c9fa5d7e8eb55/lab/factory/decisions/plan%3Arh26-twisted-effective-dual-index-contract%3AW3-select-duallab26-20261204-r1259-v1/W3-DUALLAB26-plan-20261204-r1260-v1/RESULT.json"
+          }
+        ]
+      },
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "Stop after one documentary audit, exact independent review and terminal synthesis; narrow/negative if signs, conjugate localization, norm/rank normalization, or consumer contract fail, or source identity is unavailable. Do not establish selected-family uniform bounds, prove base-side or frame hypotheses, rerun controls, extend the manuscript, or infer formal GRH equivalence. No additional unit.",
+      "success": "One source-only audit of merged PR #35, with exact independent review and terminal synthesis. Repository jimjamzola/RH-Alpoge-Reconstruction. Seven immutable file pins (commit, path, blob): edc73c52be3c3a7a96307bb6075cfbc21ea97c8b JustRH/sec17_twisted_defect.tex dc814d8f5ef87860d395450028cc764a4d62a182; 1d45f30cc37c442eca003329219b623c5df8e90c JustRH/sec17_twisted_defect.tex 78f314b9435a2d38e83df54001df61f61e5f9f9d; 1d45f30cc37c442eca003329219b623c5df8e90c audit/twisted_discriminant/README.md eefe11e82611f51c78b449c9c8e2201c2bf882d1; 1d45f30cc37c442eca003329219b623c5df8e90c JustRH/docs/notes/Lemma_P_Twisted_Term_on_a_Matched_Frame.tex 514133ce397fd2d2f34566c036f744c596c2ef3d; 1d45f30cc37c442eca003329219b623c5df8e90c JustRH/docs/notes/Referee_Lemma_P.tex 0ec158bc81ecd7d9df47e865fb59ccf761850ecf; 1d45f30cc37c442eca003329219b623c5df8e90c audit/period_integrality_cost/README.md c89406abc11745e475db81d7b7f24ff516757028; 1d45f30cc37c442eca003329219b623c5df8e90c JustRH/sec18_assembly.tex a80f2f8f038aad7c0cde0fb1c7f6d486df16557e. Read old and merged §17 prop:twisted-disc, lem:twisted-split, lem:twisted-adjoint/eigen, cor:twisted-target and hyp:twisted-frame/base-side, the audit README, original Lemma P/referee comments, PR #28 conventions and actual §18 error consumer. Trace P=pi(M), Lambda=M intersect W, actual hermitian dual P#; nondegenerate W and adjoint-stable ring; full local lattices and conjugate place transport; c_w and c_barw in the same datum; determinant sign -v(det G), effective sum of negative Smith valuations and reverse length; no double-counting of conjugate congruences; D0, m, e_w and ell_w normalization; compare scalar clearing m log a# versus R_eff and R_signed alternatives; check actual e_R bound and separate e_geo, support, rank, selected-frame and uniform mesh obligations. Inspect only existing source controls: rank-one h=uv/2, non-twisted swap example, and published exact examples in README. No fresh calculations, scripts, experiments, new derivations, proof repair, or Lean compilation. Reviewer reopens seven pins, checks original source proof, signs, conjugate datum and normalization, downstream scope and actual contributor exclusions (W2 substantive design). External assistance is reported, not independent certification.",
+      "depends_on": [],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
+    },
+    {
+      "id": "DUALLAB26-A1",
+      "question_id": "rh26-twisted-effective-dual-index-contract",
+      "title": "When a projected lattice and a restricted lattice are not self-dual, what information survives in a signed determinant index, what is lost by replacing it with an effective positive length, and how does that affect the conditional target-slope bound?",
+      "kind": "research",
+      "status": "admitted",
+      "canonical_status": "running",
+      "owner": "W1",
+      "recorded_owner": "W1",
+      "admitted_workers": [
+        "W1"
+      ],
+      "active_attempt_count": 1,
+      "runtime": "unknown",
+      "created_at": "2026-12-04T13:51:24.225863Z",
+      "admitted_at": "2026-12-04T14:06:16.085507Z",
+      "completed_at": null,
+      "progress_at": "2026-12-04T14:06:16.085507Z",
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "When a projected lattice and a restricted lattice are not self-dual, what information survives in a signed determinant index, what is lost by replacing it with an effective positive length, and how does that affect the conditional target-slope bound?",
+      "verdict": "",
+      "review_status": "unreviewed",
+      "recorded_review_status": "",
+      "contributors": [],
+      "evidence_class": "",
+      "no_continuation": null,
+      "url": null,
+      "artifact": null,
+      "packet": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "fba90651f2fa80904c3e458eb37c9fa5d7e8eb55",
+        "path": "lab/factory/decisions/plan:rh26-twisted-effective-dual-index-contract:W3-select-duallab26-20261204-r1259-v1/W3-DUALLAB26-plan-20261204-r1260-v1/PACKET-DUALLAB26-A1.md",
+        "label": "Frozen packet",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/fba90651f2fa80904c3e458eb37c9fa5d7e8eb55/lab/factory/decisions/plan%3Arh26-twisted-effective-dual-index-contract%3AW3-select-duallab26-20261204-r1259-v1/W3-DUALLAB26-plan-20261204-r1260-v1/PACKET-DUALLAB26-A1.md"
+      },
+      "review": null,
+      "blocker": "",
+      "stop": "Stop after one documentary audit, exact independent review and terminal synthesis; narrow/negative if signs, conjugate localization, norm/rank normalization, or consumer contract fail, or source identity is unavailable. Do not establish selected-family uniform bounds, prove base-side or frame hypotheses, rerun controls, extend the manuscript, or infer formal GRH equivalence. No additional unit.",
+      "success": "One source-only audit of merged PR #35, with exact independent review and terminal synthesis. Repository jimjamzola/RH-Alpoge-Reconstruction. Seven immutable file pins (commit, path, blob): edc73c52be3c3a7a96307bb6075cfbc21ea97c8b JustRH/sec17_twisted_defect.tex dc814d8f5ef87860d395450028cc764a4d62a182; 1d45f30cc37c442eca003329219b623c5df8e90c JustRH/sec17_twisted_defect.tex 78f314b9435a2d38e83df54001df61f61e5f9f9d; 1d45f30cc37c442eca003329219b623c5df8e90c audit/twisted_discriminant/README.md eefe11e82611f51c78b449c9c8e2201c2bf882d1; 1d45f30cc37c442eca003329219b623c5df8e90c JustRH/docs/notes/Lemma_P_Twisted_Term_on_a_Matched_Frame.tex 514133ce397fd2d2f34566c036f744c596c2ef3d; 1d45f30cc37c442eca003329219b623c5df8e90c JustRH/docs/notes/Referee_Lemma_P.tex 0ec158bc81ecd7d9df47e865fb59ccf761850ecf; 1d45f30cc37c442eca003329219b623c5df8e90c audit/period_integrality_cost/README.md c89406abc11745e475db81d7b7f24ff516757028; 1d45f30cc37c442eca003329219b623c5df8e90c JustRH/sec18_assembly.tex a80f2f8f038aad7c0cde0fb1c7f6d486df16557e. Read old and merged §17 prop:twisted-disc, lem:twisted-split, lem:twisted-adjoint/eigen, cor:twisted-target and hyp:twisted-frame/base-side, the audit README, original Lemma P/referee comments, PR #28 conventions and actual §18 error consumer. Trace P=pi(M), Lambda=M intersect W, actual hermitian dual P#; nondegenerate W and adjoint-stable ring; full local lattices and conjugate place transport; c_w and c_barw in the same datum; determinant sign -v(det G), effective sum of negative Smith valuations and reverse length; no double-counting of conjugate congruences; D0, m, e_w and ell_w normalization; compare scalar clearing m log a# versus R_eff and R_signed alternatives; check actual e_R bound and separate e_geo, support, rank, selected-frame and uniform mesh obligations. Inspect only existing source controls: rank-one h=uv/2, non-twisted swap example, and published exact examples in README. No fresh calculations, scripts, experiments, new derivations, proof repair, or Lean compilation. Reviewer reopens seven pins, checks original source proof, signs, conjugate datum and normalization, downstream scope and actual contributor exclusions (W2 substantive design). External assistance is reported, not independent certification.",
+      "depends_on": [
+        "plan:rh26-twisted-effective-dual-index-contract:W3-select-duallab26-20261204-r1259-v1"
+      ],
+      "parent_task_ids": [
+        "plan:rh26-twisted-effective-dual-index-contract:W3-select-duallab26-20261204-r1259-v1"
+      ],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
     }
   ],
   "feed": [
+    {
+      "id": "result:plan:rh26-twisted-effective-dual-index-contract:W3-select-duallab26-20261204-r1259-v1:fba90651f2fa80904c3e458eb37c9fa5d7e8eb55",
+      "task_id": "plan:rh26-twisted-effective-dual-index-contract:W3-select-duallab26-20261204-r1259-v1",
+      "question_id": "rh26-twisted-effective-dual-index-contract",
+      "type": "plan",
+      "title": "Twisted Effective Dual Index Contract · Plan",
+      "task_title": "When a projected lattice and a restricted lattice are not self-dual, what information survives in a signed determinant index, what is lost by replacing it with an effective positive length, and how does that affect the conditional target-slope bound?",
+      "summary": "not-applicable: frozen design only",
+      "status": "completed",
+      "verdict": "not-applicable: frozen design only",
+      "at": "2026-12-04T13:51:24.225863Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/fba90651f2fa80904c3e458eb37c9fa5d7e8eb55/lab/factory/decisions/plan%3Arh26-twisted-effective-dual-index-contract%3AW3-select-duallab26-20261204-r1259-v1/W3-DUALLAB26-plan-20261204-r1260-v1/REPORT.md",
+      "evidence_class": "administrative source-pinned frozen-option copy",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": false
+    },
+    {
+      "id": "result:SLOPELAB26-A1-R-2c55bd0a-S:3703f44f09f066be6b71d6defad64a7b3fd58261",
+      "task_id": "SLOPELAB26-A1-R-2c55bd0a-S",
+      "question_id": "rh26-fock-base-maximal-slope-contract",
+      "type": "synthesis",
+      "title": "Fock Base Maximal Slope Contract · Synthesis",
+      "task_title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "summary": "positive-with-scope: meaningful documentary leverage",
+      "status": "completed",
+      "verdict": "positive-with-scope: meaningful documentary leverage",
+      "at": "2026-12-04T13:14:52.498443Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/3703f44f09f066be6b71d6defad64a7b3fd58261/lab/factory/decisions/SLOPELAB26-A1-R-2c55bd0a-S/W1-SLOPELAB26-synthesis-20261204-r1255-v1/REPORT.md",
+      "evidence_class": "Terminal synthesis of exact independently reviewed documentary source comparison; no new science",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": true
+    },
+    {
+      "id": "result:SLOPELAB26-A1-R-2c55bd0a:e450e2ae68f3f9ecc63c86283a178858157b818d",
+      "task_id": "SLOPELAB26-A1-R-2c55bd0a",
+      "question_id": "rh26-fock-base-maximal-slope-contract",
+      "type": "review",
+      "title": "Fock Base Maximal Slope Contract · Review",
+      "task_title": "SLOPELAB26 A1 R 2c55bd0a",
+      "summary": "correct-with-scope",
+      "status": "completed",
+      "verdict": "correct-with-scope",
+      "at": "2026-12-04T12:54:21.847782Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/e450e2ae68f3f9ecc63c86283a178858157b818d/lab/factory/reviews/SLOPELAB26-A1-R-2c55bd0a/W3-SLOPELAB26-review-20261204-r1252-v1/REPORT.md",
+      "evidence_class": "exact source-pinned independent documentary review; published conditional argument",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": true
+    },
     {
       "id": "result:SLOPELAB26-A1:2c55bd0a9f20786ee4b2982dbaa69bad53d59779",
       "task_id": "SLOPELAB26-A1",
@@ -29081,8 +29466,13 @@
       "at": "2026-12-04T12:18:21.099116Z",
       "url": "https://github.com/bombadil-labs/research-lab/blob/2c55bd0a9f20786ee4b2982dbaa69bad53d59779/lab/factory/work/SLOPELAB26-A1/W1-SLOPELAB26-A1-20261204-r1249-v1/REPORT.md",
       "evidence_class": "source-pinned documentary comparison; published conditional argument, no new derivation",
-      "review_status": "unreviewed",
-      "review": null,
+      "review_status": "correct-with-scope",
+      "review": {
+        "task_id": "SLOPELAB26-A1-R-2c55bd0a",
+        "target_commit": "2c55bd0a9f20786ee4b2982dbaa69bad53d59779",
+        "status": "correct-with-scope",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/e450e2ae68f3f9ecc63c86283a178858157b818d/lab/factory/reviews/SLOPELAB26-A1-R-2c55bd0a/W3-SLOPELAB26-review-20261204-r1252-v1/REPORT.md"
+      },
       "no_continuation": true
     },
     {
@@ -29378,7 +29768,7 @@
       "question_id": "rh26-integrated-reconstruction-repair-boundary",
       "type": "research",
       "title": "Integrated Reconstruction Repair Boundary · Research",
-      "task_title": "At the immutable merged reconstruction snapshot, which of the three previously reviewed local corrections are present, which obligations remain explicit assumptions, and what does the integration establish versus not establish?",
+      "task_title": "MERGELAB26 A1",
       "summary": "positive-with-scope",
       "status": "completed",
       "verdict": "positive-with-scope",
@@ -29400,7 +29790,7 @@
       "question_id": "rh26-integrated-reconstruction-repair-boundary",
       "type": "plan",
       "title": "Integrated Reconstruction Repair Boundary · Plan",
-      "task_title": "At the immutable merged reconstruction snapshot, which of the three previously reviewed local corrections are present, which obligations remain explicit assumptions, and what does the integration establish versus not establish?",
+      "task_title": "Plan:Rh26 Integrated Reconstruction Repair Boundary:W2 Select Mergelab26 20261204 R1177 V1",
       "summary": "not-applicable: frozen design only",
       "status": "completed",
       "verdict": "not-applicable: frozen design only",
@@ -30101,62 +30491,6 @@
       "review_status": "not-applicable",
       "review": null,
       "no_continuation": true
-    },
-    {
-      "id": "result:KERC26-A1-R-fb09a928:80b5d3a7e5c928bdfc0f6fd1309f5a914f70357f",
-      "task_id": "KERC26-A1-R-fb09a928",
-      "question_id": "rh26-kernel-cokernel-length-loss",
-      "type": "review",
-      "title": "Kernel Cokernel Length Loss · Review",
-      "task_title": "KERC26 A1 R Fb09a928",
-      "summary": "correct-with-scope",
-      "status": "completed",
-      "verdict": "correct-with-scope",
-      "at": "2026-12-03T06:11:08.103440Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/80b5d3a7e5c928bdfc0f6fd1309f5a914f70357f/lab/factory/reviews/KERC26-A1-R-fb09a928/W1-KERC26-review-20261203-r1037-v1/REPORT.md",
-      "evidence_class": "Independent exact-commit documentary review of six pinned written Lean files; no compilation",
-      "review_status": "not-applicable",
-      "review": null,
-      "no_continuation": true
-    },
-    {
-      "id": "result:KERC26-A1:fb09a928c8434d3545527b44fa005a34559aea54",
-      "task_id": "KERC26-A1",
-      "question_id": "rh26-kernel-cokernel-length-loss",
-      "type": "research",
-      "title": "Kernel Cokernel Length Loss · Research",
-      "task_title": "KERC26 A1",
-      "summary": "positive-with-scope",
-      "status": "completed",
-      "verdict": "positive-with-scope",
-      "at": "2026-12-03T05:29:50.518895Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/fb09a928c8434d3545527b44fa005a34559aea54/lab/factory/work/KERC26-A1/W2-KERC26-A1-20261203-r1034-v1/REPORT.md",
-      "evidence_class": "source-local documentary audit of written Lean proof and typed conjunction consumer",
-      "review_status": "correct-with-scope",
-      "review": {
-        "task_id": "KERC26-A1-R-fb09a928",
-        "target_commit": "fb09a928c8434d3545527b44fa005a34559aea54",
-        "status": "correct-with-scope",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/80b5d3a7e5c928bdfc0f6fd1309f5a914f70357f/lab/factory/reviews/KERC26-A1-R-fb09a928/W1-KERC26-review-20261203-r1037-v1/REPORT.md"
-      },
-      "no_continuation": true
-    },
-    {
-      "id": "result:plan:rh26-kernel-cokernel-length-loss:W3-select-kerc26-20261203-r1030-v1:08e95040038f6178175f5940ce0f2a0efe5c730f",
-      "task_id": "plan:rh26-kernel-cokernel-length-loss:W3-select-kerc26-20261203-r1030-v1",
-      "question_id": "rh26-kernel-cokernel-length-loss",
-      "type": "plan",
-      "title": "Kernel Cokernel Length Loss · Plan",
-      "task_title": "Plan:Rh26 Kernel Cokernel Length Loss:W3 Select Kerc26 20261203 R1030 V1",
-      "summary": "not-applicable: unchanged KERC26-A documentary design, no scientific result",
-      "status": "completed",
-      "verdict": "not-applicable: unchanged KERC26-A documentary design, no scientific result",
-      "at": "2026-12-03T05:14:03.135478Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/08e95040038f6178175f5940ce0f2a0efe5c730f/lab/factory/decisions/plan%3Arh26-kernel-cokernel-length-loss%3AW3-select-kerc26-20261203-r1030-v1/W1-KERC26-plan-20261203-r1032-v1/REPORT.md",
-      "evidence_class": "administrative source-pinned frozen-option copy",
-      "review_status": "not-applicable",
-      "review": null,
-      "no_continuation": false
     }
   ],
   "methods": [
@@ -39469,6 +39803,25 @@
         "evidence_class": ""
       },
       {
+        "id": "artifact:a5461cca4621d7a24e75828eb2d297061ce474b0be574d6396c232a7300d2d80",
+        "type": "ArtifactRevision",
+        "kind": "ArtifactRevision",
+        "label": "RESULT.json",
+        "title": "RESULT.json",
+        "status": "recorded",
+        "summary": "",
+        "scope": "",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/e450e2ae68f3f9ecc63c86283a178858157b818d/lab/factory/reviews/SLOPELAB26-A1-R-2c55bd0a/W3-SLOPELAB26-review-20261204-r1252-v1/RESULT.json",
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
         "id": "artifact:a7973e447e1e6c7fe0ab9558bfb935747a819f8b5c27f52e92399f135055d843",
         "type": "ArtifactRevision",
         "kind": "ArtifactRevision",
@@ -39782,6 +40135,25 @@
         "summary": "",
         "scope": "",
         "url": "https://github.com/bombadil-labs/research-lab/blob/d7f224444145d7353571ccfe6f88112096330570/lab/factory/work/QLEDGER26-A1/W2-QLEDGER26-A1-20261203-r1048-v1/RESULT.json",
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
+        "id": "artifact:b8dc94693de36f88dd8f24bcee27cd647f8f781fbf7b62af7bccad322dc3e358",
+        "type": "ArtifactRevision",
+        "kind": "ArtifactRevision",
+        "label": "RESULT.json",
+        "title": "RESULT.json",
+        "status": "recorded",
+        "summary": "",
+        "scope": "",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/2c55bd0a9f20786ee4b2982dbaa69bad53d59779/lab/factory/work/SLOPELAB26-A1/W1-SLOPELAB26-A1-20261204-r1249-v1/RESULT.json",
         "evidence": [],
         "aliases": [],
         "concepts": [],
@@ -65423,8 +65795,8 @@
         "kind": "Question",
         "label": "Fock Base Maximal Slope Contract",
         "title": "Fock Base Maximal Slope Contract",
-        "status": "review_pending",
-        "summary": "positive-with-scope",
+        "status": "stopped",
+        "summary": "positive-with-scope: meaningful documentary leverage",
         "scope": "",
         "url": null,
         "evidence": [],
@@ -66985,6 +67357,25 @@
         "summary": "",
         "scope": "",
         "url": "https://github.com/bombadil-labs/research-lab/blob/70e8bb0bb3b3175c907991b2e4b43fad81878d28/lab/factory/reviews/HP26-S1-R-cdec6a9a/W1-HP26-S1-review-20261126T0202Z-v1/RESULT.json",
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
+        "id": "review:c4d452f75856a5bf6f2de24290597b0a964d4640ff0c1c0e9f9b5e3c8728e675",
+        "type": "Review",
+        "kind": "Review",
+        "label": "Review · correct-with-scope",
+        "title": "Review · correct-with-scope",
+        "status": "recorded",
+        "summary": "",
+        "scope": "",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/e450e2ae68f3f9ecc63c86283a178858157b818d/lab/factory/reviews/SLOPELAB26-A1-R-2c55bd0a/W3-SLOPELAB26-review-20261204-r1252-v1/RESULT.json",
         "evidence": [],
         "aliases": [],
         "concepts": [],
@@ -157736,9 +158127,9 @@
       }
     ],
     "counts": {
-      "source_nodes": 804,
+      "source_nodes": 807,
       "source_assertions": 912,
-      "nodes": 1049,
+      "nodes": 1052,
       "edges": 1402,
       "dangling_assertions": 0
     },
@@ -158457,7 +158848,7 @@
     "backlog_at": "2026-12-03T14:25:41.956865Z",
     "approval_gate": "approved",
     "authority": "Literature leads and standing questions are proposal material; they do not authorize research.",
-    "url": "https://github.com/bombadil-labs/research-lab/blob/79a4046efed1a21ce5121051c52aca3b254e8ec0/lab/factory/discovery/BACKLOG.json"
+    "url": "https://github.com/bombadil-labs/research-lab/blob/72fa519c5f8a78681fd048b027bf5f47bc6638df/lab/factory/discovery/BACKLOG.json"
   },
   "cultivation": {
     "installed": true,

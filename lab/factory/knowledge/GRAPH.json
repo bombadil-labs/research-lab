@@ -1553,6 +1553,15 @@
       }
     },
     {
+      "id": "artifact:9f27386d2982db4659bc856cfe81384c7cf95eb2210b52e04ba322ff558c87b0",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "b15a0ccd7dd066c12f2a8f16cd95a463be17747f",
+        "path": "lab/factory/work/MERGELAB26-A1/W3-MERGELAB26-A1-20261204-r1181-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:9f5a12c408cdc8f07add5ec3794a0536f50666d1d6b2029b08a8840763e6e6c9",
       "kind": "ArtifactRevision",
       "ref": {
@@ -8230,6 +8239,29 @@
       ]
     },
     {
+      "id": "claim:75f7919ff76c7f88ee55abffc34e81e9f2c643ddc1bffe5e7f3d85dbcd47a77d",
+      "kind": "ClaimRevision",
+      "logical_id": "MERGELAB26-integration-premise-boundary",
+      "statement": "The merged text retains concrete kernel-expansion and row hypotheses, Count and OneChar hypotheses, and top-set proposition conditions; the integration and reported typesetting compile do not verify those downstream premises or a Lean replay.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "domain": "original-archive reconstruction at merge 5a61155c3b5c65e1b0d839704398591cca743b24; frozen source windows only"
+      },
+      "assumptions": [
+        "Source windows, dated status/manifest, attributed PR validation"
+      ],
+      "limitations": [
+        "Does not establish absence of proof elsewhere, archive equivalence, or RH verification."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "391acc7eaae78804ad17a036eab2b2ff14b9629f",
+          "path": "lab/factory/work/MERGELAB26-A1/W3-MERGELAB26-A1-20261204-r1181-v1/SOURCE-LEDGER.md"
+        }
+      ]
+    },
+    {
       "id": "claim:764814d8162666d0e723e77c0be13811a9b072fa1bf9350ff0516f9ffd412fe6",
       "kind": "ClaimRevision",
       "logical_id": "F001-R1:qualification:v1",
@@ -11372,6 +11404,29 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "c6301799189e4dcda43edafed7f544a0fa1cb88b",
           "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/checks.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:ee8f5f3e710750607300905406d9d67ce1b05dc1ef17c7b4a9a25ba0d104e384",
+      "kind": "ClaimRevision",
+      "logical_id": "MERGELAB26-integrated-local-repairs",
+      "statement": "The three previously reviewed local repairs coexist in the pinned merged original-archive manuscript: explicit term partition guard, uniform indexed evaluation-fibre accounting and byte-identical revised top-set sampling argument.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "domain": "original-archive reconstruction at merge 5a61155c3b5c65e1b0d839704398591cca743b24; frozen source windows only"
+      },
+      "assumptions": [
+        "Exact merged source blobs and prior exact local reviews"
+      ],
+      "limitations": [
+        "No new theorem or full manuscript audit."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "391acc7eaae78804ad17a036eab2b2ff14b9629f",
+          "path": "lab/factory/work/MERGELAB26-A1/W3-MERGELAB26-A1-20261204-r1181-v1/SOURCE-LEDGER.md"
         }
       ]
     },
@@ -23731,6 +23786,11 @@
       "id": "question:rh26-formal-germ-unit-factor",
       "kind": "Question",
       "question_id": "rh26-formal-germ-unit-factor"
+    },
+    {
+      "id": "question:rh26-integrated-reconstruction-repair-boundary",
+      "kind": "Question",
+      "question_id": "rh26-integrated-reconstruction-repair-boundary"
     },
     {
       "id": "question:rh26-kernel-cokernel-length-loss",
@@ -37472,6 +37532,30 @@
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
+      "id": "assertion:74d5fb7f682b334927d32410d3a2c19897c210e00bfe3c4bb477aca2c0162bb9",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:75f7919ff76c7f88ee55abffc34e81e9f2c643ddc1bffe5e7f3d85dbcd47a77d"
+        ],
+        "artifact": [
+          "artifact:9f27386d2982db4659bc856cfe81384c7cf95eb2210b52e04ba322ff558c87b0"
+        ],
+        "question": [
+          "question:rh26-integrated-reconstruction-repair-boundary"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "b15a0ccd7dd066c12f2a8f16cd95a463be17747f",
+        "path": "lab/factory/work/MERGELAB26-A1/W3-MERGELAB26-A1-20261204-r1181-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-04T02:47:44.095912Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:7616948b5a612e8eb5c69dbe47852cd2755f4d2d965d571e2dd393e80f99d024",
       "predicate": "reported_in",
       "roles": {
@@ -46433,6 +46517,30 @@
       ]
     },
     {
+      "id": "assertion:ea1d8b087eb300f76e14c14543e0cb1a653db445afd2f1e874339450f8e7af8b",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:ee8f5f3e710750607300905406d9d67ce1b05dc1ef17c7b4a9a25ba0d104e384"
+        ],
+        "artifact": [
+          "artifact:9f27386d2982db4659bc856cfe81384c7cf95eb2210b52e04ba322ff558c87b0"
+        ],
+        "question": [
+          "question:rh26-integrated-reconstruction-repair-boundary"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "b15a0ccd7dd066c12f2a8f16cd95a463be17747f",
+        "path": "lab/factory/work/MERGELAB26-A1/W3-MERGELAB26-A1-20261204-r1181-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-04T02:47:44.095912Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:eaaf9cfb623036cd6b90b2d76b58dcf141d2277e1bb77cff585674997ab2b8e6",
       "predicate": "operation_context",
       "roles": {
@@ -48560,5 +48668,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "2e173d545d7a2ca9fcaf9f57e5b03d35c2174a31c4fab6ad22bae600866ccd23",
-  "content_sha256": "95f5568d4dae27562838a98e17add5c16fab9f97bd67e0089ddd6077fbd617e9"
+  "content_sha256": "929a1cfe6484f8635023a1e14e5045d70ff8bf7c479edb1352ab832dcafae86f"
 }

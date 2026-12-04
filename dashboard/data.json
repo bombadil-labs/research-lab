@@ -2,11 +2,11 @@
   "schema": "bombadil-observatory-v1",
   "meta": {
     "repository": "bombadil-labs/research-lab",
-    "coordination_commit": "bf677a0aebee7f23a10e266764759a5ad4ba8548",
-    "main_commit": "91e2be6416486023ab43e3cd81cec0eefedbdf71",
-    "revision": 1193,
-    "snapshot_at": "2026-12-04T04:28:27Z",
-    "state_updated_at": "2026-12-04T04:27:53.607226Z",
+    "coordination_commit": "04d7acee5140384fa033c496720d84f67279c14f",
+    "main_commit": "ca655bee4780544731263d62ab7a48fd026716e2",
+    "revision": 1196,
+    "snapshot_at": "2026-12-04T04:50:11Z",
+    "state_updated_at": "2026-12-04T04:49:26.109452Z",
     "evidence_at": "2026-12-04T03:50:01.146922Z",
     "last_result_at": "2026-12-04T04:10:08.987294Z",
     "feed_total": 324,
@@ -15,31 +15,31 @@
     "sources": [
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "bf677a0aebee7f23a10e266764759a5ad4ba8548",
+        "commit": "04d7acee5140384fa033c496720d84f67279c14f",
         "path": "lab/factory/POOL.json",
         "label": "Canonical queue",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/bf677a0aebee7f23a10e266764759a5ad4ba8548/lab/factory/POOL.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/04d7acee5140384fa033c496720d84f67279c14f/lab/factory/POOL.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "bf677a0aebee7f23a10e266764759a5ad4ba8548",
+        "commit": "04d7acee5140384fa033c496720d84f67279c14f",
         "path": "lab/factory/knowledge/METHODS.json",
         "label": "Method catalog",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/bf677a0aebee7f23a10e266764759a5ad4ba8548/lab/factory/knowledge/METHODS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/04d7acee5140384fa033c496720d84f67279c14f/lab/factory/knowledge/METHODS.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "bf677a0aebee7f23a10e266764759a5ad4ba8548",
+        "commit": "04d7acee5140384fa033c496720d84f67279c14f",
         "path": "lab/factory/knowledge/GRAPH.json",
         "label": "Knowledge graph",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/bf677a0aebee7f23a10e266764759a5ad4ba8548/lab/factory/knowledge/GRAPH.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/04d7acee5140384fa033c496720d84f67279c14f/lab/factory/knowledge/GRAPH.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "91e2be6416486023ab43e3cd81cec0eefedbdf71",
+        "commit": "ca655bee4780544731263d62ab7a48fd026716e2",
         "path": "lab/factory/STANDING_QUESTIONS.json",
         "label": "Standing questions",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/91e2be6416486023ab43e3cd81cec0eefedbdf71/lab/factory/STANDING_QUESTIONS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/ca655bee4780544731263d62ab7a48fd026716e2/lab/factory/STANDING_QUESTIONS.json"
       }
     ],
     "warnings": [],
@@ -52,13 +52,13 @@
   "lab": {
     "mode": "running",
     "enabled": true,
-    "approval_gate": "awaiting_selection",
+    "approval_gate": "approved",
     "counts": {
-      "programs_total": 52,
-      "programs_open": 0,
-      "tasks_total": 364,
+      "programs_total": 53,
+      "programs_open": 1,
+      "tasks_total": 365,
       "tasks_ready": 0,
-      "tasks_admitted": 0,
+      "tasks_admitted": 1,
       "tasks_blocked": 0,
       "tasks_completed": 361,
       "review_pending": 0,
@@ -68,7 +68,7 @@
     "checkpoint_coverage": "current-admissions",
     "pools": {
       "ordinary": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 3
       },
       "scientific": {
@@ -178,11 +178,11 @@
       {
         "id": "W3",
         "role": "research",
-        "state": "unassigned",
-        "task_id": null,
+        "state": "admitted",
+        "task_id": "plan:rh26-reader-route-and-coverage-map:W3-select-readlab26-20261204-r1193-v1",
         "runtime": "unknown",
         "progress_at": null,
-        "checkpoint_count": null
+        "checkpoint_count": 0
       }
     ],
     "blockers": [],
@@ -384,8 +384,8 @@
         "task_id": ""
       },
       {
-        "id": "W1-propose-readlab26-20261204-r1191-v1:0",
-        "kind": "NotifyProposal",
+        "id": "W3-select-readlab26-20261204-r1193-v1:2",
+        "kind": "NotifyDelegatedSelection",
         "status": "pending",
         "summary": "",
         "task_id": ""
@@ -514,6 +514,56 @@
         }
       ],
       "standing_question_ids": [],
+      "units_consumed": 0,
+      "units_limit": null,
+      "decision": null
+    },
+    {
+      "id": "rh26-reader-route-and-coverage-map",
+      "code": "RH26",
+      "title": "Reader Route And Coverage Map",
+      "domain": "Documentary synthesis and reader-facing proof comprehension",
+      "status": "ready",
+      "standing_project": false,
+      "phase": "Plan admitted",
+      "summary": "Documentary synthesis and reader-facing proof comprehension",
+      "task_ids": [
+        "plan:rh26-reader-route-and-coverage-map:W3-select-readlab26-20261204-r1193-v1"
+      ],
+      "active_tasks": [
+        "plan:rh26-reader-route-and-coverage-map:W3-select-readlab26-20261204-r1193-v1"
+      ],
+      "latest_at": null,
+      "latest_finding": null,
+      "links": {
+        "packet": null,
+        "synthesis": null
+      },
+      "milestones": [
+        {
+          "id": "plan",
+          "label": "Plan",
+          "state": "admitted"
+        },
+        {
+          "id": "research",
+          "label": "Investigate",
+          "state": "not-recorded"
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "state": "not-recorded"
+        },
+        {
+          "id": "synthesis",
+          "label": "Synthesize",
+          "state": "not-recorded"
+        }
+      ],
+      "standing_question_ids": [
+        "SQ-RH-UNDERSTANDING"
+      ],
       "units_consumed": 0,
       "units_limit": null,
       "decision": null
@@ -27577,6 +27627,47 @@
       "target_task": "",
       "target_commit": "",
       "priority": null,
+      "archived_detail": false
+    },
+    {
+      "id": "plan:rh26-reader-route-and-coverage-map:W3-select-readlab26-20261204-r1193-v1",
+      "question_id": "rh26-reader-route-and-coverage-map",
+      "title": "Can the already reviewed explanations be organized into a short, source-version-aware reading route from the local arithmetic constructions to the actual arithmetic/analytic contradiction, without implying that unresolved dependency edges have been proved?",
+      "kind": "plan",
+      "status": "admitted",
+      "canonical_status": "running",
+      "owner": "W3",
+      "recorded_owner": "W3",
+      "admitted_workers": [
+        "W3"
+      ],
+      "active_attempt_count": 1,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": "2026-12-04T04:49:26.109452Z",
+      "completed_at": null,
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "Can the already reviewed explanations be organized into a short, source-version-aware reading route from the local arithmetic constructions to the actual arithmetic/analytic contradiction, without implying that unresolved dependency edges have been proved?",
+      "verdict": "",
+      "review_status": "unreviewed",
+      "recorded_review_status": "",
+      "contributors": [],
+      "evidence_class": "",
+      "no_continuation": null,
+      "url": null,
+      "artifact": null,
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "One documentary unit and one exact independent review then terminal synthesis. Stop as no-added-leverage if it reduces to ATLAS26 or an unstructured list of previous reports, if no distinct reader-route coverage distinction survives, or if a claimed connection cannot be substantiated; retain the honest missing edge, not a new investigation. No new source files, tests, theorem construction or follow-on.",
+      "success": "One bounded documentary unit, using only the following twelve already admitted terminal synthesis reports and their exact independent reviews/primary-source windows already pinned in those reports; no fresh source traversal. Freeze at most twelve cards in three lanes: (1) inspected written arithmetic mechanisms (GERM integral witness to evaluation to valuation; DIVCHAIN local conjunction with missing LinkDIV adapter; LATCORE signed floor/length and separate maximum-slope bound; RELAY-A ASK/gain/loss assembly with Lo including IO; COINV, WEIL and KERC as nearby local mechanisms, explicitly not established suppliers of this path), (2) RELAY-B/ATLAS shared selected family and same witness, whole windows and contradiction, (3) TRUST/CERTLAB/MERGELAB version and verification boundary, with merged reconstruction fixes in a separate documentary lane. Exact evidence pins:\nATLAS26-A1-R-e0d0843d-S 55bf120702005dd07296ba9eefd47a016d89c0bb:lab/factory/decisions/ATLAS26-A1-R-e0d0843d-S/W3-ATLAS26-A1-synthesis-20261128T1848Z-v1/REPORT.md\nRELAY26-A1-R-ad1424ca-S 274799f7cc608efc275e1c2ca14d142a8b6872a3:lab/factory/decisions/RELAY26-A1-R-ad1424ca-S/W2-RELAY26-A1-synthesis-20261128T0628Z-v1/REPORT.md\nRELAY26-B1-R-4c1039cc-S 1718e4acd4213241e359448ee8f8204315cc35b8:lab/factory/decisions/RELAY26-B1-R-4c1039cc-S/W3-RELAY26-B1-synthesis-20261128T0749Z-v1/REPORT.md\nLATCORE26-A1-R-cbf32e13-S b99b3343bdbd7e26d232d4abe94e61915796d47f:lab/factory/decisions/LATCORE26-A1-R-cbf32e13-S/W2-LATCORE26-synthesis-20261202-r944-v1/REPORT.md\nDIVCHAIN26-A1-R-52dfa7c9-S 33b166e183075b72faf8312b2a58433f24ece0a2:lab/factory/decisions/DIVCHAIN26-A1-R-52dfa7c9-S/W2-DIVCHAIN26-synthesis-20261202-r958-v1/REPORT.md\nGERM26-A1-R-545aa3d6-S 988fd52accc0c24cbe9027bb273866bcce42a88a:lab/factory/decisions/GERM26-A1-R-545aa3d6-S/W2-GERM26-synthesis-20261202-r979-v1/REPORT.md\nCOINV26-A1-R-b975feb5-S 8910aead6a41589f8290179519a203e4622c00b1:lab/factory/decisions/COINV26-A1-R-b975feb5-S/W2-COINV26-synthesis-20261203-r1000-v1/REPORT.md\nWEIL26-A1-R-0f801d45-S ae7aad3c4b525a533a948773f9c52acfdf3e2b75:lab/factory/decisions/WEIL26-A1-R-0f801d45-S/W2-WEIL26-synthesis-20261203-r1026-v1/REPORT.md\nKERC26-A1-R-fb09a928-S 3c46644eac9684bd1c6ded605cd1ef3a19327a79:lab/factory/decisions/KERC26-A1-R-fb09a928-S/W2-KERC26-synthesis-20261203-r1040-v1/REPORT.md\nCERTLAB26-A1-R-456163eb-S 7fcee31d94d91ede8055a70176c7a2d5b5c59eaa:lab/factory/decisions/CERTLAB26-A1-R-456163eb-S/W2-CERTLAB26-synthesis-20261203-r1145-v1/REPORT.md\nTRUST26-A1-R-9794035a-S 787e75ed403e8dd919de1d78b8d1a4cf8274831a:lab/factory/decisions/TRUST26-A1-R-9794035a-S/W1-TRUST26-synthesis-20261202-r923-v1/REPORT.md\nMERGELAB26-A1-R-b15a0ccd-S 0fc8c329734a32f16ca0c1f0df281dbaabb502cf:lab/factory/decisions/MERGELAB26-A1-R-b15a0ccd-S/W3-MERGELAB26-synthesis-20261204-r1188-v1/REPORT.md\nConstruct a two-page reader itinerary or equivalent compact diagram + coverage table: every directed mathematical edge has an exact reviewed supplier and consumer from the same identified source snapshot, or is expressly unresolved/conditional; an editorial reading-order arrow has a different notation. If source identity across pins is not demonstrated, no cross-version mathematical edge. Label each card 'local written proof', 'stated/supplied contract', 'reviewed explanatory composition', or 'reported verification only' with its scope. Use a guard-preservation review checklist: (a) no fabricated local-to-global LinkDIV/Val/denominator or theta bridge; (b) no replacement of common-family/threshold/whole-window obligations by sparse success; (c) no conflation of conventional merge with formal verification. Include a small source-locality index of where to read next, not a new investigation. Independent reviewer checks all twelve terminal pins and exact cited prior review sections, each claimed edge, and compares the new diagram against ATLAS26's existing six-card deliverable. No experiment, new derivation, formal replay, external write, graph alteration or opening of stopped routes.",
+      "depends_on": [],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
       "archived_detail": false
     }
   ],
@@ -152522,7 +152613,7 @@
             "url": "https://github.com/bombadil-labs/research-lab/blob/f4d46f5eb4b62533fb164b3925008025159dc68e/lab/factory/decisions/LIFT26-U1-R-58eec6ea-S/W1-LIFT26-U1S-20261124T0705Z-f8q3/REPORT.md"
           }
         ],
-        "url": "https://github.com/bombadil-labs/research-lab/blob/91e2be6416486023ab43e3cd81cec0eefedbdf71/lab/factory/STANDING_QUESTIONS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/ca655bee4780544731263d62ab7a48fd026716e2/lab/factory/STANDING_QUESTIONS.json"
       }
     ],
     "proposals": [
@@ -153149,9 +153240,9 @@
       }
     ],
     "backlog_at": "2026-12-03T14:25:41.956865Z",
-    "approval_gate": "awaiting_selection",
+    "approval_gate": "approved",
     "authority": "Literature leads and standing questions are proposal material; they do not authorize research.",
-    "url": "https://github.com/bombadil-labs/research-lab/blob/bf677a0aebee7f23a10e266764759a5ad4ba8548/lab/factory/discovery/BACKLOG.json"
+    "url": "https://github.com/bombadil-labs/research-lab/blob/04d7acee5140384fa033c496720d84f67279c14f/lab/factory/discovery/BACKLOG.json"
   },
   "cultivation": {
     "installed": true,

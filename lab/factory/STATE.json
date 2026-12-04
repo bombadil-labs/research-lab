@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 1224,
-  "updated_at": "2026-12-04T08:27:12.969050Z",
+  "revision": 1226,
+  "updated_at": "2026-12-04T08:30:57.160459Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Preparing one proposal slate for new research; authorized work, cultivation and independent visitors continue.",
+  "summary": "New research awaits explicit selection of proposal options: MESHLAB26-A. Authorized work, cultivation and independent visitors continue; no new agenda is activated.",
   "active_assignment": null,
   "questions": [
     {
@@ -1572,33 +1572,35 @@
   "latest_synthesis_url": "https://github.com/bombadil-labs/research-lab/blob/d451339f039c2fa91c5b425e77fd8f0c2b1188d2/lab/factory/decisions/READCHECK26-A1-R-a413c421-S/W3-READCHECK26-synthesis-20261204-r1220-v1/REPORT.md",
   "outbox_status_counts": {
     "not-required": 35,
-    "pending": 30,
+    "pending": 31,
     "superseded": 39,
     "verified": 172
   },
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
-    "ordinary": 1,
+    "ordinary": 0,
     "maintenance": 0,
     "visitor": 0,
     "with_accepted_checkpoints": 0,
     "ready_tasks": 1,
-    "admissions": [
-      {
-        "task_id": "ideate:W2-ideate-JustRH-mesh-20261204-r1222-v1",
-        "worker_id": "W2",
-        "pool": "ordinary",
-        "kind": "ideate",
-        "admission_status": "held",
-        "accepted_checkpoints": 0,
-        "progress_status": "no-checkpoint-recorded",
-        "runtime_status": "not-established-by-admission"
-      }
-    ]
+    "admissions": []
   },
   "proposal_gate": {
-    "status": "preparing_proposal",
+    "status": "awaiting_selection",
     "scope": "new-research",
-    "task_id": "ideate:W2-ideate-JustRH-mesh-20261204-r1222-v1"
+    "proposal_commit": "82e8d6fbbe21d17982a1b93f257396f9ff738f50",
+    "proposed_ids": [
+      "MESHLAB26-A"
+    ],
+    "background_obligations": [
+      {
+        "kind": "maintenance",
+        "question_id": "graph-validation",
+        "status": "ready",
+        "target_commit": null,
+        "target_methods": [],
+        "task_id": "maint:CURATOR-open-f6681adf-76ac-8321-9fe0-8fb5448b9e83-r1223"
+      }
+    ]
   }
 }

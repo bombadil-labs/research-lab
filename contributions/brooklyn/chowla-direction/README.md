@@ -5,6 +5,15 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
+**Latest finite diagnostic (December 4):** an
+[actual weighted-box approximation probe](weighted-approximation/FINDINGS.md)
+tests the extra shifted sign in a separate Vaughan route. At the largest tested
+box, a rank-64 SVD fit still leaves 58.09% weighted absolute error; 181 components
+are needed for 90% of the weighted squared norm. The code, frozen protocol and
+results are included. This finite, restricted-regime observation deprioritizes
+that particular approximation strategy; it supplies no asymptotic obstruction,
+new cancellation bound, or change to the fully lit reduction below.
+
 **Executed follow-up:** Brooklyn subsequently authorized a bounded contributor
 investigation. The [Gram-lattice probe](gram-probe/FINDINGS.md) now records an
 exact encoding, a scoped obstruction to using its integrality/index alone,

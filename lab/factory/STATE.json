@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 1261,
-  "updated_at": "2026-12-04T13:47:20.991036Z",
+  "revision": 1262,
+  "updated_at": "2026-12-04T13:48:26.266562Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Admissions: 0 ordinary, 0 maintenance, 0 visitors; 1 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
+  "summary": "Admissions: 1 ordinary, 0 maintenance, 0 visitors; 0 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
   "active_assignment": null,
   "questions": [
     {
@@ -1657,12 +1657,23 @@
   },
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
-    "ordinary": 0,
+    "ordinary": 1,
     "maintenance": 0,
     "visitor": 0,
     "with_accepted_checkpoints": 0,
-    "ready_tasks": 1,
-    "admissions": []
+    "ready_tasks": 0,
+    "admissions": [
+      {
+        "task_id": "plan:rh26-twisted-effective-dual-index-contract:W3-select-duallab26-20261204-r1259-v1",
+        "worker_id": "W3",
+        "pool": "ordinary",
+        "kind": "plan",
+        "admission_status": "held",
+        "accepted_checkpoints": 0,
+        "progress_status": "no-checkpoint-recorded",
+        "runtime_status": "not-established-by-admission"
+      }
+    ]
   },
   "proposal_gate": {
     "status": "approved",

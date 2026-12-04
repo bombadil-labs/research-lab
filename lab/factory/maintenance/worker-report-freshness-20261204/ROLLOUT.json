@@ -1,0 +1,172 @@
+{
+  "schema": "lab-worker-reporting-rollout-v1",
+  "prompt_readbacks_verified_at": "2026-12-04T16:07:19Z",
+  "authorization": {
+    "decision_ref": "current-chat:2026-12-04:Myk:worker-report-freshness",
+    "user_words": "yeah, go ahead and make any adjustments you deem necessary please"
+  },
+  "implementation": {
+    "pull_request": 71,
+    "head_commit": "c377f47f60821fcbb89053728f66f1ca1db3d8e9",
+    "merge_commit": "521297424ad67a2e7930c2ce98b05a8f5b7efec0",
+    "local_tests": 657,
+    "new_reporting_tests": 17,
+    "ci_run_id": 47372138031,
+    "ci_conclusion": "success",
+    "independent_engineering_review": "Reviewed canonical freshness, historical recovery isolation, scheduler association, actor metadata, large-file fallback and prompt rollout; no remaining blockers"
+  },
+  "diagnosis": {
+    "earlier_claim": "The previous chat asserted that W3 was reporting stale information.",
+    "qualification": "Current scheduler evidence did not establish that claim. Initial peek showed W3's previous published result and its newer recorded invocation were different runs. It did not identify why the old memory blocker resurfaced.",
+    "initial_w3_recorded_run": "bed71e68-b380-832d-a362-6ca4af9efc11",
+    "initial_w3_result_run": "a3be5167-aa84-832d-b052-da0ade867d97",
+    "initial_w3_result_created_at": "2026-12-04T14:57:02.827213Z",
+    "canonical_review": {
+      "task_id": "method-review:a2591ccf48feb5b22d405437",
+      "status": "completed",
+      "completed_at": "2026-11-27T17:46:34.881226Z",
+      "observed_at_coordination_commit": "4f3cb7a04d4fc847c5b725c02d0a3bfbbf7ff336",
+      "observed_revision": 1276
+    },
+    "root_cause": "unestablished; no assertion about interface delivery or current worker process liveness"
+  },
+  "automations": [
+    {
+      "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
+      "title": "Research Pool · Worker 3",
+      "prompt_before_sha256": "43f76bcbdff06569784ac5c9400ecb6464f585dd0d8b5f66c2c119981a4244cc",
+      "prompt_after_sha256": "43caaf0dfe06027d338778bec3c2b4b2225296e9071494d1e7a95a033757b858",
+      "updated_at": "2026-12-04T16:07:09.114372+00:00",
+      "changed_fields": [
+        "prompt"
+      ],
+      "verified_unchanged_fields": [
+        "schedule",
+        "is_enabled",
+        "timing_mode",
+        "default_timezone",
+        "title",
+        "environment_selection",
+        "environments",
+        "thread_mode"
+      ],
+      "prior_body_preserved": true,
+      "exact_readback_verified": true
+    },
+    {
+      "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
+      "title": "Research Pool · Worker 2",
+      "prompt_before_sha256": "bcce94674c9fdabdee89dcb4b404fec62ff0ad1bc2adac08f3f142f670331db3",
+      "prompt_after_sha256": "870a34ce192c9d8366a2052f324dd4c9282eab30454325dad0e10ece8d868ad3",
+      "updated_at": "2026-12-04T16:07:11.118203+00:00",
+      "changed_fields": [
+        "prompt"
+      ],
+      "verified_unchanged_fields": [
+        "schedule",
+        "is_enabled",
+        "timing_mode",
+        "default_timezone",
+        "title",
+        "environment_selection",
+        "environments",
+        "thread_mode"
+      ],
+      "prior_body_preserved": true,
+      "exact_readback_verified": true
+    },
+    {
+      "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
+      "title": "Research Pool · Worker 1",
+      "prompt_before_sha256": "8815dfeeaa76aee64ac63a103cce0ee66fa1fcb1b5fcb2b96769aa8e90ed1111",
+      "prompt_after_sha256": "192211cdec792fc2144620d64b04a6aef4e9056b74a494e01b042c52f6d10389",
+      "updated_at": "2026-12-04T16:07:13.015304+00:00",
+      "changed_fields": [
+        "prompt"
+      ],
+      "verified_unchanged_fields": [
+        "schedule",
+        "is_enabled",
+        "timing_mode",
+        "default_timezone",
+        "title",
+        "environment_selection",
+        "environments",
+        "thread_mode"
+      ],
+      "prior_body_preserved": true,
+      "exact_readback_verified": true
+    },
+    {
+      "automation_id": "Automation_6671aff3269081919b1815c32a757238",
+      "title": "Research Pool · Daily Health",
+      "prompt_before_sha256": "c8bacab57ccc4396a3f72aea8aeab2f08d18949c9d9aa9720c0e25a7078470e6",
+      "prompt_after_sha256": "360ac348be2f96eee27911de48ddc5490301d53daf447a267450fbb9ef37f112",
+      "updated_at": "2026-12-04T16:07:16.543521+00:00",
+      "changed_fields": [
+        "prompt"
+      ],
+      "verified_unchanged_fields": [
+        "schedule",
+        "is_enabled",
+        "timing_mode",
+        "default_timezone",
+        "title",
+        "environment_selection",
+        "environments",
+        "thread_mode"
+      ],
+      "prior_body_preserved": true,
+      "exact_readback_verified": true
+    },
+    {
+      "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+      "title": "Research Lab · Graph Cultivation",
+      "prompt_before_sha256": "c2a5f5c1694844b5c8077a365cac38c64927179093a02916da6b015d77219653",
+      "prompt_after_sha256": "1e3d17eea4d49b617d383ef126dbd22889459d468dc9f0bad71b66d7703dd19c",
+      "updated_at": "2026-12-04T16:07:18.408561+00:00",
+      "changed_fields": [
+        "prompt"
+      ],
+      "verified_unchanged_fields": [
+        "schedule",
+        "is_enabled",
+        "timing_mode",
+        "default_timezone",
+        "title",
+        "environment_selection",
+        "environments",
+        "thread_mode"
+      ],
+      "prior_body_preserved": true,
+      "exact_readback_verified": true
+    }
+  ],
+  "prompt_composition": {
+    "prefix_commit": "521297424ad67a2e7930c2ce98b05a8f5b7efec0",
+    "prefix_path": "lab/factory/engine/WORKER_REPORTING_PROMPT.md",
+    "composition": "prefix bytes, one newline, exact previous live prompt bytes",
+    "old_role_bodies_preserved": true,
+    "reason": "Some original HEALTH and retry restrictions are not fully centralized. The reporting prefix supersedes historical current-state prose without deleting original admission or scientific restrictions."
+  },
+  "cultivation_registration": {
+    "authorization_id": "register-curator-report-freshness-20261204T160719Z",
+    "observation_ref": {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "e45eb80a768b885655a3f026be7868b3ebd95863",
+      "path": "lab/factory/cultivation/observations/worker-report-freshness-20261204T160719Z.json"
+    },
+    "receipt_path": "lab/factory/receipts/FRONT_DESK/register-curator-report-freshness-20261204T160719Z.json",
+    "receipt_branch": "research/project-coordination",
+    "completion_rule": "Read a fresh canonical head and verify this exact accepted receipt and registered prompt hash; a prompt update or committed authorization alone is not acceptance."
+  },
+  "boundaries": {
+    "model_or_effort_setters_used": false,
+    "model_or_effort_readback": "not exposed by scheduler; preserved by omission",
+    "schedules_changed": false,
+    "canonical_pool_edited_directly": false,
+    "new_research_or_recurring_jobs_created": false,
+    "post_rollout_worker_execution_claimed": false,
+    "interface_historical_message_handling_changed": false
+  }
+}

@@ -2,11 +2,11 @@
   "schema": "bombadil-observatory-v1",
   "meta": {
     "repository": "bombadil-labs/research-lab",
-    "coordination_commit": "11fb6d1f1cb329124f38c6e6803ab7b57a2ec00f",
+    "coordination_commit": "8a6eb6959deb5aec813977ff5b5b925177f1ca91",
     "main_commit": "ca655bee4780544731263d62ab7a48fd026716e2",
-    "revision": 1198,
-    "snapshot_at": "2026-12-04T04:58:24Z",
-    "state_updated_at": "2026-12-04T04:56:38.418063Z",
+    "revision": 1199,
+    "snapshot_at": "2026-12-04T05:05:33Z",
+    "state_updated_at": "2026-12-04T05:04:59.270153Z",
     "evidence_at": "2026-12-04T03:50:01.146922Z",
     "last_result_at": "2026-12-04T04:54:31.638803Z",
     "feed_total": 325,
@@ -15,24 +15,24 @@
     "sources": [
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "11fb6d1f1cb329124f38c6e6803ab7b57a2ec00f",
+        "commit": "8a6eb6959deb5aec813977ff5b5b925177f1ca91",
         "path": "lab/factory/POOL.json",
         "label": "Canonical queue",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/11fb6d1f1cb329124f38c6e6803ab7b57a2ec00f/lab/factory/POOL.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/8a6eb6959deb5aec813977ff5b5b925177f1ca91/lab/factory/POOL.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "11fb6d1f1cb329124f38c6e6803ab7b57a2ec00f",
+        "commit": "8a6eb6959deb5aec813977ff5b5b925177f1ca91",
         "path": "lab/factory/knowledge/METHODS.json",
         "label": "Method catalog",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/11fb6d1f1cb329124f38c6e6803ab7b57a2ec00f/lab/factory/knowledge/METHODS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/8a6eb6959deb5aec813977ff5b5b925177f1ca91/lab/factory/knowledge/METHODS.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "11fb6d1f1cb329124f38c6e6803ab7b57a2ec00f",
+        "commit": "8a6eb6959deb5aec813977ff5b5b925177f1ca91",
         "path": "lab/factory/knowledge/GRAPH.json",
         "label": "Knowledge graph",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/11fb6d1f1cb329124f38c6e6803ab7b57a2ec00f/lab/factory/knowledge/GRAPH.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/8a6eb6959deb5aec813977ff5b5b925177f1ca91/lab/factory/knowledge/GRAPH.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
@@ -57,8 +57,8 @@
       "programs_total": 53,
       "programs_open": 1,
       "tasks_total": 366,
-      "tasks_ready": 1,
-      "tasks_admitted": 0,
+      "tasks_ready": 0,
+      "tasks_admitted": 1,
       "tasks_blocked": 0,
       "tasks_completed": 362,
       "review_pending": 0,
@@ -68,11 +68,11 @@
     "checkpoint_coverage": "current-admissions",
     "pools": {
       "ordinary": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 3
       },
       "scientific": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 2
       },
       "maintenance": {
@@ -160,11 +160,11 @@
       {
         "id": "W1",
         "role": "research",
-        "state": "unassigned",
-        "task_id": null,
+        "state": "admitted",
+        "task_id": "READLAB26-A1",
         "runtime": "unknown",
-        "progress_at": null,
-        "checkpoint_count": null
+        "progress_at": "2026-12-04T05:04:59.270153Z",
+        "checkpoint_count": 0
       },
       {
         "id": "W2",
@@ -405,7 +405,7 @@
       "domain": "Documentary synthesis and reader-facing proof comprehension",
       "status": "ready",
       "standing_project": false,
-      "phase": "Research ready",
+      "phase": "Research admitted",
       "summary": "not-applicable: frozen design only",
       "task_ids": [
         "plan:rh26-reader-route-and-coverage-map:W3-select-readlab26-20261204-r1193-v1",
@@ -414,7 +414,7 @@
       "active_tasks": [
         "READLAB26-A1"
       ],
-      "latest_at": "2026-12-04T04:54:31.638803Z",
+      "latest_at": "2026-12-04T05:04:59.270153Z",
       "latest_finding": {
         "title": "Can the already reviewed explanations be organized into a short, source-version-aware reading route from the local arithmetic constructions to the actual arithmetic/analytic contradiction, without implying that unresolved dependency edges have been proved?",
         "summary": "not-applicable: frozen design only",
@@ -435,7 +435,7 @@
         {
           "id": "research",
           "label": "Investigate",
-          "state": "pending"
+          "state": "admitted"
         },
         {
           "id": "review",
@@ -27703,17 +27703,19 @@
       "question_id": "rh26-reader-route-and-coverage-map",
       "title": "Can the already reviewed explanations be organized into a short, source-version-aware reading route from the local arithmetic constructions to the actual arithmetic/analytic contradiction, without implying that unresolved dependency edges have been proved?",
       "kind": "research",
-      "status": "ready",
-      "canonical_status": "ready",
-      "owner": null,
-      "recorded_owner": null,
-      "admitted_workers": [],
-      "active_attempt_count": 0,
+      "status": "admitted",
+      "canonical_status": "running",
+      "owner": "W1",
+      "recorded_owner": "W1",
+      "admitted_workers": [
+        "W1"
+      ],
+      "active_attempt_count": 1,
       "runtime": "unknown",
       "created_at": "2026-12-04T04:54:31.638803Z",
-      "admitted_at": null,
+      "admitted_at": "2026-12-04T05:04:59.270153Z",
       "completed_at": null,
-      "progress_at": null,
+      "progress_at": "2026-12-04T05:04:59.270153Z",
       "checkpoint_count": 0,
       "admitted_checkpoint_count": 0,
       "summary": "Can the already reviewed explanations be organized into a short, source-version-aware reading route from the local arithmetic constructions to the actual arithmetic/analytic contradiction, without implying that unresolved dependency edges have been proved?",
@@ -153319,7 +153321,7 @@
     "backlog_at": "2026-12-03T14:25:41.956865Z",
     "approval_gate": "approved",
     "authority": "Literature leads and standing questions are proposal material; they do not authorize research.",
-    "url": "https://github.com/bombadil-labs/research-lab/blob/11fb6d1f1cb329124f38c6e6803ab7b57a2ec00f/lab/factory/discovery/BACKLOG.json"
+    "url": "https://github.com/bombadil-labs/research-lab/blob/8a6eb6959deb5aec813977ff5b5b925177f1ca91/lab/factory/discovery/BACKLOG.json"
   },
   "cultivation": {
     "installed": true,

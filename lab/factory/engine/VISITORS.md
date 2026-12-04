@@ -1,5 +1,19 @@
 # Bounded visitor reviews
 
+## Ready-review dispatch — December 3, 2026
+
+Myk now authorizes visitors whenever reviews are waiting. Enabled version 1 of
+`CONTROL.visitor_policy.review_dispatch` routes ready exact method and result
+reviews to fresh visitors by default, even when residents remain eligible.
+Follow [REVIEW_DISPATCH.md](REVIEW_DISPATCH.md) at each wake and immediately after
+an accepted result or handoff creates a review. The ready path needs no invented
+deadlock or unavailability evidence. Existing recovery paths below still govern
+interrupted work; all real independence, exact-target and admission checks remain.
+
+Residents concentrate on research, planning and synthesis, with documented
+eligible fallback only when visitor execution genuinely cannot proceed. The
+three-visitor capacity is unchanged. No recurring visitor schedule is created.
+
 ## Standing recovery authorization — November 27, 2026
 
 Myk now authorizes fresh visitors whenever an existing review is blocked, plus
@@ -139,8 +153,8 @@ pilot grant unchanged, and never grant the disabled same-thread pilot authority.
 
 `visitor_policy.max_concurrent` permits integers 1–3. The separately bounded pool
 is opt-in through `CONTROL.budgets.max_running_visitor_tasks` (also 1–3). Only a
-registered visitor with an exact matching method-review grant consumes it. A
-visitor-like label or ordinary worker cannot gain an extra slot. Normal workers
+registered visitor with an exact matching method- or result-review grant consumes
+it. A visitor-like label or ordinary worker cannot gain an extra slot. Normal workers
 retain three admissions, at most two scientific tasks; maintenance retains one.
 The separate pool is for these finite exact reviews, not extra research units.
 

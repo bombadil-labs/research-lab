@@ -12,6 +12,11 @@ This recovery authority covers bounded visitor provisioning and routine operatio
 
 ## Fresh visitors for blocked reviews
 
+The December 3 [visitor-first dispatch policy](REVIEW_DISPATCH.md) additionally
+authorizes fresh visitors for ready exact reviews before they become blocked.
+Its opt-in is separate from the recovery conditions below. A waiting review does
+not need a fabricated contributor conflict or reviewer-unavailable record.
+
 The front desk and the delegated provisioners listed in CONTROL.visitor_policy.standing_authorization may provision a visitor whenever an existing exact review is blocked by contributor independence or interrupted/unavailable reviewer execution. Use the current VISITORS.md contract. Preserve every actual exclusion; never label an eligible reviewer a contributor merely to meet a gate. Inspect live attempts and original artifacts before recovery; elapsed time alone is not proof of death. A review requiring missing evidence remains honestly unresolved if a visitor cannot obtain it.
 
 The provisioning exception permits a focused topic branch and reviewed merge containing only the exact visitor grant, blocker/exclusion evidence, actual fresh spawn observation, and necessary operational documentation. Preserve every consumed grant unchanged. Record the real provisioner identity in the observation; do not impersonate FRONT_DESK. Create a distinct collaboration execution with fork_turns=none, no inherited mathematical context, one immutable target and one unique command lane. The visitor waits for trusted main readback and accepted gateway admission. Keep the existing three-visitor capacity, ordinary limits and bounded recovery attempts.

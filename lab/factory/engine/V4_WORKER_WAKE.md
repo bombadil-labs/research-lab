@@ -1,5 +1,14 @@
 # Dual-mode wake policy for hourly W1/W2/W3
 
+**Visitor-first reviews (December 3):** follow
+[REVIEW_DISPATCH.md](REVIEW_DISPATCH.md) when its trusted opt-in is enabled.
+After resolving pending receipts/ownership, and immediately after an accepted
+review-producing completion or atomic handoff, arrange fresh visitors for ready
+exact reviews within the existing three slots. Eligible residents concentrate on
+research, planning and synthesis; only actual visitor unavailability justifies
+a documented ordinary-review fallback. Preserve existing review admissions,
+exact contributors, recovery evidence and all unfinished review obligations.
+
 **Delegated selection (November 27):** after receipt recovery and existing
 obligations, inspect a parallel `awaiting_selection` gate. Follow
 [PROPOSAL_SELECTION.md](PROPOSAL_SELECTION.md): if named by enabled trusted

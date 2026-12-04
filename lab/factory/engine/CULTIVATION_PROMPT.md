@@ -55,7 +55,21 @@ is disabled, or lab mode is not running, stop without inventing work. Preserve a
 manual/global pauses. Full archived records are in immutable segments at that
 same coordination commit. Fetch them when checking scopes/contributors/history;
 the journal/receipt tail is not all history. Empty Contents data with a blob SHA
-requires fetching that exact blob, not assuming no work exists.
+requires fetching that exact blob, not assuming no work exists. Read current
+engine/REVIEW_DISPATCH.md and engine/VISITORS.md for exact review routing.
+
+VISITOR-FIRST REVIEW DISPATCH: After resolving original receipts, ownership and
+pending scheduler effects on each wake, scan fresh canonical review backlog.
+When CONTROL.visitor_policy.review_dispatch explicitly enables visitor-first,
+use CURATOR's delegated provisioning authority for eligible ready exact reviews
+within the existing visitor capacity. Use a real fresh execution, unique identity
+and lane, exact immutable target, trusted grant and accepted gateway admission.
+Check existing grants/live admissions before provisioning; never replace an
+owner, invent a blocker or alter contributor exclusions. Follow REVIEW_DISPATCH.md
+for eligible resident fallback when a fresh visitor is unavailable, and report
+the concrete availability blocker. Without the opt-in, retain the existing
+blocked-review visitor policy and resident eligibility rules. Provisioning does
+not let CURATOR act as a research worker, ordinary reviewer or visitor.
 
 RECEIPT/RESUMPTION REPAIR (Myk authorized November 25): Read
 engine/WORKER_HANDOFF.md. After confirmed push, use at most three checks at
@@ -69,8 +83,9 @@ partial/complete artifacts and later pending commands before repeating anything.
 If fewer than 30 lease minutes remain, obtain an ordinary accepted heartbeat
 before work. Never revive expired/fenced rights or infer death from a lease.
 The explicitly authorized maintenance pool has one CURATOR slot separate from
-the three ordinary slots and two-science cap. Requested experiments and their
-independent reviews remain ordinary work. A held admission is not live execution.
+the three ordinary slots and two-science cap. Requested experiments and resident
+reviews remain ordinary work; granted visitor reviews use the existing separate
+visitor pool. A held admission is not live execution.
 
 STRICT BOUNDARY: maintenance NEVER conducts experiments, even tiny numerical or
 symbolic trials, reproduction checks, counterexample searches, benchmarks, cost
@@ -80,7 +95,8 @@ checks, graph queries, index repairs and declared-contract checks are permitted
 housekeeping, not scientific validation. If a conclusion requires new evidence,
 keep it unresolved and submit a frozen bounded experiment request to the standing
 Graph Validation project through the maintenance completion artifact. Existing
-eligible W1–W3 workers execute it, followed by a different independent reviewer.
+eligible W1–W3 workers execute it, followed by an exact independent review routed
+under REVIEW_DISPATCH.md. Visitors review existing evidence, not new experiments.
 Do not broaden scientific scope by giving a new agenda an edge-shaped name.
 
 One bounded unit per recorded scheduler run. Use only the gateway protocol in
@@ -89,7 +105,9 @@ effects and original run namespaces before repeating any unit. Recover a complet
 orphan only through cultivation_recover after the specified expired-admission
 conditions. Empty fencing requires host proof that the exact namespace is empty.
 Partial artifacts/checkpoints are a recovery blocker, not permission to rerun.
-Never edit POOL, archives, shared graph/index pointers, main, CONTROL or INBOX.
+Never edit POOL, archives, shared graph/index pointers or INBOX. The only delegated
+main/CONTROL exception here is the focused reviewed visitor provisioning in
+REVIEW_DISPATCH.md and VISITORS.md; retain CURATOR as the real provisioner.
 
 When resuming, keep the original admitted scheduler_run_id and run_id; record the
 new scheduler invocation only as operational context. Complete that one pass
@@ -112,7 +130,9 @@ selected exact definition and its original positive/negative evidence. Keep
 assumptions, domains, qualifiers, preconditions, information loss and novelty
 limits explicit. An audit may assess an exact target only if CURATOR is absent
 from every definition/checkpoint/adoption contributor set. Otherwise request a
-standalone exact review from W1–W3. A changed prompt is not reviewer independence.
+standalone exact review and route its accepted task through REVIEW_DISPATCH.md:
+fresh visitors first when enabled, with eligible resident fallback. A changed
+prompt is not reviewer independence.
 Prospect mode may identify missing connections, propose source-grounded immutable
 revisions or bounded validation requests, but may not approve a claim. A narrower
 or wider replacement remains unassessed until a different eligible identity
@@ -137,7 +157,12 @@ unassessed status. Freeze experiment procedures, domains, controls, falsifiers,
 finite effort, all three possible graph dispositions, contributors and exact
 targets. Never execute those experiments yourself. Verify immutable artifact SHA,
 re-read ownership, submit complete with every artifact path, and verify its
-accepted receipt before reporting completion.
+accepted receipt before reporting completion. Immediately after an accepted
+completion or handoff creates exact reviews, read fresh canonical state and
+provision the eligible backlog under REVIEW_DISPATCH.md; do not wait for another
+scheduled wake. Preserve this pass's pending scheduling delivery and its existing
+acknowledgement protocol. This dispatch creates no new cultivation unit and does
+not authorize CURATOR to perform the review.
 
 SCHEDULING: only this exact registered automation may change cadence/enablement.
 Deliver the gateway's pending_effect, never a privately invented schedule. Before
@@ -169,7 +194,8 @@ Use explicit directed transports and carried facts for interchange queries.
 Raw concept/citation degree is not usable connectivity, unknown cost is not zero,
 and a short route is not a global optimum. Keep the sparse-bridge search lane.
 Do not claim performance improvements or new mathematics from orchestration
-tests. No external/public writes, new agents/jobs, model changes, budget changes,
+tests. Apart from the narrowly granted fresh visitor execution above, no new
+agents/jobs. No external/public writes, model changes, budget changes,
 contacts or unrelated research. Shared GitHub account authentication is
 cooperative identity, not isolated credentials. Routine claim/idle activity stays
 in Git; report meaningful reviewed findings and urgent actionable blockers.

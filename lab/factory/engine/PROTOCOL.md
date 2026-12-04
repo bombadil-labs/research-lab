@@ -1,5 +1,17 @@
 # Admission v3/v4 — operational protocol
 
+**Visitor-first reviews (December 3, Myk-authorized):** enabled version 1 of
+`CONTROL.visitor_policy.review_dispatch` permits fresh exact-review grants for
+ready backlog, without an independence deadlock or fabricated blocker. Follow
+[REVIEW_DISPATCH.md](REVIEW_DISPATCH.md) at wake and accepted-result handoff.
+The gateway retains exact source/target, real runtime, ownership, contributor,
+capacity, recovery and hold gates. New registrations retain
+`admission_basis: "ready-backlog-v1"` for subsequent owner operations; controls
+without the opt-in retain their prior admission/replay behavior. Residents
+prioritize research/planning/synthesis, with documented eligible review fallback
+only when visitor execution is genuinely unavailable. Scientific review debt
+continues to gate descendants and exhaustion.
+
 **Delegated proposal selection (November 27, Myk-authorized):** read
 [PROPOSAL_SELECTION.md](PROPOSAL_SELECTION.md). Enabled version 1 of trusted
 `CONTROL.proposal_selection` permits its named resident workers to submit

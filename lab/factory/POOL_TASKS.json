@@ -40,7 +40,7 @@
   },
   "model_effort_fields_changed": false,
   "scope": "Existing W1–W3, HEALTH, graph cultivation and the separate prediction watch retain their schedules and models. November 26 explicitly authorizes one daily nonexperimental literature discovery scout.",
-  "capacity": "Three ordinary admissions, at most two scientific, plus the previously authorized separate one-slot maintenance pool. Literature discovery is a proposal-only feed outside POOL and consumes neither pool; it grants no experiments.",
+  "capacity": "Three ordinary admissions, at most two scientific, plus the previously authorized separate one-slot maintenance pool. Literature discovery is a proposal-only feed outside POOL and consumes neither pool; it grants no experiments. The already authorized separate visitor pool permits at most three exact method/result review admissions.",
   "pause": "Global front-desk pause includes the registered cultivation job. Ordinary workers cannot reschedule themselves. Only the installed cultivation/HEALTH prepare-readback-ack rules permit changes to the exact cultivation automation; manual/global pauses remain binding.",
   "graph_cultivation": {
     "worker_id": "CURATOR",
@@ -70,5 +70,18 @@
     "proposal_only": true,
     "experiments_allowed": false,
     "protocol": "main:lab/factory/engine/DISCOVERY.md"
+  },
+  "review_dispatch": {
+    "policy": "main:lab/factory/engine/REVIEW_DISPATCH.md",
+    "prompt_overlay": "main:lab/factory/engine/REVIEW_DISPATCH_PROMPT.md",
+    "applies_to": [
+      "W1",
+      "W2",
+      "W3",
+      "HEALTH",
+      "CURATOR"
+    ],
+    "new_schedule": false,
+    "note": "Versioned visitor-first routing is checked at existing wakes and accepted review-producing handoffs. This policy mirror is not proof that a saved automation prompt was installed; inspect actual Automations readback."
   }
 }

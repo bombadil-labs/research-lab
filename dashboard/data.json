@@ -2,37 +2,37 @@
   "schema": "bombadil-observatory-v1",
   "meta": {
     "repository": "bombadil-labs/research-lab",
-    "coordination_commit": "95a3f6b7d9640f65c20567247bddace90c0a4e6f",
+    "coordination_commit": "375869eb206dd9bd2f70741a670e21f2fa83fb09",
     "main_commit": "ca655bee4780544731263d62ab7a48fd026716e2",
-    "revision": 1238,
-    "snapshot_at": "2026-12-04T10:15:47Z",
-    "state_updated_at": "2026-12-04T10:15:41.253811Z",
-    "evidence_at": "2026-12-04T10:13:25.645861Z",
-    "last_result_at": "2026-12-04T10:13:25.645861Z",
-    "feed_total": 335,
+    "revision": 1250,
+    "snapshot_at": "2026-12-04T12:12:28Z",
+    "state_updated_at": "2026-12-04T12:11:40.073435Z",
+    "evidence_at": "2026-12-04T11:10:33.010904Z",
+    "last_result_at": "2026-12-04T11:48:17.798414Z",
+    "feed_total": 338,
     "feed_limit": 60,
     "feed_count": 60,
     "sources": [
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "95a3f6b7d9640f65c20567247bddace90c0a4e6f",
+        "commit": "375869eb206dd9bd2f70741a670e21f2fa83fb09",
         "path": "lab/factory/POOL.json",
         "label": "Canonical queue",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/95a3f6b7d9640f65c20567247bddace90c0a4e6f/lab/factory/POOL.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/375869eb206dd9bd2f70741a670e21f2fa83fb09/lab/factory/POOL.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "95a3f6b7d9640f65c20567247bddace90c0a4e6f",
+        "commit": "375869eb206dd9bd2f70741a670e21f2fa83fb09",
         "path": "lab/factory/knowledge/METHODS.json",
         "label": "Method catalog",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/95a3f6b7d9640f65c20567247bddace90c0a4e6f/lab/factory/knowledge/METHODS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/375869eb206dd9bd2f70741a670e21f2fa83fb09/lab/factory/knowledge/METHODS.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "95a3f6b7d9640f65c20567247bddace90c0a4e6f",
+        "commit": "375869eb206dd9bd2f70741a670e21f2fa83fb09",
         "path": "lab/factory/knowledge/GRAPH.json",
         "label": "Knowledge graph",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/95a3f6b7d9640f65c20567247bddace90c0a4e6f/lab/factory/knowledge/GRAPH.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/375869eb206dd9bd2f70741a670e21f2fa83fb09/lab/factory/knowledge/GRAPH.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
@@ -54,25 +54,25 @@
     "enabled": true,
     "approval_gate": "approved",
     "counts": {
-      "programs_total": 55,
+      "programs_total": 56,
       "programs_open": 1,
-      "tasks_total": 378,
-      "tasks_ready": 1,
-      "tasks_admitted": 0,
+      "tasks_total": 382,
+      "tasks_ready": 0,
+      "tasks_admitted": 1,
       "tasks_blocked": 0,
-      "tasks_completed": 374,
-      "review_pending": 1,
+      "tasks_completed": 378,
+      "review_pending": 0,
       "accepted_checkpoints": 0,
-      "pending_effects": 31
+      "pending_effects": 32
     },
     "checkpoint_coverage": "current-admissions",
     "pools": {
       "ordinary": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 3
       },
       "scientific": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 2
       },
       "maintenance": {
@@ -160,11 +160,11 @@
       {
         "id": "W1",
         "role": "research",
-        "state": "unassigned",
-        "task_id": null,
+        "state": "admitted",
+        "task_id": "SLOPELAB26-A1",
         "runtime": "unknown",
-        "progress_at": null,
-        "checkpoint_count": null
+        "progress_at": "2026-12-04T12:11:40.073435Z",
+        "checkpoint_count": 0
       },
       {
         "id": "W2",
@@ -403,6 +403,13 @@
         "status": "pending",
         "summary": "",
         "task_id": ""
+      },
+      {
+        "id": "W3-select-slopelab26-20261204-r1245-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "status": "pending",
+        "summary": "",
+        "task_id": ""
       }
     ],
     "health": {
@@ -413,29 +420,28 @@
   },
   "programs": [
     {
-      "id": "rh26-sparse-mesh-window-transport",
+      "id": "rh26-fock-base-maximal-slope-contract",
       "code": "RH26",
-      "title": "Sparse Mesh Window Transport",
-      "domain": "Source-pinned documentary audit of the principal-zeta JustRH reconstruction, not an asserted transport to the formal GRH family",
-      "status": "review_pending",
+      "title": "Fock Base Maximal Slope Contract",
+      "domain": "Source-pinned Arakelov/lattice documentary audit of principal-zeta JustRH, not transport to formal GRH",
+      "status": "ready",
       "standing_project": false,
-      "phase": "Review ready",
-      "summary": "positive-with-scope",
+      "phase": "Research admitted",
+      "summary": "not-applicable: frozen design only",
       "task_ids": [
-        "plan:rh26-sparse-mesh-window-transport:W3-select-meshlab26-20261204-r1229-v2",
-        "MESHLAB26-A1",
-        "MESHLAB26-A1-R-b594cc3b"
+        "plan:rh26-fock-base-maximal-slope-contract:W3-select-slopelab26-20261204-r1245-v1",
+        "SLOPELAB26-A1"
       ],
       "active_tasks": [
-        "MESHLAB26-A1-R-b594cc3b"
+        "SLOPELAB26-A1"
       ],
-      "latest_at": "2026-12-04T10:13:25.645861Z",
+      "latest_at": "2026-12-04T12:11:40.073435Z",
       "latest_finding": {
-        "title": "What additional quantitative control makes a sufficiently dense but sparse mesh of arithmetic witnesses adequate for the continuous-window analytic criterion, and exactly which arithmetic obligations remain?",
-        "summary": "positive-with-scope",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/b594cc3b84d2f25dc5c5da54f9bcf8bb197b8a63/lab/factory/work/MESHLAB26-A1/W1-MESHLAB26-A1-20261204-r1233-v1/REPORT.md",
-        "at": "2026-12-04T10:13:25.645861Z",
-        "type": "research"
+        "title": "How can an integral metric pairing constrain the worst destabilizing sublattice rather than just the mean, and what exactly does that remove from the JustRH assembly budget?",
+        "summary": "not-applicable: frozen design only",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/6eec9171a8386e86bc95ecb813d35fd0481704f2/lab/factory/decisions/plan%3Arh26-fock-base-maximal-slope-contract%3AW3-select-slopelab26-20261204-r1245-v1/W3-SLOPELAB26-plan-20261204-r1247-v1/REPORT.md",
+        "at": "2026-12-04T11:48:17.798414Z",
+        "type": "plan"
       },
       "links": {
         "packet": null,
@@ -450,12 +456,12 @@
         {
           "id": "research",
           "label": "Investigate",
-          "state": "recorded"
+          "state": "admitted"
         },
         {
           "id": "review",
           "label": "Review",
-          "state": "pending"
+          "state": "not-recorded"
         },
         {
           "id": "synthesis",
@@ -466,7 +472,7 @@
       "standing_question_ids": [
         "SQ-RH-UNDERSTANDING"
       ],
-      "units_consumed": 1,
+      "units_consumed": 0,
       "units_limit": null,
       "decision": null
     },
@@ -590,6 +596,67 @@
       "units_consumed": 0,
       "units_limit": null,
       "decision": null
+    },
+    {
+      "id": "rh26-sparse-mesh-window-transport",
+      "code": "RH26",
+      "title": "Sparse Mesh Window Transport",
+      "domain": "Source-pinned documentary audit of the principal-zeta JustRH reconstruction, not an asserted transport to the formal GRH family",
+      "status": "stopped",
+      "standing_project": false,
+      "phase": "Closed",
+      "summary": "positive-with-scope: meaningful documentary leverage",
+      "task_ids": [
+        "plan:rh26-sparse-mesh-window-transport:W3-select-meshlab26-20261204-r1229-v2",
+        "MESHLAB26-A1",
+        "MESHLAB26-A1-R-b594cc3b",
+        "MESHLAB26-A1-R-b594cc3b-S"
+      ],
+      "active_tasks": [],
+      "latest_at": "2026-12-04T11:10:33.010904Z",
+      "latest_finding": {
+        "title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+        "summary": "positive-with-scope: meaningful documentary leverage",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/f1427f45f582affb780941ec769ece0aa4f1bbb0/lab/factory/decisions/MESHLAB26-A1-R-b594cc3b-S/W1-MESHLAB26-synthesis-20261204-r1241-v1/REPORT.md",
+        "at": "2026-12-04T11:10:33.010904Z",
+        "type": "synthesis"
+      },
+      "links": {
+        "packet": null,
+        "synthesis": "https://github.com/bombadil-labs/research-lab/blob/f1427f45f582affb780941ec769ece0aa4f1bbb0/lab/factory/decisions/MESHLAB26-A1-R-b594cc3b-S/W1-MESHLAB26-synthesis-20261204-r1241-v1/REPORT.md"
+      },
+      "milestones": [
+        {
+          "id": "plan",
+          "label": "Plan",
+          "state": "recorded"
+        },
+        {
+          "id": "research",
+          "label": "Investigate",
+          "state": "recorded"
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "state": "recorded"
+        },
+        {
+          "id": "synthesis",
+          "label": "Synthesize",
+          "state": "recorded"
+        }
+      ],
+      "standing_question_ids": [
+        "SQ-RH-UNDERSTANDING"
+      ],
+      "units_consumed": 1,
+      "units_limit": null,
+      "decision": {
+        "action": "stop",
+        "at": "2026-12-04T11:10:33.010904Z",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/f1427f45f582affb780941ec769ece0aa4f1bbb0/lab/factory/decisions/MESHLAB26-A1-R-b594cc3b-S/W1-MESHLAB26-synthesis-20261204-r1241-v1/REPORT.md"
+      }
     },
     {
       "id": "rh26-reader-inference-diagnostic",
@@ -27070,7 +27137,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-03T23:09:17.212756Z",
       "progress_at": null,
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "",
       "verdict": "",
@@ -27114,12 +27181,12 @@
       "target_task": "",
       "target_commit": "",
       "priority": null,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "plan:rh26-top-selection-probability-normalization:W2-select-toplab26-20261203-r1163-v1",
       "question_id": "rh26-top-selection-probability-normalization",
-      "title": "Why does replacing an exactly normalized expected-size sampling law by two bounded Bernoulli probabilities preserve the intended coset shares while supporting the orbit-regularity existence argument?",
+      "title": "Plan:Rh26 Top Selection Probability Normalization:W2 Select Toplab26 20261203 R1163 V1",
       "kind": "plan",
       "status": "completed",
       "canonical_status": "completed",
@@ -27132,7 +27199,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-03T23:35:14.904444Z",
       "progress_at": null,
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "not-applicable: frozen design only",
       "verdict": "not-applicable: frozen design only",
@@ -27169,19 +27236,19 @@
       "packet": null,
       "review": null,
       "blocker": "",
-      "stop": "One documentary unit plus exact independent review and terminal synthesis. Stop if the published repair already exhausts the explanatory contribution, exact sources fail access, the intended distinction is unsupported by the written source, or a missing probability/independence or uniformity premise would require new proof. Report such a gap rather than repairing it. No extension to prime distribution, other PR changes, global gain or RH, general random-set construction, new experiments or current-manuscript validation.",
-      "success": "One documentary source-alignment unit: pin jimjamzola/RH-Alpoge-Reconstruction manuscript/sec5_auxiliary.tex at aa9c86bf2a7d29b08575641fecea19a2a603e87c (blob db5b446cde9f7728cd1b23986796cac55d42a74d, lines 640–716; labels shares, def:goodorbit, tops) and 06a8fba533a55c9ac82673f4206528e51773adfd (blob 604991486e439abd92cfe7b7e4017d8c24e30577, lines 553–660, same labels), plus docs/STATUS.md at b50dae1aa964142b04c11f791812ca7d4962e133 (blob 151a051cf6e7444c58741e4100f0934999692e01) and PR #4 body (observed Dec 3, updated Nov 30 23:24:44Z, base/head above). Verify exact blob identities and actual lines. Reconstruct only the published subgroup-index-three numerical witness 6/5 > 8/7 and the source's stated 4:3 probability ratio; explain the change from a_gamma=o lambda_gamma delta_1 to delta_1 on A0 and 3 delta_1/4 elsewhere. Make a reader-facing ledger distinguishing expected size mu, target share lambda_i, Chebyshev size/share event, conditional orbit events (i)–(iii), full cyclic tile condition, independence after conditioning on t in T, weighted expected bad count and final Markov/existence step. Compare the stated hypotheses and claimed conclusion of both manuscript versions; no new proof or derived bound. If one exact matching Lean top-selection declaration can be located through direct source index/import search, inspect at most that file and one direct definition file, pin their actual revisions; otherwise explicitly mark PR's attributed Lean alignment unverified. A scoping search did not identify the archive declaration; do not chase the entire archive. No new sample generation, enumeration, asymptotic derivation, checker run, or audit of other PR changes. Preserve actual authorship and exclude W1 as designer and any substantive external correction participant from independent review.",
+      "stop": "",
+      "success": "",
       "depends_on": [],
       "parent_task_ids": [],
       "target_task": "",
       "target_commit": "",
       "priority": 30,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "TOPLAB26-A1",
       "question_id": "rh26-top-selection-probability-normalization",
-      "title": "Why does replacing an exactly normalized expected-size sampling law by two bounded Bernoulli probabilities preserve the intended coset shares while supporting the orbit-regularity existence argument?",
+      "title": "TOPLAB26 A1",
       "kind": "research",
       "status": "completed",
       "canonical_status": "completed",
@@ -27194,7 +27261,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-03T23:47:33.570707Z",
       "progress_at": "2026-12-03T23:44:24.667220Z",
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "positive-with-scope",
       "verdict": "positive-with-scope",
@@ -27242,8 +27309,8 @@
         "url": "https://github.com/bombadil-labs/research-lab/blob/14bcd540c7732f1d5c011d87856dd709de6e88ef/lab/factory/reviews/TOPLAB26-A1-R-a1545525/W2-TOPLAB26-review-20261203-r1170-v1/REPORT.md"
       },
       "blocker": "",
-      "stop": "One documentary unit plus exact independent review and terminal synthesis. Stop if the published repair already exhausts the explanatory contribution, exact sources fail access, the intended distinction is unsupported by the written source, or a missing probability/independence or uniformity premise would require new proof. Report such a gap rather than repairing it. No extension to prime distribution, other PR changes, global gain or RH, general random-set construction, new experiments or current-manuscript validation.",
-      "success": "One documentary source-alignment unit: pin jimjamzola/RH-Alpoge-Reconstruction manuscript/sec5_auxiliary.tex at aa9c86bf2a7d29b08575641fecea19a2a603e87c (blob db5b446cde9f7728cd1b23986796cac55d42a74d, lines 640–716; labels shares, def:goodorbit, tops) and 06a8fba533a55c9ac82673f4206528e51773adfd (blob 604991486e439abd92cfe7b7e4017d8c24e30577, lines 553–660, same labels), plus docs/STATUS.md at b50dae1aa964142b04c11f791812ca7d4962e133 (blob 151a051cf6e7444c58741e4100f0934999692e01) and PR #4 body (observed Dec 3, updated Nov 30 23:24:44Z, base/head above). Verify exact blob identities and actual lines. Reconstruct only the published subgroup-index-three numerical witness 6/5 > 8/7 and the source's stated 4:3 probability ratio; explain the change from a_gamma=o lambda_gamma delta_1 to delta_1 on A0 and 3 delta_1/4 elsewhere. Make a reader-facing ledger distinguishing expected size mu, target share lambda_i, Chebyshev size/share event, conditional orbit events (i)–(iii), full cyclic tile condition, independence after conditioning on t in T, weighted expected bad count and final Markov/existence step. Compare the stated hypotheses and claimed conclusion of both manuscript versions; no new proof or derived bound. If one exact matching Lean top-selection declaration can be located through direct source index/import search, inspect at most that file and one direct definition file, pin their actual revisions; otherwise explicitly mark PR's attributed Lean alignment unverified. A scoping search did not identify the archive declaration; do not chase the entire archive. No new sample generation, enumeration, asymptotic derivation, checker run, or audit of other PR changes. Preserve actual authorship and exclude W1 as designer and any substantive external correction participant from independent review.",
+      "stop": "",
+      "success": "",
       "depends_on": [
         "plan:rh26-top-selection-probability-normalization:W2-select-toplab26-20261203-r1163-v1"
       ],
@@ -27253,7 +27320,7 @@
       "target_task": "",
       "target_commit": "",
       "priority": 30,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "TOPLAB26-A1-R-a1545525",
@@ -27271,7 +27338,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-04T00:36:23.643048Z",
       "progress_at": "2026-12-04T00:31:07.296320Z",
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "correct-with-scope",
       "verdict": "correct-with-scope",
@@ -27317,7 +27384,7 @@
       "target_task": "TOPLAB26-A1",
       "target_commit": "a154552577e53f0d46266240d7747de8bf85f4c2",
       "priority": 20,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "TOPLAB26-A1-R-a1545525-S",
@@ -28576,8 +28643,8 @@
       "admitted_checkpoint_count": 0,
       "summary": "positive-with-scope",
       "verdict": "positive-with-scope",
-      "review_status": "unreviewed",
-      "recorded_review_status": "pending",
+      "review_status": "correct-with-scope",
+      "recorded_review_status": "correct-with-scope",
       "contributors": [
         "W1"
       ],
@@ -28613,7 +28680,12 @@
         "label": "Frozen packet",
         "url": "https://github.com/bombadil-labs/research-lab/blob/39b1f8c50b73b88d63e64a1f4fb3b239dab6ab34/lab/factory/decisions/plan%3Arh26-sparse-mesh-window-transport%3AW3-select-meshlab26-20261204-r1229-v2/W3-MESHLAB26-plan-20261204-r1231-v1/PACKET-MESHLAB26-A1.md"
       },
-      "review": null,
+      "review": {
+        "task_id": "MESHLAB26-A1-R-b594cc3b",
+        "target_commit": "b594cc3b84d2f25dc5c5da54f9bcf8bb197b8a63",
+        "status": "correct-with-scope",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/1a5fd883ec2b86a9421c6d4e995d77731d288474/lab/factory/reviews/MESHLAB26-A1-R-b594cc3b/W3-MESHLAB26-review-20261204-r1238-v1/REPORT.md"
+      },
       "blocker": "",
       "stop": "Stop after this one documentary unit, independent review and terminal synthesis. Stop negative or narrow if the six exact pins cannot be retrieved, the new call sites do not instantiate the stated lemma, the explicit-formula dependency cannot be adequately described, or the result adds no distinction beyond existing reviewed whole-window contracts. No proof validation, new arithmetic supplier, wider scan of other JustRH repairs, new analytic derivation, human study or automatic further unit. Preserve open arithmetic realization as open; do not claim the earlier formal theorem has changed.",
       "success": "One documentary unit, exact independent review and terminal synthesis only. Read the old source at 7d044e21da7faabb3d201017988f4e5554368994 and merged PR #37 snapshot 26359d2c32e95e5a602e051c6d450006950a0317 in jimjamzola/RH-Alpoge-Reconstruction. Freeze these six blob identities before substantive work: old JustRH/sec2_criterion.tex d3c612ba2da4e67f9d4621b822ad8c2945c828dc; old JustRH/sec6_arithmetic_bound.tex 39ab00a3efb933ed404c3a1ccb184d5db499a896; old JustRH/sec18_assembly.tex 6e56f0a5e63397f02d88b2a9d71d3adfeb527f08; merged corresponding files 23d58fee3a7f239d9c0cfa730cd63a54a3983cf2, abc1a76069193cb53328a78b0da5745ca46a6aea, bb32d7bd6829e9e5fad2d506b7a2fbc01d05d067. Read issue #30 (https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/30, mutable discussion; submission attributes Codex assistance) and PR #37 (https://github.com/jimjamzola/RH-Alpoge-Reconstruction/pull/37) as historical provenance, not immutable proof evidence. Audit actual old/merged definitions of G and mesh contracts, theorem thm:window-criterion, lem:sparse-sampling (merged §2 lines 568 onward), cor:power-sampling and call sites in §§6/18. Identify the stated explicit-formula input |psi(t)-t| <= A t^Theta log²(2t) and its cited justification, the exact one-sided G(y)/y propagation identity and sign, the uniform node gap bound K u^(1-kappa), Theta as a supremum not necessarily attained, the intermediate exponent and log absorption in the contradiction, endpoint/inner-window treatment for fixed kth powers, and distinct mesh exponent kappa_epsilon versus positive budget margin delta_epsilon. Read the cited explicit-formula source if accessible; if not, state that premise as cited but not independently audited. Compare the old/merged exact hypotheses and preserve all unchanged arithmetic requirements, fixed primes per window, uniform node bounds and same compatible witnesses at each node. Controls are source-defined guard comparisons only: (i) arbitrary unbounded points do not supply the mesh guard; (ii) kappa=0 does not yield the stated strict exponent improvement; (iii) point-dependent/nonuniform constants do not meet the stated window contract. No new counterexample construction, derivation, experiments, numerical computation, Lean compilation, proof repair or external write. Record whether the previous whole-window consumer remains unchanged while the supplier contract is relaxed; do not equate G with the formal Gm F or claim this applies to the GRH proof without a separate source correspondence. Independent reviewer checks six pinned blobs, the actual merged proof and changed call sites, conditionality, and the explicit source limitations. If source provenance excludes a resident, use visitor-first exact review/fallback only with actual eligible independence. Prior substantive design contributor W2 excluded from independent review.",
@@ -28633,8 +28705,8 @@
       "question_id": "rh26-sparse-mesh-window-transport",
       "title": "MESHLAB26 A1 R B594cc3b",
       "kind": "review",
-      "status": "ready",
-      "canonical_status": "ready",
+      "status": "completed",
+      "canonical_status": "completed",
       "owner": null,
       "recorded_owner": null,
       "admitted_workers": [],
@@ -28642,19 +28714,42 @@
       "runtime": "unknown",
       "created_at": null,
       "admitted_at": null,
-      "completed_at": null,
-      "progress_at": null,
+      "completed_at": "2026-12-04T10:50:00.991583Z",
+      "progress_at": "2026-12-04T10:45:40.548732Z",
       "checkpoint_count": 0,
       "admitted_checkpoint_count": 0,
-      "summary": "",
-      "verdict": "",
-      "review_status": "unreviewed",
-      "recorded_review_status": "",
-      "contributors": [],
-      "evidence_class": "",
-      "no_continuation": null,
-      "url": null,
-      "artifact": null,
+      "summary": "correct-with-scope",
+      "verdict": "correct-with-scope",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "W3"
+      ],
+      "evidence_class": "independent exact-commit documentary review of published source comparison",
+      "no_continuation": true,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/1a5fd883ec2b86a9421c6d4e995d77731d288474/lab/factory/reviews/MESHLAB26-A1-R-b594cc3b/W3-MESHLAB26-review-20261204-r1238-v1/REPORT.md",
+      "artifact": {
+        "commit": "1a5fd883ec2b86a9421c6d4e995d77731d288474",
+        "branch": "research/new-project-review",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/1a5fd883ec2b86a9421c6d4e995d77731d288474/lab/factory/reviews/MESHLAB26-A1-R-b594cc3b/W3-MESHLAB26-review-20261204-r1238-v1/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/1a5fd883ec2b86a9421c6d4e995d77731d288474/lab/factory/reviews/MESHLAB26-A1-R-b594cc3b/W3-MESHLAB26-review-20261204-r1238-v1/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1a5fd883ec2b86a9421c6d4e995d77731d288474",
+            "path": "lab/factory/reviews/MESHLAB26-A1-R-b594cc3b/W3-MESHLAB26-review-20261204-r1238-v1/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/1a5fd883ec2b86a9421c6d4e995d77731d288474/lab/factory/reviews/MESHLAB26-A1-R-b594cc3b/W3-MESHLAB26-review-20261204-r1238-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1a5fd883ec2b86a9421c6d4e995d77731d288474",
+            "path": "lab/factory/reviews/MESHLAB26-A1-R-b594cc3b/W3-MESHLAB26-review-20261204-r1238-v1/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/1a5fd883ec2b86a9421c6d4e995d77731d288474/lab/factory/reviews/MESHLAB26-A1-R-b594cc3b/W3-MESHLAB26-review-20261204-r1238-v1/RESULT.json"
+          }
+        ]
+      },
       "packet": null,
       "review": null,
       "blocker": "",
@@ -28668,9 +28763,299 @@
       "target_commit": "b594cc3b84d2f25dc5c5da54f9bcf8bb197b8a63",
       "priority": 20,
       "archived_detail": false
+    },
+    {
+      "id": "MESHLAB26-A1-R-b594cc3b-S",
+      "question_id": "rh26-sparse-mesh-window-transport",
+      "title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "kind": "synthesis",
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-04T11:10:33.010904Z",
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "positive-with-scope: meaningful documentary leverage",
+      "verdict": "positive-with-scope: meaningful documentary leverage",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "W1"
+      ],
+      "evidence_class": "Terminal synthesis of exact independently reviewed documentary source comparison; no new science",
+      "no_continuation": true,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/f1427f45f582affb780941ec769ece0aa4f1bbb0/lab/factory/decisions/MESHLAB26-A1-R-b594cc3b-S/W1-MESHLAB26-synthesis-20261204-r1241-v1/REPORT.md",
+      "artifact": {
+        "commit": "f1427f45f582affb780941ec769ece0aa4f1bbb0",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/f1427f45f582affb780941ec769ece0aa4f1bbb0/lab/factory/decisions/MESHLAB26-A1-R-b594cc3b-S/W1-MESHLAB26-synthesis-20261204-r1241-v1/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/f1427f45f582affb780941ec769ece0aa4f1bbb0/lab/factory/decisions/MESHLAB26-A1-R-b594cc3b-S/W1-MESHLAB26-synthesis-20261204-r1241-v1/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "f1427f45f582affb780941ec769ece0aa4f1bbb0",
+            "path": "lab/factory/decisions/MESHLAB26-A1-R-b594cc3b-S/W1-MESHLAB26-synthesis-20261204-r1241-v1/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/f1427f45f582affb780941ec769ece0aa4f1bbb0/lab/factory/decisions/MESHLAB26-A1-R-b594cc3b-S/W1-MESHLAB26-synthesis-20261204-r1241-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "f1427f45f582affb780941ec769ece0aa4f1bbb0",
+            "path": "lab/factory/decisions/MESHLAB26-A1-R-b594cc3b-S/W1-MESHLAB26-synthesis-20261204-r1241-v1/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/f1427f45f582affb780941ec769ece0aa4f1bbb0/lab/factory/decisions/MESHLAB26-A1-R-b594cc3b-S/W1-MESHLAB26-synthesis-20261204-r1241-v1/RESULT.json"
+          }
+        ]
+      },
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "",
+      "success": "",
+      "depends_on": [
+        "MESHLAB26-A1-R-b594cc3b"
+      ],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
+    },
+    {
+      "id": "ideate:W2-ideate-slope-20261204-r1243-v1",
+      "question_id": "",
+      "title": "Ideate:W2 Ideate Slope 20261204 R1243 V1",
+      "kind": "ideate",
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-04T11:40:41.609548Z",
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "",
+      "verdict": "",
+      "review_status": "unreviewed",
+      "recorded_review_status": "",
+      "contributors": [
+        "W2"
+      ],
+      "evidence_class": "",
+      "no_continuation": null,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/0ef3dd2505e6693b1ce6cdabc6f7cf91ea8c8dcf/lab/factory/proposals/exhaustion-20261204-r1243/W2-slope-ideation-20261204-r1243-v1/PROPOSALS.md",
+      "artifact": {
+        "commit": "0ef3dd2505e6693b1ce6cdabc6f7cf91ea8c8dcf",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/0ef3dd2505e6693b1ce6cdabc6f7cf91ea8c8dcf/lab/factory/proposals/exhaustion-20261204-r1243/W2-slope-ideation-20261204-r1243-v1/PROPOSALS.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/0ef3dd2505e6693b1ce6cdabc6f7cf91ea8c8dcf/lab/factory/proposals/exhaustion-20261204-r1243/W2-slope-ideation-20261204-r1243-v1/PROPOSALS.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "0ef3dd2505e6693b1ce6cdabc6f7cf91ea8c8dcf",
+            "path": "lab/factory/proposals/exhaustion-20261204-r1243/W2-slope-ideation-20261204-r1243-v1/PROPOSALS.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/0ef3dd2505e6693b1ce6cdabc6f7cf91ea8c8dcf/lab/factory/proposals/exhaustion-20261204-r1243/W2-slope-ideation-20261204-r1243-v1/PROPOSALS.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "0ef3dd2505e6693b1ce6cdabc6f7cf91ea8c8dcf",
+            "path": "lab/factory/proposals/exhaustion-20261204-r1243/W2-slope-ideation-20261204-r1243-v1/PROPOSALS.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/0ef3dd2505e6693b1ce6cdabc6f7cf91ea8c8dcf/lab/factory/proposals/exhaustion-20261204-r1243/W2-slope-ideation-20261204-r1243-v1/PROPOSALS.json"
+          }
+        ]
+      },
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "",
+      "success": "",
+      "depends_on": [],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": null,
+      "archived_detail": false
+    },
+    {
+      "id": "plan:rh26-fock-base-maximal-slope-contract:W3-select-slopelab26-20261204-r1245-v1",
+      "question_id": "rh26-fock-base-maximal-slope-contract",
+      "title": "How can an integral metric pairing constrain the worst destabilizing sublattice rather than just the mean, and what exactly does that remove from the JustRH assembly budget?",
+      "kind": "plan",
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-04T11:48:17.798414Z",
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "not-applicable: frozen design only",
+      "verdict": "not-applicable: frozen design only",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "W3"
+      ],
+      "evidence_class": "administrative source-pinned frozen-option copy",
+      "no_continuation": false,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/6eec9171a8386e86bc95ecb813d35fd0481704f2/lab/factory/decisions/plan%3Arh26-fock-base-maximal-slope-contract%3AW3-select-slopelab26-20261204-r1245-v1/W3-SLOPELAB26-plan-20261204-r1247-v1/REPORT.md",
+      "artifact": {
+        "commit": "6eec9171a8386e86bc95ecb813d35fd0481704f2",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/6eec9171a8386e86bc95ecb813d35fd0481704f2/lab/factory/decisions/plan%3Arh26-fock-base-maximal-slope-contract%3AW3-select-slopelab26-20261204-r1245-v1/W3-SLOPELAB26-plan-20261204-r1247-v1/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/6eec9171a8386e86bc95ecb813d35fd0481704f2/lab/factory/decisions/plan%3Arh26-fock-base-maximal-slope-contract%3AW3-select-slopelab26-20261204-r1245-v1/W3-SLOPELAB26-plan-20261204-r1247-v1/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "6eec9171a8386e86bc95ecb813d35fd0481704f2",
+            "path": "lab/factory/decisions/plan:rh26-fock-base-maximal-slope-contract:W3-select-slopelab26-20261204-r1245-v1/W3-SLOPELAB26-plan-20261204-r1247-v1/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/6eec9171a8386e86bc95ecb813d35fd0481704f2/lab/factory/decisions/plan%3Arh26-fock-base-maximal-slope-contract%3AW3-select-slopelab26-20261204-r1245-v1/W3-SLOPELAB26-plan-20261204-r1247-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "6eec9171a8386e86bc95ecb813d35fd0481704f2",
+            "path": "lab/factory/decisions/plan:rh26-fock-base-maximal-slope-contract:W3-select-slopelab26-20261204-r1245-v1/W3-SLOPELAB26-plan-20261204-r1247-v1/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/6eec9171a8386e86bc95ecb813d35fd0481704f2/lab/factory/decisions/plan%3Arh26-fock-base-maximal-slope-contract%3AW3-select-slopelab26-20261204-r1245-v1/W3-SLOPELAB26-plan-20261204-r1247-v1/RESULT.json"
+          }
+        ]
+      },
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "Stop after one documentary audit, its exact independent review and terminal synthesis. Narrow or negative if a frozen source is missing, the normalization/metric descent or signed cost is not supported by the stated premises, the cited theorem cannot be adequately scoped, or §18 does not consume the claimed bound. Do not prove the base hypothesis, derive new maximal-slope theorems, rerun external controls, generalize to formal GRH, reopen LATCORE26 or authorize any further unit.",
+      "success": "One documentary comparison only, exact independent review and terminal synthesis. Pin old snapshot 1d45f30cc37c442eca003329219b623c5df8e90c and merged PR #36 snapshot 50f84f5d2a2c18df26d946aafc37a385eb3f14c4 in jimjamzola/RH-Alpoge-Reconstruction. Seven frozen source identities: old JustRH/sec15_heights.tex e020e7584b9ba9457e28393f98810e697662817f, sec18_assembly.tex a80f2f8f038aad7c0cde0fb1c7f6d486df16557e, references.bib 9777981c62e1d0a04173fc609f451afd46210cfc; merged same paths eb6c1acc86f98e5a9796bbe92ee9baca0d215aa0, 8a82e40965f90a66479cd4b1e332fa663cbcb7f5, 425e3b543e2402fac7e19b3ac15e58b03fa42b60; merged audit/base_maximal_slope/README.md ffd6b637148c97e813a2547eafb80a55c44dfeb2. PR #36 description is mutable historical provenance; it reports assistant help, controls and successful LaTeX builds, not independent proof certification. Read the old and merged base hypothesis, mean-slope proof and new prop:height-base-max (§15 lines 468–624), audit README and actual §18 V_M bound. Map the exact published steps: integral global hermitian pairing Dh and determinant ideal in doubled degree convention; unnormalized permanent pairing on the minor span, orthonormal-frame and Cauchy–Binet compatibility, highest-vector norm D_nu bounded by d! k^(2d); product normalization, signed determinant powers and -log T_u sum lambda_rho,k; CM compositum and flat preservation of minor images with metric pullback; cited Bost–Chen Prop 1.2 (arXiv:1203.0216, inspect actual proposition if accessible, record version and citation limitations); invariant sublattice with induced metric, orthogonal direct sum maximum, weight and prime bounds uniform in words/windows. Audit the resulting displayed mu_max estimate and which K7/K8 term is actually replaced in §18, retaining the mean slope estimate and separate auxiliary-prime spread. Source-only guard comparisons: removing integrality/metric compatibility invalidates the stated determinant bound; dropping signs or replacing worst slope by mean changes the contract; flat finite base change alone is not metrized descent. These are premise failures, not newly proved counterexamples. No new calculations, derivations, experiments, code execution, formal compilation, proof repair, or broader manuscript sweep. Reviewer reopens all seven pins and actual source proof, checks cited proposition and guard chain, uniformity and remaining assumptions, preserving W2 substantive design exclusion and actual external-assistance provenance uncertainty.",
+      "depends_on": [],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
+    },
+    {
+      "id": "SLOPELAB26-A1",
+      "question_id": "rh26-fock-base-maximal-slope-contract",
+      "title": "How can an integral metric pairing constrain the worst destabilizing sublattice rather than just the mean, and what exactly does that remove from the JustRH assembly budget?",
+      "kind": "research",
+      "status": "admitted",
+      "canonical_status": "running",
+      "owner": "W1",
+      "recorded_owner": "W1",
+      "admitted_workers": [
+        "W1"
+      ],
+      "active_attempt_count": 1,
+      "runtime": "unknown",
+      "created_at": "2026-12-04T11:48:17.798414Z",
+      "admitted_at": "2026-12-04T12:11:40.073435Z",
+      "completed_at": null,
+      "progress_at": "2026-12-04T12:11:40.073435Z",
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "How can an integral metric pairing constrain the worst destabilizing sublattice rather than just the mean, and what exactly does that remove from the JustRH assembly budget?",
+      "verdict": "",
+      "review_status": "unreviewed",
+      "recorded_review_status": "",
+      "contributors": [],
+      "evidence_class": "",
+      "no_continuation": null,
+      "url": null,
+      "artifact": null,
+      "packet": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "6eec9171a8386e86bc95ecb813d35fd0481704f2",
+        "path": "lab/factory/decisions/plan:rh26-fock-base-maximal-slope-contract:W3-select-slopelab26-20261204-r1245-v1/W3-SLOPELAB26-plan-20261204-r1247-v1/PACKET-SLOPELAB26-A1.md",
+        "label": "Frozen packet",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/6eec9171a8386e86bc95ecb813d35fd0481704f2/lab/factory/decisions/plan%3Arh26-fock-base-maximal-slope-contract%3AW3-select-slopelab26-20261204-r1245-v1/W3-SLOPELAB26-plan-20261204-r1247-v1/PACKET-SLOPELAB26-A1.md"
+      },
+      "review": null,
+      "blocker": "",
+      "stop": "Stop after one documentary audit, its exact independent review and terminal synthesis. Narrow or negative if a frozen source is missing, the normalization/metric descent or signed cost is not supported by the stated premises, the cited theorem cannot be adequately scoped, or §18 does not consume the claimed bound. Do not prove the base hypothesis, derive new maximal-slope theorems, rerun external controls, generalize to formal GRH, reopen LATCORE26 or authorize any further unit.",
+      "success": "One documentary comparison only, exact independent review and terminal synthesis. Pin old snapshot 1d45f30cc37c442eca003329219b623c5df8e90c and merged PR #36 snapshot 50f84f5d2a2c18df26d946aafc37a385eb3f14c4 in jimjamzola/RH-Alpoge-Reconstruction. Seven frozen source identities: old JustRH/sec15_heights.tex e020e7584b9ba9457e28393f98810e697662817f, sec18_assembly.tex a80f2f8f038aad7c0cde0fb1c7f6d486df16557e, references.bib 9777981c62e1d0a04173fc609f451afd46210cfc; merged same paths eb6c1acc86f98e5a9796bbe92ee9baca0d215aa0, 8a82e40965f90a66479cd4b1e332fa663cbcb7f5, 425e3b543e2402fac7e19b3ac15e58b03fa42b60; merged audit/base_maximal_slope/README.md ffd6b637148c97e813a2547eafb80a55c44dfeb2. PR #36 description is mutable historical provenance; it reports assistant help, controls and successful LaTeX builds, not independent proof certification. Read the old and merged base hypothesis, mean-slope proof and new prop:height-base-max (§15 lines 468–624), audit README and actual §18 V_M bound. Map the exact published steps: integral global hermitian pairing Dh and determinant ideal in doubled degree convention; unnormalized permanent pairing on the minor span, orthonormal-frame and Cauchy–Binet compatibility, highest-vector norm D_nu bounded by d! k^(2d); product normalization, signed determinant powers and -log T_u sum lambda_rho,k; CM compositum and flat preservation of minor images with metric pullback; cited Bost–Chen Prop 1.2 (arXiv:1203.0216, inspect actual proposition if accessible, record version and citation limitations); invariant sublattice with induced metric, orthogonal direct sum maximum, weight and prime bounds uniform in words/windows. Audit the resulting displayed mu_max estimate and which K7/K8 term is actually replaced in §18, retaining the mean slope estimate and separate auxiliary-prime spread. Source-only guard comparisons: removing integrality/metric compatibility invalidates the stated determinant bound; dropping signs or replacing worst slope by mean changes the contract; flat finite base change alone is not metrized descent. These are premise failures, not newly proved counterexamples. No new calculations, derivations, experiments, code execution, formal compilation, proof repair, or broader manuscript sweep. Reviewer reopens all seven pins and actual source proof, checks cited proposition and guard chain, uniformity and remaining assumptions, preserving W2 substantive design exclusion and actual external-assistance provenance uncertainty.",
+      "depends_on": [
+        "plan:rh26-fock-base-maximal-slope-contract:W3-select-slopelab26-20261204-r1245-v1"
+      ],
+      "parent_task_ids": [
+        "plan:rh26-fock-base-maximal-slope-contract:W3-select-slopelab26-20261204-r1245-v1"
+      ],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
     }
   ],
   "feed": [
+    {
+      "id": "result:plan:rh26-fock-base-maximal-slope-contract:W3-select-slopelab26-20261204-r1245-v1:6eec9171a8386e86bc95ecb813d35fd0481704f2",
+      "task_id": "plan:rh26-fock-base-maximal-slope-contract:W3-select-slopelab26-20261204-r1245-v1",
+      "question_id": "rh26-fock-base-maximal-slope-contract",
+      "type": "plan",
+      "title": "Fock Base Maximal Slope Contract · Plan",
+      "task_title": "How can an integral metric pairing constrain the worst destabilizing sublattice rather than just the mean, and what exactly does that remove from the JustRH assembly budget?",
+      "summary": "not-applicable: frozen design only",
+      "status": "completed",
+      "verdict": "not-applicable: frozen design only",
+      "at": "2026-12-04T11:48:17.798414Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/6eec9171a8386e86bc95ecb813d35fd0481704f2/lab/factory/decisions/plan%3Arh26-fock-base-maximal-slope-contract%3AW3-select-slopelab26-20261204-r1245-v1/W3-SLOPELAB26-plan-20261204-r1247-v1/REPORT.md",
+      "evidence_class": "administrative source-pinned frozen-option copy",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": false
+    },
+    {
+      "id": "result:MESHLAB26-A1-R-b594cc3b-S:f1427f45f582affb780941ec769ece0aa4f1bbb0",
+      "task_id": "MESHLAB26-A1-R-b594cc3b-S",
+      "question_id": "rh26-sparse-mesh-window-transport",
+      "type": "synthesis",
+      "title": "Sparse Mesh Window Transport · Synthesis",
+      "task_title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "summary": "positive-with-scope: meaningful documentary leverage",
+      "status": "completed",
+      "verdict": "positive-with-scope: meaningful documentary leverage",
+      "at": "2026-12-04T11:10:33.010904Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/f1427f45f582affb780941ec769ece0aa4f1bbb0/lab/factory/decisions/MESHLAB26-A1-R-b594cc3b-S/W1-MESHLAB26-synthesis-20261204-r1241-v1/REPORT.md",
+      "evidence_class": "Terminal synthesis of exact independently reviewed documentary source comparison; no new science",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": true
+    },
+    {
+      "id": "result:MESHLAB26-A1-R-b594cc3b:1a5fd883ec2b86a9421c6d4e995d77731d288474",
+      "task_id": "MESHLAB26-A1-R-b594cc3b",
+      "question_id": "rh26-sparse-mesh-window-transport",
+      "type": "review",
+      "title": "Sparse Mesh Window Transport · Review",
+      "task_title": "MESHLAB26 A1 R B594cc3b",
+      "summary": "correct-with-scope",
+      "status": "completed",
+      "verdict": "correct-with-scope",
+      "at": "2026-12-04T10:50:00.991583Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/1a5fd883ec2b86a9421c6d4e995d77731d288474/lab/factory/reviews/MESHLAB26-A1-R-b594cc3b/W3-MESHLAB26-review-20261204-r1238-v1/REPORT.md",
+      "evidence_class": "independent exact-commit documentary review of published source comparison",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": true
+    },
     {
       "id": "result:MESHLAB26-A1:b594cc3b84d2f25dc5c5da54f9bcf8bb197b8a63",
       "task_id": "MESHLAB26-A1",
@@ -28684,8 +29069,13 @@
       "at": "2026-12-04T10:13:25.645861Z",
       "url": "https://github.com/bombadil-labs/research-lab/blob/b594cc3b84d2f25dc5c5da54f9bcf8bb197b8a63/lab/factory/work/MESHLAB26-A1/W1-MESHLAB26-A1-20261204-r1233-v1/REPORT.md",
       "evidence_class": "source-pinned documentary comparison; published conditional argument, no new derivation",
-      "review_status": "unreviewed",
-      "review": null,
+      "review_status": "correct-with-scope",
+      "review": {
+        "task_id": "MESHLAB26-A1-R-b594cc3b",
+        "target_commit": "b594cc3b84d2f25dc5c5da54f9bcf8bb197b8a63",
+        "status": "correct-with-scope",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/1a5fd883ec2b86a9421c6d4e995d77731d288474/lab/factory/reviews/MESHLAB26-A1-R-b594cc3b/W3-MESHLAB26-review-20261204-r1238-v1/REPORT.md"
+      },
       "no_continuation": true
     },
     {
@@ -28981,7 +29371,7 @@
       "question_id": "rh26-top-selection-probability-normalization",
       "type": "research",
       "title": "Top Selection Probability Normalization · Research",
-      "task_title": "Why does replacing an exactly normalized expected-size sampling law by two bounded Bernoulli probabilities preserve the intended coset shares while supporting the orbit-regularity existence argument?",
+      "task_title": "TOPLAB26 A1",
       "summary": "positive-with-scope",
       "status": "completed",
       "verdict": "positive-with-scope",
@@ -29003,7 +29393,7 @@
       "question_id": "rh26-top-selection-probability-normalization",
       "type": "plan",
       "title": "Top Selection Probability Normalization · Plan",
-      "task_title": "Why does replacing an exactly normalized expected-size sampling law by two bounded Bernoulli probabilities preserve the intended coset shares while supporting the orbit-regularity existence argument?",
+      "task_title": "Plan:Rh26 Top Selection Probability Normalization:W2 Select Toplab26 20261203 R1163 V1",
       "summary": "not-applicable: frozen design only",
       "status": "completed",
       "verdict": "not-applicable: frozen design only",
@@ -29704,62 +30094,6 @@
       "review_status": "not-applicable",
       "review": null,
       "no_continuation": true
-    },
-    {
-      "id": "result:WEIL26-A1-R-0f801d45:6cb45c5428a90d8eb947c236fc69811959f72e59",
-      "task_id": "WEIL26-A1-R-0f801d45",
-      "question_id": "rh26-finite-weil-phase-interface",
-      "type": "review",
-      "title": "Finite Weil Phase Interface · Review",
-      "task_title": "WEIL26 A1 R 0f801d45",
-      "summary": "correct-with-scope",
-      "status": "completed",
-      "verdict": "correct-with-scope",
-      "at": "2026-12-03T04:10:16.325894Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/6cb45c5428a90d8eb947c236fc69811959f72e59/lab/factory/reviews/WEIL26-A1-R-0f801d45/W1-WEIL26-review-20261203-r1023-v1/REPORT.md",
-      "evidence_class": "Independent exact-commit documentary review of six pinned written Lean files; no compilation",
-      "review_status": "not-applicable",
-      "review": null,
-      "no_continuation": true
-    },
-    {
-      "id": "result:WEIL26-A1:0f801d451922ff34f5729265fc6faea29ae7ff43",
-      "task_id": "WEIL26-A1",
-      "question_id": "rh26-finite-weil-phase-interface",
-      "type": "research",
-      "title": "Finite Weil Phase Interface · Research",
-      "task_title": "WEIL26 A1",
-      "summary": "positive-with-scope",
-      "status": "completed",
-      "verdict": "positive-with-scope",
-      "at": "2026-12-03T03:31:21.939146Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/0f801d451922ff34f5729265fc6faea29ae7ff43/lab/factory/work/WEIL26-A1/W2-WEIL26-A1-20261203-r1018-v1/REPORT.md",
-      "evidence_class": "source-local documentary audit of written Lean declarations and proof body",
-      "review_status": "correct-with-scope",
-      "review": {
-        "task_id": "WEIL26-A1-R-0f801d45",
-        "target_commit": "0f801d451922ff34f5729265fc6faea29ae7ff43",
-        "status": "correct-with-scope",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/6cb45c5428a90d8eb947c236fc69811959f72e59/lab/factory/reviews/WEIL26-A1-R-0f801d45/W1-WEIL26-review-20261203-r1023-v1/REPORT.md"
-      },
-      "no_continuation": true
-    },
-    {
-      "id": "result:plan:rh26-finite-weil-phase-interface:W3-select-weil26-20261203-r1014-v1:0363d67bdcf88c5c06c944f4cda618be524af6ca",
-      "task_id": "plan:rh26-finite-weil-phase-interface:W3-select-weil26-20261203-r1014-v1",
-      "question_id": "rh26-finite-weil-phase-interface",
-      "type": "plan",
-      "title": "Finite Weil Phase Interface · Plan",
-      "task_title": "Plan:Rh26 Finite Weil Phase Interface:W3 Select Weil26 20261203 R1014 V1",
-      "summary": "not-applicable: unchanged WEIL26-A documentary design, no scientific result",
-      "status": "completed",
-      "verdict": "not-applicable: unchanged WEIL26-A documentary design, no scientific result",
-      "at": "2026-12-03T03:12:16.810403Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/0363d67bdcf88c5c06c944f4cda618be524af6ca/lab/factory/decisions/plan%3Arh26-finite-weil-phase-interface%3AW3-select-weil26-20261203-r1014-v1/W1-WEIL26-plan-20261203-r1016-v1/REPORT.md",
-      "evidence_class": "administrative source-pinned frozen-option copy",
-      "review_status": "not-applicable",
-      "review": null,
-      "no_continuation": false
     }
   ],
   "methods": [
@@ -37419,6 +37753,25 @@
         "evidence_class": ""
       },
       {
+        "id": "artifact:39fa6cc737cd3494ccdea0069cbd46ba5db67713ca096c472126e850f3e780a9",
+        "type": "ArtifactRevision",
+        "kind": "ArtifactRevision",
+        "label": "RESULT.json",
+        "title": "RESULT.json",
+        "status": "recorded",
+        "summary": "",
+        "scope": "",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/1a5fd883ec2b86a9421c6d4e995d77731d288474/lab/factory/reviews/MESHLAB26-A1-R-b594cc3b/W3-MESHLAB26-review-20261204-r1238-v1/RESULT.json",
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
         "id": "artifact:3b71d7272c2f3721e03463e565d4b1d97329871b5f7a24d589f2aecd0a6f4522",
         "type": "ArtifactRevision",
         "kind": "ArtifactRevision",
@@ -39955,6 +40308,25 @@
         "summary": "",
         "scope": "",
         "url": "https://github.com/bombadil-labs/research-lab/blob/7daa6b843000b7e452b036c90f86c1bc7223a6ec/lab/factory/work/SLACK26-A1/W1-SLACK26-A1-20261129-r734-v1/RESULT.json",
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
+        "id": "artifact:e130e763048a8cf39fefca7d1aaf12946f4741a001e4a622e9dee0784ab43fb1",
+        "type": "ArtifactRevision",
+        "kind": "ArtifactRevision",
+        "label": "RESULT.json",
+        "title": "RESULT.json",
+        "status": "recorded",
+        "summary": "",
+        "scope": "",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/b594cc3b84d2f25dc5c5da54f9bcf8bb197b8a63/lab/factory/work/MESHLAB26-A1/W1-MESHLAB26-A1-20261204-r1233-v1/RESULT.json",
         "evidence": [],
         "aliases": [],
         "concepts": [],
@@ -65153,8 +65525,8 @@
         "kind": "Question",
         "label": "Sparse Mesh Window Transport",
         "title": "Sparse Mesh Window Transport",
-        "status": "review_pending",
-        "summary": "positive-with-scope",
+        "status": "stopped",
+        "summary": "positive-with-scope: meaningful documentary leverage",
         "scope": "",
         "url": null,
         "evidence": [],
@@ -65404,6 +65776,25 @@
         "summary": "",
         "scope": "",
         "url": "https://github.com/bombadil-labs/research-lab/blob/3875e93ed9498e943aa8295caac82a69f1a187c8/lab/factory/reviews/CHEB26-B1-R-946e2f59/W3-CHEB26-B1-review-20261129-r757-v1/RESULT.json",
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
+        "id": "review:1302e03ceef6b1467826f7b4c1ecc781a1da732b5e03e1e6e901350f19e84ee7",
+        "type": "Review",
+        "kind": "Review",
+        "label": "Review · correct-with-scope",
+        "title": "Review · correct-with-scope",
+        "status": "recorded",
+        "summary": "",
+        "scope": "",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/1a5fd883ec2b86a9421c6d4e995d77731d288474/lab/factory/reviews/MESHLAB26-A1-R-b594cc3b/W3-MESHLAB26-review-20261204-r1238-v1/RESULT.json",
         "evidence": [],
         "aliases": [],
         "concepts": [],
@@ -156389,9 +156780,9 @@
       }
     ],
     "counts": {
-      "source_nodes": 796,
+      "source_nodes": 799,
       "source_assertions": 909,
-      "nodes": 1038,
+      "nodes": 1041,
       "edges": 1393,
       "dangling_assertions": 0
     },
@@ -157110,7 +157501,7 @@
     "backlog_at": "2026-12-03T14:25:41.956865Z",
     "approval_gate": "approved",
     "authority": "Literature leads and standing questions are proposal material; they do not authorize research.",
-    "url": "https://github.com/bombadil-labs/research-lab/blob/95a3f6b7d9640f65c20567247bddace90c0a4e6f/lab/factory/discovery/BACKLOG.json"
+    "url": "https://github.com/bombadil-labs/research-lab/blob/375869eb206dd9bd2f70741a670e21f2fa83fb09/lab/factory/discovery/BACKLOG.json"
   },
   "cultivation": {
     "installed": true,

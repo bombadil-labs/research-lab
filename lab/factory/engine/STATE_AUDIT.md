@@ -9,6 +9,12 @@ not a guaranteed real-time wall-clock watchdog; the existing DAILY HEALTH
 automation should read these diagnostics and compare them with fresh scheduler
 readback when it runs.
 
+Use [WORKER_REPORTING.md](WORKER_REPORTING.md) for that comparison and the final
+report. A diagnostic retains its original observation time and revision. Read
+new canonical state before describing its issue as current; correlate scheduler
+results by both run identity and attempt start time. The report must distinguish
+previous output from a newer invocation and keep unavailable evidence explicit.
+
 ## What to check and how to resolve
 
 - **Safety:** duplicate exclusive resources, slots without matching running

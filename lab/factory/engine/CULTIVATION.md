@@ -13,6 +13,13 @@ configuration is `engine/CULTIVATION.json`; its exact commit and automation ID
 are copied into `POOL._engine.cultivation` by the gateway. A file on main alone
 does not constitute accepted installation.
 
+Follow [WORKER_REPORTING.md](WORKER_REPORTING.md) for current-status reports.
+Separate a fresh inventory/POOL observation from completed-pass targets and
+earlier scheduler output. Reporting may mark an unavailable invocation ID
+explicitly; maintenance admission and schedule changes still require their
+actual scheduler binding. An authorized prompt edit also requires the
+front-desk scheduler-registration handshake below.
+
 | Actor | Permitted work |
 |---|---|
 | CURATOR / research/commands-curator | One bounded maintenance task per recorded automation run; existing-evidence audits, source-supported amendments, prospective connections, review/experiment requests; delegated visitor provisioning; narrowly acknowledged scheduling of itself |

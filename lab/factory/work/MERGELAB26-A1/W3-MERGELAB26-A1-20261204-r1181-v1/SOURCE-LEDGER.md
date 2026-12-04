@@ -1,0 +1,22 @@
+# MERGELAB26-A1 immutable source ledger
+
+Admitted W3, r1182, original run W3-MERGELAB26-A1-20261204-r1181-v1. Claim 06f60f0c4bd5f2a779ef655ccc53c9a4fe25fbcf confirmed 2026-12-04T02:42:20.373Z; fresh check 41.642 seconds, e5449e9752b24052d2b16ae31753501e3ee4579a, standalone accepted r1182; command payload, journal hash, source blob and embedded fingerprint match. Method policy 2. W1 substantive designer; W2 administrative planner/selector. No prior source work repeated.
+
+Frozen packet: 7ad7ae8ca38524ba409569841150e1e90a3479ba:lab/factory/decisions/plan:rh26-integrated-reconstruction-repair-boundary:W2-select-mergelab26-20261204-r1177-v1/W2-MERGELAB26-plan-20261204-r1179-v1/PACKET-MERGELAB26-A1.md.
+
+## Merged snapshot and exact readback
+Repository jimjamzola/RH-Alpoge-Reconstruction, merge 5a61155c3b5c65e1b0d839704398591cca743b24. PR #20 API metadata observed: merged 2026-11-30T23:23:48Z, base 0e15356b18c4ff65d11252c531096b5562ace68d, head 05359d0554e602aa3cde4f9f8c8009252986ef6d. All five prescribed blob SHAs matched exact connector responses:
+- manuscript/sec5_auxiliary.tex 553–660, 604991486e439abd92cfe7b7e4017d8c24e30577. Same blob independently read at previously reviewed PR #4 head 06a8fba533a55c9ac82673f4206528e51773adfd. Shares lemma and tops proposition unchanged from that reviewed repair; no repeated proof.
+- manuscript/sec14_bessel.tex 1164–1240, 7260a2e89758bee76b55f5e6104cb0d290d7df5f. w2:terms explicitly requires isId(t) implies G(t)=0; w2:pair proof explicitly invokes it to partition the full sum; w2:offdiag and w2:H-KE require a concrete term family; S-MR, S-LR, S-NG, S-DG remain named hypotheses.
+- manuscript/sec17_twisted.tex 250–375, 50bb4443894d05a183916005bed24581006b6a63. w4:prop:onechar2prop retains orbit size phi(m), image size phi(d), r slots per image, one NN chosen before all families, separate per-slot application, NN_p=NN^r. Count and OneChar are explicit assumptions, not delivered by this proposition.
+- docs/STATUS.md 1–36,55–113, 151a051cf6e7444c58741e4100f0934999692e01. Historical status explicitly distinguishes dependency packaging, written conventional proof, formal replay and independent human verification; Nov 26 note describes earlier defects (not an updated audit of merge), Nov 23 notes conventional internal statements and external boundary gaps.
+- docs/SOURCE_MANIFEST.md 1–30, eb826502a17d09cb5d156c5d61d0bd36f6483206. Reported original archive pin 40e56bab026552e089d7afcfeff08d2defb9c005 and tarball hash 9631b4f020199e580ba86178cb56c6e9b09f690c2369a80dc4334aa93f49c7fc; later cleanup separately pinned, no blanket equivalence. No archive verification performed here.
+
+PR #20 body reports a 293-page manuscript compile without undefined references/citations or multiply-defined labels, expressly no Lean build/kernel replay, and continued conditional status. This is attributed validation, not execution by W3. PR metadata/body mutable as observed; exact source files immutable.
+
+## Prior reviewed obligations (reference only)
+- PARTGUARD26 synthesis 646ff1e2aa7b12b3323477dd52bce01ddb9a018a and exact W1 review edb2ff3cec23507683a8f1c6b59cc4eb0be5ae83: classification guard, split sum, cancellation, subtotal estimate are separate; concrete TermFun/IsRowReps conditions not inferred.
+- FIBRELAB26 synthesis e411a7f55161bb006fa75e45686c9a2b0ec21640 and exact W1 review ce6c88fd4d5190c25c9c404c8bd3835d32698d6f: uniform witness and indexed character slots, not arbitrary unions; formal interface conditional and written only.
+- TOPLAB26 synthesis 065368554f1a95eb8e16e8baa767ef85454c621d and exact W2 review 14bcd540c7732f1d5c011d87856dd709de6e88ef: absolute rates, expected shares, realized shares, common witness. Earlier verified corrected sec5 blob now identical in merge. No repeated calculation, no Lean alignment claim.
+
+Method retrieval: catalog at e5449e9752b24052d2b16ae31753501e3ee4579a, 41 definitions. Screened source-contract-cutset (pinned-source guard, broader dependency chase not authorized), normalization-ledger (positive finite normalized law, not a new probability derivation here), weighted-cover-accounting (verified incidence/product-law guards not a task premise). Definitions read in catalog; no adoption, new transport, or method extraction. Historical method evidence not re-audited. No cartography change. No experiments, new derivations, archive replay, other PR changes, current-main or global proof audit.

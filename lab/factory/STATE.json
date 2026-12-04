@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 1283,
-  "updated_at": "2026-12-04T17:18:54.182009Z",
+  "revision": 1284,
+  "updated_at": "2026-12-04T17:33:26.773539Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Admissions: 0 ordinary, 0 maintenance, 0 visitors; 1 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
+  "summary": "Admissions: 0 ordinary, 0 maintenance, 1 visitors; 0 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
   "active_assignment": null,
   "questions": [
     {
@@ -1690,10 +1690,21 @@
   "admission_summary": {
     "ordinary": 0,
     "maintenance": 0,
-    "visitor": 0,
+    "visitor": 1,
     "with_accepted_checkpoints": 0,
-    "ready_tasks": 1,
-    "admissions": []
+    "ready_tasks": 0,
+    "admissions": [
+      {
+        "task_id": "JOINLAB26-A1-R-a758d03f",
+        "worker_id": "VISITOR-joinlab26-20261204-c2753b",
+        "pool": "visitor",
+        "kind": "review",
+        "admission_status": "held",
+        "accepted_checkpoints": 0,
+        "progress_status": "no-checkpoint-recorded",
+        "runtime_status": "not-established-by-admission"
+      }
+    ]
   },
   "proposal_gate": {
     "status": "approved",

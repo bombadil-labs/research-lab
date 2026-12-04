@@ -2,37 +2,37 @@
   "schema": "bombadil-observatory-v1",
   "meta": {
     "repository": "bombadil-labs/research-lab",
-    "coordination_commit": "a4e4dc94c9ff95cd047a091f4bb1bd5249a2a98d",
+    "coordination_commit": "e1d040810a252b1b4e2fd440624347a35f1d9d27",
     "main_commit": "dd85337473a91ad34b1c37869530b294351d6247",
-    "revision": 1286,
-    "snapshot_at": "2026-12-04T12:39:35-05:00",
-    "state_updated_at": "2026-12-04T17:37:45.033121Z",
-    "evidence_at": "2026-12-04T17:16:27.835832Z",
-    "last_result_at": "2026-12-04T17:16:27.835832Z",
-    "feed_total": 347,
+    "revision": 1293,
+    "snapshot_at": "2026-12-04T18:29:26Z",
+    "state_updated_at": "2026-12-04T18:28:48.649775Z",
+    "evidence_at": "2026-12-04T17:45:54.146302Z",
+    "last_result_at": "2026-12-04T18:06:26.082252Z",
+    "feed_total": 349,
     "feed_limit": 60,
     "feed_count": 60,
     "sources": [
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "a4e4dc94c9ff95cd047a091f4bb1bd5249a2a98d",
+        "commit": "e1d040810a252b1b4e2fd440624347a35f1d9d27",
         "path": "lab/factory/POOL.json",
         "label": "Canonical queue",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/a4e4dc94c9ff95cd047a091f4bb1bd5249a2a98d/lab/factory/POOL.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/e1d040810a252b1b4e2fd440624347a35f1d9d27/lab/factory/POOL.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "a4e4dc94c9ff95cd047a091f4bb1bd5249a2a98d",
+        "commit": "e1d040810a252b1b4e2fd440624347a35f1d9d27",
         "path": "lab/factory/knowledge/METHODS.json",
         "label": "Method catalog",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/a4e4dc94c9ff95cd047a091f4bb1bd5249a2a98d/lab/factory/knowledge/METHODS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/e1d040810a252b1b4e2fd440624347a35f1d9d27/lab/factory/knowledge/METHODS.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "a4e4dc94c9ff95cd047a091f4bb1bd5249a2a98d",
+        "commit": "e1d040810a252b1b4e2fd440624347a35f1d9d27",
         "path": "lab/factory/knowledge/GRAPH.json",
         "label": "Knowledge graph",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/a4e4dc94c9ff95cd047a091f4bb1bd5249a2a98d/lab/factory/knowledge/GRAPH.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/e1d040810a252b1b4e2fd440624347a35f1d9d27/lab/factory/knowledge/GRAPH.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
@@ -56,23 +56,23 @@
     "counts": {
       "programs_total": 59,
       "programs_open": 2,
-      "tasks_total": 394,
-      "tasks_ready": 1,
-      "tasks_admitted": 1,
+      "tasks_total": 396,
+      "tasks_ready": 0,
+      "tasks_admitted": 2,
       "tasks_blocked": 0,
-      "tasks_completed": 389,
-      "review_pending": 1,
-      "accepted_checkpoints": 1,
+      "tasks_completed": 391,
+      "review_pending": 0,
+      "accepted_checkpoints": 0,
       "pending_effects": 34
     },
     "checkpoint_coverage": "current-admissions",
     "pools": {
       "ordinary": {
-        "admitted": 1,
+        "admitted": 2,
         "capacity": 3
       },
       "scientific": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 2
       },
       "maintenance": {
@@ -106,11 +106,11 @@
       {
         "id": "VISITOR-joinlab26-20261204-c2753b",
         "role": "visitor",
-        "state": "admitted",
-        "task_id": "JOINLAB26-A1-R-a758d03f",
+        "state": "retired",
+        "task_id": null,
         "runtime": "unknown",
-        "progress_at": "2026-12-04T17:37:45.033121Z",
-        "checkpoint_count": 1
+        "progress_at": null,
+        "checkpoint_count": null
       },
       {
         "id": "VISITOR-lattice-20261201-74fa4a",
@@ -178,20 +178,20 @@
       {
         "id": "W2",
         "role": "research",
-        "state": "unassigned",
-        "task_id": null,
+        "state": "admitted",
+        "task_id": "CTC26-A1",
         "runtime": "unknown",
-        "progress_at": null,
-        "checkpoint_count": null
+        "progress_at": "2026-12-04T18:28:48.649775Z",
+        "checkpoint_count": 0
       },
       {
         "id": "W3",
         "role": "research",
-        "state": "unassigned",
-        "task_id": null,
+        "state": "admitted",
+        "task_id": "JOINLAB26-A1-R-a758d03f-S",
         "runtime": "unknown",
         "progress_at": null,
-        "checkpoint_count": null
+        "checkpoint_count": 0
       }
     ],
     "blockers": [],
@@ -443,29 +443,85 @@
   },
   "programs": [
     {
+      "id": "ctc26-source-extraction",
+      "code": "CTC26",
+      "title": "Source Extraction",
+      "domain": "Computational complexity and source-grounded operation extraction",
+      "status": "ready",
+      "standing_project": false,
+      "phase": "Discovery admitted",
+      "summary": "not-applicable: frozen design only",
+      "task_ids": [
+        "plan:ctc26-source-extraction:frontdesk:authorize-ctc26-source-extraction-20261204-v2",
+        "CTC26-A1"
+      ],
+      "active_tasks": [
+        "CTC26-A1"
+      ],
+      "latest_at": "2026-12-04T18:28:48.649775Z",
+      "latest_finding": {
+        "title": "Plan exactly one nonexperimental source assessment of the pinned Aaronson-Watrous CTC paper and corrected unbounded-resource follow-up. Identify source-supported reusable operation contracts or scoped links for the shared domain graph, keeping the user's structural-address intuition and our proposed transfers distinct from published results.",
+        "summary": "not-applicable: frozen design only",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/ded5eb0875482a12c81525a6745456ed4727135c/lab/factory/decisions/plan%3Actc26-source-extraction%3Afrontdesk%3Aauthorize-ctc26-source-extraction-20261204-v2/W1-CTC26-plan-20261204-r1290-v1/REPORT.md",
+        "at": "2026-12-04T18:06:26.082252Z",
+        "type": "plan"
+      },
+      "links": {
+        "packet": "https://github.com/bombadil-labs/research-lab/blob/796d926842daf716b0fcbba4d7c6dcfbb8a949e3/lab/factory/research-programs/CTC26-SOURCE-EXTRACTION.md",
+        "synthesis": null
+      },
+      "milestones": [
+        {
+          "id": "plan",
+          "label": "Plan",
+          "state": "recorded"
+        },
+        {
+          "id": "research",
+          "label": "Investigate",
+          "state": "admitted"
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "state": "not-recorded"
+        },
+        {
+          "id": "synthesis",
+          "label": "Synthesize",
+          "state": "not-recorded"
+        }
+      ],
+      "standing_question_ids": [],
+      "units_consumed": 0,
+      "units_limit": null,
+      "decision": null
+    },
+    {
       "id": "rh26-three-repair-common-witness-interface",
       "code": "RH26",
       "title": "Three Repair Common Witness Interface",
       "domain": "Documentary audit of the JustRH principal-zeta manuscript at PR37 merge, not the formal GRH archive.",
       "status": "review_pending",
       "standing_project": false,
-      "phase": "Review admitted",
-      "summary": "positive-with-scope",
+      "phase": "Synthesis admitted",
+      "summary": "correct-with-scope",
       "task_ids": [
         "plan:rh26-three-repair-common-witness-interface:W3-select-joinlab26-20261204-r1273-v1",
         "JOINLAB26-A1",
-        "JOINLAB26-A1-R-a758d03f"
+        "JOINLAB26-A1-R-a758d03f",
+        "JOINLAB26-A1-R-a758d03f-S"
       ],
       "active_tasks": [
-        "JOINLAB26-A1-R-a758d03f"
+        "JOINLAB26-A1-R-a758d03f-S"
       ],
-      "latest_at": "2026-12-04T17:37:45.033121Z",
+      "latest_at": "2026-12-04T17:45:54.146302Z",
       "latest_finding": {
-        "title": "At the exact December 4 JustRH merged version, how do the effective/signed target allowance, conditional base maximum slope bound, and sparse mesh propagation fit into one common-witness and uniform-budget contract, and what obligations are still independent?",
-        "summary": "positive-with-scope",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/REPORT.md",
-        "at": "2026-12-04T17:16:27.835832Z",
-        "type": "research"
+        "title": "JOINLAB26 A1 R A758d03f",
+        "summary": "correct-with-scope",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/1dd94157a6726bd17d5af2245c2e80229550db0e/lab/factory/reviews/JOINLAB26-A1-R-a758d03f/visitor-joinlab26-20261204-c2753b/REPORT.md",
+        "at": "2026-12-04T17:45:54.146302Z",
+        "type": "review"
       },
       "links": {
         "packet": null,
@@ -485,12 +541,12 @@
         {
           "id": "review",
           "label": "Review",
-          "state": "admitted"
+          "state": "recorded"
         },
         {
           "id": "synthesis",
           "label": "Synthesize",
-          "state": "not-recorded"
+          "state": "admitted"
         }
       ],
       "standing_question_ids": [
@@ -609,54 +665,6 @@
           "id": "review",
           "label": "Review",
           "state": "recorded"
-        },
-        {
-          "id": "synthesis",
-          "label": "Synthesize",
-          "state": "not-recorded"
-        }
-      ],
-      "standing_question_ids": [],
-      "units_consumed": 0,
-      "units_limit": null,
-      "decision": null
-    },
-    {
-      "id": "ctc26-source-extraction",
-      "code": "CTC26",
-      "title": "Source Extraction",
-      "domain": "Computational complexity and source-grounded operation extraction",
-      "status": "ready",
-      "standing_project": false,
-      "phase": "Plan ready",
-      "summary": "Computational complexity and source-grounded operation extraction",
-      "task_ids": [
-        "plan:ctc26-source-extraction:frontdesk:authorize-ctc26-source-extraction-20261204-v2"
-      ],
-      "active_tasks": [
-        "plan:ctc26-source-extraction:frontdesk:authorize-ctc26-source-extraction-20261204-v2"
-      ],
-      "latest_at": null,
-      "latest_finding": null,
-      "links": {
-        "packet": "https://github.com/bombadil-labs/research-lab/blob/796d926842daf716b0fcbba4d7c6dcfbb8a949e3/lab/factory/research-programs/CTC26-SOURCE-EXTRACTION.md",
-        "synthesis": null
-      },
-      "milestones": [
-        {
-          "id": "plan",
-          "label": "Plan",
-          "state": "pending"
-        },
-        {
-          "id": "research",
-          "label": "Investigate",
-          "state": "not-recorded"
-        },
-        {
-          "id": "review",
-          "label": "Review",
-          "state": "not-recorded"
         },
         {
           "id": "synthesis",
@@ -28318,7 +28326,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-04T06:15:35.119463Z",
       "progress_at": null,
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "",
       "verdict": "",
@@ -28362,12 +28370,12 @@
       "target_task": "",
       "target_commit": "",
       "priority": null,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "plan:rh26-reader-inference-diagnostic:W3-select-readcheck26-20261204-r1209-v1",
       "question_id": "rh26-reader-inference-diagnostic",
-      "title": "Can the reviewed proof itinerary and countercontrols support a short reader-facing diagnostic that distinguishes a justified inference, a disproved inference, and a missing evidential bridge, instead of merely repeating the explanations?",
+      "title": "Plan:Rh26 Reader Inference Diagnostic:W3 Select Readcheck26 20261204 R1209 V1",
       "kind": "plan",
       "status": "completed",
       "canonical_status": "completed",
@@ -28380,7 +28388,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-04T06:52:30.515194Z",
       "progress_at": null,
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "not-applicable: frozen design only",
       "verdict": "not-applicable: frozen design only",
@@ -28417,14 +28425,14 @@
       "packet": null,
       "review": null,
       "blocker": "",
-      "stop": "At most one documentary unit, one exact independent review and terminal synthesis. Stop negative if the cases merely paraphrase existing cards, if any unambiguous source-grounded answer cannot be supplied, or if no distinct practical reader self-assessment survives. A correct key is not evidence that a human learned from it; no comprehension claim absent actual voluntary evaluation. Do not reopen earlier source or experimental routes, do not enqueue a second workbook, and do not create more trials or human-participant studies.",
-      "success": "One documentary unit; prepare a question-only page and separate answer key using exactly five frozen case families and only the already accepted reports below. Each case must include one defensible claim and one tempting stronger claim, or two incompatible evidential interpretations, and ask the reader to classify each as conditional support, contradicted by an exact existing control, or not established by inspected evidence; state the precise missing premise/next evidential check. Do not expose the answer on the question page. Cases: (1) RH26-B3's stored equal raw Gram 50I / equal normalized 2I frame pair with generated lattices Z² and 5Z²: distinguish geometric coverage from integral generation and ask for the actual lattice certificate; use the exact previously reviewed numbers, not new arithmetic or enumeration. (2) FIBRELAB26's N=10,p=31 fixed Frobenius collision: distinguish distinct observed values from indexed contributions, and a uniform integer chosen before admissible families from a choice-dependent witness. (3) TOPLAB26's index-three published rate-bound correction, 6/5 versus 8/7 and preserved 4:3 ratio: distinguish absolute rates, expected proportions and realized common T; no new probabilistic estimates. (4) RELAY-B/ATLAS/READLAB's selected tied index, shared host/TT and whole window: ask whether independently feasible witnesses or sparse unbounded successes license the final contradiction; state the actual conditional supplier/consumer join and separate a missing global supplier from a refutation. (5) MERGELAB/TRUST's three local corrections co-present at 5a61155c3b5c65e1b0d839704398591cca743b24: distinguish documented repair, premise satisfaction, reported release-specific verification, and unestablished mirror identity. This fifth case must include an explicit unknown/insufficient-evidence answer rather than call an unexpanded dependency false. Use CERTLAB/QLEDGER as comparison controls for nonduplication and READLAB/ATLAS to link each answer to a precise reading card. Review criterion: each case has an unambiguous key under its stated domain and evidence, identifies a materially different next obligation, and can be answered without already knowing the answer key; distinguish a conditional claim from an unconditional theorem. The independent reviewer checks all exact terminal pins and relevant prior reviews, compares the sheet to existing ATLAS guard-deletion exercises and READLAB cards, and flags any ambiguity or invented proof link. No fresh mathematical derivation, code/experiments, human participants, source traversal, graph modification or external writes. Exact terminal evidence:\nREADLAB26-A1-R-748a4731-S eb5c267e38b7e1438a9bdcb5689f997b5e27aead:lab/factory/decisions/READLAB26-A1-R-748a4731-S/W3-READLAB26-synthesis-20261204-r1205-v1/REPORT.md\nRH26-B3-R-9d0807ae-S dec4294edef3b067a5fe392e56b1a4b613cc4331:lab/factory/decisions/RH26-B3-R-9d0807ae-S/W2-RH26-B3S-20261125T0225Z-v1/REPORT.md\nRELAY26-B1-R-4c1039cc-S 1718e4acd4213241e359448ee8f8204315cc35b8:lab/factory/decisions/RELAY26-B1-R-4c1039cc-S/W3-RELAY26-B1-synthesis-20261128T0749Z-v1/REPORT.md\nATLAS26-A1-R-e0d0843d-S 55bf120702005dd07296ba9eefd47a016d89c0bb:lab/factory/decisions/ATLAS26-A1-R-e0d0843d-S/W3-ATLAS26-A1-synthesis-20261128T1848Z-v1/REPORT.md\nFIBRELAB26-A1-R-3618c797-S e411a7f55161bb006fa75e45686c9a2b0ec21640:lab/factory/decisions/FIBRELAB26-A1-R-3618c797-S/W2-FIBRELAB26-synthesis-20261203-r1159-v1/REPORT.md\nTOPLAB26-A1-R-a1545525-S 065368554f1a95eb8e16e8baa767ef85454c621d:lab/factory/decisions/TOPLAB26-A1-R-a1545525-S/W3-TOPLAB26-synthesis-20261203-r1173-v1/REPORT.md\nMERGELAB26-A1-R-b15a0ccd-S 0fc8c329734a32f16ca0c1f0df281dbaabb502cf:lab/factory/decisions/MERGELAB26-A1-R-b15a0ccd-S/W3-MERGELAB26-synthesis-20261204-r1188-v1/REPORT.md\nTRUST26-A1-R-9794035a-S 787e75ed403e8dd919de1d78b8d1a4cf8274831a:lab/factory/decisions/TRUST26-A1-R-9794035a-S/W1-TRUST26-synthesis-20261202-r923-v1/REPORT.md\nCERTLAB26-A1-R-456163eb-S 7fcee31d94d91ede8055a70176c7a2d5b5c59eaa:lab/factory/decisions/CERTLAB26-A1-R-456163eb-S/W2-CERTLAB26-synthesis-20261203-r1145-v1/REPORT.md\nQLEDGER26-A1-R-d7f22444-S ea20c421d8ae639e174e243c2d367e6ac08ac0f5:lab/factory/decisions/QLEDGER26-A1-R-d7f22444-S/W2-QLEDGER26-synthesis-20261203-r1054-v1/REPORT.md",
+      "stop": "",
+      "success": "",
       "depends_on": [],
       "parent_task_ids": [],
       "target_task": "",
       "target_commit": "",
       "priority": 30,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "READCHECK26-A1",
@@ -29824,8 +29832,8 @@
       "admitted_checkpoint_count": 0,
       "summary": "positive-with-scope",
       "verdict": "positive-with-scope",
-      "review_status": "unreviewed",
-      "recorded_review_status": "pending",
+      "review_status": "correct-with-scope",
+      "recorded_review_status": "correct-with-scope",
       "contributors": [
         "W1"
       ],
@@ -29861,7 +29869,12 @@
         "label": "Frozen packet",
         "url": "https://github.com/bombadil-labs/research-lab/blob/95ad51ef1aa2c044e785dae73d38b6924149b224/lab/factory/decisions/plan%3Arh26-three-repair-common-witness-interface%3AW3-select-joinlab26-20261204-r1273-v1/W3-JOINLAB26-plan-20261204-r1275-v1/PACKET-JOINLAB26-A1.md"
       },
-      "review": null,
+      "review": {
+        "task_id": "JOINLAB26-A1-R-a758d03f",
+        "target_commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+        "status": "correct-with-scope",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/1dd94157a6726bd17d5af2245c2e80229550db0e/lab/factory/reviews/JOINLAB26-A1-R-a758d03f/visitor-joinlab26-20261204-c2753b/REPORT.md"
+      },
       "blocker": "",
       "stop": "Stop after one documentary integration audit, exact independent review and terminal synthesis. Negative/narrow if unchanged source identity, target consumer, source quantifiers, metric/domain or budget units do not align. If the source simply assumes all required outputs, report the limited coexistence rather than invent a new supplier. No experiments, fresh derivations, proof repair, archive equivalence, selected-family construction, Lean compilation, global RH verification or additional unit.",
       "success": "One source-only audit, using nine frozen file identities (five distinct current files, four historical comparison references) in jimjamzola/RH-Alpoge-Reconstruction: 1d45f30cc37c442eca003329219b623c5df8e90c:JustRH/sec17_twisted_defect.tex blob 78f314b9435a2d38e83df54001df61f61e5f9f9d; 1d45f30cc37c442eca003329219b623c5df8e90c:JustRH/sec18_assembly.tex blob a80f2f8f038aad7c0cde0fb1c7f6d486df16557e; 50f84f5d2a2c18df26d946aafc37a385eb3f14c4:JustRH/sec15_heights.tex blob eb6c1acc86f98e5a9796bbe92ee9baca0d215aa0; 50f84f5d2a2c18df26d946aafc37a385eb3f14c4:JustRH/sec18_assembly.tex blob 8a82e40965f90a66479cd4b1e332fa663cbcb7f5; 26359d2c32e95e5a602e051c6d450006950a0317:JustRH/sec17_twisted_defect.tex blob 78f314b9435a2d38e83df54001df61f61e5f9f9d; 26359d2c32e95e5a602e051c6d450006950a0317:JustRH/sec15_heights.tex blob eb6c1acc86f98e5a9796bbe92ee9baca0d215aa0; 26359d2c32e95e5a602e051c6d450006950a0317:JustRH/sec18_assembly.tex blob bb32d7bd6829e9e5fad2d506b7a2fbc01d05d067; 26359d2c32e95e5a602e051c6d450006950a0317:JustRH/sec6_arithmetic_bound.tex blob abc1a76069193cb53328a78b0da5745ca46a6aea; 26359d2c32e95e5a602e051c6d450006950a0317:JustRH/sec2_criterion.tex blob 23d58fee3a7f239d9c0cfa730cd63a54a3983cf2. Verify exact blobs and compare the two unchanged supplier files and three assembly versions. Read current sec18 assembly-excess, its actual hypotheses (i)-(iii), V_M definition, e1/e2/height references and cor:twisted-target callout, assembly-windows, assembly-budget, assembly-rh and Theorem A; trace only their explicit references into current sec15 height-norms/height-base, sec17 cor:twisted-target, sec6 arithmetic hypothesis/theorem, sec2 sparse-sampling/power-sampling. Use the three reviewed terminal syntheses and exact independent reviews as local proof evidence; do not redo their local derivations. Produce a three-row supplier/consumer matrix with exact source labels, outputs, upstream assumed contracts, parameter quantifiers and cost units, plus common witness ledger. In particular check if the target allowance enters through height-account or is merely an optional sufficient condition; whether base mean and maximum, prime spread and restricted metric are distinct; whether theorem A still requires height-base/norms and budget rather than automatically obtaining them; whether a single q,d window, T/u0 at each node and all word/lift witnesses coexist; and whether fixed kappa, fixed positive delta and uniform constants remain separate. Negative controls: deliberately test source claims 'signed zero implies self-dual', 'base max bound alone discharges V_M', 'mesh density pays for arithmetic error', and 'different shifts can be joined' against actual explicit guards, without new calculations or examples. If a dependency leaves the frozen five-file boundary, label unresolved instead of expanding. Reviewer must independently verify all pins, check the matrix and witness/guard distinctions, retain W2 substantive design exclusion, and not conflate text, sufficient contracts, actual supply or formal proof.",
@@ -29881,30 +29894,51 @@
       "question_id": "rh26-three-repair-common-witness-interface",
       "title": "JOINLAB26 A1 R A758d03f",
       "kind": "review",
-      "status": "admitted",
-      "canonical_status": "running",
-      "owner": "VISITOR-joinlab26-20261204-c2753b",
-      "recorded_owner": "VISITOR-joinlab26-20261204-c2753b",
-      "admitted_workers": [
-        "VISITOR-joinlab26-20261204-c2753b"
-      ],
-      "active_attempt_count": 1,
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
       "runtime": "unknown",
       "created_at": null,
-      "admitted_at": "2026-12-04T17:33:26.773539Z",
-      "completed_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-04T17:45:54.146302Z",
       "progress_at": "2026-12-04T17:37:45.033121Z",
       "checkpoint_count": 1,
-      "admitted_checkpoint_count": 1,
-      "summary": "",
-      "verdict": "",
-      "review_status": "unreviewed",
-      "recorded_review_status": "",
-      "contributors": [],
-      "evidence_class": "",
-      "no_continuation": null,
-      "url": null,
-      "artifact": null,
+      "admitted_checkpoint_count": 0,
+      "summary": "correct-with-scope",
+      "verdict": "correct-with-scope",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "VISITOR-joinlab26-20261204-c2753b"
+      ],
+      "evidence_class": "source-pinned independent documentary review; existing conditional statements and inherited exact local reviews",
+      "no_continuation": true,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/1dd94157a6726bd17d5af2245c2e80229550db0e/lab/factory/reviews/JOINLAB26-A1-R-a758d03f/visitor-joinlab26-20261204-c2753b/REPORT.md",
+      "artifact": {
+        "commit": "1dd94157a6726bd17d5af2245c2e80229550db0e",
+        "branch": "research/new-project-review",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/1dd94157a6726bd17d5af2245c2e80229550db0e/lab/factory/reviews/JOINLAB26-A1-R-a758d03f/visitor-joinlab26-20261204-c2753b/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/1dd94157a6726bd17d5af2245c2e80229550db0e/lab/factory/reviews/JOINLAB26-A1-R-a758d03f/visitor-joinlab26-20261204-c2753b/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1dd94157a6726bd17d5af2245c2e80229550db0e",
+            "path": "lab/factory/reviews/JOINLAB26-A1-R-a758d03f/visitor-joinlab26-20261204-c2753b/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/1dd94157a6726bd17d5af2245c2e80229550db0e/lab/factory/reviews/JOINLAB26-A1-R-a758d03f/visitor-joinlab26-20261204-c2753b/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1dd94157a6726bd17d5af2245c2e80229550db0e",
+            "path": "lab/factory/reviews/JOINLAB26-A1-R-a758d03f/visitor-joinlab26-20261204-c2753b/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/1dd94157a6726bd17d5af2245c2e80229550db0e/lab/factory/reviews/JOINLAB26-A1-R-a758d03f/visitor-joinlab26-20261204-c2753b/RESULT.json"
+          }
+        ]
+      },
       "packet": null,
       "review": null,
       "blocker": "",
@@ -29924,8 +29958,8 @@
       "question_id": "ctc26-source-extraction",
       "title": "Plan exactly one nonexperimental source assessment of the pinned Aaronson-Watrous CTC paper and corrected unbounded-resource follow-up. Identify source-supported reusable operation contracts or scoped links for the shared domain graph, keeping the user's structural-address intuition and our proposed transfers distinct from published results.",
       "kind": "plan",
-      "status": "ready",
-      "canonical_status": "ready",
+      "status": "completed",
+      "canonical_status": "completed",
       "owner": null,
       "recorded_owner": null,
       "admitted_workers": [],
@@ -29933,19 +29967,42 @@
       "runtime": "unknown",
       "created_at": null,
       "admitted_at": null,
-      "completed_at": null,
+      "completed_at": "2026-12-04T18:06:26.082252Z",
       "progress_at": null,
       "checkpoint_count": 0,
       "admitted_checkpoint_count": 0,
-      "summary": "Plan exactly one nonexperimental source assessment of the pinned Aaronson-Watrous CTC paper and corrected unbounded-resource follow-up. Identify source-supported reusable operation contracts or scoped links for the shared domain graph, keeping the user's structural-address intuition and our proposed transfers distinct from published results.",
-      "verdict": "",
-      "review_status": "unreviewed",
-      "recorded_review_status": "",
-      "contributors": [],
-      "evidence_class": "",
-      "no_continuation": null,
-      "url": null,
-      "artifact": null,
+      "summary": "not-applicable: frozen design only",
+      "verdict": "not-applicable: frozen design only",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "W1"
+      ],
+      "evidence_class": "administrative source-pinned frozen-authorization copy",
+      "no_continuation": false,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/ded5eb0875482a12c81525a6745456ed4727135c/lab/factory/decisions/plan%3Actc26-source-extraction%3Afrontdesk%3Aauthorize-ctc26-source-extraction-20261204-v2/W1-CTC26-plan-20261204-r1290-v1/REPORT.md",
+      "artifact": {
+        "commit": "ded5eb0875482a12c81525a6745456ed4727135c",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/ded5eb0875482a12c81525a6745456ed4727135c/lab/factory/decisions/plan%3Actc26-source-extraction%3Afrontdesk%3Aauthorize-ctc26-source-extraction-20261204-v2/W1-CTC26-plan-20261204-r1290-v1/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/ded5eb0875482a12c81525a6745456ed4727135c/lab/factory/decisions/plan%3Actc26-source-extraction%3Afrontdesk%3Aauthorize-ctc26-source-extraction-20261204-v2/W1-CTC26-plan-20261204-r1290-v1/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "ded5eb0875482a12c81525a6745456ed4727135c",
+            "path": "lab/factory/decisions/plan:ctc26-source-extraction:frontdesk:authorize-ctc26-source-extraction-20261204-v2/W1-CTC26-plan-20261204-r1290-v1/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/ded5eb0875482a12c81525a6745456ed4727135c/lab/factory/decisions/plan%3Actc26-source-extraction%3Afrontdesk%3Aauthorize-ctc26-source-extraction-20261204-v2/W1-CTC26-plan-20261204-r1290-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "ded5eb0875482a12c81525a6745456ed4727135c",
+            "path": "lab/factory/decisions/plan:ctc26-source-extraction:frontdesk:authorize-ctc26-source-extraction-20261204-v2/W1-CTC26-plan-20261204-r1290-v1/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/ded5eb0875482a12c81525a6745456ed4727135c/lab/factory/decisions/plan%3Actc26-source-extraction%3Afrontdesk%3Aauthorize-ctc26-source-extraction-20261204-v2/W1-CTC26-plan-20261204-r1290-v1/RESULT.json"
+          }
+        ]
+      },
       "packet": {
         "repository": "bombadil-labs/research-lab",
         "commit": "796d926842daf716b0fcbba4d7c6dcfbb8a949e3",
@@ -29963,9 +30020,137 @@
       "target_commit": "",
       "priority": 30,
       "archived_detail": false
+    },
+    {
+      "id": "JOINLAB26-A1-R-a758d03f-S",
+      "question_id": "rh26-three-repair-common-witness-interface",
+      "title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "kind": "synthesis",
+      "status": "admitted",
+      "canonical_status": "running",
+      "owner": "W3",
+      "recorded_owner": "W3",
+      "admitted_workers": [
+        "W3"
+      ],
+      "active_attempt_count": 1,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": "2026-12-04T17:49:41.889807Z",
+      "completed_at": null,
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "verdict": "",
+      "review_status": "unreviewed",
+      "recorded_review_status": "",
+      "contributors": [],
+      "evidence_class": "",
+      "no_continuation": null,
+      "url": null,
+      "artifact": null,
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "",
+      "success": "",
+      "depends_on": [
+        "JOINLAB26-A1-R-a758d03f"
+      ],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
+    },
+    {
+      "id": "CTC26-A1",
+      "question_id": "ctc26-source-extraction",
+      "title": "One nonexperimental source assessment of the pinned Aaronson-Watrous CTC paper and corrected unbounded-resource follow-up; identify source-supported reusable operation contracts or scoped links, keeping the structural-address intuition and proposed transfers distinct from published results.",
+      "kind": "discovery",
+      "status": "admitted",
+      "canonical_status": "running",
+      "owner": "W2",
+      "recorded_owner": "W2",
+      "admitted_workers": [
+        "W2"
+      ],
+      "active_attempt_count": 1,
+      "runtime": "unknown",
+      "created_at": "2026-12-04T18:06:26.082252Z",
+      "admitted_at": "2026-12-04T18:28:48.649775Z",
+      "completed_at": null,
+      "progress_at": "2026-12-04T18:28:48.649775Z",
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "One nonexperimental source assessment of the pinned Aaronson-Watrous CTC paper and corrected unbounded-resource follow-up; identify source-supported reusable operation contracts or scoped links, keeping the structural-address intuition and proposed transfers distinct from published results.",
+      "verdict": "",
+      "review_status": "unreviewed",
+      "recorded_review_status": "",
+      "contributors": [],
+      "evidence_class": "",
+      "no_continuation": null,
+      "url": null,
+      "artifact": null,
+      "packet": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "ded5eb0875482a12c81525a6745456ed4727135c",
+        "path": "lab/factory/decisions/plan:ctc26-source-extraction:frontdesk:authorize-ctc26-source-extraction-20261204-v2/W1-CTC26-plan-20261204-r1290-v1/PACKET-CTC26-A1.md",
+        "label": "Frozen packet",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/ded5eb0875482a12c81525a6745456ed4727135c/lab/factory/decisions/plan%3Actc26-source-extraction%3Afrontdesk%3Aauthorize-ctc26-source-extraction-20261204-v2/W1-CTC26-plan-20261204-r1290-v1/PACKET-CTC26-A1.md"
+      },
+      "review": null,
+      "blocker": "",
+      "stop": "Exactly one nonexperimental source-assessment unit after minimal planning, followed by normal independent exact-result review and terminal synthesis. No simulations, numerical experiments, benchmarks, new theorem derivations, physical CTC engineering, automatic follow-on or unrelated scope. Preserve inaccessible sources, failed transfers and unknown costs without inventing evidence. Graph incorporation uses accepted artifacts and the trusted projector.",
+      "success": "Reopen arXiv:0808.2669v1 sections 2.1, 3 and 4.3/Theorem 4 and arXiv:1609.05507v2's correction and resource assumptions. Compare the current pinned method catalog. Produce the required source-assessment REPORT/RESULT/BUNDLE/METHODS with exact prerequisites, information losses, cost assumptions and attribution, or an explicit overlap/no-extraction disposition. Route the exact result through ordinary independent review and terminal synthesis.",
+      "depends_on": [
+        "plan:ctc26-source-extraction:frontdesk:authorize-ctc26-source-extraction-20261204-v2"
+      ],
+      "parent_task_ids": [
+        "plan:ctc26-source-extraction:frontdesk:authorize-ctc26-source-extraction-20261204-v2"
+      ],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
     }
   ],
   "feed": [
+    {
+      "id": "result:plan:ctc26-source-extraction:frontdesk:authorize-ctc26-source-extraction-20261204-v2:ded5eb0875482a12c81525a6745456ed4727135c",
+      "task_id": "plan:ctc26-source-extraction:frontdesk:authorize-ctc26-source-extraction-20261204-v2",
+      "question_id": "ctc26-source-extraction",
+      "type": "plan",
+      "title": "Source Extraction · Plan",
+      "task_title": "Plan exactly one nonexperimental source assessment of the pinned Aaronson-Watrous CTC paper and corrected unbounded-resource follow-up. Identify source-supported reusable operation contracts or scoped links for the shared domain graph, keeping the user's structural-address intuition and our proposed transfers distinct from published results.",
+      "summary": "not-applicable: frozen design only",
+      "status": "completed",
+      "verdict": "not-applicable: frozen design only",
+      "at": "2026-12-04T18:06:26.082252Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/ded5eb0875482a12c81525a6745456ed4727135c/lab/factory/decisions/plan%3Actc26-source-extraction%3Afrontdesk%3Aauthorize-ctc26-source-extraction-20261204-v2/W1-CTC26-plan-20261204-r1290-v1/REPORT.md",
+      "evidence_class": "administrative source-pinned frozen-authorization copy",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": false
+    },
+    {
+      "id": "result:JOINLAB26-A1-R-a758d03f:1dd94157a6726bd17d5af2245c2e80229550db0e",
+      "task_id": "JOINLAB26-A1-R-a758d03f",
+      "question_id": "rh26-three-repair-common-witness-interface",
+      "type": "review",
+      "title": "Three Repair Common Witness Interface · Review",
+      "task_title": "JOINLAB26 A1 R A758d03f",
+      "summary": "correct-with-scope",
+      "status": "completed",
+      "verdict": "correct-with-scope",
+      "at": "2026-12-04T17:45:54.146302Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/1dd94157a6726bd17d5af2245c2e80229550db0e/lab/factory/reviews/JOINLAB26-A1-R-a758d03f/visitor-joinlab26-20261204-c2753b/REPORT.md",
+      "evidence_class": "source-pinned independent documentary review; existing conditional statements and inherited exact local reviews",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": true
+    },
     {
       "id": "result:JOINLAB26-A1:a758d03fbaa76531c66590a6c2394183777c3cc6",
       "task_id": "JOINLAB26-A1",
@@ -29979,8 +30164,13 @@
       "at": "2026-12-04T17:16:27.835832Z",
       "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/REPORT.md",
       "evidence_class": "source-pinned documentary integration; published conditional statements and reviewed local evidence, no new derivation",
-      "review_status": "unreviewed",
-      "review": null,
+      "review_status": "correct-with-scope",
+      "review": {
+        "task_id": "JOINLAB26-A1-R-a758d03f",
+        "target_commit": "a758d03fbaa76531c66590a6c2394183777c3cc6",
+        "status": "correct-with-scope",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/1dd94157a6726bd17d5af2245c2e80229550db0e/lab/factory/reviews/JOINLAB26-A1-R-a758d03f/visitor-joinlab26-20261204-c2753b/REPORT.md"
+      },
       "no_continuation": true
     },
     {
@@ -30298,7 +30488,7 @@
       "question_id": "rh26-reader-inference-diagnostic",
       "type": "plan",
       "title": "Reader Inference Diagnostic · Plan",
-      "task_title": "Can the reviewed proof itinerary and countercontrols support a short reader-facing diagnostic that distinguishes a justified inference, a disproved inference, and a missing evidential bridge, instead of merely repeating the explanations?",
+      "task_title": "Plan:Rh26 Reader Inference Diagnostic:W3 Select Readcheck26 20261204 R1209 V1",
       "summary": "not-applicable: frozen design only",
       "status": "completed",
       "verdict": "not-applicable: frozen design only",
@@ -31021,40 +31211,6 @@
         "url": "https://github.com/bombadil-labs/research-lab/blob/f09ceb50388b2fac592ae9f241e1e23caf9dcbe6/lab/factory/reviews/LENLAB26-A1-R-1cfaeefe/W1-LENLAB26-review-20261203-r1072-v1/REPORT.md"
       },
       "no_continuation": true
-    },
-    {
-      "id": "result:maint:CURATOR-open-8d3e365d-53d8-8329-9b55-fc40d1ff397f-r1055:7c4a6b9f901060bb5ae9b188622c401504d9c83d",
-      "task_id": "maint:CURATOR-open-8d3e365d-53d8-8329-9b55-fc40d1ff397f-r1055",
-      "question_id": "graph-validation",
-      "type": "maintenance",
-      "title": "Graph Validation · Maintenance",
-      "task_title": "Maint:CURATOR Open 8d3e365d 53d8 8329 9b55 Fc40d1ff397f R1055",
-      "summary": "Existing scoped assessments and qualified revisions retained; prospect inspection only.",
-      "status": "completed",
-      "verdict": "Existing scoped assessments and qualified revisions retained; prospect inspection only.",
-      "at": "2026-12-03T09:32:01.493351Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/7c4a6b9f901060bb5ae9b188622c401504d9c83d/lab/factory/cultivation/runs/maint%3ACURATOR-open-8d3e365d-53d8-8329-9b55-fc40d1ff397f-r1055/8d3e365d-53d8-8329-9b55-fc40d1ff397f/REPORT.md",
-      "evidence_class": "existing-evidence-audit",
-      "review_status": "not-applicable",
-      "review": null,
-      "no_continuation": false
-    },
-    {
-      "id": "result:plan:rh26-finite-length-worked-example:W3-select-lenlab26-20261203-r1062-v1:8e276c6d813198bae2f31516a9055010dd533157",
-      "task_id": "plan:rh26-finite-length-worked-example:W3-select-lenlab26-20261203-r1062-v1",
-      "question_id": "rh26-finite-length-worked-example",
-      "type": "plan",
-      "title": "Finite Length Worked Example · Plan",
-      "task_title": "Plan:Rh26 Finite Length Worked Example:W3 Select Lenlab26 20261203 R1062 V1",
-      "summary": "not-applicable: frozen design only",
-      "status": "completed",
-      "verdict": "not-applicable: frozen design only",
-      "at": "2026-12-03T09:05:47.819169Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/8e276c6d813198bae2f31516a9055010dd533157/lab/factory/decisions/plan%3Arh26-finite-length-worked-example%3AW3-select-lenlab26-20261203-r1062-v1/W1-LENLAB26-plan-20261203-r1064-v1/REPORT.md",
-      "evidence_class": "administrative source-pinned frozen-option copy",
-      "review_status": "not-applicable",
-      "review": null,
-      "no_continuation": false
     }
   ],
   "methods": [
@@ -40937,6 +41093,25 @@
         "evidence_class": ""
       },
       {
+        "id": "artifact:c3f23fd548c52c9b6797d5259cac7a8dadf57aede110902783613929d71b7451",
+        "type": "ArtifactRevision",
+        "kind": "ArtifactRevision",
+        "label": "RESULT.json",
+        "title": "RESULT.json",
+        "status": "recorded",
+        "summary": "",
+        "scope": "",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/a758d03fbaa76531c66590a6c2394183777c3cc6/lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/RESULT.json",
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
         "id": "artifact:c47199b3b0e47a17922704464156c36fb024d05f506c9c5969d2a36016553613",
         "type": "ArtifactRevision",
         "kind": "ArtifactRevision",
@@ -41345,6 +41520,25 @@
         "summary": "",
         "scope": "",
         "url": "https://github.com/bombadil-labs/research-lab/blob/2c55bd0a9f20786ee4b2982dbaa69bad53d59779/lab/factory/work/SLOPELAB26-A1/W1-SLOPELAB26-A1-20261204-r1249-v1/BUNDLE.json",
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
+        "id": "artifact:dabdceba07232aec905a11259b88f0822318e72c88ed8e23da54db91c86c30dc",
+        "type": "ArtifactRevision",
+        "kind": "ArtifactRevision",
+        "label": "RESULT.json",
+        "title": "RESULT.json",
+        "status": "recorded",
+        "summary": "",
+        "scope": "",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/1dd94157a6726bd17d5af2245c2e80229550db0e/lab/factory/reviews/JOINLAB26-A1-R-a758d03f/visitor-joinlab26-20261204-c2753b/RESULT.json",
         "evidence": [],
         "aliases": [],
         "concepts": [],
@@ -67063,7 +67257,7 @@
         "label": "Three Repair Common Witness Interface",
         "title": "Three Repair Common Witness Interface",
         "status": "review_pending",
-        "summary": "positive-with-scope",
+        "summary": "correct-with-scope",
         "scope": "",
         "url": null,
         "evidence": [],
@@ -68130,6 +68324,25 @@
         "summary": "",
         "scope": "",
         "url": "https://github.com/bombadil-labs/research-lab/blob/d9dddc73f19f1a699cb1b6091b5f187a959edea9/lab/factory/reviews/ALPHALAB26-A1-R-e2139ff1/W1-ALPHALAB26-A1-review-20261203-r1086-v1/RESULT.json",
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
+        "id": "review:b5612cf22544f5e62c6a8d1b9a043a88edfd1682f6d868dee5d343497612bc2a",
+        "type": "Review",
+        "kind": "Review",
+        "label": "Review · correct-with-scope",
+        "title": "Review · correct-with-scope",
+        "status": "recorded",
+        "summary": "",
+        "scope": "",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/1dd94157a6726bd17d5af2245c2e80229550db0e/lab/factory/reviews/JOINLAB26-A1-R-a758d03f/visitor-joinlab26-20261204-c2753b/RESULT.json",
         "evidence": [],
         "aliases": [],
         "concepts": [],
@@ -160522,9 +160735,9 @@
       }
     ],
     "counts": {
-      "source_nodes": 820,
+      "source_nodes": 823,
       "source_assertions": 918,
-      "nodes": 1071,
+      "nodes": 1074,
       "edges": 1420,
       "dangling_assertions": 0
     },
@@ -161281,7 +161494,7 @@
     "backlog_at": "2026-12-04T14:43:28.983486Z",
     "approval_gate": "approved",
     "authority": "Literature leads and standing questions are proposal material; they do not authorize research.",
-    "url": "https://github.com/bombadil-labs/research-lab/blob/a4e4dc94c9ff95cd047a091f4bb1bd5249a2a98d/lab/factory/discovery/BACKLOG.json"
+    "url": "https://github.com/bombadil-labs/research-lab/blob/e1d040810a252b1b4e2fd440624347a35f1d9d27/lab/factory/discovery/BACKLOG.json"
   },
   "cultivation": {
     "installed": true,

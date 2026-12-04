@@ -1,0 +1,33 @@
+# DUALLAB26 — bounded next proposal
+
+W2, admitted ideation r1258. One recommended option, not an activated scientific task. Standing question SQ-RH-UNDERSTANDING.
+
+## Why this now
+
+SLOPELAB26 closed with reviewed conditional leverage on the base maximum slope; its remaining uniform assumptions are intact. PR #35 (merged December 3) introduces a different supplier on the target side, replacing a coarse scalar self-duality allowance by a signed index or its effective positive-length bound. The published local mechanism deserves separate inspection before extrapolating its relation to the source-wide budget. The old finite length and geometry/index controls are relevant warnings, not reused mathematical proof.
+
+## What the signed dual-lattice remainder buys in the target slope ledger
+
+When a projected lattice and a restricted lattice are not self-dual, what information survives in a signed determinant index, what is lost by replacing it with an effective positive length, and how does that affect the conditional target-slope bound?
+
+Distinguish congruence loss from the separate self-duality allowance, signed cancellation from effective length, and conjugate localization within one chosen datum from changing datum by place. Explain precisely how the new allowance enters the target error e_R and which uniform supply hypotheses remain.
+
+LENLAB26 examined finite nested quotient length under an exact auxiliary-map contract; QLEDGER26 compared guard/output categories; RH26-B3 separated metric geometry and arithmetic index. SLOPELAB26 examined the base maximum slope term V_M, not the target twisted discriminant e_R. Merged PR #35 is a distinct published local-dual-index supplier, not a rerun of those closed programs or of the mesh audit.
+
+### First bounded audit
+
+One source-only audit of merged PR #35, with exact independent review and terminal synthesis. Repository jimjamzola/RH-Alpoge-Reconstruction. Seven immutable file pins (commit, path, blob): edc73c52be3c3a7a96307bb6075cfbc21ea97c8b JustRH/sec17_twisted_defect.tex dc814d8f5ef87860d395450028cc764a4d62a182; 1d45f30cc37c442eca003329219b623c5df8e90c JustRH/sec17_twisted_defect.tex 78f314b9435a2d38e83df54001df61f61e5f9f9d; 1d45f30cc37c442eca003329219b623c5df8e90c audit/twisted_discriminant/README.md eefe11e82611f51c78b449c9c8e2201c2bf882d1; 1d45f30cc37c442eca003329219b623c5df8e90c JustRH/docs/notes/Lemma_P_Twisted_Term_on_a_Matched_Frame.tex 514133ce397fd2d2f34566c036f744c596c2ef3d; 1d45f30cc37c442eca003329219b623c5df8e90c JustRH/docs/notes/Referee_Lemma_P.tex 0ec158bc81ecd7d9df47e865fb59ccf761850ecf; 1d45f30cc37c442eca003329219b623c5df8e90c audit/period_integrality_cost/README.md c89406abc11745e475db81d7b7f24ff516757028; 1d45f30cc37c442eca003329219b623c5df8e90c JustRH/sec18_assembly.tex a80f2f8f038aad7c0cde0fb1c7f6d486df16557e. Read old and merged §17 prop:twisted-disc, lem:twisted-split, lem:twisted-adjoint/eigen, cor:twisted-target and hyp:twisted-frame/base-side, the audit README, original Lemma P/referee comments, PR #28 conventions and actual §18 error consumer. Trace P=pi(M), Lambda=M intersect W, actual hermitian dual P#; nondegenerate W and adjoint-stable ring; full local lattices and conjugate place transport; c_w and c_barw in the same datum; determinant sign -v(det G), effective sum of negative Smith valuations and reverse length; no double-counting of conjugate congruences; D0, m, e_w and ell_w normalization; compare scalar clearing m log a# versus R_eff and R_signed alternatives; check actual e_R bound and separate e_geo, support, rank, selected-frame and uniform mesh obligations. Inspect only existing source controls: rank-one h=uv/2, non-twisted swap example, and published exact examples in README. No fresh calculations, scripts, experiments, new derivations, proof repair, or Lean compilation. Reviewer reopens seven pins, checks original source proof, signs, conjugate datum and normalization, downstream scope and actual contributor exclusions (W2 substantive design). External assistance is reported, not independent certification.
+
+### Stop rule
+
+Stop after one documentary audit, exact independent review and terminal synthesis; narrow/negative if signs, conjugate localization, norm/rank normalization, or consumer contract fail, or source identity is unavailable. Do not establish selected-family uniform bounds, prove base-side or frame hypotheses, rerun controls, extend the manuscript, or infer formal GRH equivalence. No additional unit.
+
+### Possible graph contribution
+
+Possible source-local contract distinguishing signed determinant charge and nonnegative intersection-length bound, conditional on exact dual pairing and conjugate datum. No generic method promotion anticipated; preserve fixed-lattice and normalization boundaries.
+
+## Coverage and limitations
+
+Pinned r1257 04bf92941f4c3265aa8178fe20df23630aa827f3 and admission r1258 bfda093695c5f837158ef7856853b252a4d15434. All 120 inherited and appended evidence pins matched completed canonical task records, including SLOPELAB26 exact review and synthesis. Inherited history from prior accepted slate rather than exhaustively re-audited. Read SLOPELAB26 terminal synthesis, QLEDGER26 and LENLAB26 terminal syntheses, current standing question register at accepted pin, prior slate and seven exact primary source identities; merged §17 proposition/corollary and README selected passages inspected for plausibility, not a fresh proof audit. The exact primary references in the audit README are prospective review inputs, not independently verified archive equivalence. Catalog 41 scopes screened, no method adopted; pinned discovery candidates screened, none used. All tasks terminal before admission, no ready reviews, no armed follow-ons, cultivation inventory empty and no scheduling effect. Historical selection-notification intents pending, not scientific blockers. W2 prior proposal receipt r1245 matched exact blob and archive journal payload/fingerprint. Ideation push 6cec0b1fd45f9a693e686654d0a7a5adc7b66332 confirmed; first standalone lookup returned 404 and interrupted before embedded check, a refreshed read at 50.617 seconds accepted r1258 and matched original blob, embedded receipt and journal hash. No experiments, derivations, schedule changes or new scientific admission.
+
+See PROPOSALS.json for the full inherited reviewed synthesis, 120 exact evidence refs, fixed source pins, and scope. Only one option is recommended because further unmeasured editorial repackaging would be diminishing returns; another distinct primary-source change may deserve a later slate, not an extra unit here. No mathematical correctness verdict or proof verification is made in ideation.

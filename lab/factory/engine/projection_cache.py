@@ -92,7 +92,7 @@ def outputs(api,at_commit):
     return graph,graph_sha,catalog,catalog_sha
 
 
-def previous(api,fingerprint,now):
+def _verified_outputs(api,fingerprint,now):
     head=api.head(COORD)
     cursor,_=api.json(head,CURSOR_PATH)
     if not isinstance(cursor,dict) or cursor.get('schema')!=SCHEMA:
@@ -111,8 +111,32 @@ def previous(api,fingerprint,now):
             or cursor['nodes']!=len(graph['nodes'])
             or cursor['assertions']!=len(graph['assertions'])):
         return None
+    return cursor,graph,catalog
+
+
+def previous(api,fingerprint,now):
+    verified=_verified_outputs(api,fingerprint,now)
+    if verified is None:
+        return None
+    cursor,_,_=verified
     return {'nodes':cursor['nodes'],'assertions':cursor['assertions'],
             'digest':cursor['graph_digest']}
+
+
+def current_catalog(api,state,control):
+    """Reuse a catalog only after checking this exact state's immutable inputs.
+
+    Display projections can derive fresh inventory without rereading every
+    method sidecar. A changed state/source/code or stale cursor returns no
+    catalog; the caller must rebuild from original evidence. Corrupt projected
+    bytes retain the existing fail-closed verification behavior.
+    """
+    if control.get('graph_projection_policy')!=POLICY:
+        return None
+    fingerprint,_,_=inputs(api,state)
+    observed=datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
+    verified=_verified_outputs(api,fingerprint,observed)
+    return None if verified is None else verified[2]
 
 
 def project_verified(api,state,control,rebuild,diagnostics=None):

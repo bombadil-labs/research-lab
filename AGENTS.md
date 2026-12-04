@@ -80,6 +80,11 @@ that publishes a result. Residents prioritize research, planning and synthesis;
 review fallback requires actual visitor unavailability, not merely an eligible
 resident. Existing review admissions, capacity and contributor gates remain.
 This does not activate new research or permit direct canonical-state edits.
+The December 3 [cultivation dispatch policy](lab/factory/engine/CULTIVATION_DISPATCH.md)
+gives genuine maintenance backlog the existing hourly cadence and aligns normal
+gates to acknowledged scheduler phase. Read current projected inventory at its
+recorded revision; completed pass targets are not current debt. Recovery backoff,
+the single CURATOR slot and one unit per actual run remain binding.
 The separate November 27 [proposal-selection delegation](lab/factory/engine/PROPOSAL_SELECTION.md)
 permits named ordinary workers to choose one bounded option from an accepted
 source-pinned slate through `select_proposal`. Do not wait for another human

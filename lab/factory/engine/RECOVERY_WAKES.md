@@ -14,7 +14,9 @@ can still exceed the lease; an hourly recurrence is not a liveness guarantee.
 ## Opening and claiming one pass
 
 1. Resolve original commands and unfinished tasks before opening anything.
-   Respect `next_pass_not_before`; an early queued wake does not grant a new unit.
+   Respect `next_pass_not_before`. The later explicit cultivation-dispatch policy
+   permits only the normal-gate backlog and actual-run phase cases documented in
+   CULTIVATION_DISPATCH.md; recovery backoff and untyped legacy gates stay strict.
 2. `cultivation_open` creates the ready task and a normal scheduling intent with
    `reason: unfinished-pass-recovery`, `recovery_action: arm`, and an exact
    `recovery_task_id`. No lease has started. Its task marker remembers the normal

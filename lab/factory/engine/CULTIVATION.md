@@ -54,6 +54,11 @@ sandbox. The gateway never executes contributed research code.
 
 ## A maintenance wake
 
+When the installed identity is opted into `CONTROL.cultivation_dispatch`, also
+follow [CULTIVATION_DISPATCH.md](CULTIVATION_DISPATCH.md): genuine eligible work
+uses hourly passes, normal cadence gates follow acknowledged scheduler phase,
+and the displayed inventory is recomputed from current accepted state.
+
 1. Inspect pending commands and accepted receipts first. If a maintenance task is
    unfinished, inspect its original unique run namespace before repeating work.
    Recover as below, or retain the blocker. A missing receipt is pending; check
@@ -221,7 +226,10 @@ The allowed recurrence is `RRULE:FREQ=HOURLY;INTERVAL=1|3|6|12`, with an explici
 America/New_York DTSTART. Preserve prompt, timing mode, timezone and all existing
 jobs. Never change models, effort settings or notification destinations.
 
-The reducer proposes 1h for at least six eligible items plus useful progress;
+With `CONTROL.cultivation_dispatch` enabled for this installed identity, any
+remaining genuinely eligible item requests 1h. The gate and scheduler phase
+rules are in CULTIVATION_DISPATCH.md. Without that opt-in, the reducer proposes
+1h for at least six eligible items plus useful progress;
 3h for a large low-yield backlog or two–five items; 6h for one item or the first
 genuine quiet no-op; 12h for waiting/blockage. Positive-backlog slowdowns have
 one-pass hysteresis. Waiting/quiet slowdowns are immediate. Experiment/review
@@ -237,6 +245,10 @@ automation_id, state=`terminal|running|unknown`, run_id and receipt_ref. Only a
 recorded completed/failed/no_update run is terminal; in_progress or missing
 history is not proof of quiescence. The host independently inspects pending
 commands in all lanes and does not trust a reported empty pending list.
+
+Retain the actual peek record as `adapter_readback`, including `next_run_time`
+and `run_details.last_run`, for the optional host-derived phase checks described
+in CULTIVATION_DISPATCH.md. Do not populate normalized timing facts yourself.
 
 After an accepted pass:
 

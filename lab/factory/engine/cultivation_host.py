@@ -2,7 +2,7 @@
 from copy import deepcopy
 from pathlib import PurePosixPath
 from urllib.parse import quote
-from machine import require, digest, dt, SHA
+from machine import require, digest, dt, iso, SHA
 from repository_identity import same_ref
 import cultivation as cv
 import methods
@@ -37,6 +37,40 @@ def current_snapshot(api, state):
     catalog = method_host.project(api, state, write=False)
     require(catalog is not None, 'Canonical method catalog unavailable')
     return cv.snapshot(catalog, state, config)
+
+
+def scheduler_phase(observed):
+    """Optional provider phase from the bound full cooperative adapter readback.
+
+    Missing or malformed phase data does not invalidate an otherwise valid
+    configuration acknowledgement. It supplies no early-admission authority.
+    """
+    raw = observed.get('adapter_readback')
+    if not (isinstance(raw, dict)
+            and raw.get('id') == observed['automation_id']
+            and raw.get('is_enabled') is observed['enabled']
+            and raw.get('schedule') == observed['schedule']
+            and raw.get('default_timezone') == observed['timezone']
+            and raw.get('timing_mode') == observed['timing_mode']
+            and raw.get('updated_at') == observed['updated_at']):
+        return {}
+    result = {}
+    try:
+        next_run = dt(raw['next_run_time'])
+        if next_run > dt(observed['observed_at']):
+            result['next_run_at'] = iso(next_run)
+    except (ValueError, TypeError, AttributeError, KeyError, OverflowError):
+        pass
+    details = raw.get('run_details')
+    last = details.get('last_run') if isinstance(details, dict) else None
+    own_run = observed.get('own_run_id')
+    if isinstance(last, dict) and isinstance(own_run, str) and own_run and last.get('id') == own_run:
+        try:
+            result['own_run_scheduled_at'] = iso(dt(last['scheduled_for']))
+            result['own_run_phase_id'] = own_run
+        except (ValueError, TypeError, AttributeError, KeyError, OverflowError):
+            pass
+    return result
 
 
 def scheduler_observation(api, ref, now, *, expected_id):
@@ -75,6 +109,11 @@ def scheduler_observation(api, ref, now, *, expected_id):
     require(isinstance(observed.get('runs',[]),list) and len(observed.get('runs',[]))<=8
             and all(isinstance(r,dict) and r.get('state') in {'terminal','running','unknown'} for r in observed.get('runs',[])), 'Bounded runtime observation records')
     observed = deepcopy(observed)
+    # Never accept normalized authority fields merely because the observation
+    # author supplied them. Re-derive them from its matching full adapter record.
+    for field in ('next_run_at', 'own_run_scheduled_at', 'own_run_phase_id'):
+        observed.pop(field, None)
+    observed.update(scheduler_phase(observed))
     observed['artifact_ref'] = deepcopy(ref)
     observed['trust'] = 'cooperative adapter snapshot; external runtime not independently authenticated by GitHub'
     return observed

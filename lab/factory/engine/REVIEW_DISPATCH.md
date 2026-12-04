@@ -44,10 +44,14 @@ CURATOR can provision the resulting review but cannot perform it.
    runtime probe. It requires hydrated task records when source details are
    stored in segments. Missing source records fail closed; read their pinned
    archive rather than treating them as absent work.
-4. Follow [VISITORS.md](VISITORS.md): actually call `collaboration.spawn_agent`
-   with `fork_turns: "none"`, operational instructions only, a fresh name and
-   the exact task. The child waits for its immutable trusted-main grant and
-   accepted gateway receipt before assessing evidence. Never reuse an
+4. Inspect the invocation's declared top-level tools. `collaboration.*` is
+   separate from `functions.exec`'s nested `ALL_TOOLS` registry; zero matches
+   there do not establish tool absence. Follow [VISITORS.md](VISITORS.md):
+   actually call the declared `collaboration.spawn_agent` **directly**, never
+   through `functions.exec` or `tools.*`, with `fork_turns: "none"`, operational
+   instructions only, a fresh name and the exact task. The child waits for its
+   immutable trusted-main grant and accepted gateway receipt before assessing
+   evidence. Never reuse an
    engineering agent or resident context as a supposedly independent visitor.
 5. Record the actual spawn observation and exact grant on a focused branch.
    The observation commit can precede the grant commit in the same reviewed
@@ -82,8 +86,11 @@ fallback below. Do not let an unresolved grant masquerade as progress or silentl
 suppress the review forever. Unknown execution remains an explicit blocker.
 
 If fresh visitor creation, provisioning or execution cannot actually proceed,
-record the concrete capability/runtime/access blocker and current target. An
-independent, otherwise eligible resident may then claim that existing review
+record the concrete capability/runtime/access blocker and current target. A
+report that the spawn tool is unavailable needs actual top-level tool absence
+or an observed direct-call failure, not merely a negative deferred-registry
+search. Unknown spawn outcome remains pending until actual execution evidence
+resolves it. An independent, otherwise eligible resident may then claim that review
 through its ordinary lane and capacity, recording `data.review_fallback` with
 the reason and evidence reference. This field documents the routing exception;
 it grants no authority and relaxes no admission check. Prefer executable research

@@ -108,6 +108,22 @@ The later standing rule above governs new provisioning.
 canonical `task_name`; the API does not return an opaque provider UUID. Launch
 with operational instructions only and wait for grant/admission before review.
 
+Inspect the tools actually declared for this invocation before reporting that
+spawning is unavailable. `collaboration.*` is a **direct top-level tool surface**,
+separate from the nested tools exposed through `functions.exec`. It is absent
+from that tool's `ALL_TOOLS` registry and `tools.*` namespace. Zero registry
+matches do not establish that the direct tool is absent. When declared, call
+`collaboration.spawn_agent` directly with `fork_turns:"none"`; never route it
+through `functions.exec` or invent a `tools.*` equivalent.
+
+A report that the spawn tool is unavailable must identify its absence from the
+actual top-level declarations or the observed error from an actual direct call.
+Distinguish those observations from a negative nested-registry search. Do not
+invent a probe, returned error or child identity. An interrupted or ambiguous
+spawn response leaves execution outcome unknown: inspect actual child records
+before retrying or declaring absence. These checks change neither the visitor
+bound nor the grant, independence and accepted-admission requirements.
+
 The authorized provisioner commits a `lab-visitor-spawn-observation-v1` JSON file on trusted main
 under `lab/factory/visitors/spawns/<unique>.json`, recording provider, tool,
 recorded_by matching the grant provisioner (legacy FRONT_DESK), actual recorded_at, parent_task=/root,

@@ -32,6 +32,7 @@ KINDS = {'research','discovery','review','synthesis','plan','publish','reconcile
 SCIENCE = {'research','discovery'}
 ACTIVE = {'ready','running','blocked','needs_recovery'}
 BOUNDED_FOLLOWON = 'bounded-slate-v1'
+DESIGN_CONTRIBUTOR_POLICY = 'design-contributors-v1'
 
 def canonical(x):
     return json.dumps(x, sort_keys=True, separators=(',', ':'), ensure_ascii=False, allow_nan=False)
@@ -51,6 +52,25 @@ def iso(t):
 def require(ok, message):
     if not ok:
         raise Rejected(message)
+
+
+def preserve_design_exclusions(task, facts):
+    """Carry declared design provenance into a newly created result review.
+
+    The host records the version on fresh completions. Unversioned historical
+    events retain their exact replay behavior. Designers are exclusions from
+    independent review, not replacement execution authors or new result credit.
+    """
+    if (facts.command_ref.get('review_contributor_policy') != DESIGN_CONTRIBUTOR_POLICY
+            or 'design_contributors' not in task):
+        return
+    designers = task['design_contributors']
+    excluded = task.get('contributor_exclusions', [])
+    for value, label in ((designers, 'Design contributors'), (excluded, 'Contributor exclusions')):
+        require(isinstance(value, list) and all(isinstance(w, str) and w and w.strip() == w for w in value),
+                label + ' must be a list of nonempty identities')
+    if designers:
+        task['contributor_exclusions'] = sorted(set(excluded) | set(designers))
 
 @dataclass(frozen=True)
 class Principal:
@@ -1212,6 +1232,7 @@ def apply(old,c,p,f):
                         if s['workers'][w].get('current_task')==t['id']:
                             s['workers'][w]['current_task']=None
                 if t['kind'] in SCIENCE:
+                    preserve_design_exclusions(t,f)
                     add({'id':t['id']+'-R-'+result['commit'][:8],'kind':'review','question_id':t['question_id'],
                          'status':'ready','priority':20,'depends_on':[t['id']],'dedupe_key':'review:'+result['commit'],
                          'target_task':t['id'],'target_commit':result['commit'],'target_authors':sorted(set(t['authored_by'])|set(t.get('contributor_exclusions',[]))),

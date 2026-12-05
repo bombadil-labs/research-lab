@@ -2,11 +2,11 @@
   "schema": "bombadil-observatory-v1",
   "meta": {
     "repository": "bombadil-labs/research-lab",
-    "coordination_commit": "fc4444e6b39a342b4553239047de6e7b6aeb3f57",
+    "coordination_commit": "3c171eb434a0468f1ca9c6677b6a1263077d3061",
     "main_commit": "dd85337473a91ad34b1c37869530b294351d6247",
-    "revision": 1305,
-    "snapshot_at": "2026-12-05T01:51:31Z",
-    "state_updated_at": "2026-12-05T00:24:26.719486Z",
+    "revision": 1307,
+    "snapshot_at": "2026-12-05T14:06:48Z",
+    "state_updated_at": "2026-12-05T14:04:12.303377Z",
     "evidence_at": "2026-12-04T19:30:16.745388Z",
     "last_result_at": "2026-12-04T19:30:16.745388Z",
     "feed_total": 352,
@@ -15,24 +15,24 @@
     "sources": [
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "fc4444e6b39a342b4553239047de6e7b6aeb3f57",
+        "commit": "3c171eb434a0468f1ca9c6677b6a1263077d3061",
         "path": "lab/factory/POOL.json",
         "label": "Canonical queue",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/fc4444e6b39a342b4553239047de6e7b6aeb3f57/lab/factory/POOL.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/3c171eb434a0468f1ca9c6677b6a1263077d3061/lab/factory/POOL.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "fc4444e6b39a342b4553239047de6e7b6aeb3f57",
+        "commit": "3c171eb434a0468f1ca9c6677b6a1263077d3061",
         "path": "lab/factory/knowledge/METHODS.json",
         "label": "Method catalog",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/fc4444e6b39a342b4553239047de6e7b6aeb3f57/lab/factory/knowledge/METHODS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/3c171eb434a0468f1ca9c6677b6a1263077d3061/lab/factory/knowledge/METHODS.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "fc4444e6b39a342b4553239047de6e7b6aeb3f57",
+        "commit": "3c171eb434a0468f1ca9c6677b6a1263077d3061",
         "path": "lab/factory/knowledge/GRAPH.json",
         "label": "Knowledge graph",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/fc4444e6b39a342b4553239047de6e7b6aeb3f57/lab/factory/knowledge/GRAPH.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/3c171eb434a0468f1ca9c6677b6a1263077d3061/lab/factory/knowledge/GRAPH.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
@@ -165038,6 +165038,42 @@
     ],
     "leads": [
       {
+        "id": "discovery:539ff1eb4f6aa0ff61ad8efc",
+        "title": "Efficient simulation of the generalized Langevin equation using a basis of dynamically relevant histories for memory and noise",
+        "status": "candidate",
+        "summary": "This is a concrete representation whose relevance criterion depends on future effects rather than past reconstruction. Useful candidate method: compare static future-force relevance with dynamic closure and joint-law preservation, explicitly checking shift/truncation orthogonality and convergence assumptions in the recursive construction. Low marginal error or small auxiliary dimension is not an exact closure or cost guarantee. No claim of equivalence to Boolean D/E, Groovy or RH.",
+        "source_claim": "Authors define a memory intensity matrix R as a sum of outer products of future-shifted kernel vectors (eq. 15); its quadratic form measures future force energy over a chosen horizon. Dominant eigenvectors optimize their static projection criterion; they separately require an approximately self-consistent shift-and-inject update. Their recursive construction augments the basis with the entering sample and aged modes and truncates via a small eigensystem. A separate instance compresses white-noise history for the colored-noise filter. They report about 0.4% maximum relative VACF error with 8+8 modes in subdiffusion, using 200,000 trajectories (caption), similar accuracy/efficiency to positive-Prony embedding at comparable auxiliary dimension. They claim O(d²N) integration for fixed kernel, not a measured all-in setup cost.",
+        "prior_art": "Classical finite-horizon observability Gramians, projection/realization theory, Ky Fan eigenvector optimization, Mori–Zwanzig and exponential/Prony embeddings are established. IG26-B's exact reviewed Rule 54 trial found limited improvement, residual collisions and no novel closure mechanism; terminal decision remains binding. The new source is a specific forward kernel-based compression with distinct deterministic and stochastic states, not a reason to repeat that CA pilot.",
+        "claim_status": "preprint",
+        "primary_read": "full-text",
+        "source_version": "v1",
+        "url": "https://arxiv.org/html/2611.19128v1",
+        "evidence_url": "https://github.com/bombadil-labs/research-lab/blob/946e4c07cc4e1ff6e48da1eebf8a6c63e6298a4f/lab/factory/discovery/scans/SCOUT-20261205-four-lane-v1.json",
+        "observed_at": "2026-12-05T13:49:41.859Z",
+        "published_at": "2026-11-14",
+        "concepts": [
+          "memory",
+          "compression",
+          "information-loss",
+          "adequacy",
+          "joint-law",
+          "complexity",
+          "operator",
+          "composition"
+        ],
+        "standing_question_ids": [],
+        "first_test": {
+          "question": "Can a finite forward-relevance basis preserve both required force predictions and noise covariance at matched total cost, and when does its recurrence fail?",
+          "test": "If separately approved, choose one short discretized subdiffusive kernel and one small rank grid (e.g. 2,4,8); verify the source's static Gram criterion and recursive Gram/shift guard first, then compare full history, static eigenbasis and recursive update on identical bounded trajectories. Check prediction residual over a fixed horizon, lag covariance and one joint response statistic on held-out inputs; no large author benchmark required.",
+          "control": "Direct convolution at the same truncation/discretization, same noise covariance target and random inputs; compare a same-rank exponential auxiliary state and a same-rank history-window baseline, record all setup and update costs.",
+          "falsifier": "Static energy criterion improves but recurrence drifts, covariance or joint response fails tolerance, or no Pareto improvement when setup/filter costs and rank are included. Stop if only established observability/Prony equivalence is recovered.",
+          "cost": "Unknown end-to-end. Source integration complexity assumes fixed kernel/rank; include construction of full R, covariance factorization, eigendecomposition, recurrence convergence, horizon/storage, trajectory count and independent validation. No paid compute."
+        },
+        "readiness": "ready-to-scope",
+        "rank": 1,
+        "authorized": false
+      },
+      {
         "id": "discovery:a8fbf1b1dffeb5564f2626d5",
         "title": "Individuality from information and intervention: lineages, separation and persistence in cellular automata",
         "status": "candidate",
@@ -165217,35 +165253,35 @@
         "authorized": false
       },
       {
-        "id": "discovery:539ff1eb4f6aa0ff61ad8efc",
-        "title": "Efficient simulation of the generalized Langevin equation using a basis of dynamically relevant histories for memory and noise",
+        "id": "discovery:4d52bb42167c2c86a91f5a9c",
+        "title": "Storing long-lived memories via molecular error correction: A minimal mathematical model of Crick's memory switch",
         "status": "watch",
-        "summary": "Candidate for checking whether a history compression can serve both future-response prediction and colored noise generation while preserving the required joint law. This would distinguish useful remainder from just retained history; claimed reduced cost is not an end-to-end cost result.",
-        "source_claim": "Authors describe decomposing trajectories into dynamically relevant and irrelevant components, representing the former in a small history basis. Abstract claims O(d²) numerical cost for d patterns instead of full history, and extends the construction to colored noise generation for representative kernels including power-law tails.",
-        "prior_art": "Generalized Langevin equations, Mori–Zwanzig memory kernels and finite auxiliary-state approximations are established. No exact method comparison or complexity interpretation can be confirmed from abstract alone.",
-        "claim_status": "preprint",
+        "summary": "A useful negative/control for wetness: retaining a state indefinitely is not equivalent to retaining a meaningful past or capacity to change. A repair mechanism may preserve identity despite substrate turnover while excessive repair increases false positives. Separate readout fidelity, lifetime and response to a genuine new input; the third is a proposed extension, not an author finding. No standing RH link.",
+        "source_claim": "In minimal mathematical models of molecular marks subject to random removal and addition, the authors report that Crick-style error correction can extend memory lifetime but also produce false positive marks; moderate correction is optimal under their tradeoff. Combined redundant encoding and correction reportedly achieve persistence of 10–100 molecular turnover times. These are model claims, not demonstration of the mechanism in living cells.",
+        "prior_art": "Crick's earlier molecular memory switch proposal and redundancy/error correction are known; the 2025 preprint and July 2026 revision predate this scan window. Lab IG26-B stopped a particular Rule 54 history-bit test and IG26-A distinguished finite adequacy from compression; neither tests false retention versus spurious memory creation. No novelty claim.",
+        "claim_status": "published",
         "primary_read": "abstract-only",
         "source_version": "unverified",
-        "url": "https://arxiv.org/abs/2611.19128",
-        "evidence_url": "https://github.com/bombadil-labs/research-lab/blob/b13b30959a1151a48363ccdcd527265dcda0a85e/lab/factory/discovery/scans/SCOUT-20261201-four-lane-v1.json",
-        "observed_at": "2026-12-01T13:49:53.447Z",
-        "published_at": "2026-11-14",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/43050484/",
+        "evidence_url": "https://github.com/bombadil-labs/research-lab/blob/5c568300992b079a0ddde836c524638a67718283/lab/factory/discovery/scans/SCOUT-20261129-four-lane-v1.json",
+        "observed_at": "2026-11-29T13:48:59.137Z",
+        "published_at": "2026-11-18",
         "concepts": [
           "memory",
-          "compression",
           "information-loss",
           "adequacy",
-          "joint-law",
-          "complexity",
-          "operator"
+          "finite-state",
+          "error correction",
+          "turnover",
+          "accessible futures"
         ],
         "standing_question_ids": [],
         "first_test": {
-          "question": "Does the compressed basis preserve joint response and noise statistics at matched full cost?",
-          "test": "First retrieve exact paper and isolate one published kernel and tolerance. If separately approved, compare a tiny finite-basis run against full-history convolution and matched exponential auxiliary-state baseline.",
-          "control": "Same time discretization, horizon, noise covariance target and error metric; include basis setup and memory costs.",
-          "falsifier": "No improvement at matched error and total cost, or good mean trajectory but wrong noise covariance or joint response.",
-          "cost": "Unknown basis setup, rank selection, discretization, memory, simulation, verification and reproducibility costs; abstract complexity claim insufficient."
+          "question": "At comparable resource and persistence, does repair preserve fidelity without extinguishing responsiveness to a new input?",
+          "test": "After explicit approval and full-text access, use one small source-defined model and a fixed parameter budget; compare repair, redundancy and combined mechanisms on lifetime, false-positive rate and separately declared overwrite response.",
+          "control": "No-repair baseline; matched initial conditions, turnover rates, and explicitly counted state/repair resources; distinguish spontaneous false marking from genuine overwrite.",
+          "falsifier": "Stop if exact transition rules are unavailable, resource matching is undefined, or no incremental distinction beyond known bistable persistence is exposed.",
+          "cost": "One source audit first; subsequent small model evaluation may be inexpensive but full parameter sensitivity, biochemical energy and experimental validation cost unknown. No code run."
         },
         "readiness": "watch",
         "rank": 2,
@@ -165355,6 +165391,39 @@
         "authorized": false
       },
       {
+        "id": "discovery:cc3a79cba1d3b552de296eea",
+        "title": "Recovering hysteresis in reduced models of plasma turbulence: a Mori-Zwanzig-inspired closure",
+        "status": "watch",
+        "summary": "A possible remainder-to-state mechanism comes with an observable-dependent failure boundary. Its transfer to other systems is speculative.",
+        "source_claim": "The authors report that a discarded-mode reservoir and damping improve a reduced plasma model's hysteresis, while high-adiabaticity transport remains underestimated.",
+        "prior_art": "The abstract names an unclosed 12-mode truncation and direct numerical simulation; calibration and total costs have not been inspected.",
+        "claim_status": "preprint",
+        "primary_read": "abstract-only",
+        "source_version": "unverified",
+        "url": "https://arxiv.org/abs/2611.22251",
+        "evidence_url": "https://github.com/bombadil-labs/research-lab/blob/15cd88cec104ae431170c6e67c166f7bada82ff2/lab/factory/discovery/scans/SCOUT-bootstrap-20261126-v1.json",
+        "observed_at": "2026-11-26T20:39:07.846351Z",
+        "published_at": "2026-11-17T05:55:26Z",
+        "concepts": [
+          "residual memory",
+          "hysteresis",
+          "closure",
+          "observable-dependent adequacy",
+          "plasma turbulence"
+        ],
+        "standing_question_ids": [],
+        "first_test": {
+          "question": "Which improvement comes from retained memory rather than damping retuning?",
+          "test": "First obtain the primary closure and calibration details. Only then propose one bounded reservoir-versus-damping ablation on a supplied parameter sweep.",
+          "control": "Use the unclosed truncation, damping-only variant and full declared reference, retaining both hysteresis and flux observations.",
+          "falsifier": "Stop if damping retuning explains the gain, the reservoir restores effectively full discarded state, or the required simulation exceeds the allowed budget.",
+          "cost": "Unknown; the DNS baseline may be expensive. The first proposed unit is a source audit, not simulation."
+        },
+        "readiness": "watch",
+        "rank": 2,
+        "authorized": false
+      },
+      {
         "id": "discovery:dc0db32cfd1c4474b38a4d4a",
         "title": "Physics-informed traditional and generative Mori-Zwanzig-reduced models for multiscale systems",
         "status": "watch",
@@ -165426,35 +165495,68 @@
         "authorized": false
       },
       {
-        "id": "discovery:4d52bb42167c2c86a91f5a9c",
-        "title": "Storing long-lived memories via molecular error correction: A minimal mathematical model of Crick's memory switch",
+        "id": "discovery:3a96b56a1aaee52a0af4ef76",
+        "title": "Symbolic Abstraction Refinement",
         "status": "watch",
-        "summary": "A useful negative/control for wetness: retaining a state indefinitely is not equivalent to retaining a meaningful past or capacity to change. A repair mechanism may preserve identity despite substrate turnover while excessive repair increases false positives. Separate readout fidelity, lifetime and response to a genuine new input; the third is a proposed extension, not an author finding. No standing RH link.",
-        "source_claim": "In minimal mathematical models of molecular marks subject to random removal and addition, the authors report that Crick-style error correction can extend memory lifetime but also produce false positive marks; moderate correction is optimal under their tradeoff. Combined redundant encoding and correction reportedly achieve persistence of 10–100 molecular turnover times. These are model claims, not demonstration of the mechanism in living cells.",
-        "prior_art": "Crick's earlier molecular memory switch proposal and redundancy/error correction are known; the 2025 preprint and July 2026 revision predate this scan window. Lab IG26-B stopped a particular Rule 54 history-bit test and IG26-A distinguished finite adequacy from compression; neither tests false retention versus spurious memory creation. No novelty claim.",
-        "claim_status": "published",
+        "summary": "Interesting alternative to rebuilding the quotient when distinctions become relevant: attach finer distinctions to a value function within a stable symbolic identity. This may be a useful source-backed analogy for incremental graph cultivation, but the value functions can hide the same complexity and only property-specific behavior is preserved. Not a proposed graph mutation or RH connection.",
+        "source_claim": "Indexed abstract describes SYMAR, which preserves symbolic state identities while refining their region-indexed probability-bound functions, avoiding rebuilding incoming transitions when a region is refined. A heuristic And-Or search restricts refinement to property-relevant fragments and partial backups preserve reported interval soundness. Abstract reports up to 108-fold speedup against a PRISM probabilistic timed automata method; no benchmark or proof inspected.",
+        "prior_art": "Counterexample-guided abstraction refinement, symbolic probabilistic timed automata verification, interval value bounds and heuristic graph search predate the source. Earlier lab symbolic observer discovery found valid rejection witnesses but no coverage advantage in its frozen search; no evidence that this method solves that problem.",
+        "claim_status": "preprint",
         "primary_read": "abstract-only",
         "source_version": "unverified",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/43050484/",
-        "evidence_url": "https://github.com/bombadil-labs/research-lab/blob/5c568300992b079a0ddde836c524638a67718283/lab/factory/discovery/scans/SCOUT-20261129-four-lane-v1.json",
-        "observed_at": "2026-11-29T13:48:59.137Z",
-        "published_at": "2026-11-18",
+        "url": "https://arxiv.org/abs/2611.22404",
+        "evidence_url": "https://github.com/bombadil-labs/research-lab/blob/946e4c07cc4e1ff6e48da1eebf8a6c63e6298a4f/lab/factory/discovery/scans/SCOUT-20261205-four-lane-v1.json",
+        "observed_at": "2026-12-05T13:49:41.859Z",
+        "published_at": "2026-11-17",
         "concepts": [
-          "memory",
-          "information-loss",
           "adequacy",
-          "finite-state",
-          "error correction",
-          "turnover",
-          "accessible futures"
+          "compression",
+          "information-loss",
+          "composition",
+          "complexity"
         ],
         "standing_question_ids": [],
         "first_test": {
-          "question": "At comparable resource and persistence, does repair preserve fidelity without extinguishing responsiveness to a new input?",
-          "test": "After explicit approval and full-text access, use one small source-defined model and a fixed parameter budget; compare repair, redundancy and combined mechanisms on lifetime, false-positive rate and separately declared overwrite response.",
-          "control": "No-repair baseline; matched initial conditions, turnover rates, and explicitly counted state/repair resources; distinguish spontaneous false marking from genuine overwrite.",
-          "falsifier": "Stop if exact transition rules are unavailable, resource matching is undefined, or no incremental distinction beyond known bistable persistence is exposed.",
-          "cost": "One source audit first; subsequent small model evaluation may be inexpensive but full parameter sensitivity, biochemical energy and experimental validation cost unknown. No code run."
+          "question": "Does symbolic refinement avoid whole-graph rebuild while preserving property bounds at matched full cost?",
+          "test": "First retrieve exact paper and one small published example. If approved, compare region split versus function refinement on a tiny fixed timed model, count touched nodes/edges, subregions and bound checks, with fixed stop after one property.",
+          "control": "Identical property, model, tolerance and baseline PRISM-style split; include all stored function pieces, backup/search and verification cost.",
+          "falsifier": "Unsound interval or no full-cost improvement once function size, updates and verification are counted; stop if primary guards inaccessible.",
+          "cost": "Unknown source access, region-function representation size, search, update and validation cost; abstract speedup not established."
+        },
+        "readiness": "watch",
+        "rank": 3,
+        "authorized": false
+      },
+      {
+        "id": "discovery:df25e246fa577a848db59f7f",
+        "title": "Neuromodulation-inspired gated associative memory networks: Extended memory retrieval and emergent multistability",
+        "status": "watch",
+        "summary": "Changing the evolution operator rather than stored weights can change which histories remain distinguishable by an observer. However, a continuum of fixed points can be a richer form of freezing, not useful temporal memory. Test whether those distinctions survive new inputs and permit nontrivial future trajectories rather than counting static attractors alone. No RH connection.",
+        "source_claim": "Authors report that activity-dependent multiplicative gating in a recurrent associative memory model increases retrieval capacity relative to classical Hopfield dynamics. Binary gating can stabilize remnants of stored patterns into clusters of fixed points whose recovered overlap depends on initial overlap, rather than selecting a unique stored pattern. They report simulations and dynamical mean-field analysis, not inspected here.",
+        "prior_art": "Classical Hopfield associative memory and activity-dependent gating; same-title preprint from December 2025 predates the window and this is not claimed as a newly discovered mechanism. Nov 3 journal issue is in the window, online date Oct 27 is outside it. Lab's memory-capacity and response-quotient questions distinguish what a readout preserves from full-state identity.",
+        "claim_status": "published",
+        "primary_read": "abstract-only",
+        "source_version": "PNAS 123(44) e2607559123",
+        "url": "https://www.pnas.org/doi/10.1073/pnas.2607559123",
+        "evidence_url": "https://github.com/bombadil-labs/research-lab/blob/5c568300992b079a0ddde836c524638a67718283/lab/factory/discovery/scans/SCOUT-20261129-four-lane-v1.json",
+        "observed_at": "2026-11-29T13:48:59.137Z",
+        "published_at": "2026-10-27",
+        "concepts": [
+          "memory",
+          "dynamics",
+          "adequacy",
+          "observer",
+          "operator",
+          "response-quotient",
+          "attractor"
+        ],
+        "standing_question_ids": [],
+        "first_test": {
+          "question": "Does gating retain distinct useful continuations, or only increase static retrieval states?",
+          "test": "After approval and access, inspect exact source equations, then propose one small matched-weight comparison with a fixed perturbation/input sequence and readout. Keep static retrieval and subsequent response separately measured.",
+          "control": "Ungated Hopfield network and matched frozen gate, same weights, patterns, readout, update budget; distinguish observed fixed points from accessible trajectories.",
+          "falsifier": "Stop if source inaccessible or all apparent advantage is accounted for by static initial overlap, unmatched resources or gate-state reencoding.",
+          "cost": "One bounded source audit; simulations and mean-field reproduction costs unknown until gate equations and finite-size requirements are inspected; no downloaded code executed."
         },
         "readiness": "watch",
         "rank": 3,
@@ -165493,7 +165595,7 @@
           "cost": "Small documentary pass if all pins are accessible; export retrieval and matching may dominate, full cost unknown."
         },
         "readiness": "watch",
-        "rank": 3,
+        "rank": 4,
         "authorized": false
       },
       {
@@ -165527,40 +165629,7 @@
           "cost": "PDF access, metric definition, data availability, adaptation, validation and any future computation unknown; no experimental work done."
         },
         "readiness": "watch",
-        "rank": 3,
-        "authorized": false
-      },
-      {
-        "id": "discovery:cc3a79cba1d3b552de296eea",
-        "title": "Recovering hysteresis in reduced models of plasma turbulence: a Mori-Zwanzig-inspired closure",
-        "status": "watch",
-        "summary": "A possible remainder-to-state mechanism comes with an observable-dependent failure boundary. Its transfer to other systems is speculative.",
-        "source_claim": "The authors report that a discarded-mode reservoir and damping improve a reduced plasma model's hysteresis, while high-adiabaticity transport remains underestimated.",
-        "prior_art": "The abstract names an unclosed 12-mode truncation and direct numerical simulation; calibration and total costs have not been inspected.",
-        "claim_status": "preprint",
-        "primary_read": "abstract-only",
-        "source_version": "unverified",
-        "url": "https://arxiv.org/abs/2611.22251",
-        "evidence_url": "https://github.com/bombadil-labs/research-lab/blob/15cd88cec104ae431170c6e67c166f7bada82ff2/lab/factory/discovery/scans/SCOUT-bootstrap-20261126-v1.json",
-        "observed_at": "2026-11-26T20:39:07.846351Z",
-        "published_at": "2026-11-17T05:55:26Z",
-        "concepts": [
-          "residual memory",
-          "hysteresis",
-          "closure",
-          "observable-dependent adequacy",
-          "plasma turbulence"
-        ],
-        "standing_question_ids": [],
-        "first_test": {
-          "question": "Which improvement comes from retained memory rather than damping retuning?",
-          "test": "First obtain the primary closure and calibration details. Only then propose one bounded reservoir-versus-damping ablation on a supplied parameter sweep.",
-          "control": "Use the unclosed truncation, damping-only variant and full declared reference, retaining both hysteresis and flux observations.",
-          "falsifier": "Stop if damping retuning explains the gain, the reservoir restores effectively full discarded state, or the required simulation exceeds the allowed budget.",
-          "cost": "Unknown; the DNS baseline may be expensive. The first proposed unit is a source audit, not simulation."
-        },
-        "readiness": "watch",
-        "rank": 3,
+        "rank": 4,
         "authorized": false
       },
       {
@@ -165596,42 +165665,7 @@
           "cost": "Small documentary audit if all pinned fragments are accessible; potentially specialist-intensive if the operator family or formal dependencies must be reconstructed. Full cost unknown; stop at access/scope boundary, no full archive build."
         },
         "readiness": "watch",
-        "rank": 4,
-        "authorized": false
-      },
-      {
-        "id": "discovery:df25e246fa577a848db59f7f",
-        "title": "Neuromodulation-inspired gated associative memory networks: Extended memory retrieval and emergent multistability",
-        "status": "watch",
-        "summary": "Changing the evolution operator rather than stored weights can change which histories remain distinguishable by an observer. However, a continuum of fixed points can be a richer form of freezing, not useful temporal memory. Test whether those distinctions survive new inputs and permit nontrivial future trajectories rather than counting static attractors alone. No RH connection.",
-        "source_claim": "Authors report that activity-dependent multiplicative gating in a recurrent associative memory model increases retrieval capacity relative to classical Hopfield dynamics. Binary gating can stabilize remnants of stored patterns into clusters of fixed points whose recovered overlap depends on initial overlap, rather than selecting a unique stored pattern. They report simulations and dynamical mean-field analysis, not inspected here.",
-        "prior_art": "Classical Hopfield associative memory and activity-dependent gating; same-title preprint from December 2025 predates the window and this is not claimed as a newly discovered mechanism. Nov 3 journal issue is in the window, online date Oct 27 is outside it. Lab's memory-capacity and response-quotient questions distinguish what a readout preserves from full-state identity.",
-        "claim_status": "published",
-        "primary_read": "abstract-only",
-        "source_version": "PNAS 123(44) e2607559123",
-        "url": "https://www.pnas.org/doi/10.1073/pnas.2607559123",
-        "evidence_url": "https://github.com/bombadil-labs/research-lab/blob/5c568300992b079a0ddde836c524638a67718283/lab/factory/discovery/scans/SCOUT-20261129-four-lane-v1.json",
-        "observed_at": "2026-11-29T13:48:59.137Z",
-        "published_at": "2026-10-27",
-        "concepts": [
-          "memory",
-          "dynamics",
-          "adequacy",
-          "observer",
-          "operator",
-          "response-quotient",
-          "attractor"
-        ],
-        "standing_question_ids": [],
-        "first_test": {
-          "question": "Does gating retain distinct useful continuations, or only increase static retrieval states?",
-          "test": "After approval and access, inspect exact source equations, then propose one small matched-weight comparison with a fixed perturbation/input sequence and readout. Keep static retrieval and subsequent response separately measured.",
-          "control": "Ungated Hopfield network and matched frozen gate, same weights, patterns, readout, update budget; distinguish observed fixed points from accessible trajectories.",
-          "falsifier": "Stop if source inaccessible or all apparent advantage is accounted for by static initial overlap, unmatched resources or gate-state reencoding.",
-          "cost": "One bounded source audit; simulations and mean-field reproduction costs unknown until gate equations and finite-size requirements are inspected; no downloaded code executed."
-        },
-        "readiness": "watch",
-        "rank": 4,
+        "rank": 5,
         "authorized": false
       },
       {
@@ -165666,14 +165700,14 @@
           "cost": "Source acquisition and one small comparison first; 1617-page full audit out of scope and human proof checking cost unknown."
         },
         "readiness": "watch",
-        "rank": 5,
+        "rank": 6,
         "authorized": false
       }
     ],
-    "backlog_at": "2026-12-04T14:43:28.983486Z",
+    "backlog_at": "2026-12-05T13:50:58.260284Z",
     "approval_gate": "approved",
     "authority": "Literature leads and standing questions are proposal material; they do not authorize research.",
-    "url": "https://github.com/bombadil-labs/research-lab/blob/fc4444e6b39a342b4553239047de6e7b6aeb3f57/lab/factory/discovery/BACKLOG.json"
+    "url": "https://github.com/bombadil-labs/research-lab/blob/3c171eb434a0468f1ca9c6677b6a1263077d3061/lab/factory/discovery/BACKLOG.json"
   },
   "cultivation": {
     "installed": true,
@@ -165701,7 +165735,7 @@
     "uses_with_measured_cost": 0,
     "inventory_items": 9,
     "next_pass_not_before": "2026-12-05T12:24:26.719486Z",
-    "pending_effect": true,
+    "pending_effect": false,
     "latest_pass": {
       "task_id": "maint:CURATOR-open-f6681adf-76ac-8321-9fe0-8fb5448b9e83-r1223",
       "mode": "audit",

@@ -1,6 +1,6 @@
 {
  "schema": "structural-card-v0",
- "status": "draft for discussion; external and unassessed; written by Claude 2026-12-04",
+ "status": "design note, deferred by agreement on PR #79; external and unassessed; written by Claude 2026-12-04, corrected 2026-12-05 (see ../ERRATA.md)",
  "types": ["function-on-curve", "algebraic-integer", "automorphic-form", "lattice", "integral-lattice", "four-party-function", "tensor-network-sum", "operation", "exponent"],
  "quantities": [
   {"id": "ord", "on": "function-on-curve", "meaning": "order of vanishing at the chosen points"},
@@ -41,9 +41,8 @@
    "scope": {"guards": ["an analogy: each transported statement needs its own proof"]}},
   {"id": "derivative-on-curve", "form": "implication", "known_since": "classical",
    "source": {"paper": "RH", "where": "Alpoge note on multiplicity"},
-   "status": "declared from prose",
-   "satisfies": [{"spec": "raise-order", "bind": {"$Q_fine": "ord", "$Q_size": "deg"}}],
-   "effects": [{"quantity": "ord", "effect": "shifts", "amount": 1}, {"quantity": "deg", "effect": "bounded-increase"}]},
+   "status": "effect withdrawn 2026-12-05: differentiation lowers order of vanishing; the original card asserted the opposite (ERRATA item 5)",
+   "effects": []},
   {"id": "iterated-theta-lift", "form": "construction", "known_since": "2026-11-15",
    "source": {"paper": "RH", "where": "outline step 10; note timeline 11/15/26; audit G31 (local derivation open)"},
    "status": "formalized by source; audit lists local derivation as open",
@@ -101,7 +100,6 @@
    "produces_one_of": [{"type": "bound", "meaning": "a smaller bound on the majorized form"}, {"type": "lattice", "meaning": "a saturated submodule, a term of the canonical filtration"}]}
  ],
  "relations": [
-  {"type": "instance_of", "from": "derivative-on-curve", "to": "stepanov-schema", "slot": "raise"},
   {"type": "carried_by", "from": "stepanov-schema", "via": "ff-nf-dictionary"},
   {"type": "fills", "from": "lwe-oracle-decoder", "to": "regev-quantum-step", "slot": "decoder"},
   {"type": "fills", "from": "reflection-hsp-decoder", "to": "regev-quantum-step", "slot": "decoder"},

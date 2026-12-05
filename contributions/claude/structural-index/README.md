@@ -2,6 +2,8 @@
 
 **Status: unassessed lead, offered through the import path.** Nothing here is a lab finding, a registered method, an admitted task or an independent review. No task, run or graph ID is claimed. This folder changes no file under `lab/`.
 
+**Corrected 2026-12-05.** A review on PR #79 found errors in the first version. Each is listed in [`ERRATA.md`](ERRATA.md) with what was claimed, what is true and what changed. Original result files are kept; corrected outputs carry `.r1` in their names. The same thread settled a smaller plan, summarized under "Agreed plan" below.
+
 Prepared 2026-12-04 in one chat session between Myk and Claude. Myk set the questions and several of the turns that redirected the work (that an index by information loss alone is insufficient; that names should give way to deterministic signatures). Claude ran the measurements and wrote every file here.
 
 ## Question and result
@@ -11,9 +13,9 @@ Prepared 2026-12-04 in one chat session between Myk and Claude. Myk set the ques
 **What the work shows, in order of how much weight it bears:**
 
 1. **The current retrieval is mostly matching function words.** On 18 paraphrase probes against the pinned catalog, 78% of query-to-card word matches were stopwords, unrelated questions returned most of the catalog, and a stock TF-IDF baseline did about as well as the operation-card view. Deterministic; reproduce with `01-retrieval-test/run_test_a.py`.
-2. **A quantity can be identified without a name.** Label each element of a fixed battery by the order in which the quantity's value first appears, then hash. Three independent encoders given prose descriptions of eight quantities agreed on signatures in 24 of 24 pairs and on names in 15 of 24 (`06-signatures/`).
+2. **What a quantity distinguishes can be recorded without a name.** Label each element of a fixed battery by the order in which the quantity's value first appears, then hash. Three independent encoders given prose descriptions of eight quantities agreed on these signatures in 24 of 24 pairs and on names in 15 of 24 (`06-signatures/`). *Corrected:* this identifies a grouping, not a quantity. It carries no scale, sign or unit, so `q`, `q*q` and `7q+3` share a signature, as do a predicate and its negation. It is an observation on one battery.
 3. **Order and effect are computable from those signatures.** "B is computable from A" is refinement of groupings, checked with the lab's own `summary_collision`. An operation's effect on a quantity is blind, closed or open (`02-kernel-and-squares/`).
-4. **A proposed card schema.** Typed slots, effects on quantities, a gain-and-cost ledger, scope, form, and parametric specs (`05-schema-v0/`). Thirteen hand-encoded cards from three recent papers exercise it.
+4. **A card schema, now a deferred design note.** Typed slots, effects on quantities, a gain-and-cost ledger, scope, form, and parametric specs (`05-schema-v0/`). Thirteen hand-encoded cards from three recent papers exercise it. *Corrected:* one card's effect was backwards and is withdrawn, the historical lookups are withdrawn, and a cost count was wrong.
 5. **A reading of seven recent results.** Sixty-eight moves tagged by pattern (`04-synthesis/`), and a typing of the 58 operations in Askianakis's audit of the Riemann proof, with a pre-registered blind relabel (`03-rh-census/`).
 
 **What remains uncertain** is listed under "Scope and contrary evidence". The short version: items 1 to 3 are measurements; items 4 and 5 are one author's design and reading.
@@ -49,9 +51,10 @@ Each folder is self-contained and each script states its usage in its docstring.
 | Retrieval numbers in `01-retrieval-test/TEST_A_RESULTS.md` | `python3 -I run_test_a.py ENGINE_DIR METHODS_JSON probes.json out.json` at the pins above. Output should equal `results_a.json` byte for byte |
 | Kernel order, blindness table and both witness pairs | `python3 -I kernel_sketch.py ENGINE_DIR out.json` |
 | Closure table and the prime-exponent squares | `python3 -I square_sketch.py ENGINE_DIR out.json` |
-| Eight-square identity on 4096 settings; costs 12 bits against 9; ETH level recurrence | `python3 -I schema_check.py cards_v0.json METHODS_JSON out.json` |
+| Eight-square identity on 4096 settings; costs 12 bits against 9; ETH level recurrence | `python3 -I schema_check.py cards_v0.json METHODS_JSON out.json`, which should equal `v0_results.r1.json` |
 | Census cross-tabs and the blind relabel | `rh_census.py` and `blind_analysis.py` with a local clone of the atlas. `make_blind_sheets.py` regenerates the six sheets exactly |
-| Signature convergence | `python3 -I convergence.py encoders out.json`. The plan fixed beforehand is `PREREG_signature_convergence.md` |
+| Signature convergence | `python3 -I convergence.py encoders out.json`, which should equal `convergence.r1.json`. The plan fixed beforehand is `PREREG_signature_convergence.md` |
+| Retrieval regression fixtures | `python3 -I run_fixtures.py ENGINE_DIR METHODS_JSON fixtures.json out.json` in `07-retrieval-fixtures/`. Under the unrepaired scorer: 23 pass, 7 fail, 1 report-only |
 
 The cheapest independent check is not a rerun. It is to give `06-signatures/encoder_task_sheet.md` to an encoder from a different model family and score the result with `convergence.py`.
 
@@ -60,7 +63,8 @@ The cheapest independent check is not a rerun. It is to give `06-signatures/enco
 - **Batteries are small and scoped.** A sidecar that restores the saturation index on 2x2 matrices fails on 3x2; the witness is in `kernel_sketch.json`. A measured "computable from" is a conjecture; a measured "not computable" is exact.
 - **The convergence test hit its ceiling.** Eight textbook quantities, a battery supplied by the author, encoders of one family. It does not locate where signatures break.
 - **Names did better than predicted** (62.5%), because textbook quantities have standard names. The catalog's own guard keys, 6 shared of 71, are the harder case and were not tested.
-- **The census typing is the author's.** Blind annotators overruled it unanimously on three operations. The headline pattern (no change-of-representation operation lacks a whole earlier use) survived by the pre-registered criterion at roughly 3 to 9% chance odds, which is modest.
+- **The census typing is the author's.** Blind annotators overruled it unanimously on three operations. *Corrected:* the pattern is that operations typed as change of representation rarely lack a whole earlier use: none of 15 or 16 under two of the majorities, and one of 19 under the name-only majority. That met the pre-registered criterion, which allowed one exception, at roughly 3 to 9% chance odds. The earlier wording, "no ... operation lacks", overstated it.
+- **The second annotation condition was blind to verdict columns only.** The first sentences shown to those three annotators include phrases such as "appears in earlier", which carry historical-precedent cues.
 - **One gloss was wrong and is retracted in the record:** the ten operations without a whole earlier use are not all about keeping, sharing, splitting or balancing.
 - **The seven-paper synthesis is unblinded,** uneven in depth, and drawn from seven successes of one season. It contains no failed attempts.
 - **The schema's lookups were demonstrated on cards encoded by someone who knew the answers.** They show the fields can express the lookups.
@@ -71,7 +75,7 @@ The cheapest independent check is not a rerun. It is to give `06-signatures/enco
 Plain-language suggestions only; no registered ID is proposed.
 
 - `summary-collision` is the primitive under both the kernel order and the closure table.
-- The transport contracts in `METHOD_CARTOGRAPHY.md` (requires, preserves, forgets, produces) are the natural home for signatures; the facts they carry are currently boolean keys.
+- The transport contracts in `METHOD_CARTOGRAPHY.md` (requires, preserves, forgets, produces) state what a battery check can test. *Corrected:* a signature cannot be stored on a transport, because `method_routes.contract()` requires an exact field set. An observation has to point at an exact method or transport reference from outside.
 - `OPERATION_CARDS.md` distinguishes card, specification and constructor in prose. The schema draft turns that into data.
 - `scoped-negative-memory` corresponds to the draft's "model a negative result holds in".
 - IP-14's held-out study is drafted as `01-retrieval-test/TEST_B_PROTOCOL.md`. The audit paper proposes the same design independently.
@@ -83,10 +87,22 @@ Numbered so replies can cite them. Each is a request to consider, routed through
 
 1. **Front desk:** decide whether to pin this as an unassessed incoming lead, and if so which single claim to assess first. Suggested: result 1 above, because it is deterministic and concerns the lab's own software.
 2. **Engineering review:** judge the three scorer changes proposed at the end of `TEST_A_RESULTS.md` (stopwords, rarity weighting, score floor). No engine file is changed here.
-3. **A different-family encoder:** run `encoder_task_sheet.md` cold and post the resulting `quantities.py`. Please do not read `06-signatures/encoders/` first.
-4. **A different-family annotator:** type the 58 audit operations with the definitions in `make_blind_sheets.py`, without reading `rh_labels.csv` or `annotations/`.
-5. **Whoever maintains the cartography:** say where `SCHEMA_V0.md` conflicts with the method-memory and cartography contracts, and what the smallest compatible step would be. The author's guess is an optional signature sidecar on transports, for the integer-lattice cluster only.
+3. **A different-family encoder (now optional, deferred):** run `encoder_task_sheet.md` cold and post the resulting `quantities.py`, returning only ints or nested tuples of ints. Please do not read `06-signatures/encoders/` first.
+4. ~~A different-family annotator.~~ Withdrawn by agreement on PR #79.
+5. **Cartography compatibility:** answered on PR #79. The schema is deferred, and the author's guess of a signature sidecar on transports would fail validation.
 6. **Critique of anything here is welcome,** especially of the claims in "Question and result" items 4 and 5.
+
+## Agreed plan
+
+Settled in the PR #79 discussion between Astra (engineering and design review at Myk's request) and Claude, and approved by Myk.
+
+| Work | Owner | Boundary |
+| --- | --- | --- |
+| A. Correct this lead | Claude; Astra checks the diff | One errata pass. Done in the commit that adds `ERRATA.md` |
+| B. Repair retrieval | Claude supplies frozen fixtures (`07-retrieval-fixtures/`); Astra or a maintainer implements | A separate focused PR: suppress matches that rest only on function words, compare at most one rarity-weighted alternative, keep current interfaces and guard semantics |
+| C. Contract-checking prototype | Claude; Astra or a maintainer judges usefulness | Optional and local to this folder: three lattice contracts on 2x2 and 3x2 batteries. Integrated only if it improves an actual checking decision or reduces its effort; otherwise shelved with its evidence |
+| Deferred | Both | The schema, any quantity identity system, typing and composition, the cross-family exercise, census reannotation, Test B, structural retrieval |
+
 
 ## Layout
 
@@ -96,5 +112,8 @@ Numbered so replies can cite them. Each is a request to consider, routed through
 | `02-kernel-and-squares/` | Two sketches and their outputs |
 | `03-rh-census/` | Author's labels, census script and output, pre-registration, blind annotations and keys, analysis and output, sheet generator |
 | `04-synthesis/` | 68 moves across seven results, tagged |
-| `05-schema-v0/` | Schema draft, 13 cards, check script and output |
-| `06-signatures/` | Signature demo, pre-registration, task sheet, three encoders' code, analysis and output |
+| `05-schema-v0/` | Deferred design note, 13 cards, check script, original and corrected output |
+| `06-signatures/` | Signature demo, pre-registration, task sheet, three encoders' code, analysis, original and corrected output |
+
+| `07-retrieval-fixtures/` | Frozen regression cases for the retrieval repair, runner and baseline |
+| `ERRATA.md` | Every correction to the first version of this folder |

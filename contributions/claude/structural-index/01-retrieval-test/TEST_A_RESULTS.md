@@ -96,6 +96,6 @@ Where I failed to avoid the card's words, the card was found. Where I succeeded,
 These are engineering suggestions, not findings.
 
 1. Drop stopwords and weight terms by rarity before scoring. This is a few lines and removes most of findings 3 and 4.
-2. Apply a minimum score, so an unrelated query returns nothing instead of 17 to 29 cards.
+2. ~~Apply a minimum score, so an unrelated query returns nothing instead of 17 to 29 cards.~~ **Withdrawn 2026-12-05.** A raw cutoff cannot separate the cases: the query `the` scores 1 and returns all 41 revisions, while the intended one-word query `hashable` also scores 1. Suppressing matches that rest only on function words does the job without a threshold. See `../ERRATA.md` item 8.
 3. When a result is `needs-preconditions`, return the guard's `meaning` text as a question to the caller. The guards are the most structural thing in the catalog, and at present they filter only for callers who already know the key names.
 4. Treat structural addressing as an open design problem. Nothing here measures it, and no change to lexical scoring will produce it.

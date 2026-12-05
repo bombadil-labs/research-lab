@@ -2,6 +2,14 @@
 
 Usage: python3 -I schema_check.py CARDS_JSON LAB_METHODS_JSON OUT_JSON
 Reads data only. Everything is scoped to the 13 hand-encoded cards and the pinned lab catalog.
+
+Corrected 2026-12-05 (see ../ERRATA.md items 2, 3 and 7). The original output is kept as
+v0_results.json; this version writes what is committed as v0_results.r1.json.
+- Use-record costs are counted by non-null metric values, not by non-empty phase objects.
+- Date-filtered lookups are removed. A card's date is not the date of its `satisfies` links,
+  so "as of" queries leaked later applications. Historical lookup is withdrawn, not repaired.
+- Lookups match declarations only. They ignore types, guards and shared witnesses, so every
+  result is a candidate, not an applicable card.
 """
 import json, sys, itertools, math, collections
 from fractions import Fraction
@@ -66,8 +74,8 @@ def sat(c, spec, bind=None):
     for s in c.get('satisfies', []):
         if s['spec'] == spec and (bind is None or s.get('bind') == bind): return True
     return False
-def producers(spec, bind=None, before=None):
-    return sorted(c['id'] for c in C.values() if sat(c, spec, bind) and (before is None or c['known_since'][:4] < before or not c['known_since'][:1].isdigit()))
+def producers(spec, bind=None):
+    return sorted(c['id'] for c in C.values() if sat(c, spec, bind))
 def consumers(spec):
     return sorted((c['id'], s['slot']) for c in C.values() for s in c.get('consumes', []) if s.get('spec') == spec)
 def shifters(q):
@@ -76,7 +84,6 @@ dic = C['ff-nf-dictionary']['maps']['quantities']
 look = {
  'who consumes a bdd-decoder': consumers('bdd-decoder'),
  'who produces a bdd-decoder': producers('bdd-decoder'),
- 'who produces a bdd-decoder, catalog as of 2025': producers('bdd-decoder', before='2026'),
  'what raises ord by one': shifters('ord'),
  'ord carried through the dictionary': dic['ord'],
  'what raises the carried quantity by one': shifters(dic['ord']),
@@ -84,20 +91,19 @@ look = {
  'who consumes a crossing-resolution': consumers('crossing-resolution'),
 }
 # transport a schema through a dictionary and list the slots nothing fills, at a given date
-def holes(schema_id, dictionary_id, before):
+def holes(schema_id, dictionary_id):
     m = C[dictionary_id]['maps']['quantities']; res = []
     for s in C[schema_id].get('consumes', []):
         if 'spec' not in s: continue
         bind = {k: m.get(v, v) for k, v in s.get('bind', {}).items()}
-        res.append({'slot': s['slot'], 'spec': s['spec'], 'bound_to': bind, 'producers': producers(s['spec'], bind, before)})
+        res.append({'slot': s['slot'], 'spec': s['spec'], 'bound_to': bind, 'producers': producers(s['spec'], bind)})
     return res
-look['stepanov carried to number fields, catalog as of 2025'] = holes('stepanov-schema', 'ff-nf-dictionary', '2026')
-look['stepanov carried to number fields, catalog today'] = holes('stepanov-schema', 'ff-nf-dictionary', '2027')
+look['stepanov carried to number fields'] = holes('stepanov-schema', 'ff-nf-dictionary')
 # barriers: which cards use a model the negative result does not cover
 neg = C['akk22-one-tree-bound']['scope']['model']
 look['outside the one-tree model'] = sorted(c['id'] for c in C.values() if c.get('scope', {}).get('model_used') and not set(c['scope']['model_used']) & set(neg))
 look['cards with alternative outputs'] = sorted(c['id'] for c in C.values() if 'produces_one_of' in c)
-out['lookups'] = look
+out['candidate_lookups'] = {'note': 'Declaration matches only; types, guards and shared witnesses are ignored. Candidates, not applicable cards.', **look}
 
 # ---------- 4. how much of the lab's current catalog fills these fields ----------
 lab = json.load(open(lab_path)); M = lab['methods']
@@ -105,8 +111,17 @@ keyuse = collections.Counter(g['key'] for e_ in M for g in {x['key']: x for x in
 by_id = collections.defaultdict(set)
 for e_ in M:
     for g in e_['method']['preconditions']: by_id[g['key']].add(e_['method']['id'])
+def metric_leaves(o):
+    if isinstance(o, dict):
+        for v in o.values():
+            yield from metric_leaves(v)
+    else:
+        yield o
 def any_cost(u):
-    return any(v for v in (u['use'].get('costs') or {}).values())
+    """True when at least one recorded metric is not null. Zero is a valid recorded value."""
+    return any(x is not None for x in metric_leaves(u['use'].get('costs') or {}))
+def has_seconds(u):
+    return any(isinstance(p, dict) and p.get('seconds') is not None for p in (u['use'].get('costs') or {}).values())
 cov = {
  'revisions': len(M),
  'scope.guards (boolean keys)': sum(1 for e_ in M if e_['method']['preconditions']),
@@ -120,7 +135,9 @@ cov = {
  'named quantities shared by two or more methods': sum(1 for k, v in by_id.items() if len(v) > 1),
  'guard keys in all': len(by_id),
  'use records': len(lab['uses']),
- 'use records with any recorded cost': sum(1 for u in lab['uses'] if any_cost(u)),
+ 'use records with any non-null cost metric': sum(1 for u in lab['uses'] if any_cost(u)),
+ 'use records with a recorded seconds value': sum(1 for u in lab['uses'] if has_seconds(u)),
+ 'use records whose cost metrics are all null': sum(1 for u in lab['uses'] if not any_cost(u)),
  'kind -> form': dict(collections.Counter(e_['method']['kind'] for e_ in M)),
 }
 out['lab_migration'] = cov

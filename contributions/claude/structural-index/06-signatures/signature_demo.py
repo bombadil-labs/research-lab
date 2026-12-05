@@ -3,6 +3,13 @@
 Usage: python3 -I signature_demo.py OUT_JSON
 The signature ignores the quantity's name, its code and how it encodes its values.
 Scoped to the battery: equal signatures mean "not yet told apart", different ones mean "different".
+
+Note added 2026-12-05 (see ../ERRATA.md items 1 and 4). This demo is kept as first run. It shows
+grouping only. Merging q, q squared and 7q+3 is the point of the demo and also its limit: a
+signature carries no scale, sign or unit, so it cannot identify a quantity, state an amount or
+tell a predicate from its negation. Values here are compared through `repr`, which is looser
+than equality (equal dicts built in a different order differ). The convergence script now
+admits only ints and nested tuples of ints and compares with `==`.
 """
 import hashlib, itertools, json, math, sys
 from fractions import Fraction

@@ -1,0 +1,52 @@
+{
+  "schema": "lab-gateway-diagnostics-v1",
+  "started_at": "2026-12-05T08:00:16.755644Z",
+  "run_id": "47496820690",
+  "run_attempt": "1",
+  "event": "schedule",
+  "status": "success",
+  "stage": "finished",
+  "failures": [],
+  "commands_processed": 0,
+  "updated_at": "2026-12-05T08:00:53.990192Z",
+  "request_phases": {
+    "configuration": 4,
+    "storage-and-frontdesk": 77,
+    "durable-inbox": 26,
+    "projections": 12,
+    "outbox-reconciliation": 6,
+    "display-projections": 67,
+    "state-audit": 1,
+    "discovery": 8
+  },
+  "graph_projection": {
+    "mode": "verified-cursor"
+  },
+  "state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 1305,
+    "observed_at": "2026-12-05T08:00:52.407556Z",
+    "mode": "running",
+    "running_admissions": 1,
+    "ready_tasks": 0,
+    "waiting_for_evidence": 0,
+    "issue_count": 1,
+    "issues": [
+      {
+        "code": "expired-admission",
+        "task_id": "JOINLAB26-A1-R-a758d03f-S",
+        "worker_id": "W3",
+        "kind": "synthesis",
+        "silent_seconds": 51070,
+        "recovery_candidate": true,
+        "next_check": "inspect-partial-namespace-and-accepted-handoffs"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true
+  },
+  "completed_at": "2026-12-05T08:00:53.990170Z",
+  "requests": 201,
+  "read_retries": 0,
+  "archive_cache_hits": 151
+}

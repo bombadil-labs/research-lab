@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 1304,
+  "revision": 1305,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -115,7 +115,19 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-12-05T00:24:26.719486Z",
+    "enabled": true,
+    "epoch": "498cdb441990f09555d419a5b5a0ed857b7f5dab6b0e2424e0721268962a764c",
+    "generation": 72,
+    "hours": 12,
+    "reason": "interrupted-pass-recovery-backoff",
+    "recovery_action": "restore",
+    "recovery_task_id": "maint:CURATOR-open-1209274d-77c0-832d-a374-5aeb9be2f179-retry-r1300",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "inventory_policy_version": 2,
     "epoch": "498cdb441990f09555d419a5b5a0ed857b7f5dab6b0e2424e0721268962a764c",
@@ -710,19 +722,8 @@
   ],
   "request_lineage": {},
   "noops": [],
-  "admissions": [
-    {
-      "task_id": "maint:CURATOR-open-1209274d-77c0-832d-a374-5aeb9be2f179-retry-r1300",
-      "worker_id": "CURATOR",
-      "pool": "maintenance",
-      "kind": "maintenance",
-      "admission_status": "held",
-      "accepted_checkpoints": 0,
-      "progress_status": "no-checkpoint-recorded",
-      "runtime_status": "not-established-by-admission"
-    }
-  ],
+  "admissions": [],
   "inventory_status": "current",
-  "inventory_source_revision": 1304,
+  "inventory_source_revision": 1305,
   "inventory_catalog_sha256": "4e99013324104d29b5b09dd0a873a581960db316ef6e08e566097d4004287227"
 }

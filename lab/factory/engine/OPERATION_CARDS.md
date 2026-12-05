@@ -63,7 +63,14 @@ mismatch is excluded by default, and Boolean `true` does not equal integer `1`.
 `--reviewed-only` filters on the exact method's existing assessment. Satisfying
 declared guards is not independent verification of a new application.
 
-The original retrieval mode and transport checker retain their behavior.
+`retrieval.unknown_preconditions` supplies the exact key, required value and
+meaning for each missing fact, ready for the caller to resolve. It does not infer
+facts from the query or change the source card.
+
+Both search modes apply the [informative-match filter](METHOD_MEMORY.md#retrieval):
+function words alone cannot retrieve a candidate, while specific short terms
+and explicit names, concepts and anchors remain usable. Queryless browsing and
+the transport checker's behavior are unchanged.
 Historical catalogs without a card field can use `--operation-cards` directly;
 the CLI derives the view from their method records. No new sidecar is required.
 

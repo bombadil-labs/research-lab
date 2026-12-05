@@ -78,6 +78,20 @@ correctness, a cost estimate, or proof that the result is the best method.
 Broader/narrower concepts expand retrieval. Aliases normalize accents, so
 `Möbius` and `Mobius` work. A concept hierarchy is not a theorem implication.
 
+Both ordinary and operation-card search require an informative lexical match,
+an exact title/alias, a concept match, or a named algorithm anchor. Common
+function words alone no longer retrieve a method: `the` returns no candidates,
+while a specific short query such as `hashable` still works in the structural
+view. Explicit names and anchors use the complete normalized query, including
+their function words. An omitted query still browses the catalog with the
+requested filters. A supplied query containing only punctuation or unmatched
+function words returns no candidates.
+
+This is a relevance filter, not a new ranking model or a numeric score floor.
+Scores retain the existing shared-word count and concept/anchor bonuses, with
+deterministic title/revision tie-breaking among eligible candidates. The
+Observatory's separate text filters are unchanged.
+
 Named anchors have one of four relations: `implements`, `uses`, `related`, or
 `contrast`. An algorithm's familiar name is a discovery handle; its relationship
 and scope remain visible. Algorithms, theorems and standard mathematical
@@ -92,6 +106,12 @@ isomorphism or compute a globally shortest mathematical proof.
 
 Guard mismatches exclude a method by default. Missing guard facts leave it
 visible as `needs-preconditions`, so a worker can investigate applicability.
+Search responses include `unknown_preconditions`: the exact `{key, equals,
+meaning}` declarations for missing facts. Present those meanings and required
+values to the caller and record the actual observed facts; query text never
+satisfies a guard. In operation-card responses these descriptors live under
+`retrieval`. They are response metadata, not changes to canonical definitions,
+use records, or assessment state.
 Only `--reviewed-only` restricts retrieval to methods with an independently
 supported exact scope. Initially the retrospective extractions are unassessed:
 the original result's review is not a review of the newly generalized method.

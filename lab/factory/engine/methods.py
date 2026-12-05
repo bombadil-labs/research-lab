@@ -29,6 +29,16 @@ ANCHORS = {'implements', 'uses', 'related', 'contrast'}
 PHASES = ('discovery', 'retrieval', 'adaptation', 'execution', 'validation')
 OUTCOMES = {'useful-positive', 'useful-negative', 'no-gain', 'inconclusive', 'inapplicable'}
 KEY = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,159}$')
+# These words alone do not establish lexical relevance. Explicit names,
+# concepts and algorithm anchors still use the complete normalized query.
+FUNCTION_WORDS = frozenset('''a an the and or but if then than as at by for from in
+    into of on onto to up upon with without about after before between through
+    is are was were be been being do does did have has had can could may might
+    must shall should will would i me my mine we us our ours you your yours he
+    him his she her hers it its they them their theirs this that these those
+    there here who whom whose what which when where why how not no nor so also
+    all any both each either neither every more most other others some such
+    just only very too'''.split())
 
 
 def text(value, label):
@@ -361,18 +371,29 @@ def search(catalog, query='', *, context=None, concepts=(), source=None, target=
         if structural:
             from operation_cards import structural_text
             hay += ' ' + normalize(structural_text(method))
-        score = len(words.intersection(hay.split())) + 4 * len(query_concepts.intersection(expanded))
+        lexical_matches = words.intersection(hay.split())
+        matching_concepts = query_concepts.intersection(expanded)
+        score = len(lexical_matches) + 4 * len(matching_concepts)
         matched_anchors = []
         for anchor in method.get('algorithm_anchors', []):
             if any(normalize(term) and set(normalize(term).split()) <= words
                    for term in [anchor['name'], *anchor.get('aliases', [])]):
                 matched_anchors.append(anchor)
                 score += 12 if anchor['relationship'] in {'implements', 'uses'} else 3
-        if query and score == 0:
+        exact_name = q and any(q == normalize(name) for name in
+                               [method['title'], *method.get('aliases', [])])
+        # Keep queryless browsing distinct from a supplied, uninformative query.
+        # Retain the existing score/tie order among candidates with evidence;
+        # a raw score floor would discard useful short queries such as hashable.
+        if query and not (lexical_matches - FUNCTION_WORDS or matching_concepts or
+                          matched_anchors or exact_name):
             continue
         output.append({'revision_id': entry['revision_id'], 'definition_ref': entry['definition_ref'],
                        'title': method['title'], 'score': score, 'review_state': entry['review_state'],
-                       'preconditions': check, 'matching_concepts': sorted(query_concepts.intersection(expanded)),
+                       'preconditions': check, 'matching_concepts': sorted(matching_concepts),
+                       'unknown_preconditions': [
+                           {k: guard[k] for k in ('key', 'equals', 'meaning')}
+                           for guard in method['preconditions'] if guard['key'] in check['unknown']],
                        'algorithm_anchors': matched_anchors, 'mappings': mappings if source or target or relation else method.get('mappings', []),
                        'authority': 'advisory-only', 'limitations': method['limitations']})
         output[-1]['transports'] = method.get('transports', [])

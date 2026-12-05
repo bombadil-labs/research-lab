@@ -1,8 +1,8 @@
 {
   "schema": "lab-discovery-backlog-v1",
   "authority": "proposal-only",
-  "version": 8,
-  "updated_at": "2026-12-04T14:43:28.983486Z",
+  "version": 9,
+  "updated_at": "2026-12-05T13:50:58.260284Z",
   "items": {
     "discovery:9966e36ce8568bbb7b63ef6e": {
       "id": "discovery:9966e36ce8568bbb7b63ef6e",
@@ -1616,24 +1616,40 @@
           "source_version": "unverified",
           "claim_status": "preprint",
           "disposition": "new"
+        },
+        {
+          "scan_id": "SCOUT-20261205-four-lane-v1",
+          "observed_at": "2026-12-05T13:49:41.859Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "946e4c07cc4e1ff6e48da1eebf8a6c63e6298a4f",
+            "path": "lab/factory/discovery/scans/SCOUT-20261205-four-lane-v1.json",
+            "blob_sha": "3dbabc1520b0f83ca1724c9c18911c55a710d279"
+          },
+          "candidate_digest": "e028bf1330ec098875b0e22624eee340ce32b39f265739abcd53c2007e2e7afe",
+          "source_id": "arxiv:2611.19128",
+          "source_version": "v1",
+          "claim_status": "preprint",
+          "disposition": "updated"
         }
       ],
       "current": {
         "source": {
           "id": "arxiv:2611.19128",
           "title": "Efficient simulation of the generalized Langevin equation using a basis of dynamically relevant histories for memory and noise",
-          "url": "https://arxiv.org/abs/2611.19128",
-          "version": "unverified",
+          "url": "https://arxiv.org/html/2611.19128v1",
+          "version": "v1",
           "published_at": "2026-11-14",
-          "accessed_at": "2026-12-01T13:49:53.447Z",
-          "locator": "Indexed arXiv author abstract via search (Kondaurov and Polyakov), plus mirror discovery metadata; direct arXiv failed DisabledError. Version not independently retrieved.",
-          "primary_read": "abstract-only",
-          "confidence": "uncertain"
+          "accessed_at": "2026-12-05T13:49:41.859Z",
+          "locator": "Kondaurov and Polyakov, versioned primary HTML heading; \u00a7\u00a7II.2\u2013II.4 eqs. (13)\u2013(16), (17)\u2013(18); \u00a7\u00a7III.1\u2013III.4 eqs. (24)\u2013(39); \u00a7\u00a7IV.1\u2013IV.3 results text and figure captions; \u00a7V. Figures not directly inspected.",
+          "primary_read": "full-text",
+          "confidence": "primary-inspected"
         },
         "claim_status": "preprint",
-        "source_claim": "Authors describe decomposing trajectories into dynamically relevant and irrelevant components, representing the former in a small history basis. Abstract claims O(d\u00b2) numerical cost for d patterns instead of full history, and extends the construction to colored noise generation for representative kernels including power-law tails.",
-        "prior_art_baseline": "Generalized Langevin equations, Mori\u2013Zwanzig memory kernels and finite auxiliary-state approximations are established. No exact method comparison or complexity interpretation can be confirmed from abstract alone.",
-        "lab_inference": "Candidate for checking whether a history compression can serve both future-response prediction and colored noise generation while preserving the required joint law. This would distinguish useful remainder from just retained history; claimed reduced cost is not an end-to-end cost result.",
+        "source_claim": "Authors define a memory intensity matrix R as a sum of outer products of future-shifted kernel vectors (eq. 15); its quadratic form measures future force energy over a chosen horizon. Dominant eigenvectors optimize their static projection criterion; they separately require an approximately self-consistent shift-and-inject update. Their recursive construction augments the basis with the entering sample and aged modes and truncates via a small eigensystem. A separate instance compresses white-noise history for the colored-noise filter. They report about 0.4% maximum relative VACF error with 8+8 modes in subdiffusion, using 200,000 trajectories (caption), similar accuracy/efficiency to positive-Prony embedding at comparable auxiliary dimension. They claim O(d\u00b2N) integration for fixed kernel, not a measured all-in setup cost.",
+        "prior_art_baseline": "Classical finite-horizon observability Gramians, projection/realization theory, Ky Fan eigenvector optimization, Mori\u2013Zwanzig and exponential/Prony embeddings are established. IG26-B's exact reviewed Rule 54 trial found limited improvement, residual collisions and no novel closure mechanism; terminal decision remains binding. The new source is a specific forward kernel-based compression with distinct deterministic and stochastic states, not a reason to repeat that CA pilot.",
+        "lab_inference": "This is a concrete representation whose relevance criterion depends on future effects rather than past reconstruction. Useful candidate method: compare static future-force relevance with dynamic closure and joint-law preservation, explicitly checking shift/truncation orthogonality and convergence assumptions in the recursive construction. Low marginal error or small auxiliary dimension is not an exact closure or cost guarantee. No claim of equivalence to Boolean D/E, Groovy or RH.",
         "contribution_kind": "method",
         "concepts": [
           "memory",
@@ -1642,25 +1658,44 @@
           "adequacy",
           "joint-law",
           "complexity",
-          "operator"
+          "operator",
+          "composition"
         ],
         "algorithm_anchors": [
           "mori-zwanzig",
+          "gram-matrix",
+          "euclidean-projection",
           "sufficient-statistic"
         ],
         "standing_question_ids": [],
         "mappings": [
           {
-            "from": "full trajectory and memory kernel",
-            "to": "finite relevant-history coordinates",
-            "relation": "proposed approximate prediction and noise-generation transport",
+            "from": "finite sampled history with a fixed discretized memory kernel and future horizon",
+            "to": "dominant eigenbasis coordinates of memory intensity matrix and reduced shift/injection recurrence",
+            "relation": "approximate task-specific transport; static projection and dynamic update are distinct guards",
             "preconditions": [
-              "specified kernel, tolerance and horizon",
-              "basis construction and noise law specified"
+              "known stationary kernel and time discretization",
+              "declared finite history and future horizon",
+              "chosen rank/error tolerance and well-conditioned projected update",
+              "for recursive basis check Gram/orthogonality and convergence rather than assume them"
             ],
             "losses": [
-              "irrelevant-history residual and possible long-tail error",
-              "joint path law not certified by marginal accuracy"
+              "discarded directions can affect later or changed kernels",
+              "long-tail truncation and repeated update error",
+              "full path reconstruction not preserved"
+            ]
+          },
+          {
+            "from": "stationary noise covariance and white-noise sequence",
+            "to": "causal filter and second compressed history state",
+            "relation": "approximate stochastic transport using the same construction on a different kernel",
+            "preconditions": [
+              "positive-definite sampled covariance for Cholesky construction",
+              "boundary/stationarity assumptions and adequate filter horizon"
+            ],
+            "losses": [
+              "approximate covariance and joint path law",
+              "preprocessing and filter storage may dominate short runs"
             ]
           }
         ],
@@ -1668,62 +1703,62 @@
           "axes": {
             "memory_futurity": {
               "level": 3,
-              "rationale": "Source explicitly selects histories by future dynamical contribution."
+              "rationale": "Future shifted kernel weights define relevance directly."
             },
             "remainder_closure": {
               "level": 3,
-              "rationale": "Proposed finite coordinates replace full convolution history."
+              "rationale": "Separates omitted directions from closed approximate recurrent coordinates and explicitly treats both static and dynamic conditions."
             },
             "observer_representation": {
-              "level": 2,
-              "rationale": "History-basis projection changes observable representation."
+              "level": 3,
+              "rationale": "Observer chosen by finite-horizon task energy rather than full-history reconstruction."
             },
             "compositional_structure": {
               "level": 2,
-              "rationale": "Same construction reportedly used for memory and colored noise; joint correctness unverified."
+              "rationale": "The same construction is applied to separate memory and noise states, not a demonstrated general composition theorem."
             },
             "cross_domain_transfer": {
               "level": 3,
-              "rationale": "Direct method comparison with memory-capacity-control and Mori\u2013Zwanzig."
+              "rationale": "Source-defined finite linear interface is a useful comparator to summary-collision and memory-capacity-control without reopening stopped CA work."
             }
           },
           "exclusions": {
             "frozen_short_cycle": {
-              "status": "unknown",
-              "rationale": "Full dynamics not inspected."
+              "status": "pass",
+              "rationale": "Nontrivial subdiffusion and non-Markovian example rather than freezing or a short cycle, as reported."
             },
             "noise": {
-              "status": "unknown",
-              "rationale": "Noise is modeled, but verification not read."
+              "status": "pass",
+              "rationale": "Noise is a target covariance with explicit causal filter, not claimed signal from random fluctuation alone."
             },
             "ahistorical": {
               "status": "pass",
-              "rationale": "History dependence is central to the stated problem."
+              "rationale": "History-dependent forces are essential."
             },
             "trivial_reencoding": {
-              "status": "unknown",
-              "rationale": "Actual basis construction and loss not inspected."
+              "status": "pass",
+              "rationale": "Rank truncation is lossy; source reports numerical error rather than asserting invertible reencoding."
             }
           }
         },
         "first_test": {
-          "question": "Does the compressed basis preserve joint response and noise statistics at matched full cost?",
-          "test": "First retrieve exact paper and isolate one published kernel and tolerance. If separately approved, compare a tiny finite-basis run against full-history convolution and matched exponential auxiliary-state baseline.",
-          "control": "Same time discretization, horizon, noise covariance target and error metric; include basis setup and memory costs.",
-          "falsifier": "No improvement at matched error and total cost, or good mean trajectory but wrong noise covariance or joint response.",
-          "cost_estimate": "Unknown basis setup, rank selection, discretization, memory, simulation, verification and reproducibility costs; abstract complexity claim insufficient."
+          "question": "Can a finite forward-relevance basis preserve both required force predictions and noise covariance at matched total cost, and when does its recurrence fail?",
+          "test": "If separately approved, choose one short discretized subdiffusive kernel and one small rank grid (e.g. 2,4,8); verify the source's static Gram criterion and recursive Gram/shift guard first, then compare full history, static eigenbasis and recursive update on identical bounded trajectories. Check prediction residual over a fixed horizon, lag covariance and one joint response statistic on held-out inputs; no large author benchmark required.",
+          "control": "Direct convolution at the same truncation/discretization, same noise covariance target and random inputs; compare a same-rank exponential auxiliary state and a same-rank history-window baseline, record all setup and update costs.",
+          "falsifier": "Static energy criterion improves but recurrence drifts, covariance or joint response fails tolerance, or no Pareto improvement when setup/filter costs and rank are included. Stop if only established observability/Prony equivalence is recovered.",
+          "cost_estimate": "Unknown end-to-end. Source integration complexity assumes fixed kernel/rank; include construction of full R, covariance factorization, eigendecomposition, recurrence convergence, horizon/storage, trajectory count and independent validation. No paid compute."
         },
-        "disposition": "watch",
-        "update_reason": "Previously retained only as discovery pointer; now indexed primary author abstract available. Direct version and full text still unverified.",
+        "disposition": "candidate",
+        "update_reason": "Material upgrade: previously indexed abstract only; now exact v1 primary text retrieved, with concrete operator, recurrence, benchmark and limits. No independent confirmation or experiment.",
         "aliases": []
       },
-      "observed_at": "2026-12-01T13:49:53.447Z",
+      "observed_at": "2026-12-05T13:49:41.859Z",
       "source_ref": {
         "repository": "bombadil-labs/research-lab",
         "branch": "research/discovery-scout",
-        "commit": "b13b30959a1151a48363ccdcd527265dcda0a85e",
-        "path": "lab/factory/discovery/scans/SCOUT-20261201-four-lane-v1.json",
-        "blob_sha": "126360bbda013d44253ba182de1d83d5843c581f"
+        "commit": "946e4c07cc4e1ff6e48da1eebf8a6c63e6298a4f",
+        "path": "lab/factory/discovery/scans/SCOUT-20261205-four-lane-v1.json",
+        "blob_sha": "3dbabc1520b0f83ca1724c9c18911c55a710d279"
       }
     },
     "discovery:7889d25bdd81ebae3a04d157": {
@@ -2406,6 +2441,135 @@
         "commit": "60a8ebcf2e48acc94aad5db73d1bd5a140b90c67",
         "path": "lab/factory/discovery/scans/SCOUT-20261204-four-lane-v1.json",
         "blob_sha": "62c69076404b7f8e54c6a62830125263707bbe11"
+      }
+    },
+    "discovery:3a96b56a1aaee52a0af4ef76": {
+      "id": "discovery:3a96b56a1aaee52a0af4ef76",
+      "work_id": "arxiv:2611.22404",
+      "aliases": [],
+      "history": [
+        {
+          "scan_id": "SCOUT-20261205-four-lane-v1",
+          "observed_at": "2026-12-05T13:49:41.859Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "946e4c07cc4e1ff6e48da1eebf8a6c63e6298a4f",
+            "path": "lab/factory/discovery/scans/SCOUT-20261205-four-lane-v1.json",
+            "blob_sha": "3dbabc1520b0f83ca1724c9c18911c55a710d279"
+          },
+          "candidate_digest": "20475cd4b05441fab5b104847affa0724f212f3e67b311570735290e6402f1e1",
+          "source_id": "arxiv:2611.22404",
+          "source_version": "unverified",
+          "claim_status": "preprint",
+          "disposition": "new"
+        }
+      ],
+      "current": {
+        "source": {
+          "id": "arxiv:2611.22404",
+          "title": "Symbolic Abstraction Refinement",
+          "url": "https://arxiv.org/abs/2611.22404",
+          "version": "unverified",
+          "published_at": "2026-11-17",
+          "accessed_at": "2026-12-05T13:49:41.859Z",
+          "locator": "Indexed author abstract and submission metadata at https://arxiv.cnoctave.top/abs/2611.22404; primary arXiv and proceedings DOI 10.4204/EPTCS.457.8 inaccessible. Mirror labels v1 but version not verified.",
+          "primary_read": "abstract-only",
+          "confidence": "uncertain"
+        },
+        "claim_status": "preprint",
+        "source_claim": "Indexed abstract describes SYMAR, which preserves symbolic state identities while refining their region-indexed probability-bound functions, avoiding rebuilding incoming transitions when a region is refined. A heuristic And-Or search restricts refinement to property-relevant fragments and partial backups preserve reported interval soundness. Abstract reports up to 108-fold speedup against a PRISM probabilistic timed automata method; no benchmark or proof inspected.",
+        "prior_art_baseline": "Counterexample-guided abstraction refinement, symbolic probabilistic timed automata verification, interval value bounds and heuristic graph search predate the source. Earlier lab symbolic observer discovery found valid rejection witnesses but no coverage advantage in its frozen search; no evidence that this method solves that problem.",
+        "lab_inference": "Interesting alternative to rebuilding the quotient when distinctions become relevant: attach finer distinctions to a value function within a stable symbolic identity. This may be a useful source-backed analogy for incremental graph cultivation, but the value functions can hide the same complexity and only property-specific behavior is preserved. Not a proposed graph mutation or RH connection.",
+        "contribution_kind": "method",
+        "concepts": [
+          "adequacy",
+          "compression",
+          "information-loss",
+          "composition",
+          "complexity"
+        ],
+        "algorithm_anchors": [
+          "partition-refinement",
+          "backward-chaining",
+          "program-slicing"
+        ],
+        "standing_question_ids": [],
+        "mappings": [
+          {
+            "from": "probabilistic timed automata state abstraction",
+            "to": "symbolic region with subregion-indexed probability-bound function",
+            "relation": "reported property-directed refinement without replacing state graph nodes",
+            "preconditions": [
+              "retrieve versioned primary proof and exact refinement soundness conditions",
+              "fixed reachability property, supported clock constraints and nondeterminism semantics"
+            ],
+            "losses": [
+              "property-specific summary need not preserve other observables",
+              "subregion/value representation and backup complexity may grow"
+            ]
+          }
+        ],
+        "wetness": {
+          "axes": {
+            "memory_futurity": {
+              "level": 1,
+              "rationale": "Property reachability is about continuations but temporal memory mechanism unverified."
+            },
+            "remainder_closure": {
+              "level": 2,
+              "rationale": "Reported distinction refinement without wholesale graph rebuild is a concrete mechanism in abstract."
+            },
+            "observer_representation": {
+              "level": 3,
+              "rationale": "Changes where refinement resides: state identity versus value-function representation."
+            },
+            "compositional_structure": {
+              "level": 2,
+              "rationale": "Reported reuse of incoming transitions and interval backups; compositional guards uninspected."
+            },
+            "cross_domain_transfer": {
+              "level": 2,
+              "rationale": "Potential incremental search comparator, not yet a verified transport."
+            }
+          },
+          "exclusions": {
+            "frozen_short_cycle": {
+              "status": "unknown",
+              "rationale": "Primary dynamics inaccessible."
+            },
+            "noise": {
+              "status": "unknown",
+              "rationale": "Bound correctness not inspected."
+            },
+            "ahistorical": {
+              "status": "not-applicable",
+              "rationale": "Formal verification method does not need to model physical history."
+            },
+            "trivial_reencoding": {
+              "status": "unknown",
+              "rationale": "Whether cost simply moves to symbolic functions requires source and matched-cost tests."
+            }
+          }
+        },
+        "first_test": {
+          "question": "Does symbolic refinement avoid whole-graph rebuild while preserving property bounds at matched full cost?",
+          "test": "First retrieve exact paper and one small published example. If approved, compare region split versus function refinement on a tiny fixed timed model, count touched nodes/edges, subregions and bound checks, with fixed stop after one property.",
+          "control": "Identical property, model, tolerance and baseline PRISM-style split; include all stored function pieces, backup/search and verification cost.",
+          "falsifier": "Unsound interval or no full-cost improvement once function size, updates and verification are counted; stop if primary guards inaccessible.",
+          "cost_estimate": "Unknown source access, region-function representation size, search, update and validation cost; abstract speedup not established."
+        },
+        "disposition": "watch",
+        "update_reason": "New-to-backlog abstract-level candidate, not ready to scope; source version and proof inaccessible.",
+        "aliases": []
+      },
+      "observed_at": "2026-12-05T13:49:41.859Z",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "946e4c07cc4e1ff6e48da1eebf8a6c63e6298a4f",
+        "path": "lab/factory/discovery/scans/SCOUT-20261205-four-lane-v1.json",
+        "blob_sha": "3dbabc1520b0f83ca1724c9c18911c55a710d279"
       }
     }
   },
@@ -3167,9 +3331,129 @@
         "path": "lab/factory/DISCOVERY.json",
         "blob_sha": "b825de87ce89d9fdec253291f8f145d3edabda0f"
       }
+    },
+    "SCOUT-20261205-four-lane-v1": {
+      "schema": "lab-discovery-receipt-v1",
+      "scan_id": "SCOUT-20261205-four-lane-v1",
+      "status": "accepted",
+      "scan_digest": "c36b562646590224d516326604b26b73581d4b2c24b1f86e3442b152db382970",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "946e4c07cc4e1ff6e48da1eebf8a6c63e6298a4f",
+        "path": "lab/factory/discovery/scans/SCOUT-20261205-four-lane-v1.json",
+        "blob_sha": "3dbabc1520b0f83ca1724c9c18911c55a710d279"
+      },
+      "recorded_at": "2026-12-05T13:50:58.260284Z",
+      "backlog_version": 9,
+      "counts": {
+        "new": 1,
+        "updated": 1,
+        "unchanged": 0,
+        "stale": 0,
+        "blocked_reopen": 0
+      },
+      "coverage": {
+        "window_start": "2026-11-05T13:49:41.859Z",
+        "window_end": "2026-12-05T13:49:41.859Z",
+        "status": "partial",
+        "queries": [
+          "December 2026 November 2026 Riemann hypothesis Alpoge JustRH reconstruction correction common witness exposition after:2026-11-05",
+          "arxiv November December 2026 predictive state abstraction partition refinement closure compositional verification counterexamples after:2026-11-05",
+          "arxiv December 2026 November 2026 memory coarse graining history closure observability non Markovian after:2026-11-05",
+          "November December 2026 biological adaptive memory synthetic multicellular learning erasure collective behavior primary paper after:2026-11-05",
+          "\"Discrete history operators\" \"Compositional Loop Invariant Inference\" arxiv revision correction withdrawal",
+          "\"Temporally Abstract Bisimulation\" OR \"Individuality from information and intervention\" correction revision withdrawal",
+          "arxiv December 2026 November 2026 \"memory\" \"coarse-graining\" dynamics history closure after:2026-11-05",
+          "arxiv December 2026 November 2026 state abstraction compositional verification counterexample \"abstraction\" after:2026-11-05",
+          "November 2026 December 2026 collective behavior adaptive memory morphogenesis information primary research after:2026-11-05",
+          "\"Discrete history operators\" \"Exact state-space realization\" Zhou arxiv 2611.07396",
+          "\"Noise-resilient collective order\" OR \"Efficient simulation of the generalized Langevin equation\" revision correction withdrawal",
+          "Alessandro Masullo Riemann hypothesis correction December 2026 exterior zero cancellation primary manuscript after:2026-11-05"
+        ],
+        "primary_sources_checked": 13,
+        "limitations": [
+          "Main and coordination pinned; CONTROL/ADMISSION/discovery enabled; POOL r1305 running and paused_from null; all eight original scout scan filenames have accepted embedded receipts. Current JOINLAB26 packet and independent exact-result review read, along with RH26/HP26 and graph context, standing register, method and concept indexes and IG26-B terminal decision. No stopped routes reopened.",
+          "No complete accepted coverage watermark: 30-day bounded rolling bootstrap; older coverage remains unverified and this partial scan does not advance the watermark. Search indexes were sparse and uneven across lanes; not an exhaustive literature survey.",
+          "Primary works inspected or attempted: JustRH research status, earlier reconstruction correction ledger, Masullo project issue #5571, SYMAR, discrete history operators, GLE relevant histories, CLOVER, synthetic multicellular memory, temporal bisimulation, CA individuality, collective order, Nature Communications subiculum early article, and Zenodo neural representation closure (older/outside window). Incidental news/mirrors used only for retrieval; no external claims treated as lab verification.",
+          "GLE exact arXiv v1 primary HTML recovered, selected sections II\u2013V including numerical captions and text inspected; figures not directly inspected, no proof or numerical replication. No newer version or adverse notice established; absence of correction unverified.",
+          "SYMAR mirror indexes abstract, date, arXiv identity and proceedings DOI; direct arXiv HTML/abstract and DOI failed. Watch only, version unverified. DHO and CLOVER primary version access failed; no upgrade. Synthetic multicellular memory primary abstract and full-text endpoints failed; repeated mirror lead retained for retrieval, no new candidate. CA individuality direct primary failed; temporal bisimulation and collective order exact previously known v1 accessible; no materially changed assessment or adverse notice established.",
+          "RH lane returned old reconstruction status and live Masullo formalization project issue; the latter documents an unresolved exterior-zero cancellation obligation for a different argument. No new original Alpoge proof correction established. No RH candidate added: JustRH integration already covered by JOINLAB26, and Masullo issue has no established match to current exact source question. Biology lane accessed early article metadata; no sufficiently differentiated new candidate.",
+          "No experiments, derivations, code downloads/execution, graph edits, approval, activation or schedule changes. Proposed tests only. Full resource costs remain unknown."
+        ],
+        "context_refs": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "3720e85a43af9f895657fef66492866a41fbb11c",
+            "path": "lab/factory/STANDING_QUESTIONS.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "3720e85a43af9f895657fef66492866a41fbb11c",
+            "path": "lab/factory/research-programs/RH26-ARITHMETIC-OF-THE-REMAINDER.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "3720e85a43af9f895657fef66492866a41fbb11c",
+            "path": "lab/factory/research-programs/HP26-SPECTRAL-STRUCTURE.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "3720e85a43af9f895657fef66492866a41fbb11c",
+            "path": "lab/factory/research-programs/GRAPH-CULTIVATION.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "ae8216c984c851c7e1a635ee3d76656ba367a4d6",
+            "path": "lab/factory/POOL.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "ae8216c984c851c7e1a635ee3d76656ba367a4d6",
+            "path": "lab/factory/discovery/BACKLOG.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "ae8216c984c851c7e1a635ee3d76656ba367a4d6",
+            "path": "lab/factory/knowledge/METHODS.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "ae8216c984c851c7e1a635ee3d76656ba367a4d6",
+            "path": "lab/factory/knowledge/GRAPH.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "95ad51ef1aa2c044e785dae73d38b6924149b224",
+            "path": "lab/factory/decisions/plan:rh26-three-repair-common-witness-interface:W3-select-joinlab26-20261204-r1273-v1/W3-JOINLAB26-plan-20261204-r1275-v1/PACKET-JOINLAB26-A1.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1dd94157a6726bd17d5af2245c2e80229550db0e",
+            "path": "lab/factory/reviews/JOINLAB26-A1-R-a758d03f/visitor-joinlab26-20261204-c2753b/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "3f9bed5375219b734cdf50b59493325a7d7a80ef",
+            "path": "lab/factory/decisions/IG26-B-U1-R-2411bc6d-S/W3-IG26B-U1S-20261117T1540Z-z6q9p2/REPORT.md"
+          }
+        ]
+      },
+      "policy_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "3720e85a43af9f895657fef66492866a41fbb11c",
+        "path": "lab/factory/DISCOVERY.json",
+        "blob_sha": "b825de87ce89d9fdec253291f8f145d3edabda0f"
+      }
     }
   },
   "ranking": [
+    {
+      "id": "discovery:539ff1eb4f6aa0ff61ad8efc",
+      "readiness": "ready-to-scope",
+      "pareto_scope": "ready-to-scope",
+      "pareto_tier": 1
+    },
     {
       "id": "discovery:a8fbf1b1dffeb5564f2626d5",
       "readiness": "ready-to-scope",
@@ -3219,7 +3503,13 @@
       "pareto_tier": 2
     },
     {
-      "id": "discovery:539ff1eb4f6aa0ff61ad8efc",
+      "id": "discovery:cc3a79cba1d3b552de296eea",
+      "readiness": "watch",
+      "pareto_scope": "watch",
+      "pareto_tier": 2
+    },
+    {
+      "id": "discovery:4d52bb42167c2c86a91f5a9c",
       "readiness": "watch",
       "pareto_scope": "watch",
       "pareto_tier": 2
@@ -3237,25 +3527,7 @@
       "pareto_tier": 2
     },
     {
-      "id": "discovery:cc3a79cba1d3b552de296eea",
-      "readiness": "watch",
-      "pareto_scope": "watch",
-      "pareto_tier": 3
-    },
-    {
-      "id": "discovery:4d52bb42167c2c86a91f5a9c",
-      "readiness": "watch",
-      "pareto_scope": "watch",
-      "pareto_tier": 3
-    },
-    {
-      "id": "discovery:86ceb1b1805e8ad708f85955",
-      "readiness": "watch",
-      "pareto_scope": "watch",
-      "pareto_tier": 3
-    },
-    {
-      "id": "discovery:53cbd6836b654ef322e6fdd1",
+      "id": "discovery:3a96b56a1aaee52a0af4ef76",
       "readiness": "watch",
       "pareto_scope": "watch",
       "pareto_tier": 3
@@ -3264,19 +3536,31 @@
       "id": "discovery:df25e246fa577a848db59f7f",
       "readiness": "watch",
       "pareto_scope": "watch",
+      "pareto_tier": 3
+    },
+    {
+      "id": "discovery:86ceb1b1805e8ad708f85955",
+      "readiness": "watch",
+      "pareto_scope": "watch",
+      "pareto_tier": 4
+    },
+    {
+      "id": "discovery:53cbd6836b654ef322e6fdd1",
+      "readiness": "watch",
+      "pareto_scope": "watch",
       "pareto_tier": 4
     },
     {
       "id": "discovery:4c10aebba0c891cd88594428",
       "readiness": "watch",
       "pareto_scope": "watch",
-      "pareto_tier": 4
+      "pareto_tier": 5
     },
     {
       "id": "discovery:d2df506682e669db4ee2b355",
       "readiness": "watch",
       "pareto_scope": "watch",
-      "pareto_tier": 5
+      "pareto_tier": 6
     }
   ],
   "latest_successful_scan": null,
@@ -3290,5 +3574,5 @@
     },
     "policy_digest": "73442ffce7e2820301df98e3e32297b34150c43641766d567c9e73a8626020b4"
   },
-  "digest": "48c8415bf8c44d03840565b7d1ae22eee488085fb4a7e6f9bfb329eae14d9ea4"
+  "digest": "6bcc04fd1b50604552e5b9b550a8934f5a10181637202363ca7f71135ac74946"
 }

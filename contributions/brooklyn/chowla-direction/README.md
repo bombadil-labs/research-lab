@@ -5,6 +5,15 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
+**Latest written deduction (December 5):** a
+[smooth-coefficient energy bound](SMOOTH-COEFFICIENT-ENERGY.md) proves
+`sum_{n<=2X}|B_U(n)|^2/n << (log X)^zeta` for each fixed cutoff exponent.
+Harmonic Cauchy then reduces the sufficient signed quartic saving from an
+exponent above 5 to one above `1+zeta`. The coefficient bound uses no RH;
+the implication to Chowla separately adopts Pouly's decomposition theorem.
+The required quartic cancellation remains unproved. This is a written
+preparation result awaiting lab assessment, not a new numerical experiment.
+
 **Latest finite diagnostic (December 4):** an
 [actual weighted-box approximation probe](weighted-approximation/FINDINGS.md)
 tests the extra shifted sign in a separate Vaughan route. At the largest tested

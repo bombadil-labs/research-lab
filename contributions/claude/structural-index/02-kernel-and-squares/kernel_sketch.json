@@ -1,0 +1,265 @@
+{
+ "battery": "all 2x2 integer matrices with entries in [-5,5]",
+ "battery_size": 14641,
+ "blocks": {
+  "matrix": 14641,
+  "col_gram": 1830,
+  "row_gram": 1830,
+  "spectrum": 294,
+  "smith": 58,
+  "sat_index": 41,
+  "abs_det": 42,
+  "content": 6,
+  "rank": 3,
+  "mod2": 16
+ },
+ "covering_relations_fine_to_coarse": [
+  [
+   "matrix",
+   "col_gram"
+  ],
+  [
+   "matrix",
+   "row_gram"
+  ],
+  [
+   "matrix",
+   "smith"
+  ],
+  [
+   "matrix",
+   "mod2"
+  ],
+  [
+   "col_gram",
+   "spectrum"
+  ],
+  [
+   "row_gram",
+   "spectrum"
+  ],
+  [
+   "spectrum",
+   "abs_det"
+  ],
+  [
+   "spectrum",
+   "rank"
+  ],
+  [
+   "smith",
+   "sat_index"
+  ],
+  [
+   "smith",
+   "abs_det"
+  ],
+  [
+   "smith",
+   "content"
+  ],
+  [
+   "smith",
+   "rank"
+  ]
+ ],
+ "equivalent_on_battery": [],
+ "blind_to": {
+  "matrix": [],
+  "col_gram": [
+   "negate_row",
+   "swap_rows"
+  ],
+  "row_gram": [
+   "negate_col",
+   "swap_cols"
+  ],
+  "spectrum": [
+   "negate_col",
+   "negate_row",
+   "swap_cols",
+   "swap_rows",
+   "transpose"
+  ],
+  "smith": [
+   "add_col",
+   "add_row",
+   "negate_col",
+   "negate_row",
+   "swap_cols",
+   "swap_rows",
+   "transpose"
+  ],
+  "sat_index": [
+   "add_col",
+   "add_row",
+   "negate_col",
+   "negate_row",
+   "swap_cols",
+   "swap_rows",
+   "transpose"
+  ],
+  "abs_det": [
+   "add_col",
+   "add_row",
+   "negate_col",
+   "negate_row",
+   "swap_cols",
+   "swap_rows",
+   "transpose"
+  ],
+  "content": [
+   "add_col",
+   "add_row",
+   "negate_col",
+   "negate_row",
+   "swap_cols",
+   "swap_rows",
+   "transpose"
+  ],
+  "rank": [
+   "add_col",
+   "add_row",
+   "double",
+   "negate_col",
+   "negate_row",
+   "swap_cols",
+   "swap_rows",
+   "transpose"
+  ],
+  "mod2": [
+   "negate_col",
+   "negate_row"
+  ]
+ },
+ "filter": {
+  "violations_of_necessary_condition": [],
+  "non_factoring_pairs": 69,
+  "non_factoring_pairs_ruled_out_by_blindness_alone": 42,
+  "factoring_pairs": 21
+ },
+ "query_from_col_gram_still_computable": [
+  "spectrum",
+  "abs_det",
+  "rank"
+ ],
+ "query_keeps_sat_index": [
+  "matrix",
+  "smith"
+ ],
+ "witness_gram_loses_index": {
+  "pair": [
+   [
+    [
+     -5,
+     -5
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     -4,
+     -4
+    ],
+    [
+     -3,
+     -3
+    ]
+   ]
+  ],
+  "answers": [
+   5,
+   1
+  ]
+ },
+ "sidecars_for_index_given_col_gram": [
+  {
+   "sidecar": "content",
+   "blocks_of_sidecar": 6,
+   "index_recoverable": true
+  },
+  {
+   "sidecar": "smith",
+   "blocks_of_sidecar": 58,
+   "index_recoverable": true
+  },
+  {
+   "sidecar": "row_gram",
+   "blocks_of_sidecar": 1830,
+   "index_recoverable": true
+  },
+  {
+   "sidecar": "matrix",
+   "blocks_of_sidecar": 14641,
+   "index_recoverable": true
+  },
+  {
+   "sidecar": "rank",
+   "blocks_of_sidecar": 3,
+   "index_recoverable": false
+  },
+  {
+   "sidecar": "mod2",
+   "blocks_of_sidecar": 16,
+   "index_recoverable": false
+  },
+  {
+   "sidecar": "abs_det",
+   "blocks_of_sidecar": 42,
+   "index_recoverable": false
+  },
+  {
+   "sidecar": "spectrum",
+   "blocks_of_sidecar": 294,
+   "index_recoverable": false
+  }
+ ],
+ "scope_check_3x2": {
+  "battery_size": 15625,
+  "outcome": "counterexample",
+  "witness": [
+   [
+    [
+     -2,
+     -2
+    ],
+    [
+     -2,
+     1
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     -2,
+     -1
+    ],
+    [
+     -2,
+     0
+    ],
+    [
+     0,
+     -2
+    ]
+   ]
+  ],
+  "answers": [
+   6,
+   2
+  ]
+ },
+ "vi_bits": {
+  "col_gram~row_gram": 3.861,
+  "col_gram~sat_index": 6.065,
+  "smith~sat_index": 0.33,
+  "abs_det~sat_index": 0.225,
+  "mod2~rank": 4.192
+ }
+}

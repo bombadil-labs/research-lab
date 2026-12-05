@@ -1,0 +1,144 @@
+{
+ "identity_check": {
+  "settings": 4096,
+  "violations": 0,
+  "measured": {
+   "crossing": {
+    "rank_row": 64,
+    "rank_col": 64,
+    "bits_row": 6.0,
+    "bits_col": 6.0,
+    "bits_total": 12.0
+   },
+   "row term R": {
+    "rank_row": 8,
+    "rank_col": 64,
+    "bits_row": 3.0,
+    "bits_col": 6.0,
+    "bits_total": 9.0
+   },
+   "column term C": {
+    "rank_row": 64,
+    "rank_col": 8,
+    "bits_row": 6.0,
+    "bits_col": 3.0,
+    "bits_total": 9.0
+   }
+  },
+  "spec_met": true
+ },
+ "ledger_eth": {
+  "e1": 1.026,
+  "claimed_e1": 1.03,
+  "e2": 0.9405,
+  "e10": 0.4689,
+  "e40": 0.03447,
+  "bound_holds_levels_0_to_40": true,
+  "first_level_below_0.1": 28
+ },
+ "ledger_rh": {
+  "10000": {
+   "m": 100,
+   "m_over_sqrt_x": 1.0
+  },
+  "100000000": {
+   "m": 10000,
+   "m_over_sqrt_x": 1.0
+  },
+  "1000000000000": {
+   "m": 1000000,
+   "m_over_sqrt_x": 1.0
+  }
+ },
+ "ledger_regev_rounds_to_shrink_by_1e6": 40,
+ "lookups": {
+  "who consumes a bdd-decoder": [
+   [
+    "regev-quantum-step",
+    "decoder"
+   ]
+  ],
+  "who produces a bdd-decoder": [
+   "lwe-oracle-decoder",
+   "reflection-hsp-decoder"
+  ],
+  "who produces a bdd-decoder, catalog as of 2025": [
+   "lwe-oracle-decoder"
+  ],
+  "what raises ord by one": [
+   "derivative-on-curve"
+  ],
+  "ord carried through the dictionary": "val_inert",
+  "what raises the carried quantity by one": [
+   "iterated-theta-lift"
+  ],
+  "realizations of crossing-resolution": [
+   [
+    "eight-square-crossing",
+    "machine-checked here"
+   ],
+   [
+    "vp-crossing-identity",
+    "formalized by source; not examined here"
+   ]
+  ],
+  "who consumes a crossing-resolution": [
+   [
+    "eth-signed-expansion",
+    "resolution"
+   ]
+  ],
+  "stepanov carried to number fields, catalog as of 2025": [
+   {
+    "slot": "raise",
+    "spec": "raise-order",
+    "bound_to": {
+     "$Q_fine": "val_inert",
+     "$Q_size": "log_size"
+    },
+    "producers": []
+   }
+  ],
+  "stepanov carried to number fields, catalog today": [
+   {
+    "slot": "raise",
+    "spec": "raise-order",
+    "bound_to": {
+     "$Q_fine": "val_inert",
+     "$Q_size": "log_size"
+    },
+    "producers": [
+     "iterated-theta-lift"
+    ]
+   }
+  ],
+  "outside the one-tree model": [
+   "eth-signed-expansion"
+  ],
+  "cards with alternative outputs": [
+   "improve-or-submodule"
+  ]
+ },
+ "lab_migration": {
+  "revisions": 41,
+  "scope.guards (boolean keys)": 41,
+  "effects from transports (keeps / forgets / defines on fact keys)": 3,
+  "effects from mappings (prose preserves / loses)": 18,
+  "typed slots": 0,
+  "slots as prose only": 41,
+  "specs satisfied": 0,
+  "ledger on the card": 0,
+  "scope.model for negative results": 0,
+  "named quantities shared by two or more methods": 6,
+  "guard keys in all": 71,
+  "use records": 25,
+  "use records with any recorded cost": 25,
+  "kind -> form": {
+   "diagnostic": 19,
+   "algorithm": 8,
+   "proof-technique": 11,
+   "workflow": 2,
+   "search-heuristic": 1
+  }
+ }
+}

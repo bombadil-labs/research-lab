@@ -1,0 +1,366 @@
+{
+ "part_a": {
+  "unary_battery": "14641 2x2 integer matrices, entries in [-5,5]",
+  "binary_battery": "390625 ordered pairs of 2x2 integer matrices, entries in [-2,2]",
+  "legend": {
+   "blind": "T(f(x)) == T(x)",
+   "closed": "T(f(x)) is determined by T(x)",
+   "open": "not determined; witness recorded"
+  },
+  "operations": [
+   "transpose",
+   "double",
+   "square",
+   "add_identity",
+   "right_shear",
+   "right_stretch",
+   "right_generic",
+   "left_shear",
+   "left_stretch",
+   "left_generic",
+   "product",
+   "sum"
+  ],
+  "table": {
+   "col_gram": {
+    "transpose": "open",
+    "double": "closed",
+    "square": "open",
+    "add_identity": "open",
+    "right_shear": "closed",
+    "right_stretch": "closed",
+    "right_generic": "closed",
+    "left_shear": "open",
+    "left_stretch": "open",
+    "left_generic": "open",
+    "product": "open",
+    "sum": "open"
+   },
+   "row_gram": {
+    "transpose": "open",
+    "double": "closed",
+    "square": "open",
+    "add_identity": "open",
+    "right_shear": "open",
+    "right_stretch": "open",
+    "right_generic": "open",
+    "left_shear": "closed",
+    "left_stretch": "closed",
+    "left_generic": "closed",
+    "product": "open",
+    "sum": "open"
+   },
+   "spectrum": {
+    "transpose": "blind",
+    "double": "closed",
+    "square": "open",
+    "add_identity": "open",
+    "right_shear": "open",
+    "right_stretch": "open",
+    "right_generic": "open",
+    "left_shear": "open",
+    "left_stretch": "open",
+    "left_generic": "open",
+    "product": "open",
+    "sum": "open"
+   },
+   "charpoly": {
+    "transpose": "blind",
+    "double": "closed",
+    "square": "closed",
+    "add_identity": "closed",
+    "right_shear": "open",
+    "right_stretch": "open",
+    "right_generic": "open",
+    "left_shear": "open",
+    "left_stretch": "open",
+    "left_generic": "open",
+    "product": "open",
+    "sum": "open"
+   },
+   "smith": {
+    "transpose": "blind",
+    "double": "closed",
+    "square": "open",
+    "add_identity": "open",
+    "right_shear": "blind",
+    "right_stretch": "open",
+    "right_generic": "open",
+    "left_shear": "blind",
+    "left_stretch": "open",
+    "left_generic": "open",
+    "product": "open",
+    "sum": "open"
+   },
+   "sat_index": {
+    "transpose": "blind",
+    "double": "open",
+    "square": "open",
+    "add_identity": "open",
+    "right_shear": "blind",
+    "right_stretch": "open",
+    "right_generic": "open",
+    "left_shear": "blind",
+    "left_stretch": "open",
+    "left_generic": "open",
+    "product": "open",
+    "sum": "open"
+   },
+   "abs_det": {
+    "transpose": "blind",
+    "double": "closed",
+    "square": "closed",
+    "add_identity": "open",
+    "right_shear": "blind",
+    "right_stretch": "closed",
+    "right_generic": "closed",
+    "left_shear": "blind",
+    "left_stretch": "closed",
+    "left_generic": "closed",
+    "product": "closed",
+    "sum": "open"
+   },
+   "content": {
+    "transpose": "blind",
+    "double": "closed",
+    "square": "open",
+    "add_identity": "open",
+    "right_shear": "blind",
+    "right_stretch": "open",
+    "right_generic": "open",
+    "left_shear": "blind",
+    "left_stretch": "open",
+    "left_generic": "open",
+    "product": "open",
+    "sum": "open"
+   },
+   "rank": {
+    "transpose": "blind",
+    "double": "blind",
+    "square": "open",
+    "add_identity": "open",
+    "right_shear": "blind",
+    "right_stretch": "blind",
+    "right_generic": "blind",
+    "left_shear": "blind",
+    "left_stretch": "blind",
+    "left_generic": "blind",
+    "product": "open",
+    "sum": "open"
+   },
+   "mod2": {
+    "transpose": "closed",
+    "double": "closed",
+    "square": "closed",
+    "add_identity": "closed",
+    "right_shear": "closed",
+    "right_stretch": "closed",
+    "right_generic": "closed",
+    "left_shear": "closed",
+    "left_stretch": "closed",
+    "left_generic": "closed",
+    "product": "closed",
+    "sum": "closed"
+   }
+  },
+  "observers_with_identical_closure_signature": [
+   [
+    "smith",
+    "content"
+   ]
+  ],
+  "lookup_where_is_this_operation_closed": {
+   "transpose": [
+    "spectrum",
+    "charpoly",
+    "smith",
+    "sat_index",
+    "abs_det",
+    "content",
+    "rank",
+    "mod2"
+   ],
+   "double": [
+    "col_gram",
+    "row_gram",
+    "spectrum",
+    "charpoly",
+    "smith",
+    "abs_det",
+    "content",
+    "rank",
+    "mod2"
+   ],
+   "square": [
+    "charpoly",
+    "abs_det",
+    "mod2"
+   ],
+   "add_identity": [
+    "charpoly",
+    "mod2"
+   ],
+   "right_shear": [
+    "col_gram",
+    "smith",
+    "sat_index",
+    "abs_det",
+    "content",
+    "rank",
+    "mod2"
+   ],
+   "right_stretch": [
+    "col_gram",
+    "abs_det",
+    "rank",
+    "mod2"
+   ],
+   "right_generic": [
+    "col_gram",
+    "abs_det",
+    "rank",
+    "mod2"
+   ],
+   "left_shear": [
+    "row_gram",
+    "smith",
+    "sat_index",
+    "abs_det",
+    "content",
+    "rank",
+    "mod2"
+   ],
+   "left_stretch": [
+    "row_gram",
+    "abs_det",
+    "rank",
+    "mod2"
+   ],
+   "left_generic": [
+    "row_gram",
+    "abs_det",
+    "rank",
+    "mod2"
+   ],
+   "product": [
+    "abs_det",
+    "mod2"
+   ],
+   "sum": [
+    "mod2"
+   ]
+  },
+  "witness_count": 65,
+  "sample_witnesses": {
+   "row_gram / right_stretch": {
+    "pair": [
+     [
+      [
+       -5,
+       -5
+      ],
+      [
+       -5,
+       -4
+      ]
+     ],
+     [
+      [
+       -5,
+       -5
+      ],
+      [
+       -4,
+       -5
+      ]
+     ]
+    ],
+    "images": [
+     [
+      125,
+      120,
+      116
+     ],
+     [
+      125,
+      105,
+      89
+     ]
+    ]
+   },
+   "rank / square": {
+    "pair": [
+     [
+      [
+       -5,
+       -5
+      ],
+      [
+       -5,
+       -5
+      ]
+     ],
+     [
+      [
+       -5,
+       -5
+      ],
+      [
+       5,
+       5
+      ]
+     ]
+    ],
+    "images": [
+     1,
+     0
+    ]
+   },
+   "sat_index / double": {
+    "pair": [
+     [
+      [
+       -5,
+       -5
+      ],
+      [
+       -5,
+       -5
+      ]
+     ],
+     [
+      [
+       -5,
+       -5
+      ],
+      [
+       -5,
+       -4
+      ]
+     ]
+    ],
+    "images": [
+     10,
+     20
+    ]
+   }
+  }
+ },
+ "part_b": {
+  "battery": "all ordered pairs of integers in 1..60",
+  "transform": "prime exponent vector",
+  "injective_on_battery": true,
+  "squares_found": {
+   "multiply": [
+    "componentwise_add"
+   ],
+   "gcd": [
+    "componentwise_min"
+   ],
+   "lcm": [
+    "componentwise_max"
+   ],
+   "add": []
+  }
+ }
+}

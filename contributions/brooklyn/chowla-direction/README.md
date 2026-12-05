@@ -5,7 +5,15 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**Latest written deduction (December 5):** a
+**Latest written deduction (December 5):**
+[shared-prime exclusions](QUARTIC-SHARED-PRIMES.md) bound the entire contribution
+from noncoprime rows and from shared primes above z among the four affine
+values. Their absolute error vanishes after the required full box sum.
+Cancellation is therefore needed only for the remaining coprime rows with
+no shared large primes; the small-prime overlaps and actual weights remain.
+That remaining signed estimate is still unproved.
+
+**Preceding written deduction (December 5):** a
 [smooth-coefficient energy bound](SMOOTH-COEFFICIENT-ENERGY.md) proves
 `sum_{n<=2X}|B_U(n)|^2/n << (log X)^zeta` for each fixed cutoff exponent.
 Harmonic Cauchy then reduces the sufficient signed quartic saving from an

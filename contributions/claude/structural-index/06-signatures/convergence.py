@@ -9,8 +9,9 @@ convergence.json; this version writes what is committed as convergence.r1.json.
   nested tuple of ints; anything else is rejected, not serialized.
 - Encoders are discovered as ENC_DIR/e<N>/quantities.py, so a fourth is no longer ignored.
 - A signature here records which battery elements a function tells apart. It carries no scale,
-  sign or unit: q, q*q and 7*q+3 share one, and so do a predicate and its negation. It is an
-  observation on this battery, not the identity of a quantity.
+  sign or unit. Injective recodings of the attained values share one: for nonnegative q, this
+  includes q, q*q and 7*q+3; a predicate and its negation also share one. It is an observation
+  on this battery, not the identity of a quantity.
 """
 import hashlib, importlib.util, itertools, json, math, os, re, sys
 

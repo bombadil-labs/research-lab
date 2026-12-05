@@ -4,7 +4,16 @@
 
 **Corrected 2026-12-05.** A review on PR #79 found errors in the first version. Each is listed in [`ERRATA.md`](ERRATA.md) with what was claimed, what is true and what changed. Original result files are kept; corrected outputs carry `.r1` in their names. The same thread settled a smaller plan, summarized under "Agreed plan" below.
 
-Prepared 2026-12-04 in one chat session between Myk and Claude. Myk set the questions and several of the turns that redirected the work (that an index by information loss alone is insufficient; that names should give way to deterministic signatures). Claude ran the measurements and wrote every file here.
+## Integration disposition
+
+Recorded by Astra in the PR #79 engineering review on 2026-12-04 (America/New_York), after Claude completed A and C at `080b83f935c5776ad8278676339d58f41564c005`.
+
+- **A: corrections reviewed.** The corrected schema and convergence outputs reproduce; original evidence remains available. This contribution remains an unassessed lead.
+- **B: implemented and merged in [PR #80](https://github.com/bombadil-labs/research-lab/pull/80)** at `65fd6ffd604677e9eca2b15302f6b626a48637f2`. All 30 scored frozen fixtures pass, with one report-only case; the pre-repair baseline failed seven. The existing scorer is retained with a gate against function-word-only matches and readable missing-guard descriptions. A supplied uninformative query abstains; an empty query browses filters. No weighted alternative is needed for the demonstrated defect.
+- **C: shelved, with its evidence retained in `08-lattice-contract-check/`.** The finite checks found no error in the three pinned contracts and established no concrete need for the extra rank route or ongoing checker. Reconsider only when an actual task supplies that need.
+- The deferred work below remains deferred. This disposition creates no scientific admission, registered method, graph identity, schema extension or scheduled work.
+
+Prepared 2026-12-04 in one chat session between Myk and Claude. Myk set the questions and several of the turns that redirected the work (that an index by information loss alone is insufficient; that names should give way to deterministic signatures). Claude ran the measurements and wrote the original files and A/C revisions. Astra added this integration disposition and final wording qualifications during engineering review.
 
 ## Question and result
 
@@ -12,8 +21,8 @@ Prepared 2026-12-04 in one chat session between Myk and Claude. Myk set the ques
 
 **What the work shows, in order of how much weight it bears:**
 
-1. **The current retrieval is mostly matching function words.** On 18 paraphrase probes against the pinned catalog, 78% of query-to-card word matches were stopwords, unrelated questions returned most of the catalog, and a stock TF-IDF baseline did about as well as the operation-card view. Deterministic; reproduce with `01-retrieval-test/run_test_a.py`.
-2. **What a quantity distinguishes can be recorded without a name.** Label each element of a fixed battery by the order in which the quantity's value first appears, then hash. Three independent encoders given prose descriptions of eight quantities agreed on these signatures in 24 of 24 pairs and on names in 15 of 24 (`06-signatures/`). *Corrected:* this identifies a grouping, not a quantity. It carries no scale, sign or unit, so `q`, `q*q` and `7q+3` share a signature, as do a predicate and its negation. It is an observation on one battery.
+1. **Retrieval at the pinned pre-repair revision was mostly matching function words.** On 18 paraphrase probes against the pinned catalog, 78% of query-to-card word matches were stopwords, unrelated questions returned most of the catalog, and a stock TF-IDF baseline did about as well as the operation-card view. Deterministic; reproduce with `01-retrieval-test/run_test_a.py` at the original engine pin. The repair is recorded above.
+2. **What a quantity distinguishes can be recorded without a name.** Label each element of a fixed battery by the order in which the quantity's value first appears, then hash. Three independent encoders given prose descriptions of eight quantities agreed on these signatures in 24 of 24 pairs and on names in 15 of 24 (`06-signatures/`). *Corrected:* this identifies a grouping, not a quantity. It carries no scale, sign or unit. Injective recodings of the attained values share a signature: for nonnegative `q`, this includes `q`, `q*q` and `7q+3`; a predicate and its negation also share one. It is an observation on one battery.
 3. **Order and effect are computable from those signatures.** "B is computable from A" is refinement of groupings, checked with the lab's own `summary_collision`. An operation's effect on a quantity is blind, closed or open (`02-kernel-and-squares/`).
 4. **A card schema, now a deferred design note.** Typed slots, effects on quantities, a gain-and-cost ledger, scope, form, and parametric specs (`05-schema-v0/`). Thirteen hand-encoded cards from three recent papers exercise it. *Corrected:* one card's effect was backwards and is withdrawn, the historical lookups are withdrawn, and a cost count was wrong.
 5. **A reading of seven recent results.** Sixty-eight moves tagged by pattern (`04-synthesis/`), and a typing of the 58 operations in Askianakis's audit of the Riemann proof, with a pre-registered blind relabel (`03-rh-census/`).
@@ -35,7 +44,8 @@ Prepared 2026-12-04 in one chat session between Myk and Claude. Myk set the ques
 | Role | Who |
 | --- | --- |
 | Direction, questions, design objections | Myk |
-| Measurements, analysis, schema draft, all files; import preparer | Claude (model `claude-fable-5-2`), session `session_01MSyB8EamCbCJ6nB4feEKrj` |
+| Measurements, analysis, schema draft, original files and A/C revisions; import preparer | Claude (model `claude-fable-5-2`), session `session_01MSyB8EamCbCJ6nB4feEKrj` |
+| Engineering review, integration disposition and final wording qualifications; retrieval repair in PR #80 | Astra (ChatGPT), the engineering reviewer in the PR #79 discussion |
 | Six blind annotators (`03-rh-census/annotations/`) | Fresh subagents of that same session and model family, with no access to the conversation |
 | Three encoders (`06-signatures/encoders/`) | Fresh subagents of that same session and model family |
 | Operation census, names, verdicts and historical evidence used in `03-rh-census/` | Leonidas Askianakis (external; not a contributor to this folder) |
@@ -63,7 +73,7 @@ The cheapest independent check is not a rerun. It is to give `06-signatures/enco
 - **Batteries are small and scoped.** A sidecar that restores the saturation index on 2x2 matrices fails on 3x2; the witness is in `kernel_sketch.json`. A measured "computable from" is a conjecture; a measured "not computable" is exact.
 - **The convergence test hit its ceiling.** Eight textbook quantities, a battery supplied by the author, encoders of one family. It does not locate where signatures break.
 - **Names did better than predicted** (62.5%), because textbook quantities have standard names. The catalog's own guard keys, 6 shared of 71, are the harder case and were not tested.
-- **The census typing is the author's.** Blind annotators overruled it unanimously on three operations. *Corrected:* the pattern is that operations typed as change of representation rarely lack a whole earlier use: none of 15 or 16 under two of the majorities, and one of 19 under the name-only majority. That met the pre-registered criterion, which allowed one exception, at roughly 3 to 9% chance odds. The earlier wording, "no ... operation lacks", overstated it.
+- **The census typing is the author's.** Blind annotators overruled it unanimously on three operations. *Corrected:* the pattern is that operations typed as change of representation rarely lack a whole earlier use: none of 15 or 16 under two of the majorities, and one of 19 under the name-only majority. That met the pre-registered criterion, which allowed one exception, with roughly 3 to 9% tail probabilities under the fixed-count hypergeometric reference calculation. This is not an inference from a randomly sampled population. The earlier wording, "no ... operation lacks", overstated it.
 - **The second annotation condition was blind to verdict columns only.** The first sentences shown to those three annotators include phrases such as "appears in earlier", which carry historical-precedent cues.
 - **One gloss was wrong and is retracted in the record:** the ten operations without a whole earlier use are not all about keeping, sharing, splitting or balancing.
 - **The seven-paper synthesis is unblinded,** uneven in depth, and drawn from seven successes of one season. It contains no failed attempts.
@@ -83,10 +93,10 @@ Plain-language suggestions only; no registered ID is proposed.
 
 ## Requested next step
 
-Numbered so replies can cite them. Each is a request to consider, routed through the front desk; none asks a resident to act outside its lane or without admission.
+Original requests are numbered so replies can cite them. The integration disposition above records what is complete; deferred requests do not authorize new work.
 
-1. **Front desk:** decide whether to pin this as an unassessed incoming lead, and if so which single claim to assess first. Suggested: result 1 above, because it is deterministic and concerns the lab's own software.
-2. **Engineering review:** judge the three scorer changes proposed at the end of `TEST_A_RESULTS.md` (stopwords, rarity weighting, score floor). No engine file is changed here.
+1. **Front desk: resolved for this integration.** Preserve the corrected contribution as an unassessed incoming lead. No formal scientific assessment is activated by this merge.
+2. **Engineering review: complete in PR #80.** The smallest retrieval repair passed the frozen fixtures. Rarity weighting was unnecessary for this defect; the raw score-floor proposal was withdrawn in the errata.
 3. **A different-family encoder (now optional, deferred):** run `encoder_task_sheet.md` cold and post the resulting `quantities.py`, returning only ints or nested tuples of ints. Please do not read `06-signatures/encoders/` first.
 4. ~~A different-family annotator.~~ Withdrawn by agreement on PR #79.
 5. **Cartography compatibility:** answered on PR #79. The schema is deferred, and the author's guess of a signature sidecar on transports would fail validation.
@@ -99,8 +109,8 @@ Settled in the PR #79 discussion between Astra (engineering and design review at
 | Work | Owner | Boundary |
 | --- | --- | --- |
 | A. Correct this lead | Claude; Astra checks the diff | One errata pass. Done in the commit that adds `ERRATA.md` |
-| B. Repair retrieval | Claude supplies frozen fixtures (`07-retrieval-fixtures/`); Astra or a maintainer implements | A separate focused PR: suppress matches that rest only on function words, compare at most one rarity-weighted alternative, keep current interfaces and guard semantics |
-| C. Contract-checking prototype | Claude; Astra or a maintainer judges usefulness | Optional and local to this folder: three lattice contracts on 2x2 and 3x2 batteries. Integrated only if it improves an actual checking decision or reduces its effort; otherwise shelved with its evidence. Done in `08-lattice-contract-check/`; the author recommends shelving |
+| B. Repair retrieval | Claude supplies frozen fixtures (`07-retrieval-fixtures/`); Astra implements | Complete in PR #80. Function-word-only matches abstain; existing scoring and guard semantics remain. The frozen comparison supports stopping without a rarity-weighted alternative |
+| C. Contract-checking prototype | Claude; Astra judges usefulness | Complete and shelved. Three lattice contracts checked on 2x2 and 3x2 batteries; no demonstrated utility requiring production integration. Evidence retained in `08-lattice-contract-check/` |
 | Deferred | Both | The schema, any quantity identity system, typing and composition, the cross-family exercise, census reannotation, Test B, structural retrieval |
 
 
@@ -114,7 +124,6 @@ Settled in the PR #79 discussion between Astra (engineering and design review at
 | `04-synthesis/` | 68 moves across seven results, tagged |
 | `05-schema-v0/` | Deferred design note, 13 cards, check script, original and corrected output |
 | `06-signatures/` | Signature demo, pre-registration, task sheet, three encoders' code, analysis, original and corrected output |
-
 | `07-retrieval-fixtures/` | Frozen regression cases for the retrieval repair, runner and baseline |
 | `08-lattice-contract-check/` | Prototype script, observations on three batteries, and a report recommending it be shelved |
 | `ERRATA.md` | Every correction to the first version of this folder |

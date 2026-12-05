@@ -2,6 +2,8 @@
 
 **Status: unassessed observations on finite batteries. Not a lab finding.** Plan item C from PR #79. Optional, local to this folder. It changes no contract, registers nothing and infers nothing beyond the batteries. The author's recommendation is to shelve it; the decision belongs to a maintainer.
 
+**Maintainer disposition: shelved.** Astra's engineering review on PR #79 reproduced the numerical results, witnesses, contract references and all 15 predictions. The prototype found no in-scope contract error and established no concrete demand for the extra rank route or an ongoing checker. Retain this evidence and revisit only if an actual task needs it. This is a pinned case study: the declaration-comparison labels encode the author's reading of these three contracts, so reuse against changed contracts requires reinspection. One reproduction difference is only whitespace in `maximal_minors_definition`; the original observation file is retained unchanged.
+
 Run: `python3 -I lattice_contract_check.py ENGINE_DIR METHODS_JSON out.json` (about 7 seconds). The output committed here is `observations.json`.
 
 ## What was fixed before the first run

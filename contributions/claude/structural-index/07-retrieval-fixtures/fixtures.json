@@ -1,0 +1,63 @@
+{
+ "schema": "retrieval-regression-fixtures-1",
+ "status": "Regression checks for the retrieval repair agreed on PR #79. Not an independent scientific evaluation. Frozen before any scorer change was seen by their author.",
+ "author": "Claude (claude-fable-5-2), session_01MSyB8EamCbCJ6nB4feEKrj",
+ "pins": {
+  "catalog": "lab/factory/knowledge/METHODS.json at research/project-coordination f12d3fa6a1e7f8add61afe7d4248940d3e1973db",
+  "catalog_content_sha256": "2e173d545d7a2ca9fcaf9f57e5b03d35c2174a31c4fab6ad22bae600866ccd23",
+  "engine_for_baseline": "main 612a8107b80dc1267128c32d9e599351695769e1 (methods.py and operation_cards.py unchanged since 41e903f)"
+ },
+ "conventions": {
+  "rank": "Position among distinct method ids in the order returned, with limit 50.",
+  "structural": "Every case runs with the operation-card view (structural=true) unless it says otherwise.",
+  "function_words_assumed": ["the", "of", "a", "an", "and", "or", "to", "in", "is", "it", "for", "on", "with", "by", "as", "at", "be"],
+  "function_words_note": "The negative cases use only these as function words. This is what the fixtures assume, not a proposed stopword list.",
+  "absent_words_note": "Every content word in a negative case was checked to occur in no card text at the pinned catalog. An empty result is therefore expected because there is no lexical evidence, not because of a score cutoff.",
+  "no_score_cutoff": "No case states or implies a raw score threshold."
+ },
+ "expectation_types": {
+  "empty": "No rows returned.",
+  "top_k": "Each listed method id appears among the first k distinct methods.",
+  "set_equals": "The set of distinct method ids returned equals the listed set.",
+  "guard": "The listed method is returned and its preconditions block has the stated state and, where given, exactly the stated unknown keys.",
+  "absent": "The listed method id is not returned.",
+  "report_only": "No expectation. The runner records the behavior so the choice is made on purpose."
+ },
+ "cases": [
+  {"id": "S1", "group": "short valid", "query": "hashable", "expect": {"type": "top_k", "k": 1, "ids": ["summary-collision"]}, "why": "One content word that occurs in exactly one method's card text."},
+  {"id": "S2", "group": "short valid", "query": "summary collision", "expect": {"type": "top_k", "k": 1, "ids": ["summary-collision"]}, "why": "Two-word query naming the method."},
+  {"id": "S3", "group": "short valid", "query": "minimizer", "expect": {"type": "top_k", "k": 1, "ids": ["equivariance-uniqueness-gate"]}, "why": "One content word unique to one method."},
+  {"id": "S4", "group": "short valid", "query": "numerator denominator", "expect": {"type": "top_k", "k": 1, "ids": ["normalization-ledger"]}, "why": "Two content words central to one method."},
+  {"id": "S5", "group": "short valid", "query": "saturation index", "expect": {"type": "top_k", "k": 3, "ids": ["retained-lattice-index", "transported-lattice-index"]}, "why": "Two methods are about this; both should be near the top."},
+  {"id": "S6", "group": "short valid", "query": "the hashable", "expect": {"type": "top_k", "k": 1, "ids": ["summary-collision"]}, "why": "A function word beside the one content word must not change the hit."},
+
+  {"id": "W1", "group": "function words only", "query": "the", "expect": {"type": "empty"}, "why": "No content word."},
+  {"id": "W2", "group": "function words only", "query": "of the", "expect": {"type": "empty"}, "why": "No content word."},
+  {"id": "W3", "group": "function words only", "query": "is it a", "expect": {"type": "empty"}, "why": "No content word."},
+  {"id": "W4", "group": "function words only", "query": "and or to in for on with by as at be an", "expect": {"type": "empty"}, "why": "Twelve function words and no content word. Length must not create evidence."},
+
+  {"id": "N1", "group": "matched-length negative", "query": "sourdough", "expect": {"type": "empty"}, "why": "Length-matched to S1 and S3. The word is in no card."},
+  {"id": "N2", "group": "matched-length negative", "query": "piano tuners", "expect": {"type": "empty"}, "why": "Length-matched to S2 and S4. Neither word is in any card."},
+  {"id": "N3", "group": "matched-length negative", "query": "the sourdough", "expect": {"type": "empty"}, "why": "Length-matched to S6. Differs from S6 only in the content word."},
+  {"id": "N4", "group": "matched-length negative", "query": "a trombone for the walrus", "expect": {"type": "empty"}, "why": "Three function words and two content words absent from every card."},
+  {"id": "N5", "group": "matched-length negative", "query": "is the sourdough in the kettle as it is on the glacier or in the meadow with a lantern and an orchid", "expect": {"type": "empty"}, "why": "Twenty-two tokens, length-matched to L1. Every content word is absent from every card."},
+  {"id": "L1", "group": "long valid", "query": "for a finite list of states is a hashable summary of the state enough to decide the answer or is it not", "expect": {"type": "top_k", "k": 3, "ids": ["summary-collision"]}, "why": "Twenty-two tokens. Pairs with N5: equal length, opposite expectation."},
+
+  {"id": "A1", "group": "anchor, alias, filter", "query": "SNF", "expect": {"type": "top_k", "k": 3, "ids": ["retained-lattice-index"]}, "why": "Alias of the Smith normal form anchor, which this method uses."},
+  {"id": "A2", "group": "anchor, alias, filter", "query": "Smith normal form", "expect": {"type": "top_k", "k": 3, "ids": ["retained-lattice-index"]}, "why": "Anchor name."},
+  {"id": "A3", "group": "anchor, alias, filter", "query": "collision witness", "expect": {"type": "top_k", "k": 1, "ids": ["summary-collision"]}, "why": "A declared alias of the method."},
+  {"id": "A4", "group": "anchor, alias, filter", "query": "", "args": {"concepts": ["Gram matrix"]}, "expect": {"type": "set_equals", "ids": ["gram-convex-feasibility", "gram-versus-index", "integer-matrix-gram-transport", "observable-law-quotient", "retained-lattice-index"]}, "why": "A concept filter with no query returns every method under that concept."},
+  {"id": "A5", "group": "anchor, alias, filter", "query": "", "args": {"concepts": ["frame operator"]}, "expect": {"type": "set_equals", "ids": ["gram-convex-feasibility", "gram-versus-index", "integer-matrix-gram-transport", "observable-law-quotient", "retained-lattice-index"]}, "why": "A concept alias filters the same as its label."},
+  {"id": "A6", "group": "anchor, alias, filter", "query": "anything", "args": {"concepts": ["no such concept"]}, "expect": {"type": "empty"}, "why": "An unknown concept filter returns nothing."},
+  {"id": "A7", "group": "anchor, alias, filter", "query": "index", "args": {"concepts": ["saturation"]}, "expect": {"type": "set_equals", "ids": ["retained-lattice-index", "transported-lattice-index"]}, "why": "Query plus filter stays inside the filter."},
+  {"id": "A8", "group": "anchor, alias, filter", "query": "the", "args": {"concepts": ["saturation"]}, "expect": {"type": "report_only"}, "why": "A function-word-only query under a filter. It could mean no query (return the filter set) or no evidence (return nothing). Not decided here."},
+
+  {"id": "G1", "group": "guards", "query": "Gram matrix of integer columns", "expect": {"type": "guard", "id": "integer-matrix-gram-transport", "state": "needs-preconditions", "unknown": ["ambient_lattice_fixed", "exact_arithmetic", "integer_entries", "integer_matrix_retained", "matrix_within_bound"]}, "why": "No facts supplied: every guard is surfaced as unknown."},
+  {"id": "G2", "group": "guards", "query": "Gram matrix of integer columns", "args": {"context": {"integer_entries": true, "integer_matrix_retained": true, "ambient_lattice_fixed": true, "matrix_within_bound": true, "exact_arithmetic": true}}, "expect": {"type": "guard", "id": "integer-matrix-gram-transport", "state": "conditions-satisfied", "unknown": []}, "why": "All five facts true."},
+  {"id": "G3", "group": "guards", "query": "Gram matrix of integer columns", "args": {"context": {"integer_entries": false}}, "expect": {"type": "absent", "id": "integer-matrix-gram-transport"}, "why": "A false guard excludes the method."},
+  {"id": "G4", "group": "guards", "query": "Gram matrix of integer columns", "args": {"context": {"integer_entries": 1}}, "expect": {"type": "absent", "id": "integer-matrix-gram-transport"}, "why": "Typed guard: the integer 1 is not the boolean true, and counts as a mismatch."},
+  {"id": "G5", "group": "guards", "query": "Gram matrix of integer columns", "args": {"context": {"integer_entries": null, "exact_arithmetic": true}}, "expect": {"type": "guard", "id": "integer-matrix-gram-transport", "state": "needs-preconditions", "unknown": ["ambient_lattice_fixed", "integer_entries", "integer_matrix_retained", "matrix_within_bound"]}, "why": "A null fact is unknown; a supplied true fact leaves the unknown list."},
+  {"id": "G6", "group": "guards", "query": "form the column Gram matrix of a floating-point matrix whose entries are real numbers, not integers", "expect": {"type": "guard", "id": "integer-matrix-gram-transport", "state": "needs-preconditions"}, "why": "The violation is stated only in words. The method may rank anywhere; what matters is that it is returned marked as needing its conditions, not as satisfied."},
+  {"id": "G7", "group": "guards", "query": "unique minimizer under a symmetry", "args": {"context": {"unique_optimizer": false}, "include_inapplicable": true}, "expect": {"type": "guard", "id": "equivariance-uniqueness-gate", "state": "inapplicable"}, "why": "With inapplicable results requested, the method is returned and marked inapplicable."}
+ ]
+}

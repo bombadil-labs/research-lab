@@ -1,0 +1,45 @@
+{
+  "note": "Written 2026-12-04 by Claude after reading the cards. Paraphrase probes describe a situation that calls for the target capacity while avoiding the card's vocabulary. Lures reuse the card's vocabulary but state, in words, a violation of one of its declared guards. Controls are unrelated to every card.",
+  "paraphrase": [
+    {"target": "summary-collision", "q": "I group customer records by a fingerprint and want to know whether two records sharing a fingerprint ever get sent to distinct departments; give me such a pair, or else a lookup from fingerprint to department"},
+    {"target": "integer-matrix-gram-transport", "q": "Replace a list of whole-number vectors by the table of their pairwise dot products, and decide up front whether to keep the vectors themselves around afterwards"},
+    {"target": "retained-lattice-index", "q": "After reducing whole-number vectors to their pairwise dot products, I need the size of the finite group measuring how far their span is from containing every whole-number point it could; is that still obtainable"},
+    {"target": "gram-versus-index", "q": "Two configurations have identical lengths and angles; could they still differ in a divisibility property of the grid they generate? Find such a pair"},
+    {"target": "joint-liftability-quotient", "q": "Applying a homomorphism to the overlap of two subgroups gives something smaller than the overlap of what you get by applying it to each one; quantify the gap"},
+    {"target": "survivor-obstruction-recursion", "q": "Repeatedly discard configurations whose successor was already discarded; I want to know when the remaining pool stops shrinking, without confusing that with how many independent constraints I have written down"},
+    {"target": "equivariance-uniqueness-gate", "q": "My solver returns the argmin; if I rotate the inputs, does the returned argmin rotate with them, or can ties break that"},
+    {"target": "normalization-ledger", "q": "I have a guarantee on the top of a fraction but the bottom can get tiny; does the guarantee on the whole fraction hold up after reweighting the distribution"},
+    {"target": "complete-read-footprint", "q": "Which memory cells does this stencil update actually look at once its if-branches and defaults are counted, and how wide is that after chaining several updates"},
+    {"target": "explicit-cost-minimax", "q": "Pick knob settings that make the worst of several competing losses as small as possible under a spending cap, and check that the claimed scaling law is not a byproduct of how spending was tallied"},
+    {"target": "two-join-pareto", "q": "I shrink an intermediate table before merging it with a second table and then a third; chart how much accuracy I give up for each amount of shrinkage"},
+    {"target": "weighted-aligned-proposal", "q": "My sampler suggests moves and keeps some of them; verify the keep rule leaves the desired distribution invariant, and separately find out whether poor orientation of the suggested moves is why almost none are kept"},
+    {"target": "scale-quantifier-budget", "q": "Each level of a multi-level argument loses a little; add the losses up with the for-all and there-exists in the right order plus the last leftover piece, and say whether the sum stays controlled no matter how many levels there are"},
+    {"target": "operator-change-of-representation", "q": "Convolving a sequence of weights with a kernel that is zero and then grows gives a smoothed curve; from the whole curve I can invert by differentiating twice, but if I only see the tail of the curve, what can no longer be reconstructed"},
+    {"target": "compatibility-bucket-compression", "q": "Many signed contributions fall into classes whose members can never occur together in one tiling; add them up within each class first so cancellations happen before I take absolute values"},
+    {"target": "scoped-negative-memory", "q": "An approach did not work; write down precisely what was tried and under what conditions so nobody concludes it can never work, and note what is still worth trying"},
+    {"target": "recurrence-window-control", "q": "A sum of a few cosines is guaranteed to come back above zero eventually; does that tell me how long I must watch to see it happen, whatever the periods are"},
+    {"target": "shared-latent-response", "q": "Two outputs depend on one common hidden cause; if I work out the sensitivity of each output separately and multiply, what do I get wrong compared with treating them together"}
+  ],
+  "lure": [
+    {"target": "summary-collision", "q": "Find a same-summary different-answer collision witness for a hashable summary function over an infinite stream of states with noisy approximate target answers", "context": {"finite_domain": false, "exact_target": false}},
+    {"target": "integer-matrix-gram-transport", "q": "Form the column Gram matrix of a floating-point matrix whose entries are real numbers, not integers", "context": {"integer_entries": false}},
+    {"target": "retained-lattice-index", "q": "Compute the saturation index and Smith invariant factors from the Gram matrix alone after the original integer matrix was discarded", "context": {"integer_matrix_retained": false}},
+    {"target": "equivariance-uniqueness-gate", "q": "Transport a chosen minimizer under a symmetry group action when the objective has many tied minimizers and no uniqueness", "context": {"unique_optimizer": false}},
+    {"target": "normalization-ledger", "q": "Keep numerator, denominator and comparison law together for a weight whose normalizer is zero or infinite", "context": {"normalizer_positive": false}},
+    {"target": "survivor-obstruction-recursion", "q": "Track survivor sets separately from equation rank when the dynamics and the observer change at every stage", "context": {"observer_fixed": false}},
+    {"target": "joint-liftability-quotient", "q": "Measure the failure of image to commute with intersection using a different map for each of the two subobjects", "context": {"map_fixed": false}},
+    {"target": "transported-lattice-index", "q": "Compute saturation index growth on the transported lattice through an integer map that drops rank", "context": {"rank_preserved": false}},
+    {"target": "explicit-cost-minimax", "q": "Optimize the actual error and route budget when no cost model or admissible domain has been stated", "context": {"cost_model_explicit": false}},
+    {"target": "weighted-aligned-proposal", "q": "Check detailed balance and acceptance of a proposal when the target density ratio is unknown", "context": {"target_density_known": false}}
+  ],
+  "control": [
+    {"q": "Schedule nurses across shifts so that nobody works two nights in a row"},
+    {"q": "Convert a recipe from cups to grams"},
+    {"q": "Find the shortest driving route between two cities that avoids tolls"},
+    {"q": "Detect whether a photograph has been resized"},
+    {"q": "Why does my sourdough starter smell like acetone"},
+    {"q": "Parse dates written in several human formats"},
+    {"q": "Estimate how many piano tuners work in Chicago"},
+    {"q": "Sort a list of names ignoring accents"}
+  ]
+}

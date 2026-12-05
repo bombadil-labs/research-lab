@@ -1,0 +1,69 @@
+paper,move,tags,basis
+RH,Recognize a Siegel-type argument as Stepanov's method with the multiplicity slot empty,slot,Alpoge note
+RH,Carry Stepanov from function fields to the integers: vanishing order becomes divisibility by inert primes,dictionary;slot,note; outline step 6
+RH,A nonzero algebraic integer divisible by many primes but small bounds a prime sum (Chebyshev principle; product formula),quantity,outline steps 5 and 8
+RH,Gaussian norm chosen so size and divisibility agree to leading order and the main term cancels,quantity,outline steps 7 and 9
+RH,Each theta lift adds divisibility once; gain linear and cost quadratic so take about sqrt(x) lifts,iterate,outline step 10; audit G31
+RH,Seesaw identity turns integral-defined lifts into finite sums,identity,outline step 11
+RH,One arithmetic host must satisfy both the geometric and arithmetic estimates,interface,audit G17; open junctions
+RH,Keep one character fixed while the host and family change,keep,audit A07 G01
+RH,Bost slope inequality: divisibility and metric size into one inequality,quantity,audit G30; note item 13
+RH,Control every layer by passing to a cyclotomic tower,iterate,audit G09; note item 11
+RH,48 of 58 audited operations have a whole earlier use,narrow-new,audit Table 1
+RH,Choose the loss after the alleged zero is fixed,schedule,audit A02
+LAT,Class state: superposition over bases recorded so it is blind to a chosen group of isometries,keep;construct,overview: class states
+LAT,Restrict to a 2-group so a known subgroup-state conversion applies,interface,overview: class states
+LAT,Close vector to norm-one vector to reflection to hidden-subgroup element,dictionary,overview: class states
+LAT,Regev's quantum step run with this decoder in place of the LWE oracle,slot,overview: class states
+LAT,Szydlo's lifting with copies of states in place of the isometry oracle,slot,Part 1 related work
+LAT,Each round replaces a full-rank set of norm l by one of norm l/sqrt2,iterate,overview: class states
+LAT,Ask for the canonical filtration: Module-LWE secret is its first term in the embedding lattice,keep;dictionary,overview: decoding and Module-LWE
+LAT,Slopes and Hermitian vector bundles imported from Arakelov geometry,dictionary;quantity,overview: integral forms
+LAT,Integral form bounded by the metric certifies an upper bound on all slopes,quantity,overview: integral forms
+LAT,Tensor power up then repeated square roots back (after Gentry-Szydlo),iterate,Part 3 related work
+LAT,Improvement procedure: either the bound decreases or a saturated submodule is returned,dichotomy,overview: integral forms
+LAT,Bootstrap: inequalities between bounds for different shapes force small bounds,iterate,overview; claimed new
+LAT,Recursion along the tower of rings: rank two over O_N as rank four over O_N/2,iterate,overview; follows KEF19
+LAT,Named hypothesis (Sampler) is the only thing Part 2 needs from Part 1,interface,overview: logical dependence
+LAT,Module-LWE follows from the filtration algorithm by reductions that are mostly known,narrow-new,Part 2 intro
+LAT,Isometry between two lattices becomes an involution swapping them in the orthogonal sum,dictionary,overview: summands and isometries
+ETH,Count-preserving sparsification reduces to linearly many clauses,known,sec 2.1
+ETH,Formula becomes a sum of products on a graph; follows Williams 2-CSP but without fast matrix multiplication,slot;dictionary,sec 1.2 and 2.1
+ETH,Merging regroups factors and cutting exchanges the order of summation; the count is unchanged,keep,sec 2.2
+ETH,Cost of an edge function defined as the bits it factors through; counted in both directions for a single term,quantity,sec 2.2; App H claims new
+ETH,Eight-square identity rewrites a crossing as a signed sum of two cheaper terms,identity;crossing,sec 2.4
+ETH,Two symmetry guesses turn the needed decomposition into Hurwitz's sums-of-squares problem,dictionary,App H
+ETH,A known lower bound holds for one network contracted along one tree; expand into a signed sum and contract terms in different orders,barrier,sec 1.2
+ETH,Impose an arbitrary grid only to get two partitions (rows and columns),construct,sec 2.5
+ETH,Per term choose rows or columns and merge,casesplit,sec 2.3 and 2.5
+ETH,Levels: exponent recurrence e' = (11/12 + 2/K) e + 5/K with K growing doubly exponentially,iterate,sec 2.3
+ETH,One level stated exactly with a ledger of five tracked parameters,interface,sec 2.3 Table 1
+ETH,Consequences and the bound in n follow by known reductions,narrow-new,sec 1
+VP,Prices: a spectral point turns the rank of a wire into a distance between parties,quantity;dictionary,sec 2.1 and 2.2
+VP,An integer-tensor identity writes two crossing wires as few terms each low-rank across one of two partitions,identity;crossing,sec 2.2
+VP,The crossing inequality averaged over chains gives the Bruhat-Tits inequality: prices have nonpositive curvature,dictionary,sec 2.2
+VP,Over every field the flat or the contracting hypothesis holds; which one is not known,dichotomy,Theorem 2.2
+VP,Rank methods are barred from strong tensor bounds; use non-explicit spectral points from Zorn's lemma,barrier,sec 1.2
+VP,Circuit with L gates writes f as a sum over balanced sets of rank at most L (as in depth reduction),known,sec 2.2
+VP,Compare lengths: network length against wires to hubs plus log L times hub distance,quantity,sec 2.2 (2.4)
+VP,Contracting case: an accelerator at one scale yields accelerators at all larger scales,iterate,Figure 1
+VP,Diagonal argument: there are no accelerators,known,Figure 1
+VP,Only two steps use the permanent and only two look inside the circuit,interface,Figure 1
+VP,Check that the argument fails for the determinant and for Boolean circuits and say where,barrier,sec 2.5
+VP,Permanent to clause sums by substitution,narrow-new,Figure 1 arrows P
+ISP,Operator as a norm limit of nilpotent blocks on a tower where each space is copies of the last,construct;iterate,abstract; sec 4
+ISP,Multipliers with product congruent to 1 mod z^d and all but two small,identity;construct,Lemma 3.1
+ISP,Inductive step carries exactly two properties: Reach and Split,interface,Lemma 3.2; sec 1.2
+ISP,Choose constants in a fixed order so each tolerance is small against all earlier margins,schedule,sec 4
+ISP,Invariant subspace becomes vanishing of a pairing for all polynomials,dictionary,sec 5
+ISP,Fibers: average over sign sequences and discard a quarter by Chebyshev,casesplit,sec 5
+ISP,Splitting and Limit: summable error budget stays below a fixed margin,iterate,sec 5
+Z23,Montgomery's 1973 deduction kept; its use of RH replaced,slot,abstract
+Z23,Rank-trace inequality on a finite compression of Weil's Hermitian form,quantity,abstract
+Z23,Sylvester's law of inertia handles pairs of zeros off the line,keep,abstract
+Z23,Analytic inputs taken from two recent papers,narrow-new,abstract
+Z23,A different window improves the constants,schedule,abstract
+SUM,3SUM and APSP reduce by known reductions to triangles in sparse lopsided graphs,narrow-new;dictionary,abstract
+SUM,Coppersmith's rectangular algorithm modified to compute only requested entries,slot,abstract
+SUM,Schonhage's ten-multiplication identity is the engine,identity,abstract
+SUM,Thin regime chosen where the pruned algorithm saves,schedule,abstract

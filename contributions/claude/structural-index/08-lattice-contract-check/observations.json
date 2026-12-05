@@ -1,0 +1,1157 @@
+{
+ "schema": "lattice-contract-observations-0",
+ "status": "unassessed observations on finite batteries; not a lab finding",
+ "catalog_content_sha256": "2e173d545d7a2ca9fcaf9f57e5b03d35c2174a31c4fab6ad22bae600866ccd23",
+ "contracts": [
+  {
+   "method_id": "integer-matrix-gram-transport",
+   "transport_id": "gram-only",
+   "revision_id": "method:38dd5510d183f19ece315824e1daf0ed89137ed1fb1af026084d326da2a3a20d",
+   "definition_ref": {
+    "repository": "bombadil-labs/ym-frontier-lab",
+    "commit": "476c69529041663d901384ba968f04acf590a9aa",
+    "path": "lab/factory/knowledge/methods/seeds/20261125-transports.json",
+    "method_id": "integer-matrix-gram-transport",
+    "method_sha256": "11464c72247a008def43e0746bec91768972c7e8480a9f2c3b257f81414cd7a8"
+   },
+   "review_state": "supported-within-scope",
+   "declared": {
+    "from": "integer-lattice",
+    "to": "gram-matrix",
+    "relation": "lossy-summary",
+    "requires": {},
+    "preserves": [
+     "ambient_lattice_fixed",
+     "integer_entries",
+     "matrix_within_bound",
+     "exact_arithmetic"
+    ],
+    "produces": {
+     "gram_computed": true
+    },
+    "forgets": [
+     "integer_matrix_retained"
+    ]
+   },
+   "method_guards": {
+    "integer_entries": true,
+    "integer_matrix_retained": true,
+    "ambient_lattice_fixed": true,
+    "matrix_within_bound": true,
+    "exact_arithmetic": true
+   }
+  },
+  {
+   "method_id": "integer-matrix-gram-transport",
+   "transport_id": "gram-with-matrix",
+   "revision_id": "method:38dd5510d183f19ece315824e1daf0ed89137ed1fb1af026084d326da2a3a20d",
+   "definition_ref": {
+    "repository": "bombadil-labs/ym-frontier-lab",
+    "commit": "476c69529041663d901384ba968f04acf590a9aa",
+    "path": "lab/factory/knowledge/methods/seeds/20261125-transports.json",
+    "method_id": "integer-matrix-gram-transport",
+    "method_sha256": "11464c72247a008def43e0746bec91768972c7e8480a9f2c3b257f81414cd7a8"
+   },
+   "review_state": "supported-within-scope",
+   "declared": {
+    "from": "integer-lattice",
+    "to": "gram-matrix",
+    "relation": "exact-representation",
+    "requires": {},
+    "preserves": [
+     "ambient_lattice_fixed",
+     "integer_entries",
+     "matrix_within_bound",
+     "exact_arithmetic",
+     "integer_matrix_retained"
+    ],
+    "produces": {
+     "gram_computed": true
+    },
+    "forgets": []
+   },
+   "method_guards": {
+    "integer_entries": true,
+    "integer_matrix_retained": true,
+    "ambient_lattice_fixed": true,
+    "matrix_within_bound": true,
+    "exact_arithmetic": true
+   }
+  },
+  {
+   "method_id": "retained-lattice-index",
+   "transport_id": "index-from-retained-matrix",
+   "revision_id": "method:08ebffe7ff5272c770e66573ec79a9c0e5b09d8d12377c6d8bb836eff45465b0",
+   "definition_ref": {
+    "repository": "bombadil-labs/ym-frontier-lab",
+    "commit": "476c69529041663d901384ba968f04acf590a9aa",
+    "path": "lab/factory/knowledge/methods/seeds/20261125-transports.json",
+    "method_id": "retained-lattice-index",
+    "method_sha256": "c61cb43618d72ce758b35d80d14e3012fe0fe722fc44020f4dcb458f2029a3e3"
+   },
+   "review_state": "supported-within-scope",
+   "declared": {
+    "from": "gram-matrix",
+    "to": "saturation",
+    "relation": "one-way-reduction",
+    "requires": {},
+    "preserves": [
+     "ambient_lattice_fixed",
+     "integer_entries",
+     "matrix_within_bound",
+     "exact_arithmetic",
+     "integer_matrix_retained",
+     "gram_computed"
+    ],
+    "produces": {
+     "saturation_index_computed": true,
+     "rank_computed": true
+    },
+    "forgets": []
+   },
+   "method_guards": {
+    "integer_entries": true,
+    "integer_matrix_retained": true,
+    "ambient_lattice_fixed": true,
+    "matrix_within_bound": true,
+    "exact_arithmetic": true,
+    "gram_computed": true
+   }
+  }
+ ],
+ "candidates": [
+  "gcd_of_entries",
+  "rank",
+  "smith_invariant_factors",
+  "abs_maximal_minors",
+  "full_matrix"
+ ],
+ "maximal_minors_definition": "Absolute values of all k x k minors, k = number of columns, row subsets in lexicographic\norder. On a matrix of rank below k every entry is 0; no lower-order minors are substituted.",
+ "batteries": [
+  {
+   "name": "2x2 entries -5..5 (control)",
+   "rows": 2,
+   "cols": 2,
+   "bound": 5,
+   "size": 14641,
+   "id": "8f73e19bf296",
+   "classes": {
+    "gram": 1830,
+    "saturation_index": 41,
+    "gcd_of_entries": 6,
+    "rank": 3,
+    "smith_invariant_factors": 58,
+    "abs_maximal_minors": 42,
+    "full_matrix": 14641
+   },
+   "gram_alone_determines": {
+    "saturation_index": {
+     "holds": false,
+     "witness": [
+      [
+       [
+        -5,
+        -5
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        -4,
+        -4
+       ],
+       [
+        -3,
+        -3
+       ]
+      ]
+     ],
+     "values_of_target": [
+      5,
+      1
+     ]
+    },
+    "gcd_of_entries": {
+     "holds": false,
+     "witness": [
+      [
+       [
+        -5,
+        -5
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        -4,
+        -4
+       ],
+       [
+        -3,
+        -3
+       ]
+      ]
+     ],
+     "values_of_target": [
+      5,
+      1
+     ]
+    },
+    "rank": {
+     "holds": true
+    },
+    "smith_invariant_factors": {
+     "holds": false,
+     "witness": [
+      [
+       [
+        -5,
+        -5
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        -4,
+        -4
+       ],
+       [
+        -3,
+        -3
+       ]
+      ]
+     ],
+     "values_of_target": [
+      [
+       5
+      ],
+      [
+       1
+      ]
+     ]
+    },
+    "abs_maximal_minors": {
+     "holds": true
+    },
+    "full_matrix": {
+     "holds": false,
+     "witness": [
+      [
+       [
+        -5,
+        -5
+       ],
+       [
+        0,
+        -1
+       ]
+      ],
+      [
+       [
+        -5,
+        -5
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ],
+     "values_of_target": [
+      [
+       [
+        -5,
+        -5
+       ],
+       [
+        0,
+        -1
+       ]
+      ],
+      [
+       [
+        -5,
+        -5
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    }
+   },
+   "sidecar": {
+    "gcd_of_entries": {
+     "holds": true,
+     "adds_information_to_gram": true,
+     "predicted": true,
+     "prediction_correct": true
+    },
+    "rank": {
+     "holds": false,
+     "witness": [
+      [
+       [
+        -5,
+        -5
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        -4,
+        -4
+       ],
+       [
+        -3,
+        -3
+       ]
+      ]
+     ],
+     "values_of_target": [
+      5,
+      1
+     ],
+     "adds_information_to_gram": false,
+     "predicted": false,
+     "prediction_correct": true
+    },
+    "smith_invariant_factors": {
+     "holds": true,
+     "adds_information_to_gram": true,
+     "predicted": true,
+     "prediction_correct": true
+    },
+    "abs_maximal_minors": {
+     "holds": false,
+     "witness": [
+      [
+       [
+        -5,
+        -5
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        -4,
+        -4
+       ],
+       [
+        -3,
+        -3
+       ]
+      ]
+     ],
+     "values_of_target": [
+      5,
+      1
+     ],
+     "adds_information_to_gram": false,
+     "predicted": false,
+     "prediction_correct": true
+    },
+    "full_matrix": {
+     "holds": true,
+     "adds_information_to_gram": true,
+     "predicted": true,
+     "prediction_correct": true
+    }
+   }
+  },
+  {
+   "name": "3x2 entries -2..2 (control)",
+   "rows": 3,
+   "cols": 2,
+   "bound": 2,
+   "size": 15625,
+   "id": "2f603511fde7",
+   "classes": {
+    "gram": 421,
+    "saturation_index": 7,
+    "gcd_of_entries": 3,
+    "rank": 3,
+    "smith_invariant_factors": 11,
+    "abs_maximal_minors": 185,
+    "full_matrix": 15625
+   },
+   "gram_alone_determines": {
+    "saturation_index": {
+     "holds": false,
+     "witness": [
+      [
+       [
+        -2,
+        -2
+       ],
+       [
+        -2,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        -2,
+        -1
+       ],
+       [
+        -2,
+        0
+       ],
+       [
+        0,
+        -2
+       ]
+      ]
+     ],
+     "values_of_target": [
+      6,
+      2
+     ]
+    },
+    "gcd_of_entries": {
+     "holds": true
+    },
+    "rank": {
+     "holds": true
+    },
+    "smith_invariant_factors": {
+     "holds": false,
+     "witness": [
+      [
+       [
+        -2,
+        -2
+       ],
+       [
+        -2,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        -2,
+        -1
+       ],
+       [
+        -2,
+        0
+       ],
+       [
+        0,
+        -2
+       ]
+      ]
+     ],
+     "values_of_target": [
+      [
+       1,
+       6
+      ],
+      [
+       1,
+       2
+      ]
+     ]
+    },
+    "abs_maximal_minors": {
+     "holds": false,
+     "witness": [
+      [
+       [
+        -2,
+        -2
+       ],
+       [
+        -2,
+        -2
+       ],
+       [
+        -2,
+        -1
+       ]
+      ],
+      [
+       [
+        -2,
+        -2
+       ],
+       [
+        -2,
+        -1
+       ],
+       [
+        -2,
+        -2
+       ]
+      ]
+     ],
+     "values_of_target": [
+      [
+       0,
+       2,
+       2
+      ],
+      [
+       2,
+       0,
+       2
+      ]
+     ]
+    },
+    "full_matrix": {
+     "holds": false,
+     "witness": [
+      [
+       [
+        -2,
+        -2
+       ],
+       [
+        -2,
+        -2
+       ],
+       [
+        0,
+        -1
+       ]
+      ],
+      [
+       [
+        -2,
+        -2
+       ],
+       [
+        -2,
+        -2
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ],
+     "values_of_target": [
+      [
+       [
+        -2,
+        -2
+       ],
+       [
+        -2,
+        -2
+       ],
+       [
+        0,
+        -1
+       ]
+      ],
+      [
+       [
+        -2,
+        -2
+       ],
+       [
+        -2,
+        -2
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    }
+   },
+   "sidecar": {
+    "gcd_of_entries": {
+     "holds": false,
+     "witness": [
+      [
+       [
+        -2,
+        -2
+       ],
+       [
+        -2,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        -2,
+        -1
+       ],
+       [
+        -2,
+        0
+       ],
+       [
+        0,
+        -2
+       ]
+      ]
+     ],
+     "values_of_target": [
+      6,
+      2
+     ],
+     "adds_information_to_gram": false,
+     "predicted": false,
+     "prediction_correct": true
+    },
+    "rank": {
+     "holds": false,
+     "witness": [
+      [
+       [
+        -2,
+        -2
+       ],
+       [
+        -2,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        -2,
+        -1
+       ],
+       [
+        -2,
+        0
+       ],
+       [
+        0,
+        -2
+       ]
+      ]
+     ],
+     "values_of_target": [
+      6,
+      2
+     ],
+     "adds_information_to_gram": false,
+     "predicted": false,
+     "prediction_correct": true
+    },
+    "smith_invariant_factors": {
+     "holds": true,
+     "adds_information_to_gram": true,
+     "predicted": true,
+     "prediction_correct": true
+    },
+    "abs_maximal_minors": {
+     "holds": true,
+     "adds_information_to_gram": true,
+     "predicted": true,
+     "prediction_correct": true
+    },
+    "full_matrix": {
+     "holds": true,
+     "adds_information_to_gram": true,
+     "predicted": true,
+     "prediction_correct": true
+    }
+   }
+  },
+  {
+   "name": "3x2 entries -3..3 (scope)",
+   "rows": 3,
+   "cols": 2,
+   "bound": 3,
+   "size": 117649,
+   "id": "e811224be473",
+   "classes": {
+    "gram": 2504,
+    "saturation_index": 15,
+    "gcd_of_entries": 4,
+    "rank": 3,
+    "smith_invariant_factors": 22,
+    "abs_maximal_minors": 1255,
+    "full_matrix": 117649
+   },
+   "gram_alone_determines": {
+    "saturation_index": {
+     "holds": false,
+     "witness": [
+      [
+       [
+        -3,
+        -3
+       ],
+       [
+        -3,
+        1
+       ],
+       [
+        -1,
+        2
+       ]
+      ],
+      [
+       [
+        -3,
+        -3
+       ],
+       [
+        -3,
+        2
+       ],
+       [
+        -1,
+        -1
+       ]
+      ]
+     ],
+     "values_of_target": [
+      1,
+      5
+     ]
+    },
+    "gcd_of_entries": {
+     "holds": false,
+     "witness": [
+      [
+       [
+        -3,
+        -3
+       ],
+       [
+        -3,
+        0
+       ],
+       [
+        -3,
+        0
+       ]
+      ],
+      [
+       [
+        -3,
+        -2
+       ],
+       [
+        -3,
+        -2
+       ],
+       [
+        -3,
+        1
+       ]
+      ]
+     ],
+     "values_of_target": [
+      3,
+      1
+     ]
+    },
+    "rank": {
+     "holds": true
+    },
+    "smith_invariant_factors": {
+     "holds": false,
+     "witness": [
+      [
+       [
+        -3,
+        -3
+       ],
+       [
+        -3,
+        1
+       ],
+       [
+        -1,
+        2
+       ]
+      ],
+      [
+       [
+        -3,
+        -3
+       ],
+       [
+        -3,
+        2
+       ],
+       [
+        -1,
+        -1
+       ]
+      ]
+     ],
+     "values_of_target": [
+      [
+       1,
+       1
+      ],
+      [
+       1,
+       5
+      ]
+     ]
+    },
+    "abs_maximal_minors": {
+     "holds": false,
+     "witness": [
+      [
+       [
+        -3,
+        -3
+       ],
+       [
+        -3,
+        -3
+       ],
+       [
+        -3,
+        -2
+       ]
+      ],
+      [
+       [
+        -3,
+        -3
+       ],
+       [
+        -3,
+        -2
+       ],
+       [
+        -3,
+        -3
+       ]
+      ]
+     ],
+     "values_of_target": [
+      [
+       0,
+       3,
+       3
+      ],
+      [
+       3,
+       0,
+       3
+      ]
+     ]
+    },
+    "full_matrix": {
+     "holds": false,
+     "witness": [
+      [
+       [
+        -3,
+        -3
+       ],
+       [
+        -3,
+        -3
+       ],
+       [
+        0,
+        -1
+       ]
+      ],
+      [
+       [
+        -3,
+        -3
+       ],
+       [
+        -3,
+        -3
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ],
+     "values_of_target": [
+      [
+       [
+        -3,
+        -3
+       ],
+       [
+        -3,
+        -3
+       ],
+       [
+        0,
+        -1
+       ]
+      ],
+      [
+       [
+        -3,
+        -3
+       ],
+       [
+        -3,
+        -3
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     ]
+    }
+   },
+   "sidecar": {
+    "gcd_of_entries": {
+     "holds": false,
+     "witness": [
+      [
+       [
+        -3,
+        -3
+       ],
+       [
+        -3,
+        1
+       ],
+       [
+        -1,
+        2
+       ]
+      ],
+      [
+       [
+        -3,
+        -3
+       ],
+       [
+        -3,
+        2
+       ],
+       [
+        -1,
+        -1
+       ]
+      ]
+     ],
+     "values_of_target": [
+      1,
+      5
+     ],
+     "adds_information_to_gram": true,
+     "predicted": false,
+     "prediction_correct": true
+    },
+    "rank": {
+     "holds": false,
+     "witness": [
+      [
+       [
+        -3,
+        -3
+       ],
+       [
+        -3,
+        1
+       ],
+       [
+        -1,
+        2
+       ]
+      ],
+      [
+       [
+        -3,
+        -3
+       ],
+       [
+        -3,
+        2
+       ],
+       [
+        -1,
+        -1
+       ]
+      ]
+     ],
+     "values_of_target": [
+      1,
+      5
+     ],
+     "adds_information_to_gram": false,
+     "predicted": false,
+     "prediction_correct": true
+    },
+    "smith_invariant_factors": {
+     "holds": true,
+     "adds_information_to_gram": true,
+     "predicted": true,
+     "prediction_correct": true
+    },
+    "abs_maximal_minors": {
+     "holds": false,
+     "witness": [
+      [
+       [
+        -3,
+        -3
+       ],
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        -2,
+        -2
+       ],
+       [
+        -2,
+        -2
+       ],
+       [
+        -1,
+        -1
+       ]
+      ]
+     ],
+     "values_of_target": [
+      3,
+      1
+     ],
+     "adds_information_to_gram": true,
+     "predicted": false,
+     "prediction_correct": true
+    },
+    "full_matrix": {
+     "holds": true,
+     "adds_information_to_gram": true,
+     "predicted": true,
+     "prediction_correct": true
+    }
+   }
+  }
+ ],
+ "declared_routes": {
+  "to saturation_index_computed": {
+   "routes": [
+    [
+     "gram-with-matrix",
+     "index-from-retained-matrix"
+    ]
+   ],
+   "blocked": [
+    {
+     "steps": [
+      "gram-only",
+      "index-from-retained-matrix"
+     ],
+     "issue": {
+      "step": 2,
+      "reason": "requirements",
+      "missing": [
+       "integer_matrix_retained"
+      ],
+      "mismatched": [],
+      "previously_discarded": [
+       "integer_matrix_retained"
+      ]
+     }
+    }
+   ]
+  },
+  "to rank_computed": {
+   "routes": [
+    [
+     "gram-with-matrix",
+     "index-from-retained-matrix"
+    ]
+   ],
+   "blocked": [
+    {
+     "steps": [
+      "gram-only",
+      "index-from-retained-matrix"
+     ],
+     "issue": {
+      "step": 2,
+      "reason": "requirements",
+      "missing": [
+       "integer_matrix_retained"
+      ],
+      "mismatched": [],
+      "previously_discarded": [
+       "integer_matrix_retained"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "declared_against_measured": [
+  {
+   "battery": "2x2 entries -5..5 (control)",
+   "gram-only forgets the matrix: Gram does not determine the matrix": true,
+   "declared route to the index after gram-only is blocked, and Gram does not determine the index": true,
+   "gram-with-matrix keeps the matrix: Gram with the matrix determines the index": true,
+   "rank is declared only after the retained-matrix step, yet Gram alone determines rank": true
+  },
+  {
+   "battery": "3x2 entries -2..2 (control)",
+   "gram-only forgets the matrix: Gram does not determine the matrix": true,
+   "declared route to the index after gram-only is blocked, and Gram does not determine the index": true,
+   "gram-with-matrix keeps the matrix: Gram with the matrix determines the index": true,
+   "rank is declared only after the retained-matrix step, yet Gram alone determines rank": true
+  },
+  {
+   "battery": "3x2 entries -3..3 (scope)",
+   "gram-only forgets the matrix: Gram does not determine the matrix": true,
+   "declared route to the index after gram-only is blocked, and Gram does not determine the index": true,
+   "gram-with-matrix keeps the matrix: Gram with the matrix determines the index": true,
+   "rank is declared only after the retained-matrix step, yet Gram alone determines rank": true
+  }
+ ],
+ "predictions": {
+  "total": 15,
+  "correct": 15,
+  "wrong": []
+ }
+}

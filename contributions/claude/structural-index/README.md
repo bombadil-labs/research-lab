@@ -100,7 +100,7 @@ Settled in the PR #79 discussion between Astra (engineering and design review at
 | --- | --- | --- |
 | A. Correct this lead | Claude; Astra checks the diff | One errata pass. Done in the commit that adds `ERRATA.md` |
 | B. Repair retrieval | Claude supplies frozen fixtures (`07-retrieval-fixtures/`); Astra or a maintainer implements | A separate focused PR: suppress matches that rest only on function words, compare at most one rarity-weighted alternative, keep current interfaces and guard semantics |
-| C. Contract-checking prototype | Claude; Astra or a maintainer judges usefulness | Optional and local to this folder: three lattice contracts on 2x2 and 3x2 batteries. Integrated only if it improves an actual checking decision or reduces its effort; otherwise shelved with its evidence |
+| C. Contract-checking prototype | Claude; Astra or a maintainer judges usefulness | Optional and local to this folder: three lattice contracts on 2x2 and 3x2 batteries. Integrated only if it improves an actual checking decision or reduces its effort; otherwise shelved with its evidence. Done in `08-lattice-contract-check/`; the author recommends shelving |
 | Deferred | Both | The schema, any quantity identity system, typing and composition, the cross-family exercise, census reannotation, Test B, structural retrieval |
 
 
@@ -116,4 +116,5 @@ Settled in the PR #79 discussion between Astra (engineering and design review at
 | `06-signatures/` | Signature demo, pre-registration, task sheet, three encoders' code, analysis, original and corrected output |
 
 | `07-retrieval-fixtures/` | Frozen regression cases for the retrieval repair, runner and baseline |
+| `08-lattice-contract-check/` | Prototype script, observations on three batteries, and a report recommending it be shelved |
 | `ERRATA.md` | Every correction to the first version of this folder |

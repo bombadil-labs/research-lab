@@ -83,6 +83,7 @@ def search(catalog, query='', **kwargs):
     cards = {card['method_revision_id']: card for card in project(catalog)['cards']}
     return [{**cards[row['revision_id']],
              'retrieval': {'score': row['score'], 'applicability': row['preconditions'],
+                           'unknown_preconditions': row['unknown_preconditions'],
                            'matching_concepts': row['matching_concepts'],
                            'algorithm_anchors': row['algorithm_anchors'],
                            'meaning': 'lexical relevance, not validated transfer or construction'}}

@@ -635,7 +635,10 @@ def host_facts(api,command,state,control,source,coordination_commit=None):
     if kind in {'ideate','select_proposal'}:
         from standing_questions import capture_context
         f=replace(f,ideation_context=capture_context(api,control))
-    if (kind in {'complete','fail','decision','late_evidence','recover_complete','recover_handoff','cultivation_recover'}
+    if kind=='recover_terminal_synthesis':
+        from terminal_synthesis import capture
+        f=replace(f,artifact=capture(api,state,command,coordination_commit))
+    elif (kind in {'complete','fail','decision','late_evidence','recover_complete','recover_handoff','cultivation_recover'}
             or (kind=='enqueue' and data.get('finalize') is True)):
         t=next((x for x in state['tasks'] if x['id']==command.get('task_id')),None)
         require(t,'Task missing')
@@ -795,7 +798,7 @@ def process(api,command,worker,source,config):
         # and only if no coordination artifact appears before publication.
         pinned=api.head(COORD) if command.get('type') in {
             'cultivation_fence_empty', 'fence_partial_planner',
-            'wait_for_evidence','resume_evidence_wait'} else None
+            'wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis'} else None
         s,sha=api.json(pinned or COORD,POOL);require(s is not None,'Queue unavailable')
         try:
             require(config.get('enabled') is True,'Gateway not enabled')
@@ -845,7 +848,7 @@ def validate_command_envelope(command,command_id):
                 'Admission requires a valid run identity')
         require(isinstance(command.get('task_id'),str) and command['task_id'],'Admission requires an exact task')
     artifact_required=(kind in {'complete','fail','decision','late_evidence','recover_complete',
-                         'recover_handoff','cultivation_recover','propose','checkpoint','adopt_checkpoint'}
+                         'recover_handoff','recover_terminal_synthesis','cultivation_recover','propose','checkpoint','adopt_checkpoint'}
                        or (kind=='enqueue' and data.get('finalize') is True))
     if artifact_required:
         artifact=data.get('artifact')

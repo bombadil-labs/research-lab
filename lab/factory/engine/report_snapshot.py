@@ -5,6 +5,10 @@ scheduler_run_id must come from this invocation's runtime binding, never from
 the most recent scheduler row or an admitted task's original run_id. None is an
 honest unavailable value. The helper verifies its canonical read, not the
 caller's runtime identity. Historical evidence requires separate pinned reads.
+
+correlate_cultivation_occurrence separately checks a recorded scheduler
+occurrence for the existing one-pass deduplication rule. It never supplies a
+physical invocation identity or an admission, even when correlation succeeds.
 """
 from __future__ import annotations
 
@@ -19,6 +23,9 @@ COORD = 'research/project-coordination'
 SHA = re.compile(r'^[0-9a-f]{40}$')
 ACTIVE = {'ready', 'running', 'blocked', 'needs_recovery'}
 TERMINAL = {'completed', 'cancelled', 'failed'}
+OCCURRENCE_START_WINDOW_SECONDS = 60
+OCCURRENCE_OBSERVATION_WINDOW_SECONDS = 600
+OCCURRENCE_CLOCK_PRECISION_SECONDS = 1
 
 
 def _time(value):
@@ -209,6 +216,98 @@ def correlate_scheduler_result(automation):
                                          else 'predates-last-recorded-attempt')
             except (ValueError, TypeError, OverflowError):
                 pass
+    return output
+
+
+def correlate_cultivation_occurrence(automation, *, configured_automation_id,
+                                    invocation_at, observed_at, execution_kind,
+                                    frozen_occurrence=None):
+    """Fallback correlation of a recorded occurrence, not caller authentication.
+
+    Direct runtime binding, when actually supplied, retains its existing
+    admission contract and does not need this fallback.
+    execution_kind and the first invocation clock are caller-supplied context,
+    not inferred from the saved prompt or a peek. Freeze the first successful
+    occurrence dict and pass it back with fresh readback on later checks; a
+    changed row is not a new allowance. The initial observation window does not
+    expire the frozen key. The host still checks actual observation freshness
+    and decides admission, including consumed run IDs, pending commands,
+    ownership, pauses, cadence, effort and recovery gates.
+    """
+    output = {
+        'schema': 'lab-cultivation-occurrence-correlation-v1',
+        'correlation': 'unverified', 'occurrence': None,
+        'invocation_at': _text(invocation_at), 'observed_at': _text(observed_at),
+        'scheduler_run_id': None, 'scheduler_identity_source': 'unavailable',
+        'process_liveness': 'unverified', 'observation_only': True,
+    }
+
+    def reject(reason):
+        output['reason'] = reason
+        return output
+
+    if execution_kind != 'scheduled':
+        return reject('scheduled-invocation-context-required')
+    if (not isinstance(configured_automation_id, str) or not configured_automation_id.strip()
+            or not isinstance(automation, dict)
+            or automation.get('id') != configured_automation_id):
+        return reject('installed-automation-mismatch')
+    if (automation.get('is_enabled') is not True
+            or automation.get('schedule_status', 'active') != 'active'):
+        return reject('automation-not-enabled')
+    details = automation.get('run_details')
+    run = details.get('last_run') if isinstance(details, dict) else None
+    if (not isinstance(run, dict) or not isinstance(run.get('id'), str) or not run['id'].strip()
+            or run.get('recorded_status') != 'in_progress'
+            or 'completed_at' not in run or run['completed_at'] is not None):
+        return reject('current-nonterminal-record-required')
+    try:
+        invocation = _time(invocation_at)
+        observed = _time(observed_at)
+        started = _time(run.get('started_at'))
+        _time(run.get('scheduled_for'))
+    except (ValueError, TypeError, OverflowError):
+        return reject('valid-timestamps-required')
+    # The runtime clock may expose whole seconds while scheduler timestamps
+    # carry microseconds. Same-second truncation is not a future invocation.
+    start_delta = (invocation - started).total_seconds()
+    if not -OCCURRENCE_CLOCK_PRECISION_SECONDS < start_delta <= OCCURRENCE_START_WINDOW_SECONDS:
+        return reject('start-outside-invocation-window')
+    first_observed_at = (frozen_occurrence.get('first_observed_at')
+                         if isinstance(frozen_occurrence, dict) else observed_at)
+    try:
+        first_observed = _time(first_observed_at)
+    except (ValueError, TypeError, OverflowError):
+        return reject('invalid-frozen-occurrence')
+    if (not 0 <= (first_observed - invocation).total_seconds() <= OCCURRENCE_OBSERVATION_WINDOW_SECONDS
+            or observed < first_observed):
+        return reject('observation-outside-invocation-window')
+
+    if 'latest_result' not in details:
+        return reject('result-history-unavailable')
+    result = details['latest_result']
+    if result is not None:
+        if (not isinstance(result, dict) or not isinstance(result.get('run_id'), str)
+                or not result['run_id'].strip()):
+            return reject('result-history-unavailable')
+        try:
+            created = _time(result.get('created_at'))
+        except (ValueError, TypeError, OverflowError):
+            return reject('result-history-unavailable')
+        if created >= started:
+            # Same-ID output conflicts with a new unfinished attempt; different-ID
+            # output since this start may be overlap/delayed delivery. Neither is
+            # enough to choose a unique occurrence safely in this fallback.
+            return reject('result-conflicts-with-current-occurrence')
+
+    occurrence = {
+        'automation_id': configured_automation_id, 'run_id': run['id'],
+        'started_at': run['started_at'], 'scheduled_for': run['scheduled_for'],
+        'invocation_at': invocation_at, 'first_observed_at': first_observed_at,
+    }
+    if frozen_occurrence is not None and frozen_occurrence != occurrence:
+        return reject('frozen-occurrence-changed')
+    output.update(correlation='adapter-correlated-occurrence', occurrence=occurrence)
     return output
 
 

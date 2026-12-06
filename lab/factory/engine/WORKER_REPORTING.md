@@ -12,13 +12,23 @@ actor and execution kind (`scheduled`, `manual` or `visitor`). Keep the actual
 scheduler invocation ID separate from an admitted task's original `run_id`,
 attempt and generation. A resumed admission keeps its original identity.
 
-Use a scheduler run ID only when the runtime or independently correlated
-execution evidence binds it to this invocation. Do not adopt the newest
-`automations.peek` row just because it belongs to the same automation: another
+For the report's physical scheduler invocation identity, use a run ID only when
+the runtime or independent execution evidence binds it to this invocation. Do
+not adopt the newest `automations.peek` row just because it belongs to the same automation: another
 invocation can overlap. When the binding is unavailable, report the scheduler
 run ID as unavailable; a manual invocation reports it as not applicable. This
-does not block read-only status. Operations requiring scheduler identity still
-need their existing verified binding and may not invent one to proceed.
+does not block read-only status or redefine cultivation's existing recorded-run
+deduplication key.
+
+Cultivation may separately record an **adapter-correlated scheduler occurrence**
+under [CULTIVATION.md](CULTIVATION.md#correlate-a-recorded-scheduler-occurrence).
+Its actual recorded ID is the existing one-pass key, not proof of a unique
+physical caller. Keep it separate from the report's unavailable invocation ID.
+Freeze the first corroborated occurrence for the whole invocation; never adopt
+a newer row to open another pass. Original admission, ownership, pending-command,
+pause, cadence, recovery and capacity checks still apply. An observation,
+registration or authorized schedule-delivery handshake does not require a new
+physical invocation ID; preserve actual readback and its existing safeguards.
 
 Resolve current trusted `main` and read its operational instructions, CONTROL
 and ADMISSION at that immutable commit. Resolve the current
@@ -50,6 +60,7 @@ Every current-status report includes a compact freshness envelope:
 | --- | --- |
 | Actor, execution kind, `invocation_at` | This actual reporting invocation |
 | Scheduler run ID or explicit unavailable/not applicable | Runtime-bound scheduler identity; never an invented admission ID |
+| Cultivation occurrence ID and correlation source, when used | Actual recorded one-pass key; separate from physical invocation identity |
 | `observed_at` | When the final canonical read succeeded |
 | Canonical commit and POOL revision | Exact source of the current-status claims |
 | POOL `updated_at` | When that state last changed, distinct from when it was read |
@@ -101,9 +112,9 @@ stale-context reuse, delayed output and interface resurfacing separately.
 
 ## Implementation and rollout
 
-`report_snapshot.py` provides a small read-only snapshot and scheduler-result
-correlation helper. Use it when its authenticated API is available, or produce
-the same envelope from fresh connector reads. It exposes sanitized metadata,
+`report_snapshot.py` provides read-only snapshot, scheduler-result and cultivation
+occurrence correlation helpers. Use them when their inputs are available, or
+produce the same envelope from fresh connector reads. It exposes sanitized metadata,
 not lease tokens, raw prompts or command payloads. Its output is observational;
 only accepted gateway receipts authorize actions.
 

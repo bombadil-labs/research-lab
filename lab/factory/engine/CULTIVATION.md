@@ -16,9 +16,12 @@ does not constitute accepted installation.
 Follow [WORKER_REPORTING.md](WORKER_REPORTING.md) for current-status reports.
 Separate a fresh inventory/POOL observation from completed-pass targets and
 earlier scheduler output. Reporting may mark an unavailable invocation ID
-explicitly; maintenance admission and schedule changes still require their
-actual scheduler binding. An authorized prompt edit also requires the
-front-desk scheduler-registration handshake below.
+explicitly. New maintenance admission uses the actual recorded scheduler
+occurrence as its existing one-pass key under the correlation rules below;
+that is separate from authenticating a physical invocation. Observation,
+registration and authorized schedule delivery retain their own readback and
+gateway checks without requiring a new physical invocation ID. An authorized
+prompt edit still requires the front-desk scheduler-registration handshake.
 
 | Actor | Permitted work |
 |---|---|
@@ -66,6 +69,11 @@ follow [CULTIVATION_DISPATCH.md](CULTIVATION_DISPATCH.md): genuine eligible work
 uses hourly passes, normal cadence gates follow acknowledged scheduler phase,
 and the displayed inventory is recomputed from current accepted state.
 
+At invocation start, record the actual clock and privately capture the initial
+scheduler readback for occurrence correlation below. This is observation only;
+resolve existing work and effects before any new admission. Freeze a qualifying
+occurrence once, rather than searching for a convenient newer row later.
+
 1. Inspect pending commands and accepted receipts first. If a maintenance task is
    unfinished, inspect its original unique run namespace before repeating work.
    Recover as below, or retain the blocker. A missing receipt is pending; check
@@ -87,13 +95,15 @@ and the displayed inventory is recomputed from current accepted state.
    provisioning, not an additional cultivation unit or a review by CURATOR.
 4. Privately read this automation with `automations.peek(jawbone_id=...)`. Save an
    immutable scheduler observation on `research/project-coordination` under
-   `lab/factory/cultivation/observations/<unique-id>.json`. Bind its actual
-   `run_details.last_run.id` as `own_run_id`; do not invent a run ID or infer
-   liveness from `last_run_time`. Read each other registered lab job separately
-   when quiescence matters. Unknown runtime state is not quiet.
+   `lab/factory/cultivation/observations/<unique-id>.json`. For a new pass,
+   correlate and freeze the actual recorded occurrence as described below;
+   use that `run_details.last_run.id` as the legacy `own_run_id`. Do not invent
+   an ID or infer liveness from `last_run_time`. Read each registered lab job
+   separately when quiescence matters. Unknown runtime state is not quiet.
 5. Submit `cultivation_open` on the CURATOR lane with current `expected_revision`
-   and `data:{scheduler_run_id, scheduler_ref}`. `scheduler_ref` is a repository,
-   exact commit and path. The host derives the current inventory from all admitted
+   and `data:{scheduler_run_id, scheduler_ref}`, using that same frozen occurrence
+   ID. `scheduler_ref` is a repository, exact commit and path. The host derives
+   the current inventory from all admitted
    method records, not a worker-supplied count. Wait for the accepted receipt.
 6. Claim the returned maintenance task with the ordinary `claim` command and a
    fresh artifact `run_id`. Wait for the accepted owner token/generation. Tokens
@@ -225,6 +235,84 @@ review and synthesis retain the exact request → result → review lineage. The
 normal six-unit round and two-consecutive-no-leverage gate remain. A standing
 project does not confer endless automatic budget renewal. Distinct pending
 siblings survive unless an actual stop gate requires cancellation.
+
+## Correlate a recorded scheduler occurrence
+
+The existing `scheduler_run_id` admission field limits CURATOR to one bounded
+pass per **recorded scheduler occurrence**. The observation's legacy
+`own_run_id` carries that same recorded ID. These fields do not authenticate a
+unique physical assistant execution. The host treats scheduler evidence as a
+cooperative adapter snapshot; GitHub does not independently authenticate it.
+The December 4 reporting guard must not turn an unavailable physical invocation
+ID into an additional admission requirement.
+
+If actual runtime or trigger metadata explicitly binds this execution to the
+installed automation and a newly recorded occurrence ID, retain that stronger
+evidence and follow the existing admission contract. The fallback below does
+not replace such a binding. A `run_now` response qualifies only if it actually
+supplies that binding to a new recorded occurrence; merely returning the saved
+prompt does not. Neither path grants another actor the CURATOR role.
+
+For the adapter correlation fallback, retain these actual facts:
+
+1. This is a scheduled invocation in its live execution context. Record the
+   actual first clock before other work; do not derive it from scheduler data.
+   A copied role prompt, manual front-desk/visitor lookup or inline `run_now`
+   without a newly recorded occurrence does not establish scheduled context.
+2. Fresh `automations.peek` readback names the exact accepted installed ID and
+   reports `is_enabled=true`; any present `schedule_status` is `active`. Its
+   `last_run` has a nonempty ID, `recorded_status=in_progress`, explicit
+   `completed_at=null`, and valid timezone-aware `started_at`/`scheduled_for`.
+3. The first clock is no more than 60 seconds after `started_at`. Allow it to
+   precede `started_at` by **less than one second** because the runtime clock
+   can expose whole seconds while scheduler timestamps include microseconds.
+   The initial actual readback observation is at or after that first clock and
+   within 600 seconds of it. Missing, further-future or out-of-window evidence
+   does not qualify. These are conservative correlation limits, not claims
+   about physical process liveness.
+4. `latest_result` is explicitly null or has a valid ID and `created_at` strictly
+   before this `started_at`. An older result, including an earlier attempt that
+   reused the ID, remains history. Same-ID output at/after this start conflicts
+   with unfinished current work; different-ID output at/after this start may
+   reflect overlap or delayed delivery. Either blocks this fallback, as does
+   missing or malformed result history.
+
+Freeze the first qualifying `(automation_id, run_id, started_at, scheduled_for)`
+with the original `invocation_at` and `first_observed_at` for the entire
+invocation. Recheck actual readback before admission; a changed row is not
+permission to switch keys or open another pass. Later work does not expire that
+frozen key: the 600-second initial-correlation window applies to its original
+first observation. The newly persisted observation must still meet the host's
+existing freshness limit of 600 seconds at command processing. Preserve the full
+adapter record and frozen correlation metadata in that immutable observation.
+The pure `report_snapshot.correlate_cultivation_occurrence` helper checks these
+facts and accepts its first returned `occurrence` as `frozen_occurrence` on
+later fresh-read checks. It does not perform a peek or authenticate a supplied
+clock; always supply actual execution context and tool output. It returns
+`adapter-correlated-occurrence`, while leaving physical `scheduler_run_id`
+unavailable in its reporting envelope.
+Equivalent fresh connector checks are permitted. `is_self_owned_automation`
+describes ownership; neither true nor false authenticates this invocation.
+
+Use only the frozen actual ID for the observation's `own_run_id` and command's
+`scheduler_run_id`; never synthesize a UUID or substitute a task ID. A reused
+scheduler ID remains the same deduplication key even if a retry's start changes.
+Overlapping executions observing the same occurrence compete for that one key;
+the gateway still enforces one unit per recorded ID and one unfinished
+maintenance unit. Inspect original commands/receipts first, and retain all
+ownership, pause, pending-effect, recovery, cadence, effort and capacity gates.
+Unknown submission outcomes remain pending. A rejection may be reconsidered
+only through the usual fresh-state protocol, using the same frozen occurrence,
+not a newer row. These correlation windows govern a new open only. An already
+admitted task's long continuation retains its original identity and does not
+need a new occurrence or repeated new-open helper checks; its normal ownership,
+lease and terminal-prior-runtime rules still apply.
+
+If no occurrence qualifies, do not open a new pass. Report the concrete missing
+or conflicting evidence while retaining observation, existing-task recovery and
+authorized schedule reconciliation under their own rules. Such scheduler
+observations can have `own_run_id=null`; they must not pretend to identify a
+new scheduled execution. This distinction grants no role or additional work.
 
 ## Scheduling, observations and races
 

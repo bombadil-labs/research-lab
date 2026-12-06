@@ -16,6 +16,9 @@ concurrency:
 
 jobs:
   admit:
+    # Budget containment: old command-lane callers also resolve this job on main.
+    # A skipped job allocates no GitHub-hosted runner.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

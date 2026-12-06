@@ -30,20 +30,30 @@ class GatewayWorkflowDeployment(unittest.TestCase):
         self.assertNotIn('  workflow_dispatch:', self.runner)
         self.assertNotIn('  push:', self.runner)
 
-    def test_trigger_contract_keeps_existing_lanes_and_recovers_job_changes(self):
-        for branch in ('main', 'research/commands-w1', 'research/commands-w2',
-                       'research/commands-w3', 'research/commands-health',
-                       'research/commands-curator', 'research/discovery-scout'):
-            self.assertIn('      - ' + branch + '\n', self.caller)
-        self.assertIn("      - 'research/commands-visitor-*'\n", self.caller)
-        for path in ('lab/factory/commands/**', 'lab/factory/discovery/scans/**',
-                     'lab/factory/CONTROL.json', 'lab/factory/ADMISSION.json',
-                     'lab/factory/authorizations/**',
-                     '.github/workflows/lab-admission.yml',
-                     '.github/workflows/lab-admission-runner.yml'):
-            self.assertIn("      - '" + path + "'\n", self.caller)
-        self.assertIn("    - cron: '17 * * * *'\n", self.caller)
+    def test_budget_hold_blocks_automatic_jobs_before_runner_allocation(self):
+        self.assertIn('  workflow_dispatch:\n', self.caller)
+        self.assertNotRegex(self.caller, r'(?m)^  (?:push|schedule|pull_request):')
         self.assertIn('        options: [inspect, bootstrap]\n', self.caller)
+        # Old command-lane callers retain push triggers; the trusted job gate
+        # is the effective protection and must precede runs-on, not be a step.
+        self.assertIn("    if: github.event_name == 'workflow_dispatch'\n", self.runner)
+        self.assertLess(self.runner.index('    if:'), self.runner.index('    runs-on:'))
+
+    def test_dashboard_uses_the_same_manual_only_trusted_boundary(self):
+        caller = (WORKFLOWS / 'refresh-lab-dashboard.yml').read_text()
+        runner = (WORKFLOWS / 'refresh-lab-dashboard-runner.yml').read_text()
+        self.assertIn('  workflow_dispatch:\n', caller)
+        self.assertNotRegex(caller, r'(?m)^  (?:push|schedule|pull_request):')
+        self.assertEqual(re.findall(r'^    uses: (.+)$', caller, re.M), [
+            'bombadil-labs/research-lab/.github/workflows/refresh-lab-dashboard-runner.yml@main'
+        ])
+        self.assertNotRegex(caller, r'(?m)^\s+(?:run|runs-on|steps):')
+        self.assertIn('  workflow_call:\n', runner)
+        self.assertIn("    if: github.event_name == 'workflow_dispatch'\n", runner)
+        self.assertLess(runner.index('    if:'), runner.index('    runs-on:'))
+        self.assertIn('          ref: main\n', runner)
+        self.assertIn('  cancel-in-progress: false\n', runner)
+        self.assertNotRegex(caller, r'(?m)^concurrency:')
 
     def test_single_serialization_gate_preserves_cache_and_failure_diagnostics(self):
         # Caller/callee reuse of one group can make a job block on itself.

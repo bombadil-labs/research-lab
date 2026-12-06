@@ -2,11 +2,11 @@
   "schema": "bombadil-observatory-v1",
   "meta": {
     "repository": "bombadil-labs/research-lab",
-    "coordination_commit": "9fab134927c3cd5bc9b82f3b256e12291fbc3826",
+    "coordination_commit": "9f569f4e168ff1941ee8e23b5ea363a08fc6cec0",
     "main_commit": "dd85337473a91ad34b1c37869530b294351d6247",
-    "revision": 1308,
-    "snapshot_at": "2026-12-06T01:23:46-05:00",
-    "state_updated_at": "2026-12-06T06:07:56.167191Z",
+    "revision": 1309,
+    "snapshot_at": "2026-12-06T01:28:17-05:00",
+    "state_updated_at": "2026-12-06T06:25:08.513110Z",
     "evidence_at": "2026-12-06T06:07:56.167191Z",
     "last_result_at": "2026-12-06T06:07:56.167191Z",
     "feed_total": 353,
@@ -15,24 +15,24 @@
     "sources": [
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "9fab134927c3cd5bc9b82f3b256e12291fbc3826",
+        "commit": "9f569f4e168ff1941ee8e23b5ea363a08fc6cec0",
         "path": "lab/factory/POOL.json",
         "label": "Canonical queue",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/9fab134927c3cd5bc9b82f3b256e12291fbc3826/lab/factory/POOL.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/9f569f4e168ff1941ee8e23b5ea363a08fc6cec0/lab/factory/POOL.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "9fab134927c3cd5bc9b82f3b256e12291fbc3826",
+        "commit": "9f569f4e168ff1941ee8e23b5ea363a08fc6cec0",
         "path": "lab/factory/knowledge/METHODS.json",
         "label": "Method catalog",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/9fab134927c3cd5bc9b82f3b256e12291fbc3826/lab/factory/knowledge/METHODS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/9f569f4e168ff1941ee8e23b5ea363a08fc6cec0/lab/factory/knowledge/METHODS.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "9fab134927c3cd5bc9b82f3b256e12291fbc3826",
+        "commit": "9f569f4e168ff1941ee8e23b5ea363a08fc6cec0",
         "path": "lab/factory/knowledge/GRAPH.json",
         "label": "Knowledge graph",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/9fab134927c3cd5bc9b82f3b256e12291fbc3826/lab/factory/knowledge/GRAPH.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/9f569f4e168ff1941ee8e23b5ea363a08fc6cec0/lab/factory/knowledge/GRAPH.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
@@ -52,13 +52,13 @@
   "lab": {
     "mode": "running",
     "enabled": true,
-    "approval_gate": "approved",
+    "approval_gate": "preparing_proposal",
     "counts": {
       "programs_total": 59,
       "programs_open": 0,
-      "tasks_total": 399,
+      "tasks_total": 400,
       "tasks_ready": 0,
-      "tasks_admitted": 0,
+      "tasks_admitted": 1,
       "tasks_blocked": 0,
       "tasks_completed": 395,
       "review_pending": 0,
@@ -68,7 +68,7 @@
     "checkpoint_coverage": "current-admissions",
     "pools": {
       "ordinary": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 3
       },
       "scientific": {
@@ -178,11 +178,11 @@
       {
         "id": "W2",
         "role": "research",
-        "state": "unassigned",
-        "task_id": null,
+        "state": "admitted",
+        "task_id": "ideate:W2-ideate-r1308-20261206T0624Z-v1",
         "runtime": "unknown",
         "progress_at": null,
-        "checkpoint_count": null
+        "checkpoint_count": 0
       },
       {
         "id": "W3",
@@ -30335,6 +30335,47 @@
       "target_commit": "",
       "priority": 40,
       "archived_detail": true
+    },
+    {
+      "id": "ideate:W2-ideate-r1308-20261206T0624Z-v1",
+      "question_id": "",
+      "title": "Ideate:W2 Ideate R1308 20261206T0624Z V1",
+      "kind": "ideate",
+      "status": "admitted",
+      "canonical_status": "running",
+      "owner": "W2",
+      "recorded_owner": "W2",
+      "admitted_workers": [
+        "W2"
+      ],
+      "active_attempt_count": 1,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": "2026-12-06T06:25:08.513110Z",
+      "completed_at": null,
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "",
+      "verdict": "",
+      "review_status": "unreviewed",
+      "recorded_review_status": "",
+      "contributors": [],
+      "evidence_class": "",
+      "no_continuation": null,
+      "url": null,
+      "artifact": null,
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "",
+      "success": "",
+      "depends_on": [],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": null,
+      "archived_detail": false
     }
   ],
   "feed": [
@@ -165728,9 +165769,9 @@
       }
     ],
     "backlog_at": "2026-12-05T13:50:58.260284Z",
-    "approval_gate": "approved",
+    "approval_gate": "preparing_proposal",
     "authority": "Literature leads and standing questions are proposal material; they do not authorize research.",
-    "url": "https://github.com/bombadil-labs/research-lab/blob/9fab134927c3cd5bc9b82f3b256e12291fbc3826/lab/factory/discovery/BACKLOG.json"
+    "url": "https://github.com/bombadil-labs/research-lab/blob/9f569f4e168ff1941ee8e23b5ea363a08fc6cec0/lab/factory/discovery/BACKLOG.json"
   },
   "cultivation": {
     "installed": true,

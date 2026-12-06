@@ -15,9 +15,11 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'engine'))
 import connector_host as host
+import projector_receipts as projector
 import runner
 from machine import canonical
 from test_segmented_storage import FakeGit, history, inspect, CONTROL
+from test_projector_receipts import state as projector_state
 
 MAIN = 'f' * 40
 SUCCESS_ONLY_REF_ACK = {'content': [{'type': 'text', 'text': 'Action completed.'}],
@@ -54,6 +56,13 @@ class FakeMCP:
                     else 'contents/' + args['path'] + '?ref=' + args['ref'])
             if path == 'git/ref/heads/main':
                 value = {'object': {'sha': self.main}}
+            elif path.startswith('git/trees/'):
+                ref = path[len('git/trees/'):].split('?', 1)[0]
+                tree_sha = self.git.commits[ref]['tree']['sha'] if ref in self.git.commits else ref
+                value = {'truncated': False, 'tree': [
+                    {'path': name, 'type': 'blob', 'mode': '100644',
+                     'sha': host.blob_sha(content.encode()), 'size': len(content.encode())}
+                    for name, content in self.git.trees[tree_sha].items()]}
             elif path.startswith('contents/'):
                 parsed = urlsplit(path)
                 target = unquote(parsed.path[len('contents/'):])
@@ -121,7 +130,8 @@ class FakeMCP:
                 'tree': tree['sha'], 'parents': [parent], 'message': args['message']})
             self.git.request('PATCH', 'git/refs/heads/' + args['branch'],
                              {'sha': commit['sha'], 'force': False})
-            return {'commit_sha': commit['sha'], 'content_sha': host.blob_sha(args['content'].encode())}
+            return {'content': [{'type': 'text', 'text': 'Action completed.'}],
+                    'structuredContent': {'commit_sha': commit['sha']}, 'isError': False}
         raise AssertionError((tool, args))
 
 
@@ -182,6 +192,57 @@ class ConnectorPolicyTests(unittest.TestCase):
 
 
 class ActualConnectorShapeTests(unittest.TestCase):
+    def test_contents_create_and_replace_read_actual_immutable_bytes_without_write_retry(self):
+        target = 'lab/factory/receipts/GATEWAY/exact-content.json'
+        commit, prior_blob = 'a' * 40, 'b' * 40
+        for replacement in (False, True):
+            for outcome in ('exact', 'different-bytes', 'wrong-blob', 'missing',
+                            'readback-409', 'readback-transport', 'lost-write-response'):
+                with self.subTest(replacement=replacement, outcome=outcome):
+                    writes, reads = [], []
+                    class ContentsTransport:
+                        def call(transport, tool, args):
+                            if tool.endswith('_fetch'):
+                                self.assertTrue(args['url'].endswith('git/ref/heads/main'))
+                                return {'object': {'sha': MAIN}}
+                            if tool.endswith(('_create_file', '_update_file')):
+                                self.assertEqual(tool.endswith('_update_file'), replacement)
+                                self.assertEqual(args.get('sha'), prior_blob if replacement else None)
+                                writes.append(args)
+                                if outcome == 'lost-write-response':
+                                    raise host.ConnectorError('private write outcome lost')
+                                return {'content': [{'type': 'text', 'text': 'Action completed.'}],
+                                        'structuredContent': {'commit_sha': commit}, 'isError': False}
+                            self.assertTrue(tool.endswith('_fetch_file'))
+                            self.assertEqual(args, {'repository_full_name': host.REPOSITORY,
+                                'path': target, 'ref': commit, 'encoding': 'utf-8'})
+                            reads.append(args)
+                            if outcome in ('missing', 'readback-409'):
+                                raise HTTPError('connector', 404 if outcome == 'missing' else 409,
+                                                'private readback error', {}, None)
+                            if outcome == 'readback-transport':
+                                raise host.ConnectorError('private readback lost')
+                            content = '{}\n' if outcome == 'different-bytes' else writes[0]['content']
+                            sha = 'c' * 40 if outcome == 'wrong-blob' else host.blob_sha(content.encode())
+                            return {'structuredContent': {'content': content, 'encoding': 'utf-8',
+                                                         'sha': sha, 'size': len(content.encode())},
+                                    'isError': False}
+                    api = host.connector_api(runner, ContentsTransport(), invocation())
+                    api.invocation_authorized = True
+                    if outcome == 'exact':
+                        result = api.put(host.COORD, target, {'exact': 'π / 🌱'},
+                                         prior_blob if replacement else None)
+                        self.assertEqual(result, {'commit': {'sha': commit},
+                            'content': {'sha': host.blob_sha(writes[0]['content'].encode())}})
+                    else:
+                        with self.assertRaises(host.ConnectorError) as seen:
+                            api.put(host.COORD, target, {'exact': 'π / 🌱'},
+                                    prior_blob if replacement else None)
+                        if outcome != 'lost-write-response':
+                            self.assertNotIn('private', str(seen.exception))
+                    self.assertEqual(len(writes), 1)
+                    self.assertEqual(len(reads), 0 if outcome == 'lost-write-response' else 1)
+
     def test_success_only_ref_ack_requires_exact_observed_head_and_never_retries_write(self):
         target, parent = 'a' * 40, 'b' * 40
         observations = [({'object': {'sha': target}}, True),
@@ -478,6 +539,50 @@ class ConnectorPublicationTests(unittest.TestCase):
         self.assertTrue(tool.endswith('_fetch'))
         self.assertTrue(readback['url'].endswith('git/ref/heads/' + host.COORD))
         self.assertEqual(next_state['_engine']['receipts'][command['id']], receipt)
+
+    def test_production_projector_receipts_receive_observed_blob_identity_for_create_and_update(self):
+        state = projector_state()
+        control = {'projector_receipt_policy': projector.POLICY}
+        first = projector.publish(self.api, state, control)
+        self.assertEqual(first, {'checked': 1, 'fast': 0, 'read': 1, 'created': 1})
+        command_id, path, expected = next(projector.receipts(state))
+        receipt, blob = self.api.json(host.COORD, path)
+        self.assertEqual(receipt, expected)
+        index, index_blob = self.api.json(host.COORD, projector.INDEX)
+        self.assertEqual(index['entries'][command_id]['blob_sha'], blob)
+        writes = [(i, tool, args) for i, (tool, args) in enumerate(self.transport.calls)
+                  if tool.endswith(('_create_file', '_update_file'))]
+        self.assertEqual(len(writes), 2)
+        for i, tool, args in writes:
+            self.assertTrue(tool.endswith('_create_file'))
+            next_tool, observed = self.transport.calls[i + 1]
+            self.assertTrue(next_tool.endswith('_fetch_file'))
+            self.assertEqual(observed['path'], args['path'])
+            self.assertIn(observed['ref'], self.transport.git.commits)
+            self.assertNotEqual(observed['ref'], host.COORD)
+        # A second accepted projector event creates one receipt and replaces
+        # the existing index using its exact previously observed blob SHA.
+        new_id = command_id + '-second'
+        event = deepcopy(state['_engine']['journal'][0])
+        event['id'] = event['command']['id'] = new_id
+        record = deepcopy(state['_engine']['receipts'][command_id])
+        record['id'] = new_id
+        state['_engine']['journal'].append(event)
+        state['_engine']['receipts'][new_id] = record
+        self.transport.calls.clear()
+        second = projector.publish(self.api, state, control)
+        self.assertEqual(second, {'checked': 2, 'fast': 1, 'read': 1, 'created': 1})
+        writes = [(tool, args) for tool, args in self.transport.calls
+                  if tool.endswith(('_create_file', '_update_file'))]
+        self.assertEqual(len(writes), 2)
+        self.assertTrue(writes[0][0].endswith('_create_file'))
+        self.assertTrue(writes[1][0].endswith('_update_file'))
+        self.assertEqual(writes[1][1]['path'], projector.INDEX)
+        self.assertEqual(writes[1][1]['sha'], index_blob)
+        self.transport.calls.clear()
+        self.assertEqual(projector.publish(self.api, state, control)['fast'], 2)
+        self.assertFalse(any(tool.endswith(('_create_file', '_update_file'))
+                             for tool, _ in self.transport.calls))
 
     def test_concurrent_writer_is_preserved_and_no_forced_retry(self):
         before, sha = self.api.json(host.COORD, runner.POOL)

@@ -1,0 +1,18 @@
+# SPREAD26-B1 — terminal synthesis of reviewed companion-window audit
+
+**Decision: stop, no continuation.** One authorized documentary unit and its exact independent review are complete. Meaningful but modest documentary leverage; no new mathematics, experiment, proof replay, or reusable method. Original frozen packet 1114ae0854c7837fa23a41ec4f7484d0372d23e4; W2 substantive design, W3 administrative planning and independent review, W1 research and this synthesis. The gateway admitted this synthesis at revision 1358, original run W1-SPREAD26-B1-synthesis-20261206-r1357-v1, generation 1.
+
+## Exact reviewed evidence
+
+- Research 4fd4fac6a8be9f8d4bc19dcaf9a4918e6cc680c6: lab/factory/work/SPREAD26-B1/W1-SPREAD26-B1-20261206T1007Z-v1/REPORT.md and RESULT.json.
+- Independent review b0efd19d0accf5702ecca553df674dad19666e6e: lab/factory/reviews/SPREAD26-B1-R-4fd4fac6/W3-SPREAD26-B1-review-20261206-r1353-v1/REPORT.md and RESULT.json. Correct-with-scope, faithful, meaningful, no continuation. Review binds exactly 4fd4fac6a8be9f8d4bc19dcaf9a4918e6cc680c6; both METHODS bundles contain no definitions or assessments.
+
+The four-row ledger survives intact. NativeWindowNine retains the same Fm, CH, hEv, hRaw, hBuilt while adding the bound using hc and hT, with 2+0+7=9. The family depends on epsilon. SourceTrace uses the same evidence to select an entire window with Y >= max(Ystar,x1), not sparse points or all late x. Conductor-one singleton reduction yields Gm=Gz only at the trivial character. The delta/9 substitution and min(delta,delta1/2) wrapper use positive exponent and x>1 guards. This is arbitrarily late full-window coverage, not a uniform-in-epsilon family nor a global tail bound. SelectedHyps retains hSel while constructing HypsAlt from explicit premises. The archive's purported earlier witness discard and the imported Concrete supplier's internal closure are not independently verified.
+
+## What the verification establishes and does not
+
+Research and independent review each matched seven frozen Git blob identities and three submitted Lean UTF-8 SHA256 bindings. The review independently checked all four declaration rows and negative controls. The reported 18 successful module replays and seven source binding exit codes are attributed receipt evidence; neither lab worker executed Lean or checked instrumented source/object bytes. The receipt says archive_imports_replayed=false and independent_kernel=false. Query names are not axiom answers. The partial graph has 128683 parsed nodes, one incomplete line, 55319 missing value-closure nodes and four recorded positive syntactic paths. A positive path is not semantic necessity, and missing paths cannot certify absence. No full source rebuild, complete dependency or root axiom audit, semantic literature equivalence, cross-version identification or conventional JustRH certification follows.
+
+## Scientific disposition
+
+The added leverage is exact declaration-to-receipt alignment and preserved same-witness/threshold guards, above the README's largely already explicit mechanism. It complements rather than reopens RELAY26-B, WINDOW26-A and JOINLAB26. A local theorem can consume imported evidence without independently reconstructing that evidence; the verified statement, local checked proof and imported environment are distinct layers of assurance. No new general operation is established; do not extract a graph definition or transport. Source-contract-cutset was orientation in both prior reports, not an adopted method. No new retrieval, measurements or derivations in this synthesis. The frozen one-unit scope is exhausted; no second unit is justified. No new agenda, renewal or unrelated stop.

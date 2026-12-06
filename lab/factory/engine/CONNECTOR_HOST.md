@@ -97,6 +97,16 @@ to replay it. Resolve the canonical outcome through a fresh verified gateway
 invocation and the existing receipt rules. Lost driver state is not permission
 to reconstruct and resend an individual write.
 
+The driver captures the host's small notice/completion stream in a separate
+private local file. It reserves the file with mode 0600, verifies its device and
+inode before handing its descriptor to the isolated host, and checks identity,
+permissions and monotonically increasing byte offsets on every read. Partial
+JSON lines are retained until complete. Replacement or truncation stops the
+driver. Short filesystem reads avoid the exec service's five-second minimum
+for an empty-stdin process poll on every RPC. Process polling remains only an
+idle failure check or final session collection. Driver state version 2 requires
+a fresh invocation key when replacing the earlier stdout-polling driver.
+
 `blocked` means a local transfer/integrity issue retained the current phase.
 Inspect the sanitized reason before continuing. Repeating the same call cannot
 override a checksum, scope, file-identity or canonical-CAS failure.

@@ -20,25 +20,48 @@ function fixture(request, response={sha:'a'.repeat(40)}) {
   const requestFile=path.join(rpcDir,'request-1.json');fs.writeFileSync(requestFile,raw,{mode:0o600});
   const notice={schema:'lab-connector-rpc-notice-v1',id:1,request_file:requestFile,
     bytes:raw.length,sha256:crypto.createHash('sha256').update(raw).digest('hex')};
-  const states=new Map();let dispatched=0,failedWrite=false;
-  const controls={failFirstResponseWrite:false,wrongHash:false,throwPrivateError:false};
+  const states=new Map();let dispatched=0,failedWrite=false,pollCalls=0;
+  let completionWritten=false,fragmentTail=null,completionTail=null,identityChanged=false;
+  const controls={failFirstResponseWrite:false,wrongHash:false,throwPrivateError:false,
+    fragmentedNotices:false,replaceNoticeIdentity:false,invalidNoticePermissions:false,truncateNotice:false};
+  const noticeFile=path.join(directory,'diagnostics.json.notices.jsonl');
   const ctx={load:key=>clone(states.get(key)),store:(key,value)=>states.set(key,clone(value)),tools:{}};
   ctx.tools.exec_command=async args=>{
     if (args.cmd.includes('/lab/factory/engine/connector_host.py')) {
       const selected={...notice,sha256:controls.wrongHash?'0'.repeat(64):notice.sha256};
-      return {session_id:123,output:JSON.stringify(selected)+'\n'};
+      const text=JSON.stringify(selected)+'\n';
+      fragmentTail=controls.fragmentedNotices?text.slice(17):null;
+      fs.writeFileSync(noticeFile,fragmentTail?text.slice(0,17):text);
+      if (controls.invalidNoticePermissions) fs.chmodSync(noticeFile,0o644);
+      return {session_id:123,output:''};
+    }
+    const noticeRead=args.cmd.includes('connector_read_notices_v1');
+    if (noticeRead && controls.replaceNoticeIdentity && !identityChanged) {
+      const replacement=noticeFile+'.replacement';
+      fs.writeFileSync(replacement,fs.readFileSync(noticeFile),{mode:0o600});
+      fs.renameSync(replacement,noticeFile);identityChanged=true;
+    }
+    if (noticeRead && !completionWritten && fs.existsSync(path.join(rpcDir,'response-1.json'))) {
+      const text=JSON.stringify({schema:'lab-connector-completion-v1',status:'success',
+        invocation_id:'connector-fixture',requests:1})+'\n';
+      if (controls.truncateNotice) fs.truncateSync(noticeFile,0);
+      completionTail=controls.fragmentedNotices?text.slice(11):null;
+      fs.appendFileSync(noticeFile,completionTail?text.slice(0,11):text);completionWritten=true;
     }
     if (controls.failFirstResponseWrite && !failedWrite && args.cmd.includes('response-1.json.tmp')) {
       failedWrite=true;throw new Error('private-secret-must-not-appear');
     }
     try {
-      return {exit_code:0,output:cp.execSync(args.cmd,{encoding:'utf8',maxBuffer:20000,stdio:['ignore','pipe','pipe']})};
+      const result={exit_code:0,output:cp.execSync(args.cmd,{encoding:'utf8',maxBuffer:20000,stdio:['ignore','pipe','pipe']})};
+      if (noticeRead && fragmentTail) {fs.appendFileSync(noticeFile,fragmentTail);fragmentTail=null;}
+      if (noticeRead && completionTail) {fs.appendFileSync(noticeFile,completionTail);completionTail=null;}
+      return result;
     } catch (_) { return {exit_code:1,output:'sanitized local failure'}; }
   };
   ctx.tools.write_stdin=async()=>{
+    pollCalls++;
     assert.ok(fs.existsSync(path.join(rpcDir,'response-1.json')));
-    return {exit_code:0,output:JSON.stringify({schema:'lab-connector-completion-v1',
-      status:'success',invocation_id:'connector-fixture',requests:1})+'\n'};
+    return {exit_code:0,output:''};
   };
   ctx.tools[request.tool]=async args=>{
     dispatched++;assert.deepEqual(args,request.arguments);
@@ -48,7 +71,7 @@ function fixture(request, response={sha:'a'.repeat(40)}) {
   const options={key:'fixture',checkout:directory,mainCommit:'f'.repeat(40),rpcDir,
     diagnostics:path.join(directory,'diagnostics.json'),maxMilliseconds:45000};
   return {ctx,options,directory,rpcDir,request,notice,controls,states,
-    dispatched:()=>dispatched,cleanup:()=>fs.rmSync(directory,{recursive:true,force:true})};
+    dispatched:()=>dispatched,pollCalls:()=>pollCalls,cleanup:()=>fs.rmSync(directory,{recursive:true,force:true})};
 }
 function request(tool='fetch',args={url:'https://api.github.com/repos/bombadil-labs/research-lab'}) {
   return {schema:'lab-connector-rpc-v1',id:1,tool:P+tool,arguments:args};
@@ -107,7 +130,7 @@ function request(tool='fetch',args={url:'https://api.github.com/repos/bombadil-l
     const f=fixture(request('create_commit',{repository_full_name:'bombadil-labs/research-lab',
       tree_sha:'a'.repeat(40),parent_sha:'b'.repeat(40),message:'test'}));
     try {
-      f.states.set('fixture',{schema:'lab-connector-driver-v1',key:'fixture',phase:'running',completed:0,
+      f.states.set('fixture',{schema:'lab-connector-driver-v2',key:'fixture',phase:'running',completed:0,
         ...f.options,python:'python3',
         pending:{id:1,phase:'dispatching',mutation:true,request:f.request}});
       const result=await driver.driveConnectorGateway(f.ctx,f.options);
@@ -175,6 +198,33 @@ function request(tool='fetch',args={url:'https://api.github.com/repos/bombadil-l
     try {
       const result=await driver.driveConnectorGateway(f.ctx,f.options);
       assert.equal(result.status,'blocked');assert.equal(f.dispatched(),0);
+    } finally {f.cleanup();}
+  });
+  await test('fragmented private notices and completion avoid per-request process polling',async()=>{
+    const f=fixture(request());f.controls.fragmentedNotices=true;
+    try {
+      const result=await driver.driveConnectorGateway(f.ctx,f.options);
+      assert.equal(result.status,'success');assert.equal(f.dispatched(),1);
+      assert.equal(f.pollCalls(),1); // final collection only
+      const state=f.ctx.load('fixture');
+      assert.equal(state.output,'');assert.equal(state.noticeOffset,fs.statSync(state.noticeFile).size);
+    } finally {f.cleanup();}
+  });
+  await test('private notice inode and permissions are checked before dispatch',async()=>{
+    for (const control of ['replaceNoticeIdentity','invalidNoticePermissions']) {
+      const f=fixture(request());f.controls[control]=true;
+      try {
+        const result=await driver.driveConnectorGateway(f.ctx,f.options);
+        assert.equal(result.status,'blocked');assert.equal(f.dispatched(),0);assert.equal(f.pollCalls(),0);
+      } finally {f.cleanup();}
+    }
+  });
+  await test('truncated notice stream cannot replay an already answered request',async()=>{
+    const f=fixture(request());f.controls.truncateNotice=true;
+    try {
+      const result=await driver.driveConnectorGateway(f.ctx,f.options);
+      assert.equal(result.status,'blocked');assert.equal(f.dispatched(),1);
+      assert.equal(f.ctx.load('fixture').completed,1);
     } finally {f.cleanup();}
   });
   await test('tool transport exception becomes unknown operational failure without leaked text',async()=>{

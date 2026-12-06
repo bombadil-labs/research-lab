@@ -226,6 +226,29 @@ if os.path.lexists(p):
   assert p==tmp,'Published response differs from saved actual result'
   p.unlink(); print(json.dumps({'reuse':False,'published':False}))
 else: print(json.dumps({'reuse':False,'published':False}))`;
+const CONNECTOR_CREATE_NOTICE_SPOOL = `import json,os,stat,sys
+from pathlib import Path
+p=Path(sys.argv[1]); parent=p.parent.lstat()
+assert stat.S_ISDIR(parent.st_mode) and parent.st_uid==os.getuid() and stat.S_IMODE(parent.st_mode)&0o077==0
+fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY|getattr(os,'O_NOFOLLOW',0),0o600)
+m=os.fstat(fd); os.close(fd)
+print(json.dumps({'device':m.st_dev,'inode':m.st_ino,'bytes':m.st_size}))`;
+const CONNECTOR_START_WITH_SPOOL = `import os,stat,sys
+p=sys.argv[1]; device=int(sys.argv[2]); inode=int(sys.argv[3]); args=sys.argv[4:]
+fd=os.open(p,os.O_WRONLY|getattr(os,'O_NOFOLLOW',0)); m=os.fstat(fd)
+assert stat.S_ISREG(m.st_mode) and m.st_uid==os.getuid() and stat.S_IMODE(m.st_mode)==0o600
+assert m.st_dev==device and m.st_ino==inode and m.st_size==0
+os.dup2(fd,1); os.close(fd)
+os.execv(sys.executable,[sys.executable,'-I',*args])`;
+const CONNECTOR_READ_NOTICES = `# connector_read_notices_v1
+import base64,json,os,stat,sys
+p=sys.argv[1]; device=int(sys.argv[2]); inode=int(sys.argv[3]); offset=int(sys.argv[4])
+fd=os.open(p,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0)); m=os.fstat(fd)
+assert stat.S_ISREG(m.st_mode) and m.st_uid==os.getuid() and stat.S_IMODE(m.st_mode)==0o600
+assert m.st_dev==device and m.st_ino==inode and offset<=m.st_size<8000000
+with os.fdopen(fd,'rb') as f:
+ f.seek(offset); raw=f.read(6000)
+print(json.dumps({'offset':offset,'bytes':len(raw),'data':base64.b64encode(raw).decode()}))`;
 
 async function connectorPython(ctx, state, script, args, maxTokens=10000) {
   const cmd = [state.python, '-I', '-c', script, ...args].map(connectorQuote).join(' ');
@@ -283,19 +306,28 @@ async function driveConnectorGateway(ctx, options) {
   let state=ctx.load(options.key);
   if (!state) {
     connectorAssert(/^[0-9a-f]{40}$/.test(options.mainCommit || ''), 'Exact trusted main commit required');
-    state={schema:'lab-connector-driver-v1',key:options.key,phase:'starting',
+    state={schema:'lab-connector-driver-v2',key:options.key,phase:'starting',
       checkout:connectorAbsolute(options.checkout),rpcDir:connectorAbsolute(options.rpcDir),
       diagnostics:connectorAbsolute(options.diagnostics),mainCommit:options.mainCommit,
       python:options.python || 'python3',sessionId:null,output:'',pending:null,completed:0};
+    state.noticeFile=state.diagnostics+'.notices.jsonl'; state.noticeOffset=0;
     connectorPersist(ctx,state);
-    const cmd=[state.python,'-I',state.checkout+'/lab/factory/engine/connector_host.py',
+    const spool=await connectorPython(ctx,state,CONNECTOR_CREATE_NOTICE_SPOOL,[state.noticeFile]);
+    connectorAssert(Number.isInteger(spool.device) && Number.isInteger(spool.inode) && spool.bytes===0,
+      'Private notice spool was not established');
+    state.noticeDevice=spool.device;state.noticeInode=spool.inode;state.lastNoticeAt=Date.now();
+    connectorPersist(ctx,state);
+    const cmd=[state.python,'-I','-c',CONNECTOR_START_WITH_SPOOL,state.noticeFile,
+      String(state.noticeDevice),String(state.noticeInode),state.checkout+'/lab/factory/engine/connector_host.py',
       '--checkout',state.checkout,'--main-commit',state.mainCommit,
       '--diagnostics',state.diagnostics,'--rpc-dir',state.rpcDir].map(connectorQuote).join(' ');
     const result=await ctx.tools.exec_command({cmd,yield_time_ms:1000,max_output_tokens:1000});
     state.sessionId=result.session_id || null; state.phase='running';
-    connectorAcceptOutput(state,result); connectorPersist(ctx,state);
+    connectorAssert(!(result.output||'').trim(), 'Gateway emitted unexpected process output');
+    if (result.exit_code!==undefined) state.processExitCode=result.exit_code;
+    connectorPersist(ctx,state);
   } else {
-    connectorAssert(state.schema==='lab-connector-driver-v1' && state.key===options.key, 'Driver state mismatch');
+    connectorAssert(state.schema==='lab-connector-driver-v2' && state.key===options.key, 'Driver state mismatch');
     connectorAssert(state.mainCommit===options.mainCommit && state.checkout===connectorAbsolute(options.checkout) &&
       state.rpcDir===connectorAbsolute(options.rpcDir) && state.diagnostics===connectorAbsolute(options.diagnostics) &&
       state.python===(options.python||'python3'), 'Prepared options differ from the saved invocation');
@@ -312,13 +344,30 @@ async function driveConnectorGateway(ctx, options) {
   if (['complete','unknown'].includes(state.phase)) return connectorStatus(state);
   if (state.phase==='blocked') { state.phase='running'; delete state.reason; }
   let responseCache=null;
+  let watchedProcess=false;
   try {
     while (Date.now()<deadline && state.phase!=='complete') {
       const pending=state.pending;
       if (!pending) {
-        connectorAssert(Number.isInteger(state.sessionId), 'Gateway process session missing');
-        const result=await ctx.tools.write_stdin({session_id:state.sessionId,chars:'',yield_time_ms:1000,max_output_tokens:1000});
-        connectorAcceptOutput(state,result); connectorPersist(ctx,state); continue;
+        const result=await connectorPython(ctx,state,CONNECTOR_READ_NOTICES,
+          [state.noticeFile,String(state.noticeDevice),String(state.noticeInode),String(state.noticeOffset)]);
+        const bytes=connectorUnbase64(result.data);
+        connectorAssert(result.offset===state.noticeOffset && result.bytes===bytes.length && bytes.length<=6000,
+          'Private notice stream was truncated or changed');
+        state.noticeOffset+=bytes.length;
+        if (bytes.length) {
+          state.lastNoticeAt=Date.now(); connectorAcceptOutput(state,{output:connectorText(bytes)});
+        } else {
+          connectorAssert(state.processExitCode===undefined, 'Gateway exited without a verified completion record');
+          if (!watchedProcess && Date.now()-state.lastNoticeAt>=10000) {
+            connectorAssert(Number.isInteger(state.sessionId), 'Gateway process session missing');
+            const process=await ctx.tools.write_stdin({session_id:state.sessionId,chars:'',yield_time_ms:1000,max_output_tokens:1000});
+            watchedProcess=true;
+            connectorAssert(!(process.output||'').trim(), 'Gateway emitted unexpected process output');
+            if (process.exit_code!==undefined) state.processExitCode=process.exit_code;
+          }
+        }
+        connectorPersist(ctx,state); continue;
       }
       if (pending.phase==='reading') {
         const reads=[];
@@ -402,6 +451,16 @@ async function driveConnectorGateway(ctx, options) {
     // Local transfer failures with a saved actual result are resumable; remote
     // dispatch is never repeated. The fixed messages contain no request data.
     state.phase='blocked'; state.reason=error instanceof ConnectorDriverError ? error.message : 'Local driver operation failed; saved phase retained';
+    connectorPersist(ctx,state);
+  }
+  if (state.phase==='complete' && !state.processCollected && Number.isInteger(state.sessionId)) {
+    // One final session collection, never a five-second empty-stdin poll for
+    // every RPC. The actual completion frame has already been verified.
+    try {
+      const ended=await ctx.tools.write_stdin({session_id:state.sessionId,chars:'',yield_time_ms:1000,max_output_tokens:300});
+      state.processCollected=ended.exit_code!==undefined;
+      if (ended.exit_code!==undefined) state.processExitCode=ended.exit_code;
+    } catch (_) { state.processCollectionUnavailable=true; }
     connectorPersist(ctx,state);
   }
   return connectorStatus(state);

@@ -51,21 +51,29 @@ def blob_sha(raw):
 
 
 def structured(result):
-    """Accept actual connector wrappers, rejecting tool errors without bodies."""
+    """Unwrap actual results without losing an outer wrapper's failure flag."""
     value = result
+    failed = False
+    statuses = set()
     for _ in range(6):
         require(isinstance(value, dict), 'Invalid connector result')
         if value.get('isError') or value.get('error') or value.get('error_code'):
+            failed = True
             message = value.get('error', '')
             match = re.match(r'GitHub API error (\d{3}):', message) if isinstance(message, str) else None
-            status = int(match.group(1)) if match else (
-                404 if value.get('error_code') == 'NOT_FOUND' else None)
-            if status is not None:
-                raise HTTPError('connector', status, 'GitHub connector request failed', {}, None)
-            raise ConnectorError('GitHub connector request failed; outcome unverified')
+            if match and 400 <= int(match.group(1)) <= 599:
+                statuses.add(int(match.group(1)))
+            if value.get('error_code') == 'NOT_FOUND':
+                statuses.add(404)
         if isinstance(value.get('structuredContent'), dict):
             value = value['structuredContent']
             continue
+        # MCP can put isError outside the structured HTTP evidence. Inspect
+        # every wrapper before classifying it; display text is never evidence.
+        if failed:
+            if len(statuses) == 1:
+                raise HTTPError('connector', statuses.pop(), 'GitHub connector request failed', {}, None)
+            raise ConnectorError('GitHub connector request failed; outcome unverified')
         return value
     raise ConnectorError('Invalid connector wrapper depth')
 

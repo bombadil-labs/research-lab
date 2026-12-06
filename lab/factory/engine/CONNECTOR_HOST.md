@@ -110,7 +110,8 @@ The driver reads the request in bounded chunks inside tool orchestration,
 verifies its byte count/hash, and invokes exactly the named tool with exactly
 the arguments. The allowlist is:
 
-- `github_get_profile` and approved repository `github_fetch` reads;
+- `github_get_profile`, approved metadata/directory `github_fetch` reads, and
+  full `github_fetch_file` reads at explicit repository refs;
 - `github_create_tree` and `github_create_commit`;
 - `github_update_ref` with a known original parent and `force: false`;
 - `github_create_file` for create-only contents writes, or `github_update_file`
@@ -136,6 +137,22 @@ The adapter delegates to the existing `runner.main`, API read/hydration methods,
 host facts, front-desk authorization checks, immutable command scanner, reducer,
 segmented storage codec and receipt recovery. It does not hand-edit canonical
 state, fabricate worker identity, relax source/review gates or resume a pause.
+
+The generic GitHub fetch tool returns decoded file text for file/blob URLs;
+that is not a REST contents metadata response. Full file reads therefore use
+`github_fetch_file`, retaining its actual encoding and blob SHA. The adapter
+recomputes the Git blob hash from the returned exact bytes before constructing
+the REST-shaped envelope consumed by the unchanged gateway reader. Directory
+and namespace observations remain generic metadata reads. A valid JSON document
+alone never supplies missing file identity or size evidence.
+
+Binary source-cache validation uses the already observed immutable Git tree to
+map the exact blob SHA to its pinned file path, then requests base64 bytes with
+`github_fetch_file`. The returned bytes, SHA and size must match that tree entry;
+the existing evidence validator separately checks the original SHA-256 source
+pin. A generic decoded-text blob response is usable only if its exact UTF-8
+bytes reproduce the requested Git blob SHA. Lossy text and unknown binary
+representations remain operational failures.
 
 Canonical state still publishes through one Git tree and a single-parent commit
 with nonforced ref compare-and-swap. Connector ref updates additionally supply

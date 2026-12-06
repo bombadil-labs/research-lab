@@ -2,6 +2,7 @@
 from copy import deepcopy
 import base64
 import io
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -45,8 +46,9 @@ class FakeMCP:
     def call(self, tool, args):
         self.calls.append((tool, deepcopy(args)))
         op = tool.removeprefix('mcp__codex_apps__github_')
-        if op == 'fetch':
-            path = args['url'].split('/repos/' + host.REPOSITORY + '/', 1)[1]
+        if op in ('fetch', 'fetch_file'):
+            path = (args['url'].split('/repos/' + host.REPOSITORY + '/', 1)[1] if op == 'fetch'
+                    else 'contents/' + args['path'] + '?ref=' + args['ref'])
             if path == 'git/ref/heads/main':
                 value = {'object': {'sha': self.main}}
             elif path.startswith('contents/'):
@@ -69,8 +71,14 @@ class FakeMCP:
                 if content is None:
                     raise HTTPError('connector', 404, 'missing', {}, None)
                 raw = content.encode()
-                value = {'type': 'file', 'sha': sha, 'size': len(raw),
-                         'encoding': 'base64', 'content': base64.b64encode(raw).decode()}
+                if op == 'fetch_file':
+                    return {'content': [], 'structuredContent': {
+                        'content': content if args['encoding'] == 'utf-8' else base64.b64encode(raw).decode(),
+                        'sha': sha, 'encoding': args['encoding']}, 'isError': False}
+                # Actual generic fetch returns decoded file text, not REST
+                # file metadata; only directory/metadata endpoints remain JSON.
+                return {'structuredContent': {'title': target, 'content': content,
+                                             'display_url': 'https://github.com/' + host.REPOSITORY}}
             else:
                 value = self.git.request('GET', path)
             return {'content': json.dumps(value)}
@@ -168,6 +176,73 @@ class ConnectorPolicyTests(unittest.TestCase):
                                   {'sha': 'a' * 40}, {'message': 'maybe'})
 
 
+class ActualConnectorShapeTests(unittest.TestCase):
+    def test_decoded_fetch_file_wrapper_restores_verified_bytes_not_parsed_document(self):
+        # Shape observed from real fetch_file on ADMISSION, December 6. Generic
+        # fetch instead returns {title,content,display_url} without a blob SHA.
+        text = '{"schema":"lab-admission-config-v3","enabled":true}\n'
+        sha = host.blob_sha(text.encode())
+        actual = {'content': [{'type': 'text', 'text': 'connector display block'}],
+                  'structuredContent': {'content': text, 'encoding': 'utf-8', 'sha': sha,
+                                        'display_url': 'https://github.com/bombadil-labs/research-lab',
+                                        'display_title': 'ADMISSION.json'}, 'isError': False}
+        result = host.normalize_file_result(actual)
+        self.assertEqual(base64.b64decode(result['content']), text.encode())
+        self.assertEqual(result['sha'], sha)
+        self.assertEqual(result['size'], len(text.encode()))
+        with self.assertRaises(host.ConnectorError):
+            host.normalize_file_result({'structuredContent': {
+                'title': 'ADMISSION.json', 'content': text, 'display_url': 'https://github.com/'}})
+        changed = deepcopy(actual)
+        changed['structuredContent']['content'] += ' '
+        with self.assertRaises(host.ConnectorError): host.normalize_file_result(changed)
+
+    def test_directory_reads_stay_generic_and_do_not_become_file_reads(self):
+        listing = [{'type': 'dir', 'path': 'lab/factory/proposals/epoch'}]
+        class DirectoryTransport:
+            def call(transport, tool, args):
+                self.assertTrue(tool.endswith('_fetch'))
+                return {'structuredContent': {'title': 'directory', 'content': json.dumps(listing)}}
+        api = host.connector_api(runner, DirectoryTransport(), invocation())
+        self.assertEqual(api.request('GET', 'contents/lab/factory/proposals?ref=' + MAIN), listing)
+
+    def test_json_blob_text_is_never_parsed_as_its_own_metadata(self):
+        raw = b'{"sha":"not metadata","content":"the entire JSON is evidence"}\n'
+        sha = host.blob_sha(raw)
+        actual = {'structuredContent': {'title': 'blob', 'content': raw.decode()}}
+        result = host.normalize_result('GET', 'git/blobs/' + sha, None, actual)
+        self.assertEqual(base64.b64decode(result['content']), raw)
+        with self.assertRaises(host.ConnectorError):
+            host.normalize_result('GET', 'git/blobs/' + 'a' * 40, None, actual)
+
+    def test_observed_tree_routes_binary_blob_to_exact_base64_file(self):
+        from evidence_wait_host import _raw_blob
+        raw = b'%PDF-1.7\n\x00\xff\x80\xfe exact binary source\n'
+        sha = host.blob_sha(raw)
+        entry = {'type': 'blob', 'mode': '100644', 'path': 'lab/factory/source-cache/hash/source.bin',
+                 'sha': sha, 'size': len(raw)}
+        calls = []
+        class BinaryTransport:
+            corrupt = False
+            def call(transport, tool, args):
+                calls.append((tool, args))
+                if tool.endswith('_fetch'):
+                    self.assertIn('git/trees/' + MAIN, args['url'])
+                    return {'structuredContent': {'content': json.dumps({'tree': [entry], 'truncated': False})}}
+                self.assertTrue(tool.endswith('_fetch_file'))
+                self.assertEqual(args, {'repository_full_name': host.REPOSITORY,
+                    'path': entry['path'], 'ref': MAIN, 'encoding': 'base64'})
+                return {'structuredContent': {'content': base64.b64encode(raw + (b'x' if transport.corrupt else b'')).decode(),
+                                              'encoding': 'base64', 'sha': sha}}
+        transport = BinaryTransport()
+        api = host.connector_api(runner, transport, invocation())
+        api.request('GET', 'git/trees/' + MAIN + '?recursive=1')
+        self.assertEqual(_raw_blob(api, entry, hashlib.sha256(raw).hexdigest()), sha)
+        self.assertEqual(len(calls), 2)
+        transport.corrupt = True
+        with self.assertRaises(host.ConnectorError): _raw_blob(api, entry, hashlib.sha256(raw).hexdigest())
+
+
 class SourceVerificationTests(unittest.TestCase):
     def checkout(self, root):
         engine = root / host.ENGINE; engine.mkdir(parents=True)
@@ -211,11 +286,20 @@ class SourceVerificationTests(unittest.TestCase):
                 class BootstrapTransport:
                     def call(transport, tool, args):
                         self.assertIn(tool, ('mcp__codex_apps__github_get_profile',
-                                             'mcp__codex_apps__github_fetch'))
+                                             'mcp__codex_apps__github_fetch',
+                                             'mcp__codex_apps__github_fetch_file'))
                         if tool.endswith('get_profile'):
                             return {} if failure == 'profile-missing' else {
                                 'nickname': 'mbilokonsky',
                                 'id': '999' if failure == 'profile-account' else '603525'}
+                        if tool.endswith('fetch_file'):
+                            self.assertEqual(args['path'], 'lab/factory/ADMISSION.json')
+                            self.assertEqual(args['ref'], MAIN)
+                            policy = config()
+                            if failure == 'disabled': policy['connector_host']['enabled'] = False
+                            content = canonical(policy)
+                            return {'structuredContent': {'content': content, 'encoding': 'utf-8',
+                                                          'sha': host.blob_sha(content.encode())}}
                         url = args['url']
                         if url.endswith('/' + host.REPOSITORY):
                             value = {'id': 999 if failure == 'repository-id' else int(host.REPOSITORY_ID),
@@ -318,7 +402,8 @@ class ConnectorPublicationTests(unittest.TestCase):
     def test_main_policy_reads_use_code_pin_and_contents_conflict_is_not_retried(self):
         control, _ = self.api.json('main', 'lab/factory/CONTROL.json')
         self.assertEqual(control, CONTROL)
-        self.assertIn('ref=' + MAIN, self.transport.calls[-1][1]['url'])
+        self.assertTrue(self.transport.calls[-1][0].endswith('fetch_file'))
+        self.assertEqual(self.transport.calls[-1][1]['ref'], MAIN)
         path = 'lab/factory/receipts/W1/new.json'
         self.api.put(host.COORD, path, {'ok': True})
         count = len(self.transport.calls)

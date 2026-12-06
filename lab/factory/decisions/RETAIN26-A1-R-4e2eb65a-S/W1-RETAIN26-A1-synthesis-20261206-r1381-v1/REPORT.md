@@ -1,0 +1,22 @@
+# RETAIN26-A1 — reviewed terminal synthesis
+
+Decision: stop. Meaningful but modest source-local documentary leverage; the frozen one-unit audit and exact independent review are complete. No continuation, experiments, new derivation, Lean replay or new generalized method.
+
+## Exact lineage
+- Frozen packet: 57a7c55f4834d3bcf85e2a7f1c2ef91c64a9e17c:lab/factory/decisions/plan:rh26-retained-selector-producer-contract:W2-select-RETAIN26-A-r1362-20261206-v1/W3-RETAIN26-A-plan-20261206-r1364-v1/PACKET-RETAIN26-A1.md
+- Research: 4e2eb65a04ac0fe8958e46b583750de9743b5a9e:lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/REPORT.md, RESULT.json, METHODS.json.
+- Independent review: 5c83c1f5ccdb7d795761e398dc82d4bd52bddf2d:lab/factory/reviews/RETAIN26-A1-R-4e2eb65a/W3-RETAIN26-A1-review-20261206-r1378-v1/REPORT.md, RESULT.json, METHODS.json. Review correct-with-scope, faithful, meaningful, no_continuation=true; canonical review completion r1380. W1 research, W2 substantive design, W3 administrative plan copy and eligible independent review; synthesis is not another review.
+
+## What is established
+The research and review agree on seven connector-returned source blob identities, 17/17 normalized TopShape/LiveProducer body lines and 6/6 ShapeOf/LiveProducer adapter lines. This is textual alignment, not semantic or kernel equivalence. The final call changes to topDesWin_retained, carrying extra and hExtra; the adapter changes from arbitrary G : Prop to Goal h.𝒜. The inspected native topDesWin output is FamilyClassConnected ℰ; its displayed constructor returns Fm, class membership and eventual chain while the normalizer/nonnegativity and intermediate evidence are not explicitly returned there. The imported definition of FamilyClassConnected was not audited, so neither strict logical weakness nor an impossibility of reconstruction is established.
+
+The retained producer joins nine original Closed conditions with hExtra before selecting K and Fm,CH, then obtains aExtra and Evidence on that very pair. This is not reconstructing extra from a prior arbitrary exported family. The extra is Closed on the same design class (Des 𝒞 C0; higher producer D3 3 𝒜); Export joins seven raw conditions before selection. Within each proof the witness is the same; no claim that separate native and retained selections choose identical values.
+
+The point construction uses the original h.σ, Fm and class proof extracted from retained evidence. One κ is chosen before all x with Fm.x1 < x and dependent i : Fm.Ix x; built_val uses the actual Built witness. κ is not CH. RawConditions syntactically ignores CH, has separate eventual thresholds and the used-tuples C1 bound; constructed-point identity has wider displayed scope than the raw estimates. FamilySecondComplementInputs is a separate final conjunct. Concrete chooses Q,Lk,h,hSel before all characters ψ, then ε1 and Fm,CH for sufficiently small positive eps; no uniform family across characters or eps, no single exported threshold, no computable selector follows from noncomputable Prop.
+
+## Boundary and decision
+The source wrappers for selected hypotheses are inspected, not their imported suppliers; the reported native loss of IsSel in older wrappers remains attributed, not independently checked. No imported literature validity, archive replay, exact cross-version semantics or RH certification follows. SPREAD26-B's consumer and receipt audit stays closed; no repeated audit. The educational value is the exact location of joined predicates before choice, contrasted with a weaker displayed return contract; it is not a general inversion/no-inversion theorem. This complements the previously reviewed same-dependent-index consumer without claiming a new mathematical operation.
+
+Catalog at 2aebd0b13c3497dcf2c074762fcf89d20f06185b:lab/factory/knowledge/METHODS.json inspected for source-contract-cutset and summary-collision, both supported within their own scoped catalog records. The former is reference orientation only; the latter requires finite exact domain/target, not supplied. Prior research reported two inaccessible historical method-evidence paths; review independently read an original source report. No adopted procedure, new use, extraction, assessment, transport or measured cost. Preserve both records' limitations.
+
+The one authorized documentary unit, review and this synthesis exhaust RETAIN26-A. No distinct within-scope follow-up is justified or authorized; stop with no_continuation=true. Retain prior negative controls and all other portfolio boundaries.

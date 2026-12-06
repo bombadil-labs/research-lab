@@ -1,0 +1,118 @@
+{
+  "schema": "lab-actions-budget-rollout-v1",
+  "recorded_at": "2026-12-06T20:12:17Z",
+  "phase": "explicit-resume-authorized-pending-gateway-receipt",
+  "user_authority_ref": "main:lab/factory/authorizations/resume-connector-budget-20261206T2012Z-v1.json",
+  "paused_trial": {
+    "invocation_id": "connector-d884c4f52cfe44f0a1efa1e6280d1e90",
+    "started_at": "2026-12-06T19:37:25.638653Z",
+    "completed_at": "2026-12-06T20:10:26.361895Z",
+    "status": "success",
+    "stage": "finished",
+    "execution_kind": "connector",
+    "actor": "mbilokonsky",
+    "actor_id": "603525",
+    "repository_id": "1457475334",
+    "trusted_main_commit": "b2eb2c18e00ba953959d736951945ae1f3429937",
+    "source_manifest_sha256": "fbc08d46acb7922c4670fe51e591794c841f119a3ea5398a8ebf47679192315f",
+    "requests": 940,
+    "driver_requests": 948,
+    "read_retries": 0,
+    "archive_cache_hits": 0,
+    "failures": [],
+    "canonical_commit": "9f16ad06cb7bfc5bd27625efb11cb877ed63e44b",
+    "diagnostic_path": "lab/factory/diagnostics/connector/connector-d884c4f52cfe44f0a1efa1e6280d1e90.json",
+    "diagnostic_blob": "a2065a934ea10e5f0de302ac7f87a37ddaaa3cb0",
+    "pool_blob": "6872d19078c26e4b77955b08936ce67ac77369b4",
+    "revision": 1416,
+    "mode": "paused"
+  },
+  "cold_trial_elapsed_seconds": 1980.723,
+  "execution_notes": "The complete cold trial rebuilt projections. This elapsed time includes serial connector transfers and controller pauses; it is not billed Actions time or an estimate for every subsequent invocation.",
+  "cache_review": {
+    "pull_request": 90,
+    "full_python_tests": 727,
+    "bootstrap_cases": 10,
+    "driver_cases": 15,
+    "independent_host_and_cache_cases": 27,
+    "host_reducer_storage_unchanged": true,
+    "remaining_production_observation": "Fresh preparation and full unchanged host hydration must validate actual cached state before the resume can be admitted."
+  },
+  "schedules": {
+    "observed_at": "2026-12-06T20:12:17Z",
+    "automations": [
+      {
+        "role": "W1",
+        "id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
+        "is_enabled": false,
+        "prompt_sha256": "ddd1d652a53334373838c1f2ea25089b473dba0625a144ec483d07a45d2e66da",
+        "schedule_sha256": "455a50e9590366ecaa9cb781a89cf4639f88737da0090c79a52543fd72e75af8",
+        "unchanged_from_pre_hold": true
+      },
+      {
+        "role": "W2",
+        "id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
+        "is_enabled": false,
+        "prompt_sha256": "b0890ff5e45adaf095a4f1254aa1b648af6df8dbd6134b655bbd1af504446700",
+        "schedule_sha256": "657696a43ad719e7f80a8e11f45191291c2b3a237897b78ed3b1bd078a054158",
+        "unchanged_from_pre_hold": true
+      },
+      {
+        "role": "W3",
+        "id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
+        "is_enabled": false,
+        "prompt_sha256": "6f6ffa751a83454c5bb9d2a1ae0e5b4e0144f11ba5134a7d47115791f52b8095",
+        "schedule_sha256": "403016f4f61a2b35942946b4bfe5ce3b8e2904ac12623676c51b18f837ef35ff",
+        "unchanged_from_pre_hold": true
+      },
+      {
+        "role": "HEALTH",
+        "id": "Automation_6671aff3269081919b1815c32a757238",
+        "is_enabled": false,
+        "prompt_sha256": "c95b39a23393a74607a558ec06d2d0d829c5f82c78b7efda95a04ab6ed577d6f",
+        "schedule_sha256": "4200c91c49824bbf41c728eb5f2841f9fac032148de94ccfb566a0149c08fbc4",
+        "unchanged_from_pre_hold": true
+      },
+      {
+        "role": "CURATOR",
+        "id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+        "is_enabled": false,
+        "prompt_sha256": "402fc3a6723a86f3afc752707ae1d2fa073dcf6da4a1eb952b148534545f3f0e",
+        "schedule_sha256": "d542eba4bc626235659b1f298125a0ae4fa5326a78d5e1198f5f70330c2f65af",
+        "unchanged_from_pre_hold": true
+      }
+    ],
+    "restore_condition": "Read this exact accepted resume receipt at an immutable coordination commit, freshly confirm running mode, and verify the new invocation has passed identity, trusted source, full hydration and canonical publication. Restore only original enabled states. Tail projection completion is not an extra admission gate; unknown writes are."
+  },
+  "worker_handoff": {
+    "instruction": "main:lab/factory/engine/WORKER_REPORTING.md",
+    "saved_prompts_read_current_instruction": true,
+    "actual_first_scheduled_connector_handoff": "not yet observed",
+    "w2_preserved": {
+      "as_of_coordination_commit": "9f16ad06cb7bfc5bd27625efb11cb877ed63e44b",
+      "task_id": "ideate:W2-ideate-post-WITNESSMAP26-r1414-20261206-v1",
+      "worker_id": "W2",
+      "original_run_id": "W2-ideate-post-WITNESSMAP26-20261206T1826Z-v1",
+      "generation": 1,
+      "source_commit": "280220e40c3ce28b36ac53d46f1dee559fde1ee3",
+      "paths": [
+        "lab/factory/proposals/exhaustion-20261206-r1414/W2-ideate-post-WITNESSMAP26-20261206T1826Z-v1/PROPOSALS.json",
+        "lab/factory/proposals/exhaustion-20261206-r1414/W2-ideate-post-WITNESSMAP26-20261206T1826Z-v1/PROPOSALS.md"
+      ],
+      "pending_w2_commands": 0,
+      "note": "Original proposal artifacts are durable, but no propose command was submitted. W2 must inspect and reuse its namespace with its original identity under fresh ownership/recovery checks; do not recreate its science or act on its behalf."
+    }
+  },
+  "branch_update_acknowledgment": {
+    "observed_tool": "github_update_ref",
+    "actual_result": {
+      "success": true
+    },
+    "engineering_branch": "repair/connector-archive-cache-20261206",
+    "observed_ref_head": "07cc0e5feb22a2fd7603da0cf3dd7f1d42f54044",
+    "fix": "On a success-only acknowledgment, fetch the actual same ref and require the observed target. Unavailable/mismatched/readback-conflict results remain unknown; never retry a possibly accepted publication.",
+    "full_python_tests": 729,
+    "independently_rerun_host_tests": 25,
+    "host_sha256": "3470cde7196e1b2bedce9c8654d32625898da9e965d84779e05294d03f7dcc30"
+  }
+}

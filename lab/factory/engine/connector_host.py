@@ -295,7 +295,7 @@ def normalize_blob_result(path, result):
             'content': base64.b64encode(raw).decode()}
 
 
-def normalize_result(method, path, body, result, *, file_read=False):
+def normalize_result(method, path, body, result, *, file_read=False, read_ref=None):
     if method == 'GET' and file_read:
         return normalize_file_result(result)
     if method == 'GET' and path.startswith('git/blobs/'):
@@ -309,6 +309,21 @@ def normalize_result(method, path, body, result, *, file_read=False):
         return value
     if method == 'PATCH':
         returned = value.get('object', {}).get('sha') or value.get('sha')
+        if returned is None:
+            # The actual connector may acknowledge a ref update with only
+            # {success: true}. Observe the ref; never substitute the requested
+            # SHA or replay a write whose readback is uncertain.
+            require(value.get('success') is True and callable(read_ref)
+                    and path.startswith('git/refs/heads/'),
+                    'Ref publication was not confirmed; outcome unverified')
+            try:
+                observed = read_ref('git/ref/heads/' + path[len('git/refs/heads/'):])
+            except Exception as exc:
+                # A readback HTTP conflict is not evidence that the preceding
+                # write failed. Keep it out of the caller's CAS retry path.
+                raise ConnectorError('Ref publication readback unavailable; outcome unverified') from exc
+            returned = (observed.get('object', {}).get('sha')
+                        if isinstance(observed, dict) else None)
         require(returned == body['sha'], 'Ref publication was not confirmed; outcome unverified')
         return {'object': {'sha': returned}}
     commit = value.get('commit', {}).get('sha') or value.get('commit_sha') or value.get('sha')
@@ -509,7 +524,8 @@ def connector_api(runner, transport, invocation):
                         require(value['sha'] == blob_sha_requested and value['size'] == location['size'],
                                 'Observed immutable blob path returned different bytes')
                     else:
-                        value = normalize_result(method, path, body, result, file_read=file_read)
+                        value = normalize_result(method, path, body, result, file_read=file_read,
+                            read_ref=lambda ref: self.request('GET', ref))
                     if method == 'POST' and path == 'git/commits':
                         self._created_parents[value['sha']] = body['parents'][0]
                     if method == 'GET' and path.startswith('git/trees/'):

@@ -20,6 +20,8 @@ from machine import canonical
 from test_segmented_storage import FakeGit, history, inspect, CONTROL
 
 MAIN = 'f' * 40
+SUCCESS_ONLY_REF_ACK = {'content': [{'type': 'text', 'text': 'Action completed.'}],
+                        'structuredContent': {'success': True}, 'isError': False}
 
 
 def invocation():
@@ -42,6 +44,7 @@ class FakeMCP:
         self.main = MAIN
         self.fail_receipt_once = False
         self.fail_after_ref_once = False
+        self.ref_success_only = False
 
     def call(self, tool, args):
         self.calls.append((tool, deepcopy(args)))
@@ -97,6 +100,8 @@ class FakeMCP:
             if self.fail_after_ref_once:
                 self.fail_after_ref_once = False
                 raise host.ConnectorError('Transport disconnected after publication')
+            if self.ref_success_only:
+                return deepcopy(SUCCESS_ONLY_REF_ACK)
             return result
         if op in ('create_file', 'update_file'):
             if self.fail_receipt_once and '/receipts/' in args['path']:
@@ -177,6 +182,47 @@ class ConnectorPolicyTests(unittest.TestCase):
 
 
 class ActualConnectorShapeTests(unittest.TestCase):
+    def test_success_only_ref_ack_requires_exact_observed_head_and_never_retries_write(self):
+        target, parent = 'a' * 40, 'b' * 40
+        observations = [({'object': {'sha': target}}, True),
+                        ({'object': {'sha': 'c' * 40}}, False), ({}, False), (None, False),
+                        (HTTPError('connector', 409, 'private readback conflict', {}, None), False),
+                        (host.ConnectorError('private readback unavailable'), False)]
+        for observed, confirmed in observations:
+            with self.subTest(confirmed=confirmed, kind=type(observed).__name__):
+                writes, ref_reads = [], []
+                class ActualTransport:
+                    def call(transport, tool, args):
+                        if tool.endswith('_update_ref'):
+                            writes.append(args)
+                            return deepcopy(SUCCESS_ONLY_REF_ACK)
+                        self.assertTrue(tool.endswith('_fetch'))
+                        if args['url'].endswith('git/ref/heads/main'):
+                            return {'object': {'sha': MAIN}}
+                        self.assertTrue(args['url'].endswith('git/ref/heads/' + host.COORD))
+                        ref_reads.append(args)
+                        if isinstance(observed, Exception):
+                            raise observed
+                        return observed
+                api = host.connector_api(runner, ActualTransport(), invocation())
+                api.invocation_authorized = True
+                api._created_parents[target] = parent
+                if confirmed:
+                    self.assertEqual(api.request('PATCH', 'git/refs/heads/' + host.COORD,
+                        {'sha': target, 'force': False}), {'object': {'sha': target}})
+                else:
+                    with self.assertRaises(host.ConnectorError) as seen:
+                        api.request('PATCH', 'git/refs/heads/' + host.COORD,
+                                    {'sha': target, 'force': False})
+                    self.assertNotIn('private', str(seen.exception))
+                self.assertEqual(len(writes), 1)
+                self.assertEqual(len(ref_reads), 1)
+                self.assertEqual(writes[0]['expected_sha'], parent)
+                self.assertIs(writes[0]['force'], False)
+        with self.assertRaises(host.ConnectorError):
+            host.normalize_result('PATCH', 'git/refs/heads/' + host.COORD,
+                                  {'sha': target}, SUCCESS_ONLY_REF_ACK)
+
     def test_actual_outer_error_with_nested_404_is_an_absent_file(self):
         message = 'GitHub API error 404: {"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/contents#get-repository-content","status":"404"}'
         actual = {'content': [{'type': 'text', 'text': message}],
@@ -412,6 +458,25 @@ class ConnectorPublicationTests(unittest.TestCase):
         self.assertEqual(refs[0]['expected_sha'], parent)
         self.assertIs(refs[0]['force'], False)
         self.assertEqual(result['commit']['sha'], self.transport.git.tip)
+        self.assertEqual(next_state['_engine']['receipts'][command['id']], receipt)
+
+    def test_production_atomic_publication_accepts_actual_success_only_ref_ack_after_readback(self):
+        self.transport.ref_success_only = True
+        before, sha = self.api.json(host.COORD, runner.POOL)
+        next_state, command, receipt = inspect(before, 91)
+        parent = self.transport.git.tip
+        result = self.api.put(host.COORD, runner.POOL, next_state, sha, 'accept actual acknowledgment')
+        self.assertEqual(result['commit']['sha'], self.transport.git.tip)
+        self.assertEqual(self.api.json(host.COORD, runner.POOL)[0], next_state)
+        updates = [(index, args) for index, (tool, args) in enumerate(self.transport.calls)
+                   if tool.endswith('_update_ref')]
+        self.assertEqual(len(updates), 1)
+        index, args = updates[0]
+        self.assertEqual(args['expected_sha'], parent)
+        self.assertIs(args['force'], False)
+        tool, readback = self.transport.calls[index + 1]
+        self.assertTrue(tool.endswith('_fetch'))
+        self.assertTrue(readback['url'].endswith('git/ref/heads/' + host.COORD))
         self.assertEqual(next_state['_engine']['receipts'][command['id']], receipt)
 
     def test_concurrent_writer_is_preserved_and_no_forced_retry(self):

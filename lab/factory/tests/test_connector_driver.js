@@ -143,7 +143,8 @@ function request(tool='fetch',args={url:'https://api.github.com/repos/bombadil-l
       const result=await driver.driveConnectorGateway(f.ctx,f.options);assert.equal(result.status,'success');
       const before=f.dispatched();
       for (const changed of [{mainCommit:'e'.repeat(40)},{checkout:f.directory+'/different'},
-        {rpcDir:f.rpcDir+'/different'},{diagnostics:f.directory+'/other.json'},{python:'different-python'}]) {
+        {rpcDir:f.rpcDir+'/different'},{diagnostics:f.directory+'/other.json'},{python:'different-python'},
+        {archiveCacheDir:f.directory+'/other-cache'}]) {
         await assert.rejects(()=>driver.driveConnectorGateway(f.ctx,{...f.options,...changed}),/Prepared options differ/);
         assert.equal(f.dispatched(),before);
       }
@@ -234,6 +235,45 @@ function request(tool='fetch',args={url:'https://api.github.com/repos/bombadil-l
       const response=JSON.parse(fs.readFileSync(path.join(f.rpcDir,'response-1.json')));
       assert.deepEqual(response,{id:1,ok:false,error:{}});assert.equal(f.dispatched(),1);
     } finally {f.cleanup();}
+  });
+  await test('an explicitly selected private archive cache is bound at isolated host startup',async()=>{
+    for (const enabled of [true,false]) {
+      const directory=fs.mkdtempSync(path.join(os.tmpdir(),'connector-cache-start-'));
+      try {
+        const engine=path.join(directory,'lab/factory/engine');fs.mkdirSync(engine,{recursive:true});
+        const cache=path.join(directory,"cache with 'quotes'");fs.mkdirSync(cache,{mode:0o700});
+        const resultFile=path.join(directory,'observed.json');
+        fs.writeFileSync(path.join(engine,'connector_host.py'),
+          "import json,os,sys\nfrom pathlib import Path\n"+
+          "Path("+JSON.stringify(resultFile)+").write_text(json.dumps({'cache':os.environ.get('LAB_ARCHIVE_CACHE_DIR'),'isolated':sys.flags.isolated,'no_bytecode':sys.dont_write_bytecode}))\n"+
+          "print(json.dumps({'schema':'lab-connector-completion-v1','status':'success','invocation_id':'cache-fixture','requests':0}))\n");
+        const saved=new Map(),ctx={load:k=>clone(saved.get(k)),store:(k,v)=>saved.set(k,clone(v)),tools:{
+          exec_command:async ({cmd})=>({exit_code:0,output:cp.execSync(cmd,{encoding:'utf8',
+            env:{...process.env,LAB_ARCHIVE_CACHE_DIR:'/unvalidated-inherited-value'},stdio:['ignore','pipe','pipe']})})
+        }};
+        const options={key:'cache-start',checkout:directory,mainCommit:'f'.repeat(40),
+          rpcDir:path.join(directory,'rpc'),diagnostics:path.join(directory,'diagnostics.json'),
+          archiveCacheDir:enabled?cache:null};
+        const result=await driver.driveConnectorGateway(ctx,options);assert.equal(result.status,'success');
+        assert.deepEqual(JSON.parse(fs.readFileSync(resultFile)),{cache:enabled?cache:null,isolated:1,no_bytecode:true});
+        if (enabled) {
+          assert.equal(saved.get('cache-start').archiveCacheInode,fs.statSync(cache).ino);
+          assert.equal(saved.get('cache-start').archiveCacheDevice,fs.statSync(cache).dev);
+        }
+      } finally {fs.rmSync(directory,{recursive:true,force:true});}
+    }
+  });
+  await test('unsafe private archive cache selection fails before any repository dispatch',async()=>{
+    for (const kind of ['public','symlink']) {
+      const f=fixture(request());
+      try {
+        const cache=path.join(f.directory,'cache');
+        if (kind==='public') fs.mkdirSync(cache,{mode:0o755});
+        else fs.symlinkSync(f.directory,cache);
+        await assert.rejects(driver.driveConnectorGateway(f.ctx,{...f.options,archiveCacheDir:cache}),/Local RPC transfer/);
+        assert.equal(f.dispatched(),0);assert.equal(f.pollCalls(),0);
+      } finally {f.cleanup();}
+    }
   });
   process.stdout.write('Passed '+tests+' connector driver tests.\n');
 })().catch(error=>{process.stderr.write(error.stack+'\n');process.exitCode=1;});

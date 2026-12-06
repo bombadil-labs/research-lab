@@ -102,5 +102,17 @@
       "pending_w2_commands": 0,
       "note": "Original proposal artifacts are durable, but no propose command was submitted. W2 must inspect and reuse its namespace with its original identity under fresh ownership/recovery checks; do not recreate its science or act on its behalf."
     }
+  },
+  "branch_update_acknowledgment": {
+    "observed_tool": "github_update_ref",
+    "actual_result": {
+      "success": true
+    },
+    "engineering_branch": "repair/connector-archive-cache-20261206",
+    "observed_ref_head": "07cc0e5feb22a2fd7603da0cf3dd7f1d42f54044",
+    "fix": "On a success-only acknowledgment, fetch the actual same ref and require the observed target. Unavailable/mismatched/readback-conflict results remain unknown; never retry a possibly accepted publication.",
+    "full_python_tests": 729,
+    "independently_rerun_host_tests": 25,
+    "host_sha256": "3470cde7196e1b2bedce9c8654d32625898da9e965d84779e05294d03f7dcc30"
   }
 }

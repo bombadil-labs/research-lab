@@ -289,7 +289,7 @@ export function projectObservatory({ pool, methodsCatalog, graph, control, admis
       feed_total: feedAll.length, feed_limit: maxFeed, feed_count: feed.length,
       sources: [ ['Canonical queue', coordinationCommit, 'lab/factory/POOL.json'], ['Method catalog', coordinationCommit, 'lab/factory/knowledge/METHODS.json'], ['Knowledge graph', coordinationCommit, 'lab/factory/knowledge/GRAPH.json'], ['Standing questions', mainCommit, 'lab/factory/STANDING_QUESTIONS.json'] ].map(([label, commit, path]) => evidenceRef({ commit, path }, label)),
       warnings: [...warnings, ...(backlog ? [] : ['Discovery backlog is unavailable; no empty-backlog claim is made.']), ...tasks.filter(t => t.status === 'no-active-admission').map(t => `Task ${t.id} is marked running but its v4 history has no active admission; no runtime or held slot is inferred.`), ...(normalizedGraph.dangling.length ? [`${normalizedGraph.dangling.length} graph assertions have unresolved endpoints and are excluded from the rendered network.`] : [])],
-      freshness: { kind: 'immutable-snapshot', refresh: 'Existing GitHub push refresh with twice-hourly fallback; deployment can lag.', runtime: 'Unknown from admission alone' },
+      freshness: { kind: 'immutable-snapshot', refresh: 'Source-pinned on-demand connector refresh; deployment can lag.', runtime: 'Unknown from admission alone' },
     },
     lab: {
       mode: txt(pool._engine?.mode) || 'unknown', enabled: control.enabled === true && admission.enabled === true,
@@ -342,3 +342,4 @@ export async function buildObservatory({ readJson, readText, coordinationCommit,
   }
   return projectObservatory({ pool: cloned, methodsCatalog, graph, control, admission, standingQuestions, backlog, coordinationCommit, mainCommit, sourceTimestamp, generatedAt, maxFeed });
 }
+

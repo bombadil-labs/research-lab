@@ -2,11 +2,11 @@
   "schema": "bombadil-observatory-v1",
   "meta": {
     "repository": "bombadil-labs/research-lab",
-    "coordination_commit": "8d7673b6fc23fa2c5a107207f4c18a90d26b5ed2",
+    "coordination_commit": "eaaff0b91ec3d2546c66e450ae542850f3dc492b",
     "main_commit": "dd85337473a91ad34b1c37869530b294351d6247",
-    "revision": 1372,
-    "snapshot_at": "2026-12-06T13:15:11Z",
-    "state_updated_at": "2026-12-06T13:14:58.781210Z",
+    "revision": 1375,
+    "snapshot_at": "2026-12-06T13:31:36Z",
+    "state_updated_at": "2026-12-06T13:31:04.673843Z",
     "evidence_at": "2026-12-06T13:14:58.781210Z",
     "last_result_at": "2026-12-06T13:14:58.781210Z",
     "feed_total": 367,
@@ -15,24 +15,24 @@
     "sources": [
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "8d7673b6fc23fa2c5a107207f4c18a90d26b5ed2",
+        "commit": "eaaff0b91ec3d2546c66e450ae542850f3dc492b",
         "path": "lab/factory/POOL.json",
         "label": "Canonical queue",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/8d7673b6fc23fa2c5a107207f4c18a90d26b5ed2/lab/factory/POOL.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/eaaff0b91ec3d2546c66e450ae542850f3dc492b/lab/factory/POOL.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "8d7673b6fc23fa2c5a107207f4c18a90d26b5ed2",
+        "commit": "eaaff0b91ec3d2546c66e450ae542850f3dc492b",
         "path": "lab/factory/knowledge/METHODS.json",
         "label": "Method catalog",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/8d7673b6fc23fa2c5a107207f4c18a90d26b5ed2/lab/factory/knowledge/METHODS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/eaaff0b91ec3d2546c66e450ae542850f3dc492b/lab/factory/knowledge/METHODS.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "8d7673b6fc23fa2c5a107207f4c18a90d26b5ed2",
+        "commit": "eaaff0b91ec3d2546c66e450ae542850f3dc492b",
         "path": "lab/factory/knowledge/GRAPH.json",
         "label": "Knowledge graph",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/8d7673b6fc23fa2c5a107207f4c18a90d26b5ed2/lab/factory/knowledge/GRAPH.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/eaaff0b91ec3d2546c66e450ae542850f3dc492b/lab/factory/knowledge/GRAPH.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
@@ -57,13 +57,13 @@
       "programs_total": 62,
       "programs_open": 1,
       "tasks_total": 419,
-      "tasks_ready": 2,
-      "tasks_admitted": 0,
+      "tasks_ready": 1,
+      "tasks_admitted": 1,
       "tasks_blocked": 0,
       "tasks_completed": 413,
       "review_pending": 1,
       "accepted_checkpoints": 0,
-      "pending_effects": 38
+      "pending_effects": 37
     },
     "checkpoint_coverage": "current-admissions",
     "pools": {
@@ -76,7 +76,7 @@
         "capacity": 2
       },
       "maintenance": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 1
       },
       "visitor": {
@@ -88,11 +88,11 @@
       {
         "id": "CURATOR",
         "role": "maintenance",
-        "state": "unassigned",
-        "task_id": null,
+        "state": "admitted",
+        "task_id": "maint:CURATOR-open-f006d424-9c28-8321-b9ba-71f6c76a2bb2-r1359",
         "runtime": "unknown",
         "progress_at": null,
-        "checkpoint_count": null
+        "checkpoint_count": 0
       },
       {
         "id": "HEALTH",
@@ -454,13 +454,6 @@
         "status": "pending",
         "summary": "",
         "task_id": ""
-      },
-      {
-        "id": "W1-complete-RETAIN26-A1-r1371-v1:0",
-        "kind": "ProjectFindingBundle",
-        "status": "pending",
-        "summary": "RETAIN26-A1",
-        "task_id": "RETAIN26-A1"
       }
     ],
     "health": {
@@ -535,7 +528,7 @@
       "domain": "Existing-evidence maintenance of the admitted research method graph; bounded experiments by W1–W3 only to validate exact graph claims, guards, transports, representations and composition boundaries. No unrelated scientific agenda, stopped-question reopening, or HP26 activation.",
       "status": "ready",
       "standing_project": true,
-      "phase": "Maintenance ready",
+      "phase": "Maintenance admitted",
       "summary": "Two exact prospective inspections retain prior scoped assessments; representation invertibility and uniqueness of selected optimizers are distinct source contracts.",
       "task_ids": [
         "maint:CURATOR-open-4fd844ec-b6c8-8333-a2f9-3b0b7c8f9bdc",
@@ -31524,15 +31517,17 @@
       "question_id": "graph-validation",
       "title": "Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation.",
       "kind": "maintenance",
-      "status": "ready",
-      "canonical_status": "ready",
-      "owner": null,
-      "recorded_owner": null,
-      "admitted_workers": [],
-      "active_attempt_count": 0,
+      "status": "admitted",
+      "canonical_status": "running",
+      "owner": "CURATOR",
+      "recorded_owner": "CURATOR",
+      "admitted_workers": [
+        "CURATOR"
+      ],
+      "active_attempt_count": 1,
       "runtime": "unknown",
       "created_at": null,
-      "admitted_at": null,
+      "admitted_at": "2026-12-06T13:29:14.940470Z",
       "completed_at": null,
       "progress_at": null,
       "checkpoint_count": 0,
@@ -40627,6 +40622,25 @@
         "evidence_class": ""
       },
       {
+        "id": "artifact:25e50a40d52f6e6fa9eb67673e008b811377e80816c6575581af1973b9ee0887",
+        "type": "ArtifactRevision",
+        "kind": "ArtifactRevision",
+        "label": "BUNDLE.json",
+        "title": "BUNDLE.json",
+        "status": "recorded",
+        "summary": "",
+        "scope": "",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
         "id": "artifact:265baf73aee6b5144ffabfd99184a1fdac34ccd19edf3e8f5cc2ce8fcfdcfa09",
         "type": "ArtifactRevision",
         "kind": "ArtifactRevision",
@@ -49699,6 +49713,44 @@
         "evidence_class": "exact-finite-test"
       },
       {
+        "id": "claim:2a16640b697b8e36f568dc5b63d31a0da29ef03282346dfc16e6e59e182318c5",
+        "type": "ClaimRevision",
+        "kind": "ClaimRevision",
+        "label": "RETAIN26-A1-same-selector",
+        "title": "RETAIN26-A1-same-selector",
+        "status": "recorded",
+        "summary": "The retained adapter obtains Fm,CH from hTop, extracts class membership from its Evidence, and invokes the original h.σ selector on that Fm; one κ precedes all x, hx and i, while raw conditions have their own eventual thresholds.",
+        "scope": "Domain: Pinned LiveProducer, RetainedCore, Export and Concrete",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/0a1ad418c77fd92dc2543a85d295efc15ca13f87/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/REPORT.md",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "0a1ad418c77fd92dc2543a85d295efc15ca13f87",
+            "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/REPORT.md",
+            "label": "REPORT.md",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/0a1ad418c77fd92dc2543a85d295efc15ca13f87/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "62c14998e0bf4c070581adb63fea5d0ef75d2f00",
+            "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/SOURCE-MANIFEST.json",
+            "label": "SOURCE-MANIFEST.json",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/62c14998e0bf4c070581adb63fea5d0ef75d2f00/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/SOURCE-MANIFEST.json"
+          }
+        ],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [
+          "IsSel on h.𝒜 and h.σ; exact extra Closed predicate"
+        ],
+        "limitations": [
+          "No uniform family across epsilon or characters; no computational extraction from Prop."
+        ],
+        "evidence_class": "literature-synthesis"
+      },
+      {
         "id": "claim:2a434be0a7fabfc8fc701cd3d5e609357ec9bbd5ba7bae53240c252c5c40b1d3",
         "type": "ClaimRevision",
         "kind": "ClaimRevision",
@@ -54257,6 +54309,45 @@
         "evidence_class": "literature-synthesis"
       },
       {
+        "id": "claim:95448ffcea1d82f5f22468c44480007fb7790f0cdfaa3f6542d2f737d13bb028",
+        "type": "ClaimRevision",
+        "kind": "ClaimRevision",
+        "label": "RETAIN26-A1-choice-before-projection",
+        "title": "RETAIN26-A1-choice-before-projection",
+        "status": "recorded",
+        "summary": "The retained producer adds hExtra to the nine Closed inputs before selecting K and Fm,CH and returns aExtra and Evidence on the same chosen family/normalizer; the native displayed constructor returns Fm, class membership and chain evidence without those intermediate witnesses.",
+        "scope": "Domain: Pinned DesWin and RetainedCore named declarations and proof bodies",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/0a1ad418c77fd92dc2543a85d295efc15ca13f87/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/REPORT.md",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "0a1ad418c77fd92dc2543a85d295efc15ca13f87",
+            "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/REPORT.md",
+            "label": "REPORT.md",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/0a1ad418c77fd92dc2543a85d295efc15ca13f87/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "62c14998e0bf4c070581adb63fea5d0ef75d2f00",
+            "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/SOURCE-MANIFEST.json",
+            "label": "SOURCE-MANIFEST.json",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/62c14998e0bf4c070581adb63fea5d0ef75d2f00/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/SOURCE-MANIFEST.json"
+          }
+        ],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [
+          "extra is Closed on the design class",
+          "original analytical inputs retained"
+        ],
+        "limitations": [
+          "Imported FamilyClassConnected definition not audited; no strict logical non-equivalence theorem or reconstruction for arbitrary weaker witness."
+        ],
+        "evidence_class": "literature-synthesis"
+      },
+      {
         "id": "claim:954e647ab042c62fde9bb85db6f7f81c7aa98cc9c814c22b81c6d3d14bbba076",
         "type": "ClaimRevision",
         "kind": "ClaimRevision",
@@ -54605,6 +54696,44 @@
         "limitations": [
           "No requirement to descend invariant stabilizer action; no arbitrary metric equivalence inferred",
           "Source example shows highest-vector normalization and mean alone are insufficient"
+        ],
+        "evidence_class": "literature-synthesis"
+      },
+      {
+        "id": "claim:9f8321e30e03e5b4757d2ca4cda330f3fe8edf3f961d11f469cf17a453ad2f0e",
+        "type": "ClaimRevision",
+        "kind": "ClaimRevision",
+        "label": "RETAIN26-A1-body-boundary",
+        "title": "RETAIN26-A1-body-boundary",
+        "status": "recorded",
+        "summary": "Seven frozen Git blob identities matched; normalized 17 upstream producer and six adapter body lines match, with the final call and goal type changed to retain extra evidence. Imported suppliers remain outside the audit.",
+        "scope": "Domain: Seven frozen files; explicit literal qualification-prefix and whitespace normalization",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/0a1ad418c77fd92dc2543a85d295efc15ca13f87/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/REPORT.md",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "0a1ad418c77fd92dc2543a85d295efc15ca13f87",
+            "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/REPORT.md",
+            "label": "REPORT.md",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/0a1ad418c77fd92dc2543a85d295efc15ca13f87/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "62c14998e0bf4c070581adb63fea5d0ef75d2f00",
+            "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/SOURCE-MANIFEST.json",
+            "label": "SOURCE-MANIFEST.json",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/62c14998e0bf4c070581adb63fea5d0ef75d2f00/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/SOURCE-MANIFEST.json"
+          }
+        ],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [
+          "Connector-returned source identity"
+        ],
+        "limitations": [
+          "Text correspondence, not independent kernel replay or semantic equivalence."
         ],
         "evidence_class": "literature-synthesis"
       },
@@ -70249,6 +70378,25 @@
         "evidence_class": ""
       },
       {
+        "id": "question:rh26-retained-selector-producer-contract",
+        "type": "Question",
+        "kind": "Question",
+        "label": "Retained Selector Producer Contract",
+        "title": "Retained Selector Producer Contract",
+        "status": "review_pending",
+        "summary": "positive-with-scope",
+        "scope": "",
+        "url": null,
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "rh26-retained-selector-producer-contract",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
         "id": "question:rh26-schoenfeld-asymmetric-contract-atlas",
         "type": "Question",
         "kind": "Question",
@@ -73411,6 +73559,65 @@
         "title": "Reported In"
       },
       {
+        "assertion_id": "assertion:0432d22e4e742d6692155a20083270251579ce53abe85792da1739aea8101cf9",
+        "type": "Assertion",
+        "relationship": "reported_in",
+        "label": "Reported In",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+            "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:25e50a40d52f6e6fa9eb67673e008b811377e80816c6575581af1973b9ee0887"
+          },
+          {
+            "role": "claim",
+            "id": "claim:2a16640b697b8e36f568dc5b63d31a0da29ef03282346dfc16e6e59e182318c5"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-retained-selector-producer-contract"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+              "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-06T13:14:58.781210Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "relation:assertion:0432d22e4e742d6692155a20083270251579ce53abe85792da1739aea8101cf9",
+        "kind": "Assertion",
+        "title": "Reported In"
+      },
+      {
         "assertion_id": "assertion:049ed1bcfc4912a7b6eff2bbafb565c236d271c0c3b308498cac90bf55515a89",
         "type": "Assertion",
         "relationship": "reported_in",
@@ -73758,6 +73965,65 @@
         "recorded_at": "2026-11-28T23:31:55.355011Z",
         "extraction": "worker-reported, not automatic verification",
         "id": "relation:assertion:089b42e3270d43a5c47c96add78a88d3ed2864e3a977a196cb27583813ec6bf5",
+        "kind": "Assertion",
+        "title": "Reported In"
+      },
+      {
+        "assertion_id": "assertion:09fc0db13d8a274c9252b76e698ef533970941dd32bbbb640227c0fb237eb1be",
+        "type": "Assertion",
+        "relationship": "reported_in",
+        "label": "Reported In",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+            "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:25e50a40d52f6e6fa9eb67673e008b811377e80816c6575581af1973b9ee0887"
+          },
+          {
+            "role": "claim",
+            "id": "claim:9f8321e30e03e5b4757d2ca4cda330f3fe8edf3f961d11f469cf17a453ad2f0e"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-retained-selector-producer-contract"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+              "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-06T13:14:58.781210Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "relation:assertion:09fc0db13d8a274c9252b76e698ef533970941dd32bbbb640227c0fb237eb1be",
         "kind": "Assertion",
         "title": "Reported In"
       },
@@ -75063,6 +75329,65 @@
         "recorded_at": "2026-11-28T09:53:20.511665Z",
         "extraction": "worker-reported, not automatic verification",
         "id": "relation:assertion:1c4c7fc42edfc49088d8d81488f6d7d7e104beb21019b44847a7db445789d6ac",
+        "kind": "Assertion",
+        "title": "Reported In"
+      },
+      {
+        "assertion_id": "assertion:1d31bb928801d8d76e61dadee85a43fb5341c85b5e41df5ea55f34477fc614be",
+        "type": "Assertion",
+        "relationship": "reported_in",
+        "label": "Reported In",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+            "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:25e50a40d52f6e6fa9eb67673e008b811377e80816c6575581af1973b9ee0887"
+          },
+          {
+            "role": "claim",
+            "id": "claim:95448ffcea1d82f5f22468c44480007fb7790f0cdfaa3f6542d2f737d13bb028"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-retained-selector-producer-contract"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+              "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-06T13:14:58.781210Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "relation:assertion:1d31bb928801d8d76e61dadee85a43fb5341c85b5e41df5ea55f34477fc614be",
         "kind": "Assertion",
         "title": "Reported In"
       },
@@ -89333,6 +89658,192 @@
         "extraction": ""
       },
       {
+        "assertion_id": "assertion:0432d22e4e742d6692155a20083270251579ce53abe85792da1739aea8101cf9",
+        "type": "assertion_role",
+        "relationship": "artifact",
+        "label": "Artifact",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+            "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:25e50a40d52f6e6fa9eb67673e008b811377e80816c6575581af1973b9ee0887"
+          },
+          {
+            "role": "claim",
+            "id": "claim:2a16640b697b8e36f568dc5b63d31a0da29ef03282346dfc16e6e59e182318c5"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-retained-selector-producer-contract"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+              "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-06T13:14:58.781210Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:0432d22e4e742d6692155a20083270251579ce53abe85792da1739aea8101cf9:artifact:artifact:25e50a40d52f6e6fa9eb67673e008b811377e80816c6575581af1973b9ee0887",
+        "source": "artifact:25e50a40d52f6e6fa9eb67673e008b811377e80816c6575581af1973b9ee0887",
+        "target": "relation:assertion:0432d22e4e742d6692155a20083270251579ce53abe85792da1739aea8101cf9",
+        "source_role": "artifact",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
+        "assertion_id": "assertion:0432d22e4e742d6692155a20083270251579ce53abe85792da1739aea8101cf9",
+        "type": "assertion_role",
+        "relationship": "claim",
+        "label": "Claim",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+            "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:25e50a40d52f6e6fa9eb67673e008b811377e80816c6575581af1973b9ee0887"
+          },
+          {
+            "role": "claim",
+            "id": "claim:2a16640b697b8e36f568dc5b63d31a0da29ef03282346dfc16e6e59e182318c5"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-retained-selector-producer-contract"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+              "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-06T13:14:58.781210Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:0432d22e4e742d6692155a20083270251579ce53abe85792da1739aea8101cf9:claim:claim:2a16640b697b8e36f568dc5b63d31a0da29ef03282346dfc16e6e59e182318c5",
+        "source": "claim:2a16640b697b8e36f568dc5b63d31a0da29ef03282346dfc16e6e59e182318c5",
+        "target": "relation:assertion:0432d22e4e742d6692155a20083270251579ce53abe85792da1739aea8101cf9",
+        "source_role": "claim",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
+        "assertion_id": "assertion:0432d22e4e742d6692155a20083270251579ce53abe85792da1739aea8101cf9",
+        "type": "assertion_role",
+        "relationship": "question",
+        "label": "Question",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+            "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:25e50a40d52f6e6fa9eb67673e008b811377e80816c6575581af1973b9ee0887"
+          },
+          {
+            "role": "claim",
+            "id": "claim:2a16640b697b8e36f568dc5b63d31a0da29ef03282346dfc16e6e59e182318c5"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-retained-selector-producer-contract"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+              "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-06T13:14:58.781210Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:0432d22e4e742d6692155a20083270251579ce53abe85792da1739aea8101cf9:question:question:rh26-retained-selector-producer-contract",
+        "source": "question:rh26-retained-selector-producer-contract",
+        "target": "relation:assertion:0432d22e4e742d6692155a20083270251579ce53abe85792da1739aea8101cf9",
+        "source_role": "question",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
         "id": "assertion:0470cf018309be71aa4d5ea63ba64a9df855c7d87d7740ab2980d1794646e829",
         "source": "operation-card:5292637438b2e3c5e9c65bf71e516304cd8f79bd00e0c771c9c2ef3ed913147e",
         "target": "method:5292637438b2e3c5e9c65bf71e516304cd8f79bd00e0c771c9c2ef3ed913147e",
@@ -91353,6 +91864,192 @@
         "asserted_by": "",
         "recorded_at": null,
         "extraction": ""
+      },
+      {
+        "assertion_id": "assertion:09fc0db13d8a274c9252b76e698ef533970941dd32bbbb640227c0fb237eb1be",
+        "type": "assertion_role",
+        "relationship": "artifact",
+        "label": "Artifact",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+            "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:25e50a40d52f6e6fa9eb67673e008b811377e80816c6575581af1973b9ee0887"
+          },
+          {
+            "role": "claim",
+            "id": "claim:9f8321e30e03e5b4757d2ca4cda330f3fe8edf3f961d11f469cf17a453ad2f0e"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-retained-selector-producer-contract"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+              "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-06T13:14:58.781210Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:09fc0db13d8a274c9252b76e698ef533970941dd32bbbb640227c0fb237eb1be:artifact:artifact:25e50a40d52f6e6fa9eb67673e008b811377e80816c6575581af1973b9ee0887",
+        "source": "artifact:25e50a40d52f6e6fa9eb67673e008b811377e80816c6575581af1973b9ee0887",
+        "target": "relation:assertion:09fc0db13d8a274c9252b76e698ef533970941dd32bbbb640227c0fb237eb1be",
+        "source_role": "artifact",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
+        "assertion_id": "assertion:09fc0db13d8a274c9252b76e698ef533970941dd32bbbb640227c0fb237eb1be",
+        "type": "assertion_role",
+        "relationship": "claim",
+        "label": "Claim",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+            "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:25e50a40d52f6e6fa9eb67673e008b811377e80816c6575581af1973b9ee0887"
+          },
+          {
+            "role": "claim",
+            "id": "claim:9f8321e30e03e5b4757d2ca4cda330f3fe8edf3f961d11f469cf17a453ad2f0e"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-retained-selector-producer-contract"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+              "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-06T13:14:58.781210Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:09fc0db13d8a274c9252b76e698ef533970941dd32bbbb640227c0fb237eb1be:claim:claim:9f8321e30e03e5b4757d2ca4cda330f3fe8edf3f961d11f469cf17a453ad2f0e",
+        "source": "claim:9f8321e30e03e5b4757d2ca4cda330f3fe8edf3f961d11f469cf17a453ad2f0e",
+        "target": "relation:assertion:09fc0db13d8a274c9252b76e698ef533970941dd32bbbb640227c0fb237eb1be",
+        "source_role": "claim",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
+        "assertion_id": "assertion:09fc0db13d8a274c9252b76e698ef533970941dd32bbbb640227c0fb237eb1be",
+        "type": "assertion_role",
+        "relationship": "question",
+        "label": "Question",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+            "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:25e50a40d52f6e6fa9eb67673e008b811377e80816c6575581af1973b9ee0887"
+          },
+          {
+            "role": "claim",
+            "id": "claim:9f8321e30e03e5b4757d2ca4cda330f3fe8edf3f961d11f469cf17a453ad2f0e"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-retained-selector-producer-contract"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+              "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-06T13:14:58.781210Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:09fc0db13d8a274c9252b76e698ef533970941dd32bbbb640227c0fb237eb1be:question:question:rh26-retained-selector-producer-contract",
+        "source": "question:rh26-retained-selector-producer-contract",
+        "target": "relation:assertion:09fc0db13d8a274c9252b76e698ef533970941dd32bbbb640227c0fb237eb1be",
+        "source_role": "question",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
       },
       {
         "id": "assertion:0a0a7362c0f67a428ba9990a9cac1e32310605fde129e0b6c5486b3867057303",
@@ -98018,6 +98715,192 @@
         "asserted_by": "",
         "recorded_at": null,
         "extraction": ""
+      },
+      {
+        "assertion_id": "assertion:1d31bb928801d8d76e61dadee85a43fb5341c85b5e41df5ea55f34477fc614be",
+        "type": "assertion_role",
+        "relationship": "artifact",
+        "label": "Artifact",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+            "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:25e50a40d52f6e6fa9eb67673e008b811377e80816c6575581af1973b9ee0887"
+          },
+          {
+            "role": "claim",
+            "id": "claim:95448ffcea1d82f5f22468c44480007fb7790f0cdfaa3f6542d2f737d13bb028"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-retained-selector-producer-contract"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+              "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-06T13:14:58.781210Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:1d31bb928801d8d76e61dadee85a43fb5341c85b5e41df5ea55f34477fc614be:artifact:artifact:25e50a40d52f6e6fa9eb67673e008b811377e80816c6575581af1973b9ee0887",
+        "source": "artifact:25e50a40d52f6e6fa9eb67673e008b811377e80816c6575581af1973b9ee0887",
+        "target": "relation:assertion:1d31bb928801d8d76e61dadee85a43fb5341c85b5e41df5ea55f34477fc614be",
+        "source_role": "artifact",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
+        "assertion_id": "assertion:1d31bb928801d8d76e61dadee85a43fb5341c85b5e41df5ea55f34477fc614be",
+        "type": "assertion_role",
+        "relationship": "claim",
+        "label": "Claim",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+            "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:25e50a40d52f6e6fa9eb67673e008b811377e80816c6575581af1973b9ee0887"
+          },
+          {
+            "role": "claim",
+            "id": "claim:95448ffcea1d82f5f22468c44480007fb7790f0cdfaa3f6542d2f737d13bb028"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-retained-selector-producer-contract"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+              "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-06T13:14:58.781210Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:1d31bb928801d8d76e61dadee85a43fb5341c85b5e41df5ea55f34477fc614be:claim:claim:95448ffcea1d82f5f22468c44480007fb7790f0cdfaa3f6542d2f737d13bb028",
+        "source": "claim:95448ffcea1d82f5f22468c44480007fb7790f0cdfaa3f6542d2f737d13bb028",
+        "target": "relation:assertion:1d31bb928801d8d76e61dadee85a43fb5341c85b5e41df5ea55f34477fc614be",
+        "source_role": "claim",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
+        "assertion_id": "assertion:1d31bb928801d8d76e61dadee85a43fb5341c85b5e41df5ea55f34477fc614be",
+        "type": "assertion_role",
+        "relationship": "question",
+        "label": "Question",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+            "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:25e50a40d52f6e6fa9eb67673e008b811377e80816c6575581af1973b9ee0887"
+          },
+          {
+            "role": "claim",
+            "id": "claim:95448ffcea1d82f5f22468c44480007fb7790f0cdfaa3f6542d2f737d13bb028"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-retained-selector-producer-contract"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+              "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/4e2eb65a04ac0fe8958e46b583750de9743b5a9e/lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-06T13:14:58.781210Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:1d31bb928801d8d76e61dadee85a43fb5341c85b5e41df5ea55f34477fc614be:question:question:rh26-retained-selector-producer-contract",
+        "source": "question:rh26-retained-selector-producer-contract",
+        "target": "relation:assertion:1d31bb928801d8d76e61dadee85a43fb5341c85b5e41df5ea55f34477fc614be",
+        "source_role": "question",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
       },
       {
         "id": "assertion:1d8e440f4e411268896665208f7a34e3e0694e2da4ca4665c5f73a1afa809d18",
@@ -168274,10 +169157,10 @@
       }
     ],
     "counts": {
-      "source_nodes": 861,
-      "source_assertions": 962,
-      "nodes": 1122,
-      "edges": 1484,
+      "source_nodes": 866,
+      "source_assertions": 965,
+      "nodes": 1130,
+      "edges": 1493,
       "dangling_assertions": 0
     },
     "dangling": [],
@@ -169067,7 +169950,7 @@
     "backlog_at": "2026-12-05T13:50:58.260284Z",
     "approval_gate": "approved",
     "authority": "Literature leads and standing questions are proposal material; they do not authorize research.",
-    "url": "https://github.com/bombadil-labs/research-lab/blob/8d7673b6fc23fa2c5a107207f4c18a90d26b5ed2/lab/factory/discovery/BACKLOG.json"
+    "url": "https://github.com/bombadil-labs/research-lab/blob/eaaff0b91ec3d2546c66e450ae542850f3dc492b/lab/factory/discovery/BACKLOG.json"
   },
   "cultivation": {
     "installed": true,
@@ -169095,7 +169978,7 @@
     "uses_with_measured_cost": 0,
     "inventory_items": 1,
     "next_pass_not_before": "2026-12-06T12:41:24.681053Z",
-    "pending_effect": true,
+    "pending_effect": false,
     "latest_pass": {
       "task_id": "maint:CURATOR-open-65d15db7-d0b8-8321-b40d-2034d9af8897-r1348",
       "mode": "prospect",

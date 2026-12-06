@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 1325,
+  "revision": 1326,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -107,101 +107,25 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-12-06T08:49:02.499883Z",
+    "enabled": true,
+    "epoch": "26f0879fa93a0946bec7966b6604ee2dda815ef13272db1a49e5ae9374830d6b",
+    "generation": 75,
+    "hours": 1,
+    "reason": "waiting-for-research",
+    "recovery_action": "restore",
+    "recovery_task_id": "maint:CURATOR-open-2208fecd-c6a4-8325-ab88-d5b0b3617f34-r1319",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "inventory_policy_version": 2,
     "epoch": "26f0879fa93a0946bec7966b6604ee2dda815ef13272db1a49e5ae9374830d6b",
     "evidence_epoch": "6089c26339a4c6b7516067eaee13abbf64a390e6398028e7b0e73cbf108997fd",
     "catalog_digest": "4e99013324104d29b5b09dd0a873a581960db316ef6e08e566097d4004287227",
     "items": [
-      {
-        "id": "prospect:method:ca833546af2907f1346622a8909af767176f75fdf51ab3fbc0a306302fe2a6c4",
-        "mode": "prospect",
-        "method_ref": {
-          "repository": "bombadil-labs/ym-frontier-lab",
-          "commit": "65f77136fbff4948d62e42c40639c7bdb85804a5",
-          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/METHODS.json",
-          "method_id": "finite-cptp-fixed-space-retraction",
-          "method_sha256": "1b7434120a941238fc7b35411dd9fdad6e29debb5ffc8b3168c4ab01e33a6926"
-        },
-        "scope": "Aaronson\u2013Watrous 2008 v1 Theorem 4: finite-dimensional CPTP linear map with explicitly represented rational complex natural superoperator matrix; symbolic exact matrix encoding. Output is a mathematical channel matrix, not an efficient physical circuit or a general infinite-dimensional construction.",
-        "review_state": "supported-within-scope",
-        "contributors": [
-          "W2"
-        ],
-        "evidence": [
-          {
-            "repository": "bombadil-labs/research-lab",
-            "commit": "7aab47b146d85fb7eed7193cf2c652e873b74f2c",
-            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/REPORT.md"
-          },
-          {
-            "repository": "bombadil-labs/research-lab",
-            "commit": "91f2dbf1e051bc7ccb4b7525d0f37e394adb899e",
-            "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/SOURCE-MANIFEST.json"
-          }
-        ],
-        "priority": 0,
-        "inspection_fingerprint": "06491f9acd56ced93023e62eda37c5c5a0cd48778d5494bbe13736b69b82aaaa",
-        "previously_inspected": false,
-        "status": "eligible",
-        "falsifier": "Contrary existing evidence or an unstated guard invalidates the stated scope.",
-        "stop": "No trials. New evidence needed -> bounded Graph Validation request."
-      },
-      {
-        "id": "prospect:method:288f61fa07cbe37d0e2794c1f3e2be34583d0401fa35824397a06cf01af4c43a",
-        "mode": "prospect",
-        "method_ref": {
-          "repository": "bombadil-labs/ym-frontier-lab",
-          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
-          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
-          "method_id": "summary-collision",
-          "method_sha256": "f3bb97cdad000146ec72408531e4d975697535d098e3a1613c3adeeccd818928"
-        },
-        "scope": "A supplied finite state collection with deterministic exact summaries and deterministic exact target answers. Exhaustive adequacy applies only if the collection exhausts the declared domain.",
-        "review_state": "supported-within-scope",
-        "contributors": [
-          "W2"
-        ],
-        "evidence": [
-          {
-            "repository": "bombadil-labs/ym-frontier-lab",
-            "commit": "02cdfb8547ccb3fadb9a944f5103c5d84c7b38e1",
-            "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md"
-          },
-          {
-            "repository": "bombadil-labs/ym-frontier-lab",
-            "commit": "5df8c5d5f814b7384c6e84f35e328b1a55f01b87",
-            "path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/REVIEW.md"
-          },
-          {
-            "repository": "bombadil-labs/ym-frontier-lab",
-            "commit": "66eec7540fc167afd4424c956d320aae8b91b785",
-            "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/REPORT.md"
-          },
-          {
-            "repository": "bombadil-labs/ym-frontier-lab",
-            "commit": "a2007394fce62d7caabab68682f61fa364586fb6",
-            "path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/REVIEW.md"
-          },
-          {
-            "repository": "bombadil-labs/ym-frontier-lab",
-            "commit": "9d0807ae5acc201d2a2069a97f7494dbd688c0b5",
-            "path": "lab/factory/work/RH26-B3/W2-RH26-B3-20261124T2225Z-v1/REPORT.md"
-          },
-          {
-            "repository": "bombadil-labs/ym-frontier-lab",
-            "commit": "c9a0cf4e3a96cb9a972f5a8455ebeeb6db3f4f7d",
-            "path": "lab/factory/reviews/RH26-B3-R-9d0807ae/W3-RH26-B3R-20261124T2345Z-v1/REVIEW.md"
-          }
-        ],
-        "priority": 100,
-        "inspection_fingerprint": "8aebcfe8efb26d37264670b741cd264409e9fe6bbbb4866a33826c6a5a2129a6",
-        "previously_inspected": true,
-        "status": "eligible",
-        "falsifier": "Contrary existing evidence or an unstated guard invalidates the stated scope.",
-        "stop": "No trials. New evidence needed -> bounded Graph Validation request."
-      },
       {
         "id": "prospect:method:75e264a42e9263757a458e825dffc75036dbd19bd1841932e666e9477c8652b3",
         "mode": "prospect",
@@ -462,26 +386,6 @@
     {
       "artifact": {
         "branch": "research/project-coordination",
-        "commit": "b062c2e97a7af4f90b6bddef8f0fb9c370b73fc5",
-        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-f955f8b4-0388-832f-9dc2-eb6aa12ea63b-r681/f955f8b4-0388-832f-9dc2-eb6aa12ea63b/CULTIVATION.json",
-        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-f955f8b4-0388-832f-9dc2-eb6aa12ea63b-r681/f955f8b4-0388-832f-9dc2-eb6aa12ea63b/METHODS.json",
-        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-f955f8b4-0388-832f-9dc2-eb6aa12ea63b-r681/f955f8b4-0388-832f-9dc2-eb6aa12ea63b/REPORT.md",
-        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-f955f8b4-0388-832f-9dc2-eb6aa12ea63b-r681/f955f8b4-0388-832f-9dc2-eb6aa12ea63b/RESULT.json"
-      },
-      "coverage_complete": true,
-      "epoch": "132c434a7cf4033a37370010062f6be01d651845bc467464c7da59de6f10d1e3",
-      "experiment_tasks": [],
-      "hours": 3,
-      "mode": "prospect",
-      "outcome": "waiting-for-research",
-      "remaining_eligible": 16,
-      "review_tasks": [],
-      "task_id": "maint:CURATOR-open-f955f8b4-0388-832f-9dc2-eb6aa12ea63b-r681",
-      "useful": false
-    },
-    {
-      "artifact": {
-        "branch": "research/project-coordination",
         "commit": "f4d2725b697cacb63f11a5573fa8feee513e73ac",
         "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-5ca379c7-e4ac-832f-a226-5fb34332d0e4-r703/5ca379c7-e4ac-832f-a226-5fb34332d0e4/CULTIVATION.json",
         "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-5ca379c7-e4ac-832f-a226-5fb34332d0e4-r703/5ca379c7-e4ac-832f-a226-5fb34332d0e4/METHODS.json",
@@ -698,23 +602,32 @@
       "review_tasks": [],
       "task_id": "maint:CURATOR-open-f6681adf-76ac-8321-9fe0-8fb5448b9e83-r1223",
       "useful": false
+    },
+    {
+      "artifact": {
+        "branch": "research/project-coordination",
+        "commit": "024baaec939082745fa3fda8627903e0e43a6e4d",
+        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-2208fecd-c6a4-8325-ab88-d5b0b3617f34-r1319/2208fecd-c6a4-8325-ab88-d5b0b3617f34/CULTIVATION.json",
+        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-2208fecd-c6a4-8325-ab88-d5b0b3617f34-r1319/2208fecd-c6a4-8325-ab88-d5b0b3617f34/METHODS.json",
+        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-2208fecd-c6a4-8325-ab88-d5b0b3617f34-r1319/2208fecd-c6a4-8325-ab88-d5b0b3617f34/REPORT.md",
+        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-2208fecd-c6a4-8325-ab88-d5b0b3617f34-r1319/2208fecd-c6a4-8325-ab88-d5b0b3617f34/RESULT.json"
+      },
+      "coverage_complete": true,
+      "epoch": "26f0879fa93a0946bec7966b6604ee2dda815ef13272db1a49e5ae9374830d6b",
+      "experiment_tasks": [],
+      "hours": 1,
+      "mode": "prospect",
+      "outcome": "waiting-for-research",
+      "remaining_eligible": 7,
+      "review_tasks": [],
+      "task_id": "maint:CURATOR-open-2208fecd-c6a4-8325-ab88-d5b0b3617f34-r1319",
+      "useful": false
     }
   ],
   "request_lineage": {},
   "noops": [],
-  "admissions": [
-    {
-      "task_id": "maint:CURATOR-open-2208fecd-c6a4-8325-ab88-d5b0b3617f34-r1319",
-      "worker_id": "CURATOR",
-      "pool": "maintenance",
-      "kind": "maintenance",
-      "admission_status": "held",
-      "accepted_checkpoints": 0,
-      "progress_status": "no-checkpoint-recorded",
-      "runtime_status": "not-established-by-admission"
-    }
-  ],
+  "admissions": [],
   "inventory_status": "current",
-  "inventory_source_revision": 1325,
+  "inventory_source_revision": 1326,
   "inventory_catalog_sha256": "4e99013324104d29b5b09dd0a873a581960db316ef6e08e566097d4004287227"
 }

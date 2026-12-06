@@ -1,8 +1,8 @@
 {
   "schema": "lab-discovery-backlog-v1",
   "authority": "proposal-only",
-  "version": 9,
-  "updated_at": "2026-12-05T13:50:58.260284Z",
+  "version": 10,
+  "updated_at": "2026-12-06T13:50:56.671328Z",
   "items": {
     "discovery:9966e36ce8568bbb7b63ef6e": {
       "id": "discovery:9966e36ce8568bbb7b63ef6e",
@@ -2463,6 +2463,22 @@
           "source_version": "unverified",
           "claim_status": "preprint",
           "disposition": "new"
+        },
+        {
+          "scan_id": "SCOUT-20261206-four-lane-v1",
+          "observed_at": "2026-12-06T13:50:11.756Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "8e541ecc37196d5d996bfa8e7f63a4b7a67841a0",
+            "path": "lab/factory/discovery/scans/SCOUT-20261206-four-lane-v1.json",
+            "blob_sha": "cc20c142ddb42dec639b5561f9bd6b8c5b34975f"
+          },
+          "candidate_digest": "594133a29aa53f35e58c2263d2d04de95af5e0fc163565765568dbc583116147",
+          "source_id": "arxiv:2611.22404",
+          "source_version": "unverified",
+          "claim_status": "preprint",
+          "disposition": "updated"
         }
       ],
       "current": {
@@ -2472,15 +2488,15 @@
           "url": "https://arxiv.org/abs/2611.22404",
           "version": "unverified",
           "published_at": "2026-11-17",
-          "accessed_at": "2026-12-05T13:49:41.859Z",
-          "locator": "Indexed author abstract and submission metadata at https://arxiv.cnoctave.top/abs/2611.22404; primary arXiv and proceedings DOI 10.4204/EPTCS.457.8 inaccessible. Mirror labels v1 but version not verified.",
-          "primary_read": "abstract-only",
-          "confidence": "uncertain"
+          "accessed_at": "2026-12-06T13:50:11.756Z",
+          "locator": "Primary arXiv /abs/2611.22404 rendered manuscript text \u00a7\u00a74.3\u20134.4, 5.1, 6, 7, 8 Table 1, 9; versioned HTML, abs/v1 and proceedings DOI unavailable; no exact version marker in inspected rendition.",
+          "primary_read": "full-text",
+          "confidence": "primary-inspected"
         },
         "claim_status": "preprint",
-        "source_claim": "Indexed abstract describes SYMAR, which preserves symbolic state identities while refining their region-indexed probability-bound functions, avoiding rebuilding incoming transitions when a region is refined. A heuristic And-Or search restricts refinement to property-relevant fragments and partial backups preserve reported interval soundness. Abstract reports up to 108-fold speedup against a PRISM probabilistic timed automata method; no benchmark or proof inspected.",
+        "source_claim": "Zone-valued bound functions updated in place, preimage refinement, AO* and deferred hull. Section 6 separates soundness at every iteration from convergence, not generally guaranteed for cycles. Table 1 reports firewire/impl T=15000: 234.70 s and 86,380 final game states vs 2.43 s and 37 generated search nodes, with 26,171 initial game states for the heuristic. For csma/full K=8, 24.61 s vs 26.62 s; heuristic solve dominates. No universal speedup.",
         "prior_art_baseline": "Counterexample-guided abstraction refinement, symbolic probabilistic timed automata verification, interval value bounds and heuristic graph search predate the source. Earlier lab symbolic observer discovery found valid rejection witnesses but no coverage advantage in its frozen search; no evidence that this method solves that problem.",
-        "lab_inference": "Interesting alternative to rebuilding the quotient when distinctions become relevant: attach finer distinctions to a value function within a stable symbolic identity. This may be a useful source-backed analogy for incremental graph cultivation, but the value functions can hide the same complexity and only property-specific behavior is preserved. Not a proposed graph mutation or RH connection.",
+        "lab_inference": "A sound incomplete interval is distinct from a converged decision: useful potential contract for incremental graph cultivation. Stable nodes alone are not a cost certificate; count internal pieces, initial heuristic and cyclic closure. No RH link.",
         "contribution_kind": "method",
         "concepts": [
           "adequacy",
@@ -2526,7 +2542,7 @@
             },
             "compositional_structure": {
               "level": 2,
-              "rationale": "Reported reuse of incoming transitions and interval backups; compositional guards uninspected."
+              "rationale": "Preimage/interval backup and hull preserve reported soundness, but cycle convergence remains open."
             },
             "cross_domain_transfer": {
               "level": 2,
@@ -2548,7 +2564,7 @@
             },
             "trivial_reencoding": {
               "status": "unknown",
-              "rationale": "Whether cost simply moves to symbolic functions requires source and matched-cost tests."
+              "rationale": "Benchmark includes losses as well as gains; full-cost comparison needed."
             }
           }
         },
@@ -2556,20 +2572,275 @@
           "question": "Does symbolic refinement avoid whole-graph rebuild while preserving property bounds at matched full cost?",
           "test": "First retrieve exact paper and one small published example. If approved, compare region split versus function refinement on a tiny fixed timed model, count touched nodes/edges, subregions and bound checks, with fixed stop after one property.",
           "control": "Identical property, model, tolerance and baseline PRISM-style split; include all stored function pieces, backup/search and verification cost.",
-          "falsifier": "Unsound interval or no full-cost improvement once function size, updates and verification are counted; stop if primary guards inaccessible.",
+          "falsifier": "Unsound interval, falsely claimed cyclic convergence, or no full-cost gain including initial abstraction and internal pieces.",
           "cost_estimate": "Unknown source access, region-function representation size, search, update and validation cost; abstract speedup not established."
         },
         "disposition": "watch",
-        "update_reason": "New-to-backlog abstract-level candidate, not ready to scope; source version and proof inaccessible.",
+        "update_reason": "Material primary text recovery adds nonconvergence boundary and counterexample to universal speedup. Exact version remains unverified; watch.",
         "aliases": []
       },
-      "observed_at": "2026-12-05T13:49:41.859Z",
+      "observed_at": "2026-12-06T13:50:11.756Z",
       "source_ref": {
         "repository": "bombadil-labs/research-lab",
         "branch": "research/discovery-scout",
-        "commit": "946e4c07cc4e1ff6e48da1eebf8a6c63e6298a4f",
-        "path": "lab/factory/discovery/scans/SCOUT-20261205-four-lane-v1.json",
-        "blob_sha": "3dbabc1520b0f83ca1724c9c18911c55a710d279"
+        "commit": "8e541ecc37196d5d996bfa8e7f63a4b7a67841a0",
+        "path": "lab/factory/discovery/scans/SCOUT-20261206-four-lane-v1.json",
+        "blob_sha": "cc20c142ddb42dec639b5561f9bd6b8c5b34975f"
+      }
+    },
+    "discovery:565b42c05e50c8f714b05068": {
+      "id": "discovery:565b42c05e50c8f714b05068",
+      "work_id": "arxiv:2611.28704",
+      "aliases": [],
+      "history": [
+        {
+          "scan_id": "SCOUT-20261206-four-lane-v1",
+          "observed_at": "2026-12-06T13:50:11.756Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "8e541ecc37196d5d996bfa8e7f63a4b7a67841a0",
+            "path": "lab/factory/discovery/scans/SCOUT-20261206-four-lane-v1.json",
+            "blob_sha": "cc20c142ddb42dec639b5561f9bd6b8c5b34975f"
+          },
+          "candidate_digest": "02da65dd714059ae747e2829592a3558fdd4b50db04fe6dfcf63f189bf9d5331",
+          "source_id": "arxiv:2611.28704",
+          "source_version": "v1",
+          "claim_status": "preprint",
+          "disposition": "new"
+        }
+      ],
+      "current": {
+        "source": {
+          "id": "arxiv:2611.28704",
+          "title": "Zero-Trust Formal Methods: AI Agents Build Verified Checkers for Untrusted Solvers",
+          "url": "https://arxiv.org/html/2611.28704v1",
+          "version": "v1",
+          "published_at": "2026-11-21",
+          "accessed_at": "2026-12-06T13:50:11.756Z",
+          "locator": "Version header, \u00a7\u00a7I, V-A\u2013C, IX-B\u2013C, conclusion and Generative AI Usage. Author claims, no artifact execution.",
+          "primary_read": "full-text",
+          "confidence": "primary-inspected"
+        },
+        "claim_status": "preprint",
+        "source_claim": "Tobias Philipp describes a certificate-based verification farm with Isabelle/HOL soundness specifications and separately implemented checkers, input-bound proof cones and distinct certified-relative verdicts. Reports 3,726 SMT queries certified and validated; six process-enforcement gaps found and regression fixes reported. Shared OS privilege and trusted parser/I/O/specification remain limitations.",
+        "prior_art_baseline": "Proof-carrying certificates, LRAT, verified SAT checkers, translation validation and independent implementations predate this work; lab already has immutable receipts, exact-result review and source-contract-cutset.",
+        "lab_inference": "A locally valid certificate is insufficient if bound to the wrong input or if a verdict conflates relative and absolute certification. Potential graph evidence contract: compare input binding and trust manifest to existing evidence layers. No claim lab has these bugs, no gateway modification.",
+        "contribution_kind": "method",
+        "concepts": [
+          "verification",
+          "source-dependency",
+          "adequacy",
+          "composition",
+          "independent-review",
+          "negative-knowledge"
+        ],
+        "algorithm_anchors": [
+          "backward-chaining",
+          "program-slicing"
+        ],
+        "standing_question_ids": [],
+        "mappings": [
+          {
+            "from": "SMT proof cone and live assertions",
+            "to": "input-bound certification verdict",
+            "relation": "retain assumption provenance and distinguish relative from full certification",
+            "preconditions": [
+              "trusted parsing and scope semantics",
+              "verified rule checker",
+              "exact original input binding"
+            ],
+            "losses": [
+              "soundness does not establish specification adequacy or completeness",
+              "trusted parser, I/O and compiler remain"
+            ]
+          }
+        ],
+        "wetness": {
+          "axes": {
+            "memory_futurity": {
+              "level": 0,
+              "rationale": "Not a dynamical memory result."
+            },
+            "remainder_closure": {
+              "level": 2,
+              "rationale": "Omitted assumptions alter verdict scope; proof cone retains dependencies."
+            },
+            "observer_representation": {
+              "level": 3,
+              "rationale": "Certificate, parsed input and emitted verdict explicitly distinguished."
+            },
+            "compositional_structure": {
+              "level": 3,
+              "rationale": "Translation and trust seams constrain composition."
+            },
+            "cross_domain_transfer": {
+              "level": 3,
+              "rationale": "Concrete audit contract for source-bound evidence, subject to comparison."
+            }
+          },
+          "exclusions": {
+            "frozen_short_cycle": {
+              "status": "not-applicable",
+              "rationale": "Formal verification."
+            },
+            "noise": {
+              "status": "not-applicable",
+              "rationale": "No stochastic claim."
+            },
+            "ahistorical": {
+              "status": "not-applicable",
+              "rationale": "No physical history claim."
+            },
+            "trivial_reencoding": {
+              "status": "pass",
+              "rationale": "Reported wrong-input certificates and process bypasses discriminate evidence; no cost superiority assumed."
+            }
+          }
+        },
+        "first_test": {
+          "question": "Does input binding and relative-certification distinction add an audit check beyond existing source contracts?",
+          "test": "If approved, compare one existing exact-result receipt and one published proof-cone example in a five-row trust-boundary ledger; no live edits or code download.",
+          "control": "Existing source-contract-cutset and exact receipt provenance; correct vs mismatched input paper examples.",
+          "falsifier": "Existing contracts already encode the distinctions or transfer conflates proof checker with lab review.",
+          "cost_estimate": "Unknown reviewer time, adapter effort, independent parser and specification checks; no paid compute."
+        },
+        "disposition": "candidate",
+        "update_reason": "New primary version inspected; method and negative boundaries, not independently verified.",
+        "aliases": []
+      },
+      "observed_at": "2026-12-06T13:50:11.756Z",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "8e541ecc37196d5d996bfa8e7f63a4b7a67841a0",
+        "path": "lab/factory/discovery/scans/SCOUT-20261206-four-lane-v1.json",
+        "blob_sha": "cc20c142ddb42dec639b5561f9bd6b8c5b34975f"
+      }
+    },
+    "discovery:e94462a645358baeae877d68": {
+      "id": "discovery:e94462a645358baeae877d68",
+      "work_id": "arxiv:2611.36631",
+      "aliases": [],
+      "history": [
+        {
+          "scan_id": "SCOUT-20261206-four-lane-v1",
+          "observed_at": "2026-12-06T13:50:11.756Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "8e541ecc37196d5d996bfa8e7f63a4b7a67841a0",
+            "path": "lab/factory/discovery/scans/SCOUT-20261206-four-lane-v1.json",
+            "blob_sha": "cc20c142ddb42dec639b5561f9bd6b8c5b34975f"
+          },
+          "candidate_digest": "5323a85c88df5a0e157f42f3a7c53b9d4f67eef81658dd3001dcbbeae94c330d",
+          "source_id": "arxiv:2611.36631",
+          "source_version": "unverified",
+          "claim_status": "preprint",
+          "disposition": "new"
+        }
+      ],
+      "current": {
+        "source": {
+          "id": "arxiv:2611.36631",
+          "title": "Composing Updates in Time and Space",
+          "url": "https://arxiv.org/abs/2611.36631",
+          "version": "unverified",
+          "published_at": "2026-11-26",
+          "accessed_at": "2026-12-06T13:50:11.756Z",
+          "locator": "Indexed abstract and mirrored first page https://borowiecki.dev/pdf/2611.36631#page=1; mirror submission 26 Nov, announcement index 30 Nov. Primary endpoints unavailable.",
+          "primary_read": "abstract-only",
+          "confidence": "uncertain"
+        },
+        "claim_status": "preprint",
+        "source_claim": "Chait-Roth, Namjoshi and Wies describe causal coherence for live process-network updates, an impossibility for strategies observing/controlling only updating components, and isolation-based composition subject to compatibility and commutativity.",
+        "prior_art_baseline": "Dynamic software updating, causal consistency, trace equivalence, isolation and compositional verification precede the work. Exact novelty unverified.",
+        "lab_inference": "Locally valid updates may be globally inadequate because remote unchanged components distinguish mixed-version activity. Potential boundary-summary contract for evolving distributed representations; no direct CRDT transfer or existing defect claimed.",
+        "contribution_kind": "negative-result",
+        "concepts": [
+          "composition",
+          "adequacy",
+          "graph-support",
+          "information-loss",
+          "counterexample"
+        ],
+        "algorithm_anchors": [],
+        "standing_question_ids": [],
+        "mappings": [
+          {
+            "from": "local process update",
+            "to": "network-level coherent update",
+            "relation": "reported conditional isolation and composition",
+            "preconditions": [
+              "retrieve exact primary theorem",
+              "match causal transaction semantics and compatibility/commutativity premises"
+            ],
+            "losses": [
+              "local observer misses remote interference",
+              "isolation may restrict transactions; CRDT semantics may differ"
+            ]
+          }
+        ],
+        "wetness": {
+          "axes": {
+            "memory_futurity": {
+              "level": 1,
+              "rationale": "Old/new transactions temporally distinguished; memory uninspected."
+            },
+            "remainder_closure": {
+              "level": 2,
+              "rationale": "Claimed remote interference is closure obstruction."
+            },
+            "observer_representation": {
+              "level": 3,
+              "rationale": "Local versus network causal observer central."
+            },
+            "compositional_structure": {
+              "level": 3,
+              "rationale": "Claimed modular composition directly relevant, unverified."
+            },
+            "cross_domain_transfer": {
+              "level": 2,
+              "rationale": "Potential distributed-system guard, no established mapping."
+            }
+          },
+          "exclusions": {
+            "frozen_short_cycle": {
+              "status": "not-applicable",
+              "rationale": "Software update correctness."
+            },
+            "noise": {
+              "status": "not-applicable",
+              "rationale": "No noise claim."
+            },
+            "ahistorical": {
+              "status": "not-applicable",
+              "rationale": "Causal traces rather than physical history."
+            },
+            "trivial_reencoding": {
+              "status": "unknown",
+              "rationale": "Isolation overhead inaccessible."
+            }
+          }
+        },
+        "first_test": {
+          "question": "What outside-component evidence distinguishes coherent from incoherent updates?",
+          "test": "Retrieve exact theorem; if approved compare one source-defined small network with local and isolation observers, retaining remote traces.",
+          "control": "Same transaction semantics and update with/without outside observation and commuting control.",
+          "falsifier": "No source-defined witness or incompatible trace semantics.",
+          "cost_estimate": "Unknown retrieval, causal trace enumeration, isolation latency and verification cost."
+        },
+        "disposition": "watch",
+        "update_reason": "New adjacent source with specific claimed obstruction; indexed abstract only.",
+        "aliases": []
+      },
+      "observed_at": "2026-12-06T13:50:11.756Z",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "8e541ecc37196d5d996bfa8e7f63a4b7a67841a0",
+        "path": "lab/factory/discovery/scans/SCOUT-20261206-four-lane-v1.json",
+        "blob_sha": "cc20c142ddb42dec639b5561f9bd6b8c5b34975f"
       }
     }
   },
@@ -3445,6 +3716,139 @@
         "path": "lab/factory/DISCOVERY.json",
         "blob_sha": "b825de87ce89d9fdec253291f8f145d3edabda0f"
       }
+    },
+    "SCOUT-20261206-four-lane-v1": {
+      "schema": "lab-discovery-receipt-v1",
+      "scan_id": "SCOUT-20261206-four-lane-v1",
+      "status": "accepted",
+      "scan_digest": "931dcbe98268d8a49fa2fa70482a9494978d2920120ffc799c0a12380769d548",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "8e541ecc37196d5d996bfa8e7f63a4b7a67841a0",
+        "path": "lab/factory/discovery/scans/SCOUT-20261206-four-lane-v1.json",
+        "blob_sha": "cc20c142ddb42dec639b5561f9bd6b8c5b34975f"
+      },
+      "recorded_at": "2026-12-06T13:50:56.671328Z",
+      "backlog_version": 10,
+      "counts": {
+        "new": 2,
+        "updated": 1,
+        "unchanged": 0,
+        "stale": 0,
+        "blocked_reopen": 0
+      },
+      "coverage": {
+        "window_start": "2026-11-06T13:50:11.756Z",
+        "window_end": "2026-12-06T13:50:11.756Z",
+        "status": "partial",
+        "queries": [
+          "December 2026 Riemann hypothesis Alpoge JustRH retained selector companion window correction proof reconstruction after:2026-11-06",
+          "arxiv November December 2026 state abstraction symbolic abstraction refinement probabilistic timed automata SYMAR after:2026-11-06",
+          "arxiv November December 2026 discrete history operators exact state space realization sequence memory Zhou Gao Li after:2026-11-06",
+          "arxiv November December 2026 memory coarse graining predictive states observability history closure after:2026-11-06",
+          "November December 2026 adaptive memory collective behavior synthetic multicellular learning erasure biology primary paper after:2026-11-06",
+          "arxiv December 2026 compositional semantics abstraction refinement counterexample representation after:2026-11-06",
+          "December 2026 arxiv memory dynamics coarse graining causal states predictive information non Markovian after:2026-11-06",
+          "December 2026 collective behaviour adaptive memory morphogenesis biological information processing primary research after:2026-11-06",
+          "November December 2026 arxiv compositional abstraction counterexample refinement automata verification information loss after:2026-11-06",
+          "\"Composing Updates in Time and Space\" 2611.36631",
+          "\"Temporally Abstract Bisimulation\" OR \"Efficient simulation of the generalized Langevin equation using a basis\" correction withdrawal revision",
+          "\"Individuality from information and intervention\" OR \"Noise-resilient collective order\" correction withdrawal revision"
+        ],
+        "primary_sources_checked": 13,
+        "limitations": [
+          "Main and coordination pinned; CONTROL/ADMISSION/discovery enabled; POOL r1377 running, paused_from null. All nine scout branch scan filenames have embedded receipts; Dec 5 accepted. No complete watermark; bounded rolling 30-day bootstrap, older coverage unverified.",
+          "Read open SQ-RH-UNDERSTANDING, RH26/HP26/graph context, unreviewed RETAIN26 result and reviewed JOINLAB26/SPREAD26-B syntheses, method catalog and graph. No stopped route reopened; no RH candidate because relevant companion work already under review and new GRH status alone does not establish new exact gap.",
+          "Primary works inspected or targeted: JustRH status, reconstruction correction ledger, GRH progress, SYMAR, DHO, multicellular memory, CLOVER, Composing Updates, Zero-Trust, GLE, temporal bisimulation, CA individuality, collective order. Incidental index hits used only for triage, some outside window. Sparse biology and memory lane returns.",
+          "SYMAR unversioned primary rendered manuscript sections inspected; exact version unavailable; watch. DHO primary endpoints and synthetic multicellular memory unavailable, no promotion. Composing Updates primary abstract/HTML unavailable; mirror only, watch.",
+          "Zero-Trust exact v1 HTML selected sections inspected, no independent artifact verification. GRH Dec 2 author status denies independent closure; no manuscript audit. No new verified correction/retraction for high-interest GLE, temporal bisimulation, CA individuality or collective order; sparse results cannot establish absence.",
+          "No experiments, derivations, downloaded research code, activation or graph mutation. Proposed tests only; full costs unknown."
+        ],
+        "context_refs": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1af20e0859dc8054d5bb2d319f6456ca9adb9728",
+            "path": "lab/factory/CONTROL.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1af20e0859dc8054d5bb2d319f6456ca9adb9728",
+            "path": "lab/factory/ADMISSION.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1af20e0859dc8054d5bb2d319f6456ca9adb9728",
+            "path": "lab/factory/DISCOVERY.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1af20e0859dc8054d5bb2d319f6456ca9adb9728",
+            "path": "lab/factory/engine/DISCOVERY.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1af20e0859dc8054d5bb2d319f6456ca9adb9728",
+            "path": "lab/factory/STANDING_QUESTIONS.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1af20e0859dc8054d5bb2d319f6456ca9adb9728",
+            "path": "lab/factory/research-programs/RH26-ARITHMETIC-OF-THE-REMAINDER.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1af20e0859dc8054d5bb2d319f6456ca9adb9728",
+            "path": "lab/factory/research-programs/HP26-SPECTRAL-STRUCTURE.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1af20e0859dc8054d5bb2d319f6456ca9adb9728",
+            "path": "lab/factory/research-programs/GRAPH-CULTIVATION.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "6c02ba348159f48b6cb427e7a3b53bb2a56c8942",
+            "path": "lab/factory/POOL.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "6c02ba348159f48b6cb427e7a3b53bb2a56c8942",
+            "path": "lab/factory/discovery/BACKLOG.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "6c02ba348159f48b6cb427e7a3b53bb2a56c8942",
+            "path": "lab/factory/knowledge/METHODS.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "6c02ba348159f48b6cb427e7a3b53bb2a56c8942",
+            "path": "lab/factory/knowledge/GRAPH.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "4e2eb65a04ac0fe8958e46b583750de9743b5a9e",
+            "path": "lab/factory/work/RETAIN26-A1/W1-RETAIN26-A1-20261206T1307Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "c986286a4a28ad43ddb9e8497d7f45b310106f23",
+            "path": "lab/factory/decisions/JOINLAB26-A1-R-a758d03f-S/W3-JOINLAB26-synthesis-20261204-r1288-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "dce50104be7d0d4e9074fb13ac0bbb50c41a298e",
+            "path": "lab/factory/decisions/SPREAD26-B1-R-4fd4fac6-S/W1-SPREAD26-B1-synthesis-20261206-r1357-v1/REPORT.md"
+          }
+        ]
+      },
+      "policy_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "1af20e0859dc8054d5bb2d319f6456ca9adb9728",
+        "path": "lab/factory/DISCOVERY.json",
+        "blob_sha": "b825de87ce89d9fdec253291f8f145d3edabda0f"
+      }
     }
   },
   "ranking": [
@@ -3473,6 +3877,12 @@
       "pareto_tier": 2
     },
     {
+      "id": "discovery:565b42c05e50c8f714b05068",
+      "readiness": "ready-to-scope",
+      "pareto_scope": "ready-to-scope",
+      "pareto_tier": 3
+    },
+    {
       "id": "discovery:68dd51bc990e59c90869183f",
       "readiness": "ready-to-scope",
       "pareto_scope": "ready-to-scope",
@@ -3497,13 +3907,13 @@
       "pareto_tier": 2
     },
     {
-      "id": "discovery:9966e36ce8568bbb7b63ef6e",
+      "id": "discovery:cc3a79cba1d3b552de296eea",
       "readiness": "watch",
       "pareto_scope": "watch",
       "pareto_tier": 2
     },
     {
-      "id": "discovery:cc3a79cba1d3b552de296eea",
+      "id": "discovery:e94462a645358baeae877d68",
       "readiness": "watch",
       "pareto_scope": "watch",
       "pareto_tier": 2
@@ -3515,16 +3925,16 @@
       "pareto_tier": 2
     },
     {
-      "id": "discovery:f591d6f72be8dcbe529e14d8",
+      "id": "discovery:a52d712ead7dc990577821ff",
       "readiness": "watch",
       "pareto_scope": "watch",
       "pareto_tier": 2
     },
     {
-      "id": "discovery:a52d712ead7dc990577821ff",
+      "id": "discovery:9966e36ce8568bbb7b63ef6e",
       "readiness": "watch",
       "pareto_scope": "watch",
-      "pareto_tier": 2
+      "pareto_tier": 3
     },
     {
       "id": "discovery:3a96b56a1aaee52a0af4ef76",
@@ -3534,6 +3944,12 @@
     },
     {
       "id": "discovery:df25e246fa577a848db59f7f",
+      "readiness": "watch",
+      "pareto_scope": "watch",
+      "pareto_tier": 3
+    },
+    {
+      "id": "discovery:f591d6f72be8dcbe529e14d8",
       "readiness": "watch",
       "pareto_scope": "watch",
       "pareto_tier": 3
@@ -3574,5 +3990,5 @@
     },
     "policy_digest": "73442ffce7e2820301df98e3e32297b34150c43641766d567c9e73a8626020b4"
   },
-  "digest": "6bcc04fd1b50604552e5b9b550a8934f5a10181637202363ca7f71135ac74946"
+  "digest": "937e0b4cac9ca71fa93f4c6b5737fefbdd3288481332f3f33c44e2f783007f2b"
 }

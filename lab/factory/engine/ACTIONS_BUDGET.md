@@ -8,7 +8,17 @@ Automatic GitHub-hosted admission and dashboard jobs are disabled. The trusted r
 
 Manual hosted runs remain an explicit operator recovery option and consume the remaining allowance. Workers must not dispatch, re-enable or rerun old hosted jobs as a normal response to an unprocessed command. A rerun can reuse an older resolved workflow and bypass the new automatic-job gate; it remains an explicit cost-bearing operator choice. Keep durable commands and original IDs; never replace an unknown outcome with a new command, bypass admission, or edit canonical state directly. The budget hold is deliberate and must not be treated as an operational failure to auto-repair.
 
-The resident, health and curator automations retain their saved prompts and schedules. Their original enabled states may be restored only through the explicit connector rollout below, after an accepted canonical resume receipt. Read fresh canonical state and scheduler records for current status. No calendar-based automatic restart, paid-service purchase, spending-limit increase or repository visibility change is included.
+The resident, health and curator automations retain their saved prompts and schedules and are held again after the scheduled-runtime check below. Their enabled states may be restored only after a supported scheduled execution path is verified and a new exact canonical resume authorization is accepted. The earlier r1417 resume is historical and cannot release this later hold. Read fresh canonical state and scheduler records for current status. No calendar-based automatic restart, paid-service purchase, spending-limit increase or repository visibility change is included.
+
+## Scheduled-runtime hold after the rollout check
+
+The actual W2 occurrence scheduled for 2026-12-06T21:25Z completed with a capability blocker: its environment reports no `exec_command`, `write_stdin` or `apply_patch`. It preserved its original admission and both proposal files, and submitted no command. The successful manual front-desk connector trial does not establish scheduled-worker compatibility.
+
+All five existing automations were disabled again at 2026-12-06T21:40Z, with their exact prompts, schedules, models and settings preserved. The new immutable pause authorization is `lab/factory/authorizations/pause-scheduled-runtime-20261206T2141Z-v1.json`; verify its accepted canonical receipt for the actual pause revision. This hold supersedes the earlier resume rollout. Do not restart workers merely because the earlier r1417 resume receipt exists.
+
+A bounded Vercel Sandbox probe successfully ran Python and verified private-file bytes, then stopped after 49.147 seconds. Each remote tool call took about 5–7 seconds. The current serial gateway/file protocol would multiply that latency, so no remote facade or recurring sandbox allocation was deployed. The existing manual connector remains available to the front desk with its normal authority and receipt checks.
+
+Before any further resume, verify a real execution-capable scheduled environment or a dedicated self-hosted runner and its command-to-receipt handoff. Preserve W2's original saved work and recovery rules; do not replace its proposal or act as W2. See [the observed blocker](../maintenance/actions-budget-20261206/SCHEDULED_RUNTIME_BLOCKER.json) and [the concrete runner plan](../maintenance/actions-budget-20261206/RUNNER_PLAN.md).
 
 ## Measured cause
 
@@ -32,12 +42,12 @@ The dashboard should be built alongside a verified gateway refresh or on demand 
 - Billing semantics: https://docs.github.com/en/actions/how-tos/monitor-workflows/view-job-execution-time.
 - Job timing sample: https://github.com/bombadil-labs/research-lab/actions/runs/47683478847.
 
-## Explicit connector rollout
+## Earlier connector rollout — historical and superseded
 
 The full paused live invocation `connector-d884c4f52cfe44f0a1efa1e6280d1e90` completed successfully at `2026-12-06T20:10:26.361895Z`: 948 bridge operations, no failures, canonical revision 1416 still paused. Its actual authenticated account, trusted source manifest and published diagnostic are recorded in [ROLLOUT.json](../maintenance/actions-budget-20261206/ROLLOUT.json). The first cold pass took about 33 minutes including full projection rebuilding and controller pauses; this is observed runtime, not Actions billing.
 
 The reviewed archive prefetch uses the existing hash-checked cache and unchanged full state hydration. It downloads only referenced immutable objects in parallel and can reuse verified objects within a workspace. It does not change admission, scientific state, reducer, canonical CAS or receipt rules.
 
-Explicit resume authorization: `lab/factory/authorizations/resume-connector-budget-20261206T2012Z-v1.json`. Keep all five schedules disabled until its exact accepted receipt is verified at an immutable coordination commit and a fresh POOL read confirms running mode. The new invocation must have passed real identity, trusted source, full hydration and canonical publication checks. Then restore only the original enabled flags. A known projection tail can finish independently under existing CAS; an unresolved write outcome cannot be treated as success. Preserve that invocation's main pin while it is finishing.
+The earlier resume authorization `lab/factory/authorizations/resume-connector-budget-20261206T2012Z-v1.json` was accepted at r1417, and the five original enabled flags were restored after verified canonical readback. The subsequent receipt-metadata repair completed successfully at 2026-12-06T21:23:57.016233Z with canonical revision 1418 unchanged. Those events remain valid history; they do not authorize release of the later scheduled-runtime hold.
 
-The first actual scheduled worker connector handoff remains a separate observation to verify. W2's original proposal files are durable and its original task/run identity must be preserved; the rollout record contains the exact source paths. No worker may submit a replacement on W2's behalf.
+The first substantive scheduled W2 wake exposed the missing execution tools described above and submitted no command. W2's original proposal files remain durable, and its original task/run identity and recovery checks must be preserved. No worker may submit a replacement on W2's behalf. Any future rollout requires a proven scheduled execution path, a new explicit resume authorization and its accepted receipt, and fresh running-state readback before the original enabled flags are restored.

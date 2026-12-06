@@ -90,6 +90,31 @@ an exact blob SHA. Retrieve that immutable Git blob and verify its size/hash
 under the existing reader rules. Content still unavailable or incomplete after
 that fallback is a read failure, never an empty queue.
 
+## Current gateway transport and quiet status
+
+The December 6 [budget repair](ACTIONS_BUDGET.md) supersedes older saved-prompt
+instructions to rely on push-triggered or scheduled GitHub Actions. Read the
+current [connector host contract](CONNECTOR_HOST.md) before submitting a new
+command or resolving a pending original command. An authorized worker may run
+the verified gateway adapter under its actual connected account; the gateway
+still derives each command's worker principal from its immutable registered
+lane. Running the host never makes the worker FRONT_DESK or supplies admission.
+
+A routine status check reads the fresh canonical snapshot directly. Do not
+create an `inspect` command solely to learn whether work is available. When an
+actual command is needed, preserve its original ID and payload, publish it in
+the assigned lane, run the installed connector gateway, and verify the exact
+receipt before acting. An unfinished adapter call resumes its saved transport
+state; a lost remote write result remains unknown until canonical readback.
+Do not dispatch, re-enable or rerun an old hosted Actions job as a routine fallback; a rerun can reuse a pre-hold workflow definition. If the required
+local execution or connector tools are unavailable, report that specific
+capability limitation and leave the command honestly pending.
+
+A genuine paused state remains a hold in either runtime. Source preparation
+and operational observations are not permission to resume research or change a
+schedule. The original first-clock and scheduler-occurrence rules above remain
+unchanged; capture them before preparing any runtime checkout.
+
 ## Scheduler output is a separate observation
 
 `run_details.last_run` and `run_details.latest_result` may describe different

@@ -1,5 +1,15 @@
 # Admission v3/v4 — operational protocol
 
+**Gateway execution (December 6, budget repair):** automatic GitHub-hosted
+admission and dashboard runs are disabled. The explicitly opted-in
+[connector host](CONNECTOR_HOST.md) executes the same verified trusted-main
+admission code through the authenticated GitHub connection. It uses actual
+connector account/repository evidence, canonical compare-and-swap and the same
+immutable commands and accepted receipts. The [budget hold](ACTIONS_BUDGET.md)
+remains deliberate until its verified rollout and front-desk resume. A worker
+must not dispatch a hosted workflow as a routine substitute or claim that a
+connector sweep alone admits work.
+
 **Fresh operational reports (December 4, Myk-authorized):** follow
 [WORKER_REPORTING.md](WORKER_REPORTING.md). Read a fresh canonical snapshot
 immediately before current-status claims, include invocation/state provenance,
@@ -89,7 +99,7 @@ cannot perform either transition. This does not activate the HP26 plan.
 **Repository identity (November 25, 2026):** the canonical private repository is
 `bombadil-labs/research-lab`, GitHub repository ID `1457475334`. During the rename,
 `bombadil-labs/ym-frontier-lab` is accepted only as the previous name of that same
-repository. The gateway checks both the Actions repository name and numeric ID.
+repository. The Actions host checks its runtime repository name and numeric ID; the connector host checks the actual connected repository response and the same numeric ID.
 Historical commit pins, source records, receipts and method digests are retained;
 new references may use the current name. See
 [REPOSITORY_RENAME.md](REPOSITORY_RENAME.md) for locator/identity compatibility.
@@ -163,7 +173,7 @@ authoritative; no worker command lane may approve its own migration.
 The existing canonical POOL and v3 claims must never be edited manually.
 
 
-The state machine is code in machine.py; runner.py is its GitHub Actions host; knowledge.py validates finding bundles and rebuilds attributed graph/SQLite views. No new hosted service or paid model is required. This protocol supersedes direct handwritten POOL transitions when ADMISSION.enabled is true.
+The state machine is code in machine.py; runner.py supplies its shared admission host, with authenticated Actions and opted-in connector entry points; knowledge.py validates finding bundles and rebuilds attributed graph/SQLite views. No new hosted service or paid model is required. This protocol supersedes direct handwritten POOL transitions when ADMISSION.enabled is true.
 
 ## Worker cycle
 

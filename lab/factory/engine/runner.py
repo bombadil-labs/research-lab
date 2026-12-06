@@ -1,5 +1,6 @@
-"""GitHub Actions host adapter. Inputs are data; only code from main is executed.
-The GitHub account is authenticated by Actions; branch lanes identify workers.
+"""Trusted admission host. Inputs are data; only verified main code is executed.
+Actions and the opted-in connector host authenticate their actual account; branch
+lanes identify workers.
 Shared account/repository write access is NOT adversarial worker isolation.
 """
 from __future__ import annotations
@@ -885,7 +886,7 @@ def scan_inbox(api,config,diagnostics):
         items=[i for i in tree['tree'] if i.get('type')=='blob' and i['path'].startswith(INBOX+'/') and i['path'].endswith('.json')]
         for item in sorted(items,key=lambda i:i['path']):
             command_id=Path(item['path']).stem;index_key=worker+'/'+command_id
-            source={'branch':branch,'commit':commit,'path':item['path'],'blob_sha':item['sha'],'github_actor':os.environ.get('GITHUB_ACTOR','')}
+            source={'branch':branch,'commit':commit,'path':item['path'],'blob_sha':item['sha'],'github_actor':getattr(api,'actor',None) or os.environ.get('GITHUB_ACTOR','')}
             identity={'worker':worker,'blob_sha':item['sha']}
             if ID.fullmatch(command_id):identity['command_id']=command_id
             seen=index['commands'].get(index_key)
@@ -963,11 +964,21 @@ def scan_inbox(api,config,diagnostics):
     return receipts
 
 
-def main(api,diagnostics):
+def main(api,diagnostics,invocation=None):
     diagnostics.stage('configuration')
     config,_=api.json('main','lab/factory/ADMISSION.json');require(config,'Admission config missing')
-    event_name=os.environ.get('GITHUB_EVENT_NAME');event=json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
-    require(os.environ.get('GITHUB_ACTOR') in config['allowed_github_actors'],'Untrusted GitHub invocation')
+    if invocation is None:
+        event_name=os.environ.get('GITHUB_EVENT_NAME');event=json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
+        require(os.environ.get('GITHUB_ACTOR') in config['allowed_github_actors'],'Untrusted GitHub invocation')
+    else:
+        # The separate connector entry validates actual tool-returned identity,
+        # repository, trusted source and explicit policy before reaching here.
+        # It never populates or impersonates the Actions environment.
+        actor,event_name,event=invocation.authorize(config)
+        require(event_name=='connector' and event=={},'Invalid connector event')
+        api.actor=actor
+        diagnostics.data['host_invocation']=invocation.provenance()
+        diagnostics.data['event']='connector'
     api.invocation_authorized=True
     if event_name=='workflow_dispatch':
         inputs=event.get('inputs',{});op=inputs.get('operation','inspect')

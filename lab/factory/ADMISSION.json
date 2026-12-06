@@ -5,7 +5,7 @@
   "allowed_github_actors": [
     "mbilokonsky"
   ],
-  "runtime": "GitHub Actions; trusted code checked out from main",
+  "runtime": "Verified trusted-main gateway via authenticated GitHub connector; manual-only GitHub Actions recovery",
   "queue": "research/project-coordination:lab/factory/POOL.json",
   "protocol": "main:lab/factory/engine/PROTOCOL.md",
   "source_trust": "Authenticated repository account and branch lanes; not separately credentialed worker identities",
@@ -33,5 +33,15 @@
       "dashboard": "source data remains a projection; may lag newest POOL task transitions"
     },
     "human_control": "manual workflow_dispatch only; worker inbox cannot impersonate front desk"
+  },
+  "connector_host": {
+    "schema": "lab-connector-host-v1",
+    "enabled": true,
+    "repository_id": "1457475334",
+    "allowed_actor_ids": [
+      "603525"
+    ],
+    "authorization_ref": "main:lab/factory/engine/ACTIONS_BUDGET.md",
+    "scope": "December 6 user-authorized replacement of frequent hosted Actions execution. Preserve canonical pause until a verified connector rollout and existing front-desk resume receipt."
   }
 }

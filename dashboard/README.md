@@ -59,10 +59,12 @@ immutable source links remain available. Missing optional sources are reported;
 failed reads, malformed JSON, or digest mismatches fail the build rather than
 pretending the queue is empty. The projector has no canonical write path.
 
-The existing `Refresh lab dashboard` workflow retains its push triggers and
-`:17` / `:47` hourly fallback schedule. It commits only changed `data.json` to
-main; Vercel's existing Git integration deploys main. No worker schedule was
-changed for the Observatory. GitHub and deployment queues can delay delivery.
+Automatic GitHub-hosted dashboard refreshes are disabled under the December 6
+[Actions budget repair](../lab/factory/engine/ACTIONS_BUDGET.md). The
+[connector refresh](CONNECTOR_REFRESH.md) provides an explicit on-demand path
+using the existing source-pinned projector and privacy checks. It publishes only
+changed `data.json`; Vercel's existing Git integration deploys main. This adds no
+recurring refresh schedule. Deployment queues can delay delivery.
 
 While visible, the page checks the published snapshot every minute. It displays
 the source snapshot time, canonical revision, and the time the browser checked.
@@ -70,9 +72,10 @@ Operations separately shows the latest recorded scientific evidence and health
 scan. A snapshot older than 90 minutes is flagged. A failed refresh retains the
 last readable snapshot with a warning; it never relabels old data as fresh.
 
-The main input pin is the latest commit affecting the projector or its main
-source files, excluding generated `data.json`. A data-only commit therefore
-cannot create an endless refresh loop. Builds of unchanged input are stable.
+The connector records its exact reviewed main source commit and coordination
+commit. It looks through commits proven to change only generated `data.json`,
+so publishing a snapshot cannot itself create another input change. Builds of
+unchanged input are stable.
 
 ## Privacy and deployment
 
@@ -129,3 +132,4 @@ The Observatory has no shared notes, collaborative pin lists, historical graph
 replay, automated hypothesis generation, or live scheduler probe. Those need
 separate contracts and evidence sources. This release makes the existing record
 usable without creating a second source of research authority.
+

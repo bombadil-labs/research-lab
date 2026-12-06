@@ -14,6 +14,8 @@ on:
       - 'lab/factory/CONTROL.json'
       - 'lab/factory/knowledge/methods/**'
       - '.github/workflows/lab-v4-pr.yml'
+      - 'dashboard/connector-refresh.js'
+      - 'dashboard/*.mjs'
 
 permissions:
   contents: read
@@ -36,3 +38,5 @@ jobs:
         run: python3 -m unittest discover -s lab/factory/tests -v
       - name: Verify connector source preparation and transport
         run: node --test lab/factory/tests/test_connector_*.js
+      - name: Verify connector dashboard privacy and publication
+        run: node --test dashboard/test-connector-refresh.mjs

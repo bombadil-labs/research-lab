@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 1400,
-  "updated_at": "2026-12-06T16:27:47.103633Z",
+  "revision": 1401,
+  "updated_at": "2026-12-06T16:31:07.118360Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Preparing one proposal slate for new research; authorized work, cultivation and independent visitors continue.",
+  "summary": "New research awaits explicit selection of proposal options: WITNESSMAP26-A. Authorized work, cultivation and independent visitors continue; no new agenda is activated.",
   "active_assignment": null,
   "questions": [
     {
@@ -1848,33 +1848,43 @@
   "latest_synthesis_url": "https://github.com/bombadil-labs/research-lab/blob/e06cebe8699084c5415bc33a98ac500ec102708a/lab/factory/decisions/SELECTOR26-A1-R-bb402b7f-S/W1-SELECTOR26-A1-synthesis-20261206-r1397-v1/REPORT.md",
   "outbox_status_counts": {
     "not-required": 43,
-    "pending": 38,
+    "pending": 39,
     "superseded": 47,
     "verified": 198
   },
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
-    "ordinary": 1,
+    "ordinary": 0,
     "maintenance": 0,
     "visitor": 0,
     "with_accepted_checkpoints": 0,
     "ready_tasks": 1,
-    "admissions": [
-      {
-        "task_id": "ideate:W2-ideate-post-SELECTOR26-r1399-20261206-v1",
-        "worker_id": "W2",
-        "pool": "ordinary",
-        "kind": "ideate",
-        "admission_status": "held",
-        "accepted_checkpoints": 0,
-        "progress_status": "no-checkpoint-recorded",
-        "runtime_status": "not-established-by-admission"
-      }
-    ]
+    "admissions": []
   },
   "proposal_gate": {
-    "status": "preparing_proposal",
+    "status": "awaiting_selection",
     "scope": "new-research",
-    "task_id": "ideate:W2-ideate-post-SELECTOR26-r1399-20261206-v1"
+    "proposal_commit": "be5a6abe8044413852d9ad1af48ac006a567deaa",
+    "proposed_ids": [
+      "WITNESSMAP26-A"
+    ],
+    "background_obligations": [
+      {
+        "kind": "maintenance",
+        "question_id": "graph-validation",
+        "status": "ready",
+        "target_commit": null,
+        "target_methods": [
+          {
+            "commit": "0084d26d274c177dd0d341eb0b0414ba467adfc4",
+            "method_id": "representation-interface-gate",
+            "method_sha256": "375389aab85afadb3e3d3933d9134aca399ec1790184f22735f8889127eb20de",
+            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-5acad3b4-c910-8333-96b2-db0cbb226293/5acad3b4-c910-8333-96b2-db0cbb226293/METHODS.json",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ],
+        "task_id": "maint:CURATOR-open-6b193227-542c-8321-8fad-714e41aa19c8-r1383"
+      }
+    ]
   }
 }

@@ -120,6 +120,41 @@ Only the middle term remains unpaid in this estimate. The implication from
 Q* to the ordinary triple still separately adopts the decomposition theorem
 and order of limits specified in the preceding note.
 
+## Cross-box cancellation does not supply the missing saving
+
+Follow-up check, December 5, 2026. The positive parts in Q* might appear to
+discard useful cancellation between boxes. In fact their removal changes the
+normalized target by only o(1). Write t_-=max(-t,0). For the original energy,
+
+    E_U=D_U+G_U>=0,       hence (G_U)_-<=D_U.
+
+With e_U=|G_U-G_U^*|, the negative-part function is 1-Lipschitz, so
+
+    (G_U^*)_-<=D_U+e_U.
+
+The diagonal estimate in the smooth-coefficient note and (5) therefore give
+
+    L^zeta X^(-2) sum N(G_U^*)_-
+      <<_{theta,chi} L^zeta U^(-1/2)
+           +L^(1+zeta)/z+L^(2+zeta)U^(-1/2)=o(1).              (7)
+
+Consequently Q* is equivalent both to the signed aggregate tending to zero,
+and to the aggregate of the absolute values of the box sums tending to zero:
+
+    L^zeta X^(-2) sum N G_U^* ->0,
+    L^zeta X^(-2) sum N |G_U^*| ->0.                           (8)
+
+Indeed, t_+=t+t_- and |t|=t+2t_-. The absolute value in (8) is taken
+**after** each whole signed box sum, not on its row pairs or individual terms.
+The restriction defining G_U^* need not itself preserve a Gram matrix; the
+paid error e_U is essential to the argument.
+
+This is a limitation of a proposed strategy, not a cancellation estimate or
+a weaker arithmetic premise. Summing positive and negative boxes cannot
+produce a material saving: their entire negative mass is already negligible.
+The remaining task is to make the positive mass small, using the arithmetic
+inside the actual boxes. The statement retains fixed R before X, as above.
+
 ## What remains, and the next useful check
 
 The surviving rows are coprime, and the prime supports of the four affine
@@ -138,7 +173,7 @@ argument. Rerunning their counts is not a further research step.
 
 This is a written elementary deduction. No numerical experiment, formal proof
 compilation, full audit of the adopted decomposition, or independent lab
-assessment is claimed. Requested lab check: assess (2)--(6), separately from
+assessment is claimed. Requested lab check: assess (2)--(8), separately from
 the still-open Q* estimate.
 
 Attribution: source session `codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a`.
@@ -146,5 +181,8 @@ The coefficient construction and adopted decomposition retain Pouly's
 attribution in the preceding note. `/root/binary_transfer_audit` and
 `/root/derivative_check` each identified and checked the common-row-factor
 bound. `/root` derived the affine-overlap count and assembled this note; both
-agents checked that count and its normalization. All are preparation
-contributors, not independent lab reviewers.
+agents checked that count and its normalization. For the follow-up (7)--(8),
+`/root/quartic_next_step` identified the nonnegative-energy argument; `/root`
+extended it through the paid exclusions and checked the deduction. Both read
+the final addition. All are preparation contributors, not independent lab
+reviewers.

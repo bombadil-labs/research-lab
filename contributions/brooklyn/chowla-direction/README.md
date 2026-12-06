@@ -5,7 +5,15 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**Latest written deduction (December 5):**
+**Latest written deduction (December 6):** the
+[smooth-column restriction](QUARTIC-SHARED-PRIMES.md#restricting-the-columns-smooth-part-to-subpower-size)
+pays for restricting the full smooth part of the column to
+`Y=exp(4 (log X)^zeta log log X)=X^o(1)`. Its full normalized quartic error
+is `O((log X)^(2zeta-3))=o(1)`. The remaining sum has three large rough
+variables and a subpower smooth multiplier, with the original signs and
+cuts. This is a structural simplification; cancellation remains unproved.
+
+**Preceding written deduction (December 5):**
 [shared-prime exclusions](QUARTIC-SHARED-PRIMES.md) bound the entire contribution
 from noncoprime rows and from shared primes above z among the four affine
 values. Their absolute error vanishes after the required full box sum.

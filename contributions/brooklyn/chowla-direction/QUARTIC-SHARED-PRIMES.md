@@ -5,6 +5,10 @@ assessment. Two exceptional parts of the direct quartic sum have a negligible
 **absolute** contribution at its required normalization. This is a counting
 bound, not cancellation of the remaining Liouville signs. No novelty is claimed.
 
+December 6 follow-up: the column's full z-smooth part can also be restricted
+to X^o(1), with a paid absolute error. This leaves three large rough variables
+and a subpower smooth multiplier in the quartic target below.
+
 ## Statement with the actual coefficients and cuts
 
 Use the definitions and fixed-parameter conventions of
@@ -155,6 +159,99 @@ produce a material saving: their entire negative mass is already negligible.
 The remaining task is to make the positive mass small, using the arithmetic
 inside the actual boxes. The statement retains fixed R before X, as above.
 
+## Restricting the column's smooth part to subpower size
+
+Let s_z(n) be the full z-smooth part of n, including all powers of primes
+at most z. Set
+
+    Y=exp(4 log z log L)=exp(4 L^zeta log L)=X^o(1).
+
+All parameters remain fixed before X tends to infinity. In particular,
+Y<W=X^(1/100) eventually. Define G_U^{*,Y}(M,N) by imposing the additional
+condition s_z(n)<=Y in G_U^*. We prove that this restriction preserves Q*
+up to a vanishing absolute error at its full normalization.
+
+The needed smooth-number tail, uniformly for sigma>=1, is
+
+    sum_{P^+(s)<=z, s>Y} s^(-sigma) << L^(zeta-4).              (9)
+
+Put alpha=1/log z. Rankin's inequality bounds the left side by
+
+    Y^(-alpha) product_{p<=z}(1-p^(-sigma+alpha))^(-1).
+
+For sufficiently large X, alpha<1/4. The product is largest at sigma=1.
+Its log ratio to product_{p<=z}(1-1/p)^(-1) is
+
+    O(sum_{p<=z} (p^alpha-1)/p)
+      =O(alpha sum_{p<=z} (log p)/p)=O(1),
+
+since alpha log p<=1. The classical Mertens product bound and the elementary
+Chebyshev bound sum_{p<=z}(log p)/p=O(log z) give a product O(log z).
+Finally Y^(-alpha)=L^(-4), proving (9). This is the same Rankin device
+used in [Pouly, Section 2](https://hexagonmath.org/pdf/2611.01200v1) at the
+larger threshold W. The application here pays the smaller threshold through
+our coefficient and quartic normalizations; no new sieve method is claimed.
+
+Every discarded column is a multiple of some smooth s>Y. Counting multiples
+and allowing repeated counting gives
+
+    #{N<n<=2N : s_z(n)>Y}
+      <=2N sum_{P^+(s)<=z, s>Y} 1/s << N L^(zeta-4).
+
+There are at most M^2 ordered row pairs, and each summand has magnitude at
+most one. Dropping all other gates only enlarges this counting bound. Hence
+
+    |G_U^*-G_U^{*,Y}| << M^2 N L^(zeta-4),
+    L^zeta X^(-2) sum N|G_U^*-G_U^{*,Y}|
+      << L^(2zeta-3)=o(1).                                    (10)
+
+The second line uses the original O(L) boxes and MN comparable to X; it
+does not add another partition over smooth multipliers. Positive-part
+Lipschitz therefore makes Q* equivalent to
+
+    L^zeta X^(-2) sum N max(G_U^{*,Y},0) ->0.                  (Qsmooth)
+
+Neither target is proved. In Qsmooth write n=sq with s=s_z(n)<=Y and
+P^-(q)>z. The rows m,r with nonzero coefficient exceed sqrt(U) and are
+z-rough. Since N>sqrt(U)/2 for these boxes,
+
+    q>sqrt(U)/(2Y)>X^(theta/4)
+
+eventually. Thus m,r,q are all large rough variables. The four signs become
+lambda(msq+1)lambda(msq+2)lambda(rsq+1)lambda(rsq+2). The row coefficients,
+gcd(m,r)=1 condition, shared-prime gates and both moving product cuts remain
+exactly as before. No pairwise coprimality involving q is asserted.
+
+For completeness, the restriction also has a paid cost in the original S_U.
+With sigma=1+1/L, the preceding coefficient note's exact identity
+B_U(sq)=-f(s)F_U(q) for q>1, B_U(s)=0, and its global F_U-square bound give
+
+    H_tail:=sum_{n<=2X, s_z(n)>Y}|B_U(n)|^2/n
+      <<_{theta,chi} L^(zeta-4).                               (11)
+
+Indeed, replace n^(-1) by at most (2X)^(1/L)n^(-sigma), factor into the
+smooth-s tail (9) and sum_q F_U(q)^2/q^sigma, and enlarge the latter to all q.
+If S_U^Y retains only s_z(n)<=Y, harmonic Cauchy and |b_U|,|K|<=1 give
+
+    sum_{n<=2X} n|sum_{X<mn<=2X}b_U(m)K(m,n)|^2
+      <=4X^2 sum_{n<=2X}1/n << X^2 L,
+    |S_U-S_U^Y| <<_{theta,chi} X L^((zeta-3)/2)=o(X).          (12)
+
+On actual B_U-support, q>sqrt(U): for 1<q<=sqrt(U), all its divisors lie
+where chi=1, so F_U(q)=sum_{d|q}mu(d)=0. This stronger support fact must
+not be transferred to the enlarged quartic energy, where only the weaker
+lower bound above has been proved. For s<=Y<W the retained coefficient is
+-lambda(s)F_U(q); its smooth sign is not discarded.
+
+This localization supplies no sign cancellation or improvement to the
+previous quartic saving exponent. The multiplier s still grows with X.
+A theorem for each fixed s is insufficient without uniformity and the
+required summed error: sum_{P^+(s)<=z,s<=Y}1/s can cost O(L^zeta).
+Keep that mass and every original weight when testing a new rough-variable
+estimate. For a finite family of U_j, choose X large enough for all j;
+R remains fixed before X. The new task is cancellation on this restricted
+family, not another repetition of the smooth-tail count.
+
 ## What remains, and the next useful check
 
 The surviving rows are coprime, and the prime supports of the four affine
@@ -173,8 +270,8 @@ argument. Rerunning their counts is not a further research step.
 
 This is a written elementary deduction. No numerical experiment, formal proof
 compilation, full audit of the adopted decomposition, or independent lab
-assessment is claimed. Requested lab check: assess (2)--(8), separately from
-the still-open Q* estimate.
+assessment is claimed. Requested lab check: assess (2)--(12) and the
+Qsmooth equivalence, separately from the still-open cancellation estimate.
 
 Attribution: source session `codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a`.
 The coefficient construction and adopted decomposition retain Pouly's
@@ -185,4 +282,7 @@ agents checked that count and its normalization. For the follow-up (7)--(8),
 `/root/quartic_next_step` identified the nonnegative-energy argument; `/root`
 extended it through the paid exclusions and checked the deduction. Both read
 the final addition. All are preparation contributors, not independent lab
-reviewers.
+reviewers. For the December 6 localization, `/root/quartic_next_step`
+derived the smooth-tail and quartic restriction; `/root` assembled the
+addition, and `/root/derivative_check` checked the coefficient-tail bound.
+The Rankin method retains Pouly's attribution above.

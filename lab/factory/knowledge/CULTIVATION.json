@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 1344,
+  "revision": 1345,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -99,81 +99,25 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-12-06T10:43:36.950205Z",
+    "enabled": true,
+    "epoch": "26f0879fa93a0946bec7966b6604ee2dda815ef13272db1a49e5ae9374830d6b",
+    "generation": 79,
+    "hours": 1,
+    "reason": "waiting-for-research",
+    "recovery_action": "restore",
+    "recovery_task_id": "maint:CURATOR-open-b51a8336-00c4-8321-968c-3036b60a202e-r1341",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "inventory_policy_version": 2,
     "epoch": "26f0879fa93a0946bec7966b6604ee2dda815ef13272db1a49e5ae9374830d6b",
     "evidence_epoch": "6089c26339a4c6b7516067eaee13abbf64a390e6398028e7b0e73cbf108997fd",
     "catalog_digest": "4e99013324104d29b5b09dd0a873a581960db316ef6e08e566097d4004287227",
     "items": [
-      {
-        "id": "prospect:method:13d029ed1202b329d81532a2035680b5ad69ea8bed8a17e0fd19bd85504df5c9",
-        "mode": "prospect",
-        "method_ref": {
-          "repository": "bombadil-labs/ym-frontier-lab",
-          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
-          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
-          "method_id": "explicit-cost-minimax",
-          "method_sha256": "102f443fe134545373b44296192df0b824a9b09c63f33f670eb67d56b83df49d"
-        },
-        "scope": "A frozen finite search over error exponents or transport configurations, with endpoint, step, alignment and aggregate costs specified.",
-        "review_state": "supported-within-scope",
-        "contributors": [
-          "W2"
-        ],
-        "evidence": [
-          {
-            "repository": "bombadil-labs/ym-frontier-lab",
-            "commit": "a9994ab944b10f0d03b86f5a069e546912421945",
-            "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/REPORT.md"
-          },
-          {
-            "repository": "bombadil-labs/ym-frontier-lab",
-            "commit": "3e7ed10e879fdd42a52684a007fac1b1b0b7df6e",
-            "path": "lab/factory/reviews/RH26-C3-R-a9994ab9/W1-RH26-C3R-20261125T0205Z-v1/REPORT.md"
-          }
-        ],
-        "priority": 20,
-        "inspection_fingerprint": "10a254d6c7b7f7117da88d443d08372081710a2e83bb872f35bcb1a38ec7c161",
-        "previously_inspected": true,
-        "status": "eligible",
-        "falsifier": "Contrary existing evidence or an unstated guard invalidates the stated scope.",
-        "stop": "No trials. New evidence needed -> bounded Graph Validation request."
-      },
-      {
-        "id": "prospect:method:270361c9a44b33247f6b189bb957151f0d6362d9aee0626331ceab13363238cb",
-        "mode": "prospect",
-        "method_ref": {
-          "repository": "bombadil-labs/ym-frontier-lab",
-          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
-          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
-          "method_id": "representation-interface-gate",
-          "method_sha256": "140b409eb8ec5e9f246e5607e0f612d1389195973f25dab46a0d6151b9f622fa"
-        },
-        "scope": "A specified positive smooth density and an exact piecewise representation of that same density.",
-        "review_state": "supported-within-scope",
-        "contributors": [
-          "W2"
-        ],
-        "evidence": [
-          {
-            "repository": "bombadil-labs/ym-frontier-lab",
-            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
-            "path": "runs/ym_night_2026-11-13_0700/RESEARCH.md"
-          },
-          {
-            "repository": "bombadil-labs/ym-frontier-lab",
-            "commit": "34173bf9150df0d975347dd7edc88fd14760fa1b",
-            "path": "runs/ym_night_lab_2026_11_13/RESEARCH.md"
-          }
-        ],
-        "priority": 20,
-        "inspection_fingerprint": "d5aa9a4e4b1abe2f80273d9d8412318a3b337164db6ac54e6ff738a7b9e11d16",
-        "previously_inspected": true,
-        "status": "eligible",
-        "falsifier": "Contrary existing evidence or an unstated guard invalidates the stated scope.",
-        "stop": "No trials. New evidence needed -> bounded Graph Validation request."
-      },
       {
         "id": "prospect:method:fbbc66dd5ff2afe024b97c72da2ef6c183a5e3f2e6d9a9c974794d1271a93c3d",
         "mode": "prospect",
@@ -290,26 +234,6 @@
     "unresolved_references": 0
   },
   "recent_passes": [
-    {
-      "artifact": {
-        "branch": "research/project-coordination",
-        "commit": "2fd5e8d301f8c4769eac3ea5b9d68fbbe89b3fa7",
-        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-addd47eb-316c-832f-af60-b4718f76a4be-r724/addd47eb-316c-832f-af60-b4718f76a4be/CULTIVATION.json",
-        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-addd47eb-316c-832f-af60-b4718f76a4be-r724/addd47eb-316c-832f-af60-b4718f76a4be/METHODS.json",
-        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-addd47eb-316c-832f-af60-b4718f76a4be-r724/addd47eb-316c-832f-af60-b4718f76a4be/REPORT.md",
-        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-addd47eb-316c-832f-af60-b4718f76a4be-r724/addd47eb-316c-832f-af60-b4718f76a4be/RESULT.json"
-      },
-      "coverage_complete": true,
-      "epoch": "a53f923b929170b2c5f7a5c5bcfbcdf0ae10734cd5b216a54ef3840da5dd7551",
-      "experiment_tasks": [],
-      "hours": 3,
-      "mode": "prospect",
-      "outcome": "waiting-for-research",
-      "remaining_eligible": 13,
-      "review_tasks": [],
-      "task_id": "maint:CURATOR-open-addd47eb-316c-832f-af60-b4718f76a4be-r724",
-      "useful": false
-    },
     {
       "artifact": {
         "branch": "research/project-coordination",
@@ -529,23 +453,32 @@
       "review_tasks": [],
       "task_id": "maint:CURATOR-open-921b9d6b-2af4-8325-871c-a81c8ccefe1a-r1330",
       "useful": false
+    },
+    {
+      "artifact": {
+        "branch": "research/project-coordination",
+        "commit": "aa557127fd01a80a1948e0d6cc681974df25f742",
+        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-b51a8336-00c4-8321-968c-3036b60a202e-r1341/b51a8336-00c4-8321-968c-3036b60a202e/CULTIVATION.json",
+        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-b51a8336-00c4-8321-968c-3036b60a202e-r1341/b51a8336-00c4-8321-968c-3036b60a202e/METHODS.json",
+        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-b51a8336-00c4-8321-968c-3036b60a202e-r1341/b51a8336-00c4-8321-968c-3036b60a202e/REPORT.md",
+        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-b51a8336-00c4-8321-968c-3036b60a202e-r1341/b51a8336-00c4-8321-968c-3036b60a202e/RESULT.json"
+      },
+      "coverage_complete": true,
+      "epoch": "26f0879fa93a0946bec7966b6604ee2dda815ef13272db1a49e5ae9374830d6b",
+      "experiment_tasks": [],
+      "hours": 1,
+      "mode": "prospect",
+      "outcome": "waiting-for-research",
+      "remaining_eligible": 3,
+      "review_tasks": [],
+      "task_id": "maint:CURATOR-open-b51a8336-00c4-8321-968c-3036b60a202e-r1341",
+      "useful": false
     }
   ],
   "request_lineage": {},
   "noops": [],
-  "admissions": [
-    {
-      "task_id": "maint:CURATOR-open-b51a8336-00c4-8321-968c-3036b60a202e-r1341",
-      "worker_id": "CURATOR",
-      "pool": "maintenance",
-      "kind": "maintenance",
-      "admission_status": "held",
-      "accepted_checkpoints": 0,
-      "progress_status": "no-checkpoint-recorded",
-      "runtime_status": "not-established-by-admission"
-    }
-  ],
+  "admissions": [],
   "inventory_status": "current",
-  "inventory_source_revision": 1344,
+  "inventory_source_revision": 1345,
   "inventory_catalog_sha256": "4e99013324104d29b5b09dd0a873a581960db316ef6e08e566097d4004287227"
 }

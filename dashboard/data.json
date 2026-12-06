@@ -2,37 +2,37 @@
   "schema": "bombadil-observatory-v1",
   "meta": {
     "repository": "bombadil-labs/research-lab",
-    "coordination_commit": "9f569f4e168ff1941ee8e23b5ea363a08fc6cec0",
+    "coordination_commit": "9af3a832526824381e7e484dfbd21e99966f1580",
     "main_commit": "dd85337473a91ad34b1c37869530b294351d6247",
-    "revision": 1309,
-    "snapshot_at": "2026-12-06T01:28:17-05:00",
-    "state_updated_at": "2026-12-06T06:25:08.513110Z",
+    "revision": 1316,
+    "snapshot_at": "2026-12-06T07:03:05Z",
+    "state_updated_at": "2026-12-06T07:02:23.339263Z",
     "evidence_at": "2026-12-06T06:07:56.167191Z",
-    "last_result_at": "2026-12-06T06:07:56.167191Z",
-    "feed_total": 353,
+    "last_result_at": "2026-12-06T06:47:17.660209Z",
+    "feed_total": 354,
     "feed_limit": 60,
     "feed_count": 60,
     "sources": [
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "9f569f4e168ff1941ee8e23b5ea363a08fc6cec0",
+        "commit": "9af3a832526824381e7e484dfbd21e99966f1580",
         "path": "lab/factory/POOL.json",
         "label": "Canonical queue",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/9f569f4e168ff1941ee8e23b5ea363a08fc6cec0/lab/factory/POOL.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/9af3a832526824381e7e484dfbd21e99966f1580/lab/factory/POOL.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "9f569f4e168ff1941ee8e23b5ea363a08fc6cec0",
+        "commit": "9af3a832526824381e7e484dfbd21e99966f1580",
         "path": "lab/factory/knowledge/METHODS.json",
         "label": "Method catalog",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/9f569f4e168ff1941ee8e23b5ea363a08fc6cec0/lab/factory/knowledge/METHODS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/9af3a832526824381e7e484dfbd21e99966f1580/lab/factory/knowledge/METHODS.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "9f569f4e168ff1941ee8e23b5ea363a08fc6cec0",
+        "commit": "9af3a832526824381e7e484dfbd21e99966f1580",
         "path": "lab/factory/knowledge/GRAPH.json",
         "label": "Knowledge graph",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/9f569f4e168ff1941ee8e23b5ea363a08fc6cec0/lab/factory/knowledge/GRAPH.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/9af3a832526824381e7e484dfbd21e99966f1580/lab/factory/knowledge/GRAPH.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
@@ -52,18 +52,18 @@
   "lab": {
     "mode": "running",
     "enabled": true,
-    "approval_gate": "preparing_proposal",
+    "approval_gate": "approved",
     "counts": {
-      "programs_total": 59,
-      "programs_open": 0,
-      "tasks_total": 400,
+      "programs_total": 60,
+      "programs_open": 1,
+      "tasks_total": 402,
       "tasks_ready": 0,
       "tasks_admitted": 1,
       "tasks_blocked": 0,
-      "tasks_completed": 395,
+      "tasks_completed": 397,
       "review_pending": 0,
       "accepted_checkpoints": 0,
-      "pending_effects": 34
+      "pending_effects": 35
     },
     "checkpoint_coverage": "current-admissions",
     "pools": {
@@ -72,7 +72,7 @@
         "capacity": 3
       },
       "scientific": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 2
       },
       "maintenance": {
@@ -169,20 +169,20 @@
       {
         "id": "W1",
         "role": "research",
+        "state": "admitted",
+        "task_id": "SPREAD26-A1",
+        "runtime": "unknown",
+        "progress_at": "2026-12-06T07:02:23.339263Z",
+        "checkpoint_count": 0
+      },
+      {
+        "id": "W2",
+        "role": "research",
         "state": "unassigned",
         "task_id": null,
         "runtime": "unknown",
         "progress_at": null,
         "checkpoint_count": null
-      },
-      {
-        "id": "W2",
-        "role": "research",
-        "state": "admitted",
-        "task_id": "ideate:W2-ideate-r1308-20261206T0624Z-v1",
-        "runtime": "unknown",
-        "progress_at": null,
-        "checkpoint_count": 0
       },
       {
         "id": "W3",
@@ -433,6 +433,13 @@
         "status": "pending",
         "summary": "",
         "task_id": ""
+      },
+      {
+        "id": "W2-select-SPREAD26-A-r1311-20261206-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "status": "pending",
+        "summary": "",
+        "task_id": ""
       }
     ],
     "health": {
@@ -442,6 +449,63 @@
     "execution_note": "An admission is permission to work, not evidence of a live process. Accepted checkpoints and results are reported separately."
   },
   "programs": [
+    {
+      "id": "rh26-interlacing-prime-spread-budget-delta",
+      "code": "RH26",
+      "title": "Interlacing Prime Spread Budget Delta",
+      "domain": "Source-local documentary mathematics; principal-zeta conventional reconstruction",
+      "status": "ready",
+      "standing_project": false,
+      "phase": "Research admitted",
+      "summary": "not-applicable: frozen design only",
+      "task_ids": [
+        "plan:rh26-interlacing-prime-spread-budget-delta:W2-select-SPREAD26-A-r1311-20261206-v1",
+        "SPREAD26-A1"
+      ],
+      "active_tasks": [
+        "SPREAD26-A1"
+      ],
+      "latest_at": "2026-12-06T07:02:23.339263Z",
+      "latest_finding": {
+        "title": "What precisely changes when the December 6 PR40 derivation replaces the separate auxiliary-prime spread input in JustRH, and why can the base-spread allowance move into a lower-order term without supplying the other arithmetic witnesses?",
+        "summary": "not-applicable: frozen design only",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/1f5b2d3bb3902c645474d6f555ca95d7f292a7e7/lab/factory/decisions/plan%3Arh26-interlacing-prime-spread-budget-delta%3AW2-select-SPREAD26-A-r1311-20261206-v1/W3-SPREAD26-plan-20261206T0643Z-v1/REPORT.md",
+        "at": "2026-12-06T06:47:17.660209Z",
+        "type": "plan"
+      },
+      "links": {
+        "packet": null,
+        "synthesis": null
+      },
+      "milestones": [
+        {
+          "id": "plan",
+          "label": "Plan",
+          "state": "recorded"
+        },
+        {
+          "id": "research",
+          "label": "Investigate",
+          "state": "admitted"
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "state": "not-recorded"
+        },
+        {
+          "id": "synthesis",
+          "label": "Synthesize",
+          "state": "not-recorded"
+        }
+      ],
+      "standing_question_ids": [
+        "SQ-RH-UNDERSTANDING"
+      ],
+      "units_consumed": 0,
+      "units_limit": null,
+      "decision": null
+    },
     {
       "id": "graph-validation",
       "code": "GRAPH",
@@ -527,7 +591,7 @@
       "active_tasks": [],
       "latest_at": "2026-12-04T08:46:37.122583Z",
       "latest_finding": {
-        "title": "Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation.",
+        "title": "Maint:CURATOR Open F6681adf 76ac 8321 9fe0 8fb5448b9e83 R1223",
         "summary": "Empty admitted audit inventory; awaiting authorized research selection; no new scientific assessment.",
         "url": "https://github.com/bombadil-labs/research-lab/blob/87655f5c54a3f2c1ee2c4a7fe6adf2bfc2798a3e/lab/factory/cultivation/runs/maint%3ACURATOR-open-f6681adf-76ac-8321-9fe0-8fb5448b9e83-r1223/f6681adf-76ac-8321-9fe0-8fb5448b9e83/REPORT.md",
         "at": "2026-12-04T08:46:37.122583Z",
@@ -28711,7 +28775,7 @@
     {
       "id": "maint:CURATOR-open-f6681adf-76ac-8321-9fe0-8fb5448b9e83-r1223",
       "question_id": "graph-validation",
-      "title": "Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation.",
+      "title": "Maint:CURATOR Open F6681adf 76ac 8321 9fe0 8fb5448b9e83 R1223",
       "kind": "maintenance",
       "status": "completed",
       "canonical_status": "completed",
@@ -28724,7 +28788,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-04T08:46:37.122583Z",
       "progress_at": null,
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "Empty admitted audit inventory; awaiting authorized research selection; no new scientific assessment.",
       "verdict": "Empty admitted audit inventory; awaiting authorized research selection; no new scientific assessment.",
@@ -28761,19 +28825,19 @@
       "packet": null,
       "review": null,
       "blocker": "",
-      "stop": "Missing evidence, new experiment, incomplete scan or permission issue is not a no-op.",
-      "success": "Immutable REPORT, RESULT, METHODS and CULTIVATION dispositions; all uncertainty and contrary evidence retained.",
+      "stop": "",
+      "success": "",
       "depends_on": [],
       "parent_task_ids": [],
       "target_task": "",
       "target_commit": "",
       "priority": 40,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "plan:rh26-sparse-mesh-window-transport:W3-select-meshlab26-20261204-r1229-v2",
       "question_id": "rh26-sparse-mesh-window-transport",
-      "title": "What additional quantitative control makes a sufficiently dense but sparse mesh of arithmetic witnesses adequate for the continuous-window analytic criterion, and exactly which arithmetic obligations remain?",
+      "title": "Plan:Rh26 Sparse Mesh Window Transport:W3 Select Meshlab26 20261204 R1229 V2",
       "kind": "plan",
       "status": "completed",
       "canonical_status": "completed",
@@ -28786,7 +28850,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-04T08:59:10.158750Z",
       "progress_at": null,
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "not-applicable: frozen design only",
       "verdict": "not-applicable: frozen design only",
@@ -28823,14 +28887,14 @@
       "packet": null,
       "review": null,
       "blocker": "",
-      "stop": "Stop after this one documentary unit, independent review and terminal synthesis. Stop negative or narrow if the six exact pins cannot be retrieved, the new call sites do not instantiate the stated lemma, the explicit-formula dependency cannot be adequately described, or the result adds no distinction beyond existing reviewed whole-window contracts. No proof validation, new arithmetic supplier, wider scan of other JustRH repairs, new analytic derivation, human study or automatic further unit. Preserve open arithmetic realization as open; do not claim the earlier formal theorem has changed.",
-      "success": "One documentary unit, exact independent review and terminal synthesis only. Read the old source at 7d044e21da7faabb3d201017988f4e5554368994 and merged PR #37 snapshot 26359d2c32e95e5a602e051c6d450006950a0317 in jimjamzola/RH-Alpoge-Reconstruction. Freeze these six blob identities before substantive work: old JustRH/sec2_criterion.tex d3c612ba2da4e67f9d4621b822ad8c2945c828dc; old JustRH/sec6_arithmetic_bound.tex 39ab00a3efb933ed404c3a1ccb184d5db499a896; old JustRH/sec18_assembly.tex 6e56f0a5e63397f02d88b2a9d71d3adfeb527f08; merged corresponding files 23d58fee3a7f239d9c0cfa730cd63a54a3983cf2, abc1a76069193cb53328a78b0da5745ca46a6aea, bb32d7bd6829e9e5fad2d506b7a2fbc01d05d067. Read issue #30 (https://github.com/jimjamzola/RH-Alpoge-Reconstruction/issues/30, mutable discussion; submission attributes Codex assistance) and PR #37 (https://github.com/jimjamzola/RH-Alpoge-Reconstruction/pull/37) as historical provenance, not immutable proof evidence. Audit actual old/merged definitions of G and mesh contracts, theorem thm:window-criterion, lem:sparse-sampling (merged §2 lines 568 onward), cor:power-sampling and call sites in §§6/18. Identify the stated explicit-formula input |psi(t)-t| <= A t^Theta log²(2t) and its cited justification, the exact one-sided G(y)/y propagation identity and sign, the uniform node gap bound K u^(1-kappa), Theta as a supremum not necessarily attained, the intermediate exponent and log absorption in the contradiction, endpoint/inner-window treatment for fixed kth powers, and distinct mesh exponent kappa_epsilon versus positive budget margin delta_epsilon. Read the cited explicit-formula source if accessible; if not, state that premise as cited but not independently audited. Compare the old/merged exact hypotheses and preserve all unchanged arithmetic requirements, fixed primes per window, uniform node bounds and same compatible witnesses at each node. Controls are source-defined guard comparisons only: (i) arbitrary unbounded points do not supply the mesh guard; (ii) kappa=0 does not yield the stated strict exponent improvement; (iii) point-dependent/nonuniform constants do not meet the stated window contract. No new counterexample construction, derivation, experiments, numerical computation, Lean compilation, proof repair or external write. Record whether the previous whole-window consumer remains unchanged while the supplier contract is relaxed; do not equate G with the formal Gm F or claim this applies to the GRH proof without a separate source correspondence. Independent reviewer checks six pinned blobs, the actual merged proof and changed call sites, conditionality, and the explicit source limitations. If source provenance excludes a resident, use visitor-first exact review/fallback only with actual eligible independence. Prior substantive design contributor W2 excluded from independent review.",
+      "stop": "",
+      "success": "",
       "depends_on": [],
       "parent_task_ids": [],
       "target_task": "",
       "target_commit": "",
       "priority": 30,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "MESHLAB26-A1",
@@ -30341,18 +30405,16 @@
       "question_id": "",
       "title": "Ideate:W2 Ideate R1308 20261206T0624Z V1",
       "kind": "ideate",
-      "status": "admitted",
-      "canonical_status": "running",
-      "owner": "W2",
-      "recorded_owner": "W2",
-      "admitted_workers": [
-        "W2"
-      ],
-      "active_attempt_count": 1,
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
       "runtime": "unknown",
       "created_at": null,
-      "admitted_at": "2026-12-06T06:25:08.513110Z",
-      "completed_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-06T06:31:38.586873Z",
       "progress_at": null,
       "checkpoint_count": 0,
       "admitted_checkpoint_count": 0,
@@ -30360,11 +30422,34 @@
       "verdict": "",
       "review_status": "unreviewed",
       "recorded_review_status": "",
-      "contributors": [],
+      "contributors": [
+        "W2"
+      ],
       "evidence_class": "",
       "no_continuation": null,
-      "url": null,
-      "artifact": null,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/1807f8bdd722bf23b61298ff409f52dc771ae6f0/lab/factory/proposals/exhaustion-20261206-r1308/W2-ideate-post-JOINLAB26-20261206T0624Z-v1/corrected-v2/PROPOSALS.md",
+      "artifact": {
+        "commit": "1807f8bdd722bf23b61298ff409f52dc771ae6f0",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/1807f8bdd722bf23b61298ff409f52dc771ae6f0/lab/factory/proposals/exhaustion-20261206-r1308/W2-ideate-post-JOINLAB26-20261206T0624Z-v1/corrected-v2/PROPOSALS.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/1807f8bdd722bf23b61298ff409f52dc771ae6f0/lab/factory/proposals/exhaustion-20261206-r1308/W2-ideate-post-JOINLAB26-20261206T0624Z-v1/corrected-v2/PROPOSALS.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1807f8bdd722bf23b61298ff409f52dc771ae6f0",
+            "path": "lab/factory/proposals/exhaustion-20261206-r1308/W2-ideate-post-JOINLAB26-20261206T0624Z-v1/corrected-v2/PROPOSALS.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/1807f8bdd722bf23b61298ff409f52dc771ae6f0/lab/factory/proposals/exhaustion-20261206-r1308/W2-ideate-post-JOINLAB26-20261206T0624Z-v1/corrected-v2/PROPOSALS.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1807f8bdd722bf23b61298ff409f52dc771ae6f0",
+            "path": "lab/factory/proposals/exhaustion-20261206-r1308/W2-ideate-post-JOINLAB26-20261206T0624Z-v1/corrected-v2/PROPOSALS.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/1807f8bdd722bf23b61298ff409f52dc771ae6f0/lab/factory/proposals/exhaustion-20261206-r1308/W2-ideate-post-JOINLAB26-20261206T0624Z-v1/corrected-v2/PROPOSALS.json"
+          }
+        ]
+      },
       "packet": null,
       "review": null,
       "blocker": "",
@@ -30376,9 +30461,139 @@
       "target_commit": "",
       "priority": null,
       "archived_detail": false
+    },
+    {
+      "id": "plan:rh26-interlacing-prime-spread-budget-delta:W2-select-SPREAD26-A-r1311-20261206-v1",
+      "question_id": "rh26-interlacing-prime-spread-budget-delta",
+      "title": "What precisely changes when the December 6 PR40 derivation replaces the separate auxiliary-prime spread input in JustRH, and why can the base-spread allowance move into a lower-order term without supplying the other arithmetic witnesses?",
+      "kind": "plan",
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-06T06:47:17.660209Z",
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "not-applicable: frozen design only",
+      "verdict": "not-applicable: frozen design only",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "W3"
+      ],
+      "evidence_class": "administrative source-pinned frozen-option copy",
+      "no_continuation": false,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/1f5b2d3bb3902c645474d6f555ca95d7f292a7e7/lab/factory/decisions/plan%3Arh26-interlacing-prime-spread-budget-delta%3AW2-select-SPREAD26-A-r1311-20261206-v1/W3-SPREAD26-plan-20261206T0643Z-v1/REPORT.md",
+      "artifact": {
+        "commit": "1f5b2d3bb3902c645474d6f555ca95d7f292a7e7",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/1f5b2d3bb3902c645474d6f555ca95d7f292a7e7/lab/factory/decisions/plan%3Arh26-interlacing-prime-spread-budget-delta%3AW2-select-SPREAD26-A-r1311-20261206-v1/W3-SPREAD26-plan-20261206T0643Z-v1/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/1f5b2d3bb3902c645474d6f555ca95d7f292a7e7/lab/factory/decisions/plan%3Arh26-interlacing-prime-spread-budget-delta%3AW2-select-SPREAD26-A-r1311-20261206-v1/W3-SPREAD26-plan-20261206T0643Z-v1/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1f5b2d3bb3902c645474d6f555ca95d7f292a7e7",
+            "path": "lab/factory/decisions/plan:rh26-interlacing-prime-spread-budget-delta:W2-select-SPREAD26-A-r1311-20261206-v1/W3-SPREAD26-plan-20261206T0643Z-v1/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/1f5b2d3bb3902c645474d6f555ca95d7f292a7e7/lab/factory/decisions/plan%3Arh26-interlacing-prime-spread-budget-delta%3AW2-select-SPREAD26-A-r1311-20261206-v1/W3-SPREAD26-plan-20261206T0643Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1f5b2d3bb3902c645474d6f555ca95d7f292a7e7",
+            "path": "lab/factory/decisions/plan:rh26-interlacing-prime-spread-budget-delta:W2-select-SPREAD26-A-r1311-20261206-v1/W3-SPREAD26-plan-20261206T0643Z-v1/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/1f5b2d3bb3902c645474d6f555ca95d7f292a7e7/lab/factory/decisions/plan%3Arh26-interlacing-prime-spread-budget-delta%3AW2-select-SPREAD26-A-r1311-20261206-v1/W3-SPREAD26-plan-20261206T0643Z-v1/RESULT.json"
+          }
+        ]
+      },
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "One documentary unit and review. Stop negative/narrow if exact source alignment fails, new source merely restates the public audit without extra consumer clarity, or claims require widening the frozen boundary. No proof repair, new examples, computations, Lean, cross-family identification, theorem certification, or second unit.",
+      "success": "Freeze jimjamzola/RH-Alpoge-Reconstruction@f3c6222289ee70c3d6a8ef42157e7a5cb22dc6e6, JustRH/sec7_theta_chain.tex blob d79dc30057cd8d1cf61c249163b34e837e022545, sec15_heights.tex be28112c54bae6348b55385997bb8951b467dd91, sec18_assembly.tex db5c1c59edac5e2a72fe2df87edd3ced4226f41e and audit/auxiliary_prime_spread/README.md 6515e909420eac8c54798dbf1e58593631df2514. Compare PR37 sec15 eb6c1acc86f98e5a9796bbe92ee9baca0d215aa0 and sec18 bb32d7bd6829e9e5fad2d506b7a2fbc01d05d067 at 26359d2c32e95e5a602e051c6d450006950a0317. Verify pins. Read actual stated interlacing and Weyl factor, common centre factors, prop:height-prime(v) including C9, new variation paragraph and assembly-excess/window budget/Theorem A. Trace published adjacent/nonadjacent/endpoint distinction, 1/(fk) normalization, fixed c_Delta and threshold; separate d_u from d_u^*, common T from word T_u; do not rederive bounds. Reconstruct a three-stage source ledger: bounded dimension ratio -> prime interval spread -> lower-order V_M absorption under the original mean/max slope guards. Check negative statements against text: lower endpoint alone suffices; common factors may vary across words; fixed c_Delta can vary with x; finite-scale 8V_M disappears; margin may shrink per node; C9 or witness existence is supplied. Attribute public controls without running them. Review verifies all six pins and matrix, including rational-period alternative allowances and no archive-family identity. Stop at boundary; formal archive comparison is report-attributed only.",
+      "depends_on": [],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
+    },
+    {
+      "id": "SPREAD26-A1",
+      "question_id": "rh26-interlacing-prime-spread-budget-delta",
+      "title": "What precisely changes when the December 6 PR40 derivation replaces the separate auxiliary-prime spread input in JustRH, and why can the base-spread allowance move into a lower-order term without supplying the other arithmetic witnesses?",
+      "kind": "research",
+      "status": "admitted",
+      "canonical_status": "running",
+      "owner": "W1",
+      "recorded_owner": "W1",
+      "admitted_workers": [
+        "W1"
+      ],
+      "active_attempt_count": 1,
+      "runtime": "unknown",
+      "created_at": "2026-12-06T06:47:17.660209Z",
+      "admitted_at": "2026-12-06T07:02:23.339263Z",
+      "completed_at": null,
+      "progress_at": "2026-12-06T07:02:23.339263Z",
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "What precisely changes when the December 6 PR40 derivation replaces the separate auxiliary-prime spread input in JustRH, and why can the base-spread allowance move into a lower-order term without supplying the other arithmetic witnesses?",
+      "verdict": "",
+      "review_status": "unreviewed",
+      "recorded_review_status": "",
+      "contributors": [],
+      "evidence_class": "",
+      "no_continuation": null,
+      "url": null,
+      "artifact": null,
+      "packet": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "1f5b2d3bb3902c645474d6f555ca95d7f292a7e7",
+        "path": "lab/factory/decisions/plan:rh26-interlacing-prime-spread-budget-delta:W2-select-SPREAD26-A-r1311-20261206-v1/W3-SPREAD26-plan-20261206T0643Z-v1/PACKET-SPREAD26-A1.md",
+        "label": "Frozen packet",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/1f5b2d3bb3902c645474d6f555ca95d7f292a7e7/lab/factory/decisions/plan%3Arh26-interlacing-prime-spread-budget-delta%3AW2-select-SPREAD26-A-r1311-20261206-v1/W3-SPREAD26-plan-20261206T0643Z-v1/PACKET-SPREAD26-A1.md"
+      },
+      "review": null,
+      "blocker": "",
+      "stop": "One documentary unit and review. Stop negative/narrow if exact source alignment fails, new source merely restates the public audit without extra consumer clarity, or claims require widening the frozen boundary. No proof repair, new examples, computations, Lean, cross-family identification, theorem certification, or second unit.",
+      "success": "Freeze jimjamzola/RH-Alpoge-Reconstruction@f3c6222289ee70c3d6a8ef42157e7a5cb22dc6e6, JustRH/sec7_theta_chain.tex blob d79dc30057cd8d1cf61c249163b34e837e022545, sec15_heights.tex be28112c54bae6348b55385997bb8951b467dd91, sec18_assembly.tex db5c1c59edac5e2a72fe2df87edd3ced4226f41e and audit/auxiliary_prime_spread/README.md 6515e909420eac8c54798dbf1e58593631df2514. Compare PR37 sec15 eb6c1acc86f98e5a9796bbe92ee9baca0d215aa0 and sec18 bb32d7bd6829e9e5fad2d506b7a2fbc01d05d067 at 26359d2c32e95e5a602e051c6d450006950a0317. Verify pins. Read actual stated interlacing and Weyl factor, common centre factors, prop:height-prime(v) including C9, new variation paragraph and assembly-excess/window budget/Theorem A. Trace published adjacent/nonadjacent/endpoint distinction, 1/(fk) normalization, fixed c_Delta and threshold; separate d_u from d_u^*, common T from word T_u; do not rederive bounds. Reconstruct a three-stage source ledger: bounded dimension ratio -> prime interval spread -> lower-order V_M absorption under the original mean/max slope guards. Check negative statements against text: lower endpoint alone suffices; common factors may vary across words; fixed c_Delta can vary with x; finite-scale 8V_M disappears; margin may shrink per node; C9 or witness existence is supplied. Attribute public controls without running them. Review verifies all six pins and matrix, including rational-period alternative allowances and no archive-family identity. Stop at boundary; formal archive comparison is report-attributed only.",
+      "depends_on": [
+        "plan:rh26-interlacing-prime-spread-budget-delta:W2-select-SPREAD26-A-r1311-20261206-v1"
+      ],
+      "parent_task_ids": [
+        "plan:rh26-interlacing-prime-spread-budget-delta:W2-select-SPREAD26-A-r1311-20261206-v1"
+      ],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
     }
   ],
   "feed": [
+    {
+      "id": "result:plan:rh26-interlacing-prime-spread-budget-delta:W2-select-SPREAD26-A-r1311-20261206-v1:1f5b2d3bb3902c645474d6f555ca95d7f292a7e7",
+      "task_id": "plan:rh26-interlacing-prime-spread-budget-delta:W2-select-SPREAD26-A-r1311-20261206-v1",
+      "question_id": "rh26-interlacing-prime-spread-budget-delta",
+      "type": "plan",
+      "title": "Interlacing Prime Spread Budget Delta · Plan",
+      "task_title": "What precisely changes when the December 6 PR40 derivation replaces the separate auxiliary-prime spread input in JustRH, and why can the base-spread allowance move into a lower-order term without supplying the other arithmetic witnesses?",
+      "summary": "not-applicable: frozen design only",
+      "status": "completed",
+      "verdict": "not-applicable: frozen design only",
+      "at": "2026-12-06T06:47:17.660209Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/1f5b2d3bb3902c645474d6f555ca95d7f292a7e7/lab/factory/decisions/plan%3Arh26-interlacing-prime-spread-budget-delta%3AW2-select-SPREAD26-A-r1311-20261206-v1/W3-SPREAD26-plan-20261206T0643Z-v1/REPORT.md",
+      "evidence_class": "administrative source-pinned frozen-option copy",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": false
+    },
     {
       "id": "result:JOINLAB26-A1-R-a758d03f-S:c986286a4a28ad43ddb9e8497d7f45b310106f23",
       "task_id": "JOINLAB26-A1-R-a758d03f-S",
@@ -30733,7 +30948,7 @@
       "question_id": "rh26-sparse-mesh-window-transport",
       "type": "plan",
       "title": "Sparse Mesh Window Transport · Plan",
-      "task_title": "What additional quantitative control makes a sufficiently dense but sparse mesh of arithmetic witnesses adequate for the continuous-window analytic criterion, and exactly which arithmetic obligations remain?",
+      "task_title": "Plan:Rh26 Sparse Mesh Window Transport:W3 Select Meshlab26 20261204 R1229 V2",
       "summary": "not-applicable: frozen design only",
       "status": "completed",
       "verdict": "not-applicable: frozen design only",
@@ -30750,7 +30965,7 @@
       "question_id": "graph-validation",
       "type": "maintenance",
       "title": "Graph Validation · Maintenance",
-      "task_title": "Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation.",
+      "task_title": "Maint:CURATOR Open F6681adf 76ac 8321 9fe0 8fb5448b9e83 R1223",
       "summary": "Empty admitted audit inventory; awaiting authorized research selection; no new scientific assessment.",
       "status": "completed",
       "verdict": "Empty admitted audit inventory; awaiting authorized research selection; no new scientific assessment.",
@@ -31450,28 +31665,6 @@
       "evidence_class": "independent exact finite coordinate enumeration and one-file written-source review",
       "review_status": "not-applicable",
       "review": null,
-      "no_continuation": true
-    },
-    {
-      "id": "result:ALPHALAB26-A1:e2139ff1f3e9caf08c4d50cf19398bfc05ffd682",
-      "task_id": "ALPHALAB26-A1",
-      "question_id": "rh26-quadratic-refinement-worked-example",
-      "type": "research",
-      "title": "Quadratic Refinement Worked Example · Research",
-      "task_title": "ALPHALAB26 A1",
-      "summary": "positive-with-scope",
-      "status": "completed",
-      "verdict": "positive-with-scope",
-      "at": "2026-12-03T11:30:23.451086Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/e2139ff1f3e9caf08c4d50cf19398bfc05ffd682/lab/factory/work/ALPHALAB26-A1/W2-ALPHALAB26-A1-20261203-r1083-v1/REPORT.md",
-      "evidence_class": "exact finite worked example and outside-guard control",
-      "review_status": "approve-with-scope",
-      "review": {
-        "task_id": "ALPHALAB26-A1-R-e2139ff1",
-        "target_commit": "e2139ff1f3e9caf08c4d50cf19398bfc05ffd682",
-        "status": "approve-with-scope",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/d9dddc73f19f1a699cb1b6091b5f187a959edea9/lab/factory/reviews/ALPHALAB26-A1-R-e2139ff1/W1-ALPHALAB26-A1-review-20261203-r1086-v1/REPORT.md"
-      },
       "no_continuation": true
     }
   ],
@@ -165769,9 +165962,9 @@
       }
     ],
     "backlog_at": "2026-12-05T13:50:58.260284Z",
-    "approval_gate": "preparing_proposal",
+    "approval_gate": "approved",
     "authority": "Literature leads and standing questions are proposal material; they do not authorize research.",
-    "url": "https://github.com/bombadil-labs/research-lab/blob/9f569f4e168ff1941ee8e23b5ea363a08fc6cec0/lab/factory/discovery/BACKLOG.json"
+    "url": "https://github.com/bombadil-labs/research-lab/blob/9af3a832526824381e7e484dfbd21e99966f1580/lab/factory/discovery/BACKLOG.json"
   },
   "cultivation": {
     "installed": true,

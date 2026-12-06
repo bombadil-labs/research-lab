@@ -745,6 +745,15 @@
       }
     },
     {
+      "id": "artifact:1f952be11bd480e75b06677eeb1af8b5ba024a477fc1f8b8c8f72ea0e293a698",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+        "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:2183f6a3c74a6715ab6d2c99411b37f910a7f51b97492c76e0db2297061daf70",
       "kind": "ArtifactRevision",
       "ref": {
@@ -7057,6 +7066,39 @@
       ]
     },
     {
+      "id": "claim:3e577c1e101fa03bb493a33a3b797c5825830cd2ef64686c0087401f54bab3bc",
+      "kind": "ClaimRevision",
+      "logical_id": "SELECTOR26-A1-visible-consumer",
+      "statement": "The companion obtains Q,Lk,h,hSel together and passes that tuple to retained_of_selected_hyps; the displayed character-family contract retains ConstructedOn for the same h.\ud835\udc9c,h.\u03c3.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "domain": "Concrete.lean lines 97\u2013131 and prior reviewed RETAIN26-A constructed-point contract"
+      },
+      "assumptions": [
+        "Displayed selected hypothesis and Green/window inputs"
+      ],
+      "limitations": [
+        "No executable witness extraction, no identification across independently selected witnesses, no Lean replay or new proof"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ae4edfaea75882f3c77b0eb774ebf2a80d1b110f",
+          "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2eb941571469b7a7576d7f3c1f18815db0a288d3",
+          "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/SOURCE-MANIFEST.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "94bf7290d3c1c911ad80dfd03753b39e87455c12",
+          "path": "lab/factory/decisions/RETAIN26-A1-R-4e2eb65a-S/W1-RETAIN26-A1-synthesis-20261206-r1381-v1/REPORT.md"
+        }
+      ]
+    },
+    {
       "id": "claim:3e70845153d0843ddb5b790717a900b788f87c583ea6d11e8cfda759b8940cb2",
       "kind": "ClaimRevision",
       "logical_id": "SPREAD26-B1-receipt-boundary",
@@ -11217,6 +11259,34 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "550167c0496ae694bdd95ccf2a642db6ea2ed694",
           "path": "lab/factory/work/RH26-A1/W3-RH26-A1-20261124T0545Z-k8s4/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:ba7d19c19dd2b27b06091318a38316762c1df8077721606e16f6aa22631252fd",
+      "kind": "ClaimRevision",
+      "logical_id": "SELECTOR26-A1-supplier-return",
+      "statement": "The two native supplier wrappers visibly return Nonempty HypsAlt S0.NL DefiniteSideCondition; the companion returns HasSelectedHyps with Q,Lk,h and IsSel on the same h. Both input strings match literally; 18/20 and 23/24 trimmed body lines match respectively, with explicit changed callee and output packaging.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "domain": "Three pinned native and companion Lean source files, two named wrappers"
+      },
+      "assumptions": [
+        "Exact pinned source declarations"
+      ],
+      "limitations": [
+        "No semantic equality of NativeLinkN and S0.NL or strict non-equivalence theorem; no imported proof audit"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ae4edfaea75882f3c77b0eb774ebf2a80d1b110f",
+          "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2eb941571469b7a7576d7f3c1f18815db0a288d3",
+          "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/SOURCE-MANIFEST.json"
         }
       ]
     },
@@ -25592,6 +25662,11 @@
       "question_id": "rh26-schoenfeld-asymmetric-contract-atlas"
     },
     {
+      "id": "question:rh26-selected-hypothesis-supplier-export",
+      "kind": "Question",
+      "question_id": "rh26-selected-hypothesis-supplier-export"
+    },
+    {
       "id": "question:rh26-smoothed-prime-error-bracket",
       "kind": "Question",
       "question_id": "rh26-smoothed-prime-error-bracket"
@@ -37935,6 +38010,30 @@
       "authority": "advisory-only"
     },
     {
+      "id": "assertion:58bcf19dd80742bb89a356a030234aaffb3f18702ae6ed57ae73139d9d30a9db",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:ba7d19c19dd2b27b06091318a38316762c1df8077721606e16f6aa22631252fd"
+        ],
+        "artifact": [
+          "artifact:1f952be11bd480e75b06677eeb1af8b5ba024a477fc1f8b8c8f72ea0e293a698"
+        ],
+        "question": [
+          "question:rh26-selected-hypothesis-supplier-export"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+        "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-12-06T15:10:41.893733Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:592043f4a9e005ec939b285a4790cd6c016eec3a894f6d9e5c3fdd1200af36d3",
       "predicate": "reported_in",
       "roles": {
@@ -50049,6 +50148,30 @@
       ]
     },
     {
+      "id": "assertion:e3615df1e40bce80a01202ceb3b2d94e69acb2edce59f3e22d3d3642227514c8",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:3e577c1e101fa03bb493a33a3b797c5825830cd2ef64686c0087401f54bab3bc"
+        ],
+        "artifact": [
+          "artifact:1f952be11bd480e75b06677eeb1af8b5ba024a477fc1f8b8c8f72ea0e293a698"
+        ],
+        "question": [
+          "question:rh26-selected-hypothesis-supplier-export"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+        "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-12-06T15:10:41.893733Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:e370b8614fbeb70c66ca29123cd3b66d841d574a83857dfc4418fc796da68542",
       "predicate": "motivated_by",
       "roles": {
@@ -52801,5 +52924,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "4e99013324104d29b5b09dd0a873a581960db316ef6e08e566097d4004287227",
-  "content_sha256": "7dc59894445c2728e242165cd04f8afd1b0a10dcbbdb35b886a59ac72d4d4109"
+  "content_sha256": "564a95258ed813514b44d6754266e2ac18b5472b4779b66dc4338549b6f58f16"
 }

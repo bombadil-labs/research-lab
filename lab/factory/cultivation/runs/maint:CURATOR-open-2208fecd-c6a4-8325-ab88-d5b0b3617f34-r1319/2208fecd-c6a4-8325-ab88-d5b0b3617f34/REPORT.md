@@ -1,0 +1,34 @@
+# CURATOR prospect pass — constructors and adequacy tests
+
+Task maint:CURATOR-open-2208fecd-c6a4-8325-ab88-d5b0b3617f34-r1319, attempt 1, generation 1, original run 2208fecd-c6a4-8325-ab88-d5b0b3617f34. Accepted opening r1320; claim r1323. Frozen inventory epoch 0e84a3936f1783e61fa46cf4b29263560fcc9dec9f090de42c1e09508d075006; catalog read 3d2815a335758e8e1c5005b9e447bb56b4ed4e76; trusted main 64bb91bdb9e570d5297aff1c84a64dd50c28937e. Existing-evidence inspection only. No experiments, reproduction, new derivations, assessments, method execution or measured cost.
+
+## Exact dispositions
+### finite-cptp-fixed-space-retraction
+
+Exact definition: 65f77136fbff4948d62e42c40639c7bdb85804a5:lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/METHODS.json (1b7434120a941238fc7b35411dd9fdad6e29debb5ffc8b3168c4ab01e33a6926); inspection 06491f9acd56ced93023e62eda37c5c5a0cd48778d5494bbe13736b69b82aaaa. Original contributor set: W2. All listed source reports/reviews read at their exact commits and paths. Historical repository alias ym-frontier-lab was not readable through the connector; resolved the identical commit/path under current repository name research-lab (registered ID 1457475334), retaining original immutable references.
+
+Retain the supported exact documentary construction and W1 review's same-coefficient-index clarification. Finite CPTP and explicit rational complex natural N²-by-N² superoperator matrix are essential guards; the exact Abel limit yields a CPTP retraction onto fixed density states and acts identically there, not a unique selector, approximate finite-z substitute, or efficient physical circuit. AW08 §5 near-identity channels with different fixed states forbid a robustness inference; the corrected unbounded model's assumptions and no-invariant-law example forbid an automatic infinite extension. The source already distinguishes existence, construction and universal downstream correctness. No directed mapping is declared; a finite-dimensional density-state domain is not a supplied finite exhaustive collection with exact deterministic answer equality. CTC26's declined summary-collision reference records precisely this negative boundary. Retain the source review rather than creating a duplicate revision or forcing a transport.
+
+Source pins:
+- 7aab47b146d85fb7eed7193cf2c652e873b74f2c:lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/REPORT.md
+- 91f2dbf1e051bc7ccb4b7525d0f37e394adb899e:lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/SOURCE-MANIFEST.json
+
+### summary-collision
+
+Exact definition: c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1:lab/factory/knowledge/methods/seeds/20261125.json (f3bb97cdad000146ec72408531e4d975697535d098e3a1613c3adeeccd818928); inspection 8aebcfe8efb26d37264670b741cd264409e9fe6bbbb4866a33826c6a5a2129a6. Original contributor set: W2. All listed source reports/reviews read at their exact commits and paths. Historical repository alias ym-frontier-lab was not readable through the connector; resolved the identical commit/path under current repository name research-lab (registered ID 1457475334), retaining original immutable references.
+
+Retain the exact independently supported finite witness procedure. A counterexample pair suffices to disprove the specified factorization, but collision-free absence is exhaustive only with externally certified domain coverage, stable hashable summary equality and exact deterministic target. IG26-D's zero one-step Brier gap and joint 1/2 gap (uniform-prior one-step 1/4) limit continuation claims. IG26-A's 11-orbit exact controls and nine-state tradeoffs (Y2 exact, Z2 worst 1/300 for relational summary) preserve query-specific errors; row sums 60 make back-reweighting absent, not a general join theorem. RH26-B3's equal raw Gram 50I and projector sum 2I with lattice indices 1 and 25 demonstrate arithmetic information loss even under equal second moments. The pinned visitor assessment, implementation, marked-carrier witness and catalog's later reference-only uses preserve these boundaries. AR26-BASELINE's whole Q successor rather than P successor distinction is already represented in the target/horizon guard; subsequent finite reference uses do not establish new cost gains. CTC26 explicitly declines this method for universal mixed-state probability guarantees. No new graph edge, assessment, trial, or duplicate candidate justified.
+
+Source pins:
+- 02cdfb8547ccb3fadb9a944f5103c5d84c7b38e1:lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md
+- 5df8c5d5f814b7384c6e84f35e328b1a55f01b87:lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/REVIEW.md
+- 66eec7540fc167afd4424c956d320aae8b91b785:lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/REPORT.md
+- a2007394fce62d7caabab68682f61fa364586fb6:lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/REVIEW.md
+- 9d0807ae5acc201d2a2069a97f7494dbd688c0b5:lab/factory/work/RH26-B3/W2-RH26-B3-20261124T2225Z-v1/REPORT.md
+- c9a0cf4e3a96cb9a972f5a8455ebeeb6db3f4f7d:lab/factory/reviews/RH26-B3-R-9d0807ae/W3-RH26-B3R-20261124T2345Z-v1/REVIEW.md
+
+Additional exact source review: 014a1c48c9cbc7dbb372061d2195c76b18c9a7aa:lab/factory/reviews/CTC26-A1-R-65f77136/W1-CTC26-review-20261204-r1295-v1/REPORT.md. Summary-collision assessment e78de586a47ab3ad7a0392b9d8bfb6b8ead301d5:lab/factory/reviews/method-review:288f61fa07cbe37d0e2794c1/visitor-pilot-01-d2b1b2a7-3200-444b-8887-7073cdb4b161/REPORT.md and pinned implementation c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1:lab/factory/engine/method_tools.py (read only). Linked use records in catalog include CTC26's declined reference and AR26 baseline b734613f26f339209a00029533cb9a7b48760bd8:lab/factory/work/AR26-BASELINE/W3-AR26-BASELINE-20261202-r849-v1/REPORT.md. Other linked use records were inspected as catalog records, not reaudited.
+
+## Cartography decision
+
+One method constructs an operator; the other diagnoses whether a specified answer factors through a summary. Neither supplies the other's input contract. In particular no directed route through a generic shared concept is licensed: the CPTP definition has no declared mapping, while summary-collision's finite-state→boundary-summary lossy mapping carries only the specified exact answer if constant on every fiber. It loses distinctions inside fibers, including the answer when a collision is present. Finite Hilbert dimension does not certify finite enumerability of all density states. A supplied finite family could meet the summary guards, but that is not a transfer to universal quantum correctness. Unknown cost remains unknown; no global route optimum. The existing CTC26 source explicitly records this declined transfer. Retain it; no new experiment or assessment is necessary for the two admitted prospect dispositions. No proposed revision or promotion. This closes the two exact admitted inspections, not the whole graph or the research program.

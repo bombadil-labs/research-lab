@@ -8,7 +8,7 @@ const CONNECTOR_REPOSITORY = 'bombadil-labs/research-lab';
 const CONNECTOR_RPC_MAX = 32000000;
 const CONNECTOR_CHUNK_BYTES = 6000; // at most 8,000 base64 characters
 const CONNECTOR_TOOL_PREFIX = 'mcp__codex_apps__github_';
-const CONNECTOR_TOOLS = new Set(['get_profile', 'fetch', 'create_tree',
+const CONNECTOR_TOOLS = new Set(['get_profile', 'fetch', 'fetch_file', 'create_tree',
   'create_commit', 'update_ref', 'create_file', 'update_file'].map(x => CONNECTOR_TOOL_PREFIX + x));
 const CONNECTOR_WRITE_BRANCHES = new Set(['research/project-coordination',
   'research/factory-work', 'research/new-project-review']);
@@ -150,6 +150,12 @@ function validateConnectorTool(request) {
     if (args.url!==base) connectorSafeAPIPath(tail,true);
     connectorAssert(args.url === base || /^(contents\/|git\/(ref\/heads\/|trees\/|commits\/|blobs\/)|compare\/)/.test(tail),
       'Unsupported repository read');
+  } else if (operation === 'fetch_file') {
+    connectorAssert(args.repository_full_name===CONNECTOR_REPOSITORY &&
+      typeof args.ref==='string' && args.ref.length>0 && ['utf-8','base64'].includes(args.encoding) &&
+      Object.keys(args).every(key=>['repository_full_name','path','ref','encoding'].includes(key)),
+      'Full exact file read is required');
+    connectorSafeAPIPath(args.path,false);
   } else {
     connectorAssert(args.repository_full_name === CONNECTOR_REPOSITORY, 'Write outside the authorized repository');
     if (operation === 'create_tree') connectorAssert(sha(args.base_tree_sha) && Array.isArray(args.tree_elements), 'Invalid tree arguments');
@@ -167,7 +173,7 @@ function validateConnectorTool(request) {
         'Contents precondition mismatch');
     }
   }
-  return !['get_profile','fetch'].includes(operation);
+  return !['get_profile','fetch','fetch_file'].includes(operation);
 }
 
 const CONNECTOR_READ_CHUNK = `import base64,json,os,stat,sys

@@ -77,6 +77,17 @@ function request(tool='fetch',args={url:'https://api.github.com/repos/bombadil-l
         repository_full_name:'bombadil-labs/research-lab',branch:'research/project-coordination',
         path:'lab/factory/'+tail,content:'x',message:'test'})));
     }
+    for (const encoding of ['utf-8','base64']) {
+      assert.equal(driver.validateConnectorTool(request('fetch_file',{
+        repository_full_name:'bombadil-labs/research-lab',path:'lab/factory/ADMISSION.json',
+        ref:'f'.repeat(40),encoding})),false);
+    }
+    for (const change of [{repository_full_name:'other/repo'},{start_line:1},{encoding:'unknown'},
+      {path:'lab/factory/%2e%2e/secret'},{ref:''}]) {
+      assert.throws(()=>driver.validateConnectorTool(request('fetch_file',{
+        repository_full_name:'bombadil-labs/research-lab',path:'lab/factory/ADMISSION.json',
+        ref:'f'.repeat(40),encoding:'utf-8',...change})));
+    }
   });
   await test('large request and actual response cross private chunk transport exactly once',async()=>{
     const original=request('create_tree',{repository_full_name:'bombadil-labs/research-lab',base_tree_sha:'b'.repeat(40),

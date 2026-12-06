@@ -31,7 +31,7 @@ ENGINE = 'lab/factory/engine'
 SHA = re.compile(r'[0-9a-f]{40}')
 MAX_FRAME = 32_000_000
 TOOLS = frozenset('mcp__codex_apps__github_' + name for name in (
-    'get_profile', 'fetch', 'create_tree', 'create_commit', 'update_ref',
+    'get_profile', 'fetch', 'fetch_file', 'create_tree', 'create_commit', 'update_ref',
     'create_file', 'update_file'))
 WRITE_BRANCHES = frozenset((COORD, 'research/factory-work',
                             'research/new-project-review'))
@@ -180,7 +180,7 @@ def _safe_path(path):
             'Invalid API path traversal')
 
 
-def request_to_tool(method, path, body=None, *, expected_head=None):
+def request_to_tool(method, path, body=None, *, expected_head=None, file_read=False):
     """Allowlisted, lossless mapping of the existing runner's REST operations."""
     _safe_path(path)
     prefix = 'mcp__codex_apps__github_'
@@ -189,6 +189,15 @@ def request_to_tool(method, path, body=None, *, expected_head=None):
         require(body is None and path.startswith(('contents/', 'git/ref/heads/',
                 'git/trees/', 'git/commits/', 'git/blobs/', 'compare/')),
                 'Unsupported connector read')
+        if file_read:
+            parsed = urlsplit(path)
+            query = parse_qsl(parsed.query, keep_blank_values=True)
+            require(parsed.path.startswith('contents/') and len(query) == 1
+                    and query[0][0] == 'ref' and bool(query[0][1]),
+                    'Exact file read requires one explicit ref')
+            return prefix + 'fetch_file', {**repo,
+                'path': unquote(parsed.path[len('contents/'):]),
+                'ref': query[0][1], 'encoding': 'utf-8'}
         return prefix + 'fetch', {'url': 'https://api.github.com/repos/' + REPOSITORY + '/' + path}
     require(isinstance(body, dict), 'Missing mutation body')
     if method == 'POST' and path == 'git/trees':
@@ -232,7 +241,57 @@ def request_to_tool(method, path, body=None, *, expected_head=None):
     raise ConnectorError('Unsupported connector mutation')
 
 
-def normalize_result(method, path, body, result):
+def normalize_file_result(result):
+    """Recover REST file metadata only from exact returned bytes and actual SHA.
+
+    github_fetch unwraps file content. The purpose-built fetch_file tool keeps
+    the Git blob SHA, so full-file callers use it instead of the generic tool.
+    """
+    value = structured(result)
+    require(isinstance(value.get('content'), str) and isinstance(value.get('sha'), str)
+            and SHA.fullmatch(value['sha']) and value.get('encoding') in ('utf-8', 'base64'),
+            'Exact file bytes and Git blob identity are unavailable')
+    try:
+        raw = (value['content'].encode('utf-8') if value['encoding'] == 'utf-8'
+               else base64.b64decode(''.join(value['content'].split()), validate=True))
+    except (ValueError, UnicodeError) as exc:
+        raise ConnectorError('File byte encoding is invalid') from exc
+    require(len(raw) < 10_000_001 and blob_sha(raw) == value['sha'],
+            'Returned file bytes do not match the actual Git blob SHA')
+    if value.get('size') is not None:
+        require(type(value['size']) is int and value['size'] == len(raw),
+                'Returned file size differs from verified bytes')
+    return {'type': 'file', 'sha': value['sha'], 'size': len(raw),
+            'encoding': 'base64', 'content': base64.b64encode(raw).decode()}
+
+
+def normalize_blob_result(path, result):
+    """Generic blob reads can be decoded text; exact SHA proves byte fidelity."""
+    expected = path[len('git/blobs/'):]
+    require(SHA.fullmatch(expected), 'Exact blob read requires an immutable SHA')
+    value = structured(result)
+    if value.get('encoding') == 'base64' and value.get('sha') == expected:
+        try:
+            raw = base64.b64decode(''.join(value['content'].split()), validate=True)
+        except (KeyError, ValueError, TypeError) as exc:
+            raise ConnectorError('Blob byte encoding is invalid') from exc
+    else:
+        require(isinstance(value.get('content'), str), 'Exact raw blob content is unavailable')
+        try:
+            raw = value['content'].encode('utf-8')
+        except UnicodeError as exc:
+            raise ConnectorError('Blob text does not preserve exact bytes') from exc
+    require(len(raw) <= 10_000_000 and blob_sha(raw) == expected,
+            'Decoded blob does not match the requested Git object')
+    return {'sha': expected, 'size': len(raw), 'encoding': 'base64',
+            'content': base64.b64encode(raw).decode()}
+
+
+def normalize_result(method, path, body, result, *, file_read=False):
+    if method == 'GET' and file_read:
+        return normalize_file_result(result)
+    if method == 'GET' and path.startswith('git/blobs/'):
+        return normalize_blob_result(path, result)
     value = fetched(result) if method == 'GET' else structured(result)
     if method == 'GET':
         return value
@@ -320,8 +379,9 @@ def verify_source(checkout, commit, tree):
 
 def read_pinned_json(transport, commit, path):
     """Verify small trusted configuration before importing any gateway module."""
-    tool, args = request_to_tool('GET', 'contents/' + quote(path, safe='/') + '?ref=' + commit)
-    metadata = fetched(transport.call(tool, args))
+    api_path = 'contents/' + quote(path, safe='/') + '?ref=' + commit
+    tool, args = request_to_tool('GET', api_path, file_read=True)
+    metadata = normalize_file_result(transport.call(tool, args))
     require(isinstance(metadata, dict) and metadata.get('type') == 'file'
             and isinstance(metadata.get('sha'), str) and SHA.fullmatch(metadata['sha'])
             and type(metadata.get('size')) is int and 0 <= metadata['size'] < 2_000_000,
@@ -383,6 +443,18 @@ def connector_api(runner, transport, invocation):
             super().__init__(None, repository=REPOSITORY)
             self.actor = invocation.actor
             self._created_parents = {}
+            self._file_read_depth = 0
+            self._blob_locations = {}
+
+        def read(self, ref, path):
+            # Preserve the production API.read byte/size/hash/cache validators.
+            # Only its file request uses fetch_file; namespace/directory reads
+            # elsewhere in the host retain generic fetch semantics.
+            self._file_read_depth += 1
+            try:
+                return super().read(ref, path)
+            finally:
+                self._file_read_depth -= 1
 
         def _current_main(self):
             tool, args = request_to_tool('GET', 'git/ref/heads/main')
@@ -408,13 +480,41 @@ def connector_api(runner, transport, invocation):
             if method in ('PATCH', 'PUT'):
                 self._current_main()
             parent = self._created_parents.get((body or {}).get('sha')) if method == 'PATCH' else None
-            tool, args = request_to_tool(method, path, body, expected_head=parent)
+            file_read = method == 'GET' and path.startswith('contents/') and self._file_read_depth > 0
+            blob_sha_requested = path[len('git/blobs/'):] if method == 'GET' and path.startswith('git/blobs/') else None
+            location = self._blob_locations.get(blob_sha_requested)
+            if location:
+                # Binary cache validation already observes the exact immutable
+                # source tree. Fetch that file as bytes instead of asking a
+                # generic text-oriented tool to represent a binary blob.
+                tool = 'mcp__codex_apps__github_fetch_file'
+                args = {'repository_full_name': REPOSITORY, 'path': location['path'],
+                        'ref': location['ref'], 'encoding': 'base64'}
+            else:
+                tool, args = request_to_tool(method, path, body, expected_head=parent, file_read=file_read)
             for attempt in range(3):
                 self.request_count += 1
                 try:
-                    value = normalize_result(method, path, body, transport.call(tool, args))
+                    result = transport.call(tool, args)
+                    if location:
+                        value = normalize_file_result(result)
+                        require(value['sha'] == blob_sha_requested and value['size'] == location['size'],
+                                'Observed immutable blob path returned different bytes')
+                    else:
+                        value = normalize_result(method, path, body, result, file_read=file_read)
                     if method == 'POST' and path == 'git/commits':
                         self._created_parents[value['sha']] = body['parents'][0]
+                    if method == 'GET' and path.startswith('git/trees/'):
+                        ref = path[len('git/trees/'):].split('?', 1)[0]
+                        if (SHA.fullmatch(ref) and isinstance(value, dict)
+                                and value.get('truncated') is False and isinstance(value.get('tree'), list)):
+                            for item in value['tree']:
+                                if (isinstance(item, dict) and item.get('type') == 'blob'
+                                        and item.get('mode') == '100644' and isinstance(item.get('sha'), str)
+                                        and SHA.fullmatch(item['sha']) and isinstance(item.get('path'), str)
+                                        and type(item.get('size')) is int and 0 <= item['size'] <= 10_000_000):
+                                    self._blob_locations[item['sha']] = {
+                                        'ref': ref, 'path': item['path'], 'size': item['size']}
                     return value
                 except HTTPError as error:
                     if method == 'GET' and error.code == 404:

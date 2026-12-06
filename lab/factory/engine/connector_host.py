@@ -295,7 +295,7 @@ def normalize_blob_result(path, result):
             'content': base64.b64encode(raw).decode()}
 
 
-def normalize_result(method, path, body, result, *, file_read=False, read_ref=None):
+def normalize_result(method, path, body, result, *, file_read=False, read_ref=None, read_file=None):
     if method == 'GET' and file_read:
         return normalize_file_result(result)
     if method == 'GET' and path.startswith('git/blobs/'):
@@ -329,7 +329,25 @@ def normalize_result(method, path, body, result, *, file_read=False, read_ref=No
     commit = value.get('commit', {}).get('sha') or value.get('commit_sha') or value.get('sha')
     require(isinstance(commit, str) and SHA.fullmatch(commit),
             'Contents publication was not confirmed; outcome unverified')
-    return {'commit': {'sha': commit}}
+    require(method == 'PUT' and path.startswith('contents/') and callable(read_file),
+            'Contents publication readback unavailable; outcome unverified')
+    try:
+        # Contents tools acknowledge the commit, not the new blob identity.
+        # Read the exact immutable file through the existing byte/SHA validator
+        # before exposing content.sha to projector receipts and other callers.
+        target = unquote(path[len('contents/'):])
+        text, observed_sha = read_file(commit, target)
+        require(isinstance(text, str) and isinstance(observed_sha, str)
+                and SHA.fullmatch(observed_sha), 'Contents readback is missing')
+        observed = text.encode('utf-8')
+        expected = base64.b64decode(body['content'], validate=True)
+        require(observed == expected and blob_sha(observed) == observed_sha,
+                'Contents readback differs from the requested exact bytes')
+    except Exception as exc:
+        # Even a readback HTTP409/404 cannot classify an acknowledged write as
+        # uncommitted or enter the caller's optimistic write-retry path.
+        raise ConnectorError('Contents publication readback unverified; outcome unknown') from exc
+    return {'commit': {'sha': commit}, 'content': {'sha': observed_sha}}
 
 
 @dataclass(frozen=True)
@@ -525,7 +543,7 @@ def connector_api(runner, transport, invocation):
                                 'Observed immutable blob path returned different bytes')
                     else:
                         value = normalize_result(method, path, body, result, file_read=file_read,
-                            read_ref=lambda ref: self.request('GET', ref))
+                            read_ref=lambda ref: self.request('GET', ref), read_file=self.read)
                     if method == 'POST' and path == 'git/commits':
                         self._created_parents[value['sha']] = body['parents'][0]
                     if method == 'GET' and path.startswith('git/trees/'):

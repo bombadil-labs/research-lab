@@ -177,6 +177,66 @@ class ConnectorPolicyTests(unittest.TestCase):
 
 
 class ActualConnectorShapeTests(unittest.TestCase):
+    def test_actual_outer_error_with_nested_404_is_an_absent_file(self):
+        message = 'GitHub API error 404: {"message":"Not Found","documentation_url":"https://docs.github.com/rest/repos/contents#get-repository-content","status":"404"}'
+        actual = {'content': [{'type': 'text', 'text': message}],
+                  'structuredContent': {'error': message, 'error_code': 'NOT_FOUND',
+                      'error_data': {'message': 'Not Found',
+                          'documentation_url': 'https://docs.github.com/rest/repos/contents#get-repository-content',
+                          'status': '404'}}, 'isError': True}
+        with self.assertRaises(HTTPError) as seen:
+            host.structured(actual)
+        self.assertEqual(seen.exception.code, 404)
+        self.assertNotIn('documentation_url', str(seen.exception))
+        class MissingTransport:
+            def call(transport, tool, args):
+                self.assertTrue(tool.endswith('_fetch_file'))
+                return actual
+        api = host.connector_api(runner, MissingTransport(), invocation())
+        self.assertEqual(api.read(MAIN, 'lab/factory/receipts/W1/absent.json'), (None, None))
+        self.assertEqual(api.request_count, 1)
+
+    def test_actual_nested_409_stays_definitive_without_write_retry(self):
+        message = 'GitHub API error 409: {"message":"private conflict detail","status":"409"}'
+        actual = {'content': [{'type': 'text', 'text': message}], 'isError': True,
+                  'structuredContent': {'structuredContent': {'error': message,
+                      'error_code': 'CONFLICT',
+                      'error_data': {'message': 'private conflict detail', 'status': '409'}}}}
+        writes = []
+        class ConflictTransport:
+            def call(transport, tool, args):
+                if tool.endswith('_fetch'):
+                    return {'object': {'sha': MAIN}}
+                self.assertTrue(tool.endswith('_update_file'))
+                writes.append(args)
+                return actual
+        api = host.connector_api(runner, ConflictTransport(), invocation())
+        api.invocation_authorized = True
+        with self.assertRaises(HTTPError) as seen:
+            api.put(host.COORD, 'lab/factory/receipts/W1/existing.json', {}, 'a' * 40)
+        self.assertEqual(seen.exception.code, 409)
+        self.assertEqual(len(writes), 1)
+        self.assertNotIn('private conflict detail', str(seen.exception))
+
+    def test_outer_error_cannot_become_inner_success_or_display_text_status(self):
+        for inner in ({'sha': 'a' * 40}, {'structuredContent': {'sha': 'a' * 40}}):
+            with self.subTest(inner=inner), self.assertRaises(host.ConnectorError) as seen:
+                host.structured({'isError': True, 'structuredContent': inner,
+                    'content': [{'type': 'text', 'text': 'GitHub API error 404: private display text'}]})
+            self.assertNotIn('private display text', str(seen.exception))
+
+    def test_unknown_or_conflicting_nested_errors_remain_unknown(self):
+        for inner in (
+            {'error': 'private transport failure', 'error_data': {'status': '409'}},
+            {'error': 'GitHub API error 200: private malformed status'},
+            {'error': 'GitHub API error 409: private conflict', 'error_code': 'NOT_FOUND'},
+            {'error': 'GitHub API error 409: private conflict',
+             'structuredContent': {'error': 'GitHub API error 404: private absence'}},
+        ):
+            with self.subTest(inner=inner), self.assertRaises(host.ConnectorError) as seen:
+                host.structured({'isError': True, 'structuredContent': inner})
+            self.assertNotIn('private', str(seen.exception))
+
     def test_decoded_fetch_file_wrapper_restores_verified_bytes_not_parsed_document(self):
         # Shape observed from real fetch_file on ADMISSION, December 6. Generic
         # fetch instead returns {title,content,display_url} without a blob SHA.

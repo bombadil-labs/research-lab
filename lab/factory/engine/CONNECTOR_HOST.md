@@ -83,6 +83,36 @@ const progress = await driveConnectorGateway({tools, load, store}, prepared);
 text(progress);
 ```
 
+Preparation also uses the gateway's existing `LAB_ARCHIVE_CACHE_DIR` capability.
+It reads POOL at one immutable coordination commit and selects only the journal,
+task and outbox objects referenced by that manifest. Missing objects are fetched
+in parallel batches of at most eight. A verified standalone stdlib helper runs
+with `python3 -I -B`, imports no engine modules, checks actual returned UTF-8 bytes
+against the Git blob SHA and reported size, and recomputes each JSON object's
+content-addressed SHA-256. Private batch files avoid putting large payloads into
+shell arguments. Only fully verified batches publish through atomic local
+renames; cache directories are mode 0700 and files mode 0600. No unreferenced
+archive inventory is downloaded.
+
+The shared cache lives at `<baseDir>/lab-connector-archive-cache`. Each preparation
+rechecks the canonical content digest of every referenced cached object. Valid
+objects are reused; corrupt regular files are replaced only with verified
+downloads. Symlinks, unexpected permissions and changed directory identity stop
+preparation. The returned `archiveCacheDir` is part of the saved invocation
+identity and cannot change on resume. The driver validates the private directory
+and its device/inode before explicitly setting `LAB_ARCHIVE_CACHE_DIR` in the
+isolated host. With no selected cache it clears an inherited cache setting.
+The existing host still verifies all manifest descriptors, journal and receipt
+relationships, and the full reconstructed state digest. A newer coordination
+head can require additional objects, which the unchanged reader fetches normally.
+
+Cache reuse applies only when later invocations share the same filesystem.
+Fresh worker environments still benefit from parallel preparation but cannot
+assume an earlier worker's cache exists. The sanitized `archiveCache` summary
+records the preparation commit and referenced/reused/downloaded counts. Setting
+`prepareArchiveCache: false` explicitly disables this preparation optimization;
+the gateway then retains its ordinary immutable archive reads.
+
 Each drive call performs about 45 seconds of work, then returns progress; an
 already awaited tool operation can take longer. Resume promptly, within the
 host's 300-second response deadline. Run only one driver call at a time for a

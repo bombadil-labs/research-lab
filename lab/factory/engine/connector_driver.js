@@ -22,6 +22,7 @@ function connectorQuote(value) {
 }
 function connectorAbsolute(value) {
   connectorAssert(typeof value === 'string' && value.startsWith('/') &&
+    value.replace(/\/+$/, '').length>0 &&
     !/[\0\r\n\\]/.test(value) && !value.split('/').some(x=>x==='..'||x==='.'), 'Invalid local runtime path');
   return value.replace(/\/+$/, '');
 }
@@ -233,13 +234,27 @@ assert stat.S_ISDIR(parent.st_mode) and parent.st_uid==os.getuid() and stat.S_IM
 fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY|getattr(os,'O_NOFOLLOW',0),0o600)
 m=os.fstat(fd); os.close(fd)
 print(json.dumps({'device':m.st_dev,'inode':m.st_ino,'bytes':m.st_size}))`;
+const CONNECTOR_CHECK_ARCHIVE_CACHE = `import json,os,stat,sys
+from pathlib import Path
+p=Path(sys.argv[1]); m=p.lstat()
+assert p.is_absolute() and p.resolve()==p and stat.S_ISDIR(m.st_mode)
+assert m.st_uid==os.getuid() and stat.S_IMODE(m.st_mode)==0o700
+print(json.dumps({'device':m.st_dev,'inode':m.st_ino}))`;
 const CONNECTOR_START_WITH_SPOOL = `import os,stat,sys
-p=sys.argv[1]; device=int(sys.argv[2]); inode=int(sys.argv[3]); args=sys.argv[4:]
+from pathlib import Path
+p=sys.argv[1]; device=int(sys.argv[2]); inode=int(sys.argv[3]); cache=sys.argv[4]; args=sys.argv[7:]
+if cache:
+ c=Path(cache); m=c.lstat()
+ assert c.is_absolute() and c.resolve()==c and stat.S_ISDIR(m.st_mode)
+ assert m.st_uid==os.getuid() and stat.S_IMODE(m.st_mode)==0o700
+ assert m.st_dev==int(sys.argv[5]) and m.st_ino==int(sys.argv[6])
+ os.environ['LAB_ARCHIVE_CACHE_DIR']=cache
+else: os.environ.pop('LAB_ARCHIVE_CACHE_DIR',None)
 fd=os.open(p,os.O_WRONLY|getattr(os,'O_NOFOLLOW',0)); m=os.fstat(fd)
 assert stat.S_ISREG(m.st_mode) and m.st_uid==os.getuid() and stat.S_IMODE(m.st_mode)==0o600
 assert m.st_dev==device and m.st_ino==inode and m.st_size==0
 os.dup2(fd,1); os.close(fd)
-os.execv(sys.executable,[sys.executable,'-I',*args])`;
+os.execv(sys.executable,[sys.executable,'-I','-B',*args])`;
 const CONNECTOR_READ_NOTICES = `# connector_read_notices_v1
 import base64,json,os,stat,sys
 p=sys.argv[1]; device=int(sys.argv[2]); inode=int(sys.argv[3]); offset=int(sys.argv[4])
@@ -251,7 +266,7 @@ with os.fdopen(fd,'rb') as f:
 print(json.dumps({'offset':offset,'bytes':len(raw),'data':base64.b64encode(raw).decode()}))`;
 
 async function connectorPython(ctx, state, script, args, maxTokens=10000) {
-  const cmd = [state.python, '-I', '-c', script, ...args].map(connectorQuote).join(' ');
+  const cmd = [state.python, '-I', '-B', '-c', script, ...args].map(connectorQuote).join(' ');
   const result = await ctx.tools.exec_command({cmd, yield_time_ms:1000, max_output_tokens:maxTokens});
   connectorAssert(result.exit_code === 0 && !result.session_id, 'Local RPC transfer did not complete');
   try { return JSON.parse(result.output); } catch (_) { throw new ConnectorDriverError('Invalid local RPC transfer result'); }
@@ -309,16 +324,25 @@ async function driveConnectorGateway(ctx, options) {
     state={schema:'lab-connector-driver-v2',key:options.key,phase:'starting',
       checkout:connectorAbsolute(options.checkout),rpcDir:connectorAbsolute(options.rpcDir),
       diagnostics:connectorAbsolute(options.diagnostics),mainCommit:options.mainCommit,
+      archiveCacheDir:options.archiveCacheDir == null ? null : connectorAbsolute(options.archiveCacheDir),
       python:options.python || 'python3',sessionId:null,output:'',pending:null,completed:0};
     state.noticeFile=state.diagnostics+'.notices.jsonl'; state.noticeOffset=0;
     connectorPersist(ctx,state);
+    if (state.archiveCacheDir) {
+      const identity=await connectorPython(ctx,state,CONNECTOR_CHECK_ARCHIVE_CACHE,[state.archiveCacheDir]);
+      connectorAssert(Number.isInteger(identity.device) && Number.isInteger(identity.inode), 'Private archive cache identity unavailable');
+      state.archiveCacheDevice=identity.device;state.archiveCacheInode=identity.inode;
+      connectorPersist(ctx,state);
+    }
     const spool=await connectorPython(ctx,state,CONNECTOR_CREATE_NOTICE_SPOOL,[state.noticeFile]);
     connectorAssert(Number.isInteger(spool.device) && Number.isInteger(spool.inode) && spool.bytes===0,
       'Private notice spool was not established');
     state.noticeDevice=spool.device;state.noticeInode=spool.inode;state.lastNoticeAt=Date.now();
     connectorPersist(ctx,state);
-    const cmd=[state.python,'-I','-c',CONNECTOR_START_WITH_SPOOL,state.noticeFile,
-      String(state.noticeDevice),String(state.noticeInode),state.checkout+'/lab/factory/engine/connector_host.py',
+    const cmd=[state.python,'-I','-B','-c',CONNECTOR_START_WITH_SPOOL,state.noticeFile,
+      String(state.noticeDevice),String(state.noticeInode),state.archiveCacheDir || '',
+      String(state.archiveCacheDevice || 0),String(state.archiveCacheInode || 0),
+      state.checkout+'/lab/factory/engine/connector_host.py',
       '--checkout',state.checkout,'--main-commit',state.mainCommit,
       '--diagnostics',state.diagnostics,'--rpc-dir',state.rpcDir].map(connectorQuote).join(' ');
     const result=await ctx.tools.exec_command({cmd,yield_time_ms:1000,max_output_tokens:1000});
@@ -330,6 +354,7 @@ async function driveConnectorGateway(ctx, options) {
     connectorAssert(state.schema==='lab-connector-driver-v2' && state.key===options.key, 'Driver state mismatch');
     connectorAssert(state.mainCommit===options.mainCommit && state.checkout===connectorAbsolute(options.checkout) &&
       state.rpcDir===connectorAbsolute(options.rpcDir) && state.diagnostics===connectorAbsolute(options.diagnostics) &&
+      (state.archiveCacheDir || null)===(options.archiveCacheDir == null ? null : connectorAbsolute(options.archiveCacheDir)) &&
       state.python===(options.python||'python3'), 'Prepared options differ from the saved invocation');
     if (state.phase==='starting') {
       state.phase='unknown'; state.reason='Gateway startup was interrupted; do not launch a duplicate process';

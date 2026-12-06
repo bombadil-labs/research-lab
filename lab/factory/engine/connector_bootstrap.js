@@ -27,7 +27,7 @@ async function prepareConnectorGateway(context, options) {
   };
   const run = async (script, argument, maxTokens = 1000) => {
     const result = await tools.exec_command({
-      cmd: 'python3 -I -c ' + quote(script) + ' ' + quote(JSON.stringify(argument)),
+      cmd: 'python3 -I -B -c ' + quote(script) + ' ' + quote(JSON.stringify(argument)),
       max_output_tokens: maxTokens,
       yield_time_ms: 1000
     });
@@ -58,7 +58,7 @@ async function prepareConnectorGateway(context, options) {
   for (let start = 0; start < entries.length; start += 8) {
     const batch = entries.slice(start, start + 8);
     const results = await Promise.allSettled(batch.map(item => tools.mcp__codex_apps__github_fetch_file({
-      repository_full_name: repo, path: item.path, ref: head
+      repository_full_name: repo, path: item.path, ref: head, encoding: 'utf-8'
     })));
     for (let i = 0; i < batch.length; i++) {
       check(results[i].status === 'fulfilled', 'Immutable source download failed');
@@ -85,11 +85,81 @@ async function prepareConnectorGateway(context, options) {
   const verification = JSON.parse(await run("import json,sys,pathlib,hashlib,os\na=json.loads(sys.argv[1]);root=pathlib.Path(a['checkout']);expected=a['manifest']\nfor rel,want in expected.items():\n p=root/rel;assert p.is_file() and not p.is_symlink();raw=p.read_bytes();got=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\\0'+raw).hexdigest();assert got==want,'Executable source hash mismatch'\nactual={p.relative_to(root).as_posix() for p in (root/'lab/factory/engine').rglob('*') if p.is_file()};assert actual==set(expected),'Unexpected executable file'\nprint(json.dumps({'verified_files':len(expected),'verified':True}))",
     {checkout, manifest}));
   check(verification.verified === true, 'Executable source verification failed');
+  // Cache only the objects referenced by one exact coordination manifest. This
+  // is an optimization; the unchanged host still hydrates and validates state.
+  let archiveCacheDir = null, archiveCache = null;
+  if (options.prepareArchiveCache !== false) {
+    check(manifest[prefix + 'connector_archive.py'], 'Verified archive preparation helper required');
+    check(typeof tools.apply_patch === 'function', 'Private archive staging tool required');
+    archiveCacheDir = options.baseDir.replace(/\/$/, '') + '/lab-connector-archive-cache';
+    const coordination = (await get('git/ref/heads/research/project-coordination')).object?.sha;
+    check(sha.test(coordination || ''), 'Immutable coordination head unavailable');
+    const fetchExact = async path => {
+      const file = structured(await tools.mcp__codex_apps__github_fetch_file({
+        repository_full_name: repo, path, ref: coordination, encoding: 'utf-8'
+      }));
+      check(file.encoding === 'utf-8' && sha.test(file.sha || '') && typeof file.content === 'string',
+        'Exact archive file metadata unavailable');
+      const selected = {sha: file.sha, encoding: file.encoding, content: file.content};
+      if (Object.hasOwn(file, 'size')) selected.size = file.size;
+      return selected;
+    };
+    const stage = async (name, payload) => {
+      const path = runRoot + '/' + name;
+      await run("import json,sys,pathlib,os,stat\na=json.loads(sys.argv[1]);p=pathlib.Path(a['path']);m=p.parent.lstat();assert stat.S_ISDIR(m.st_mode) and m.st_uid==os.getuid() and stat.S_IMODE(m.st_mode)==0o700 and p.parent.resolve()==p.parent;assert not os.path.lexists(p)\nprint('ready')", {path});
+      const serialized = JSON.stringify(payload);
+      check(serialized.length < 32000000, 'Archive staging batch exceeds its bound');
+      try { await tools.apply_patch('*** Begin Patch\n*** Add File: ' + path + '\n+' + serialized + '\n*** End Patch'); }
+      catch (_) { throw new Error('Private archive staging failed'); }
+    };
+    const archive = async (operation, argument = {}) => {
+      const result = await tools.exec_command({
+        cmd: ['python3', '-I', '-B', checkout + '/' + prefix + 'connector_archive.py', operation,
+          JSON.stringify({run_root: runRoot, cache_dir: archiveCacheDir, ...argument})].map(quote).join(' '),
+        yield_time_ms: 10000, max_output_tokens: 6000
+      });
+      check(result.exit_code === 0 && !result.session_id, 'Archive cache verification did not finish successfully');
+      return JSON.parse(result.output);
+    };
+    await stage('archive-manifest.json', {file: await fetchExact('lab/factory/POOL.json')});
+    const plan = await archive('inspect', {stage: 'archive-manifest.json', source_commit: coordination});
+    check(Number.isInteger(plan.missing_count) && plan.missing_count >= 0 && plan.missing_count <= 2000,
+      'Invalid bounded archive plan');
+    let sequence = 0;
+    for (let start = 0; start < plan.missing_count; start += 8) {
+      const page = await archive('batch', {start});
+      check(page.start === start && page.total === plan.missing_count && Array.isArray(page.files) &&
+        page.files.length === Math.min(8, plan.missing_count-start), 'Invalid bounded archive plan page');
+      const batch = page.files;
+      const results = await Promise.allSettled(batch.map(item => fetchExact(item.path)));
+      // Stage bounded groups in one private file, not thousands of argv chunks.
+      let files = [], size = 0;
+      const publish = async () => {
+        if (!files.length) return;
+        const name = 'archive-batch-' + sequence++ + '.json';
+        await stage(name, {files});
+        const result = await archive('publish', {stage: name});
+        check(result.published === files.length, 'Incomplete archive cache publication');
+        files = []; size = 0;
+      };
+      for (let index = 0; index < batch.length; index++) {
+        check(results[index].status === 'fulfilled', 'Immutable archive download failed');
+        const item = {path: batch[index].path, file: results[index].value};
+        const cost = JSON.stringify(item).length;
+        check(cost < 30000000, 'Archive stage object exceeds its bound');
+        if (size + cost > 30000000) await publish();
+        files.push(item); size += cost;
+      }
+      await publish();
+    }
+    archiveCache = await archive('finish');
+  }
   const latest = (await get('git/ref/heads/main')).object?.sha;
   check(latest === head, 'Trusted main changed during preparation; prepare a new invocation');
   const result = {key: options.key, checkout, mainCommit: head, rpcDir: runRoot + '/rpc',
     diagnostics: runRoot + '/diagnostics.json', verifiedFiles: verification.verified_files,
-    bootstrapBlob: manifest[prefix + 'connector_host.py'], driverBlob: manifest[prefix + 'connector_driver.js']};
+    bootstrapBlob: manifest[prefix + 'connector_host.py'], driverBlob: manifest[prefix + 'connector_driver.js'],
+    archiveCacheDir, archiveCache};
   store('connector-prepared:' + options.key, result);
   return result;
 }

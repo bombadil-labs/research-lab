@@ -2,37 +2,37 @@
   "schema": "bombadil-observatory-v1",
   "meta": {
     "repository": "bombadil-labs/research-lab",
-    "coordination_commit": "73854d5fc49a141f1438d3ed49a1e1b5412910b9",
+    "coordination_commit": "f80480dac5d33276d2d20e197036c79620407821",
     "main_commit": "dd85337473a91ad34b1c37869530b294351d6247",
-    "revision": 1393,
-    "snapshot_at": "2026-12-06T15:10:54Z",
-    "state_updated_at": "2026-12-06T15:10:41.893733Z",
-    "evidence_at": "2026-12-06T15:10:41.893733Z",
-    "last_result_at": "2026-12-06T15:10:41.893733Z",
-    "feed_total": 372,
+    "revision": 1406,
+    "snapshot_at": "2026-12-06T17:07:50Z",
+    "state_updated_at": "2026-12-06T17:06:58.155587Z",
+    "evidence_at": "2026-12-06T16:08:49.721697Z",
+    "last_result_at": "2026-12-06T16:55:20.835434Z",
+    "feed_total": 375,
     "feed_limit": 60,
     "feed_count": 60,
     "sources": [
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "73854d5fc49a141f1438d3ed49a1e1b5412910b9",
+        "commit": "f80480dac5d33276d2d20e197036c79620407821",
         "path": "lab/factory/POOL.json",
         "label": "Canonical queue",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/73854d5fc49a141f1438d3ed49a1e1b5412910b9/lab/factory/POOL.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/f80480dac5d33276d2d20e197036c79620407821/lab/factory/POOL.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "73854d5fc49a141f1438d3ed49a1e1b5412910b9",
+        "commit": "f80480dac5d33276d2d20e197036c79620407821",
         "path": "lab/factory/knowledge/METHODS.json",
         "label": "Method catalog",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/73854d5fc49a141f1438d3ed49a1e1b5412910b9/lab/factory/knowledge/METHODS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/f80480dac5d33276d2d20e197036c79620407821/lab/factory/knowledge/METHODS.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "73854d5fc49a141f1438d3ed49a1e1b5412910b9",
+        "commit": "f80480dac5d33276d2d20e197036c79620407821",
         "path": "lab/factory/knowledge/GRAPH.json",
         "label": "Knowledge graph",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/73854d5fc49a141f1438d3ed49a1e1b5412910b9/lab/factory/knowledge/GRAPH.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/f80480dac5d33276d2d20e197036c79620407821/lab/factory/knowledge/GRAPH.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
@@ -54,25 +54,25 @@
     "enabled": true,
     "approval_gate": "approved",
     "counts": {
-      "programs_total": 63,
+      "programs_total": 64,
       "programs_open": 1,
-      "tasks_total": 425,
-      "tasks_ready": 2,
-      "tasks_admitted": 0,
+      "tasks_total": 429,
+      "tasks_ready": 1,
+      "tasks_admitted": 1,
       "tasks_blocked": 0,
-      "tasks_completed": 419,
-      "review_pending": 1,
+      "tasks_completed": 423,
+      "review_pending": 0,
       "accepted_checkpoints": 0,
       "pending_effects": 39
     },
     "checkpoint_coverage": "current-admissions",
     "pools": {
       "ordinary": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 3
       },
       "scientific": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 2
       },
       "maintenance": {
@@ -169,11 +169,11 @@
       {
         "id": "W1",
         "role": "research",
-        "state": "unassigned",
-        "task_id": null,
+        "state": "admitted",
+        "task_id": "WITNESSMAP26-A1",
         "runtime": "unknown",
-        "progress_at": null,
-        "checkpoint_count": null
+        "progress_at": "2026-12-06T17:06:58.155587Z",
+        "checkpoint_count": 0
       },
       {
         "id": "W2",
@@ -463,11 +463,11 @@
         "task_id": ""
       },
       {
-        "id": "W1-complete-SELECTOR26-A1-r1392-20261206-v1:0",
-        "kind": "ProjectFindingBundle",
+        "id": "W2-select-WITNESSMAP26-A-r1401-20261206-v1:2",
+        "kind": "NotifyDelegatedSelection",
         "status": "pending",
-        "summary": "SELECTOR26-A1",
-        "task_id": "SELECTOR26-A1"
+        "summary": "",
+        "task_id": ""
       }
     ],
     "health": {
@@ -478,29 +478,28 @@
   },
   "programs": [
     {
-      "id": "rh26-selected-hypothesis-supplier-export",
+      "id": "rh26-companion-witness-scope-map",
       "code": "RH26",
-      "title": "Selected Hypothesis Supplier Export",
-      "domain": "Source-local dependent witness packaging and representation-change contracts",
-      "status": "review_pending",
+      "title": "Companion Witness Scope Map",
+      "domain": "Proof comprehension; documentary composition of already reviewed source-local evidence",
+      "status": "ready",
       "standing_project": false,
-      "phase": "Review ready",
-      "summary": "positive-with-scope",
+      "phase": "Research admitted",
+      "summary": "not-applicable: frozen design only",
       "task_ids": [
-        "plan:rh26-selected-hypothesis-supplier-export:W2-select-SELECTOR26-A-r1386-20261206-v1",
-        "SELECTOR26-A1",
-        "SELECTOR26-A1-R-bb402b7f"
+        "plan:rh26-companion-witness-scope-map:W2-select-WITNESSMAP26-A-r1401-20261206-v1",
+        "WITNESSMAP26-A1"
       ],
       "active_tasks": [
-        "SELECTOR26-A1-R-bb402b7f"
+        "WITNESSMAP26-A1"
       ],
-      "latest_at": "2026-12-06T15:10:41.893733Z",
+      "latest_at": "2026-12-06T17:06:58.155587Z",
       "latest_finding": {
-        "title": "Does the original archive's two upstream hypothesis supplier wrappers return only Nonempty HypsAlt, while the companion retains the original IsSel witness? Where exactly does the change of exported contract occur, and what does that permit the later constructed-point consumer to ask?",
-        "summary": "positive-with-scope",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/REPORT.md",
-        "at": "2026-12-06T15:10:41.893733Z",
-        "type": "research"
+        "title": "Can the three newly reviewed companion-source audits be composed into one reader-checkable diagram that shows exactly where the selected objects persist, where choices are renewed, and why independently satisfiable local statements cannot substitute for the displayed joined contract?",
+        "summary": "not-applicable: frozen design only",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/f614c8ee9fca6073b3fb63e0e59777d1d20a01dc/lab/factory/decisions/plan%3Arh26-companion-witness-scope-map%3AW2-select-WITNESSMAP26-A-r1401-20261206-v1/W3-WITNESSMAP26-plan-20261206-r1403-v1/REPORT.md",
+        "at": "2026-12-06T16:55:20.835434Z",
+        "type": "plan"
       },
       "links": {
         "packet": null,
@@ -515,12 +514,12 @@
         {
           "id": "research",
           "label": "Investigate",
-          "state": "recorded"
+          "state": "admitted"
         },
         {
           "id": "review",
           "label": "Review",
-          "state": "pending"
+          "state": "not-recorded"
         },
         {
           "id": "synthesis",
@@ -531,7 +530,7 @@
       "standing_question_ids": [
         "SQ-RH-UNDERSTANDING"
       ],
-      "units_consumed": 1,
+      "units_consumed": 0,
       "units_limit": null,
       "decision": null
     },
@@ -664,6 +663,67 @@
       "units_consumed": 0,
       "units_limit": null,
       "decision": null
+    },
+    {
+      "id": "rh26-selected-hypothesis-supplier-export",
+      "code": "RH26",
+      "title": "Selected Hypothesis Supplier Export",
+      "domain": "Source-local dependent witness packaging and representation-change contracts",
+      "status": "stopped",
+      "standing_project": false,
+      "phase": "Closed",
+      "summary": "positive-with-scope: modest meaningful documentary leverage",
+      "task_ids": [
+        "plan:rh26-selected-hypothesis-supplier-export:W2-select-SELECTOR26-A-r1386-20261206-v1",
+        "SELECTOR26-A1",
+        "SELECTOR26-A1-R-bb402b7f",
+        "SELECTOR26-A1-R-bb402b7f-S"
+      ],
+      "active_tasks": [],
+      "latest_at": "2026-12-06T16:08:49.721697Z",
+      "latest_finding": {
+        "title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+        "summary": "positive-with-scope: modest meaningful documentary leverage",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/e06cebe8699084c5415bc33a98ac500ec102708a/lab/factory/decisions/SELECTOR26-A1-R-bb402b7f-S/W1-SELECTOR26-A1-synthesis-20261206-r1397-v1/REPORT.md",
+        "at": "2026-12-06T16:08:49.721697Z",
+        "type": "synthesis"
+      },
+      "links": {
+        "packet": null,
+        "synthesis": "https://github.com/bombadil-labs/research-lab/blob/e06cebe8699084c5415bc33a98ac500ec102708a/lab/factory/decisions/SELECTOR26-A1-R-bb402b7f-S/W1-SELECTOR26-A1-synthesis-20261206-r1397-v1/REPORT.md"
+      },
+      "milestones": [
+        {
+          "id": "plan",
+          "label": "Plan",
+          "state": "recorded"
+        },
+        {
+          "id": "research",
+          "label": "Investigate",
+          "state": "recorded"
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "state": "recorded"
+        },
+        {
+          "id": "synthesis",
+          "label": "Synthesize",
+          "state": "recorded"
+        }
+      ],
+      "standing_question_ids": [
+        "SQ-RH-UNDERSTANDING"
+      ],
+      "units_consumed": 1,
+      "units_limit": null,
+      "decision": {
+        "action": "stop",
+        "at": "2026-12-06T16:08:49.721697Z",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/e06cebe8699084c5415bc33a98ac500ec102708a/lab/factory/decisions/SELECTOR26-A1-R-bb402b7f-S/W1-SELECTOR26-A1-synthesis-20261206-r1397-v1/REPORT.md"
+      }
     },
     {
       "id": "rh26-retained-selector-producer-contract",
@@ -30636,7 +30696,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-06T06:31:38.586873Z",
       "progress_at": null,
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "",
       "verdict": "",
@@ -30680,12 +30740,12 @@
       "target_task": "",
       "target_commit": "",
       "priority": null,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "plan:rh26-interlacing-prime-spread-budget-delta:W2-select-SPREAD26-A-r1311-20261206-v1",
       "question_id": "rh26-interlacing-prime-spread-budget-delta",
-      "title": "What precisely changes when the December 6 PR40 derivation replaces the separate auxiliary-prime spread input in JustRH, and why can the base-spread allowance move into a lower-order term without supplying the other arithmetic witnesses?",
+      "title": "Plan:Rh26 Interlacing Prime Spread Budget Delta:W2 Select SPREAD26 A R1311 20261206 V1",
       "kind": "plan",
       "status": "completed",
       "canonical_status": "completed",
@@ -30698,7 +30758,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-06T06:47:17.660209Z",
       "progress_at": null,
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "not-applicable: frozen design only",
       "verdict": "not-applicable: frozen design only",
@@ -30735,19 +30795,19 @@
       "packet": null,
       "review": null,
       "blocker": "",
-      "stop": "One documentary unit and review. Stop negative/narrow if exact source alignment fails, new source merely restates the public audit without extra consumer clarity, or claims require widening the frozen boundary. No proof repair, new examples, computations, Lean, cross-family identification, theorem certification, or second unit.",
-      "success": "Freeze jimjamzola/RH-Alpoge-Reconstruction@f3c6222289ee70c3d6a8ef42157e7a5cb22dc6e6, JustRH/sec7_theta_chain.tex blob d79dc30057cd8d1cf61c249163b34e837e022545, sec15_heights.tex be28112c54bae6348b55385997bb8951b467dd91, sec18_assembly.tex db5c1c59edac5e2a72fe2df87edd3ced4226f41e and audit/auxiliary_prime_spread/README.md 6515e909420eac8c54798dbf1e58593631df2514. Compare PR37 sec15 eb6c1acc86f98e5a9796bbe92ee9baca0d215aa0 and sec18 bb32d7bd6829e9e5fad2d506b7a2fbc01d05d067 at 26359d2c32e95e5a602e051c6d450006950a0317. Verify pins. Read actual stated interlacing and Weyl factor, common centre factors, prop:height-prime(v) including C9, new variation paragraph and assembly-excess/window budget/Theorem A. Trace published adjacent/nonadjacent/endpoint distinction, 1/(fk) normalization, fixed c_Delta and threshold; separate d_u from d_u^*, common T from word T_u; do not rederive bounds. Reconstruct a three-stage source ledger: bounded dimension ratio -> prime interval spread -> lower-order V_M absorption under the original mean/max slope guards. Check negative statements against text: lower endpoint alone suffices; common factors may vary across words; fixed c_Delta can vary with x; finite-scale 8V_M disappears; margin may shrink per node; C9 or witness existence is supplied. Attribute public controls without running them. Review verifies all six pins and matrix, including rational-period alternative allowances and no archive-family identity. Stop at boundary; formal archive comparison is report-attributed only.",
+      "stop": "",
+      "success": "",
       "depends_on": [],
       "parent_task_ids": [],
       "target_task": "",
       "target_commit": "",
       "priority": 30,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "SPREAD26-A1",
       "question_id": "rh26-interlacing-prime-spread-budget-delta",
-      "title": "What precisely changes when the December 6 PR40 derivation replaces the separate auxiliary-prime spread input in JustRH, and why can the base-spread allowance move into a lower-order term without supplying the other arithmetic witnesses?",
+      "title": "SPREAD26 A1",
       "kind": "research",
       "status": "completed",
       "canonical_status": "completed",
@@ -30760,7 +30820,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-06T07:07:09.281300Z",
       "progress_at": "2026-12-06T07:02:23.339263Z",
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "positive-with-scope",
       "verdict": "positive-with-scope",
@@ -30808,8 +30868,8 @@
         "url": "https://github.com/bombadil-labs/research-lab/blob/5397136c0580bce9ee76e558382c8968768f230f/lab/factory/reviews/SPREAD26-A1-R-939e77e1/W3-SPREAD26-A1-review-20261206-r1317-v1/REPORT.md"
       },
       "blocker": "",
-      "stop": "One documentary unit and review. Stop negative/narrow if exact source alignment fails, new source merely restates the public audit without extra consumer clarity, or claims require widening the frozen boundary. No proof repair, new examples, computations, Lean, cross-family identification, theorem certification, or second unit.",
-      "success": "Freeze jimjamzola/RH-Alpoge-Reconstruction@f3c6222289ee70c3d6a8ef42157e7a5cb22dc6e6, JustRH/sec7_theta_chain.tex blob d79dc30057cd8d1cf61c249163b34e837e022545, sec15_heights.tex be28112c54bae6348b55385997bb8951b467dd91, sec18_assembly.tex db5c1c59edac5e2a72fe2df87edd3ced4226f41e and audit/auxiliary_prime_spread/README.md 6515e909420eac8c54798dbf1e58593631df2514. Compare PR37 sec15 eb6c1acc86f98e5a9796bbe92ee9baca0d215aa0 and sec18 bb32d7bd6829e9e5fad2d506b7a2fbc01d05d067 at 26359d2c32e95e5a602e051c6d450006950a0317. Verify pins. Read actual stated interlacing and Weyl factor, common centre factors, prop:height-prime(v) including C9, new variation paragraph and assembly-excess/window budget/Theorem A. Trace published adjacent/nonadjacent/endpoint distinction, 1/(fk) normalization, fixed c_Delta and threshold; separate d_u from d_u^*, common T from word T_u; do not rederive bounds. Reconstruct a three-stage source ledger: bounded dimension ratio -> prime interval spread -> lower-order V_M absorption under the original mean/max slope guards. Check negative statements against text: lower endpoint alone suffices; common factors may vary across words; fixed c_Delta can vary with x; finite-scale 8V_M disappears; margin may shrink per node; C9 or witness existence is supplied. Attribute public controls without running them. Review verifies all six pins and matrix, including rational-period alternative allowances and no archive-family identity. Stop at boundary; formal archive comparison is report-attributed only.",
+      "stop": "",
+      "success": "",
       "depends_on": [
         "plan:rh26-interlacing-prime-spread-budget-delta:W2-select-SPREAD26-A-r1311-20261206-v1"
       ],
@@ -30819,7 +30879,7 @@
       "target_task": "",
       "target_commit": "",
       "priority": 30,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "SPREAD26-A1-R-939e77e1",
@@ -30837,7 +30897,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-06T08:44:55.048501Z",
       "progress_at": "2026-12-06T07:53:23.872292Z",
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "correct-with-scope",
       "verdict": "correct-with-scope",
@@ -30883,7 +30943,7 @@
       "target_task": "SPREAD26-A1",
       "target_commit": "939e77e116f35834df9d2adb3d87f02daf7e60b0",
       "priority": 20,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "maint:CURATOR-open-2208fecd-c6a4-8325-ab88-d5b0b3617f34-r1319",
@@ -32162,8 +32222,8 @@
       "admitted_checkpoint_count": 0,
       "summary": "positive-with-scope",
       "verdict": "positive-with-scope",
-      "review_status": "unreviewed",
-      "recorded_review_status": "pending",
+      "review_status": "correct-with-scope",
+      "recorded_review_status": "correct-with-scope",
       "contributors": [
         "W1"
       ],
@@ -32199,7 +32259,12 @@
         "label": "Frozen packet",
         "url": "https://github.com/bombadil-labs/research-lab/blob/59f68d6c1ca4257ca7b141de4b4465bf3448a778/lab/factory/decisions/plan%3Arh26-selected-hypothesis-supplier-export%3AW2-select-SELECTOR26-A-r1386-20261206-v1/W3-SELECTOR26-A-plan-20261206-r1388-v1/PACKET-SELECTOR26-A1.md"
       },
-      "review": null,
+      "review": {
+        "task_id": "SELECTOR26-A1-R-bb402b7f",
+        "target_commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+        "status": "correct-with-scope",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/e82cf0fed3f85953b51d867fab6e4d16a93052a3/lab/factory/reviews/SELECTOR26-A1-R-bb402b7f/W3-SELECTOR26-A1-review-20261206-r1393-v1/REPORT.md"
+      },
       "blocker": "",
       "stop": "Stop after one bounded documentary unit and exact independent review, including negative outcome if the source correspondence cannot be demonstrated, relies on unresolved predicate equivalence, or adds no explanatory leverage beyond existing headers. No additional imported source traversal, Lean run, proof, new mathematical derivation, or follow-up experiment.",
       "success": "Verify three Git source pins: leanprover-community/riemann-hypothesis@40e56bab026552e089d7afcfeff08d2defb9c005:src/Development/AutomorphicArithmetic/ThetaCorrespondence/ThetaPairLifts/ThirdPlaceSeries/HypothesesNonemptyOfUnramifiedExponents.lean (c0ce994aa86f737b707b5617fb10bcfb35c0117e); same repository/commit/directory SiegelEisensteinSecondTermHypotheses.lean (42abe20ee235820aaa924dbabce5e1d2c2540380); jimjamzola/RH-Alpoge-Reconstruction@2acc8f46ce0e74ff31f5a350a7bdb4c9726dc73b:audit/source_trace_window/NativeFamily/Concrete.lean (7cf561473a26f73384d8dd0b0cbd7d143cb80e34). Compare native hypotheses_nonempty_of_unramified_exponents_alt and nonempty_hyps_definite_side_of_closed_bound against companion selected_hyps_of_unramified_exponents and selected_hyps_of_closed_bound. Freeze a two-row source ledger of exact inputs, body line correspondences and all deviations (including NativeLinkN versus S0.NL, call to nonempty_hyps_of_allRows_alt versus exists_hyps_of_allRows_with_selection, and output binders Q,Lk,h,hSel). For each row separate literal correspondence, differing predicates and unresolved imported semantic equality. Follow only the visible next call and cite RETAIN26-A's exact reviewed constructed-point contract as already established context; no new traversal into imported supplier bodies, no assumption of equality of separately selected witnesses. Negative checks: no inference from Nonempty to original IsSel for arbitrary h, no equivalence of S0.NL and NativeLinkN without inspected evidence, no claim that matching text supplies literature premises, no executable selection or source-wide verification. Review independently checks three pins, two rows, mismatches and stops.",
@@ -32219,8 +32284,8 @@
       "question_id": "rh26-selected-hypothesis-supplier-export",
       "title": "SELECTOR26 A1 R Bb402b7f",
       "kind": "review",
-      "status": "ready",
-      "canonical_status": "ready",
+      "status": "completed",
+      "canonical_status": "completed",
       "owner": null,
       "recorded_owner": null,
       "admitted_workers": [],
@@ -32228,19 +32293,42 @@
       "runtime": "unknown",
       "created_at": null,
       "admitted_at": null,
-      "completed_at": null,
-      "progress_at": null,
+      "completed_at": "2026-12-06T15:52:25.377968Z",
+      "progress_at": "2026-12-06T15:48:09.217133Z",
       "checkpoint_count": 0,
       "admitted_checkpoint_count": 0,
-      "summary": "",
-      "verdict": "",
-      "review_status": "unreviewed",
-      "recorded_review_status": "",
-      "contributors": [],
-      "evidence_class": "",
-      "no_continuation": null,
-      "url": null,
-      "artifact": null,
+      "summary": "correct-with-scope",
+      "verdict": "correct-with-scope",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "W3"
+      ],
+      "evidence_class": "independent exact-commit source-pinned documentary review",
+      "no_continuation": true,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/e82cf0fed3f85953b51d867fab6e4d16a93052a3/lab/factory/reviews/SELECTOR26-A1-R-bb402b7f/W3-SELECTOR26-A1-review-20261206-r1393-v1/REPORT.md",
+      "artifact": {
+        "commit": "e82cf0fed3f85953b51d867fab6e4d16a93052a3",
+        "branch": "research/new-project-review",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/e82cf0fed3f85953b51d867fab6e4d16a93052a3/lab/factory/reviews/SELECTOR26-A1-R-bb402b7f/W3-SELECTOR26-A1-review-20261206-r1393-v1/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/e82cf0fed3f85953b51d867fab6e4d16a93052a3/lab/factory/reviews/SELECTOR26-A1-R-bb402b7f/W3-SELECTOR26-A1-review-20261206-r1393-v1/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "e82cf0fed3f85953b51d867fab6e4d16a93052a3",
+            "path": "lab/factory/reviews/SELECTOR26-A1-R-bb402b7f/W3-SELECTOR26-A1-review-20261206-r1393-v1/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/e82cf0fed3f85953b51d867fab6e4d16a93052a3/lab/factory/reviews/SELECTOR26-A1-R-bb402b7f/W3-SELECTOR26-A1-review-20261206-r1393-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "e82cf0fed3f85953b51d867fab6e4d16a93052a3",
+            "path": "lab/factory/reviews/SELECTOR26-A1-R-bb402b7f/W3-SELECTOR26-A1-review-20261206-r1393-v1/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/e82cf0fed3f85953b51d867fab6e4d16a93052a3/lab/factory/reviews/SELECTOR26-A1-R-bb402b7f/W3-SELECTOR26-A1-review-20261206-r1393-v1/RESULT.json"
+          }
+        ]
+      },
       "packet": null,
       "review": null,
       "blocker": "",
@@ -32254,9 +32342,299 @@
       "target_commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
       "priority": 20,
       "archived_detail": false
+    },
+    {
+      "id": "SELECTOR26-A1-R-bb402b7f-S",
+      "question_id": "rh26-selected-hypothesis-supplier-export",
+      "title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "kind": "synthesis",
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-06T16:08:49.721697Z",
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "positive-with-scope: modest meaningful documentary leverage",
+      "verdict": "positive-with-scope: modest meaningful documentary leverage",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "W1"
+      ],
+      "evidence_class": "Terminal synthesis of independently reviewed source-pinned documentary supplier-export audit; no new science",
+      "no_continuation": true,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/e06cebe8699084c5415bc33a98ac500ec102708a/lab/factory/decisions/SELECTOR26-A1-R-bb402b7f-S/W1-SELECTOR26-A1-synthesis-20261206-r1397-v1/REPORT.md",
+      "artifact": {
+        "commit": "e06cebe8699084c5415bc33a98ac500ec102708a",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/e06cebe8699084c5415bc33a98ac500ec102708a/lab/factory/decisions/SELECTOR26-A1-R-bb402b7f-S/W1-SELECTOR26-A1-synthesis-20261206-r1397-v1/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/e06cebe8699084c5415bc33a98ac500ec102708a/lab/factory/decisions/SELECTOR26-A1-R-bb402b7f-S/W1-SELECTOR26-A1-synthesis-20261206-r1397-v1/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "e06cebe8699084c5415bc33a98ac500ec102708a",
+            "path": "lab/factory/decisions/SELECTOR26-A1-R-bb402b7f-S/W1-SELECTOR26-A1-synthesis-20261206-r1397-v1/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/e06cebe8699084c5415bc33a98ac500ec102708a/lab/factory/decisions/SELECTOR26-A1-R-bb402b7f-S/W1-SELECTOR26-A1-synthesis-20261206-r1397-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "e06cebe8699084c5415bc33a98ac500ec102708a",
+            "path": "lab/factory/decisions/SELECTOR26-A1-R-bb402b7f-S/W1-SELECTOR26-A1-synthesis-20261206-r1397-v1/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/e06cebe8699084c5415bc33a98ac500ec102708a/lab/factory/decisions/SELECTOR26-A1-R-bb402b7f-S/W1-SELECTOR26-A1-synthesis-20261206-r1397-v1/RESULT.json"
+          }
+        ]
+      },
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "",
+      "success": "",
+      "depends_on": [
+        "SELECTOR26-A1-R-bb402b7f"
+      ],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
+    },
+    {
+      "id": "ideate:W2-ideate-post-SELECTOR26-r1399-20261206-v1",
+      "question_id": "",
+      "title": "Ideate:W2 Ideate Post SELECTOR26 R1399 20261206 V1",
+      "kind": "ideate",
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-06T16:31:07.118360Z",
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "",
+      "verdict": "",
+      "review_status": "unreviewed",
+      "recorded_review_status": "",
+      "contributors": [
+        "W2"
+      ],
+      "evidence_class": "",
+      "no_continuation": null,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/be5a6abe8044413852d9ad1af48ac006a567deaa/lab/factory/proposals/exhaustion-20261206-r1399/W2-ideate-post-SELECTOR26-20261206T1627Z-v1/PROPOSALS.md",
+      "artifact": {
+        "commit": "be5a6abe8044413852d9ad1af48ac006a567deaa",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/be5a6abe8044413852d9ad1af48ac006a567deaa/lab/factory/proposals/exhaustion-20261206-r1399/W2-ideate-post-SELECTOR26-20261206T1627Z-v1/PROPOSALS.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/be5a6abe8044413852d9ad1af48ac006a567deaa/lab/factory/proposals/exhaustion-20261206-r1399/W2-ideate-post-SELECTOR26-20261206T1627Z-v1/PROPOSALS.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "be5a6abe8044413852d9ad1af48ac006a567deaa",
+            "path": "lab/factory/proposals/exhaustion-20261206-r1399/W2-ideate-post-SELECTOR26-20261206T1627Z-v1/PROPOSALS.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/be5a6abe8044413852d9ad1af48ac006a567deaa/lab/factory/proposals/exhaustion-20261206-r1399/W2-ideate-post-SELECTOR26-20261206T1627Z-v1/PROPOSALS.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "be5a6abe8044413852d9ad1af48ac006a567deaa",
+            "path": "lab/factory/proposals/exhaustion-20261206-r1399/W2-ideate-post-SELECTOR26-20261206T1627Z-v1/PROPOSALS.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/be5a6abe8044413852d9ad1af48ac006a567deaa/lab/factory/proposals/exhaustion-20261206-r1399/W2-ideate-post-SELECTOR26-20261206T1627Z-v1/PROPOSALS.json"
+          }
+        ]
+      },
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "",
+      "success": "",
+      "depends_on": [],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": null,
+      "archived_detail": false
+    },
+    {
+      "id": "plan:rh26-companion-witness-scope-map:W2-select-WITNESSMAP26-A-r1401-20261206-v1",
+      "question_id": "rh26-companion-witness-scope-map",
+      "title": "Can the three newly reviewed companion-source audits be composed into one reader-checkable diagram that shows exactly where the selected objects persist, where choices are renewed, and why independently satisfiable local statements cannot substitute for the displayed joined contract?",
+      "kind": "plan",
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-06T16:55:20.835434Z",
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "not-applicable: frozen design only",
+      "verdict": "not-applicable: frozen design only",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "W3"
+      ],
+      "evidence_class": "administrative source-pinned frozen-option copy",
+      "no_continuation": false,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/f614c8ee9fca6073b3fb63e0e59777d1d20a01dc/lab/factory/decisions/plan%3Arh26-companion-witness-scope-map%3AW2-select-WITNESSMAP26-A-r1401-20261206-v1/W3-WITNESSMAP26-plan-20261206-r1403-v1/REPORT.md",
+      "artifact": {
+        "commit": "f614c8ee9fca6073b3fb63e0e59777d1d20a01dc",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/f614c8ee9fca6073b3fb63e0e59777d1d20a01dc/lab/factory/decisions/plan%3Arh26-companion-witness-scope-map%3AW2-select-WITNESSMAP26-A-r1401-20261206-v1/W3-WITNESSMAP26-plan-20261206-r1403-v1/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/f614c8ee9fca6073b3fb63e0e59777d1d20a01dc/lab/factory/decisions/plan%3Arh26-companion-witness-scope-map%3AW2-select-WITNESSMAP26-A-r1401-20261206-v1/W3-WITNESSMAP26-plan-20261206-r1403-v1/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "f614c8ee9fca6073b3fb63e0e59777d1d20a01dc",
+            "path": "lab/factory/decisions/plan:rh26-companion-witness-scope-map:W2-select-WITNESSMAP26-A-r1401-20261206-v1/W3-WITNESSMAP26-plan-20261206-r1403-v1/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/f614c8ee9fca6073b3fb63e0e59777d1d20a01dc/lab/factory/decisions/plan%3Arh26-companion-witness-scope-map%3AW2-select-WITNESSMAP26-A-r1401-20261206-v1/W3-WITNESSMAP26-plan-20261206-r1403-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "f614c8ee9fca6073b3fb63e0e59777d1d20a01dc",
+            "path": "lab/factory/decisions/plan:rh26-companion-witness-scope-map:W2-select-WITNESSMAP26-A-r1401-20261206-v1/W3-WITNESSMAP26-plan-20261206-r1403-v1/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/f614c8ee9fca6073b3fb63e0e59777d1d20a01dc/lab/factory/decisions/plan%3Arh26-companion-witness-scope-map%3AW2-select-WITNESSMAP26-A-r1401-20261206-v1/W3-WITNESSMAP26-plan-20261206-r1403-v1/RESULT.json"
+          }
+        ]
+      },
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "One composition and exact independent review then terminal stop, even if no cross-audit edge can be certified or only a rearranged prior itinerary survives. No further editorial cycle, new imported supplier traversal, theorem, Lean replay or experiment.",
+      "success": "Freeze exactly the three reviewed audit triples SELECTOR26-A1, RETAIN26-A1, SPREAD26-B1 (research, exact review, terminal synthesis), all anchored to companion commit 2acc8f46ce0e74ff31f5a350a7bdb4c9726dc73b, plus terminal READLAB26 and READCHECK26 for comparison, SPREAD26-A for the non-edge and RELAY26-B for earlier scope context. Produce a single small directed diagram and a table of at most five rows: (1) Q,Lk,h,hSel returned together by selected supplier and forwarded, (2) extra Closed joined before K and Fm,CH selection; record exact same-pair Evidence and extra, (3) ConstructedOn on h.𝒜,h.σ with κ chosen before eligible x and dependent i and separate eventual raw thresholds, (4) NativeWindowNine preserves Fm,CH,hEv,hRaw,hBuilt while adding bound for same ψ and eps, (5) SourceTrace selects whole Y-window, conductor-one reduction and δ/9/monotone wrapper. For every proposed arrow identify exact previously reviewed declaration/line evidence on both sides, scope of source and destination binders, supplied guards, and label direct visible call, same-record forwarding, or contextual association only. If the exact same witness/guard is not established across a boundary, draw a broken edge rather than asserting it. Include four negative checks as a compact scope ledger: independently selected h/Fm/CH cannot be silently identified; no uniform Fm over ψ or eps; no all-late-x conclusion or all-character Gm=Gz; no native predicate equality, archive replay or conventional manuscript certification. Show PR40 absorption only as an explicitly disconnected evidence lane; no recomputation. Compare against READLAB/READCHECK and stop if the diagram supplies no new cross-audit explanatory utility. No source retrieval beyond admitted evidence artifacts, no new countermodels, no new math or graph promotion. Exact review checks each cited arrow and non-edge against the already reviewed evidence, not re-review of historical scientific claims.",
+      "depends_on": [],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
+    },
+    {
+      "id": "WITNESSMAP26-A1",
+      "question_id": "rh26-companion-witness-scope-map",
+      "title": "Can the three newly reviewed companion-source audits be composed into one reader-checkable diagram that shows exactly where the selected objects persist, where choices are renewed, and why independently satisfiable local statements cannot substitute for the displayed joined contract?",
+      "kind": "research",
+      "status": "admitted",
+      "canonical_status": "running",
+      "owner": "W1",
+      "recorded_owner": "W1",
+      "admitted_workers": [
+        "W1"
+      ],
+      "active_attempt_count": 1,
+      "runtime": "unknown",
+      "created_at": "2026-12-06T16:55:20.835434Z",
+      "admitted_at": "2026-12-06T17:06:58.155587Z",
+      "completed_at": null,
+      "progress_at": "2026-12-06T17:06:58.155587Z",
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "Can the three newly reviewed companion-source audits be composed into one reader-checkable diagram that shows exactly where the selected objects persist, where choices are renewed, and why independently satisfiable local statements cannot substitute for the displayed joined contract?",
+      "verdict": "",
+      "review_status": "unreviewed",
+      "recorded_review_status": "",
+      "contributors": [],
+      "evidence_class": "",
+      "no_continuation": null,
+      "url": null,
+      "artifact": null,
+      "packet": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "f614c8ee9fca6073b3fb63e0e59777d1d20a01dc",
+        "path": "lab/factory/decisions/plan:rh26-companion-witness-scope-map:W2-select-WITNESSMAP26-A-r1401-20261206-v1/W3-WITNESSMAP26-plan-20261206-r1403-v1/PACKET-WITNESSMAP26-A1.md",
+        "label": "Frozen packet",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/f614c8ee9fca6073b3fb63e0e59777d1d20a01dc/lab/factory/decisions/plan%3Arh26-companion-witness-scope-map%3AW2-select-WITNESSMAP26-A-r1401-20261206-v1/W3-WITNESSMAP26-plan-20261206-r1403-v1/PACKET-WITNESSMAP26-A1.md"
+      },
+      "review": null,
+      "blocker": "",
+      "stop": "One composition and exact independent review then terminal stop, even if no cross-audit edge can be certified or only a rearranged prior itinerary survives. No further editorial cycle, new imported supplier traversal, theorem, Lean replay or experiment.",
+      "success": "Freeze exactly the three reviewed audit triples SELECTOR26-A1, RETAIN26-A1, SPREAD26-B1 (research, exact review, terminal synthesis), all anchored to companion commit 2acc8f46ce0e74ff31f5a350a7bdb4c9726dc73b, plus terminal READLAB26 and READCHECK26 for comparison, SPREAD26-A for the non-edge and RELAY26-B for earlier scope context. Produce a single small directed diagram and a table of at most five rows: (1) Q,Lk,h,hSel returned together by selected supplier and forwarded, (2) extra Closed joined before K and Fm,CH selection; record exact same-pair Evidence and extra, (3) ConstructedOn on h.𝒜,h.σ with κ chosen before eligible x and dependent i and separate eventual raw thresholds, (4) NativeWindowNine preserves Fm,CH,hEv,hRaw,hBuilt while adding bound for same ψ and eps, (5) SourceTrace selects whole Y-window, conductor-one reduction and δ/9/monotone wrapper. For every proposed arrow identify exact previously reviewed declaration/line evidence on both sides, scope of source and destination binders, supplied guards, and label direct visible call, same-record forwarding, or contextual association only. If the exact same witness/guard is not established across a boundary, draw a broken edge rather than asserting it. Include four negative checks as a compact scope ledger: independently selected h/Fm/CH cannot be silently identified; no uniform Fm over ψ or eps; no all-late-x conclusion or all-character Gm=Gz; no native predicate equality, archive replay or conventional manuscript certification. Show PR40 absorption only as an explicitly disconnected evidence lane; no recomputation. Compare against READLAB/READCHECK and stop if the diagram supplies no new cross-audit explanatory utility. No source retrieval beyond admitted evidence artifacts, no new countermodels, no new math or graph promotion. Exact review checks each cited arrow and non-edge against the already reviewed evidence, not re-review of historical scientific claims.",
+      "depends_on": [
+        "plan:rh26-companion-witness-scope-map:W2-select-WITNESSMAP26-A-r1401-20261206-v1"
+      ],
+      "parent_task_ids": [
+        "plan:rh26-companion-witness-scope-map:W2-select-WITNESSMAP26-A-r1401-20261206-v1"
+      ],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
     }
   ],
   "feed": [
+    {
+      "id": "result:plan:rh26-companion-witness-scope-map:W2-select-WITNESSMAP26-A-r1401-20261206-v1:f614c8ee9fca6073b3fb63e0e59777d1d20a01dc",
+      "task_id": "plan:rh26-companion-witness-scope-map:W2-select-WITNESSMAP26-A-r1401-20261206-v1",
+      "question_id": "rh26-companion-witness-scope-map",
+      "type": "plan",
+      "title": "Companion Witness Scope Map · Plan",
+      "task_title": "Can the three newly reviewed companion-source audits be composed into one reader-checkable diagram that shows exactly where the selected objects persist, where choices are renewed, and why independently satisfiable local statements cannot substitute for the displayed joined contract?",
+      "summary": "not-applicable: frozen design only",
+      "status": "completed",
+      "verdict": "not-applicable: frozen design only",
+      "at": "2026-12-06T16:55:20.835434Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/f614c8ee9fca6073b3fb63e0e59777d1d20a01dc/lab/factory/decisions/plan%3Arh26-companion-witness-scope-map%3AW2-select-WITNESSMAP26-A-r1401-20261206-v1/W3-WITNESSMAP26-plan-20261206-r1403-v1/REPORT.md",
+      "evidence_class": "administrative source-pinned frozen-option copy",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": false
+    },
+    {
+      "id": "result:SELECTOR26-A1-R-bb402b7f-S:e06cebe8699084c5415bc33a98ac500ec102708a",
+      "task_id": "SELECTOR26-A1-R-bb402b7f-S",
+      "question_id": "rh26-selected-hypothesis-supplier-export",
+      "type": "synthesis",
+      "title": "Selected Hypothesis Supplier Export · Synthesis",
+      "task_title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "summary": "positive-with-scope: modest meaningful documentary leverage",
+      "status": "completed",
+      "verdict": "positive-with-scope: modest meaningful documentary leverage",
+      "at": "2026-12-06T16:08:49.721697Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/e06cebe8699084c5415bc33a98ac500ec102708a/lab/factory/decisions/SELECTOR26-A1-R-bb402b7f-S/W1-SELECTOR26-A1-synthesis-20261206-r1397-v1/REPORT.md",
+      "evidence_class": "Terminal synthesis of independently reviewed source-pinned documentary supplier-export audit; no new science",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": true
+    },
+    {
+      "id": "result:SELECTOR26-A1-R-bb402b7f:e82cf0fed3f85953b51d867fab6e4d16a93052a3",
+      "task_id": "SELECTOR26-A1-R-bb402b7f",
+      "question_id": "rh26-selected-hypothesis-supplier-export",
+      "type": "review",
+      "title": "Selected Hypothesis Supplier Export · Review",
+      "task_title": "SELECTOR26 A1 R Bb402b7f",
+      "summary": "correct-with-scope",
+      "status": "completed",
+      "verdict": "correct-with-scope",
+      "at": "2026-12-06T15:52:25.377968Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/e82cf0fed3f85953b51d867fab6e4d16a93052a3/lab/factory/reviews/SELECTOR26-A1-R-bb402b7f/W3-SELECTOR26-A1-review-20261206-r1393-v1/REPORT.md",
+      "evidence_class": "independent exact-commit source-pinned documentary review",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": true
+    },
     {
       "id": "result:SELECTOR26-A1:bb402b7f0e164e3ebec2dcd64063c42122b61d69",
       "task_id": "SELECTOR26-A1",
@@ -32270,8 +32648,13 @@
       "at": "2026-12-06T15:10:41.893733Z",
       "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/REPORT.md",
       "evidence_class": "source-pinned documentary declaration and proof-body textual comparison; no new Lean execution",
-      "review_status": "unreviewed",
-      "review": null,
+      "review_status": "correct-with-scope",
+      "review": {
+        "task_id": "SELECTOR26-A1-R-bb402b7f",
+        "target_commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+        "status": "correct-with-scope",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/e82cf0fed3f85953b51d867fab6e4d16a93052a3/lab/factory/reviews/SELECTOR26-A1-R-bb402b7f/W3-SELECTOR26-A1-review-20261206-r1393-v1/REPORT.md"
+      },
       "no_continuation": true
     },
     {
@@ -32562,7 +32945,7 @@
       "question_id": "rh26-interlacing-prime-spread-budget-delta",
       "type": "research",
       "title": "Interlacing Prime Spread Budget Delta · Research",
-      "task_title": "What precisely changes when the December 6 PR40 derivation replaces the separate auxiliary-prime spread input in JustRH, and why can the base-spread allowance move into a lower-order term without supplying the other arithmetic witnesses?",
+      "task_title": "SPREAD26 A1",
       "summary": "positive-with-scope",
       "status": "completed",
       "verdict": "positive-with-scope",
@@ -32584,7 +32967,7 @@
       "question_id": "rh26-interlacing-prime-spread-budget-delta",
       "type": "plan",
       "title": "Interlacing Prime Spread Budget Delta · Plan",
-      "task_title": "What precisely changes when the December 6 PR40 derivation replaces the separate auxiliary-prime spread input in JustRH, and why can the base-spread allowance move into a lower-order term without supplying the other arithmetic witnesses?",
+      "task_title": "Plan:Rh26 Interlacing Prime Spread Budget Delta:W2 Select SPREAD26 A R1311 20261206 V1",
       "summary": "not-applicable: frozen design only",
       "status": "completed",
       "verdict": "not-applicable: frozen design only",
@@ -33285,62 +33668,6 @@
       "review_status": "not-applicable",
       "review": null,
       "no_continuation": true
-    },
-    {
-      "id": "result:FIBRELAB26-A1-R-3618c797:ce6c88fd4d5190c25c9c404c8bd3835d32698d6f",
-      "task_id": "FIBRELAB26-A1-R-3618c797",
-      "question_id": "rh26-character-evaluation-fibre-accounting",
-      "type": "review",
-      "title": "Character Evaluation Fibre Accounting · Review",
-      "task_title": "FIBRELAB26 A1 R 3618c797",
-      "summary": "correct-with-scope",
-      "status": "completed",
-      "verdict": "correct-with-scope",
-      "at": "2026-12-03T22:11:40.493740Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/ce6c88fd4d5190c25c9c404c8bd3835d32698d6f/lab/factory/reviews/FIBRELAB26-A1-R-3618c797/W1-FIBRELAB26-review-20261203-r1156-v1/REPORT.md",
-      "evidence_class": "independent documentary source alignment of published witness and formal indexed-family interface",
-      "review_status": "not-applicable",
-      "review": null,
-      "no_continuation": true
-    },
-    {
-      "id": "result:FIBRELAB26-A1:3618c7976465bd001b28455c991b03a930fc5804",
-      "task_id": "FIBRELAB26-A1",
-      "question_id": "rh26-character-evaluation-fibre-accounting",
-      "type": "research",
-      "title": "Character Evaluation Fibre Accounting · Research",
-      "task_title": "FIBRELAB26 A1",
-      "summary": "positive-with-scope",
-      "status": "completed",
-      "verdict": "positive-with-scope",
-      "at": "2026-12-03T21:35:28.356545Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/3618c7976465bd001b28455c991b03a930fc5804/lab/factory/work/FIBRELAB26-A1/W2-FIBRELAB26-A1-20261203-r1153-v1/REPORT.md",
-      "evidence_class": "documentary alignment of published character-evaluation witness and written formal quantified interface",
-      "review_status": "correct-with-scope",
-      "review": {
-        "task_id": "FIBRELAB26-A1-R-3618c797",
-        "target_commit": "3618c7976465bd001b28455c991b03a930fc5804",
-        "status": "correct-with-scope",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/ce6c88fd4d5190c25c9c404c8bd3835d32698d6f/lab/factory/reviews/FIBRELAB26-A1-R-3618c797/W1-FIBRELAB26-review-20261203-r1156-v1/REPORT.md"
-      },
-      "no_continuation": true
-    },
-    {
-      "id": "result:plan:rh26-character-evaluation-fibre-accounting:W3-select-fibrelab26-20261203-r1149-v1:55990b1ce57f94a379a1be38b890d4bd4bdab6ec",
-      "task_id": "plan:rh26-character-evaluation-fibre-accounting:W3-select-fibrelab26-20261203-r1149-v1",
-      "question_id": "rh26-character-evaluation-fibre-accounting",
-      "type": "plan",
-      "title": "Character Evaluation Fibre Accounting · Plan",
-      "task_title": "Plan:Rh26 Character Evaluation Fibre Accounting:W3 Select Fibrelab26 20261203 R1149 V1",
-      "summary": "not-applicable: frozen design only",
-      "status": "completed",
-      "verdict": "not-applicable: frozen design only",
-      "at": "2026-12-03T21:05:42.247008Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/55990b1ce57f94a379a1be38b890d4bd4bdab6ec/lab/factory/decisions/plan%3Arh26-character-evaluation-fibre-accounting%3AW3-select-fibrelab26-20261203-r1149-v1/W1-FIBRELAB26-plan-20261203-r1151-v1/REPORT.md",
-      "evidence_class": "administrative source-pinned frozen-option copy",
-      "review_status": "not-applicable",
-      "review": null,
-      "no_continuation": false
     }
   ],
   "methods": [
@@ -41011,6 +41338,25 @@
         "evidence_class": ""
       },
       {
+        "id": "artifact:1f952be11bd480e75b06677eeb1af8b5ba024a477fc1f8b8c8f72ea0e293a698",
+        "type": "ArtifactRevision",
+        "kind": "ArtifactRevision",
+        "label": "BUNDLE.json",
+        "title": "BUNDLE.json",
+        "status": "recorded",
+        "summary": "",
+        "scope": "",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
         "id": "artifact:2183f6a3c74a6715ab6d2c99411b37f910a7f51b97492c76e0db2297061daf70",
         "type": "ArtifactRevision",
         "kind": "ArtifactRevision",
@@ -42493,6 +42839,25 @@
         "evidence_class": ""
       },
       {
+        "id": "artifact:7c384c3ab541ce152076399b73e9173c19b355387a69f1d31a93ae84da7b7d2c",
+        "type": "ArtifactRevision",
+        "kind": "ArtifactRevision",
+        "label": "RESULT.json",
+        "title": "RESULT.json",
+        "status": "recorded",
+        "summary": "",
+        "scope": "",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/e82cf0fed3f85953b51d867fab6e4d16a93052a3/lab/factory/reviews/SELECTOR26-A1-R-bb402b7f/W3-SELECTOR26-A1-review-20261206-r1393-v1/RESULT.json",
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
         "id": "artifact:7c5bcbdfcce1a3d1987cc7157ce1e8ae7f74caf556e1396092a24bff938ea01c",
         "type": "ArtifactRevision",
         "kind": "ArtifactRevision",
@@ -43433,6 +43798,25 @@
         "summary": "",
         "scope": "",
         "url": "https://github.com/bombadil-labs/research-lab/blob/0485e52b953b9e363226abc8e7980fe03f95ce12/lab/factory/work/AR26-SOURCE/W3-AR26-SOURCE-20261202-r875-v1/BUNDLE.json",
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
+        "id": "artifact:b715b900721a2a5de542de87ce5b896c4bb3ca5255f666c4baca8dd10f28697a",
+        "type": "ArtifactRevision",
+        "kind": "ArtifactRevision",
+        "label": "RESULT.json",
+        "title": "RESULT.json",
+        "status": "recorded",
+        "summary": "",
+        "scope": "",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/RESULT.json",
         "evidence": [],
         "aliases": [],
         "concepts": [],
@@ -51119,6 +51503,51 @@
         "evidence_class": "exact-finite-test"
       },
       {
+        "id": "claim:3e577c1e101fa03bb493a33a3b797c5825830cd2ef64686c0087401f54bab3bc",
+        "type": "ClaimRevision",
+        "kind": "ClaimRevision",
+        "label": "SELECTOR26-A1-visible-consumer",
+        "title": "SELECTOR26-A1-visible-consumer",
+        "status": "recorded",
+        "summary": "The companion obtains Q,Lk,h,hSel together and passes that tuple to retained_of_selected_hyps; the displayed character-family contract retains ConstructedOn for the same h.𝒜,h.σ.",
+        "scope": "Domain: Concrete.lean lines 97–131 and prior reviewed RETAIN26-A constructed-point contract",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/ae4edfaea75882f3c77b0eb774ebf2a80d1b110f/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/REPORT.md",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "ae4edfaea75882f3c77b0eb774ebf2a80d1b110f",
+            "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/REPORT.md",
+            "label": "REPORT.md",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/ae4edfaea75882f3c77b0eb774ebf2a80d1b110f/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "2eb941571469b7a7576d7f3c1f18815db0a288d3",
+            "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/SOURCE-MANIFEST.json",
+            "label": "SOURCE-MANIFEST.json",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/2eb941571469b7a7576d7f3c1f18815db0a288d3/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/SOURCE-MANIFEST.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "94bf7290d3c1c911ad80dfd03753b39e87455c12",
+            "path": "lab/factory/decisions/RETAIN26-A1-R-4e2eb65a-S/W1-RETAIN26-A1-synthesis-20261206-r1381-v1/REPORT.md",
+            "label": "REPORT.md",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/94bf7290d3c1c911ad80dfd03753b39e87455c12/lab/factory/decisions/RETAIN26-A1-R-4e2eb65a-S/W1-RETAIN26-A1-synthesis-20261206-r1381-v1/REPORT.md"
+          }
+        ],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [
+          "Displayed selected hypothesis and Green/window inputs"
+        ],
+        "limitations": [
+          "No executable witness extraction, no identification across independently selected witnesses, no Lean replay or new proof"
+        ],
+        "evidence_class": "literature-synthesis"
+      },
+      {
         "id": "claim:3e70845153d0843ddb5b790717a900b788f87c583ea6d11e8cfda759b8940cb2",
         "type": "ClaimRevision",
         "kind": "ClaimRevision",
@@ -56169,6 +56598,44 @@
           "Provides only a lower bound; does not by itself give the stronger formal-group height-two bound."
         ],
         "evidence_class": "written-argument"
+      },
+      {
+        "id": "claim:ba7d19c19dd2b27b06091318a38316762c1df8077721606e16f6aa22631252fd",
+        "type": "ClaimRevision",
+        "kind": "ClaimRevision",
+        "label": "SELECTOR26-A1-supplier-return",
+        "title": "SELECTOR26-A1-supplier-return",
+        "status": "recorded",
+        "summary": "The two native supplier wrappers visibly return Nonempty HypsAlt S0.NL DefiniteSideCondition; the companion returns HasSelectedHyps with Q,Lk,h and IsSel on the same h. Both input strings match literally; 18/20 and 23/24 trimmed body lines match respectively, with explicit changed callee and output packaging.",
+        "scope": "Domain: Three pinned native and companion Lean source files, two named wrappers",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/ae4edfaea75882f3c77b0eb774ebf2a80d1b110f/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/REPORT.md",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "ae4edfaea75882f3c77b0eb774ebf2a80d1b110f",
+            "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/REPORT.md",
+            "label": "REPORT.md",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/ae4edfaea75882f3c77b0eb774ebf2a80d1b110f/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "2eb941571469b7a7576d7f3c1f18815db0a288d3",
+            "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/SOURCE-MANIFEST.json",
+            "label": "SOURCE-MANIFEST.json",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/2eb941571469b7a7576d7f3c1f18815db0a288d3/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/SOURCE-MANIFEST.json"
+          }
+        ],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [
+          "Exact pinned source declarations"
+        ],
+        "limitations": [
+          "No semantic equality of NativeLinkN and S0.NL or strict non-equivalence theorem; no imported proof audit"
+        ],
+        "evidence_class": "literature-synthesis"
       },
       {
         "id": "claim:bac37ae298269ba26434a9a16f6a275e6e2cb67980bb271a1a5a3e877350f6d7",
@@ -70919,6 +71386,25 @@
         "evidence_class": ""
       },
       {
+        "id": "question:rh26-selected-hypothesis-supplier-export",
+        "type": "Question",
+        "kind": "Question",
+        "label": "Selected Hypothesis Supplier Export",
+        "title": "Selected Hypothesis Supplier Export",
+        "status": "stopped",
+        "summary": "positive-with-scope: modest meaningful documentary leverage",
+        "scope": "",
+        "url": null,
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "rh26-selected-hypothesis-supplier-export",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
         "id": "question:rh26-smoothed-prime-error-bracket",
         "type": "Question",
         "kind": "Question",
@@ -71346,6 +71832,25 @@
         "summary": "",
         "scope": "",
         "url": "https://github.com/bombadil-labs/research-lab/blob/6e94a0be5f7869104182754bc7ade21cd5fd7fc3/lab/factory/reviews/RELAY26-A1-R-ad1424ca/W1-RELAY26-A1-review-20261128T0601Z-v1/RESULT.json",
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
+        "id": "review:1e1eab45be6eb3a3eefbfc86c37da525e192917dd34e087f931575a1c351f0c3",
+        "type": "Review",
+        "kind": "Review",
+        "label": "Review · correct-with-scope",
+        "title": "Review · correct-with-scope",
+        "status": "recorded",
+        "summary": "",
+        "scope": "",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/e82cf0fed3f85953b51d867fab6e4d16a93052a3/lab/factory/reviews/SELECTOR26-A1-R-bb402b7f/W3-SELECTOR26-A1-review-20261206-r1393-v1/RESULT.json",
         "evidence": [],
         "aliases": [],
         "concepts": [],
@@ -79868,6 +80373,65 @@
         "title": "Smooth Observer → Arithmetic Function · Exact Representation"
       },
       {
+        "assertion_id": "assertion:58bcf19dd80742bb89a356a030234aaffb3f18702ae6ed57ae73139d9d30a9db",
+        "type": "Assertion",
+        "relationship": "reported_in",
+        "label": "Reported In",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+            "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:1f952be11bd480e75b06677eeb1af8b5ba024a477fc1f8b8c8f72ea0e293a698"
+          },
+          {
+            "role": "claim",
+            "id": "claim:ba7d19c19dd2b27b06091318a38316762c1df8077721606e16f6aa22631252fd"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-selected-hypothesis-supplier-export"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+              "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-06T15:10:41.893733Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "relation:assertion:58bcf19dd80742bb89a356a030234aaffb3f18702ae6ed57ae73139d9d30a9db",
+        "kind": "Assertion",
+        "title": "Reported In"
+      },
+      {
         "assertion_id": "assertion:592043f4a9e005ec939b285a4790cd6c016eec3a894f6d9e5c3fdd1200af36d3",
         "type": "Assertion",
         "relationship": "reported_in",
@@ -88333,6 +88897,65 @@
         "recorded_at": "2026-11-26T01:46:50.445205Z",
         "extraction": "worker-reported, not automatic verification",
         "id": "relation:assertion:df30e72289f14bfcb8ea0fbdf5bbb1cb640319243c04997be452208d0faa8f75",
+        "kind": "Assertion",
+        "title": "Reported In"
+      },
+      {
+        "assertion_id": "assertion:e3615df1e40bce80a01202ceb3b2d94e69acb2edce59f3e22d3d3642227514c8",
+        "type": "Assertion",
+        "relationship": "reported_in",
+        "label": "Reported In",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+            "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:1f952be11bd480e75b06677eeb1af8b5ba024a477fc1f8b8c8f72ea0e293a698"
+          },
+          {
+            "role": "claim",
+            "id": "claim:3e577c1e101fa03bb493a33a3b797c5825830cd2ef64686c0087401f54bab3bc"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-selected-hypothesis-supplier-export"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+              "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-06T15:10:41.893733Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "relation:assertion:e3615df1e40bce80a01202ceb3b2d94e69acb2edce59f3e22d3d3642227514c8",
         "kind": "Assertion",
         "title": "Reported In"
       },
@@ -118710,6 +119333,192 @@
         "source_role": "to",
         "target_role": "assertion",
         "assertion_type": "transport_contract"
+      },
+      {
+        "assertion_id": "assertion:58bcf19dd80742bb89a356a030234aaffb3f18702ae6ed57ae73139d9d30a9db",
+        "type": "assertion_role",
+        "relationship": "artifact",
+        "label": "Artifact",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+            "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:1f952be11bd480e75b06677eeb1af8b5ba024a477fc1f8b8c8f72ea0e293a698"
+          },
+          {
+            "role": "claim",
+            "id": "claim:ba7d19c19dd2b27b06091318a38316762c1df8077721606e16f6aa22631252fd"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-selected-hypothesis-supplier-export"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+              "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-06T15:10:41.893733Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:58bcf19dd80742bb89a356a030234aaffb3f18702ae6ed57ae73139d9d30a9db:artifact:artifact:1f952be11bd480e75b06677eeb1af8b5ba024a477fc1f8b8c8f72ea0e293a698",
+        "source": "artifact:1f952be11bd480e75b06677eeb1af8b5ba024a477fc1f8b8c8f72ea0e293a698",
+        "target": "relation:assertion:58bcf19dd80742bb89a356a030234aaffb3f18702ae6ed57ae73139d9d30a9db",
+        "source_role": "artifact",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
+        "assertion_id": "assertion:58bcf19dd80742bb89a356a030234aaffb3f18702ae6ed57ae73139d9d30a9db",
+        "type": "assertion_role",
+        "relationship": "claim",
+        "label": "Claim",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+            "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:1f952be11bd480e75b06677eeb1af8b5ba024a477fc1f8b8c8f72ea0e293a698"
+          },
+          {
+            "role": "claim",
+            "id": "claim:ba7d19c19dd2b27b06091318a38316762c1df8077721606e16f6aa22631252fd"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-selected-hypothesis-supplier-export"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+              "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-06T15:10:41.893733Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:58bcf19dd80742bb89a356a030234aaffb3f18702ae6ed57ae73139d9d30a9db:claim:claim:ba7d19c19dd2b27b06091318a38316762c1df8077721606e16f6aa22631252fd",
+        "source": "claim:ba7d19c19dd2b27b06091318a38316762c1df8077721606e16f6aa22631252fd",
+        "target": "relation:assertion:58bcf19dd80742bb89a356a030234aaffb3f18702ae6ed57ae73139d9d30a9db",
+        "source_role": "claim",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
+        "assertion_id": "assertion:58bcf19dd80742bb89a356a030234aaffb3f18702ae6ed57ae73139d9d30a9db",
+        "type": "assertion_role",
+        "relationship": "question",
+        "label": "Question",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+            "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:1f952be11bd480e75b06677eeb1af8b5ba024a477fc1f8b8c8f72ea0e293a698"
+          },
+          {
+            "role": "claim",
+            "id": "claim:ba7d19c19dd2b27b06091318a38316762c1df8077721606e16f6aa22631252fd"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-selected-hypothesis-supplier-export"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+              "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-06T15:10:41.893733Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:58bcf19dd80742bb89a356a030234aaffb3f18702ae6ed57ae73139d9d30a9db:question:question:rh26-selected-hypothesis-supplier-export",
+        "source": "question:rh26-selected-hypothesis-supplier-export",
+        "target": "relation:assertion:58bcf19dd80742bb89a356a030234aaffb3f18702ae6ed57ae73139d9d30a9db",
+        "source_role": "question",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
       },
       {
         "assertion_id": "assertion:592043f4a9e005ec939b285a4790cd6c016eec3a894f6d9e5c3fdd1200af36d3",
@@ -161563,6 +162372,192 @@
         "extraction": ""
       },
       {
+        "assertion_id": "assertion:e3615df1e40bce80a01202ceb3b2d94e69acb2edce59f3e22d3d3642227514c8",
+        "type": "assertion_role",
+        "relationship": "artifact",
+        "label": "Artifact",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+            "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:1f952be11bd480e75b06677eeb1af8b5ba024a477fc1f8b8c8f72ea0e293a698"
+          },
+          {
+            "role": "claim",
+            "id": "claim:3e577c1e101fa03bb493a33a3b797c5825830cd2ef64686c0087401f54bab3bc"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-selected-hypothesis-supplier-export"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+              "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-06T15:10:41.893733Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:e3615df1e40bce80a01202ceb3b2d94e69acb2edce59f3e22d3d3642227514c8:artifact:artifact:1f952be11bd480e75b06677eeb1af8b5ba024a477fc1f8b8c8f72ea0e293a698",
+        "source": "artifact:1f952be11bd480e75b06677eeb1af8b5ba024a477fc1f8b8c8f72ea0e293a698",
+        "target": "relation:assertion:e3615df1e40bce80a01202ceb3b2d94e69acb2edce59f3e22d3d3642227514c8",
+        "source_role": "artifact",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
+        "assertion_id": "assertion:e3615df1e40bce80a01202ceb3b2d94e69acb2edce59f3e22d3d3642227514c8",
+        "type": "assertion_role",
+        "relationship": "claim",
+        "label": "Claim",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+            "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:1f952be11bd480e75b06677eeb1af8b5ba024a477fc1f8b8c8f72ea0e293a698"
+          },
+          {
+            "role": "claim",
+            "id": "claim:3e577c1e101fa03bb493a33a3b797c5825830cd2ef64686c0087401f54bab3bc"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-selected-hypothesis-supplier-export"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+              "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-06T15:10:41.893733Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:e3615df1e40bce80a01202ceb3b2d94e69acb2edce59f3e22d3d3642227514c8:claim:claim:3e577c1e101fa03bb493a33a3b797c5825830cd2ef64686c0087401f54bab3bc",
+        "source": "claim:3e577c1e101fa03bb493a33a3b797c5825830cd2ef64686c0087401f54bab3bc",
+        "target": "relation:assertion:e3615df1e40bce80a01202ceb3b2d94e69acb2edce59f3e22d3d3642227514c8",
+        "source_role": "claim",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
+        "assertion_id": "assertion:e3615df1e40bce80a01202ceb3b2d94e69acb2edce59f3e22d3d3642227514c8",
+        "type": "assertion_role",
+        "relationship": "question",
+        "label": "Question",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+            "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:1f952be11bd480e75b06677eeb1af8b5ba024a477fc1f8b8c8f72ea0e293a698"
+          },
+          {
+            "role": "claim",
+            "id": "claim:3e577c1e101fa03bb493a33a3b797c5825830cd2ef64686c0087401f54bab3bc"
+          },
+          {
+            "role": "question",
+            "id": "question:rh26-selected-hypothesis-supplier-export"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+        "artifact": {
+          "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "bb402b7f0e164e3ebec2dcd64063c42122b61d69",
+              "path": "lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/bb402b7f0e164e3ebec2dcd64063c42122b61d69/lab/factory/work/SELECTOR26-A1/W1-SELECTOR26-A1-20261206T1502Z-v1/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W1",
+        "recorded_at": "2026-12-06T15:10:41.893733Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:e3615df1e40bce80a01202ceb3b2d94e69acb2edce59f3e22d3d3642227514c8:question:question:rh26-selected-hypothesis-supplier-export",
+        "source": "question:rh26-selected-hypothesis-supplier-export",
+        "target": "relation:assertion:e3615df1e40bce80a01202ceb3b2d94e69acb2edce59f3e22d3d3642227514c8",
+        "source_role": "question",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
         "id": "assertion:e370b8614fbeb70c66ca29123cd3b66d841d574a83857dfc4418fc796da68542",
         "source": "claim:78d150f1dd0a86e6a68d41322b3e7f57c7dbc9faefce67427513a64fefe5a9b0",
         "target": "intuition:IP-09",
@@ -169679,10 +170674,10 @@
       }
     ],
     "counts": {
-      "source_nodes": 869,
-      "source_assertions": 965,
-      "nodes": 1133,
-      "edges": 1493,
+      "source_nodes": 876,
+      "source_assertions": 967,
+      "nodes": 1142,
+      "edges": 1499,
       "dangling_assertions": 0
     },
     "dangling": [],
@@ -170539,7 +171534,7 @@
     "backlog_at": "2026-12-06T13:50:56.671328Z",
     "approval_gate": "approved",
     "authority": "Literature leads and standing questions are proposal material; they do not authorize research.",
-    "url": "https://github.com/bombadil-labs/research-lab/blob/73854d5fc49a141f1438d3ed49a1e1b5412910b9/lab/factory/discovery/BACKLOG.json"
+    "url": "https://github.com/bombadil-labs/research-lab/blob/f80480dac5d33276d2d20e197036c79620407821/lab/factory/discovery/BACKLOG.json"
   },
   "cultivation": {
     "installed": true,

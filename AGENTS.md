@@ -69,6 +69,8 @@ was written by the same human or assistant.
 
 ## Establish the role before acting
 
+Read the December 6 [Actions budget containment](lab/factory/engine/ACTIONS_BUDGET.md) before changing gateway execution or resuming scheduled work. The deliberate budget hold is not a stall to auto-repair.
+
 Use [fresh operational reporting](lab/factory/engine/WORKER_REPORTING.md) for
 current lab status. Resolve a new canonical snapshot before the final report,
 retain invocation and state provenance, and separate past recovery records

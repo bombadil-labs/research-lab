@@ -8,12 +8,20 @@ on:
       - 'lab/factory/STANDING_QUESTIONS.json'
       - 'lab/factory/DISCOVERY.json'
       - '.github/workflows/lab-admission.yml'
+      - '.github/workflows/lab-admission-runner.yml'
+      - '.github/workflows/refresh-lab-dashboard.yml'
+      - '.github/workflows/refresh-lab-dashboard-runner.yml'
       - 'lab/factory/CONTROL.json'
       - 'lab/factory/knowledge/methods/**'
       - '.github/workflows/lab-v4-pr.yml'
 
 permissions:
   contents: read
+
+# Superseded engineering checks need not continue spending runner time.
+concurrency:
+  group: lab-pr-verification-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   deterministic-tests:

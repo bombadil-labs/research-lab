@@ -1,0 +1,361 @@
+"""Connector runtime trust, real adapter publication and crash regressions."""
+from copy import deepcopy
+import base64
+import io
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
+from urllib.parse import parse_qs, unquote, urlsplit
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'engine'))
+import connector_host as host
+import runner
+from machine import canonical
+from test_segmented_storage import FakeGit, history, inspect, CONTROL
+
+MAIN = 'f' * 40
+
+
+def invocation():
+    return host.ConnectorInvocation('mbilokonsky', '603525', host.REPOSITORY,
+        host.REPOSITORY_ID, MAIN, 'a' * 64, 'connector-test', '2026-12-06T19:00:00Z')
+
+
+def config():
+    return {'enabled': True, 'allowed_github_actors': ['mbilokonsky'],
+            'connector_host': {'schema': 'lab-connector-host-v1', 'enabled': True,
+                              'allowed_actor_ids': ['603525'],
+                              'repository_id': host.REPOSITORY_ID}}
+
+
+class FakeMCP:
+    """Transport model uses the production Git/state codec through runner.API."""
+    def __init__(self):
+        self.git = FakeGit(history())
+        self.calls = []
+        self.main = MAIN
+        self.fail_receipt_once = False
+        self.fail_after_ref_once = False
+
+    def call(self, tool, args):
+        self.calls.append((tool, deepcopy(args)))
+        op = tool.removeprefix('mcp__codex_apps__github_')
+        if op == 'fetch':
+            path = args['url'].split('/repos/' + host.REPOSITORY + '/', 1)[1]
+            if path == 'git/ref/heads/main':
+                value = {'object': {'sha': self.main}}
+            elif path.startswith('contents/'):
+                parsed = urlsplit(path)
+                target = unquote(parsed.path[len('contents/'):])
+                ref = parse_qs(parsed.query)['ref'][0]
+                if ref == MAIN and target == 'lab/factory/CONTROL.json':
+                    content = canonical(CONTROL)
+                    sha = host.blob_sha(content.encode())
+                elif ref == MAIN and target == 'lab/factory/ADMISSION.json':
+                    content = canonical(config())
+                    sha = host.blob_sha(content.encode())
+                elif ref == MAIN and target == 'lab/factory/INBOX.json':
+                    content = canonical({'seeds': []})
+                    sha = host.blob_sha(content.encode())
+                elif ref == MAIN:
+                    raise HTTPError('connector', 404, 'missing', {}, None)
+                else:
+                    content, sha = self.git.read(ref, target)
+                if content is None:
+                    raise HTTPError('connector', 404, 'missing', {}, None)
+                raw = content.encode()
+                value = {'type': 'file', 'sha': sha, 'size': len(raw),
+                         'encoding': 'base64', 'content': base64.b64encode(raw).decode()}
+            else:
+                value = self.git.request('GET', path)
+            return {'content': json.dumps(value)}
+        if op == 'create_tree':
+            return self.git.request('POST', 'git/trees',
+                {'base_tree': args['base_tree_sha'], 'tree': args['tree_elements']})
+        if op == 'create_commit':
+            return self.git.request('POST', 'git/commits',
+                {'tree': args['tree_sha'], 'parents': [args['parent_sha']],
+                 'message': args['message']})
+        if op == 'update_ref':
+            if args['expected_sha'] != self.git.tip:
+                raise HTTPError('connector', 409, 'stale expected ref', {}, None)
+            result = self.git.request('PATCH', 'git/refs/heads/' + args['branch_name'],
+                                      {'sha': args['sha'], 'force': args['force']})
+            if self.fail_after_ref_once:
+                self.fail_after_ref_once = False
+                raise host.ConnectorError('Transport disconnected after publication')
+            return result
+        if op in ('create_file', 'update_file'):
+            if self.fail_receipt_once and '/receipts/' in args['path']:
+                self.fail_receipt_once = False
+                raise host.ConnectorError('Receipt publication unavailable')
+            old, sha = self.git.read(args['branch'], args['path'])
+            if op == 'create_file' and old is not None:
+                raise HTTPError('connector', 422, 'create-only conflict', {}, None)
+            if op == 'update_file' and args['sha'] != sha:
+                raise HTTPError('connector', 409, 'blob conflict', {}, None)
+            parent = self.git.tip
+            tree = self.git.request('POST', 'git/trees', {
+                'base_tree': self.git.commits[parent]['tree']['sha'],
+                'tree': [{'path': args['path'], 'mode': '100644', 'type': 'blob',
+                          'content': args['content']}]})
+            commit = self.git.request('POST', 'git/commits', {
+                'tree': tree['sha'], 'parents': [parent], 'message': args['message']})
+            self.git.request('PATCH', 'git/refs/heads/' + args['branch'],
+                             {'sha': commit['sha'], 'force': False})
+            return {'commit_sha': commit['sha'], 'content_sha': host.blob_sha(args['content'].encode())}
+        raise AssertionError((tool, args))
+
+
+class ConnectorPolicyTests(unittest.TestCase):
+    def test_explicit_opt_in_and_actual_account_id_required(self):
+        self.assertEqual(invocation().authorize(config()), ('mbilokonsky', 'connector', {}))
+        for mutate in (
+            lambda c: c.pop('connector_host'),
+            lambda c: c['connector_host'].update(enabled=False),
+            lambda c: c['connector_host'].update(allowed_actor_ids=['999']),
+            lambda c: c.update(allowed_github_actors=['someone-else']),
+            lambda c: c['connector_host'].update(repository_id='999'),
+        ):
+            with self.subTest(mutate=mutate):
+                changed = config(); mutate(changed)
+                with self.assertRaises(host.ConnectorError):
+                    invocation().authorize(changed)
+
+    def test_create_and_update_keep_distinct_contents_preconditions(self):
+        body = {'branch': host.COORD, 'message': 'receipt',
+                'content': base64.b64encode(b'hello').decode()}
+        path = 'contents/lab/factory/receipts/W1/test.json'
+        tool, args = host.request_to_tool('PUT', path, body)
+        self.assertTrue(tool.endswith('create_file'))
+        self.assertNotIn('sha', args)
+        tool, args = host.request_to_tool('PUT', path, {**body, 'sha': 'a' * 40})
+        self.assertTrue(tool.endswith('update_file'))
+        self.assertEqual(args['sha'], 'a' * 40)
+        for invalid in ('', None, 'fake'):
+            with self.assertRaises(host.ConnectorError):
+                host.request_to_tool('PUT', path, {**body, 'sha': invalid})
+        with self.assertRaises(host.ConnectorError):
+            host.request_to_tool('PUT', 'contents/lab/factory/POOL.json', body)
+
+    def test_mutations_cannot_target_main_force_or_unknown_parent(self):
+        body = {'sha': 'a' * 40, 'force': False}
+        for path, value, parent in (
+            ('git/refs/heads/main', body, 'b' * 40),
+            ('git/refs/heads/' + host.COORD, {**body, 'force': True}, 'b' * 40),
+            ('git/refs/heads/' + host.COORD, body, None),
+        ):
+            with self.assertRaises(host.ConnectorError):
+                host.request_to_tool('PATCH', path, value, expected_head=parent)
+        for path in ('contents/../secrets', 'contents/%2e%2e/file', 'https://evil.test/data'):
+            with self.assertRaises(host.ConnectorError):
+                host.request_to_tool('GET', path)
+
+    def test_tool_errors_are_operational_and_unknown_success_fails_closed(self):
+        with self.assertRaises(HTTPError) as seen:
+            host.structured({'error': 'GitHub API error 409: private body'})
+        self.assertEqual(seen.exception.code, 409)
+        self.assertNotIn('private body', str(seen.exception))
+        with self.assertRaises(host.ConnectorError):
+            host.structured({'error': 'unknown outcome containing private data'})
+        with self.assertRaises(host.ConnectorError):
+            host.normalize_result('PATCH', 'git/refs/heads/' + host.COORD,
+                                  {'sha': 'a' * 40}, {'message': 'maybe'})
+
+
+class SourceVerificationTests(unittest.TestCase):
+    def checkout(self, root):
+        engine = root / host.ENGINE; engine.mkdir(parents=True)
+        entries = []
+        for name in ('runner.py', 'connector_host.py', 'machine.py'):
+            raw = ('# exact ' + name + '\n').encode()
+            (engine / name).write_bytes(raw)
+            entries.append({'path': host.ENGINE + '/' + name, 'type': 'blob',
+                            'mode': '100644', 'sha': host.blob_sha(raw)})
+        return engine, {'tree': entries, 'truncated': False}
+
+    def test_exact_all_python_bytes_and_complete_tree(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); engine, tree = self.checkout(root)
+            self.assertEqual(len(host.verify_source(root, MAIN, tree)), 64)
+            for bad in ({**tree, 'truncated': True}, {'tree': [], 'truncated': False}):
+                with self.assertRaises(host.ConnectorError): host.verify_source(root, MAIN, bad)
+            (engine / 'machine.py').write_text('# altered\n')
+            with self.assertRaises(host.ConnectorError): host.verify_source(root, MAIN, tree)
+
+    def test_extra_shadow_source_symlink_and_bytecode_fail_before_import(self):
+        cases = ('shadow.py', 'machine.pyc', 'module.so', '__pycache__/runner.cpython.pyc')
+        for extra in cases:
+            with self.subTest(extra=extra), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp); engine, tree = self.checkout(root)
+                target = engine / extra; target.parent.mkdir(exist_ok=True)
+                target.write_bytes(b'not verified')
+                with self.assertRaises(host.ConnectorError): host.verify_source(root, MAIN, tree)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); engine, tree = self.checkout(root)
+            (engine / 'machine.py').unlink()
+            (root / 'elsewhere.py').write_text('# exact machine.py\n')
+            (engine / 'machine.py').symlink_to(root / 'elsewhere.py')
+            with self.assertRaises(host.ConnectorError): host.verify_source(root, MAIN, tree)
+
+    def test_actual_bootstrap_identity_and_policy_fail_before_gateway_import(self):
+        for failure in ('profile-missing', 'profile-account', 'repository-id',
+                        'repository-name', 'no-push', 'main-changed', 'disabled'):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp); _, tree = self.checkout(root)
+                class BootstrapTransport:
+                    def call(transport, tool, args):
+                        self.assertIn(tool, ('mcp__codex_apps__github_get_profile',
+                                             'mcp__codex_apps__github_fetch'))
+                        if tool.endswith('get_profile'):
+                            return {} if failure == 'profile-missing' else {
+                                'nickname': 'mbilokonsky',
+                                'id': '999' if failure == 'profile-account' else '603525'}
+                        url = args['url']
+                        if url.endswith('/' + host.REPOSITORY):
+                            value = {'id': 999 if failure == 'repository-id' else int(host.REPOSITORY_ID),
+                                'full_name': 'other/repo' if failure == 'repository-name' else host.REPOSITORY,
+                                'permissions': {'push': failure != 'no-push'}}
+                        elif url.endswith('git/ref/heads/main'):
+                            value = {'object': {'sha': 'e' * 40 if failure == 'main-changed' else MAIN}}
+                        elif '/git/trees/' in url:
+                            value = tree
+                        elif 'contents/lab/factory/ADMISSION.json' in url:
+                            policy = config()
+                            if failure == 'disabled': policy['connector_host']['enabled'] = False
+                            raw = canonical(policy).encode()
+                            value = {'type': 'file', 'size': len(raw), 'sha': host.blob_sha(raw),
+                                     'encoding': 'base64', 'content': base64.b64encode(raw).decode()}
+                        else:
+                            raise AssertionError(url)
+                        return {'content': json.dumps(value)}
+                with patch.object(host.importlib, 'import_module') as importer:
+                    with self.assertRaises(host.ConnectorError):
+                        host.bootstrap(BootstrapTransport(), root, MAIN)
+                    importer.assert_not_called()
+
+
+class ConnectorPublicationTests(unittest.TestCase):
+    def setUp(self):
+        self.transport = FakeMCP()
+        self.api = host.connector_api(runner, self.transport, invocation())
+        self.api.invocation_authorized = True
+
+    def command(self, suffix):
+        state, _ = self.api.json(host.COORD, runner.POOL)
+        return {'schema': 'lab-command-v1', 'id': 'connector-inspect-' + suffix,
+                'type': 'inspect', 'expected_revision': state['revision'], 'data': {}}
+
+    def process(self, command):
+        return runner.process(self.api, command, 'W1',
+            {'commit': 'c' * 40, 'branch': 'research/commands-w1',
+             'path': 'lab/factory/commands/' + command['id'] + '.json'}, config())
+
+    def test_production_pack_cas_readback_and_preserved_unrelated_file(self):
+        before, sha = self.api.json(host.COORD, runner.POOL)
+        next_state, command, receipt = inspect(before, 90)
+        parent = self.transport.git.tip
+        result = self.api.put(host.COORD, runner.POOL, next_state, sha, 'accept')
+        self.assertEqual(self.api.json(host.COORD, runner.POOL)[0], next_state)
+        self.assertEqual(self.api.read(self.transport.git.tip, 'lab/other.txt')[0], 'preserve me')
+        refs = [args for tool, args in self.transport.calls if tool.endswith('update_ref')]
+        self.assertEqual(len(refs), 1)
+        self.assertEqual(refs[0]['expected_sha'], parent)
+        self.assertIs(refs[0]['force'], False)
+        self.assertEqual(result['commit']['sha'], self.transport.git.tip)
+        self.assertEqual(next_state['_engine']['receipts'][command['id']], receipt)
+
+    def test_concurrent_writer_is_preserved_and_no_forced_retry(self):
+        before, sha = self.api.json(host.COORD, runner.POOL)
+        self.transport.git.race = True
+        with self.assertRaises(HTTPError):
+            self.api.put(host.COORD, runner.POOL, before, sha, 'migration')
+        self.assertEqual(self.api.json(host.COORD, runner.POOL)[0], before)
+        self.assertEqual(self.api.read(self.transport.git.tip, 'lab/concurrent.txt')[0], 'concurrent')
+        self.assertEqual(sum(tool.endswith('update_ref') for tool, _ in self.transport.calls), 1)
+
+    def test_unknown_ref_write_keeps_accepted_state_and_same_command_recovers(self):
+        command = self.command('unknown-ref')
+        original, _ = self.api.json(host.COORD, runner.POOL)
+        self.transport.fail_after_ref_once = True
+        with self.assertRaises(host.ConnectorError): self.process(command)
+        accepted, _ = self.api.json(host.COORD, runner.POOL)
+        self.assertEqual(accepted['revision'], original['revision'] + 1)
+        self.assertEqual(accepted['_engine']['receipts'][command['id']]['status'], 'accepted')
+        receipt_path = 'lab/factory/receipts/W1/' + command['id'] + '.json'
+        self.assertIsNone(self.api.json(host.COORD, receipt_path)[0])
+        receipt = self.process(command)
+        self.assertEqual(receipt['status'], 'accepted')
+        self.assertEqual(self.api.json(host.COORD, runner.POOL)[0]['revision'], accepted['revision'])
+
+    def test_receipt_crash_and_duplicate_do_not_repeat_transition(self):
+        command = self.command('receipt-crash')
+        self.transport.fail_receipt_once = True
+        with self.assertRaises(host.ConnectorError): self.process(command)
+        accepted, _ = self.api.json(host.COORD, runner.POOL)
+        receipt = self.process(command)
+        self.assertEqual(receipt['status'], 'accepted')
+        self.assertEqual(self.process(command), receipt)
+        self.assertEqual(self.api.json(host.COORD, runner.POOL)[0], accepted)
+
+    def test_main_change_or_missing_authorization_stops_visible_writes(self):
+        state, sha = self.api.json(host.COORD, runner.POOL)
+        self.api.invocation_authorized = False
+        with self.assertRaises(host.ConnectorError):
+            self.api.put(host.COORD, runner.POOL, state, sha, 'forbidden')
+        self.assertFalse(any('create_' in tool or 'update_' in tool for tool, _ in self.transport.calls))
+        self.api.invocation_authorized = True
+        self.transport.main = 'e' * 40
+        with self.assertRaises(host.ConnectorError):
+            self.api.put(host.COORD, runner.POOL, state, sha, 'obsolete code')
+        self.assertFalse(any(tool.endswith('update_ref') for tool, _ in self.transport.calls))
+
+    def test_main_policy_reads_use_code_pin_and_contents_conflict_is_not_retried(self):
+        control, _ = self.api.json('main', 'lab/factory/CONTROL.json')
+        self.assertEqual(control, CONTROL)
+        self.assertIn('ref=' + MAIN, self.transport.calls[-1][1]['url'])
+        path = 'lab/factory/receipts/W1/new.json'
+        self.api.put(host.COORD, path, {'ok': True})
+        count = len(self.transport.calls)
+        with self.assertRaises(HTTPError): self.api.put(host.COORD, path, {'ok': False})
+        self.assertEqual(sum(tool.endswith('create_file') for tool, _ in self.transport.calls[count:]), 1)
+
+
+class TransportTests(unittest.TestCase):
+    def test_json_response_identity_and_unknown_failure(self):
+        for text in ('', '{', '{"id":2,"ok":true,"result":{}}\n',
+                     '{"id":1,"ok":false,"error":{}}\n'):
+            with self.subTest(text=text):
+                transport = host.JsonLinesTransport(io.StringIO(text), io.StringIO())
+                with self.assertRaises(host.ConnectorError):
+                    transport.call('mcp__codex_apps__github_get_profile', {})
+
+    def test_file_transport_keeps_large_payload_out_of_stdout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp) / 'rpc'
+            class ReplySink(io.StringIO):
+                def flush(sink):
+                    notice = json.loads(sink.getvalue().splitlines()[-1])
+                    request = json.loads(Path(notice['request_file']).read_bytes())
+                    self.assertEqual(request['arguments']['content'], 'private-' * 200_000)
+                    self.assertEqual(notice['bytes'], Path(notice['request_file']).stat().st_size)
+                    response = directory / ('response-' + str(notice['id']) + '.json')
+                    temporary = response.with_suffix('.tmp')
+                    with open(temporary, 'x', opener=lambda p, flags: os.open(p, flags, 0o600)) as out:
+                        json.dump({'id': notice['id'], 'ok': True, 'result': {'sha': 'a' * 40}}, out)
+                    temporary.replace(response)
+            sink = ReplySink()
+            transport = host.FileTransport(directory, sink, timeout=0.2)
+            result = transport.call('mcp__codex_apps__github_create_file', {'content': 'private-' * 200_000})
+            self.assertEqual(result, {'sha': 'a' * 40})
+            self.assertLess(len(sink.getvalue()), 500)
+            self.assertNotIn('private-', sink.getvalue())
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)

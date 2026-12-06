@@ -6,13 +6,19 @@ scope or assert that a scheduled worker is executing.
 
 ## Reconcile original inputs
 
-The trusted-main Actions workflow scans the durable inbox on existing pushes
-and once each hour at minute 17. A failed or coalesced trigger therefore does
-not require a replacement command to provoke another scan. Every sweep retains
-the original immutable command and normal receipt/idempotency checks. A prior
-accepted embedded receipt recovers an interrupted receipt publication; an
-unknown result remains pending. The workflow keeps its existing serialized,
-non-cancelling concurrency group and has a fifteen-minute execution limit.
+The December 6 [Actions budget repair](ACTIONS_BUDGET.md) disables automatic
+hosted push and hourly sweeps. The [connector host](CONNECTOR_HOST.md) now
+provides an explicitly authorized execution path for the same durable inbox
+scan. Its real connector account and trusted-main source are verified before
+execution. A sweep retains original immutable commands and normal receipt and
+idempotency checks. A prior accepted embedded receipt recovers interrupted
+receipt publication; an unknown result remains pending. Never create a new
+command merely to provoke another scan.
+
+The manual Actions fallback retains its serialized, non-cancelling concurrency
+group and fifteen-minute bound. Connector sweeps rely on the existing atomic
+Git compare-and-swap and bounded conflict handling; they do not claim to share
+that Actions mutex. Paused canonical state remains paused in either host.
 
 Malformed JSON or a malformed command envelope is quarantined by exact blob
 identity in the receipt index, allowing unrelated commands and lanes to proceed.

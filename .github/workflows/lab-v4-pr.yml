@@ -34,3 +34,5 @@ jobs:
         run: python3 -m compileall -q lab/factory/engine lab/factory/tests
       - name: Run full deterministic gateway regression suite
         run: python3 -m unittest discover -s lab/factory/tests -v
+      - name: Verify connector source preparation and transport
+        run: node --test lab/factory/tests/test_connector_*.js

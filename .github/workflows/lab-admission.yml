@@ -1,33 +1,8 @@
 name: Lab admission gateway
 
 on:
-  # Reconcile the original durable inbox even after a failed/coalesced push.
-  # This does not create research work or wake a worker identity.
-  schedule:
-    - cron: '17 * * * *'
-  push:
-    branches:
-      - main
-      - research/commands-w1
-      - research/commands-w2
-      - research/commands-w3
-      - research/commands-health
-      - research/commands-curator
-      - research/discovery-scout
-      - 'research/commands-visitor-*'
-    paths:
-      - 'lab/factory/commands/**'
-      - 'lab/factory/discovery/scans/**'
-      - 'lab/factory/DISCOVERY.json'
-      - 'lab/factory/engine/**'
-      - 'lab/factory/tests/**'
-      - 'lab/factory/knowledge/seed-records.json'
-      - 'lab/factory/knowledge/methods/**'
-      - 'lab/factory/ADMISSION.json'
-      - 'lab/factory/CONTROL.json'
-      - 'lab/factory/authorizations/**'
-      - '.github/workflows/lab-admission.yml'
-      - '.github/workflows/lab-admission-runner.yml'
+  # December budget containment: automatic admission runs are disabled.
+  # See lab/factory/engine/ACTIONS_BUDGET.md before a manual hosted run.
   workflow_dispatch:
     inputs:
       operation:

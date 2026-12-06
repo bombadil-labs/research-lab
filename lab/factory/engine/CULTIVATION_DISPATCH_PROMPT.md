@@ -10,18 +10,26 @@ inventory_source_revision; a previous pass's targets are not outstanding debt.
 Never repeat disposed inspections merely because unrelated research completed.
 Route ready exact independent reviews through REVIEW_DISPATCH.md immediately.
 
-For a new actual scheduler invocation, submit the usual cultivation_open after
-the existing ownership, pause and scheduler checks. The gateway can admit fresh
-eligible inventory through a matching typed normal gate before its clock deadline.
+For a new adapter-correlated recorded scheduler occurrence under CULTIVATION.md,
+submit the usual cultivation_open after the existing ownership, pause and
+scheduler checks. Physical invocation identity may remain unavailable in reports.
+The gateway can admit fresh eligible inventory through a matching typed normal
+gate before its clock deadline.
 It never bypasses an untyped legacy deadline, recovery/failure backoff, unfinished
 task, unresolved effect or exhausted effort. A source-grounded eligible backlog
 requests hourly passes after completion; do not invent work to stay hourly.
-Keep one maintenance slot, one bounded pass per actual run, and all existing caps.
+Keep one maintenance slot, one bounded pass per recorded occurrence ID, and all
+existing caps.
 
 Every new immutable scheduler observation must retain the actual peek record as
 adapter_readback, including id, is_enabled, schedule, timing_mode,
-default_timezone, updated_at, next_run_time and run_details.last_run. Bind
-own_run_id to that actual last run's id. Do not invent normalized timing facts.
+default_timezone, updated_at, next_run_time and run_details.last_run. For a new
+pass, use CULTIVATION.md's first-clock, scheduled-context, freshness and conflict
+checks; freeze the first corroborated occurrence for this invocation and bind
+legacy own_run_id to its actual recorded ID. Do not switch to a newer row for
+another pass, infer physical identity, or invent normalized timing facts.
+Observation/registration/schedule-delivery alone may keep own_run_id=null and
+retain their existing authorization, fingerprint, pause and generation checks.
 After delivering the gateway's exact normal restoration intent, save the actual
 post-update readback and acknowledge that generation. An exact matching schedule
 may use cultivation_schedule_ack_matching. Its future next occurrence aligns the

@@ -56,6 +56,8 @@ def inspect(state, observed_at, control=None):
         elif timestamp and timestamp>=end:
             age=int((timestamp-heartbeat).total_seconds())
             recovery=(
+                'inspect-terminal-synthesis-or-accepted-handoff'
+                if t.get('kind') == 'synthesis' else
                 'inspect-partial-namespace-and-accepted-handoffs'
                 if t.get('kind') in {'plan','synthesis','ideate'}
                 else 'verify-result-and-original-attempt-before-recovery')
@@ -63,6 +65,10 @@ def inspect(state, observed_at, control=None):
                  kind=t.get('kind'),silent_seconds=age,
                  recovery_candidate=(age>=10800),
                  next_check=recovery)
+            if t.get('kind') == 'synthesis' and age >= 10800:
+                # This is a route to inspect, not evidence that final files
+                # exist or permission to recover without trusted readback.
+                issues[-1]['terminal_recovery_candidate'] = 'recover_terminal_synthesis'
     for wid,record in workers.items():
         cur=record.get('current_task')
         if cur is None:

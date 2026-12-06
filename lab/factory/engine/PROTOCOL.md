@@ -119,6 +119,19 @@ plan/synthesis can be finalized through the gateway without re-execution,
 scheduler-death assumptions, direct POOL edits or new approvals. Missing or
 ambiguous evidence still blocks recovery. No planner speculation is introduced.
 
+For a synthesis that committed its complete terminal stop but submitted no
+decision, read [TERMINAL_SYNTHESIS_RECOVERY.md](TERMINAL_SYNTHESIS_RECOVERY.md).
+After expiry and 180 minutes without a heartbeat, the original resident owner
+may inspect its actual immutable REPORT/RESULT/METHODS and submit a fresh
+`recover_terminal_synthesis` command in the same wake under enabled standing
+recovery authority; it need not wait for daily HEALTH. The gateway verifies the
+original claim, unchanged final bytes, exact completed independent-review
+lineage, and absence of newer question work before atomically recording the
+already-written stop and original execution credit. This version cannot enqueue,
+renew, cancel other work, reuse an expired owner command or infer scheduler death.
+HEALTH can use the same bounded route; FRONT_DESK requires exact immutable user
+authorization. Other residents and visitors cannot recover this terminal stop.
+
 Finished planners should use `data.finalize: true` plus `data.artifact` in their
 enqueue/decision command. The parent completion and child creation/question
 decision share one POOL compare-and-swap. The trusted host verifies original

@@ -6,7 +6,8 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'engine'))
-from report_snapshot import capture, correlate_scheduler_result, COORD
+from report_snapshot import (capture, correlate_scheduler_result,
+                             correlate_cultivation_occurrence, COORD)
 
 NOW = '2026-12-04T16:00:00Z'
 END = '2026-12-04T16:00:02Z'
@@ -204,6 +205,154 @@ class SchedulerCorrelation(unittest.TestCase):
     def test_unavailable_scheduler_metadata_is_not_proof_of_no_result(self):
         for record in ({}, {'run_details': None}, {'run_details': {'latest_result': {}}}):
             self.assertEqual(correlate_scheduler_result(record)['correlation'], 'unverified')
+
+
+class CultivationOccurrenceCorrelation(unittest.TestCase):
+    def record(self):
+        return {
+            'id': 'installed-curator', 'is_enabled': True, 'schedule_status': 'active',
+            'is_self_owned_automation': False, 'prompt': 'private-saved-prompt',
+            'run_details': {
+                'last_run': {
+                    'id': 'recorded-occurrence', 'recorded_status': 'in_progress',
+                    'started_at': NOW, 'scheduled_for': '2026-12-04T16:05:00Z',
+                    'completed_at': None,
+                },
+                'latest_result': {'run_id': 'old-occurrence', 'created_at': OLD,
+                                  'content_text': 'private-old-report'},
+            },
+        }
+
+    def correlate(self, record=None, **kwargs):
+        metadata = {
+            'configured_automation_id': 'installed-curator',
+            'invocation_at': '2026-12-04T16:00:01Z', 'observed_at': END,
+            'execution_kind': 'scheduled',
+        }
+        metadata.update(kwargs)
+        return correlate_cultivation_occurrence(self.record() if record is None else record, **metadata)
+
+    def test_actual_occurrence_does_not_become_physical_identity_or_admission(self):
+        record = self.record()
+        before = deepcopy(record)
+        result = self.correlate(record)
+        self.assertEqual(result['correlation'], 'adapter-correlated-occurrence')
+        self.assertEqual(result['occurrence']['run_id'], 'recorded-occurrence')
+        self.assertIsNone(result['scheduler_run_id'])
+        self.assertEqual(result['scheduler_identity_source'], 'unavailable')
+        self.assertEqual(result['process_liveness'], 'unverified')
+        self.assertTrue(result['observation_only'])
+        self.assertNotIn('admission', result)
+        self.assertEqual(record, before)
+        for secret in ('private-saved-prompt', 'private-old-report'):
+            self.assertNotIn(secret, json.dumps(result))
+
+    def test_self_owned_flag_cannot_authenticate_or_disqualify_occurrence(self):
+        for flag in (True, False, None):
+            record = self.record()
+            record['is_self_owned_automation'] = flag
+            self.assertEqual(self.correlate(record)['correlation'], 'adapter-correlated-occurrence')
+
+    def test_manual_visitor_and_inline_prompt_are_not_scheduled_context(self):
+        for kind in ('manual', 'visitor', None):
+            result = self.correlate(execution_kind=kind)
+            self.assertEqual(result['reason'], 'scheduled-invocation-context-required')
+            self.assertIsNone(result['occurrence'])
+
+    def test_exact_installed_enabled_automation_is_required(self):
+        for patch in ({'id': 'another-job'}, {'is_enabled': False}, {'is_enabled': 1},
+                      {'schedule_status': 'paused'}):
+            with self.subTest(patch=patch):
+                result = self.correlate({**self.record(), **patch})
+                self.assertEqual(result['correlation'], 'unverified')
+                self.assertIsNone(result['occurrence'])
+
+    def test_terminal_missing_or_completed_current_record_is_rejected(self):
+        for patch in ({'recorded_status': 'completed'}, {'recorded_status': 'failed'},
+                      {'recorded_status': 'unknown'}, {'completed_at': END}, {'id': None}):
+            record = self.record()
+            record['run_details']['last_run'].update(patch)
+            self.assertEqual(self.correlate(record)['reason'], 'current-nonterminal-record-required')
+        record = self.record()
+        del record['run_details']['last_run']['completed_at']
+        self.assertEqual(self.correlate(record)['correlation'], 'unverified')
+
+    def test_first_clock_and_observation_windows_fail_closed(self):
+        for metadata in (
+                {'invocation_at': '2026-12-04T15:59:59Z'},
+                {'invocation_at': '2026-12-04T16:01:01Z', 'observed_at': '2026-12-04T16:01:02Z'},
+                {'observed_at': '2026-12-04T16:10:02Z'},
+                {'observed_at': NOW}, {'invocation_at': '2026-12-04T16:00:01'},
+                {'observed_at': 'not-a-time'}):
+            with self.subTest(metadata=metadata):
+                self.assertEqual(self.correlate(**metadata)['correlation'], 'unverified')
+        at_limit = self.correlate(invocation_at='2026-12-04T16:01:00Z',
+                                  observed_at='2026-12-04T16:11:00Z')
+        self.assertEqual(at_limit['correlation'], 'adapter-correlated-occurrence')
+
+    def test_whole_second_clock_allows_only_subsecond_precision_difference(self):
+        record = self.record()
+        record['run_details']['last_run']['started_at'] = '2026-12-04T16:00:00.704892Z'
+        self.assertEqual(self.correlate(record, invocation_at=NOW)['correlation'],
+                         'adapter-correlated-occurrence')
+        record['run_details']['last_run']['started_at'] = '2026-12-04T16:00:01Z'
+        self.assertEqual(self.correlate(record, invocation_at=NOW)['reason'],
+                         'start-outside-invocation-window')
+
+    def test_old_output_and_explicit_no_result_do_not_block_current_occurrence(self):
+        for previous in (None, {'run_id': 'recorded-occurrence', 'created_at': OLD}):
+            record = self.record()
+            record['run_details']['latest_result'] = previous
+            result = self.correlate(record)
+            self.assertEqual(result['correlation'], 'adapter-correlated-occurrence')
+            # A reused ID stays the same deduplication key. This helper never
+            # establishes whether the host has already consumed that key.
+            self.assertEqual(result['occurrence']['run_id'], 'recorded-occurrence')
+
+    def test_current_or_overlapping_output_is_not_an_unfinished_occurrence(self):
+        for run_id in ('recorded-occurrence', 'overlapping-occurrence'):
+            record = self.record()
+            record['run_details']['latest_result'] = {'run_id': run_id, 'created_at': NOW}
+            self.assertEqual(self.correlate(record)['reason'], 'result-conflicts-with-current-occurrence')
+
+    def test_unknown_result_history_and_invalid_recorded_times_fail_closed(self):
+        for previous in ({}, {'run_id': 'old', 'created_at': None}, 'unavailable'):
+            record = self.record()
+            record['run_details']['latest_result'] = previous
+            self.assertEqual(self.correlate(record)['reason'], 'result-history-unavailable')
+        record = self.record()
+        del record['run_details']['latest_result']
+        self.assertEqual(self.correlate(record)['reason'], 'result-history-unavailable')
+        for field in ('started_at', 'scheduled_for'):
+            record = self.record()
+            record['run_details']['last_run'][field] = 'not-a-time'
+            self.assertEqual(self.correlate(record)['reason'], 'valid-timestamps-required')
+
+    def test_frozen_occurrence_cannot_switch_to_newer_row_or_reused_id_retry(self):
+        frozen = self.correlate()['occurrence']
+        self.assertEqual(self.correlate(frozen_occurrence=frozen)['correlation'],
+                         'adapter-correlated-occurrence')
+        for patch in ({'id': 'newer-occurrence'}, {'started_at': '2026-12-04T16:00:01Z'},
+                      {'scheduled_for': '2026-12-04T16:06:00Z'}):
+            record = self.record()
+            record['run_details']['last_run'].update(patch)
+            self.assertEqual(self.correlate(record, frozen_occurrence=frozen)['reason'],
+                             'frozen-occurrence-changed')
+
+    def test_frozen_occurrence_survives_long_work_but_requires_fresh_same_row(self):
+        frozen = self.correlate()['occurrence']
+        result = self.correlate(frozen_occurrence=frozen, observed_at='2026-12-04T16:30:00Z')
+        self.assertEqual(result['correlation'], 'adapter-correlated-occurrence')
+        self.assertEqual(result['occurrence'], frozen)
+        self.assertEqual(result['observed_at'], '2026-12-04T16:30:00Z')
+        self.assertIsNone(result['scheduler_run_id'])
+        self.assertEqual(self.correlate(observed_at='2026-12-04T16:30:00Z')['reason'],
+                         'observation-outside-invocation-window')
+        altered = {**frozen, 'first_observed_at': '2026-12-04T16:20:00Z'}
+        self.assertEqual(self.correlate(frozen_occurrence=altered,
+                                       observed_at='2026-12-04T16:30:00Z')['correlation'], 'unverified')
+        self.assertEqual(self.correlate(frozen_occurrence=frozen, observed_at=NOW)['correlation'],
+                         'unverified')
 
 
 if __name__ == '__main__':

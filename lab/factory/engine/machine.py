@@ -1096,6 +1096,11 @@ def apply(old,c,p,f):
     elif typ=='fence_empty_ideation':
         from handoffs import fence_empty_ideation
         response=fence_empty_ideation(s,c,p,f)
+    elif typ=='recover_terminal_synthesis':
+        from terminal_synthesis import recover
+        if p.role=='front_desk':
+            human()
+        response=recover(s,c,p,f)
     elif typ=='recover_handoff':
         from handoffs import recover_handoff
         response=recover_handoff(s,c,p,f)

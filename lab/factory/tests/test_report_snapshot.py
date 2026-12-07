@@ -7,7 +7,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'engine'))
 from report_snapshot import (capture, correlate_scheduler_result,
-                             correlate_cultivation_occurrence, COORD)
+                             correlate_cultivation_occurrence, assess_schedulers, COORD)
 
 NOW = '2026-12-04T16:00:00Z'
 END = '2026-12-04T16:00:02Z'
@@ -66,6 +66,73 @@ def automation(run_id='run-new', result_id='run-new', started=NOW, created=END):
         'latest_result': {'run_id': result_id, 'created_at': created,
                           'content_text': 'Historical recovery narrative must not leak into correlation'},
     }}
+
+
+class SchedulerAudit(unittest.TestCase):
+    def assess(self, record=None, snapshot=None, read_at=NOW):
+        raw=record if record is not None else automation()
+        return assess_schedulers(snapshot or observe(), {'W1':'saved-worker-1'},
+            {'W1':{'observed_at':read_at,'automation':{
+                'id':'saved-worker-1','is_enabled':True,'prompt':'SECRET-PROMPT',**raw}}},
+            observed_at=END)
+
+    def test_scheduler_result_is_not_binding_for_an_outstanding_admission(self):
+        state=pool();state['workers']['W1']['current_task']='admitted-task'
+        state['tasks'].append({'id':'admitted-task','kind':'research','status':'running',
+                              'owner':{'worker_id':'W1','token':'SECRET-TOKEN'}})
+        result=self.assess(snapshot=observe(FakeAPI(state)))
+        row=result['schedulers'][0]
+        self.assertEqual(row['current_task'],'admitted-task')
+        self.assertEqual(row['result_association']['correlation'],'matches-last-recorded-attempt')
+        self.assertEqual(row['admission_runtime_binding'],'unverified')
+        self.assertEqual(row['process_liveness'],'unverified')
+        self.assertNotIn('SECRET',json.dumps(result))
+
+    def test_previous_failure_is_not_latest_attempt_failure(self):
+        record=automation(created=OLD)
+        record['run_details']['latest_result']['is_failure_message']=True
+        result=self.assess(record)
+        self.assertEqual([i['code'] for i in result['issues']],
+                         ['previous-result-does-not-describe-latest-attempt'])
+
+    def test_exact_current_failure_is_reported_without_cancelling_admission(self):
+        record=automation();record['run_details']['last_run']['recorded_status']='failed'
+        result=self.assess(record)
+        self.assertEqual(result['issues'][0]['code'],'scheduler-recorded-failure')
+        self.assertEqual(result['issues'][0]['admission_runtime_binding'],'unverified')
+
+    def test_recorded_failed_attempt_without_output_is_visible(self):
+        record=automation();record['run_details']['last_run']['recorded_status']='failed'
+        record['run_details']['latest_result']=None
+        result=self.assess(record)
+        self.assertEqual(result['issues'][0]['code'],'scheduler-recorded-failure')
+        self.assertEqual(result['schedulers'][0]['result_association']['correlation'],'no-result')
+
+    def test_missing_wrong_or_stale_readback_never_means_disabled(self):
+        for record,read_at in (({'id':'wrong'},NOW),({},OLD),({},'invalid')):
+            result=self.assess(record,read_at=read_at)
+            self.assertEqual(result['issues'][0]['code'],'scheduler-readback-unverified')
+            self.assertNotIn('is_enabled',result['schedulers'][0])
+
+    def test_deliberate_canonical_pause_is_not_classified_as_stall(self):
+        snapshot=observe();snapshot['current']['mode']='paused'
+        result=self.assess({'is_enabled':False},snapshot=snapshot)
+        self.assertEqual(result['issues'],[])
+        result=self.assess({'is_enabled':False})
+        self.assertEqual(result['issues'][0]['code'],'registered-scheduler-disabled')
+
+    def test_failed_canonical_read_cannot_become_healthy_scheduler_report(self):
+        snapshot=observe();snapshot.update(verification='unverified',current=None)
+        result=self.assess(snapshot=snapshot)
+        self.assertEqual(result['verification'],'unverified')
+        self.assertEqual(result['schedulers'],[])
+
+    def test_malformed_runtime_readback_keeps_configuration_observed_without_crashing(self):
+        for details in (['malformed'], {'last_run': [], 'latest_result': ['malformed']}):
+            result=self.assess({'run_details':details})
+            self.assertEqual(result['schedulers'][0]['verification'],'observed')
+            self.assertEqual(result['schedulers'][0]['result_association']['correlation'],'unverified')
+            self.assertEqual(result['schedulers'][0]['process_liveness'],'unverified')
 
 
 class ReportSnapshot(unittest.TestCase):

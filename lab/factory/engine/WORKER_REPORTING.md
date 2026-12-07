@@ -7,6 +7,12 @@ authority, schedules, models or budgets.
 
 ## Start with this invocation
 
+For new admissions, also follow [execution provenance](EXECUTION_PROVENANCE.md):
+retain one fresh invocation UUID and the actual first clock, attach that
+cooperative marker to new admission commands, and preserve it in the exact
+scheduled result. The marker is distinct from a physical scheduler ID and from
+the original admitted run. Pending commands remain byte-for-byte unchanged.
+
 Read the actual clock at invocation start. Record `invocation_at`, the stable
 actor and execution kind (`scheduled`, `manual` or `visitor`). Keep the actual
 scheduler invocation ID separate from an admitted task's original `run_id`,
@@ -141,6 +147,14 @@ For HEALTH, compare prior reports with canonical state and the correctly
 associated scheduler result. Report an observed discrepancy without inventing
 its cause. A prior report can be correct as of its own snapshot. Investigate
 stale-context reuse, delayed output and interface resurfacing separately.
+
+The combined `report_snapshot.assess_schedulers` helper joins a fresh canonical
+snapshot with timestamped actual readbacks for the exact registered automation
+IDs. Use it, or the same checks through connector reads, to expose unavailable
+scheduler evidence, prior-result mismatches and disabled schedules separately
+from canonical admissions. It does not bind a physical run to an admission or
+infer liveness. See [external-effect reconciliation](EFFECT_RECONCILIATION.md)
+for prepared scheduler effects and the independent post-admission audit.
 
 ## Implementation and rollout
 

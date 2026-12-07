@@ -45,6 +45,26 @@ def _text(value):
     return value if isinstance(value, str) else None
 
 
+def _public_provenance(task, owner):
+    provenance=owner.get('admission_provenance') if isinstance(owner,dict) else None
+    if not (isinstance(provenance,dict) and provenance.get('schema')=='lab-admission-provenance-v1'
+            and provenance.get('task_id')==task['id']
+            and provenance.get('worker_id')==owner.get('worker_id')
+            and provenance.get('run_id')==owner.get('run_id')
+            and provenance.get('generation')==owner.get('generation')):
+        return None
+    # Explicit allowlist: no owner credentials or future arbitrary fields may
+    # leak through provenance, including from a speculative sibling attempt.
+    public={key:_text(provenance.get(key)) for key in
+            ('schema','command_id','admitted_at','worker_id','task_id',
+             'run_id','automation_id','scheduler_binding')}
+    call=provenance.get('invocation')
+    public['invocation']=({key:_text(call.get(key)) for key in
+                          ('schema','id','started_at','execution_kind')}
+                         if isinstance(call,dict) else None)
+    return public
+
+
 def _summary(state):
     if not isinstance(state, dict) or state.get('schema') != 'research-worker-pool-v2':
         raise ValueError('Unsupported queue snapshot')
@@ -74,7 +94,18 @@ def _summary(state):
         # decide whether it is blocked now.
         if '_archive' in task:
             raise ValueError('Active task unexpectedly archived')
-        owner = task.get('owner')
+        from machine import v4_task
+        uses_attempts=v4_task(state,task) and 'attempts_v4' in task
+        if uses_attempts:
+            attempts=task['attempts_v4']
+            if (not isinstance(attempts,list) or not all(
+                    isinstance(a,dict) and isinstance(a.get('state'),str) for a in attempts)):
+                raise ValueError('Invalid attempt index')
+            owners=[a for a in attempts if a['state']=='running'] if status=='running' else []
+            owner=owners[0] if len(owners)==1 else None
+        else:
+            owner=task.get('owner')
+            owners=[owner] if status=='running' and isinstance(owner,dict) else []
         current.append({
             'task_id': task['id'], 'status': status,
             'kind': _text(task.get('kind')),
@@ -82,6 +113,18 @@ def _summary(state):
             'phase': _text(task.get('phase')),
             'owner_worker_id': _text(owner.get('worker_id')) if isinstance(owner, dict) else None,
         })
+        admissions=[]
+        for admitted in owners:
+            public={'worker_id':_text(admitted.get('worker_id')),
+                    'attempt_id':_text(admitted.get('id')) if uses_attempts else None}
+            provenance=_public_provenance(task,admitted)
+            if provenance is not None:
+                public['admission_provenance']=provenance
+            admissions.append(public)
+        current[-1]['active_admissions']=admissions
+        provenance=_public_provenance(task,owner)
+        if provenance is not None:
+            current[-1]['admission_provenance']=provenance
     slots = {}
     for worker, record in workers.items():
         if not isinstance(record, dict) or 'current_task' not in record:
@@ -216,6 +259,113 @@ def correlate_scheduler_result(automation):
                                          else 'predates-last-recorded-attempt')
             except (ValueError, TypeError, OverflowError):
                 pass
+    return output
+
+
+def assess_schedulers(snapshot, configured_automations, observations, *, observed_at):
+    """Join fresh canonical status to timestamped *actual* scheduler readbacks.
+
+    observations maps stable actors to {observed_at, automation}; automation is
+    the actual peek record, not a prompt-derived expectation. A matching latest
+    result is evidence about that recorded attempt only. This helper neither
+    binds it to an outstanding admission nor grants recovery or delivery.
+    The caller supplies the exact automation registry read from trusted policy.
+    """
+    now = _time(observed_at)
+    output = {'schema': 'lab-scheduler-audit-v1', 'observed_at': observed_at,
+              'canonical_head': None, 'canonical_revision': None,
+              'verification': 'unverified', 'schedulers': [], 'issues': [],
+              'observation_only': True, 'process_liveness': 'unverified'}
+    try:
+        current = snapshot['current']
+        if (snapshot.get('verification') != 'verified' or not isinstance(current, dict)
+                or not SHA.fullmatch(snapshot.get('canonical_head') or '')
+                or not 0 <= (now - _time(snapshot['observed_at'])).total_seconds() <= 600):
+            raise ValueError('Fresh canonical snapshot required')
+        if not isinstance(configured_automations, dict) or not configured_automations or not isinstance(observations, dict):
+            raise ValueError('Exact registry and observations required')
+        if not all(isinstance(w, str) and w and isinstance(a, str) and a
+                   for w, a in configured_automations.items()):
+            raise ValueError('Invalid automation registry')
+        if len(set(configured_automations.values())) != len(configured_automations):
+            raise ValueError('Automation registry is ambiguous')
+    except (KeyError, TypeError, ValueError, OverflowError):
+        output['issues'].append({'code': 'canonical-or-registry-evidence-unverified'})
+        return output
+    output.update(verification='verified', canonical_head=snapshot['canonical_head'],
+                  canonical_revision=snapshot['revision'])
+    for worker, automation_id in sorted(configured_automations.items()):
+        row = {'worker_id': worker, 'automation_id': automation_id,
+               'verification': 'unverified', 'observed_at': None,
+               'current_task': current.get('worker_slots', {}).get(worker),
+               'admission_runtime_binding': 'unverified', 'process_liveness': 'unverified'}
+        output['schedulers'].append(row)
+        record = observations.get(worker)
+        try:
+            raw = record['automation']
+            read_at = record['observed_at']
+            if (not isinstance(raw, dict) or raw.get('id') != automation_id
+                    or type(raw.get('is_enabled')) is not bool
+                    or not 0 <= (now - _time(read_at)).total_seconds() <= 600):
+                raise ValueError('Exact fresh scheduler observation required')
+        except (KeyError, TypeError, ValueError, OverflowError):
+            output['issues'].append({'code': 'scheduler-readback-unverified',
+                                     'worker_id': worker})
+            continue
+        association = correlate_scheduler_result(raw)
+        row.update(verification='observed', observed_at=read_at,
+                   is_enabled=raw['is_enabled'], result_association=association)
+        if row['current_task']:
+            task = next((task for task in current.get('current_tasks', [])
+                         if task.get('task_id') == row['current_task']), {})
+            if 'active_admissions' in task:
+                matches=[a for a in task['active_admissions'] if a.get('worker_id')==worker]
+                provenance=matches[0].get('admission_provenance') if len(matches)==1 else None
+            else:
+                # Older report snapshots expose one owner only. Never use
+                # that owner's provenance for a different worker's slot.
+                provenance=(task.get('admission_provenance')
+                            if task.get('owner_worker_id')==worker else None)
+            from execution_provenance import correlate as correlate_admission
+            binding = correlate_admission(provenance, raw, read_at)
+            row['runtime_evidence'] = binding
+            if binding['binding'] == 'recorded-result-marker':
+                row['admission_runtime_binding'] = binding['binding']
+            else:
+                output['issues'].append({'code': 'admission-runtime-binding-unavailable',
+                                         'worker_id': worker, 'task_id': row['current_task'],
+                                         'evidence_dependency': binding.get('reason')})
+        # A disabled schedule does not cancel an already admitted worker.
+        if current.get('mode') == 'running' and raw['is_enabled'] is False:
+            output['issues'].append({'code': 'registered-scheduler-disabled',
+                                     'worker_id': worker, 'current_task': row['current_task'],
+                                     'next_check': 'inspect-authorized-pause-or-pending-effect'})
+        if association['correlation'] in {'different-run', 'predates-last-recorded-attempt'}:
+            output['issues'].append({'code': 'previous-result-does-not-describe-latest-attempt',
+                                     'worker_id': worker})
+        details = raw.get('run_details')
+        details = details if isinstance(details, dict) else {}
+        result = details.get('latest_result')
+        result = result if isinstance(result, dict) else {}
+        result_failure = (association['correlation'] == 'matches-last-recorded-attempt'
+                          and result.get('is_failure_message') is True)
+        # A recorded failed attempt can have no published result. Its status
+        # remains evidence about that exact row; an older output is not used.
+        try:
+            recorded_failure = (association['last_run_status'] == 'failed'
+                                and bool(association['last_run_id'])
+                                and _time(association['last_run_started_at']) <= _time(read_at))
+        except (TypeError, ValueError, OverflowError):
+            recorded_failure = False
+        if result_failure or recorded_failure:
+            output['issues'].append({
+                'code': 'scheduler-recorded-failure', 'worker_id': worker,
+                'current_task': row['current_task'],
+                'admission_runtime_binding': row['admission_runtime_binding'],
+                'next_check': 'inspect-exact-admission-and-immutable-checkpoints',
+            })
+    if any(row['verification'] == 'unverified' for row in output['schedulers']):
+        output['verification'] = 'partial'
     return output
 
 

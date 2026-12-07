@@ -21,6 +21,14 @@ coordination head used for canonical publication. Follow
 [RECOVERY_POLICY.md](RECOVERY_POLICY.md#frozen-original-proposal-recovery-december-7).
 Ordinary `propose` still requires a valid owner lease.
 
+**Partial ideation recovery (December 7):** `fence_partial_ideation` preserves
+an interrupted draft inventory and releases the original owner only after the
+existing expiry and 180-minute silence checks. HEALTH or an exactly authorized
+FRONT_DESK uses the pinned inventory/CAS path; `resume_ideation` then continues
+the same exhaustion task with its preserved contributors and evidence. The
+complete state/namespace route table is in [IDEATION_RECOVERY.md](IDEATION_RECOVERY.md).
+Complete final-file pairs remain on the complete-proposal assessment path.
+
 **Fresh operational reports (December 4, Myk-authorized):** follow
 [WORKER_REPORTING.md](WORKER_REPORTING.md). Read a fresh canonical snapshot
 immediately before current-status claims, include invocation/state provenance,

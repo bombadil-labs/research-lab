@@ -487,7 +487,7 @@ def reconcile_projected_outbox(api,state,state_sha,graph):
             and SHA.fullmatch(blob or '') is not None,'Graph projection readback mismatch')
     ref={'branch':COORD,'path':GRAPH_PATH,'blob_sha':blob,'content_sha256':graph['digest'],
          'covered_effect_ids':sorted(e['id'] for e in state['_engine']['outbox'] if e['kind'] in PROJECT_KINDS)}
-    updates=plan(state,ref)
+    updates=plan(state,ref,effect_policy=control.get('external_effect_policy'))
     if not updates:
         return state
     cid='gateway-reconcile-outbox-r'+str(state['revision'])+'-'+digest(updates)[:16]
@@ -637,6 +637,10 @@ def host_facts(api,command,state,control,source,coordination_commit=None):
     seeds,_=api.json('main','lab/factory/INBOX.json')
     from method_host import rollout_source
     source=rollout_source(api,source,command.get('type'))
+    from execution_provenance import POLICY as provenance_policy, ADMISSIONS
+    if (control.get('admission_provenance_policy')==provenance_policy
+            and command.get('type') in ADMISSIONS):
+        source={**source,'admission_provenance_policy':provenance_policy}
     f=Facts(now=now(),control=control,intake=tuple((seeds or {}).get('seeds',[])),
             lease_token=secrets.token_hex(20),command_ref=source)
     kind=command.get('type');data=command.get('data',{})
@@ -703,7 +707,7 @@ def host_facts(api,command,state,control,source,coordination_commit=None):
         o=t.get('owner') or {}
         require(ID.fullmatch(t['id']) and ID.fullmatch(o.get('run_id','')),
                 'Invalid original ideation namespace')
-        pinned=api.head(COORD)
+        pinned=coordination_commit or api.head(COORD)
         root=api.request('GET','contents/lab/factory/proposals?ref='+quote(pinned,safe=''))
         require(isinstance(root,list),'Cannot attest proposal namespace absence')
         for epoch in root:
@@ -720,6 +724,11 @@ def host_facts(api,command,state,control,source,coordination_commit=None):
         f=replace(f,artifact={'empty_ideation_namespace':{
             'task_id':t['id'],'run_id':o['run_id'],'generation':o['generation']},
             'observed_commit':pinned})
+    elif kind=='fence_partial_ideation':
+        from ideation_partial import snapshot
+        require(coordination_commit, 'Pinned state snapshot required for partial ideation fencing')
+        f=replace(f,artifact={'partial_ideation_namespace':snapshot(
+            api,state,command,coordination_commit)})
     elif kind in {'fence_partial_planner','wait_for_evidence'}:
         from planner_partial_host import snapshot
         pinned=coordination_commit or api.head(COORD)
@@ -738,7 +747,7 @@ def host_facts(api,command,state,control,source,coordination_commit=None):
         require(t and t.get('kind') in {'plan','synthesis'},'Planner missing')
         o=t.get('owner') or {}
         require(ID.fullmatch(t['id']) and ID.fullmatch(o.get('run_id','')),'Invalid planner namespace')
-        pinned=api.head(COORD)
+        pinned=coordination_commit or api.head(COORD)
         path='lab/factory/decisions/'+t['id']+'/'+o['run_id']
         observed=api.request('GET','contents/'+quote(path,safe='/')+'?ref='+quote(pinned,safe=''))
         require(observed is None,'Original planner namespace exists; inspect for recovery')
@@ -803,7 +812,8 @@ def process(api,command,worker,source,config):
         # Namespace absence is meaningful only at the same snapshot as state,
         # and only if no coordination artifact appears before publication.
         pinned=api.head(COORD) if command.get('type') in {
-            'cultivation_fence_empty', 'fence_partial_planner',
+            'cultivation_fence_empty', 'fence_partial_planner', 'fence_partial_ideation',
+            'fence_empty_planner', 'fence_empty_ideation',
             'wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis'} else None
         s,sha=api.json(pinned or COORD,POOL);require(s is not None,'Queue unavailable')
         try:
@@ -969,6 +979,89 @@ def scan_inbox(api,config,diagnostics):
     return receipts
 
 
+def audit_canonical_state(api, diagnostics):
+    """Audit a newly resolved immutable snapshot independently of projections.
+
+    A failed refresh invalidates the *current* diagnostic. Keep the preceding
+    successful observation as explicitly historical, never as today's queue.
+    This routine has no admission, scheduler or projection write authority.
+    """
+    from liveness_audit import inspect as inspect_liveness
+    diagnostics.stage('state-audit', api)
+    started = now()
+    prior = diagnostics.data.get('state_audit')
+    if isinstance(prior, dict) and prior.get('verification') == 'verified':
+        diagnostics.data['previous_state_audit'] = {**prior, 'verification': 'historical'}
+    try:
+        pinned = api.head(COORD)
+        state, state_sha = api.json(pinned, POOL)
+        require(isinstance(state, dict) and isinstance(state.get('_engine'), dict),
+                'Canonical state unavailable for audit')
+        control, control_blob = api.json('main', 'lab/factory/CONTROL.json')
+        require(isinstance(control, dict) and type(control.get('enabled')) is bool,
+                'Trusted control unavailable for audit')
+        observed = now()
+        audit = inspect_liveness(state, observed, control)
+        audit.update(verification='verified', canonical_head=pinned, control_blob_sha=control_blob,
+                     observation_started_at=started, state_updated_at=state.get('updated_at'))
+        diagnostics.data['state_audit'] = audit
+        diagnostics.save()
+        return state, state_sha, control
+    except Exception as error:
+        diagnostics.data['state_audit'] = {
+            'schema': 'lab-state-audit-v1', 'verification': 'unverified',
+            'observation_started_at': started, 'observed_at': now(),
+            'canonical_head': None, 'revision': None, 'observation_only': True,
+            'failure': {'code': 'current-state-unverified'},
+        }
+        diagnostics.fail(error)
+        return None, None, None
+
+
+def post_admission_maintenance(api, diagnostics):
+    """Repair derived outputs without hiding accepted work or health evidence.
+
+    Projection failures leave their durable original effects unresolved. A
+    later invocation retries those effects; it never resubmits worker commands.
+    Audit before potentially long projection work and again after its last
+    write, including a lost acknowledgement or partial publication failure.
+    """
+    state, state_sha, control = audit_canonical_state(api, diagnostics)
+    if state is None:
+        return
+    try:
+        diagnostics.stage('projections', api)
+        from projection_cache import project_verified
+        graph = project_verified(api, state, control, project_outbox, diagnostics)
+        diagnostics.stage('outbox-reconciliation', api)
+        state = reconcile_projected_outbox(api, state, state_sha, graph)
+        diagnostics.stage('display-projections', api)
+        refresh_views(api, state)
+        print('Graph projection:', json.dumps(graph))
+    except Exception as error:
+        # Failure is visible as a degraded invocation; neither an accepted
+        # command nor an exact receipt is downgraded to a rejection.
+        diagnostics.fail(error)
+    finally:
+        state, _, control = audit_canonical_state(api, diagnostics)
+    if state is None:
+        return
+    audit = diagnostics.data['state_audit']
+    if audit['issue_count']:
+        print('State audit:', json.dumps({
+            'revision': state['revision'], 'issue_count': audit['issue_count'],
+            'issues': audit['issues'][:8]}))
+    # Discovery is separately authorized and cannot consume scientific slots
+    # or mutate POOL. It can proceed from a fresh state despite a broken view.
+    try:
+        diagnostics.stage('discovery', api)
+        from discovery_host import run as ingest_discovery
+        config, _ = api.json('main', 'lab/factory/ADMISSION.json')
+        print('Discovery:', json.dumps(ingest_discovery(api, state, control, config, now())))
+    except Exception as error:
+        diagnostics.fail(error)
+
+
 def main(api,diagnostics,invocation=None):
     diagnostics.stage('configuration')
     config,_=api.json('main','lab/factory/ADMISSION.json');require(config,'Admission config missing')
@@ -1022,41 +1115,15 @@ def main(api,diagnostics,invocation=None):
     receipts=[]
     if config.get('enabled'):
         diagnostics.stage('durable-inbox',api)
-        receipts=scan_inbox(api,config,diagnostics)
-        diagnostics.stage('projections',api)
-        s,ssha=api.json(COORD,POOL)
-        if '_engine' in s:
-            from projection_cache import project_verified
-            policy,_=api.json('main','lab/factory/CONTROL.json')
-            graph=project_verified(api,s,policy,project_outbox,diagnostics)
-            diagnostics.stage('outbox-reconciliation',api)
-            s=reconcile_projected_outbox(api,s,ssha,graph)
-            diagnostics.stage('display-projections',api)
-            refresh_views(api,s);print('Graph projection:',json.dumps(graph))
-            # A read-only state audit on every existing gateway invocation.
-            # It diagnoses blocked progress; it never executes recovery or
-            # asserts that a remote scheduler process has terminated.
-            from liveness_audit import inspect as inspect_liveness
-            diagnostics.stage('state-audit',api)
-            audit_control,_=api.json('main','lab/factory/CONTROL.json')
-            diagnostics.data['state_audit']=inspect_liveness(s,now(),audit_control)
-            diagnostics.save()
-            if diagnostics.data['state_audit']['issue_count']:
-                print('State audit:',json.dumps({
-                    'revision':s['revision'],
-                    'issue_count':diagnostics.data['state_audit']['issue_count'],
-                    'issues':diagnostics.data['state_audit']['issues'][:8]}))
-
-            # Discovery is a separately authorized, proposal-only feed. It
-            # cannot consume scientific slots or mutate POOL. A broken feed
-            # must not stop the ordinary gateway from admitting useful work.
-            try:
-                diagnostics.stage('discovery',api)
-                from discovery_host import run as ingest_discovery
-                discovery_control,_=api.json('main','lab/factory/CONTROL.json')
-                print('Discovery:',json.dumps(ingest_discovery(api,s,discovery_control,config,now())))
-            except Exception as error:
-                diagnostics.fail(error)
+        try:
+            receipts=scan_inbox(api,config,diagnostics)
+        except Exception as error:
+            # Record the original failing phase before independent monitoring
+            # advances the diagnostic stage. Pending input remains unchanged.
+            diagnostics.fail(error)
+        # A partial inbox pass can have accepted commands before failing.
+        # Preserve their state and independently report what is now true.
+        post_admission_maintenance(api,diagnostics)
     diagnostics.stage('finished',api)
     print(json.dumps({'receipts':receipts}))
 

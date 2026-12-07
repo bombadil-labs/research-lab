@@ -23,6 +23,7 @@ previous output from a newer invocation and keep unavailable evidence explicit.
   resources, and a proposal gate without an ideator receive precise identifiers.
   A running admission never proves a running process; scheduler termination
   needs independently verified evidence when relevant.
+
 - **Recoverability:** classify the task as empty original namespace,
   immutable partial namespace, complete original handoff/result, or missing/
   ambiguous evidence. Use only the *existing* corresponding gateway command.
@@ -36,10 +37,26 @@ previous output from a newer invocation and keep unavailable evidence explicit.
   issue repeats, add a deterministic reducer/host regression and a reviewed
   engineering PR; do not silently repeat a manual workaround.
 
+For v4 research, discovery and review, audit the active `attempts_v4` records.
+The compatibility `task.owner` lease and heartbeat may remain at initial claim;
+they do not determine attempt expiry. Report heartbeat contact separately from
+durable `progress_at`: the existing 90-minute suspicion and three-hour
+speculation checks use progress. Multiple admitted attempts each occupy their
+worker slot, while the task holds each exclusive resource only once. Scheduler
+comparison uses the exact current worker's active-attempt provenance.
+
 The operational auditor cannot perform scientific choices, infer a missing
 result, clear manual holds, or create scheduler evidence. Questions requiring
 different authority are reported as explicit blockers, not marked healthy.
 For interrupted partial planners, see PARTIAL_PLANNER_RECOVERY.md.
+
+For interrupted proposal preparation, see [IDEATION_RECOVERY.md](IDEATION_RECOVERY.md).
+The read-only `ideation_recovery` matrix now names a route or a concrete evidence
+dependency for each unfinished ideator. Namespace shapes remain conditional
+until a complete pinned tree is read. Accepted empty/partial fencing deliberately
+leaves the original gate ready for `resume_ideation`; that intermediate state is
+not reported as a missing ideator. Unsupported complete retry/legacy slates and
+exhausted retry budgets are explicit assessment boundaries, not automatic resets.
 
 The next engineering phase is a **source-pinned event replay and recovery-route
 coverage audit** performed independently of the gateway path, with property

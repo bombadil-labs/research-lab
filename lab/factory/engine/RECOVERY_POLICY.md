@@ -49,3 +49,41 @@ its partial report and yield through the exact evidence-wait command. Do not
 hold a lease while repeating inaccessible evidence acquisition. An expired
 admission still needs authorized recovery; a parked task is nonterminal and
 must not be reclaimed without a verified source cache and accepted resume.
+
+## Frozen original proposal recovery (December 7)
+
+When an original parallel ideator wrote its complete slate during admission but
+never submitted it before expiry, FRONT_DESK may record a version 1
+`recover_proposal` authorization under the standing bounded recovery rule.
+The command binds the original `task_id` and exactly
+`data: {version: 1, source_run_id, source_generation, artifact}`. The artifact
+names the original coordination commit and its `PROPOSALS.md` and
+`PROPOSALS.json` paths. It contains no expired lease token, replacement run,
+attempt ID or option-selection instruction.
+
+The original first-attempt ideator must still own the same worker slot and sole
+`preparing_proposal` gate, with its exact accepted admission receipt and journal
+identity. The lab must be running and enabled, the original lease expired and
+the last heartbeat at least 180 minutes old. Elapsed time is not a claim that a
+physical scheduler process died. Accepted prior proposal, fencing, replacement,
+supersession or a newer slate blocks this operation.
+
+The trusted host verifies complete regular-file inventories at the artifact
+commit and one pinned current coordination head. Both original files must be
+byte-identical, the artifact commit must be an ancestor, and its committer
+timestamp must fall inside the original admission. Another epoch containing
+that original run's namespace, partial/extra files, malformed content or
+unavailable evidence blocks recovery. Current scientific exhaustion and the
+ordinary standing-question/discovery proposal checks still apply to the
+original pinned context. A changed branch head forces a new read and
+revalidation before canonical compare-and-swap.
+
+Acceptance finalizes that same task as W2/W1/W3's original work, preserves its
+owner in attempt history with explicit FRONT_DESK recovery provenance, and
+clears only the original worker's slot. It creates the ordinary
+`awaiting_selection` slate and notification; it does not select a proposal,
+activate a question, alter unrelated maintenance or acknowledge a scheduler
+cadence effect. The exact accepted receipt is idempotent, including recovery
+after a lost standalone receipt write. Ordinary expired `propose` and
+nonempty-namespace fencing remain rejected.
+

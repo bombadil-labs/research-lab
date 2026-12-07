@@ -618,6 +618,21 @@ def _refresh_views_once(api,state):
                 'verdict':mode.upper(),'summary':summary,'next_priority':'Use the current admitted queue; preserve review and approval gates.','synthesis_url':url})
 
 
+def verified_proposal(api,ref,ideator,state):
+    """The same frozen-slate and standing/discovery checks for either admission path."""
+    require(isinstance(ref,dict) and ref.get('branch')==COORD and SHA.fullmatch(ref.get('commit','')),'Invalid proposal ref')
+    for key in ('report_path','result_path'):
+        require(ref.get(key,'').startswith('lab/factory/proposals/') and '..' not in Path(ref[key]).parts,'Proposal path invalid')
+    text,_=api.read(ref['commit'],ref['report_path']);result,_=api.json(ref['commit'],ref['result_path'])
+    require(text and isinstance(result,dict),'Missing proposal files')
+    options=result.get('options',[])
+    require(isinstance(options,list) and all(isinstance(o,dict) and o.get('id') and o.get('question_id') and o.get('question') and o.get('first_test') and o.get('stop') for o in options),'Frozen proposal options required')
+    from standing_questions import verify_proposal
+    require(ideator and ideator.get('kind')=='ideate','Ideation task missing')
+    verified=verify_proposal(api,result,ideator,state)
+    return {'ref':ref,'option_ids':[o['id'] for o in options],'options':options,**verified}
+
+
 def host_facts(api,command,state,control,source,coordination_commit=None):
     seeds,_=api.json('main','lab/factory/INBOX.json')
     from method_host import rollout_source
@@ -743,18 +758,8 @@ def host_facts(api,command,state,control,source,coordination_commit=None):
         require(len(matching)==1,'Unknown checkpoint source attempt')
         f=replace(f,checkpoint=verified_checkpoint(api,data.get('artifact'),t,matching[0]))
     elif kind=='propose':
-        ref=data.get('artifact');require(isinstance(ref,dict) and ref.get('branch')==COORD and SHA.fullmatch(ref.get('commit','')),'Invalid proposal ref')
-        for key in ('report_path','result_path'):
-            require(ref.get(key,'').startswith('lab/factory/proposals/') and '..' not in Path(ref[key]).parts,'Proposal path invalid')
-        text,_=api.read(ref['commit'],ref['report_path']);result,_=api.json(ref['commit'],ref['result_path'])
-        require(text and isinstance(result,dict),'Missing proposal files')
-        options=result.get('options',[])
-        require(isinstance(options,list) and all(isinstance(o,dict) and o.get('id') and o.get('question_id') and o.get('question') and o.get('first_test') and o.get('stop') for o in options),'Frozen proposal options required')
-        from standing_questions import verify_proposal
         ideator=next((x for x in state['tasks'] if x['id']==command.get('task_id')),None)
-        require(ideator and ideator.get('kind')=='ideate','Ideation task missing')
-        verified=verify_proposal(api,result,ideator,state)
-        f=replace(f,proposal={'ref':ref,'option_ids':[o['id'] for o in options],'options':options,**verified})
+        f=replace(f,proposal=verified_proposal(api,data.get('artifact'),ideator,state))
     if kind in {'complete','cultivation_recover'} and t.get('kind')=='maintenance':
         from cultivation_host import verify_pass
         result,_=api.json(data['artifact']['commit'],data['artifact']['result_path'])
@@ -849,7 +854,7 @@ def validate_command_envelope(command,command_id):
                 'Admission requires a valid run identity')
         require(isinstance(command.get('task_id'),str) and command['task_id'],'Admission requires an exact task')
     artifact_required=(kind in {'complete','fail','decision','late_evidence','recover_complete',
-                         'recover_handoff','recover_terminal_synthesis','cultivation_recover','propose','checkpoint','adopt_checkpoint'}
+                         'recover_handoff','recover_terminal_synthesis','recover_proposal','cultivation_recover','propose','checkpoint','adopt_checkpoint'}
                        or (kind=='enqueue' and data.get('finalize') is True))
     if artifact_required:
         artifact=data.get('artifact')
@@ -1074,4 +1079,5 @@ def run_with_diagnostics():
 
 
 if __name__=='__main__':sys.exit(run_with_diagnostics())
+
 

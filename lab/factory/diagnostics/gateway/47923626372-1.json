@@ -1,0 +1,151 @@
+{
+  "schema": "lab-gateway-diagnostics-v1",
+  "started_at": "2026-12-07T21:31:31.718755Z",
+  "run_id": "47923626372",
+  "run_attempt": "1",
+  "event": "push",
+  "status": "success",
+  "stage": "finished",
+  "failures": [],
+  "commands_processed": 1,
+  "updated_at": "2026-12-07T21:34:30.968555Z",
+  "request_phases": {
+    "configuration": 4,
+    "storage-and-frontdesk": 95,
+    "durable-inbox": 417,
+    "state-audit": 8,
+    "projections": 10,
+    "outbox-reconciliation": 6,
+    "display-projections": 79,
+    "discovery": 8
+  },
+  "state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 1514,
+    "observed_at": "2026-12-07T21:34:28.346778Z",
+    "mode": "running",
+    "running_admissions": 1,
+    "running_tasks": 1,
+    "attempt_diagnostics": [],
+    "ready_tasks": 0,
+    "waiting_for_evidence": 0,
+    "ideation_recovery": [
+      {
+        "task_id": "ideate:W2-ideate-post-RATECELL26-r1512-20261207-v1",
+        "status": "running",
+        "run_id": "W2-ideate-post-RATECELL26-r1512-20261207-v1",
+        "generation": 1,
+        "process_liveness": "unverified",
+        "namespace_verification": "not-observed",
+        "route": "continue-original-admission",
+        "evidence_dependency": "original-owner-or-verified-interruption"
+      }
+    ],
+    "canonical_issue_count": 0,
+    "external_effects": {
+      "schema": "lab-effect-audit-v1",
+      "observed_at": "2026-12-07T21:34:28.346778Z",
+      "pending_effect_counts": {
+        "NotifyDelegatedSelection": 1
+      },
+      "issue_count": 2,
+      "truncated": false,
+      "observation_only": true
+    },
+    "issue_count": 2,
+    "issues": [
+      {
+        "code": "cultivation-scheduler-effect-pending",
+        "generation": 93,
+        "effect_status": "prepared",
+        "age_seconds": 2644,
+        "next_check": "read-exact-scheduler-before-replaying-prepared-effect",
+        "delivery_verification": "unknown"
+      },
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W2-select-RATECELL26-A-r1490-20261207-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "effect_status": "pending",
+        "age_seconds": 17354,
+        "next_check": "inspect-original-notice-and-obsolescence-without-claiming-delivery",
+        "delivery_verification": "unknown"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true,
+    "verification": "verified",
+    "canonical_head": "66b260f1d1f5a81d89985aa9abc44a464aec4f54",
+    "control_blob_sha": "07aa805227417d5c18c8205dcd9c6dddfabe39b4",
+    "observation_started_at": "2026-12-07T21:34:25.876054Z",
+    "state_updated_at": "2026-12-07T21:32:05.178105Z"
+  },
+  "graph_projection": {
+    "mode": "verified-cursor"
+  },
+  "previous_state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 1514,
+    "observed_at": "2026-12-07T21:33:57.933146Z",
+    "mode": "running",
+    "running_admissions": 1,
+    "running_tasks": 1,
+    "attempt_diagnostics": [],
+    "ready_tasks": 0,
+    "waiting_for_evidence": 0,
+    "ideation_recovery": [
+      {
+        "task_id": "ideate:W2-ideate-post-RATECELL26-r1512-20261207-v1",
+        "status": "running",
+        "run_id": "W2-ideate-post-RATECELL26-r1512-20261207-v1",
+        "generation": 1,
+        "process_liveness": "unverified",
+        "namespace_verification": "not-observed",
+        "route": "continue-original-admission",
+        "evidence_dependency": "original-owner-or-verified-interruption"
+      }
+    ],
+    "canonical_issue_count": 0,
+    "external_effects": {
+      "schema": "lab-effect-audit-v1",
+      "observed_at": "2026-12-07T21:33:57.933146Z",
+      "pending_effect_counts": {
+        "NotifyDelegatedSelection": 1
+      },
+      "issue_count": 2,
+      "truncated": false,
+      "observation_only": true
+    },
+    "issue_count": 2,
+    "issues": [
+      {
+        "code": "cultivation-scheduler-effect-pending",
+        "generation": 93,
+        "effect_status": "prepared",
+        "age_seconds": 2614,
+        "next_check": "read-exact-scheduler-before-replaying-prepared-effect",
+        "delivery_verification": "unknown"
+      },
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W2-select-RATECELL26-A-r1490-20261207-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "effect_status": "pending",
+        "age_seconds": 17323,
+        "next_check": "inspect-original-notice-and-obsolescence-without-claiming-delivery",
+        "delivery_verification": "unknown"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true,
+    "verification": "historical",
+    "canonical_head": "a0f09a9e911742e47ad674ac33616664c65114d4",
+    "control_blob_sha": "07aa805227417d5c18c8205dcd9c6dddfabe39b4",
+    "observation_started_at": "2026-12-07T21:33:55.455329Z",
+    "state_updated_at": "2026-12-07T21:32:05.178105Z"
+  },
+  "completed_at": "2026-12-07T21:34:30.968539Z",
+  "requests": 627,
+  "read_retries": 0,
+  "archive_cache_hits": 177
+}

@@ -36,6 +36,16 @@ class API:
 
 
 class PostAdmissionMonitoring(unittest.TestCase):
+    def test_missing_control_cannot_be_reported_as_verified_health(self):
+        api=API();original=api.json
+        api.json=lambda ref,path:(None,None) if path=='lab/factory/CONTROL.json' else original(ref,path)
+        with tempfile.TemporaryDirectory() as directory:
+            diag=runner.Diagnostics(Path(directory)/'diagnostic.json')
+            state,_,control=runner.audit_canonical_state(api,diag)
+            self.assertIsNone(state);self.assertIsNone(control)
+            self.assertEqual(diag.data['state_audit']['verification'],'unverified')
+            self.assertEqual(len(diag.data['failures']),1)
+
     def test_partial_inbox_failure_keeps_original_failure_phase_and_audits(self):
         api=API();before=deepcopy(api.state)
         invocation=SimpleNamespace(authorize=lambda config:('registered-actor','connector',{}),

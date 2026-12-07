@@ -23,6 +23,7 @@ previous output from a newer invocation and keep unavailable evidence explicit.
   resources, and a proposal gate without an ideator receive precise identifiers.
   A running admission never proves a running process; scheduler termination
   needs independently verified evidence when relevant.
+
 - **Recoverability:** classify the task as empty original namespace,
   immutable partial namespace, complete original handoff/result, or missing/
   ambiguous evidence. Use only the *existing* corresponding gateway command.
@@ -35,6 +36,14 @@ previous output from a newer invocation and keep unavailable evidence explicit.
 - **Recurrence:** compare weekly clusters of identical issue codes. When an
   issue repeats, add a deterministic reducer/host regression and a reviewed
   engineering PR; do not silently repeat a manual workaround.
+
+For v4 research, discovery and review, audit the active `attempts_v4` records.
+The compatibility `task.owner` lease and heartbeat may remain at initial claim;
+they do not determine attempt expiry. Report heartbeat contact separately from
+durable `progress_at`: the existing 90-minute suspicion and three-hour
+speculation checks use progress. Multiple admitted attempts each occupy their
+worker slot, while the task holds each exclusive resource only once. Scheduler
+comparison uses the exact current worker's active-attempt provenance.
 
 The operational auditor cannot perform scientific choices, infer a missing
 result, clear manual holds, or create scheduler evidence. Questions requiring

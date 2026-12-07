@@ -45,6 +45,26 @@ def _text(value):
     return value if isinstance(value, str) else None
 
 
+def _public_provenance(task, owner):
+    provenance=owner.get('admission_provenance') if isinstance(owner,dict) else None
+    if not (isinstance(provenance,dict) and provenance.get('schema')=='lab-admission-provenance-v1'
+            and provenance.get('task_id')==task['id']
+            and provenance.get('worker_id')==owner.get('worker_id')
+            and provenance.get('run_id')==owner.get('run_id')
+            and provenance.get('generation')==owner.get('generation')):
+        return None
+    # Explicit allowlist: no owner credentials or future arbitrary fields may
+    # leak through provenance, including from a speculative sibling attempt.
+    public={key:_text(provenance.get(key)) for key in
+            ('schema','command_id','admitted_at','worker_id','task_id',
+             'run_id','automation_id','scheduler_binding')}
+    call=provenance.get('invocation')
+    public['invocation']=({key:_text(call.get(key)) for key in
+                          ('schema','id','started_at','execution_kind')}
+                         if isinstance(call,dict) else None)
+    return public
+
+
 def _summary(state):
     if not isinstance(state, dict) or state.get('schema') != 'research-worker-pool-v2':
         raise ValueError('Unsupported queue snapshot')
@@ -74,7 +94,18 @@ def _summary(state):
         # decide whether it is blocked now.
         if '_archive' in task:
             raise ValueError('Active task unexpectedly archived')
-        owner = task.get('owner')
+        from machine import v4_task
+        uses_attempts=v4_task(state,task) and 'attempts_v4' in task
+        if uses_attempts:
+            attempts=task['attempts_v4']
+            if (not isinstance(attempts,list) or not all(
+                    isinstance(a,dict) and isinstance(a.get('state'),str) for a in attempts)):
+                raise ValueError('Invalid attempt index')
+            owners=[a for a in attempts if a['state']=='running'] if status=='running' else []
+            owner=owners[0] if len(owners)==1 else None
+        else:
+            owner=task.get('owner')
+            owners=[owner] if status=='running' and isinstance(owner,dict) else []
         current.append({
             'task_id': task['id'], 'status': status,
             'kind': _text(task.get('kind')),
@@ -82,20 +113,18 @@ def _summary(state):
             'phase': _text(task.get('phase')),
             'owner_worker_id': _text(owner.get('worker_id')) if isinstance(owner, dict) else None,
         })
-        provenance = owner.get('admission_provenance') if isinstance(owner, dict) else None
-        if (isinstance(provenance, dict) and provenance.get('schema') == 'lab-admission-provenance-v1'
-                and provenance.get('task_id') == task['id']
-                and provenance.get('worker_id') == owner.get('worker_id')):
-            # Explicit allowlist: no owner credentials or future arbitrary
-            # fields may leak into reporting through the provenance record.
-            public = {key: _text(provenance.get(key)) for key in
-                      ('schema', 'command_id', 'admitted_at', 'worker_id', 'task_id',
-                       'run_id', 'automation_id', 'scheduler_binding')}
-            call = provenance.get('invocation')
-            public['invocation'] = ({key: _text(call.get(key)) for key in
-                                    ('schema', 'id', 'started_at', 'execution_kind')}
-                                   if isinstance(call, dict) else None)
-            current[-1]['admission_provenance'] = public
+        admissions=[]
+        for admitted in owners:
+            public={'worker_id':_text(admitted.get('worker_id')),
+                    'attempt_id':_text(admitted.get('id')) if uses_attempts else None}
+            provenance=_public_provenance(task,admitted)
+            if provenance is not None:
+                public['admission_provenance']=provenance
+            admissions.append(public)
+        current[-1]['active_admissions']=admissions
+        provenance=_public_provenance(task,owner)
+        if provenance is not None:
+            current[-1]['admission_provenance']=provenance
     slots = {}
     for worker, record in workers.items():
         if not isinstance(record, dict) or 'current_task' not in record:
@@ -288,10 +317,17 @@ def assess_schedulers(snapshot, configured_automations, observations, *, observe
                    is_enabled=raw['is_enabled'], result_association=association)
         if row['current_task']:
             task = next((task for task in current.get('current_tasks', [])
-                         if task.get('task_id') == row['current_task']
-                         and task.get('owner_worker_id') == worker), {})
+                         if task.get('task_id') == row['current_task']), {})
+            if 'active_admissions' in task:
+                matches=[a for a in task['active_admissions'] if a.get('worker_id')==worker]
+                provenance=matches[0].get('admission_provenance') if len(matches)==1 else None
+            else:
+                # Older report snapshots expose one owner only. Never use
+                # that owner's provenance for a different worker's slot.
+                provenance=(task.get('admission_provenance')
+                            if task.get('owner_worker_id')==worker else None)
             from execution_provenance import correlate as correlate_admission
-            binding = correlate_admission(task.get('admission_provenance'), raw, read_at)
+            binding = correlate_admission(provenance, raw, read_at)
             row['runtime_evidence'] = binding
             if binding['binding'] == 'recorded-result-marker':
                 row['admission_runtime_binding'] = binding['binding']
@@ -307,7 +343,10 @@ def assess_schedulers(snapshot, configured_automations, observations, *, observe
         if association['correlation'] in {'different-run', 'predates-last-recorded-attempt'}:
             output['issues'].append({'code': 'previous-result-does-not-describe-latest-attempt',
                                      'worker_id': worker})
-        result = (raw.get('run_details') or {}).get('latest_result') or {}
+        details = raw.get('run_details')
+        details = details if isinstance(details, dict) else {}
+        result = details.get('latest_result')
+        result = result if isinstance(result, dict) else {}
         result_failure = (association['correlation'] == 'matches-last-recorded-attempt'
                           and result.get('is_failure_message') is True)
         # A recorded failed attempt can have no published result. Its status

@@ -35,12 +35,15 @@ establish operational progress.
    pauses, contributor restrictions and canonical compare-and-swap.
 4. Integrate independently reviewed patches and run the existing regression
    suite, connector tests and the historical replay against the integrated tree.
-5. Publish and merge the engineering PR under this user authorization.
-6. Observe a fresh trusted hosted gateway run and verify canonical outbox
-   retirement and state-audit output. A green job alone is insufficient.
-7. Capture fresh actual scheduler readbacks and reconcile the current resume
-   effect through a separate immutable front-desk authorization if its exact
-   original targets satisfy the intent.
+5. Capture actual scheduler readbacks and prepare a separate immutable
+   front-desk authorization for the existing resume effect, binding only its
+   exact original targets. Include both records in the engineering rollout;
+   the observation commit must be an ancestor of the trusted authorization.
+6. Publish and merge the reviewed engineering PR under this user authorization.
+7. Observe a fresh trusted hosted gateway run and verify the exact accepted
+   resume-effect receipt, canonical outbox retirement and state-audit output.
+   A green job alone is insufficient; no scheduler mutation is required when
+   the exact observed configuration already satisfies the intent.
 8. Refresh canonical state immediately before the user-facing outcome report.
 
 Existing reporting prompts already instruct each invocation to read current

@@ -99,7 +99,8 @@ def inspect(state, observed_at, control=None):
     waiting=[t for t in tasks if t.get('status')=='ready']
     evidence_waiting=[t for t in tasks if t.get('status')=='blocked'
                       and t.get('phase')=='waiting_for_evidence']
-    from machine import resources
+    from machine import resources, v4_task
+    from attempts import diagnose, eligible, SUSPECT_SECONDS, SPECULATION_SECONDS
     issues=[]
     def note(code,task_id=None,**extra):
         record={'code':code}
@@ -107,44 +108,97 @@ def inspect(state, observed_at, control=None):
             record['task_id']=task_id
         record.update(extra)
         issues.append(record)
-    held=defaultdict(list)
+    held=defaultdict(set)
+    admitted=[]
+    attempt_diagnostics=[]
     for t in active:
         tid=t.get('id')
-        owner=t.get('owner')
-        if not isinstance(owner,dict) or not owner.get('worker_id'):
+        # Exclusive resources belong to a task, even when two separately
+        # admitted attempts work on it. Count the task once, not each owner.
+        for key in resources(t):
+            held[key].add(tid)
+        uses_attempts=v4_task(state,t) and 'attempts_v4' in t
+        if uses_attempts:
+            records=t.get('attempts_v4')
+            if (not isinstance(records,list) or
+                    not all(isinstance(a,dict) and isinstance(a.get('state'),str) for a in records)):
+                note('invalid-attempt-index',tid)
+                continue
+            owners=[a for a in records if a['state']=='running']
+            if not owners:
+                note('running-without-active-attempt',tid)
+                continue
+            try:
+                diagnostic={'task_id':tid,**diagnose(t),'attempts':[],
+                            'speculation_eligible':None,'process_liveness':'unverified'}
+                if timestamp and all(_dt(a.get('progress_at')) is not None for a in owners):
+                    diagnostic['speculation_eligible']=eligible(t,observed_at)
+                attempt_diagnostics.append(diagnostic)
+            except (KeyError,TypeError,ValueError,OverflowError):
+                note('unverifiable-attempt-history',tid)
+                diagnostic={'task_id':tid,'attempts':[],
+                            'speculation_eligible':None,'process_liveness':'unverified'}
+                attempt_diagnostics.append(diagnostic)
+        else:
+            owner=t.get('owner')
+            owners=[owner] if isinstance(owner,dict) else []
+        if not owners:
             note('running-without-owner',tid)
             continue
-        wid=owner['worker_id']
-        if workers.get(wid,{}).get('current_task')!=tid:
-            note('worker-task-mismatch',tid,worker_id=wid)
-        for key in resources(t):
-            held[key].append(tid)
-        end=_dt(owner.get('lease_expires_at'))
-        heartbeat=_dt(owner.get('heartbeat_at'))
-        if end is None or heartbeat is None:
-            note('unverifiable-admission-clock',tid,worker_id=wid)
-        elif timestamp and timestamp>=end:
-            age=int((timestamp-heartbeat).total_seconds())
-            recovery=(
-                'inspect-terminal-synthesis-or-accepted-handoff'
-                if t.get('kind') == 'synthesis' else
-                'inspect-partial-namespace-and-accepted-handoffs'
-                if t.get('kind') in {'plan','synthesis','ideate'}
-                else 'verify-result-and-original-attempt-before-recovery')
-            note('expired-admission',tid,worker_id=wid,
-                 kind=t.get('kind'),silent_seconds=age,
-                 recovery_candidate=(age>=10800),
-                 next_check=recovery)
-            if t.get('kind') == 'synthesis' and age >= 10800:
-                # This is a route to inspect, not evidence that final files
-                # exist or permission to recover without trusted readback.
-                issues[-1]['terminal_recovery_candidate'] = 'recover_terminal_synthesis'
+        for owner in owners:
+            wid=owner.get('worker_id')
+            if not isinstance(wid,str) or not wid:
+                note('running-without-owner',tid,attempt_id=owner.get('id') if uses_attempts else None)
+                continue
+            admitted.append((tid,wid))
+            if workers.get(wid,{}).get('current_task')!=tid:
+                note('worker-task-mismatch',tid,worker_id=wid)
+            heartbeat=_dt(owner.get('heartbeat_at'))
+            if uses_attempts:
+                progress=_dt(owner.get('progress_at'))
+                observation={'attempt_id':owner.get('id'),'worker_id':wid,
+                             'heartbeat_at':owner.get('heartbeat_at') if isinstance(owner.get('heartbeat_at'),str) else None,
+                             'progress_at':owner.get('progress_at') if isinstance(owner.get('progress_at'),str) else None,
+                             'heartbeat_age_seconds':int((timestamp-heartbeat).total_seconds())
+                                if timestamp and heartbeat else None,
+                             'progress_age_seconds':int((timestamp-progress).total_seconds())
+                                if timestamp and progress else None}
+                diagnostic['attempts'].append(observation)
+                if heartbeat is None or progress is None or (timestamp and (heartbeat>timestamp or progress>timestamp)):
+                    note('unverifiable-admission-clock',tid,worker_id=wid,attempt_id=owner.get('id'))
+                elif timestamp and (timestamp-progress).total_seconds()>=SUSPECT_SECONDS:
+                    age=int((timestamp-progress).total_seconds())
+                    note('attempt-progress-stalled' if age>=SPECULATION_SECONDS else 'attempt-progress-suspect',
+                         tid,worker_id=wid,attempt_id=owner.get('id'),
+                         progress_age_seconds=age,
+                         heartbeat_age_seconds=observation['heartbeat_age_seconds'],
+                         recovery_candidate=diagnostic['speculation_eligible'] is True,
+                         next_check='inspect-original-attempt-checkpoints-and-speculation-gates')
+                # v4 admission uses its active attempt/fencing state and
+                # durable progress; a compatibility lease is not a deadline.
+                continue
+            end=_dt(owner.get('lease_expires_at'))
+            if end is None or heartbeat is None:
+                note('unverifiable-admission-clock',tid,worker_id=wid)
+            elif timestamp and timestamp>=end:
+                age=int((timestamp-heartbeat).total_seconds())
+                recovery=(
+                    'inspect-terminal-synthesis-or-accepted-handoff'
+                    if t.get('kind') == 'synthesis' else
+                    'inspect-partial-namespace-and-accepted-handoffs'
+                    if t.get('kind') in {'plan','synthesis','ideate'}
+                    else 'verify-result-and-original-attempt-before-recovery')
+                note('expired-admission',tid,worker_id=wid,
+                     kind=t.get('kind'),silent_seconds=age,
+                     recovery_candidate=(age>=10800),
+                     next_check=recovery)
+                if t.get('kind') == 'synthesis' and age >= 10800:
+                    issues[-1]['terminal_recovery_candidate'] = 'recover_terminal_synthesis'
     for wid,record in workers.items():
         cur=record.get('current_task')
         if cur is None:
             continue
-        matches=[t for t in active if t.get('id')==cur
-                 and (t.get('owner') or {}).get('worker_id')==wid]
+        matches=[(tid,owner) for tid,owner in admitted if tid==cur and owner==wid]
         if len(matches)!=1:
             note('slot-without-matching-running-owner',cur,worker_id=wid)
     for key,owners in held.items():
@@ -193,7 +247,9 @@ def inspect(state, observed_at, control=None):
             'revision':state.get('revision'),
             'observed_at':observed_at,
             'mode':(state.get('_engine') or {}).get('mode'),
-            'running_admissions':len(active),
+            'running_admissions':len(admitted),
+            'running_tasks':len(active),
+            'attempt_diagnostics':attempt_diagnostics,
             'ready_tasks':len(waiting),
             'waiting_for_evidence':len(evidence_waiting),
             'ideation_recovery':ideation_routes(state, observed_at, control),

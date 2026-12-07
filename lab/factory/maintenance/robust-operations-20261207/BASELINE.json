@@ -73,10 +73,32 @@
     "observed_at": "2026-12-07T18:36:22.869325+00:00",
     "mode": "running",
     "running_admissions": 1,
+    "running_tasks": 1,
+    "attempt_diagnostics": [
+      {
+        "task_id": "RATECELL26-A1",
+        "nonterminal_attempts": 0,
+        "needs_decomposition": false,
+        "checkpoint_count": 1,
+        "running_attempts": 1,
+        "attempts": [
+          {
+            "attempt_id": "W1-claim-RATECELL26-A1-20261207T1702Z-v1",
+            "worker_id": "W1",
+            "heartbeat_at": "2026-12-07T18:09:50.525618Z",
+            "progress_at": "2026-12-07T17:09:35.361528Z",
+            "heartbeat_age_seconds": 1592,
+            "progress_age_seconds": 5207
+          }
+        ],
+        "speculation_eligible": false,
+        "process_liveness": "unverified"
+      }
+    ],
     "ready_tasks": 0,
     "waiting_for_evidence": 0,
     "ideation_recovery": [],
-    "canonical_issue_count": 1,
+    "canonical_issue_count": 0,
     "external_effects": {
       "schema": "lab-effect-audit-v1",
       "observed_at": "2026-12-07T18:36:22.869325+00:00",
@@ -88,17 +110,8 @@
       "truncated": false,
       "observation_only": true
     },
-    "issue_count": 46,
+    "issue_count": 45,
     "issues": [
-      {
-        "code": "expired-admission",
-        "task_id": "RATECELL26-A1",
-        "worker_id": "W1",
-        "kind": "research",
-        "silent_seconds": 5517,
-        "recovery_candidate": false,
-        "next_check": "verify-result-and-original-attempt-before-recovery"
-      },
       {
         "code": "external-effect-unresolved",
         "effect_id": "W1-select-window26-a-r559-20261128-v1:2",
@@ -509,7 +522,7 @@
     "observation_only": true
   },
   "validation": {
-    "python_tests": 795,
+    "python_tests": 803,
     "python_tests_passed": true,
     "connector_bootstrap_tests": 10,
     "connector_driver_tests": 15,
@@ -520,5 +533,7 @@
   "limitations": [
     "No canonical mutation occurred during this baseline check",
     "Scheduler delivery and physical process liveness remain unverified"
-  ]
+  ],
+  "candidate_audit_evaluated_at": "2026-12-07T18:46:07.098239+00:00",
+  "monitoring_correction": "Use active v4 attempt heartbeat/progress; compatibility owner clocks are not authoritative."
 }

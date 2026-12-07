@@ -997,10 +997,12 @@ def audit_canonical_state(api, diagnostics):
         state, state_sha = api.json(pinned, POOL)
         require(isinstance(state, dict) and isinstance(state.get('_engine'), dict),
                 'Canonical state unavailable for audit')
-        control, _ = api.json('main', 'lab/factory/CONTROL.json')
+        control, control_blob = api.json('main', 'lab/factory/CONTROL.json')
+        require(isinstance(control, dict) and type(control.get('enabled')) is bool,
+                'Trusted control unavailable for audit')
         observed = now()
         audit = inspect_liveness(state, observed, control)
-        audit.update(verification='verified', canonical_head=pinned,
+        audit.update(verification='verified', canonical_head=pinned, control_blob_sha=control_blob,
                      observation_started_at=started, state_updated_at=state.get('updated_at'))
         diagnostics.data['state_audit'] = audit
         diagnostics.save()

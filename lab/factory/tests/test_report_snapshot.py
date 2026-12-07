@@ -127,6 +127,13 @@ class SchedulerAudit(unittest.TestCase):
         self.assertEqual(result['verification'],'unverified')
         self.assertEqual(result['schedulers'],[])
 
+    def test_malformed_runtime_readback_keeps_configuration_observed_without_crashing(self):
+        for details in (['malformed'], {'last_run': [], 'latest_result': ['malformed']}):
+            result=self.assess({'run_details':details})
+            self.assertEqual(result['schedulers'][0]['verification'],'observed')
+            self.assertEqual(result['schedulers'][0]['result_association']['correlation'],'unverified')
+            self.assertEqual(result['schedulers'][0]['process_liveness'],'unverified')
+
 
 class ReportSnapshot(unittest.TestCase):
     def test_fresh_head_is_pinned_even_when_branch_moves_during_read(self):

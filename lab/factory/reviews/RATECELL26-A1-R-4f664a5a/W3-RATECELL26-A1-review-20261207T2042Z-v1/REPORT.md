@@ -1,0 +1,15 @@
+# Independent RATECELL26-A1 review
+
+W3; exact target 4f664a5a6505a2fe52eb0b5627cb414f94af03b6; admitted attempt W3-claim-RATECELL26-A1-R-r1505-20261207-v1. W1 research and W2 substantive design; W3 previously copied the frozen design administratively, without mathematical augmentation. The canonical exclusion list contains W1 and W2. No target implementation adopted. Visitor spawn capability is absent in this invocation; ordinary resident fallback was admitted.
+
+## Reproduction
+
+Read the exact frozen packet and source B1.54e at rh-lean-roadmap/rh-lean-roadmap@50ebae812f28746800a1c297346956fbf1c4099e, docs/src/book/main.tex lines 1730–1834, matching blob 7bdd4bad271141102690f912d925b1e0cd08d980. Read target report, result, bundle, methods, census and manifest. Independent integer-scaled checker enumerates the 351 anchor-plus-two triples and solves each pair intersection by integer cross-multiplication; evaluates common-denominator numerators without floating comparisons. Safe integer checks are explicit. The checker and executed output are adjacent. All 36,660 scalar field comparisons agree. Initial comparison identified four serialization/interpretation differences: three mixed real/nonreal upper ties use an existential nonreal flag, and the negative real control explicitly records outside_guard. The final checker reflects those conventions; the original numerical values, winners and guards were unchanged. The three mixed ties cannot be treated as a unique nonreal group; they are rejected by all-distinct selection.
+
+Counts: 351 triples, 35 upper pair tie occurrences, 25 below-envelope crossings; all 351 fixed and selected slopes satisfy positive maximum, nonpositive nonmaximal, unique group and distinct lines. Largest-t counterexamples 37 fixed and 67 selected; 287 nonreal and 64 real selected winners. 949 signed-frequency identity checks pass. Quarter-turn phases give three failures without shift, none after alignment; negative real residue lies outside guard. First witnesses and all exact records agree. Pair occurrences are not globally distinct crossing points.
+
+## Source fidelity and scope
+
+B1.54e chooses A and the finite pole set first, then fixes a slope avoiding all distinct affine-rate intersections, not merely the top ties. The anchor and nonpositive t guard supply M>0 and t*>0. The strict gap belongs to that fixed finite arrangement. The subsequent bounded h_U aligns the phase for each U; it does not select another slope. Conjugate grouping follows equal beta and absolute frequency plus the source symmetry; real residues require the separately supplied positivity guard. The source also needs contour error and window localization, which this toy does not test. No new derivation, Lean execution, generated pole function, uniform gap/time, analytic proof or RH/GRH certification. Elementary known mathematics with useful source-local explanatory separation.
+
+Verdict correct-with-scope, faithful, meaningful modest explanatory leverage. Terminal synthesis under the frozen stop. No new graph method or transport, no continuation. Independent assistant review is not human peer review.

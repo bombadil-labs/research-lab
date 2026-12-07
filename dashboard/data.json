@@ -2,44 +2,44 @@
   "schema": "bombadil-observatory-v1",
   "meta": {
     "repository": "bombadil-labs/research-lab",
-    "coordination_commit": "33a9bb8ab0d70714a7ad5472e4b76768bee232b9",
-    "main_commit": "8bf8d0530a913449457060571473c97fd73c4270",
-    "revision": 1421,
-    "snapshot_at": "2026-12-07T07:27:43Z",
-    "state_updated_at": "2026-12-07T07:27:13.428753Z",
+    "coordination_commit": "b1f059cb8dd5e0d46eca4f54488f65fe73580210",
+    "main_commit": "0932cf88eebd3d8b05719144216bb92b41d0a6e1",
+    "revision": 1424,
+    "snapshot_at": "2026-12-07T07:49:57Z",
+    "state_updated_at": "2026-12-07T07:49:27.300277Z",
     "evidence_at": "2026-12-06T18:09:57.599883Z",
-    "last_result_at": "2026-12-06T18:09:57.599883Z",
+    "last_result_at": "2026-12-07T07:44:00.826748Z",
     "feed_total": 378,
     "feed_limit": 60,
     "feed_count": 60,
     "sources": [
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "33a9bb8ab0d70714a7ad5472e4b76768bee232b9",
+        "commit": "b1f059cb8dd5e0d46eca4f54488f65fe73580210",
         "path": "lab/factory/POOL.json",
         "label": "Canonical queue",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/33a9bb8ab0d70714a7ad5472e4b76768bee232b9/lab/factory/POOL.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/b1f059cb8dd5e0d46eca4f54488f65fe73580210/lab/factory/POOL.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "33a9bb8ab0d70714a7ad5472e4b76768bee232b9",
+        "commit": "b1f059cb8dd5e0d46eca4f54488f65fe73580210",
         "path": "lab/factory/knowledge/METHODS.json",
         "label": "Method catalog",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/33a9bb8ab0d70714a7ad5472e4b76768bee232b9/lab/factory/knowledge/METHODS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/b1f059cb8dd5e0d46eca4f54488f65fe73580210/lab/factory/knowledge/METHODS.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "33a9bb8ab0d70714a7ad5472e4b76768bee232b9",
+        "commit": "b1f059cb8dd5e0d46eca4f54488f65fe73580210",
         "path": "lab/factory/knowledge/GRAPH.json",
         "label": "Knowledge graph",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/33a9bb8ab0d70714a7ad5472e4b76768bee232b9/lab/factory/knowledge/GRAPH.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/b1f059cb8dd5e0d46eca4f54488f65fe73580210/lab/factory/knowledge/GRAPH.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "8bf8d0530a913449457060571473c97fd73c4270",
+        "commit": "0932cf88eebd3d8b05719144216bb92b41d0a6e1",
         "path": "lab/factory/STANDING_QUESTIONS.json",
         "label": "Standing questions",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/8bf8d0530a913449457060571473c97fd73c4270/lab/factory/STANDING_QUESTIONS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/0932cf88eebd3d8b05719144216bb92b41d0a6e1/lab/factory/STANDING_QUESTIONS.json"
       }
     ],
     "warnings": [],
@@ -52,23 +52,23 @@
   "lab": {
     "mode": "running",
     "enabled": true,
-    "approval_gate": "preparing_proposal",
+    "approval_gate": "approved",
     "counts": {
-      "programs_total": 64,
-      "programs_open": 0,
-      "tasks_total": 432,
-      "tasks_ready": 1,
-      "tasks_admitted": 1,
+      "programs_total": 65,
+      "programs_open": 1,
+      "tasks_total": 433,
+      "tasks_ready": 2,
+      "tasks_admitted": 0,
       "tasks_blocked": 0,
-      "tasks_completed": 426,
+      "tasks_completed": 427,
       "review_pending": 0,
       "accepted_checkpoints": 0,
-      "pending_effects": 41
+      "pending_effects": 42
     },
     "checkpoint_coverage": "current-admissions",
     "pools": {
       "ordinary": {
-        "admitted": 1,
+        "admitted": 0,
         "capacity": 3
       },
       "scientific": {
@@ -178,11 +178,11 @@
       {
         "id": "W2",
         "role": "research",
-        "state": "admitted",
-        "task_id": "ideate:W2-ideate-post-WITNESSMAP26-r1414-20261206-v1",
+        "state": "unassigned",
+        "task_id": null,
         "runtime": "unknown",
         "progress_at": null,
-        "checkpoint_count": 0
+        "checkpoint_count": null
       },
       {
         "id": "W3",
@@ -482,6 +482,13 @@
         "status": "pending",
         "summary": "",
         "task_id": ""
+      },
+      {
+        "id": "W3-select-GAUSSWIN26-A-r1422-20261207-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "status": "pending",
+        "summary": "",
+        "task_id": ""
       }
     ],
     "health": {
@@ -617,6 +624,56 @@
         }
       ],
       "standing_question_ids": [],
+      "units_consumed": 0,
+      "units_limit": null,
+      "decision": null
+    },
+    {
+      "id": "rh26-gaussian-versus-laplace-window-contract",
+      "code": "RH26",
+      "title": "Gaussian Versus Laplace Window Contract",
+      "domain": "Analytic number theory / documentary comparison of two source-written pole-localization arguments",
+      "status": "ready",
+      "standing_project": false,
+      "phase": "Plan ready",
+      "summary": "Analytic number theory / documentary comparison of two source-written pole-localization arguments",
+      "task_ids": [
+        "plan:rh26-gaussian-versus-laplace-window-contract:W3-select-GAUSSWIN26-A-r1422-20261207-v1"
+      ],
+      "active_tasks": [
+        "plan:rh26-gaussian-versus-laplace-window-contract:W3-select-GAUSSWIN26-A-r1422-20261207-v1"
+      ],
+      "latest_at": null,
+      "latest_finding": null,
+      "links": {
+        "packet": null,
+        "synthesis": null
+      },
+      "milestones": [
+        {
+          "id": "plan",
+          "label": "Plan",
+          "state": "pending"
+        },
+        {
+          "id": "research",
+          "label": "Investigate",
+          "state": "not-recorded"
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "state": "not-recorded"
+        },
+        {
+          "id": "synthesis",
+          "label": "Synthesize",
+          "state": "not-recorded"
+        }
+      ],
+      "standing_question_ids": [
+        "SQ-RH-UNDERSTANDING"
+      ],
       "units_consumed": 0,
       "units_limit": null,
       "decision": null
@@ -31154,7 +31211,7 @@
     {
       "id": "maint:CURATOR-open-921b9d6b-2af4-8325-871c-a81c8ccefe1a-r1330",
       "question_id": "graph-validation",
-      "title": "Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation.",
+      "title": "Maint:CURATOR Open 921b9d6b 2af4 8325 871c A81c8ccefe1a R1330",
       "kind": "maintenance",
       "status": "completed",
       "canonical_status": "completed",
@@ -31167,7 +31224,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-06T09:43:18.641066Z",
       "progress_at": null,
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "Two exact prospective inspections retain existing scoped assessments and negative cross-domain transfer boundaries; no new assessment.",
       "verdict": "Two exact prospective inspections retain existing scoped assessments and negative cross-domain transfer boundaries; no new assessment.",
@@ -31204,14 +31261,14 @@
       "packet": null,
       "review": null,
       "blocker": "",
-      "stop": "Missing evidence, new experiment, incomplete scan or permission issue is not a no-op.",
-      "success": "Immutable REPORT, RESULT, METHODS and CULTIVATION dispositions; all uncertainty and contrary evidence retained.",
+      "stop": "",
+      "success": "",
       "depends_on": [],
       "parent_task_ids": [],
       "target_task": "",
       "target_commit": "",
       "priority": 40,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "plan:rh26-companion-window-evidence-boundary:W3-select-SPREAD26-B-r1336-20261206-v1",
@@ -32759,22 +32816,82 @@
       "question_id": "",
       "title": "Ideate:W2 Ideate Post WITNESSMAP26 R1414 20261206 V1",
       "kind": "ideate",
-      "status": "admitted",
-      "canonical_status": "running",
-      "owner": "W2",
-      "recorded_owner": "W2",
-      "admitted_workers": [
-        "W2"
-      ],
-      "active_attempt_count": 1,
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
       "runtime": "unknown",
       "created_at": null,
-      "admitted_at": "2026-12-06T18:27:18.132712Z",
-      "completed_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-07T07:44:00.826748Z",
       "progress_at": null,
       "checkpoint_count": 0,
       "admitted_checkpoint_count": 0,
       "summary": "",
+      "verdict": "",
+      "review_status": "unreviewed",
+      "recorded_review_status": "",
+      "contributors": [
+        "W2"
+      ],
+      "evidence_class": "",
+      "no_continuation": null,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/280220e40c3ce28b36ac53d46f1dee559fde1ee3/lab/factory/proposals/exhaustion-20261206-r1414/W2-ideate-post-WITNESSMAP26-20261206T1826Z-v1/PROPOSALS.md",
+      "artifact": {
+        "commit": "280220e40c3ce28b36ac53d46f1dee559fde1ee3",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/280220e40c3ce28b36ac53d46f1dee559fde1ee3/lab/factory/proposals/exhaustion-20261206-r1414/W2-ideate-post-WITNESSMAP26-20261206T1826Z-v1/PROPOSALS.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/280220e40c3ce28b36ac53d46f1dee559fde1ee3/lab/factory/proposals/exhaustion-20261206-r1414/W2-ideate-post-WITNESSMAP26-20261206T1826Z-v1/PROPOSALS.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "280220e40c3ce28b36ac53d46f1dee559fde1ee3",
+            "path": "lab/factory/proposals/exhaustion-20261206-r1414/W2-ideate-post-WITNESSMAP26-20261206T1826Z-v1/PROPOSALS.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/280220e40c3ce28b36ac53d46f1dee559fde1ee3/lab/factory/proposals/exhaustion-20261206-r1414/W2-ideate-post-WITNESSMAP26-20261206T1826Z-v1/PROPOSALS.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "280220e40c3ce28b36ac53d46f1dee559fde1ee3",
+            "path": "lab/factory/proposals/exhaustion-20261206-r1414/W2-ideate-post-WITNESSMAP26-20261206T1826Z-v1/PROPOSALS.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/280220e40c3ce28b36ac53d46f1dee559fde1ee3/lab/factory/proposals/exhaustion-20261206-r1414/W2-ideate-post-WITNESSMAP26-20261206T1826Z-v1/PROPOSALS.json"
+          }
+        ]
+      },
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "",
+      "success": "",
+      "depends_on": [],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": null,
+      "archived_detail": false
+    },
+    {
+      "id": "plan:rh26-gaussian-versus-laplace-window-contract:W3-select-GAUSSWIN26-A-r1422-20261207-v1",
+      "question_id": "rh26-gaussian-versus-laplace-window-contract",
+      "title": "What makes the same one-sided logarithmic-window hypothesis sufficient for two markedly different analytic observers, and where does each argument pay for isolating a pole?",
+      "kind": "plan",
+      "status": "ready",
+      "canonical_status": "ready",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": null,
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "What makes the same one-sided logarithmic-window hypothesis sufficient for two markedly different analytic observers, and where does each argument pay for isolating a pole?",
       "verdict": "",
       "review_status": "unreviewed",
       "recorded_review_status": "",
@@ -32786,13 +32903,13 @@
       "packet": null,
       "review": null,
       "blocker": "",
-      "stop": "",
-      "success": "",
+      "stop": "One documentary unit then independent review and terminal stop. If exact pin/sections cannot be accessed, or the claimed common contract is unsupported, or no material observer-specific explanatory difference survives, record the negative/inconclusive finding and close. Do not repair or certify the nonformalized proof, pursue new supplier definitions, reopen WINDOW26/RESIDUE26/MESHLAB26, or extend WITNESSMAP26.",
+      "success": "Freeze rh-lean-roadmap/rh-lean-roadmap commit 50ebae812f28746800a1c297346956fbf1c4099e, docs/src/book/main.tex blob 7bdd4bad271141102690f912d925b1e0cd08d980, README.md blob b964136e2abcbe96608fd6f58335f269af5ef0b9 and docs/simplification-notes.md blob 680179e0fb94e87f0fba67ffbc59ac37dc2524aa. Read only B1.29, B1.31 (line 1187 onward), B1.33, Chapter ch:p1c4 (lines 1513–1834; B1.54, B1.55, B1.54a–e), and Appendix chapter ch:p1c5 starting line 64648 (B1.47–53, B1.56–62 through the final argument). Use line-range reads if necessary. Extract exact shared premises and conclusions and a side-by-side ledger of each displayed observer, chosen parameters and quantifier order, window/tail bounds, residue/sign/phase and isolation cases, and imported or unverified analytic steps. Compare the derivative lane to reviewed WINDOW26-A and the pole-data lane to RESIDUE26 only at their explicitly supported source interfaces; no mirror/roadmap byte or theorem equality assumed. Check whether each lane explicitly uses whole-window coverage, the growth envelope for tails and the stated pole-data assumptions; if absent, mark a gap, not an invented justification. Distinguish the source's claimed replacement of derivative estimates by the Gaussian argument from demonstrated reduction in proof burden or runtime. No independent derivation, new toy counterexample, simulations, proof repair, new theorem, or Lean execution. Review exact report against the frozen written sources and prior reviewed results, including whether common theorem labels really have the same hypotheses and conclusion in the inspected edition.",
       "depends_on": [],
       "parent_task_ids": [],
       "target_task": "",
       "target_commit": "",
-      "priority": null,
+      "priority": 30,
       "archived_detail": false
     }
   ],
@@ -33146,7 +33263,7 @@
       "question_id": "graph-validation",
       "type": "maintenance",
       "title": "Graph Validation · Maintenance",
-      "task_title": "Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation.",
+      "task_title": "Maint:CURATOR Open 921b9d6b 2af4 8325 871c A81c8ccefe1a R1330",
       "summary": "Two exact prospective inspections retain existing scoped assessments and negative cross-domain transfer boundaries; no new assessment.",
       "status": "completed",
       "verdict": "Two exact prospective inspections retain existing scoped assessments and negative cross-domain transfer boundaries; no new assessment.",
@@ -171374,7 +171491,7 @@
             "url": "https://github.com/bombadil-labs/research-lab/blob/f4d46f5eb4b62533fb164b3925008025159dc68e/lab/factory/decisions/LIFT26-U1-R-58eec6ea-S/W1-LIFT26-U1S-20261124T0705Z-f8q3/REPORT.md"
           }
         ],
-        "url": "https://github.com/bombadil-labs/research-lab/blob/8bf8d0530a913449457060571473c97fd73c4270/lab/factory/STANDING_QUESTIONS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/0932cf88eebd3d8b05719144216bb92b41d0a6e1/lab/factory/STANDING_QUESTIONS.json"
       }
     ],
     "proposals": [
@@ -172140,9 +172257,9 @@
       }
     ],
     "backlog_at": "2026-12-06T13:50:56.671328Z",
-    "approval_gate": "preparing_proposal",
+    "approval_gate": "approved",
     "authority": "Literature leads and standing questions are proposal material; they do not authorize research.",
-    "url": "https://github.com/bombadil-labs/research-lab/blob/33a9bb8ab0d70714a7ad5472e4b76768bee232b9/lab/factory/discovery/BACKLOG.json"
+    "url": "https://github.com/bombadil-labs/research-lab/blob/b1f059cb8dd5e0d46eca4f54488f65fe73580210/lab/factory/discovery/BACKLOG.json"
   },
   "cultivation": {
     "installed": true,

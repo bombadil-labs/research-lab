@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 1464,
-  "updated_at": "2026-12-07T11:35:01.465859Z",
+  "revision": 1465,
+  "updated_at": "2026-12-07T11:41:40.899625Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Preparing one proposal slate for new research; authorized work, cultivation and independent visitors continue.",
+  "summary": "New research awaits explicit selection of proposal options: PHASEJOIN26-A. Authorized work, cultivation and independent visitors continue; no new agenda is activated.",
   "active_assignment": null,
   "questions": [
     {
@@ -1941,13 +1941,13 @@
   "latest_synthesis_url": "https://github.com/bombadil-labs/research-lab/blob/19f54fa6073218be8a08346158d39726bd078c93/lab/factory/decisions/ORDERLAB26-A1-R-5e281cda-S/W1-ORDERLAB26-synthesis-20261207T1104Z-v1/REPORT.md",
   "outbox_status_counts": {
     "not-required": 46,
-    "pending": 43,
+    "pending": 44,
     "superseded": 52,
     "verified": 207
   },
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
-    "ordinary": 1,
+    "ordinary": 0,
     "maintenance": 1,
     "visitor": 0,
     "with_accepted_checkpoints": 0,
@@ -1962,22 +1962,33 @@
         "accepted_checkpoints": 0,
         "progress_status": "no-checkpoint-recorded",
         "runtime_status": "not-established-by-admission"
-      },
-      {
-        "task_id": "ideate:W2-ideate-post-ORDERLAB26-r1462-20261207-v1",
-        "worker_id": "W2",
-        "pool": "ordinary",
-        "kind": "ideate",
-        "admission_status": "held",
-        "accepted_checkpoints": 0,
-        "progress_status": "no-checkpoint-recorded",
-        "runtime_status": "not-established-by-admission"
       }
     ]
   },
   "proposal_gate": {
-    "status": "preparing_proposal",
+    "status": "awaiting_selection",
     "scope": "new-research",
-    "task_id": "ideate:W2-ideate-post-ORDERLAB26-r1462-20261207-v1"
+    "proposal_commit": "23cef02f119b15f1ae78af11f4dd0c068ec2a57a",
+    "proposed_ids": [
+      "PHASEJOIN26-A"
+    ],
+    "background_obligations": [
+      {
+        "kind": "maintenance",
+        "question_id": "graph-validation",
+        "status": "running",
+        "target_commit": null,
+        "target_methods": [
+          {
+            "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+            "method_id": "source-contract-cutset",
+            "method_sha256": "4742f738577f8e58fd1a204ce46634e93179128e36d42880384bd5ab6f6d0911",
+            "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ],
+        "task_id": "maint:CURATOR-open-c572292f-e798-832d-a632-d70aaac0420c-r1460"
+      }
+    ]
   }
 }

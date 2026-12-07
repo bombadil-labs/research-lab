@@ -6,19 +6,25 @@ scope or assert that a scheduled worker is executing.
 
 ## Reconcile original inputs
 
-The December 6 [Actions budget repair](ACTIONS_BUDGET.md) disables automatic
-hosted push and hourly sweeps. The [connector host](CONNECTOR_HOST.md) now
-provides an explicitly authorized execution path for the same durable inbox
-scan. Its real connector account and trusted-main source are verified before
-execution. A sweep retains original immutable commands and normal receipt and
-idempotency checks. A prior accepted embedded receipt recovers interrupted
-receipt publication; an unknown result remains pending. Never create a new
-command merely to provoke another scan.
+The December 7 [public Actions restoration](ACTIONS_BUDGET.md) restores exact
+registered command/scout JSON pushes and the bounded hourly durable sweep at
+minute 17. The main-only control caller separately watches authorization and
+gateway workflow files, so copying the stable lane caller does not create a run
+per lane. All paths invoke the same trusted-main reusable job. It checks public
+visibility, canonical repository identity, actor, event and branch before
+allocating a standard Ubuntu runner.
 
-The manual Actions fallback retains its serialized, non-cancelling concurrency
-group and fifteen-minute bound. Connector sweeps rely on the existing atomic
-Git compare-and-swap and bounded conflict handling; they do not claim to share
-that Actions mutex. Paused canonical state remains paused in either host.
+A sweep retains original immutable commands and normal receipt/idempotency
+checks. A prior accepted embedded receipt recovers interrupted receipt
+publication; an unknown result remains pending. Never create a new command
+merely to provoke another scan. GitHub can delay or coalesce triggers; the
+hourly sweep is recovery, not a guaranteed worker wake or receipt deadline.
+
+The Actions runner retains its serialized, non-cancelling concurrency group and
+fifteen-minute bound. The optional [connector host](CONNECTOR_HOST.md) verifies
+its actual account and trusted-main source, and relies on existing atomic Git
+compare-and-swap and bounded conflict handling; it does not claim to share the
+Actions mutex. Paused canonical state remains paused in either host.
 
 Malformed JSON or a malformed command envelope is quarantined by exact blob
 identity in the receipt index, allowing unrelated commands and lanes to proceed.
@@ -126,4 +132,5 @@ identity and workflow reference; it must not inherit production admission.
 GitHub's primary references: [reuse workflows](https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows),
 [caller context, token permissions and reruns](https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations),
 and [workflow-call event payloads](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_call).
+
 

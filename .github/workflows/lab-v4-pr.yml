@@ -8,6 +8,7 @@ on:
       - 'lab/factory/STANDING_QUESTIONS.json'
       - 'lab/factory/DISCOVERY.json'
       - '.github/workflows/lab-admission.yml'
+      - '.github/workflows/lab-admission-control.yml'
       - '.github/workflows/lab-admission-runner.yml'
       - '.github/workflows/refresh-lab-dashboard.yml'
       - '.github/workflows/refresh-lab-dashboard-runner.yml'
@@ -27,6 +28,11 @@ concurrency:
 
 jobs:
   deterministic-tests:
+    if: >-
+      github.repository == 'bombadil-labs/research-lab' &&
+      github.repository_id == '1457475334' &&
+      github.event.repository.visibility == 'public' &&
+      github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -40,3 +46,4 @@ jobs:
         run: node --test lab/factory/tests/test_connector_*.js
       - name: Verify connector dashboard privacy and publication
         run: node --test dashboard/test-connector-refresh.mjs
+

@@ -1,5 +1,11 @@
 # Explicit GitHub connector gateway host
 
+**Current role (December 7):** this is an optional operator recovery runtime.
+The normal [public-repository Actions path](ACTIONS_BUDGET.md) executes the
+trusted-main gateway after a worker's immutable command push. Scheduled workers
+do not need a local shell, Python process or this adapter. The December 6
+scheduled-worker capability blocker is preserved in the budget history.
+
 The connector host is a separate runtime for the existing admission gateway.
 It uses the authenticated GitHub connector to carry the gateway's repository
 operations. It does not consume GitHub-hosted Actions runner minutes, require
@@ -214,16 +220,19 @@ Workers still require the exact accepted receipt before starting their work.
 
 ## Deployment verification
 
-Before enabling: run connector policy/transport tests, the production storage
+Before enabling a new connector deployment: run connector policy/transport tests, the production storage
 CAS and receipt-crash cases, and the existing gateway suite; independently
 review the actual host, caller hook and transport driver. After enabling, verify
 one real authenticated invocation and its canonical receipt at an immutable
 commit. A local fixture is not evidence of a deployed gateway. Keep the lab
 paused until the replacement runtime and worker handoff are verified, then use
-the existing exact front-desk authorization to resume.
+the applicable new exact front-desk authorization to resume. The December 7
+Actions restoration follows its separate paused-canary and resume sequence in
+ACTIONS_BUDGET.md; it does not require this adapter in every scheduled worker.
 
 ```sh
 python3 -m unittest discover -s lab/factory/tests -v
 node lab/factory/tests/test_connector_bootstrap.js
 node lab/factory/tests/test_connector_driver.js
 ```
+

@@ -1,0 +1,20 @@
+name: Lab admission control
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'lab/factory/authorizations/*.json'
+      - '.github/workflows/lab-admission.yml'
+      - '.github/workflows/lab-admission-control.yml'
+      - '.github/workflows/lab-admission-runner.yml'
+
+permissions:
+  contents: write
+
+# One trusted-main control/canary entry; never copy this trigger onto a lane.
+jobs:
+  admit:
+    uses: bombadil-labs/research-lab/.github/workflows/lab-admission-runner.yml@main
+

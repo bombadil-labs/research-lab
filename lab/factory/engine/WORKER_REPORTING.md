@@ -92,28 +92,35 @@ that fallback is a read failure, never an empty queue.
 
 ## Current gateway transport and quiet status
 
-The December 6 [budget repair](ACTIONS_BUDGET.md) supersedes older saved-prompt
-instructions to rely on push-triggered or scheduled GitHub Actions. Read the
-current [connector host contract](CONNECTOR_HOST.md) before submitting a new
-command or resolving a pending original command. An authorized worker may run
-the verified gateway adapter under its actual connected account; the gateway
-still derives each command's worker principal from its immutable registered
-lane. Running the host never makes the worker FRONT_DESK or supplies admission.
+The December 7 [public Actions restoration](ACTIONS_BUDGET.md) supersedes the
+December 6 requirement to run a local connector gateway. Normal workers publish
+an immutable JSON command through their assigned GitHub lane; a standard hosted
+Ubuntu job runs the trusted-main gateway. The reusable job checks the canonical
+repository, public visibility, event, branch and actor before runner allocation.
+No local shell, Python process or connector-host adapter is required in a
+scheduled worker environment.
 
 A routine status check reads the fresh canonical snapshot directly. Do not
-create an `inspect` command solely to learn whether work is available. When an
-actual command is needed, preserve its original ID and payload, publish it in
-the assigned lane, run the installed connector gateway, and verify the exact
-receipt before acting. An unfinished adapter call resumes its saved transport
-state; a lost remote write result remains unknown until canonical readback.
-Do not dispatch, re-enable or rerun an old hosted Actions job as a routine fallback; a rerun can reuse a pre-hold workflow definition. If the required
-local execution or connector tools are unavailable, report that specific
-capability limitation and leave the command honestly pending.
+create an `inspect` command solely to learn whether work is available. For an
+actual command, preserve its original ID and payload, confirm its lane push,
+then follow [the 30/120/300-second receipt checks](WORKER_HANDOFF.md). Only the
+exact accepted receipt authorizes the next step. A successful workflow or push
+is not an admission receipt. Resolve the original pending command on the next
+wake before choosing another task.
 
-A genuine paused state remains a hold in either runtime. Source preparation
-and operational observations are not permission to resume research or change a
-schedule. The original first-clock and scheduler-occurrence rules above remain
-unchanged; capture them before preparing any runtime checkout.
+The hourly durable sweep can recover a missed or coalesced push. Preserve an
+unknown outcome as pending; do not submit a replacement command or rerun an old
+Actions job merely to provoke processing. Old reruns can retain an earlier
+resolved workflow. If the public gate is closed, or a push/read fails, report
+the observed blocker with the original command intact. The separately verified
+[connector host](CONNECTOR_HOST.md) remains an optional operator recovery path
+for an execution-capable environment, not a scheduled-worker prerequisite.
+
+A genuine canonical pause remains a hold in either runtime. Restoring workflow
+triggers does not itself resume research or change a schedule; require the new
+applicable front-desk authorization's accepted receipt and fresh running-state
+readback. Original ownership, expired-lease recovery, first-clock and
+scheduler-occurrence rules remain unchanged.
 
 ## Scheduler output is a separate observation
 
@@ -163,3 +170,4 @@ This contract cannot change the ChatGPT interface's handling of historical
 messages or retroactively label earlier reports. It makes future reports
 auditable and prevents a missing fresh read from being disguised as current
 state by the supported reporting path.
+

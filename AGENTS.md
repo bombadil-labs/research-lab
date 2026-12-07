@@ -69,7 +69,7 @@ was written by the same human or assistant.
 
 ## Establish the role before acting
 
-Read the December 6 [Actions budget containment](lab/factory/engine/ACTIONS_BUDGET.md) before changing gateway execution or resuming scheduled work. The deliberate budget hold is not a stall to auto-repair.
+Read the current [Actions operating policy and budget history](lab/factory/engine/ACTIONS_BUDGET.md) before changing gateway execution or resuming scheduled work. December 7 restores standard public-repository Actions with pre-allocation public/repository guards. Fresh canonical state and the exact accepted resume receipt determine whether work may run; a deliberate pause is not a stall to auto-repair.
 
 Use [fresh operational reporting](lab/factory/engine/WORKER_REPORTING.md) for
 current lab status. Resolve a new canonical snapshot before the final report,
@@ -150,3 +150,4 @@ as an accepted internal result. Outside-assistant onboarding is not automatic.
 Use checks proportional to the actual change. Preserve historical source pins,
 schemas, repository aliases and scientific artifacts; consult
 [docs/HISTORY.md](docs/HISTORY.md) before removing legacy names.
+

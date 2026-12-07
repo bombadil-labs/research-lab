@@ -1,8 +1,28 @@
 name: Refresh lab dashboard
 
-# Keep this caller identical on all source branches. Automatic hosted refreshes
-# are disabled; the trusted main job also enforces manual-only execution.
+# The Observatory reads these main/coordination inputs. Commands, receipts,
+# diagnostics, raw work artifacts and generated dashboard data are not triggers.
 on:
+  push:
+    branches:
+      - main
+      - research/project-coordination
+    paths:
+      - 'lab/factory/POOL.json'
+      - 'lab/factory/knowledge/METHODS.json'
+      - 'lab/factory/knowledge/GRAPH.json'
+      - 'lab/factory/discovery/BACKLOG.json'
+      - 'lab/factory/CONTROL.json'
+      - 'lab/factory/ADMISSION.json'
+      - 'lab/factory/STANDING_QUESTIONS.json'
+      - 'dashboard/build-data.mjs'
+      - 'dashboard/observatory-data.mjs'
+      - '.github/workflows/refresh-lab-dashboard.yml'
+      - '.github/workflows/refresh-lab-dashboard-runner.yml'
+  # GITHUB_TOKEN writes do not trigger another push workflow. This bounded
+  # recovery refresh covers gateway writes and missed/coalesced source pushes.
+  schedule:
+    - cron: '17,47 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -11,3 +31,4 @@ permissions:
 jobs:
   refresh:
     uses: bombadil-labs/research-lab/.github/workflows/refresh-lab-dashboard-runner.yml@main
+

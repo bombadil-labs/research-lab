@@ -2104,6 +2104,15 @@
       }
     },
     {
+      "id": "artifact:c6172b121b59bcb34edae96eb9830a6ac46fc9ed64f0853954006258ed8c5a27",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ed4ea1fa95f1498d94b2a33a591325fd0c957c77",
+        "path": "lab/factory/work/GAUSSWIN26-A1/W1-GAUSSWIN26-A1-20261207T0807Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:c68b63d1daea7a45efb8d7fba86cf6da77c9743b46fa2357bf18c251684895e5",
       "kind": "ArtifactRevision",
       "ref": {
@@ -7897,6 +7906,35 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "eeddabc5976ad92f331a5e3ce546c7e041f332ce",
           "path": "lab/factory/reviews/RELAY26-B1-R-4c1039cc/W2-RELAY26-B1-review-20261128T0722Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:55eac65761729d7eabafd3fa5a2d3a97124882f93747b8772661b561cb448d97",
+      "kind": "ClaimRevision",
+      "logical_id": "gausswin26-a1-observer-contract",
+      "statement": "At the frozen roadmap edition, B1.54e and the appendix B1.47\u201362 present the same stated B1.31 pole-exclusion contract. The Gaussian route localizes by finite contour residues, distinct affine rates and bounded real-centre phase shift; the derivative route uses growth-weighted two-tail bounds, nearest-pole isolation and shifted complex evaluation with a separate real-pole case. Both explicitly depend on whole-window one-sided envelope and pole data.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "domain": "Written source-local analytic comparison",
+        "roadmap_commit": "50ebae812f28746800a1c297346956fbf1c4099e",
+        "kind": "documentary audit"
+      },
+      "assumptions": [
+        "B1.29 and B1.33 as stated in the pinned written edition",
+        "Fixed theta and delta in the stipulated ranges",
+        "Prior reviewed formal-mirror interfaces used as references only"
+      ],
+      "limitations": [
+        "No new derivation, experiment, kernel replay, proof certification or roadmap/mirror version equivalence",
+        "No inference that proof brevity reduces measured runtime or total proof burden",
+        "No generalized transport contract; arithmetic pole/window supply not independently audited"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "b69175bf6ba62b0c45f087358fdd550d5d8ed37b",
+          "path": "lab/factory/work/GAUSSWIN26-A1/W1-GAUSSWIN26-A1-20261207T0807Z-v1/REPORT.md"
         }
       ]
     },
@@ -23638,6 +23676,7 @@
         "use:0e79ac1384899e6a3b78c59eeb7ee17375a0f0f397e9cb99213733dd947f3eb6",
         "use:125eaf905759b6bb6dd0f6d0d1d721bafacfe7f7c20bc7ec8dcda22b10df1769",
         "use:199b9c3d3cb3b57a86fbe9b8290ce3d2375377affd8e5e33509fd25e9305056c",
+        "use:65d3215852223332669578b8a34d5ad2a6a87bdad0b1223405c614536141160c",
         "use:de2a5049c0449d46282876a33ef70554b4b3aa948169015715eaefc847808126",
         "use:eb9164d268322451d1877ea7fe2086c791a6d024bf5d19156661d612f7ab5a1d",
         "use:f2cd534a9638a3ef97652c20b20b2e1b69e2a9c8e152e7d995dd5ed562b3266f"
@@ -25683,6 +25722,11 @@
       "id": "question:rh26-formal-germ-unit-factor",
       "kind": "Question",
       "question_id": "rh26-formal-germ-unit-factor"
+    },
+    {
+      "id": "question:rh26-gaussian-versus-laplace-window-contract",
+      "kind": "Question",
+      "question_id": "rh26-gaussian-versus-laplace-window-contract"
     },
     {
       "id": "question:rh26-integrated-reconstruction-repair-boundary",
@@ -28566,6 +28610,72 @@
         "task_id": "RH26-C3-R-a9994ab9-S",
         "contributors": [
           "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "conditions-satisfied",
+        "mismatched": [],
+        "unknown": []
+      }
+    },
+    {
+      "kind": "MethodUse",
+      "id": "use:65d3215852223332669578b8a34d5ad2a6a87bdad0b1223405c614536141160c",
+      "use": {
+        "id": "GAUSSWIN26-A1-source-contract-cutset",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "source-contract-cutset",
+          "method_sha256": "4742f738577f8e58fd1a204ce46634e93179128e36d42880384bd5ab6f6d0911"
+        },
+        "selection": "selected",
+        "use_mode": "reference",
+        "outcome": "useful-positive",
+        "rationale": "Reference-only documentary orientation: exact source obligations, quantifier order and unresolved equivalence; no derivation adopted or countermodel run (frozen scope excludes experiments).",
+        "scope": "Bounded written roadmap source-contract comparison",
+        "context": {
+          "source_pinned": true
+        },
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "b69175bf6ba62b0c45f087358fdd550d5d8ed37b",
+            "path": "lab/factory/work/GAUSSWIN26-A1/W1-GAUSSWIN26-A1-20261207T0807Z-v1/REPORT.md"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": null
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ed4ea1fa95f1498d94b2a33a591325fd0c957c77",
+          "path": "lab/factory/work/GAUSSWIN26-A1/W1-GAUSSWIN26-A1-20261207T0807Z-v1/METHODS.json"
+        },
+        "task_id": "GAUSSWIN26-A1",
+        "contributors": [
+          "W1"
         ],
         "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
       },
@@ -36799,6 +36909,26 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:49ac4de6defdf3da2cb28a82f3913c74c69ba6a8e04ddea63ce8fc241b6dd63e",
+      "predicate": "used_method",
+      "roles": {
+        "record": [
+          "use:65d3215852223332669578b8a34d5ad2a6a87bdad0b1223405c614536141160c"
+        ],
+        "method": [
+          "method:75e264a42e9263757a458e825dffc75036dbd19bd1841932e666e9477c8652b3"
+        ]
+      },
+      "scope": "Bounded written roadmap source-contract comparison",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "b69175bf6ba62b0c45f087358fdd550d5d8ed37b",
+          "path": "lab/factory/work/GAUSSWIN26-A1/W1-GAUSSWIN26-A1-20261207T0807Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
       "id": "assertion:49af307c301a36e74c3b59ab8eb0faae6f3cb8e4dfd171e3ee78eef26237cb1f",
       "predicate": "reported_in",
       "roles": {
@@ -43446,6 +43576,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:924549c305c5359a301d4af7757ce361f9ac013bba465cd7c486609a173ef556",
+      "predicate": "operation_use_record",
+      "roles": {
+        "card": [
+          "operation-card:75e264a42e9263757a458e825dffc75036dbd19bd1841932e666e9477c8652b3"
+        ],
+        "record": [
+          "use:65d3215852223332669578b8a34d5ad2a6a87bdad0b1223405c614536141160c"
+        ]
+      },
+      "scope": "Bounded written roadmap source-contract comparison",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "b69175bf6ba62b0c45f087358fdd550d5d8ed37b",
+          "path": "lab/factory/work/GAUSSWIN26-A1/W1-GAUSSWIN26-A1-20261207T0807Z-v1/REPORT.md"
+        }
+      ],
+      "authority": "advisory-only",
+      "selection": "selected",
+      "outcome": "useful-positive",
+      "relationship": "recorded disposition; a declined candidate is not an application"
+    },
+    {
       "id": "assertion:9260a28dd278657dab44c22a95d3386f6e1c5dd2b15ca7d15c30e9efbbf455a0",
       "predicate": "reported_in",
       "roles": {
@@ -44277,6 +44431,30 @@
           "method_sha256": "f3bb97cdad000146ec72408531e4d975697535d098e3a1613c3adeeccd818928"
         }
       ]
+    },
+    {
+      "id": "assertion:9a36dd4aaa5115e3e600b0d5dcb7699ac7d941c24fe61ce774beb07c1ef14648",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:55eac65761729d7eabafd3fa5a2d3a97124882f93747b8772661b561cb448d97"
+        ],
+        "artifact": [
+          "artifact:c6172b121b59bcb34edae96eb9830a6ac46fc9ed64f0853954006258ed8c5a27"
+        ],
+        "question": [
+          "question:rh26-gaussian-versus-laplace-window-contract"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ed4ea1fa95f1498d94b2a33a591325fd0c957c77",
+        "path": "lab/factory/work/GAUSSWIN26-A1/W1-GAUSSWIN26-A1-20261207T0807Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-12-07T08:16:33.581802Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:9a5b8098489af7bf2b0a4a611f2c2c2fa270de116c5ba857176487de3bbb49be",
@@ -53080,6 +53258,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "4e99013324104d29b5b09dd0a873a581960db316ef6e08e566097d4004287227",
-  "content_sha256": "94140bcda1b8bfeba0389a64073b0127f13c923e49d0ec3261a8b5ebff3b2426"
+  "methods_digest": "cbbc5cf39c4b9202289e541abd6c2f0213ba04c980efe1057fda4bd1d19cc59e",
+  "content_sha256": "0b5465aa22af09cfdca79ddd956d502e6009f27c8ca2299ed3764900985fc9e3"
 }

@@ -988,6 +988,15 @@
       }
     },
     {
+      "id": "artifact:3e676178c3b130f18aa3a1f1e17e701ac41bb7b46ab86db14c166df1b8d7e292",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "73b492b2a9ee92086df34f2a6f0cc4df640946e3",
+        "path": "lab/factory/work/PHASEJOIN26-A1/W1-PHASEJOIN26-A1-20261207T1210Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:4050240faae20b31b9057b9b4110ebed99897bb7cdc1f6bb20afb77e6234e507",
       "kind": "ArtifactRevision",
       "ref": {
@@ -8933,6 +8942,36 @@
       ]
     },
     {
+      "id": "claim:6d97d0f82f407906796abd2778978e5bc1c95b64724f68db3b908cef8a72f49c",
+      "kind": "ClaimRevision",
+      "logical_id": "phasejoin26-a1-envelope-vs-readout",
+      "statement": "For disjoint finite blocks and common unit phases, the sum of local paired budgets bounds the global paired observable; exact recovery from local magnitudes need not follow, since the cross term can vary. Retaining local complex coordinates and signed sums suffices for exact additive readout.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Finite real signals with unit phases, two disjoint blocks"
+      },
+      "assumptions": [
+        "Complex and real observations share nonnegative weights; same input on each",
+        "Exact additive complex sum; no claim of a minimal summary"
+      ],
+      "limitations": [
+        "Elementary known mathematics, source-local explanation only",
+        "B1.53 applies whole-integral triangle inequality before splitting the upper envelope; no new continuous theorem or RH proof"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "8de872742023b9082c90324a3569ae0d5e02261b",
+          "path": "lab/factory/work/PHASEJOIN26-A1/W1-PHASEJOIN26-A1-20261207T1210Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f837dbb2d96c2c3c8ab37d5aa66ba4ddb968290d",
+          "path": "lab/factory/work/PHASEJOIN26-A1/W1-PHASEJOIN26-A1-20261207T1210Z-v1/CENSUS.json"
+        }
+      ]
+    },
+    {
       "id": "claim:6dcd09a2d9f99b61fb01b92ba68ac2afc461a78e99f5c7582d06fca2d2f1a800",
       "kind": "ClaimRevision",
       "logical_id": "DT26-T1-safe-domain",
@@ -9616,6 +9655,43 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "a86869c79e32fcce3644045accf0a6fb8db8c767",
           "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:7e737caaa1cbce7577eac1824d92215ad8ad0b87cfcb7253075319ec82e24bd7",
+      "kind": "ClaimRevision",
+      "logical_id": "phasejoin26-a1-partition-collision",
+      "statement": "In the frozen 5000-record finite census, four profile/partition combinations have 100 ambiguous local-summary fibres each, four have zero. All local and global one-sided budgets hold; all richer-key fibres have constant exact target. Strict triangle inequality occurs in 2672 records.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Four fixed unit-modulus phase profiles, two labelled disjoint partitions, g in {-2,-1,0,1,2}^4, unit weights",
+        "records": 5000,
+        "local_checks": 10000
+      },
+      "assumptions": [
+        "Ordered per-block P,S,Q exact keys",
+        "Integer scaling x,y by five and Q by 25"
+      ],
+      "limitations": [
+        "No optimal compression or minimality",
+        "No claim about continuous analytic theorem or pole exclusion"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f837dbb2d96c2c3c8ab37d5aa66ba4ddb968290d",
+          "path": "lab/factory/work/PHASEJOIN26-A1/W1-PHASEJOIN26-A1-20261207T1210Z-v1/CENSUS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1a1fad4fbb2ff7324b29821d5cff0b891e780413",
+          "path": "lab/factory/work/PHASEJOIN26-A1/W1-PHASEJOIN26-A1-20261207T1210Z-v1/census.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "8de872742023b9082c90324a3569ae0d5e02261b",
+          "path": "lab/factory/work/PHASEJOIN26-A1/W1-PHASEJOIN26-A1-20261207T1210Z-v1/REPORT.md"
         }
       ]
     },
@@ -22122,6 +22198,7 @@
         "use:46477e78a77267e7eb0535c1bbbaab5f6330902a55ebf6f3785815ba821bf786",
         "use:8daf22ba911e68b7a749e3584c3e50c14efb9cc0f331bfe854580af1276d4cdf",
         "use:99a4431ac1d56cf1a9cc43108573cb357210f4ac1a7c13379c348cfc40b7ed8a",
+        "use:b633f98f1878bf5e4c6bfae9d5262375c8fa7a4ec5c1f67b1e171ed9dd759b6e",
         "use:c75ba840f8f41ec0ffae24bc5542a1c5f8ced9a94833e0bd619df9d1598394e0",
         "use:c8c92638416fd7354b76c9fb7f6a22e6ff966b876c3f1931262299985263c2da",
         "use:d0dd73cc01a32858f7108a132f8215ab173b982f12429516d59d4d2ad5f18dc8",
@@ -25871,6 +25948,11 @@
       "question_id": "rh26-one-sided-complex-observer-correction"
     },
     {
+      "id": "question:rh26-paired-observer-composition-summary",
+      "kind": "Question",
+      "question_id": "rh26-paired-observer-composition-summary"
+    },
+    {
       "id": "question:rh26-prime-error-converse-contract",
       "kind": "Question",
       "question_id": "rh26-prime-error-converse-contract"
@@ -29344,6 +29426,83 @@
         "mismatched": [
           "same_object_representation"
         ],
+        "unknown": []
+      }
+    },
+    {
+      "kind": "MethodUse",
+      "id": "use:b633f98f1878bf5e4c6bfae9d5262375c8fa7a4ec5c1f67b1e171ed9dd759b6e",
+      "use": {
+        "id": "PHASEJOIN26-A1-summary-collision",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "summary-collision",
+          "method_sha256": "f3bb97cdad000146ec72408531e4d975697535d098e3a1613c3adeeccd818928"
+        },
+        "selection": "selected",
+        "use_mode": "reference",
+        "outcome": "useful-positive",
+        "rationale": "Read exact definition and independent assessment (e78de586a47ab3ad7a0392b9d8bfb6b8ead301d5); independently implemented exhaustive grouping and exact target comparisons prescribed in the frozen packet, not adopted code or derivation. Distinguish answer-specific null controls from failure of composition in other partitions.",
+        "scope": "Exact finite census of paired-observer block summaries",
+        "context": {
+          "finite_domain": true,
+          "exact_target": true
+        },
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "f837dbb2d96c2c3c8ab37d5aa66ba4ddb968290d",
+            "path": "lab/factory/work/PHASEJOIN26-A1/W1-PHASEJOIN26-A1-20261207T1210Z-v1/CENSUS.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "1a1fad4fbb2ff7324b29821d5cff0b891e780413",
+            "path": "lab/factory/work/PHASEJOIN26-A1/W1-PHASEJOIN26-A1-20261207T1210Z-v1/census.js"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "8de872742023b9082c90324a3569ae0d5e02261b",
+            "path": "lab/factory/work/PHASEJOIN26-A1/W1-PHASEJOIN26-A1-20261207T1210Z-v1/REPORT.md"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": null
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "73b492b2a9ee92086df34f2a6f0cc4df640946e3",
+          "path": "lab/factory/work/PHASEJOIN26-A1/W1-PHASEJOIN26-A1-20261207T1210Z-v1/METHODS.json"
+        },
+        "task_id": "PHASEJOIN26-A1",
+        "contributors": [
+          "W1"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "conditions-satisfied",
+        "mismatched": [],
         "unknown": []
       }
     },
@@ -34289,6 +34448,30 @@
       ],
       "authority": "advisory-only",
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
+      "id": "assertion:2be0849579303b306faa614e0bb2dbb24294cb5551e6c0c2a36396dcc742b471",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:7e737caaa1cbce7577eac1824d92215ad8ad0b87cfcb7253075319ec82e24bd7"
+        ],
+        "artifact": [
+          "artifact:3e676178c3b130f18aa3a1f1e17e701ac41bb7b46ab86db14c166df1b8d7e292"
+        ],
+        "question": [
+          "question:rh26-paired-observer-composition-summary"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "73b492b2a9ee92086df34f2a6f0cc4df640946e3",
+        "path": "lab/factory/work/PHASEJOIN26-A1/W1-PHASEJOIN26-A1-20261207T1210Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-12-07T12:17:43.160206Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:2c8573cb6d71a904f6da698935447f17906a904e2047adafdf3eaac882db1411",
@@ -42027,6 +42210,36 @@
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
+      "id": "assertion:7b5011c878cf09cf4ee69df43e8dd3614d71d9ea9ed47ae7cdad45dbe8bd4376",
+      "predicate": "used_method",
+      "roles": {
+        "record": [
+          "use:b633f98f1878bf5e4c6bfae9d5262375c8fa7a4ec5c1f67b1e171ed9dd759b6e"
+        ],
+        "method": [
+          "method:288f61fa07cbe37d0e2794c1f3e2be34583d0401fa35824397a06cf01af4c43a"
+        ]
+      },
+      "scope": "Exact finite census of paired-observer block summaries",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f837dbb2d96c2c3c8ab37d5aa66ba4ddb968290d",
+          "path": "lab/factory/work/PHASEJOIN26-A1/W1-PHASEJOIN26-A1-20261207T1210Z-v1/CENSUS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1a1fad4fbb2ff7324b29821d5cff0b891e780413",
+          "path": "lab/factory/work/PHASEJOIN26-A1/W1-PHASEJOIN26-A1-20261207T1210Z-v1/census.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "8de872742023b9082c90324a3569ae0d5e02261b",
+          "path": "lab/factory/work/PHASEJOIN26-A1/W1-PHASEJOIN26-A1-20261207T1210Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
       "id": "assertion:7be25745b24629d0fb315ed19c53e33be9a93830a9b2a09d21c6eca82c0feba8",
       "predicate": "reported_in",
       "roles": {
@@ -46656,6 +46869,30 @@
       },
       "asserted_by": "W2",
       "recorded_at": "2026-12-01T13:42:38.284999Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:b02890605fd681a2d6438a230c61e5650a17d01970d9d00538ffd4dd3f674580",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:6d97d0f82f407906796abd2778978e5bc1c95b64724f68db3b908cef8a72f49c"
+        ],
+        "artifact": [
+          "artifact:3e676178c3b130f18aa3a1f1e17e701ac41bb7b46ab86db14c166df1b8d7e292"
+        ],
+        "question": [
+          "question:rh26-paired-observer-composition-summary"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "73b492b2a9ee92086df34f2a6f0cc4df640946e3",
+        "path": "lab/factory/work/PHASEJOIN26-A1/W1-PHASEJOIN26-A1-20261207T1210Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-12-07T12:17:43.160206Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -51349,6 +51586,40 @@
       ]
     },
     {
+      "id": "assertion:e9f75aa62cb2fa13cd9ce4e483c87ceb19f5bfeb87182cab598e29f22285f0fd",
+      "predicate": "operation_use_record",
+      "roles": {
+        "card": [
+          "operation-card:288f61fa07cbe37d0e2794c1f3e2be34583d0401fa35824397a06cf01af4c43a"
+        ],
+        "record": [
+          "use:b633f98f1878bf5e4c6bfae9d5262375c8fa7a4ec5c1f67b1e171ed9dd759b6e"
+        ]
+      },
+      "scope": "Exact finite census of paired-observer block summaries",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f837dbb2d96c2c3c8ab37d5aa66ba4ddb968290d",
+          "path": "lab/factory/work/PHASEJOIN26-A1/W1-PHASEJOIN26-A1-20261207T1210Z-v1/CENSUS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1a1fad4fbb2ff7324b29821d5cff0b891e780413",
+          "path": "lab/factory/work/PHASEJOIN26-A1/W1-PHASEJOIN26-A1-20261207T1210Z-v1/census.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "8de872742023b9082c90324a3569ae0d5e02261b",
+          "path": "lab/factory/work/PHASEJOIN26-A1/W1-PHASEJOIN26-A1-20261207T1210Z-v1/REPORT.md"
+        }
+      ],
+      "authority": "advisory-only",
+      "selection": "selected",
+      "outcome": "useful-positive",
+      "relationship": "recorded disposition; a declined candidate is not an application"
+    },
+    {
       "id": "assertion:e9f9298e4514921fece3848ceaa308d822f26eb21024aac572997bc74718905e",
       "predicate": "used_method",
       "roles": {
@@ -53568,6 +53839,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "7c04a9a37844ffee471f3014db8c3ad933240941779336ec2ecc4c5fe60a445c",
-  "content_sha256": "30fb846abda10fe6b7e680d3cd4f49566fca0f5bc47dbf55cc4936197ce21455"
+  "methods_digest": "0fbe5e80ea7a5a6dbe89249a4cf00890d96ad051f3690383c1488bcdf03f189a",
+  "content_sha256": "ca5ba5d6f621e69ba5e9ad92293f7d25992343e1c264374112340751486c6552"
 }

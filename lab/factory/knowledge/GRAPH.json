@@ -2149,6 +2149,15 @@
       }
     },
     {
+      "id": "artifact:c1ecd87c348bea77dfa1aa77057e53f17c8bebedafd5c357ab722d13b41309ae",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "8f07cb1f7955c593e730b5a72399a73fb30887fa",
+        "path": "lab/factory/work/GAUSSBUDGET26-A1/W1-GAUSSBUDGET26-A1-20261207T2207Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:c31af76df81e23055bb0779c67464ea9d8238731052f3f7550088e91c7ae6648",
       "kind": "ArtifactRevision",
       "ref": {
@@ -7405,6 +7414,41 @@
       ]
     },
     {
+      "id": "claim:4212ea3d18ea4b1e835e56b1ee69d6c60330b75a56e50b1e6a1e7037b4b1daf4",
+      "kind": "ClaimRevision",
+      "logical_id": "gaussbudget26-a1-fixed-versus-coscaled-cutoff",
+      "statement": "In the 15 paired controls, the fixed contour cutoff at k=512 fails the horizontal bound at k=1024 for all three d, while co-scaled R\u00b2=9+32A retains zero slack and the real combined comparison passes.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Frozen paired fixed/coscaled cutoff controls",
+        "pairs": 15
+      },
+      "assumptions": [
+        "x=d/4, fixed R\u00b2=9+32*512/d\u00b2"
+      ],
+      "limitations": [
+        "Only sufficient exponent bound, not actual contour error",
+        "No optimum or general theorem"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "49bb528419635b08f5713a3978bfc35e19c87e44",
+          "path": "lab/factory/work/GAUSSBUDGET26-A1/W1-GAUSSBUDGET26-A1-20261207T2207Z-v1/CENSUS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "49bb528419635b08f5713a3978bfc35e19c87e44",
+          "path": "lab/factory/work/GAUSSBUDGET26-A1/W1-GAUSSBUDGET26-A1-20261207T2207Z-v1/census.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "49bb528419635b08f5713a3978bfc35e19c87e44",
+          "path": "lab/factory/work/GAUSSBUDGET26-A1/W1-GAUSSBUDGET26-A1-20261207T2207Z-v1/SOURCE_MANIFEST.json"
+        }
+      ]
+    },
+    {
       "id": "claim:4233e39459ee4bf2b10a656e22d214b2f8c1e56f46b840abec88522b35ffec0d",
       "kind": "ClaimRevision",
       "logical_id": "WINDOW26-B1-guide-slack",
@@ -8767,6 +8811,42 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "bcf775e839376de1cf45fbd0fef5fe482dce3c0b",
           "path": "lab/factory/work/OS26-AUDIT/W3-OS26-AUDIT-20261201-r835-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:695a410088f3a846bf781f73da03fe5f094ec4904928e05481abb4477d248838",
+      "kind": "ClaimRevision",
+      "logical_id": "gaussbudget26-a1-separated-guard-census",
+      "statement": "The frozen 240 tuples give 66 joint, 66 real-only, 54 horizontal-only and 54 neither; all 36 fully guarded tuples pass both bounds and split budgets. Combined and split success coincide on this grid.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Frozen exact rational abstract envelope tuples",
+        "tuples": 240
+      },
+      "assumptions": [
+        "Frozen d,k,x/d,b sets; A=k/d\u00b2 and R\u00b2=9+bA",
+        "Normalized exponent comparisons with U>=1"
+      ],
+      "limitations": [
+        "Guard-violating controls are not source theorem counterexamples",
+        "No necessity or optimality, no analytic verification"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "49bb528419635b08f5713a3978bfc35e19c87e44",
+          "path": "lab/factory/work/GAUSSBUDGET26-A1/W1-GAUSSBUDGET26-A1-20261207T2207Z-v1/CENSUS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "49bb528419635b08f5713a3978bfc35e19c87e44",
+          "path": "lab/factory/work/GAUSSBUDGET26-A1/W1-GAUSSBUDGET26-A1-20261207T2207Z-v1/census.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "49bb528419635b08f5713a3978bfc35e19c87e44",
+          "path": "lab/factory/work/GAUSSBUDGET26-A1/W1-GAUSSBUDGET26-A1-20261207T2207Z-v1/SOURCE_MANIFEST.json"
         }
       ]
     },
@@ -26030,6 +26110,11 @@
       "question_id": "rh26-gaussian-rate-cell-and-phase-guard"
     },
     {
+      "id": "question:rh26-gaussian-tail-contour-budget-interface",
+      "kind": "Question",
+      "question_id": "rh26-gaussian-tail-contour-budget-interface"
+    },
+    {
       "id": "question:rh26-gaussian-versus-laplace-window-contract",
       "kind": "Question",
       "question_id": "rh26-gaussian-versus-laplace-window-contract"
@@ -30535,6 +30620,30 @@
           "method_sha256": "102f443fe134545373b44296192df0b824a9b09c63f33f670eb67d56b83df49d"
         }
       ]
+    },
+    {
+      "id": "assertion:00a93a64ff84e306167cd951d150faaec5f1bdac19c751d8348130bcc3e8484d",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:695a410088f3a846bf781f73da03fe5f094ec4904928e05481abb4477d248838"
+        ],
+        "artifact": [
+          "artifact:c1ecd87c348bea77dfa1aa77057e53f17c8bebedafd5c357ab722d13b41309ae"
+        ],
+        "question": [
+          "question:rh26-gaussian-tail-contour-budget-interface"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "8f07cb1f7955c593e730b5a72399a73fb30887fa",
+        "path": "lab/factory/work/GAUSSBUDGET26-A1/W1-GAUSSBUDGET26-A1-20261207T2207Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-12-07T22:14:47.472783Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:00ccd49aca359d56eb13bb3a1fb216c0c702145f5388f0abefff95d310234384",
@@ -44421,6 +44530,30 @@
       "authority": "attributed revision relation; no automatic replacement or support"
     },
     {
+      "id": "assertion:950862aaee1fdfb59e086da74f208531ebfa96affeccbc2177904ae0a5e0cbcf",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:4212ea3d18ea4b1e835e56b1ee69d6c60330b75a56e50b1e6a1e7037b4b1daf4"
+        ],
+        "artifact": [
+          "artifact:c1ecd87c348bea77dfa1aa77057e53f17c8bebedafd5c357ab722d13b41309ae"
+        ],
+        "question": [
+          "question:rh26-gaussian-tail-contour-budget-interface"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "8f07cb1f7955c593e730b5a72399a73fb30887fa",
+        "path": "lab/factory/work/GAUSSBUDGET26-A1/W1-GAUSSBUDGET26-A1-20261207T2207Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-12-07T22:14:47.472783Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:9519fc249fb3ac782b81ad0d7a1fcce20e81fd7784140c636e2d4ff353493928",
       "predicate": "reported_in",
       "roles": {
@@ -54050,5 +54183,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "0fbe5e80ea7a5a6dbe89249a4cf00890d96ad051f3690383c1488bcdf03f189a",
-  "content_sha256": "3c331bc45fda263c77e64583b319e4d40b5239b69de143e3453209d6776333c6"
+  "content_sha256": "78209a8d036bdd3d61b9d6c572c0c5041cc7121684146165a7998ffc3d2521fe"
 }

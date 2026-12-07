@@ -11,6 +11,16 @@ Read the current [Actions policy](ACTIONS_BUDGET.md): restoring transport does
 not release a canonical pause. A new applicable front-desk resume receipt and
 fresh running-state readback remain necessary.
 
+**Frozen proposal recovery (December 7):** a versioned `recover_proposal`
+authorization allows only FRONT_DESK to finalize an original parallel ideator's
+already-written complete slate after its lease has expired. It preserves the
+original owner, run, generation, first attempt and standing-question pin; it
+does not renew admission, select an option or start science. The host verifies
+the unchanged original files and their admission-time commit against the same
+coordination head used for canonical publication. Follow
+[RECOVERY_POLICY.md](RECOVERY_POLICY.md#frozen-original-proposal-recovery-december-7).
+Ordinary `propose` still requires a valid owner lease.
+
 **Fresh operational reports (December 4, Myk-authorized):** follow
 [WORKER_REPORTING.md](WORKER_REPORTING.md). Read a fresh canonical snapshot
 immediately before current-status claims, include invocation/state provenance,
@@ -366,4 +376,5 @@ its partial report and yield through the exact evidence-wait command. Do not
 hold a lease while repeating inaccessible evidence acquisition. An expired
 admission still needs authorized recovery; a parked task is nonterminal and
 must not be reclaimed without a verified source cache and accepted resume.
+
 

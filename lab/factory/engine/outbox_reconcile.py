@@ -85,7 +85,7 @@ def plan(state, graph_ref):
                           'emitting_event':event['id'],'superseding_event':ends['id'],
                           'superseding_revision':ends['revision']}
                 reason='Original hold ended; old notification/suspension no longer actionable'
-            elif kind=='NotifyProposal' and event['type']=='propose' and mode=='running':
+            elif kind=='NotifyProposal' and event['type'] in {'propose','recover_proposal'} and mode=='running':
                 # Parallel proposal preparation never changes the lab mode.
                 # Bind obsolescence to its exact slate and later human decision,
                 # rather than leaving an old notification actionable forever.

@@ -27,7 +27,7 @@ def admit(api,auth,commit,path,blob_sha):
         control,_=api.json('main','lab/factory/CONTROL.json')
         pinned=(api.head(COORD) if (enabled(control) and command.get('type') in
                 {'authorize_portfolio','supersede_ideation'}) or
-                command.get('type') in {'fence_partial_planner','wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis'} else None)
+                command.get('type') in {'fence_partial_planner','wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis','recover_proposal'} else None)
         pool,sha=api.json(pinned or COORD,POOL)
         recorded_now=datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
         try:
@@ -47,18 +47,19 @@ def admit(api,auth,commit,path,blob_sha):
                                     followon_policy=data['followon_policy'])
                 if command.get('type')=='authorize_intake':
                     decision['question_id']=data.get('question_id')
-                if command.get('type') in {'fence_partial_planner','wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis'}:
+                if command.get('type') in {'fence_partial_planner','wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis','recover_proposal'}:
                     decision.update(task_id=command.get('task_id'),
                                     source_run_id=data.get('source_run_id'),
                                     source_generation=data.get('source_generation'))
                     if command.get('type') in {'wait_for_evidence','resume_evidence_wait'}:
                         decision['evidence_command_hash']=digest(data)
-                    if command.get('type')=='recover_terminal_synthesis':
+                    if command.get('type') in {'recover_terminal_synthesis','recover_proposal'}:
                         decision['recovery_command_hash']=digest(data)
                 if command.get('type')=='supersede_ideation':
                     decision.update(task_id=command.get('task_id'),
                                     superseding_authorization_id=data.get('superseding_authorization_id'))
                 artifact=None
+                proposal=None
                 cultivation=None
                 if command.get('type')=='install_cultivation':
                     from cultivation_host import installation
@@ -99,13 +100,16 @@ def admit(api,auth,commit,path,blob_sha):
                 if command.get('type')=='recover_terminal_synthesis':
                     from terminal_synthesis import capture
                     artifact=capture(api,pool,command,pinned)
+                if command.get('type')=='recover_proposal':
+                    from proposal_recovery import capture
+                    proposal=capture(api,pool,command,pinned)
                 if pinned and command.get('type') in {'authorize_portfolio','supersede_ideation'} and target(pool) is not None:
                     from ideation_supersession_host import snapshot
                     artifact={**(artifact or {}),
                               'ideation_supersession':snapshot(api,pool,command,pinned)}
                 seeds,_=api.json('main','lab/factory/INBOX.json')
                 facts=Facts(recorded_now,control,
-                            tuple(seeds.get('seeds',[])),artifact=artifact,user_decision=decision,
+                            tuple(seeds.get('seeds',[])),artifact=artifact,proposal=proposal,user_decision=decision,
                             command_ref=command_source,cultivation=cultivation)
             out,receipt=apply(pool,command,principal,facts)
             if out!=pool:
@@ -143,10 +147,11 @@ def run(api):
             require(prior.get('authorization_blob')==item['sha'],'Consumed authorization changed')
             continue
         command=auth.get('command',{})
-        require(command.get('id')=='frontdesk:'+aid and command.get('type') in {'approve','pause','resume','migrate_v4','arm_followon','authorize_intake','authorize_portfolio','supersede_ideation','fence_partial_planner','wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis','install_cultivation','cultivation_register_scheduler'},'Unsupported admin command')
+        require(command.get('id')=='frontdesk:'+aid and command.get('type') in {'approve','pause','resume','migrate_v4','arm_followon','authorize_intake','authorize_portfolio','supersede_ideation','fence_partial_planner','wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis','recover_proposal','install_cultivation','cultivation_register_scheduler'},'Unsupported admin command')
         require(isinstance(auth.get('user_decision_ref'),str) and auth['user_decision_ref'],'Real user decision reference required')
         require(isinstance(auth.get('user_words'),str) and auth['user_words'],'Preserve actual user wording')
         receipt=admit(api,auth,commit,path,item['sha'])
         api.put(COORD,receipt_path,receipt,message='lab: record explicit user control receipt')
         receipts.append(receipt)
     return receipts
+

@@ -1439,8 +1439,14 @@ def apply(old,c,p,f):
         if f.ideation_context is not None:
             task(s,tid)['ideation_context']=deepcopy(f.ideation_context)
             response['ideation_context']=deepcopy(f.ideation_context)
-    elif typ=='propose':
-        t=owned(s,c,p,f)
+    elif typ in {'propose','recover_proposal'}:
+        recovery=None
+        if typ=='recover_proposal':
+            human()
+            from proposal_recovery import recover_source
+            t,recovery=recover_source(s,c,p,f)
+        else:
+            t=owned(s,c,p,f)
         parallel=t.get('proposal_preparation')==PARALLEL_PROPOSALS
         require(m['mode']=='running' if parallel else m['mode']=='ideating','Not ideating')
         require(t['kind']=='ideate','Not ideator')
@@ -1455,7 +1461,15 @@ def apply(old,c,p,f):
         if t.get('ideation_context') is not None:
             require(f.proposal.get('standing_context_hash')==digest(t['ideation_context']),
                     'Verified standing-question synthesis required')
-        done(t,dict(f.proposal['ref']))
+        if recovery:
+            original_worker=t['owner']['worker_id']
+            t['authored_by']=sorted(set(t.get('authored_by',[]))|{original_worker})
+            s['workers'][original_worker]['current_task']=None
+        done(t,dict(f.proposal['ref']),credit_current_worker=not recovery)
+        if recovery:
+            t['attempt_history'][-1]['disposition']='proposal-recovered'
+            t['proposal_recovery']=deepcopy(recovery)
+            response={'task_id':t['id'],'recovered':True,'recovery':deepcopy(recovery)}
         if not parallel:
             m['mode']='awaiting_approval';s['status']='awaiting_approval'
         s['approval_gate']={'status':'awaiting_selection' if parallel else 'awaiting_approval',
@@ -1731,4 +1745,5 @@ def replay(anchor_state, journal, contexts):
         s,_=apply(s,entry['command'],Principal(entry['actor'],entry['role'],entry['authority_ref']),facts)
         require(s['_engine']['journal'][-1]['hash']==claimed_hash,'Replay divergence')
     return s
+
 

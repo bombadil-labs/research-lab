@@ -751,7 +751,8 @@ def apply(old,c,p,f):
         require(p.role=='projector' and p.worker=='GATEWAY','Trusted projector authority required')
         require(f.artifact and f.artifact.get('graph_ref')==data.get('graph_ref'),
                 'Trusted graph readback required')
-        updates=reconciliation_plan(s,data['graph_ref'])
+        updates=reconciliation_plan(s,data['graph_ref'],
+                                    effect_policy=f.control.get('external_effect_policy'))
         require(updates and updates==data.get('updates'),'Reconciliation must match exact derived plan')
         apply_plan(s,updates,command_id=c['id'],now=f.now)
         response={'reconciled_effect_ids':[u['effect_id'] for u in updates],
@@ -1096,6 +1097,11 @@ def apply(old,c,p,f):
     elif typ=='fence_empty_ideation':
         from handoffs import fence_empty_ideation
         response=fence_empty_ideation(s,c,p,f)
+    elif typ=='fence_partial_ideation':
+        from ideation_partial import fence
+        if p.role=='front_desk':
+            human()
+        response=fence(s,c,p,f)
     elif typ=='recover_terminal_synthesis':
         from terminal_synthesis import recover
         if p.role=='front_desk':
@@ -1317,6 +1323,10 @@ def apply(old,c,p,f):
         if data.get('finalize') is True:
             from handoffs import finish_handoff
             response=finish_handoff(s,parent,c,p,f)
+    elif typ=='reconcile_external_effect':
+        from external_effects import reconcile
+        human()
+        response=reconcile(s,c,p,f)
     elif typ=='effect_receipt':
         effect=next((x for x in m['outbox'] if x['id']==data.get('effect_id')),None)
         require(effect and p.role in {'worker','health','front_desk'},'Known effect required')
@@ -1372,12 +1382,17 @@ def apply(old,c,p,f):
                 and (not parallel or gate.get('scope')=='new-research'),
                 'The original exhaustion task must remain the sole ideation gate')
         require(t.get('attempt_history') and
-                t['attempt_history'][-1].get('disposition')=='empty-ideation-fenced',
+                t['attempt_history'][-1].get('disposition') in
+                {'empty-ideation-fenced','partial-ideation-fenced'},
                 'Missing verified silent-attempt fencing')
         require(t.get('attempt',0)<=f.control['budgets']['max_execution_retries'],
                 'Retry budget exhausted; break down the ideation pass')
         exhaustible(s,f,exclude=t['id'],parallel=parallel)
         require(f.lease_token and c.get('run_id'),'Host token and new run required')
+        if t.get('partial_ideation_recoveries'):
+            require(isinstance(c['run_id'],str) and ID.fullmatch(c['run_id'])
+                    and c['run_id'] not in {a.get('run_id') for a in t['attempt_history']},
+                    'Recovered proposal drafts require a fresh run namespace')
         require(not any(a.get('worker_id')==p.worker for _,a in live_owners(s))
                 and not any(x['status']=='running' and
                             (resources(t)&resources(x) if parallel else True)
@@ -1398,6 +1413,9 @@ def apply(old,c,p,f):
                   'same_exhaustion_epoch':True}
         if t.get('ideation_context') is not None:
             response['ideation_context']=deepcopy(t['ideation_context'])
+        if t.get('partial_ideation_recoveries'):
+            response['partial_ideation_recoveries']=deepcopy(t['partial_ideation_recoveries'])
+            response['source_contributors']=deepcopy(t.get('authored_by',[]))
     elif typ=='ideate':
         require(m['mode']=='running' and p.role=='worker','Wrong mode/actor')
         parallel=f.control.get('on_exhaustion',{}).get('proposal_preparation')==PARALLEL_PROPOSALS
@@ -1696,7 +1714,12 @@ def apply(old,c,p,f):
         emit('SuspendRegisteredWorkers',worker_ids=list(f.control['workers']))
     elif typ=='resume':
         human();require(m['mode']=='paused','Not paused');m['mode']=m['paused_from'];m['paused_from']=None
-        if m['mode']=='running':emit('ResumeUserPausedWorkers')
+        if m['mode']=='running':
+            if f.control.get('external_effect_policy')=='source-pinned-effects-v1':
+                workers=sorted(f.control['workers'])
+                emit('ResumeUserPausedWorkers',worker_ids=workers,
+                     automation_ids={w:f.control['workers'][w] for w in workers})
+            else:emit('ResumeUserPausedWorkers')
     elif typ=='health':
         require(p.role in {'health','front_desk'},'Health authority required')
         require(data.get('status') in {'healthy','degraded','needs_attention'},'Invalid health status')
@@ -1711,6 +1734,8 @@ def apply(old,c,p,f):
     else:
         raise Rejected('Unknown command type')
 
+    from execution_provenance import attach as attach_admission_provenance
+    attach_admission_provenance(old,s,c,p,f,response)
     retire_visitors(s,f.now)
     s['revision']+=1;s['last_writer']='gateway:'+p.worker;s['updated_at']=f.now
     receipt={'schema':'lab-command-receipt-v1','id':c['id'],'fingerprint':fp,'status':'accepted',

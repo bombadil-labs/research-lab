@@ -27,7 +27,7 @@ def admit(api,auth,commit,path,blob_sha):
         control,_=api.json('main','lab/factory/CONTROL.json')
         pinned=(api.head(COORD) if (enabled(control) and command.get('type') in
                 {'authorize_portfolio','supersede_ideation'}) or
-                command.get('type') in {'fence_partial_planner','wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis','recover_proposal'} else None)
+                command.get('type') in {'fence_partial_planner','fence_partial_ideation','wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis','recover_proposal'} else None)
         pool,sha=api.json(pinned or COORD,POOL)
         recorded_now=datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
         try:
@@ -47,17 +47,19 @@ def admit(api,auth,commit,path,blob_sha):
                                     followon_policy=data['followon_policy'])
                 if command.get('type')=='authorize_intake':
                     decision['question_id']=data.get('question_id')
-                if command.get('type') in {'fence_partial_planner','wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis','recover_proposal'}:
+                if command.get('type') in {'fence_partial_planner','fence_partial_ideation','wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis','recover_proposal'}:
                     decision.update(task_id=command.get('task_id'),
                                     source_run_id=data.get('source_run_id'),
                                     source_generation=data.get('source_generation'))
                     if command.get('type') in {'wait_for_evidence','resume_evidence_wait'}:
                         decision['evidence_command_hash']=digest(data)
-                    if command.get('type') in {'recover_terminal_synthesis','recover_proposal'}:
+                    if command.get('type') in {'recover_terminal_synthesis','recover_proposal','fence_partial_ideation'}:
                         decision['recovery_command_hash']=digest(data)
                 if command.get('type')=='supersede_ideation':
                     decision.update(task_id=command.get('task_id'),
                                     superseding_authorization_id=data.get('superseding_authorization_id'))
+                if command.get('type')=='reconcile_external_effect':
+                    decision['effect_reconciliation_hash']=digest(data)
                 artifact=None
                 proposal=None
                 cultivation=None
@@ -94,6 +96,9 @@ def admit(api,auth,commit,path,blob_sha):
                     if command.get('type')=='wait_for_evidence':
                         from evidence_wait_host import capture_blocker
                         artifact['evidence_wait']=capture_blocker(api,pool,command,pinned,observation)
+                if command.get('type')=='fence_partial_ideation':
+                    from ideation_partial import snapshot
+                    artifact={'partial_ideation_namespace':snapshot(api,pool,command,pinned)}
                 if command.get('type')=='resume_evidence_wait':
                     from evidence_wait_host import capture_access
                     artifact={'evidence_access':capture_access(api,pool,command,pinned)}
@@ -103,6 +108,9 @@ def admit(api,auth,commit,path,blob_sha):
                 if command.get('type')=='recover_proposal':
                     from proposal_recovery import capture
                     proposal=capture(api,pool,command,pinned)
+                if command.get('type')=='reconcile_external_effect':
+                    from external_effects import capture
+                    artifact={'external_effect_observation':capture(api,pool,command,recorded_now)}
                 if pinned and command.get('type') in {'authorize_portfolio','supersede_ideation'} and target(pool) is not None:
                     from ideation_supersession_host import snapshot
                     artifact={**(artifact or {}),
@@ -147,7 +155,7 @@ def run(api):
             require(prior.get('authorization_blob')==item['sha'],'Consumed authorization changed')
             continue
         command=auth.get('command',{})
-        require(command.get('id')=='frontdesk:'+aid and command.get('type') in {'approve','pause','resume','migrate_v4','arm_followon','authorize_intake','authorize_portfolio','supersede_ideation','fence_partial_planner','wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis','recover_proposal','install_cultivation','cultivation_register_scheduler'},'Unsupported admin command')
+        require(command.get('id')=='frontdesk:'+aid and command.get('type') in {'approve','pause','resume','migrate_v4','arm_followon','authorize_intake','authorize_portfolio','supersede_ideation','fence_partial_planner','fence_partial_ideation','wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis','recover_proposal','reconcile_external_effect','install_cultivation','cultivation_register_scheduler'},'Unsupported admin command')
         require(isinstance(auth.get('user_decision_ref'),str) and auth['user_decision_ref'],'Real user decision reference required')
         require(isinstance(auth.get('user_words'),str) and auth['user_words'],'Preserve actual user wording')
         receipt=admit(api,auth,commit,path,item['sha'])

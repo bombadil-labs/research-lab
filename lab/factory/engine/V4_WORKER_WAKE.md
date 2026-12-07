@@ -177,3 +177,11 @@ On accepted empty fencing, `resume_ideation` admits one worker to the
 use `claim`, `speculate`, or a new `ideate` ID to bypass the hold.
 Use phased source inventory, bounded options and regular heartbeat, while
 the final proposal still requires an accepted `propose` receipt.
+
+For saved drafts, follow [IDEATION_RECOVERY.md](IDEATION_RECOVERY.md). HEALTH or
+FRONT_DESK may use `fence_partial_ideation` after the same expiry and silence
+window, with a complete host-pinned inventory. After its accepted receipt,
+`resume_ideation` returns `partial_ideation_recoveries` and `source_contributors`.
+Read those immutable originals before continuing in a fresh run namespace;
+retain their contribution and the original exhaustion epoch. Both final files
+together require complete-proposal assessment, not partial or empty fencing.

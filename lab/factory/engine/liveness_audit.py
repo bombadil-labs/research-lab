@@ -18,6 +18,76 @@ def _dt(value):
         return None
 
 
+def ideation_routes(state, observed_at, control=None):
+    """Name a bounded route or its missing evidence for every unfinished ideator.
+
+    This function has no artifact/scheduler adapter. Conditional namespace
+    routes are explicitly unverified; callers must inspect a pinned tree and
+    use the corresponding gateway command, never treat this list as admission.
+    """
+    timestamp = _dt(observed_at)
+    tasks = state.get('tasks', [])
+    if isinstance(tasks, dict):
+        tasks = list(tasks.values())
+    engine, gate = state.get('_engine') or {}, state.get('approval_gate') or {}
+    maximum = (control or {}).get('budgets', {}).get('max_execution_retries')
+    routes = []
+    for t in tasks:
+        if t.get('kind') != 'ideate' or t.get('status') not in {
+                'ready', 'running', 'blocked', 'needs_recovery'}:
+            continue
+        owner = t.get('owner') or {}
+        record = {'task_id': t.get('id'), 'status': t.get('status'),
+                  'run_id': owner.get('run_id'), 'generation': t.get('generation'),
+                  'process_liveness': 'unverified', 'namespace_verification': 'not-observed'}
+        if (engine.get('mode') not in {'running', 'ideating'}
+                or (control is not None and control.get('enabled') is not True)):
+            record.update(route='hold', evidence_dependency='applicable-accepted-resume-authorization')
+        elif gate.get('task_id') != t.get('id') or gate.get('status') not in {'ideating', 'preparing_proposal'}:
+            record.update(route='assess-gate-mismatch', evidence_dependency='original-admission-and-gate-history')
+        elif t.get('status') == 'ready':
+            history = t.get('attempt_history') or []
+            if (not owner and history and history[-1].get('disposition') in
+                    {'empty-ideation-fenced', 'partial-ideation-fenced'}):
+                record.update(route='resume_ideation', same_exhaustion_epoch=True,
+                              evidence_dependency='accepted-fencing-receipt-and-preserved-drafts')
+            else:
+                record.update(route='assess-ready-admission', evidence_dependency='accepted-fencing-history')
+        elif t.get('status') != 'running':
+            record.update(route='assess-nonrunning-admission', evidence_dependency='exact-interruption-and-recovery-history')
+        else:
+            expiry, heartbeat = _dt(owner.get('lease_expires_at')), _dt(owner.get('heartbeat_at'))
+            if not timestamp or not expiry or not heartbeat:
+                record.update(route='verify-admission-clock', evidence_dependency='accepted-owner-clock-and-current-observation')
+            elif timestamp < expiry:
+                record.update(route='continue-original-admission', evidence_dependency='original-owner-or-verified-interruption')
+            elif (timestamp - heartbeat).total_seconds() < 10800:
+                record.update(route='wait-for-recovery-window', evidence_dependency='expired-lease-and-180-minute-heartbeat-gap')
+            else:
+                complete = ('recover_proposal' if t.get('proposal_preparation') == 'parallel-maintenance-v1'
+                            and t.get('attempt') == 1 and not t.get('attempt_history')
+                            else 'front-desk-assess-complete-retry-or-legacy-proposal')
+                record.update(route='inspect-pinned-proposal-namespace', same_exhaustion_epoch=True,
+                              evidence_dependency='complete-immutable-tree-and-original-admission-receipt',
+                              conditional_routes={
+                                  'empty': 'fence_empty_ideation',
+                                  'partial': 'fence_partial_ideation',
+                                  'complete': complete,
+                                  'ambiguous-or-unavailable': 'preserve-and-obtain-exact-source-evidence',
+                              })
+        if (type(maximum) is int and type(t.get('attempt')) is int
+                and t['attempt'] > maximum and record['route'] in
+                {'resume_ideation', 'inspect-pinned-proposal-namespace'}):
+            if record['route'] == 'resume_ideation':
+                record.update(route='assess-exhausted-retry-budget',
+                              evidence_dependency='front-desk-bounded-decomposition-or-stop-decision')
+            else:
+                for shape in ('empty', 'partial'):
+                    record['conditional_routes'][shape] = 'front-desk-assess-exhausted-retry-budget'
+        routes.append(record)
+    return routes
+
+
 def inspect(state, observed_at, control=None):
     """List precise anomalies and candidate follow-ups; no authority transfer."""
     timestamp=_dt(observed_at)
@@ -103,9 +173,20 @@ def inspect(state, observed_at, control=None):
     gate=state.get('approval_gate') or {}
     if gate.get('status')=='preparing_proposal':
         tid=gate.get('task_id')
-        if not any(t.get('id')==tid and t.get('status')=='running'
-                   and t.get('kind')=='ideate' for t in active):
+        # Accepted fencing deliberately releases the worker while keeping the
+        # original exhaustion gate ready to resume. That is not a missing
+        # ideator; diagnosing it as one encourages duplicate epoch creation.
+        valid = [t for t in tasks if t.get('id') == tid and t.get('kind') == 'ideate'
+                 and (t.get('status') == 'running' or
+                      (t.get('status') == 'ready' and not t.get('owner')
+                       and (t.get('attempt_history') or [{}])[-1].get('disposition') in
+                       {'empty-ideation-fenced', 'partial-ideation-fenced'}))]
+        if len(valid) != 1:
             note('proposal-gate-without-running-ideator',tid)
+    from effect_audit import inspect as inspect_effects
+    external = inspect_effects(state, observed_at)
+    canonical_issue_count = len(issues)
+    issues.extend(external['issues'])
     # Never include owner tokens, payloads, scheduler credentials, or verbatim
     # arbitrary artifacts. This is only a coarse operational classification.
     return {'schema':'lab-state-audit-v1',
@@ -115,7 +196,10 @@ def inspect(state, observed_at, control=None):
             'running_admissions':len(active),
             'ready_tasks':len(waiting),
             'waiting_for_evidence':len(evidence_waiting),
-            'issue_count':len(issues),
+            'ideation_recovery':ideation_routes(state, observed_at, control),
+            'canonical_issue_count':canonical_issue_count,
+            'external_effects':{k:v for k,v in external.items() if k!='issues'},
+            'issue_count':canonical_issue_count+external['issue_count'],
             'issues':issues[:64],
-            'truncated':len(issues)>64,
+            'truncated':len(issues)>64 or external['truncated'],
             'observation_only':True}

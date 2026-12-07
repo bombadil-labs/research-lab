@@ -50,6 +50,21 @@ authority, a scientific result, or a scheduler liveness assertion. Manual
 holds, source pin checks, archive/journal continuity, CAS publication,
 standalone receipts and independent review remain unchanged.
 
+### December 7: tolerate unrelated main commits
+
+The December 6 projection failure has an
+[exact historical input replay](../maintenance/projection-integrity-20261207/REPLAY.md).
+A dashboard-only commit moved main during an otherwise valid full rebuild;
+the old whole-head equality check rejected it after writing the correct graph.
+
+Full rebuilds now read all three mutable source files at the original immutable
+main commit. If main advances, verification compares those exact source blob
+identities at a newly pinned commit. Changed or unavailable graph inputs still
+fail closed; an unrelated dashboard publication does not. The executing code
+remains frozen in the trusted checkout and in the fingerprint. The cursor
+records both source and verification commits, and rebuild diagnostics name the
+failed phase without exposing command contents.
+
 ## Monitor before further optimization
 
 Gateway diagnostics now record `graph_projection.mode` (full-verified /

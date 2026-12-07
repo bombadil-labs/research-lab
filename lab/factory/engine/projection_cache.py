@@ -30,16 +30,59 @@ def trusted_code_hash():
     return h.hexdigest()
 
 
-def inputs(api,state):
-    # All three mutable source-index files are read at one immutable main commit.
-    main=api.head('main')
+def source_pins(api,main):
+    """Read the actual projection inputs at an immutable trusted source commit."""
     pins={}
     for path in SOURCE_PATHS:
         contents,blob=api.read(main,path)
         require(contents is not None and isinstance(blob,str)
                 and SHA.fullmatch(blob), 'Trusted graph source unavailable')
         pins[path]=blob
-    require(api.head('main')==main, 'Trusted main changed during source inventory')
+    return pins
+
+
+def verify_source_pins(api,main,pins):
+    # Dashboard publication advances main without changing any graph input.
+    # Compare the actual source blobs, rather than rejecting that unrelated
+    # write. The code is fixed by this invocation's trusted checkout and is
+    # included separately in the fingerprint; the next code version rebuilds.
+    current=api.head('main')
+    require(current==main or source_pins(api,current)==pins,
+            'Trusted graph sources changed during reconstruction')
+    return current
+
+
+class PinnedSources:
+    """Keep full-projector reads on the same source snapshot as its fingerprint.
+
+    Writes and immutable evidence reads retain the underlying host's checks.
+    New mutable dependencies must join SOURCE_PATHS before they can be used.
+    """
+    def __init__(self,api,main):
+        self.api=api
+        self.main=main
+
+    def _ref(self,ref,path):
+        if ref=='main':
+            require(path in SOURCE_PATHS,'Unfingerprinted graph source')
+            return self.main
+        return ref
+
+    def read(self,ref,path):
+        return self.api.read(self._ref(ref,path),path)
+
+    def json(self,ref,path):
+        return self.api.json(self._ref(ref,path),path)
+
+    def __getattr__(self,name):
+        return getattr(self.api,name)
+
+
+def inputs(api,state):
+    # All mutable source-index files are read at one immutable main commit.
+    main=api.head('main')
+    pins=source_pins(api,main)
+    verify_source_pins(api,main,pins)
     journal_times={e['id']:e.get('recorded_at') for e in state['_engine']['journal']}
     effects=[]
     for effect in state['_engine']['outbox']:
@@ -151,14 +194,22 @@ def project_verified(api,state,control,rebuild,diagnostics=None):
         if diagnostics is not None:
             diagnostics.data['graph_projection']={'mode':'verified-cursor'}
         return hit
-    result=rebuild(api,state)
-    require(api.head('main')==main, 'Trusted main changed during graph reconstruction')
+    if diagnostics is not None:
+        diagnostics.data['graph_projection']={'mode':'full-rebuild',
+            'phase':'building','source_commit':main}
+    result=rebuild(PinnedSources(api,main),state)
+    if diagnostics is not None:
+        diagnostics.data['graph_projection']['phase']='verifying-source-pins'
+    verified_main=verify_source_pins(api,main,pins)
+    if diagnostics is not None:
+        diagnostics.data['graph_projection']['phase']='verifying-output-pins'
     pinned=api.head(COORD)
     graph,gsha,catalog,csha=outputs(api,pinned)
     require(result=={'nodes':len(graph['nodes']),'assertions':len(graph['assertions']),
                      'digest':graph['content_sha256']},
             'Rebuilt graph differs from verified readback')
     cursor={'schema':SCHEMA,'input_digest':fingerprint,'source_blobs':pins,
+            'source_commit':main,'verified_main_commit':verified_main,
             'graph_blob_sha':gsha,'catalog_blob_sha':csha,
             'graph_digest':graph['content_sha256'],
             'catalog_digest':catalog['content_sha256'],
@@ -167,6 +218,8 @@ def project_verified(api,state,control,rebuild,diagnostics=None):
             'rebuild_policy':'changed-input-or-code-or-output-or-24h'}
     old,sha=api.json(COORD,CURSOR_PATH)
     if old!=cursor:
+        if diagnostics is not None:
+            diagnostics.data['graph_projection']['phase']='publishing-cursor'
         api.put(COORD,CURSOR_PATH,cursor,sha,
                 'lab: persist exact verified graph source and output fingerprint')
     if diagnostics is not None:

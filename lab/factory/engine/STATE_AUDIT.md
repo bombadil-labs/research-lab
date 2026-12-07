@@ -41,6 +41,14 @@ result, clear manual holds, or create scheduler evidence. Questions requiring
 different authority are reported as explicit blockers, not marked healthy.
 For interrupted partial planners, see PARTIAL_PLANNER_RECOVERY.md.
 
+For interrupted proposal preparation, see [IDEATION_RECOVERY.md](IDEATION_RECOVERY.md).
+The read-only `ideation_recovery` matrix now names a route or a concrete evidence
+dependency for each unfinished ideator. Namespace shapes remain conditional
+until a complete pinned tree is read. Accepted empty/partial fencing deliberately
+leaves the original gate ready for `resume_ideation`; that intermediate state is
+not reported as a missing ideator. Unsupported complete retry/legacy slates and
+exhausted retry budgets are explicit assessment boundaries, not automatic resets.
+
 The next engineering phase is a **source-pinned event replay and recovery-route
 coverage audit** performed independently of the gateway path, with property
 tests that each reachable nonterminal state has a bounded resolution or a

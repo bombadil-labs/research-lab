@@ -7,6 +7,21 @@ its own still-valid unfinished task. It grants no new scientific scope or right
 to take another worker's task. CONTROL, ADMISSION, manual pauses, source packets,
 independent review, original run provenance and recovery gates remain binding.
 
+## Current command transport
+
+The December 7 [public Actions policy](ACTIONS_BUDGET.md) restores native
+push-triggered admission on the exact registered command lanes. Submit the
+original immutable JSON through the GitHub connector, then wait for the actual
+receipt below. Standard hosted Ubuntu runs the trusted-main gateway; scheduled
+workers do not need a local shell or Python runtime. The hourly sweep recovers
+durable commands after missed/coalesced pushes. Neither a green workflow nor a
+command upload replaces an accepted receipt.
+
+A canonical pause still requires its applicable exact front-desk resume
+receipt. An expired admission still follows the existing recovery rules; this
+transport change does not revive a lease or permit another worker to use the
+owner's saved artifacts as its own attempt.
+
 ## Wait for the actual gateway round trip
 
 After a confirmed command push, retain its exact ID, content, lane and push time.
@@ -197,3 +212,4 @@ its partial report and yield through the exact evidence-wait command. Do not
 hold a lease while repeating inaccessible evidence acquisition. An expired
 admission still needs authorized recovery; a parked task is nonterminal and
 must not be reclaimed without a verified source cache and accepted resume.
+

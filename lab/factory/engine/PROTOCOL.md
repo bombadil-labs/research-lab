@@ -1,14 +1,15 @@
 # Admission v3/v4 — operational protocol
 
-**Gateway execution (December 6, budget repair):** automatic GitHub-hosted
-admission and dashboard runs are disabled. The explicitly opted-in
-[connector host](CONNECTOR_HOST.md) executes the same verified trusted-main
-admission code through the authenticated GitHub connection. It uses actual
-connector account/repository evidence, canonical compare-and-swap and the same
-immutable commands and accepted receipts. The [budget hold](ACTIONS_BUDGET.md)
-remains deliberate until its verified rollout and front-desk resume. A worker
-must not dispatch a hosted workflow as a routine substitute or claim that a
-connector sweep alone admits work.
+**Gateway execution (December 7, public repository):** native command-lane
+pushes and the bounded hourly reconciliation invoke standard GitHub-hosted
+Ubuntu using trusted-main code. The job rejects private, unknown-visibility or
+noncanonical repository contexts before runner allocation. Workers submit
+immutable commands through their existing GitHub tools and verify exact
+accepted receipts; they need no local shell or connector-host process. The
+[connector host](CONNECTOR_HOST.md) remains an optional operator recovery path.
+Read the current [Actions policy](ACTIONS_BUDGET.md): restoring transport does
+not release a canonical pause. A new applicable front-desk resume receipt and
+fresh running-state readback remain necessary.
 
 **Fresh operational reports (December 4, Myk-authorized):** follow
 [WORKER_REPORTING.md](WORKER_REPORTING.md). Read a fresh canonical snapshot
@@ -96,8 +97,9 @@ accepted graph evidence. Installation and supersession of an exact obsolete
 ideation claim require a genuine main-branch front-desk authorization; workers
 cannot perform either transition. This does not activate the HP26 plan.
 
-**Repository identity (November 25, 2026):** the canonical private repository is
-`bombadil-labs/research-lab`, GitHub repository ID `1457475334`. During the rename,
+**Repository identity (November 25, 2026):** the canonical repository is
+`bombadil-labs/research-lab`, GitHub repository ID `1457475334`. Myk made it
+public on December 7 without changing that identity. During the rename,
 `bombadil-labs/ym-frontier-lab` is accepted only as the previous name of that same
 repository. The Actions host checks its runtime repository name and numeric ID; the connector host checks the actual connected repository response and the same numeric ID.
 Historical commit pins, source records, receipts and method digests are retained;
@@ -364,3 +366,4 @@ its partial report and yield through the exact evidence-wait command. Do not
 hold a lease while repeating inaccessible evidence acquisition. An expired
 admission still needs authorized recovery; a parked task is nonterminal and
 must not be reclaimed without a verified source cache and accepted resume.
+

@@ -12,7 +12,18 @@ concurrency:
 
 jobs:
   refresh:
-    if: github.event_name == 'workflow_dispatch'
+    # Billing and publication boundary; old source callers use this main gate.
+    if: >-
+      github.repository == 'bombadil-labs/research-lab' &&
+      github.repository_id == '1457475334' &&
+      github.event.repository.visibility == 'public' &&
+      contains(fromJSON('["mbilokonsky","github-actions[bot]"]'), github.actor) &&
+      (
+        (github.event_name == 'push' &&
+         contains(fromJSON('["refs/heads/main","refs/heads/research/project-coordination"]'), github.ref)) ||
+        (contains(fromJSON('["schedule","workflow_dispatch"]'), github.event_name) &&
+         github.ref == 'refs/heads/main')
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
@@ -45,3 +56,4 @@ jobs:
           git add dashboard/data.json
           git commit -m 'chore(dashboard): refresh source-pinned lab status'
           git push origin HEAD:main
+

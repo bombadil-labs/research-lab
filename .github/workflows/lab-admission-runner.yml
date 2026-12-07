@@ -16,9 +16,20 @@ concurrency:
 
 jobs:
   admit:
-    # Budget containment: old command-lane callers also resolve this job on main.
-    # A skipped job allocates no GitHub-hosted runner.
-    if: github.event_name == 'workflow_dispatch'
+    # Public standard runners are free. Missing visibility or any private/fork
+    # caller fails closed here, before allocating an ubuntu-latest runner.
+    if: >-
+      github.repository == 'bombadil-labs/research-lab' &&
+      github.repository_id == '1457475334' &&
+      github.event.repository.visibility == 'public' &&
+      github.actor == 'mbilokonsky' &&
+      (
+        (github.event_name == 'push' &&
+         (contains(fromJSON('["refs/heads/main","refs/heads/research/commands-curator","refs/heads/research/commands-health","refs/heads/research/commands-w1","refs/heads/research/commands-w2","refs/heads/research/commands-w3","refs/heads/research/discovery-scout"]'), github.ref) ||
+          startsWith(github.ref, 'refs/heads/research/commands-visitor-'))) ||
+        (contains(fromJSON('["schedule","workflow_dispatch"]'), github.event_name) &&
+         github.ref == 'refs/heads/main')
+      )
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -67,5 +78,6 @@ jobs:
               out.write('### Gateway diagnostic\n\n```json\n' + json.dumps(data, indent=2) + '\n```\n')
           PY
           fi
+
 
 

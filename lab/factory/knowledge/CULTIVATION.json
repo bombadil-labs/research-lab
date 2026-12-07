@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 1453,
+  "revision": 1454,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -124,7 +124,19 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-12-07T10:39:33.017350Z",
+    "enabled": true,
+    "epoch": "87685a28127b826768773a42c3304b18f2c7987db562448518072cac5467f86e",
+    "generation": 87,
+    "hours": 1,
+    "reason": "waiting-for-research",
+    "recovery_action": "restore",
+    "recovery_task_id": "maint:CURATOR-open-7387aff6-eb08-8331-98aa-765b50ca40d7-r1440",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "inventory_policy_version": 2,
     "epoch": "87685a28127b826768773a42c3304b18f2c7987db562448518072cac5467f86e",
@@ -177,26 +189,6 @@
     "unresolved_references": 0
   },
   "recent_passes": [
-    {
-      "artifact": {
-        "branch": "research/project-coordination",
-        "commit": "cc8333b8079b1577da4545694c1839a808fe6994",
-        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-61073ce9-aa34-8331-8ce7-0187ba38ed5d-r857/61073ce9-aa34-8331-8ce7-0187ba38ed5d/CULTIVATION.json",
-        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-61073ce9-aa34-8331-8ce7-0187ba38ed5d-r857/61073ce9-aa34-8331-8ce7-0187ba38ed5d/METHODS.json",
-        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-61073ce9-aa34-8331-8ce7-0187ba38ed5d-r857/61073ce9-aa34-8331-8ce7-0187ba38ed5d/REPORT.md",
-        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-61073ce9-aa34-8331-8ce7-0187ba38ed5d-r857/61073ce9-aa34-8331-8ce7-0187ba38ed5d/RESULT.json"
-      },
-      "coverage_complete": true,
-      "epoch": "05e7589e00e1af026e46f1a54e5df17dfa80d3bdb2e101f0a2964765e70623f8",
-      "experiment_tasks": [],
-      "hours": 3,
-      "mode": "prospect",
-      "outcome": "waiting-for-research",
-      "remaining_eligible": 7,
-      "review_tasks": [],
-      "task_id": "maint:CURATOR-open-61073ce9-aa34-8331-8ce7-0187ba38ed5d-r857",
-      "useful": false
-    },
     {
       "artifact": {
         "branch": "research/project-coordination",
@@ -416,23 +408,32 @@
       "review_tasks": [],
       "task_id": "maint:CURATOR-open-6b193227-542c-8321-8fad-714e41aa19c8-r1383",
       "useful": false
+    },
+    {
+      "artifact": {
+        "branch": "research/project-coordination",
+        "commit": "99466811279545b9e8a213a4fce1b6aea53300f3",
+        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-7387aff6-eb08-8331-98aa-765b50ca40d7-r1440/7387aff6-eb08-8331-98aa-765b50ca40d7/CULTIVATION.json",
+        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-7387aff6-eb08-8331-98aa-765b50ca40d7-r1440/7387aff6-eb08-8331-98aa-765b50ca40d7/METHODS.json",
+        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-7387aff6-eb08-8331-98aa-765b50ca40d7-r1440/7387aff6-eb08-8331-98aa-765b50ca40d7/REPORT.md",
+        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-7387aff6-eb08-8331-98aa-765b50ca40d7-r1440/7387aff6-eb08-8331-98aa-765b50ca40d7/RESULT.json"
+      },
+      "coverage_complete": true,
+      "epoch": "87685a28127b826768773a42c3304b18f2c7987db562448518072cac5467f86e",
+      "experiment_tasks": [],
+      "hours": 1,
+      "mode": "prospect",
+      "outcome": "waiting-for-research",
+      "remaining_eligible": 1,
+      "review_tasks": [],
+      "task_id": "maint:CURATOR-open-7387aff6-eb08-8331-98aa-765b50ca40d7-r1440",
+      "useful": false
     }
   ],
   "request_lineage": {},
   "noops": [],
-  "admissions": [
-    {
-      "task_id": "maint:CURATOR-open-7387aff6-eb08-8331-98aa-765b50ca40d7-r1440",
-      "worker_id": "CURATOR",
-      "pool": "maintenance",
-      "kind": "maintenance",
-      "admission_status": "held",
-      "accepted_checkpoints": 0,
-      "progress_status": "no-checkpoint-recorded",
-      "runtime_status": "not-established-by-admission"
-    }
-  ],
+  "admissions": [],
   "inventory_status": "current",
-  "inventory_source_revision": 1453,
+  "inventory_source_revision": 1454,
   "inventory_catalog_sha256": "7c04a9a37844ffee471f3014db8c3ad933240941779336ec2ecc4c5fe60a445c"
 }

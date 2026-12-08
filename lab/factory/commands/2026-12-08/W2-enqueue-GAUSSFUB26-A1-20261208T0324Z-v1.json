@@ -1,0 +1,54 @@
+{
+  "schema": "lab-command-v1",
+  "id": "W2-enqueue-GAUSSFUB26-A1-20261208T0324Z-v1",
+  "type": "enqueue",
+  "expected_revision": 1564,
+  "task_id": "plan:rh26-gaussian-transform-fubini-contract:W1-select-GAUSSFUB26-A-r1561-20261208-v1",
+  "run_id": "W2-GAUSSFUB26-plan-20261208T0324Z-v1",
+  "lease_token": "e7590547591e20c3d9c825cb28eb590380654055",
+  "generation": 1,
+  "data": {
+    "finalize": true,
+    "artifact": {
+      "branch": "research/project-coordination",
+      "commit": "a099648ff5d4eb3395c7833448d64b1466bb4b53",
+      "report_path": "lab/factory/decisions/plan:rh26-gaussian-transform-fubini-contract:W1-select-GAUSSFUB26-A-r1561-20261208-v1/W2-GAUSSFUB26-plan-20261208T0324Z-v1/REPORT.md",
+      "result_path": "lab/factory/decisions/plan:rh26-gaussian-transform-fubini-contract:W1-select-GAUSSFUB26-A-r1561-20261208-v1/W2-GAUSSFUB26-plan-20261208T0324Z-v1/RESULT.json",
+      "methods_path": "lab/factory/decisions/plan:rh26-gaussian-transform-fubini-contract:W1-select-GAUSSFUB26-A-r1561-20261208-v1/W2-GAUSSFUB26-plan-20261208T0324Z-v1/METHODS.json"
+    },
+    "tasks": [
+      {
+        "id": "GAUSSFUB26-A1",
+        "kind": "research",
+        "question_id": "rh26-gaussian-transform-fubini-contract",
+        "origin": "continuation",
+        "priority": 30,
+        "resource_keys": [
+          "research:rh26-gaussian-transform-fubini-contract"
+        ],
+        "dedupe_key": "gaussfub26-a1:gaussian-transform-fubini-contract",
+        "depends_on": [
+          "plan:rh26-gaussian-transform-fubini-contract:W1-select-GAUSSFUB26-A-r1561-20261208-v1"
+        ],
+        "parent_task_ids": [
+          "plan:rh26-gaussian-transform-fubini-contract:W1-select-GAUSSFUB26-A-r1561-20261208-v1"
+        ],
+        "parent_result_commits": [
+          "a099648ff5d4eb3395c7833448d64b1466bb4b53"
+        ],
+        "packet_ref": {
+          "branch": "research/project-coordination",
+          "commit": "a099648ff5d4eb3395c7833448d64b1466bb4b53",
+          "path": "lab/factory/decisions/plan:rh26-gaussian-transform-fubini-contract:W1-select-GAUSSFUB26-A-r1561-20261208-v1/W2-GAUSSFUB26-plan-20261208T0324Z-v1/PACKET-GAUSSFUB26-A1.md"
+        },
+        "design_contributors": [
+          "W3"
+        ],
+        "lineage_reason": "Exact approved GAUSSFUB26-A administrative copy; W3 substantive designer, W1 delegated selector, W2 administrative planner only. One bounded research unit, one exact independent review, terminal synthesis; no scope change.",
+        "task": "How does the written Gaussian representation B1.54b remove the real part of the chosen complex integration line, and why is absolute product integrability a separate requirement before replacing the time signal by its Laplace transform?",
+        "success": "At rh-lean-roadmap/rh-lean-roadmap@50ebae812f28746800a1c297346956fbf1c4099e, docs/src/book/main.tex blob 7bdd4bad271141102690f912d925b1e0cd08d980, inspect B1.33, (G), B1.54b (lines 1613–1640), B1.54d and B1.54e as written. Freeze a typed dependency card: T=A/U>0; Gaussian Fourier identity with its normalization; c=3−theta and y=v−u; expansion of complex exponent with b=y+c/(2T); cancellation of cy+c²/(4T)−Tb² to −Ty²; multiplication by exp(−theta u) before identifying exp(−su); separate absolute-product majorant C0 exp(−u)|E(3+it)| on u>=0 and t real, whose factors are integrable under the supplied growth envelope and T>0; Fubini then Laplace agreement on Re s=3. Distinguish algebraic c-independence of the Gaussian identity from permission to use Phi on arbitrary real parts. Exact rational control: for T in {1/4,1,4}, c in {−2,0,5/2}, y in {−3/2,0,2}, compare the correct scalar exponent cy+c²/(4T)−T(y+c/(2T))² against −Ty²; separately flip only the sign of the shift inside the square, recording equality or failure and its accidental zero cases. All 27 inputs and 27 mutated controls, no exponentiation or quadrature. To illustrate why cancellation is not an absolute-integrability witness, use a separate standard signed array a(m,n)=1 if n=m, −1 if n=m+1, zero otherwise, m,n>=1. For N in {1,2,4,8,16,32}, compute row-complete rectangle [1,N]×[1,N+1], column-complete rectangle [1,N]×[1,N], and their absolute masses. Record row and column sums and boundary terms; identify only the ordinary infinite-series caution from the explicit source-independent formula, not a counterexample to B1.54b or a theorem inferred from six finite samples. Independent reviewer reconstructs all fields and checks the actual source and Fubini guard. No tests outside these fixtures.",
+        "stop": "One source audit plus the 27+27 rational comparisons and six paired rectangle controls, one exact independent review and terminal synthesis regardless of verdict. Negative/no-leverage if the source separation is absent, the controls do not discriminate, or earlier reviewed material already supplies the same reader-facing explanation. No numerical integration, new theorem, analytic proof repair, arbitrary-line contour theorem, source pole reconstruction, graph promotion, Lean replay or RH/GRH certification."
+      }
+    ]
+  }
+}

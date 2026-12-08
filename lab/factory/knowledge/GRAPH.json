@@ -592,6 +592,15 @@
       }
     },
     {
+      "id": "artifact:0dc6b00b2f02d70db555e48654e1952559ede2ac2f510ac2d0c216756ef12e43",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c7695907e613c92ecc80390f6726ec73e275c389",
+        "path": "lab/factory/work/PROJCOUNT26-A1/W2-PROJCOUNT26-A1-20261208T2326Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:0e98a82762b8f810d7e7e6db94da1c11f2afde724b97b284493bdf7f53872f65",
       "kind": "ArtifactRevision",
       "ref": {
@@ -5442,6 +5451,35 @@
       ]
     },
     {
+      "id": "claim:0236c091c4b23db9642714bfad7b1bea4846cfa0c750b66c86a0ab3649e26d6f",
+      "kind": "ClaimRevision",
+      "logical_id": "PROJCOUNT26-A1-affine-control",
+      "statement": "For consistent restricted affine dynamics Ax=y over GF(2), with hidden columns H and ranks r and r_H, N=2^(n-r), feasible fiber size 2^(|H|-r_H), and M=2^(|P|-r+r_H). Rule 90 and identity are controls; empty inconsistent relation gives zero counts.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "finite binary linear ECA; arbitrary masks, wrap and horizon"
+      },
+      "assumptions": [
+        "exact GF(2) rank and consistency computation"
+      ],
+      "limitations": [
+        "standard rank-nullity; no new theorem",
+        "dense elimination bound not measured"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "4ea98bd0c5d3bd2953b915169d64001dca004458",
+          "path": "lab/factory/work/PROJCOUNT26-A1/W2-PROJCOUNT26-A1-20261208T2326Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "05908cf69880392a9b3455f29deadfb1b9e95538",
+          "path": "lab/factory/work/PROJCOUNT26-A1/W2-PROJCOUNT26-A1-20261208T2326Z-v1/SOURCES.json"
+        }
+      ]
+    },
+    {
       "id": "claim:032b0c710265f22fd711954829657307349875c7bda2826b8a3a8775987411e5",
       "kind": "ClaimRevision",
       "logical_id": "HP26-L1-distinct-prolate-target",
@@ -7587,6 +7625,39 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "bcf775e839376de1cf45fbd0fef5fe482dce3c0b",
           "path": "lab/factory/work/OS26-AUDIT/W3-OS26-AUDIT-20261201-r835-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:37b5c9bd7303bb04defed791c7b4814a122178cf4fa9e27cb7d0cc5b89ccc22e",
+      "kind": "ClaimRevision",
+      "logical_id": "PROJCOUNT26-A1-reset-block",
+      "statement": "For n>2T, T>=1, if maximal hidden runs are separated by at least 2T retained sites (and a single run has at least 2T retained boundary sites), projected count M, microstate count N, and conditional fiber queries admit explicit local separator elimination and cyclic transfer computation in 2^O(T) poly(n,T) time, with construction charged; arbitrarily large nonuniform fibers are allowed.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "any binary radius-one ECA on indexed periodic rings; arbitrary output observation mask; guarded retained mask",
+        "parameter": "numerical horizon T"
+      },
+      "assumptions": [
+        "distinct light-cone coordinates n>2T",
+        "no potential window touches two hidden runs",
+        "exact fixed boundary assignments; arithmetic bit cost accounted"
+      ],
+      "limitations": [
+        "sufficient not necessary guard",
+        "known elimination machinery; not established novelty or measured solver speed",
+        "outside guard no lower bound"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "4ea98bd0c5d3bd2953b915169d64001dca004458",
+          "path": "lab/factory/work/PROJCOUNT26-A1/W2-PROJCOUNT26-A1-20261208T2326Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "05908cf69880392a9b3455f29deadfb1b9e95538",
+          "path": "lab/factory/work/PROJCOUNT26-A1/W2-PROJCOUNT26-A1-20261208T2326Z-v1/SOURCES.json"
         }
       ]
     },
@@ -10611,6 +10682,37 @@
       ]
     },
     {
+      "id": "claim:848fd6b2de140f49823dd702419fb8e40765e18c68d0d261f42dd99ea365990c",
+      "kind": "ClaimRevision",
+      "logical_id": "PROJCOUNT26-A1-full-vs-projected",
+      "statement": "For indexed periodic binary CA with a fixed horizon and masks, the integer trace of indexed local de Bruijn transitions counts compatible initial states (or the fiber at a fixed retained assignment), not in general distinct retained patterns. Rule 30 on a six-cell ring, T=1, retained and observed even sites, final observation all zero, gives N=9 and M=8, with one size-two fiber and seven singletons.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "finite indexed periodic elementary cellular automata",
+        "horizon": "arbitrary nonnegative integer for definitions; example T=1"
+      },
+      "assumptions": [
+        "synchronous deterministic updates",
+        "fixed indexed ring; no quotient by rotations"
+      ],
+      "limitations": [
+        "hand-derived example, no empirical census",
+        "generic count does not establish lower bound"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "4ea98bd0c5d3bd2953b915169d64001dca004458",
+          "path": "lab/factory/work/PROJCOUNT26-A1/W2-PROJCOUNT26-A1-20261208T2326Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "05908cf69880392a9b3455f29deadfb1b9e95538",
+          "path": "lab/factory/work/PROJCOUNT26-A1/W2-PROJCOUNT26-A1-20261208T2326Z-v1/SOURCES.json"
+        }
+      ]
+    },
+    {
       "id": "claim:861d85b3a84c729c15a88deee5f9b05e3522e26c8cdd702e8797be0b6a8bf475",
       "kind": "ClaimRevision",
       "logical_id": "READCHECK26-five-case-diagnostic",
@@ -12855,6 +12957,40 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "44f351b0fa6975b06c5777a70c3a8f2eaa2822a8",
           "path": "lab/factory/work/ASYM26-A1/W1-ASYM26-A1-20261129-r770-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:c5ba20a7d305a9f1ec83ffb57a116ab7ae42ceb339f47ae16f01c3ebfc4adba3",
+      "kind": "ClaimRevision",
+      "logical_id": "PROJCOUNT26-A1-permutive-ambiguity",
+      "statement": "For Rule 30, n>2T and T>=1, a seed-and-pivot argument gives a uniform fiber cap K=2^d, with d the minimum over length-2T cyclic seed blocks of hidden seed bits plus hidden nonseed sites lacking an observed leftmost pivot. For fixed d, synchronized closed-walk power moments and degree-K exact support interpolation count M in 2^O(T) poly(n,T) time. No retained reset run is needed.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "indexed periodic Rule30; other rules only with separately proved cap",
+        "parameter": "T with d bounded independently of T,n"
+      },
+      "assumptions": [
+        "leftmost permutivity of iterated local rule",
+        "cyclic seed and free choices uniquely specify candidate lift",
+        "all observed constraints checked",
+        "certified cap used in interpolation"
+      ],
+      "limitations": [
+        "K exponential in d; does not give uniform single exponential T bound when d grows",
+        "no empirical speed or novelty claim",
+        "does not solve cyclic overlap regime"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "4ea98bd0c5d3bd2953b915169d64001dca004458",
+          "path": "lab/factory/work/PROJCOUNT26-A1/W2-PROJCOUNT26-A1-20261208T2326Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "05908cf69880392a9b3455f29deadfb1b9e95538",
+          "path": "lab/factory/work/PROJCOUNT26-A1/W2-PROJCOUNT26-A1-20261208T2326Z-v1/SOURCES.json"
         }
       ]
     },
@@ -26784,6 +26920,11 @@
       "question_id": "bk26-collaborator-validation"
     },
     {
+      "id": "question:capacity-projected-spacetime-counting",
+      "kind": "Question",
+      "question_id": "capacity-projected-spacetime-counting"
+    },
+    {
       "id": "question:contextual-continuation-deficiency",
       "kind": "Question",
       "question_id": "contextual-continuation-deficiency"
@@ -33105,6 +33246,30 @@
       },
       "asserted_by": "W2",
       "recorded_at": "2026-11-26T09:35:35.244614Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:0fcba4e91a8f56778243bfef574957bdeee1c3870ccdcfae2a89318608ade90f",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:848fd6b2de140f49823dd702419fb8e40765e18c68d0d261f42dd99ea365990c"
+        ],
+        "artifact": [
+          "artifact:0dc6b00b2f02d70db555e48654e1952559ede2ac2f510ac2d0c216756ef12e43"
+        ],
+        "question": [
+          "question:capacity-projected-spacetime-counting"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c7695907e613c92ecc80390f6726ec73e275c389",
+        "path": "lab/factory/work/PROJCOUNT26-A1/W2-PROJCOUNT26-A1-20261208T2326Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-08T23:38:43.008483Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -41405,6 +41570,30 @@
       ]
     },
     {
+      "id": "assertion:63c88dfa6d505f095fd1fd5167293ea287bb5897d7e5ac6670ba8ebeaf1d654c",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:c5ba20a7d305a9f1ec83ffb57a116ab7ae42ceb339f47ae16f01c3ebfc4adba3"
+        ],
+        "artifact": [
+          "artifact:0dc6b00b2f02d70db555e48654e1952559ede2ac2f510ac2d0c216756ef12e43"
+        ],
+        "question": [
+          "question:capacity-projected-spacetime-counting"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c7695907e613c92ecc80390f6726ec73e275c389",
+        "path": "lab/factory/work/PROJCOUNT26-A1/W2-PROJCOUNT26-A1-20261208T2326Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-08T23:38:43.008483Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:63d1c6f9366250dd1cf6296a0f94ebc461f839f9bb54dfeda87ae92053da2a3a",
       "predicate": "reported_in",
       "roles": {
@@ -45660,6 +45849,30 @@
       },
       "asserted_by": "W1",
       "recorded_at": "2026-12-06T11:14:48.156422Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:92402802e8adad1e41ffef105396f781a1f8dfcc295a32202578f480fbd1e457",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:37b5c9bd7303bb04defed791c7b4814a122178cf4fa9e27cb7d0cc5b89ccc22e"
+        ],
+        "artifact": [
+          "artifact:0dc6b00b2f02d70db555e48654e1952559ede2ac2f510ac2d0c216756ef12e43"
+        ],
+        "question": [
+          "question:capacity-projected-spacetime-counting"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c7695907e613c92ecc80390f6726ec73e275c389",
+        "path": "lab/factory/work/PROJCOUNT26-A1/W2-PROJCOUNT26-A1-20261208T2326Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-08T23:38:43.008483Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -52884,6 +53097,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:e46a6ce62fce360eb17d55cc113429bbf42c35bcdde7c08dad3c3f9289bf191f",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:0236c091c4b23db9642714bfad7b1bea4846cfa0c750b66c86a0ab3649e26d6f"
+        ],
+        "artifact": [
+          "artifact:0dc6b00b2f02d70db555e48654e1952559ede2ac2f510ac2d0c216756ef12e43"
+        ],
+        "question": [
+          "question:capacity-projected-spacetime-counting"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c7695907e613c92ecc80390f6726ec73e275c389",
+        "path": "lab/factory/work/PROJCOUNT26-A1/W2-PROJCOUNT26-A1-20261208T2326Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-08T23:38:43.008483Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:e46eb365bff74c7cd639249fb70df08d4f6607cf0a5aef5f65eda3226a16e505",
       "predicate": "broader_concept",
       "roles": {
@@ -55640,5 +55877,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "0fbe5e80ea7a5a6dbe89249a4cf00890d96ad051f3690383c1488bcdf03f189a",
-  "content_sha256": "b0fab82e0d3e0461dffbc8bb89ac607fa059c5633fc75eda83630830c138753f"
+  "content_sha256": "d3dacdbbcb097d2e9a9d8a84c09b6d2f8d9c873753f25a0c64b6384ba47f8db0"
 }

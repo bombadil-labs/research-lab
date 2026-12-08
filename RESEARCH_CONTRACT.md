@@ -18,9 +18,47 @@ Half-formed ideas may remain half-formed. They do not need a premature theorem,
 and they do not automatically authorize an experiment. Preserve failed
 translations without treating them as a refutation of every related idea.
 
-## Bound the investigation before doing it
+## Pursue a substantial question through checkpoints
 
-For each admitted study, state:
+On December 8, 2026, Myk identified the pressure to choose "safe undergrad-style
+chunks of work rather than engaging deeply with the frontier." Choose work for
+the consequential uncertainty it addresses. An investigation can require
+several reviewed tasks or rounds, and its central question can remain open at
+a checkpoint. Bound the next commitment of effort and the claims supported by
+its evidence; do not shrink the scientific objective merely to guarantee a
+tidy completion.
+
+Locate the question against the nearest relevant primary results. Distinguish
+an open problem, a new application or construction, an unresolved empirical
+question, and something merely unfamiliar to the lab. When that distinction
+is unknown, a source investigation can be the first checkpoint. A familiar
+lemma or small example can be decisive when it removes a real obstruction.
+Difficulty, experiment size and the label "frontier" do not establish value.
+If a short source check already answers the proposed question, use that answer
+without commissioning a separate validation project unless a concrete
+uncertainty warrants it.
+
+Keep the substantial question, current bottleneck and next decision visible
+in the existing proposal, frozen packet and synthesis. The first checkpoint
+may develop a proof, investigate a mechanism, build a needed construction,
+test a conjecture or establish which problem is worth pursuing. State what its
+possible outcomes would change. Later steps should respond to reviewed
+evidence; an exhaustive roadmap or a promised positive result is unnecessary.
+Baseline reproductions and calibration examples belong inside that effort
+when they prepare it. Make them separate projects only when their own answer
+has a consequential use.
+
+Each checkpoint leaves a usable record of results, failed approaches, partial
+arguments and remaining uncertainty. A counterexample, a sharply localized
+obstruction or a justified change of approach can be meaningful progress even
+when the original conjecture fails. Inconclusive work must say what was learned
+and what remains undecided; time spent, a completed grid or a polished report
+alone does not establish progress. Review the contribution to the larger
+question separately from whether the hypothesis succeeded.
+
+### Bound the next admitted step
+
+For each admitted step, state:
 
 1. The exact question, domain, objects, observables and quantifiers.
 2. The primary sources and versions, including the declarations actually read.
@@ -66,9 +104,20 @@ applicable task’s records and assessment rules.
 ## Finish, narrow or stop
 
 A negative finding can successfully complete a bounded study. Synthesis keeps
-both positive and negative reviewed findings and records what changed. Preserve
-pending, distinct siblings unless the actual stop or no-leverage rule applies.
-Do not extend a program indefinitely to avoid an honest stopping decision.
+both positive and negative reviewed findings and records what changed for the
+substantial question. Distinguish reaching a checkpoint from closing the
+investigation: identify the next worthwhile within-scope step, or explain why
+the evidence warrants completion, a pause or abandonment. A finished first test
+alone is not intellectual exhaustion. Preserve pending, distinct siblings
+unless the actual stop or no-leverage rule applies. Do not extend a program
+indefinitely to avoid an honest stopping decision.
+
+Use the existing same-question continuation, independent review and checkpoint
+round mechanisms. Keep accumulated positive and negative evidence and the
+actual parent lineage together; a new ticket cannot reset a scientific failure.
+Existing accepted slates and frozen packets retain their stated limits,
+including an explicit terminal stop. This guidance does not retroactively
+extend their scope.
 
 The task packet and live gateway rules govern effort, no-leverage and exhaustion
 checks. New unrelated directions require human approval; fallow ideas, discovery

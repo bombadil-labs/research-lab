@@ -90,8 +90,10 @@ artifacts or descendants reject the **whole** transition; nothing is partially
 published. No subsequent `complete` command is needed.
 
 Likewise `decision` accepts `data.finalize: true` with its exact decision artifact.
-The question decision and planner completion happen together. Existing two-step
-commands remain supported for backward compatibility, with recovery as above.
+The question decision and planner completion happen together. For renewal that
+also leaves admitted next-round work, use the explicit handoff below. Existing
+two-step commands remain supported for older admissions and recovery; planners
+admitted under `atomic-finalize-v1` must finalize in the handoff command.
 
 If a gateway crashes after committing POOL but before writing the standalone
 receipt, replay the **identical command ID/content**. The host recovers its embedded
@@ -102,6 +104,99 @@ The host rebuilds facts and preserves the exact original command and artifacts.
 If the command is rejected, reread state and submit any revised request with a
 new ID; resolve an unknown receipt before resubmitting. A missing receipt is
 not authorization to start work. Non-atomic handoffs and recovery remain strict.
+
+## Atomic round renewal
+
+A completed checkpoint can leave the broader question unresolved. Use ordinary
+`enqueue` with `finalize: true` to continue within the current round. The six-unit
+round limit and the two-unit no-leverage pause still apply. A new checkpoint does
+not by itself justify opening a new round.
+
+When the round needs reviewed renewal, the owned plan/synthesis can submit one
+`decision` with `action: "renew"`, `finalize: true`,
+**`renewal_handoff: "atomic-descendants-v1"`**, and `tasks`. This explicitly combines
+the existing renewal gate and descendant admission in one transaction. Prefer
+one next-round planning task when the next scientific test still needs design;
+a frozen research/discovery checkpoint or publication task is also supported.
+The one-to-four descendant bound is unchanged.
+
+The renewal must name the latest completed independent review recording
+`decision_leverage: "meaningful"`; that review cannot already have been spent
+on renewal. A narrow, negative or still-incomplete result can support meaningful
+progress when the review explains how it changes the next research decision.
+Repeating a resolved falsifier or merely moving to another ticket is not progress.
+The question must remain authorized, the no-leverage threshold must not have
+been reached, and no other work on that question may be running. Resolve pending
+earlier-round scientific tasks before renewal: the command does not migrate
+their round or make them claimable in the new one.
+
+Commit the original planner's REPORT/RESULT and next-task packet first. RESULT
+must carry the original identity, `no_continuation: false`, and the actual
+`frozen_packet_path` or `frozen_packet_paths`. Every child must retain the exact
+renewal review task and result commit in its parent references, as well as any
+other completed sources it uses. Scientific parents need their independent
+review. Each child's `packet_ref` must pin a host-read packet in the planner's
+artifact commit. The optional child `round` must equal the new question round;
+omit it to inherit that round. The gateway also records the completed planner
+and its exact artifact commit in each child's lineage.
+
+Example shape, with actual admitted identities and immutable pins substituted:
+
+```json
+{
+  "schema": "lab-command-v1",
+  "id": "W2-renew-round-UNIQUE",
+  "type": "decision",
+  "expected_revision": 123,
+  "task_id": "EXACT_OWNED_SYNTHESIS",
+  "lease_token": "CURRENT_ADMITTED_TOKEN",
+  "generation": 1,
+  "data": {
+    "action": "renew",
+    "finalize": true,
+    "renewal_handoff": "atomic-descendants-v1",
+    "review_task_id": "EXACT_LATEST_MEANINGFUL_REVIEW",
+    "artifact": {
+      "branch": "research/project-coordination",
+      "commit": "EXACT_40_CHARACTER_PLANNER_COMMIT",
+      "report_path": "lab/factory/decisions/EXACT_OWNED_SYNTHESIS/EXACT_RUN/REPORT.md",
+      "result_path": "lab/factory/decisions/EXACT_OWNED_SYNTHESIS/EXACT_RUN/RESULT.json"
+    },
+    "tasks": [{
+      "id": "EXPLICIT_NEXT_ROUND_PLAN",
+      "kind": "plan",
+      "question_id": "SAME_AUTHORIZED_QUESTION",
+      "origin": "continuation",
+      "lineage_reason": "The cited review identifies the unresolved mechanism and the next discriminating test.",
+      "parent_task_ids": ["EXACT_LATEST_MEANINGFUL_REVIEW"],
+      "parent_result_commits": ["EXACT_40_CHARACTER_REVIEW_COMMIT"],
+      "dedupe_key": "UNIQUE_NEXT_CHECKPOINT_KEY",
+      "task": "Design the next checkpoint within the original question using the frozen planning remit.",
+      "success": "Pin a discriminating test, its assumptions, useful partial outputs and checkpoint decision.",
+      "stop": "If the proposed route cannot distinguish the alternatives, record the obstruction for a continuation or stop assessment.",
+      "packet_ref": {
+        "branch": "research/project-coordination",
+        "commit": "EXACT_40_CHARACTER_PLANNER_COMMIT",
+        "path": "lab/factory/decisions/EXACT_OWNED_SYNTHESIS/EXACT_RUN/NEXT_PLAN.md"
+      }
+    }]
+  }
+}
+```
+
+An accepted receipt records the new `round` and `enqueued_task_ids`. It advances
+the round once, admits the named descendants, completes the current planner and
+releases its slot together. The next task must still be claimed normally. A bad
+packet, lineage, round, review or scope rejects the whole command without spending
+the review or opening a round. Resolve an unknown receipt by replaying the exact
+command; never submit a second renewal to repair a missing receipt.
+
+Historical `decision(action="renew")` commands without the explicit marker keep
+their original effects for replay and recovery: they do not create descendants.
+Under atomic planner finalization they can leave a ready question with no next
+task, because the completed planner can no longer enqueue. Use the explicit
+renewal handoff for new rounds; do not hand-edit state or reinterpret an old
+receipt as authorization for a missing task.
 
 ## Scope and verification
 

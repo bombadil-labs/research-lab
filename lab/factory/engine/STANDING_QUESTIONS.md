@@ -47,7 +47,7 @@ the question and increment the register version when it changes.
 
 These entries are **proposal authority only**. They are not POOL research
 questions, unprocessed research intake, ready tasks, or consumption of the
-four-active-question budget. An open standing question neither keeps the lab
+configured active-question budget. An open standing question neither keeps the lab
 artificially busy nor reopens a stopped project. Ordinary reviewed continuations
 within an already approved project still follow the existing automatic rules.
 The accepted frozen option still needs either a gateway-accepted delegated
@@ -95,9 +95,11 @@ Normally offer two to four genuinely different investments across standing
 questions when defensible candidates exist. A singleton remains valid when
 the coverage explains why the other directions have no worthwhile ready
 candidate; do not manufacture options to satisfy a quota. Prefer an
-underexplored question when its expected learning is comparable. Recent success,
-easy source access and a convenient next lemma are not sufficient reasons to
-keep extending the same line.
+underexplored question when its expected learning is comparable. Preserve
+productive depth: a substantive unresolved next step in an established line
+can merit sustained attention. Recent success, easy source access and a
+convenient next lemma are not sufficient reasons to keep extending the same
+line; breadth is not a requirement to rotate topics after every checkpoint.
 
 In the existing `expected_insight` and `difference_from_prior_work`, identify
 the consequential uncertainty, decision or reusable capability the study could
@@ -107,9 +109,38 @@ use: a blocked construction, a disputed explanation, a missing contract or a
 bounded reader-facing product. Batch neighboring explanatory slices into that
 product instead of assigning each its own research/review/synthesis cycle.
 
+### Make the research question larger than its first checkpoint when warranted
+
+Myk's further December 8 clarification calls for deep engagement with the
+frontier. Follow the
+[research contract](../../../RESEARCH_CONTRACT.md#pursue-a-substantial-question-through-checkpoints).
+First identify the consequential unresolved target and what the nearest primary
+sources and competitive methods already settle. Treat uncertainty about prior
+art explicitly; unfamiliarity to the lab is not evidence of an open problem.
+An ambitious proposal can have a substantial risk of failure and still deserve
+selection when its possible outcomes would change an important decision.
+
+Use the existing fields to keep the target distinct from the first commitment:
+
+| Field | What to communicate |
+| --- | --- |
+| `question` / `expected_insight` | The substantial question, its domain and what resolving it could make understandable or possible |
+| `difference_from_prior_work` | The remaining bottleneck after existing results, including relevant prior art and contrary evidence |
+| `first_test` | The first bounded inquiry and how its outcomes discriminate between live possibilities or prepare a necessary next step |
+| `stop` | The checkpoint's effort bound, evidence for continuing or changing approach, and conditions for terminating the proposed route |
+
+The first test may be reconnaissance, construction or proof development, with
+honest partial or negative outputs. It need not solve the whole question.
+Avoid an automatic "one unit, then terminal synthesis" design unless that
+unit can answer the intended question or the investment itself is deliberately
+limited to a standalone result. A small model can calibrate an investigation;
+larger grids or more complicated notation alone do not make its continuation
+worthwhile. Plan later steps from reviewed evidence, without a mandatory
+roadmap, extra artifact or promise of novelty.
+
 Use the latest relevant synthesis plus its subsequent delta; the 128-reference
 limit is a ceiling, not a target. Do not re-audit the full archive merely to
-recommend the next small study. Record this comparison in existing fields;
+recommend the next investigation. Record this comparison in existing fields;
 there is no new schema, scoring service, required experiment or hard topic quota.
 If no defensible option remains, preserve that finding and report it through
 the existing exhaustion process rather than inventing work.
@@ -185,13 +216,13 @@ For newly admitted standing-question ideators, JSON uses the following shape
   "options": [
     {
       "id": "<stable-option-id>",
-      "question_id": "<new-bounded-project-id>",
-      "question": "The bounded project question in ordinary language.",
-      "first_test": "A source-defined discriminating test with controls.",
-      "stop": "A concrete stopping or falsification condition.",
-      "standing_question_ids": ["SQ-RH-UNDERSTANDING"],
-      "expected_insight": "What this could make understandable.",
-      "difference_from_prior_work": "Why this is a distinct use of the prior findings.",
+      "question_id": "<new-project-id>",
+      "question": "The substantial unresolved question and its scientific scope.",
+      "first_test": "The first bounded inquiry, relevant controls and how its outcomes affect the larger target.",
+      "stop": "The first checkpoint's effort bound, evidence for continuation or a change of approach, and conditions that end the route.",
+      "standing_question_ids": ["<open-id-from-the-admitted-register>"],
+      "expected_insight": "What could change in our understanding or ability to construct something, including useful failure.",
+      "difference_from_prior_work": "What prior work already settles and which consequential uncertainty remains.",
       "graph_contribution": "The prospective reusable contribution, or none anticipated.",
       "evidence_task_ids": ["<completed-task-id>"]
     }

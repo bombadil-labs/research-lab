@@ -95,6 +95,11 @@ The later standing rule above governs new provisioning.
 5. Publish substantive v4 checkpoints and exact REPORT/RESULT/METHODS artifacts
    under the assigned run, then wait for accepted completion. A source-supported
    rejection or narrowing is a valid outcome. No automatic claim promotion.
+   For result reviews, apply the [research contract](../../../RESEARCH_CONTRACT.md)
+   and [leverage guidance](../WORKER_POOL.md#throughput-and-scientific-restraint)
+   to the exact frozen question and intended use: assess contribution separately
+   from correctness, allowing meaningful negative and partial findings. Do not
+   invent a larger target or impose a new one on an older packet.
 6. Complete/fail/interrupt/fence retires the identity once ownership ends. Retain
    the worker, grant, command lane and source observations for deterministic
    replay and token-bound noncanonical late evidence. No execution/run identity

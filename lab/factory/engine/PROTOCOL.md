@@ -233,6 +233,22 @@ After admitted research completion, the machine queues a different-worker exact-
 
 An owned synthesis/plan task can send enqueue, with data.tasks of bounded descendants. Each stays within its authorized question, identifies completed parent tasks and immutable result commits, origin=continuation, lineage_reason, task, success, stop, dedupe_key and resource_keys. A new task or method within existing work does not require another user approval. Semantic adequacy of the lineage remains a review judgment; the code validates structural lineage and scope.
 
+Use `enqueue` with `data.finalize: true` for continuation in the current round.
+For reviewed round renewal with an admitted next step, use `decision` with
+`data.action: "renew"`, `data.finalize: true`,
+`data.renewal_handoff: "atomic-descendants-v1"`, the latest unspent meaningful
+`data.review_task_id`, the exact planner `data.artifact`, and one to four
+`data.tasks`. The same descendant and frozen-packet validation applies, with
+each child retaining that review's task ID and immutable result commit. Children
+inherit the new round; they cannot relabel or migrate earlier-round tasks. The
+question must remain authorized and pass the existing no-leverage and no-active-
+work renewal guards. Round advancement, descendant admission and planner
+completion share one transaction. A ready next-round task still needs an accepted
+claim; the six-unit round budget is unchanged. See the
+[exact atomic renewal command](PLANNER_HANDOFFS.md#atomic-round-renewal).
+Unmarked historical renewal commands preserve their original replay/recovery
+effects and do not implicitly create new work.
+
 intake activates only an actual user/front-desk INBOX entry marked intent=research, not fallow/hold. It creates a bounded planning task.
 
 `ideate` requires a completed synthesis recording `no_continuation=true` and

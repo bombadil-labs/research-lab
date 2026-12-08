@@ -133,7 +133,9 @@ apply only within their recorded conditions.
    independent-review-first order. Age breaks priority ties. Every
    dependency must be satisfied at its recorded commit; failed dependencies
    block descendants. Perform one substantive task per wake, including the
-   admitted continuation of that same task. Do not create cosmetic work.
+   admitted continuation of that same task. This bounds execution and attribution
+   per wake, not the lifetime of the study: preserve its question across
+   checkpoints and reviewed continuations. Do not create cosmetic work.
 4. Before substantive searching or computing, submit one immutable
    `lab-command-v1` claim on your registered lane with the actual current
    `expected_revision`, task ID, fresh command ID and run ID. Check its receipt
@@ -156,11 +158,14 @@ apply only within their recorded conditions.
    the method-policy version pinned by admission, including METHODS sidecars
    when required. Work within the available runtime and scope; checkpoint
    partial results honestly.
-8. Commit REPORT/RESULT, required BUNDLE/METHODS/code and actual receipts to the
-   unique run path. Verify immutable Git readback, current ownership and question
-   authorization before submitting completion. Fenced or cancelled workers
-   preserve partial files and use the permitted orphan/late-evidence path;
-   they do not publish a canonical completion under lost rights.
+8. Lead scientific reports with the question, what the result changes, and the
+   uncertainty remaining; row and control counts describe coverage, not
+   significance. Commit REPORT/RESULT, required BUNDLE/METHODS/code and actual
+   receipts to the unique run path. Verify immutable Git readback, current
+   ownership and question authorization before submitting completion. Fenced or
+   cancelled workers preserve partial files and use the permitted
+   orphan/late-evidence path; they do not publish a canonical completion under
+   lost rights.
 9. Submit the exact artifact through the gateway and verify acceptance.
    Research completion means **completed / unreviewed**, never approved. The
    accepted transition creates one deduplicated exact-commit independent review;
@@ -185,11 +190,30 @@ recoverability without inventing scheduler certainty.
 
 ## Throughput and scientific restraint
 
-The former four-investigations-per-day cap is removed. Up to four questions may
-be active. Each receives six research units per checkpoint round. A different
-worker's review plus admitted synthesis can renew a round only with a meaningful
-new finding and a materially different next falsifier within the user's original
-scope. No human approval is required merely because units were used.
+The former four-investigations-per-day cap is removed. Current CONTROL sets how
+many questions may be active. Each receives six research units per checkpoint
+round. A different worker's review plus admitted synthesis can renew a round
+only with a meaningful new finding and a materially different next falsifier
+within the user's original scope. No human approval is required merely because
+units were used.
+For a new round, use [atomic round renewal](engine/PLANNER_HANDOFFS.md#atomic-round-renewal)
+so the renewal also hands off the verified next step before its planner closes.
+
+Follow [substantial questions through checkpoints](../../RESEARCH_CONTRACT.md#pursue-a-substantial-question-through-checkpoints).
+A bounded unit is a commitment within that investigation; it need not settle
+the whole question. Keep the objective and accumulated evidence visible as
+milestones change. Compare the next step's expected learning and opportunity
+cost with actual alternatives. Continue a productive established line when it
+merits the effort; underexploration breaks comparable-value ties, rather than
+requiring topic rotation.
+
+Reviewers assess `decision_leverage` from what the evidence changes for that
+question. A rigorous failed approach that rules out a live route, or usable
+partial structure supporting the next discriminating step, can provide
+meaningful leverage without a positive result. Correctness of a known fact,
+artifact volume and confident labels alone do not establish leverage. Record
+no-leverage when nothing consequential changed; never inflate a verdict or
+relabel empty work to renew a round.
 
 Two consecutive no-leverage research units pause the route regardless of
 remaining units. Duplicates, circular restatements and failed routes are not

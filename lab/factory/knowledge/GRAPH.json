@@ -1546,6 +1546,15 @@
       }
     },
     {
+      "id": "artifact:7630daa7b935725e3e950ea9b2b3e0c3ae27b555db345eb26dc9f8263f8741ad",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "7028246757fcd18b3a05626b91cbd527e0edb57c",
+        "path": "lab/factory/work/THICKAVG26-A1/W3-THICKAVG26-A1-20261208T1349Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:76f3d6efea75f9e17ecbd5ff58e0aee93c2ddda922c01c891e08841abbbf6d1c",
       "kind": "ArtifactRevision",
       "ref": {
@@ -7009,6 +7018,40 @@
       ]
     },
     {
+      "id": "claim:2d6470bcdd8559951bef20e332196636d3ceddb4024340be416fedd31da75d82",
+      "kind": "ClaimRevision",
+      "logical_id": "thickavg26-a1-c4-controls",
+      "statement": "In the frozen C4 integer-pair controls, all 64 triangle budgets and uniform baseline projections pass. Twelve of 48 nontrivial rows leak with nonuniform weights; 36 remain zero. Uniform changes and the vanishing T2 character factor retain cancellation.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Only the declared C4 modes, two T2 sets, two coefficient vectors and four patterns"
+      },
+      "assumptions": [
+        "Exact integer hinge values at a=6, b=2, t=0; phase i^(-k(s+u))"
+      ],
+      "limitations": [
+        "Not actual arithmetic data or source counterexamples",
+        "Source normalization and E0 signs omitted; no universal leakage claim"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "862250660731fba15225d68f357ca8531115ed52",
+          "path": "lab/factory/work/THICKAVG26-A1/W3-THICKAVG26-A1-20261208T1349Z-v1/CENSUS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "862250660731fba15225d68f357ca8531115ed52",
+          "path": "lab/factory/work/THICKAVG26-A1/W3-THICKAVG26-A1-20261208T1349Z-v1/census.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "862250660731fba15225d68f357ca8531115ed52",
+          "path": "lab/factory/work/THICKAVG26-A1/W3-THICKAVG26-A1-20261208T1349Z-v1/SOURCE_LEDGER.md"
+        }
+      ]
+    },
+    {
       "id": "claim:2d77d5c3734cf49ae3227237aacd34e7c0de78fd3a10de2acf984c3fdcaa22c5",
       "kind": "ClaimRevision",
       "logical_id": "READLAB26-local-coverage-boundaries",
@@ -9518,6 +9561,36 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "a87f1a8a2678923695ddb8ed0d9576935e1f6686",
           "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/eca54_output.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:70280915a7022e186106eae086fd493e14f7cfe7bf20d3afa615085923476386",
+      "kind": "ClaimRevision",
+      "logical_id": "thickavg26-a1-source-projection",
+      "statement": "Written B2.08\u201310 separates exact subgroup filtering of common thick amplitudes from a Lipschitz thick-weight replacement and a separately bounded thin-position deletion, each priced by b/x per layer under the source assumptions.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Pinned written B2.04\u201310 and full proofs; finite abelian group and arithmetic layer"
+      },
+      "assumptions": [
+        "T2 subset A0, common a_t,b, finite subgroup, positive weights, exact local conditions and cutoffs",
+        "x>=3, b'X'<=xb, |a_t/b-x|<=1, source thin bound and two cost inequalities"
+      ],
+      "limitations": [
+        "Not a unique necessary algorithmic order; raw weighted averaging remains possible",
+        "No new prime estimate, source certification, Lean compilation or actual host evaluation"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "862250660731fba15225d68f357ca8531115ed52",
+          "path": "lab/factory/work/THICKAVG26-A1/W3-THICKAVG26-A1-20261208T1349Z-v1/SOURCE_LEDGER.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "862250660731fba15225d68f357ca8531115ed52",
+          "path": "lab/factory/work/THICKAVG26-A1/W3-THICKAVG26-A1-20261208T1349Z-v1/SOURCE_MANIFEST.json"
         }
       ]
     },
@@ -26760,6 +26833,11 @@
       "id": "question:rh26-theta-coinvariant-descent",
       "kind": "Question",
       "question_id": "rh26-theta-coinvariant-descent"
+    },
+    {
+      "id": "question:rh26-thick-weight-uniformization-projector",
+      "kind": "Question",
+      "question_id": "rh26-thick-weight-uniformization-projector"
     },
     {
       "id": "question:rh26-three-repair-common-witness-interface",
@@ -44181,6 +44259,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:86240784a9377d28857000ddc58e780a222e832b1893191271cba3dc4f9a671d",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:2d6470bcdd8559951bef20e332196636d3ceddb4024340be416fedd31da75d82"
+        ],
+        "artifact": [
+          "artifact:7630daa7b935725e3e950ea9b2b3e0c3ae27b555db345eb26dc9f8263f8741ad"
+        ],
+        "question": [
+          "question:rh26-thick-weight-uniformization-projector"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "7028246757fcd18b3a05626b91cbd527e0edb57c",
+        "path": "lab/factory/work/THICKAVG26-A1/W3-THICKAVG26-A1-20261208T1349Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-08T13:57:59.888484Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:8634dbd74b56048267265e6682411216ebe6517371b833cfb763c8b03f7dcd87",
       "predicate": "reported_in",
       "roles": {
@@ -49813,6 +49915,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:c65ed0f094c771b2991e9c1b7ad42389c6d3de4d72c5c84fd8835cb2a4d55a93",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:70280915a7022e186106eae086fd493e14f7cfe7bf20d3afa615085923476386"
+        ],
+        "artifact": [
+          "artifact:7630daa7b935725e3e950ea9b2b3e0c3ae27b555db345eb26dc9f8263f8741ad"
+        ],
+        "question": [
+          "question:rh26-thick-weight-uniformization-projector"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "7028246757fcd18b3a05626b91cbd527e0edb57c",
+        "path": "lab/factory/work/THICKAVG26-A1/W3-THICKAVG26-A1-20261208T1349Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-08T13:57:59.888484Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:c6732157c8940cf386840903ba4df01db6688fcfd47c4498f7b587b011a943eb",
       "predicate": "assessed_method",
       "roles": {
@@ -55070,5 +55196,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "0fbe5e80ea7a5a6dbe89249a4cf00890d96ad051f3690383c1488bcdf03f189a",
-  "content_sha256": "e4854fba95028c2925a37719f8c0ff70d76cf6a95b9e70a43aba6e3b583fa619"
+  "content_sha256": "57bea60b40a1aa06707d90fd2b6a278915f698ed6166e52935e367badd30398d"
 }

@@ -1,5 +1,14 @@
 # Dual-mode wake policy for hourly W1/W2/W3
 
+**Broader research agenda (December 8):** for new ideation admitted against
+standing-question register version 2 or later, follow
+[the agenda comparison](STANDING_QUESTIONS.md#compare-opportunities-across-the-agenda)
+and [selection guidance](PROPOSAL_SELECTION.md). Consider all open questions,
+compare accumulated learning across research lines, and propose genuinely
+different investments where worthwhile. RH comprehension is one available
+direction. Existing admissions and accepted slates retain their original pins;
+do not rewrite or interrupt their frozen work to adopt the new agenda.
+
 **Visitor-first reviews (December 3):** follow
 [REVIEW_DISPATCH.md](REVIEW_DISPATCH.md) when its trusted opt-in is enabled.
 After resolving pending receipts/ownership, and immediately after an accepted

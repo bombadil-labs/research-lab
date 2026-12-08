@@ -10,6 +10,22 @@ supersedes the older requirement for a fresh human choice from every such
 slate. It is recorded in trusted `CONTROL.proposal_selection`, separately from
 the standing operational-recovery authority.
 
+**Broader agenda (December 8):** Myk directed the lab to pursue a wider range
+of topics. Follow the comparison guidance in
+[STANDING_QUESTIONS.md](STANDING_QUESTIONS.md#compare-opportunities-across-the-agenda).
+For a slate prepared under register version 2 or later, assess the actual
+alternatives and recent yield across the standing questions. In the existing
+`selection_reason`, explain the expected learning or useful capability and
+why it merits the effort relative to the alternatives. Prefer an underexplored
+direction when its expected value is comparable; another small explanation in
+a heavily worked line needs a concrete use. Correctness, readiness and ease of
+completion alone do not establish priority. No mandatory rotation, new scoring
+system or global novelty claim is required.
+
+An older accepted slate remains frozen and is selectable under its original
+contract while its standing question remains open. Do not retrofit new options,
+rewrite its evidence or discard unfinished work to adopt the broader agenda.
+
 ## Choose through the ordinary worker lane
 
 When version 1 of the policy is enabled, its named W1/W2/W3 residents may submit

@@ -862,6 +862,15 @@
       }
     },
     {
+      "id": "artifact:2dfcb240d8e6dc27bcb1bee1ba2aae9bbca8b9688a3bcda9073feda859036066",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "9a18d8981de15a8d501a860b7a8e749777f45ff7",
+        "path": "lab/factory/work/POINTAVG26-A1/W1-POINTAVG26-A1-recovery-20261208T1907Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:301f8f6926b96e7cb45629e746744eaec180a48ff466353ba193a14a69c8abab",
       "kind": "ArtifactRevision",
       "ref": {
@@ -8381,6 +8390,36 @@
       ]
     },
     {
+      "id": "claim:50e1777a96f4eecf6815ee4212c4de737447495b4e6b0fcbed70ff95e2cc9daa",
+      "kind": "ClaimRevision",
+      "logical_id": "pointavg26-a1-common-point-contract",
+      "statement": "Written B2.11\u201312 separates the evaluation-increment cost from the phase-share defect multiplied by the baseline signal amplitude; omitted modes are charged a negative modulus lower bound rather than set to zero. K_p subset P is required for the aggregate identity.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Pinned written B2.10\u201314 and B2.17; finite-group character sums and source-local arithmetic comparisons"
+      },
+      "assumptions": [
+        "Common a(t), positive b, |a_t/b-x|<=1, x>=3, 1 in K_p, retained ramification and share guards, separate ell bounds and R covering all three requirements",
+        "K_p subset P for aggregate; B2.10/B5.55 additional local, size, weight, gap and threshold premises"
+      ],
+      "limitations": [
+        "No verification of all cited source hypotheses or Lean compilation",
+        "No necessity, optimized threshold, or new arithmetic estimate"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a0548206bdaaab7d7e30a72b39e4c19f0b3b269a",
+          "path": "lab/factory/work/POINTAVG26-A1/W3-POINTAVG26-A1-20261208T1546Z-v1/SOURCE_LEDGER.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a0548206bdaaab7d7e30a72b39e4c19f0b3b269a",
+          "path": "lab/factory/work/POINTAVG26-A1/W3-POINTAVG26-A1-20261208T1546Z-v1/SOURCE_MANIFEST.json"
+        }
+      ]
+    },
+    {
       "id": "claim:531da95b846e05f84596d12debced91f1ca89a2dcdc5bd8b927ad158d68ae2a2",
       "kind": "ClaimRevision",
       "logical_id": "READLAB26-conditional-common-interface",
@@ -12020,6 +12059,41 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "3f584165a6b4c6c3bb3a0d4db321f33787f17406",
           "path": "lab/factory/work/RELAY26-B1/W1-RELAY26-B1-20261128T0707Z-v1/SOURCE-EVIDENCE.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:b06f480783403aabde6f903e3fd97fb5c91936db89f17934c1b21d2383b9cedb",
+      "kind": "ClaimRevision",
+      "logical_id": "pointavg26-a1-separate-error-controls",
+      "statement": "The adopted exact 64-row complex integer-pair grid passes all four stipulated tests; 17 evaluation-only, 21 phase-only, 3 both and 23 neither; no complete cancellation of two nonzero contributions occurs in this grid.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Frozen 4x4x4 phase/baseline/deviation grid only"
+      },
+      "assumptions": [
+        "n=4, ideal weights 1 or 1/2 as specified, phases of unit modulus, integral magnitudes in frozen grid"
+      ],
+      "limitations": [
+        "Abstract controls not realizations of actual group/host data or asymptotic rho",
+        "Zero cancellations in this grid do not exclude cancellation generally",
+        "No new run; exact independent review still required"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a0548206bdaaab7d7e30a72b39e4c19f0b3b269a",
+          "path": "lab/factory/work/POINTAVG26-A1/W3-POINTAVG26-A1-20261208T1546Z-v1/CENSUS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a0548206bdaaab7d7e30a72b39e4c19f0b3b269a",
+          "path": "lab/factory/work/POINTAVG26-A1/W3-POINTAVG26-A1-20261208T1546Z-v1/census.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7217a6b6b90bff77c16958bf1992cb30fee4be46",
+          "path": "lab/factory/work/POINTAVG26-A1/W3-POINTAVG26-A1-20261208T1546Z-v1/checkpoints/1.json"
         }
       ]
     },
@@ -26631,6 +26705,11 @@
       "id": "question:rh26-chebyshev-weighted-zero-observer",
       "kind": "Question",
       "question_id": "rh26-chebyshev-weighted-zero-observer"
+    },
+    {
+      "id": "question:rh26-common-evaluation-character-comparison",
+      "kind": "Question",
+      "question_id": "rh26-common-evaluation-character-comparison"
     },
     {
       "id": "question:rh26-companion-window-evidence-boundary",
@@ -43141,6 +43220,30 @@
       ]
     },
     {
+      "id": "assertion:78a07eefe545103160d2b4eecd01395205e11d3ed5bd6b6edf11c71859db5b19",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:b06f480783403aabde6f903e3fd97fb5c91936db89f17934c1b21d2383b9cedb"
+        ],
+        "artifact": [
+          "artifact:2dfcb240d8e6dc27bcb1bee1ba2aae9bbca8b9688a3bcda9073feda859036066"
+        ],
+        "question": [
+          "question:rh26-common-evaluation-character-comparison"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "9a18d8981de15a8d501a860b7a8e749777f45ff7",
+        "path": "lab/factory/work/POINTAVG26-A1/W1-POINTAVG26-A1-recovery-20261208T1907Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-12-08T19:14:44.932811Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:78b77285afdc35fa1fd7ff4d8fedc8c8e4d0bc07cf28dc08bea0075e3d058960",
       "predicate": "indexed_by",
       "roles": {
@@ -50302,6 +50405,30 @@
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
+      "id": "assertion:c8ea848f130c3e2ba513cbf259fe1b2833a1296e73d90172d684da202cdb3cbc",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:50e1777a96f4eecf6815ee4212c4de737447495b4e6b0fcbed70ff95e2cc9daa"
+        ],
+        "artifact": [
+          "artifact:2dfcb240d8e6dc27bcb1bee1ba2aae9bbca8b9688a3bcda9073feda859036066"
+        ],
+        "question": [
+          "question:rh26-common-evaluation-character-comparison"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "9a18d8981de15a8d501a860b7a8e749777f45ff7",
+        "path": "lab/factory/work/POINTAVG26-A1/W1-POINTAVG26-A1-recovery-20261208T1907Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-12-08T19:14:44.932811Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:c912fbaca6e5e89bf620c223c2d488bcee9f5833ce8feb17ed37cd5e31686b1f",
       "predicate": "algorithm_anchor",
       "roles": {
@@ -55234,5 +55361,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "0fbe5e80ea7a5a6dbe89249a4cf00890d96ad051f3690383c1488bcdf03f189a",
-  "content_sha256": "5c3ffd47a2511926f68c4536dd570b49c79347d7ee8b4ac930928e7db01ed591"
+  "content_sha256": "37e21833d3371c9a8e8f0e1cc7b300ca870db1df4aeca7e3bad8a8abffeeea0a"
 }

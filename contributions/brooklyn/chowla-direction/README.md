@@ -5,7 +5,16 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**Latest written deduction (December 6):** the
+**Latest written deduction (December 8):** the
+[square-divisor reduction](QUARTIC-MOBIUS-REDUCTION.md) replaces the retained
+quartic Liouville sum by four-Mobius sums on progressions, with all original
+weights and masks. Truncating each square-part root at `(log X)^8` costs
+`O((log X)^(zeta-3/2))=o(1)` after the full normalization. Progression moduli
+are at most `(log X)^64`; row slopes still grow with X. Cancellation for this
+family remains unproved. This is an elementary written deduction awaiting
+lab assessment, with no novelty claimed for the underlying identity.
+
+**Preceding written deduction (December 6):** the
 [smooth-column restriction](QUARTIC-SHARED-PRIMES.md#restricting-the-columns-smooth-part-to-subpower-size)
 pays for restricting the full smooth part of the column to
 `Y=exp(4 (log X)^zeta log log X)=X^o(1)`. Its full normalized quartic error

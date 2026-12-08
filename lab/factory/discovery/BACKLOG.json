@@ -1,8 +1,8 @@
 {
   "schema": "lab-discovery-backlog-v1",
   "authority": "proposal-only",
-  "version": 11,
-  "updated_at": "2026-12-07T14:30:50.109687Z",
+  "version": 12,
+  "updated_at": "2026-12-08T14:00:53.292179Z",
   "items": {
     "discovery:9966e36ce8568bbb7b63ef6e": {
       "id": "discovery:9966e36ce8568bbb7b63ef6e",
@@ -3013,6 +3013,137 @@
         "path": "lab/factory/discovery/scans/SCOUT-20261207-four-lane-v1.json",
         "blob_sha": "a67d903e3ae48ff0f48779e7cdd57bb6a17edfac"
       }
+    },
+    "discovery:5b870d44a39c81ba6e55ebba": {
+      "id": "discovery:5b870d44a39c81ba6e55ebba",
+      "work_id": "arxiv:2612.05893",
+      "aliases": [],
+      "history": [
+        {
+          "scan_id": "SCOUT-20261208-four-lane-v1",
+          "observed_at": "2026-12-08T14:00:06.188Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "a5acf595297097d40a734885bccf998c1b8fd4e3",
+            "path": "lab/factory/discovery/scans/SCOUT-20261208-four-lane-v1.json",
+            "blob_sha": "6eede8d2b3e1117d69ee69c07638ec1388fb11d9"
+          },
+          "candidate_digest": "801b98677df61c8456ba97fe5d75fd05f1e1ad35434725768f375c9d2367af43",
+          "source_id": "arxiv:2612.05893",
+          "source_version": "v1",
+          "claim_status": "preprint",
+          "disposition": "new"
+        }
+      ],
+      "current": {
+        "source": {
+          "id": "arxiv:2612.05893",
+          "version": "v1",
+          "title": "Diagnosing State Validity in Agent-Generated Code",
+          "url": "https://arxiv.org/html/2612.05893v1",
+          "published_at": "2026-12-03",
+          "accessed_at": "2026-12-08T14:00:06.188Z",
+          "locator": "Kaushik, Feldstein, P\u00eervu, Ray, Tsourides; versioned HTML header, abstract, \u00a71, \u00a73.1 Table 1, \u00a74.1\u20134.4 (including Twin Echo Relay and Twin Archive Audit / Survey Line cases), \u00a75.2 retrospective protocol, \u00a77.3 limitations; selected passages inspected, not all appendices; no code executed.",
+          "primary_read": "full-text",
+          "confidence": "primary-inspected"
+        },
+        "claim_status": "preprint",
+        "source_claim": "The authors show 15 agent-generated exact optimization programs on seven tasks accepted by their original hidden-test verifiers but incorrect on valid inputs. Eight have specific diagnosed state defects: six localized retention or transition interventions restore the witness value and two exhibit merged or omitted histories without a restoring intervention. In \u00a74.3 a six-slot minimization witness has two histories with equal stored state but residual optima 9 and 11; a separate maximization witness has an optimal erasure history that cannot be represented at all. The authors distinguish this omission from a collision. In \u00a71 a score-ranked cap discards the only partial history eligible for a valuable final step. All edits are witness-specific, not global correctness proofs. The selected retrospective sample does not estimate prevalence or prospective detection performance.",
+        "lab_inference": "The paper supplies a useful external negative-control family for operation/representation indexing: a representation may be adequate on realized tests but omit a continuation required by a different admissible operation. A collision diagnostic alone may miss representation coverage failures, and a high-scoring intermediate state is not necessarily the state with the most valuable accessible futures. Possible transfer to the lab's summary-collision and representation-interface-gate methods, without implying a new CA theorem or that the graph currently has this defect.",
+        "prior_art_baseline": "Dynamic programming, dominance and state abstraction already justify merging/pruning only under appropriate future-task equivalence; \u00a71 relates this to fault localization and counterexample-guided abstraction refinement. The lab already has summary-collision and representation-interface gates; added value would be the explicit distinction between an omitted feasible history and a collision, plus independent task-oracle evidence and retention controls, not rediscovery of sufficient-state theory.",
+        "contribution_kind": "negative-result",
+        "concepts": [
+          "summary collision",
+          "representation coverage",
+          "observer dependence",
+          "accessible continuations",
+          "pruning",
+          "state validity",
+          "independent evidence"
+        ],
+        "algorithm_anchors": [
+          "dynamic programming",
+          "Partition refinement",
+          "counterexample-guided abstraction refinement",
+          "beam search",
+          "exhaustive oracle"
+        ],
+        "mappings": [
+          {
+            "from": "legal partial histories with residual optimization tasks",
+            "to": "represented search states and retention decisions",
+            "relation": "A directional proposed audit maps each legal history to a represented state or an explicit omission; check equal represented histories against residual task behavior, and separate feasible-history coverage and dominance checks.",
+            "preconditions": [
+              "Freeze task rules, admissible continuations, reachable domain and objective; distinguish legal coverage from all possible raw histories; independent oracle or permitted plan evidence; account for dominance and feasibility."
+            ],
+            "losses": [
+              "State-equivalence alone cannot detect omitted histories; equal residual optima for one task need not preserve other outcomes; exact dominance guards may be costly. No arbitrary transport to CA, CRDT or Lean proof correctness."
+            ]
+          }
+        ],
+        "wetness": {
+          "axes": {
+            "memory_futurity": {
+              "level": 3,
+              "rationale": "The cap and omission witnesses concretely distinguish immediate score/history from reachable valuable continuation."
+            },
+            "remainder_closure": {
+              "level": 2,
+              "rationale": "An omitted action or merged history removes future-relevant distinctions; source-specific repair is not a general closure theorem."
+            },
+            "observer_representation": {
+              "level": 3,
+              "rationale": "Equal stored fields with unequal residual optima versus outright absence of a representable state are distinct, concrete failures."
+            },
+            "compositional_structure": {
+              "level": 2,
+              "rationale": "Transitions and residual task feasibility require state and dominance guards across successive choices."
+            },
+            "cross_domain_transfer": {
+              "level": 3,
+              "rationale": "Explicit negative-control taxonomy and independent oracle criteria could sharpen summary-collision and representation interface gates."
+            }
+          },
+          "exclusions": {
+            "frozen_short_cycle": {
+              "status": "not-applicable",
+              "rationale": "Finite optimization correctness, not a dynamical wetness classification."
+            },
+            "noise": {
+              "status": "not-applicable",
+              "rationale": "Deterministic legal task witnesses, not stochastic noise."
+            },
+            "ahistorical": {
+              "status": "pass",
+              "rationale": "Different partial histories change legal futures in source examples."
+            },
+            "trivial_reencoding": {
+              "status": "unknown",
+              "rationale": "Repair might simply preserve all histories or explode search; end-to-end cost remains unmeasured."
+            }
+          }
+        },
+        "first_test": {
+          "question": "Does the lab's summary-collision diagnostic distinguish a lost feasible state from two legal histories merged into one?",
+          "test": "If separately approved, freeze one tiny source-inspired exact optimization domain with legal history enumeration, one intentionally merged state, one omitted legal history, and a score-cap variant; compare a collision-only audit to an explicit coverage plus dominance/retention audit using a separately specified exhaustive oracle. No source code needed.",
+          "control": "Use a sufficient state representation and sound dominance pruning; equal immediate score alone is not the reference.",
+          "falsifier": "Stop if omission is already detected by the existing method under its declared scope, or if the omitted history is safely dominated and cannot affect the requested optimum. Witness repair alone must not be promoted to global correctness.",
+          "cost_estimate": "Small finite fixtures likely tractable but no measurements; include oracle specification/independent check, adaptation, exhaustive search, validation, state retention and failed-probe costs. Scaling and generalization unknown."
+        },
+        "disposition": "candidate",
+        "update_reason": "New December 3 preprint with exact versioned primary text and concrete witness taxonomy not previously indexed in backlog. Proposed test only.",
+        "standing_question_ids": [],
+        "aliases": []
+      },
+      "observed_at": "2026-12-08T14:00:06.188Z",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "a5acf595297097d40a734885bccf998c1b8fd4e3",
+        "path": "lab/factory/discovery/scans/SCOUT-20261208-four-lane-v1.json",
+        "blob_sha": "6eede8d2b3e1117d69ee69c07638ec1388fb11d9"
+      }
     }
   },
   "receipts": {
@@ -4178,6 +4309,163 @@
         "path": "lab/factory/DISCOVERY.json",
         "blob_sha": "b825de87ce89d9fdec253291f8f145d3edabda0f"
       }
+    },
+    "SCOUT-20261208-four-lane-v1": {
+      "schema": "lab-discovery-receipt-v1",
+      "scan_id": "SCOUT-20261208-four-lane-v1",
+      "status": "accepted",
+      "scan_digest": "857df2136043a97bf3a4011f4092d26e405c9c9be1e5e5aa3b5166305736bd1c",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "a5acf595297097d40a734885bccf998c1b8fd4e3",
+        "path": "lab/factory/discovery/scans/SCOUT-20261208-four-lane-v1.json",
+        "blob_sha": "6eede8d2b3e1117d69ee69c07638ec1388fb11d9"
+      },
+      "recorded_at": "2026-12-08T14:00:53.292179Z",
+      "backlog_version": 12,
+      "counts": {
+        "new": 1,
+        "updated": 0,
+        "unchanged": 0,
+        "stale": 0,
+        "blocked_reopen": 0
+      },
+      "coverage": {
+        "window_start": "2026-11-08T14:00:06.188Z",
+        "window_end": "2026-12-08T14:00:06.188Z",
+        "status": "partial",
+        "queries": [
+          "December 2026 Riemann hypothesis Alpoge JustRH roadmap correction thick weight character projector after:2026-11-08",
+          "arxiv December 2026 compositional abstraction representation equivalence counterexample verification after:2026-11-08",
+          "arxiv \"Discrete history operators\" 2611.07396 revision correction",
+          "arxiv \"Symbolic Abstraction Refinement\" 2611.22404 revision correction",
+          "arxiv December 2026 memory closure coarse graining non Markovian observability after:2026-11-08",
+          "December 2026 computational biology collective behavior adaptive memory morphogenesis after:2026-11-08",
+          "arxiv December 2026 causal states predictive compression dynamical systems after:2026-11-08",
+          "arxiv December 2026 representation change algorithmic transfer compositional semantics after:2026-11-08",
+          "December 2026 adaptive learning operational affordances state abstraction skill composition after:2026-11-08",
+          "\"Temporally Abstract Bisimulation\" OR \"dynamically relevant histories\" correction withdrawal revision",
+          "\"Composing Updates in Time and Space\" OR \"Individuality from information and intervention\" correction withdrawal revision",
+          "\"Associative Learning and Memory Erasure in a Synthetic Multicellular System\" revision correction"
+        ],
+        "primary_sources_checked": 12,
+        "limitations": [
+          "Pinned main and coordination; CONTROL/ADMISSION/DISCOVERY enabled, POOL revision 1621 running paused_from null. Scout directory contains eleven original IDs, all indexed in embedded backlog receipts; no pending scan. Last successful coverage watermark null. Rolling 30-day bootstrap bounded; earlier partial coverage since Nov 6 remains unresolved, including Nov 6\u20138 now outside window.",
+          "All four lanes attempted with 12 queries, including computational biology and adaptive learning. Results sparse and skewed toward already-known works; no claim of exhaustive coverage. Distinct primary works inspected or attempted: Diagnosing State Validity, Discrete History Operators, SYMAR, From Dependency to Compositionality, temporal bisimulation, GLE histories, Composing Updates, CA individuality, multicellular associative memory, RH roadmap, JustRH status, and reconstruction status (12). Other hits triaged only.",
+          "Exact v1 Diagnosing State Validity HTML accessible despite abstract endpoint failure; selected source passages inspected, no code or experiments. DHO unversioned rendered primary text accessible; exact v1 HTML unavailable; no change. SYMAR mirror-indexed abstract reports v1 and EPTCS DOI; original abstract, v1 HTML and DOI inaccessible; no promotion. Pareschi v3 mirror metadata only, both primary endpoints inaccessible, held as retrieval target, not candidate. Other existing primary abstract/DOI endpoints inaccessible; correction/withdrawal queries yielded no verified notices; not a confirmation of absence.",
+          "RH roadmap landing page updated to 1687 pages, author JustRH status remains conditional, no differentiated source-level question after latest reviewed REALSYM26, GAUSSFUB26, LATEBOUND26, ENVWINDOW26 terminal syntheses and current THICKAVG26 packet. No proof claim or new RH candidate; no standing-question link manufactured.",
+          "No experiments, theorem derivations, research code, graph mutations or research activation; candidate is a proposal, not validated result."
+        ],
+        "context_refs": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "83266102f8f2013c7dc355f8f4675ff7e6abdb28",
+            "path": "lab/factory/CONTROL.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "83266102f8f2013c7dc355f8f4675ff7e6abdb28",
+            "path": "lab/factory/ADMISSION.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "83266102f8f2013c7dc355f8f4675ff7e6abdb28",
+            "path": "lab/factory/DISCOVERY.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "83266102f8f2013c7dc355f8f4675ff7e6abdb28",
+            "path": "lab/factory/engine/DISCOVERY.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "83266102f8f2013c7dc355f8f4675ff7e6abdb28",
+            "path": "lab/factory/engine/discovery.py"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "83266102f8f2013c7dc355f8f4675ff7e6abdb28",
+            "path": "lab/factory/engine/GATEWAY_RELIABILITY.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "83266102f8f2013c7dc355f8f4675ff7e6abdb28",
+            "path": "lab/factory/engine/WORKER_HANDOFF.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "83266102f8f2013c7dc355f8f4675ff7e6abdb28",
+            "path": "lab/factory/STANDING_QUESTIONS.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "83266102f8f2013c7dc355f8f4675ff7e6abdb28",
+            "path": "lab/factory/research-programs/RH26-ARITHMETIC-OF-THE-REMAINDER.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "83266102f8f2013c7dc355f8f4675ff7e6abdb28",
+            "path": "lab/factory/research-programs/HP26-SPECTRAL-STRUCTURE.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "83266102f8f2013c7dc355f8f4675ff7e6abdb28",
+            "path": "lab/factory/research-programs/GRAPH-CULTIVATION.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "cdd9d198db3e31344bada1453c020524888f13ef",
+            "path": "lab/factory/POOL.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "cdd9d198db3e31344bada1453c020524888f13ef",
+            "path": "lab/factory/discovery/BACKLOG.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "cdd9d198db3e31344bada1453c020524888f13ef",
+            "path": "lab/factory/knowledge/METHODS.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "cdd9d198db3e31344bada1453c020524888f13ef",
+            "path": "lab/factory/knowledge/GRAPH.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "fd6410baefeaf0e1e28e1c5a9badf508cdf0a096",
+            "path": "lab/factory/decisions/plan:rh26-thick-weight-uniformization-projector:W1-select-THICKAVG26-A-r1615-20261208-v1/W2-THICKAVG26-plan-20261208T1324Z-v1/PACKET-THICKAVG26-A1.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "808c10668a674592c5a71ff4c8384c3bff888b72",
+            "path": "lab/factory/decisions/ENVWINDOW26-A1-R-530ba0e5-S/W2-ENVWINDOW26-synthesis-20261208T1221Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "8f70508459ec43848d91cb7ed37da2dc99f1ce80",
+            "path": "lab/factory/decisions/LATEBOUND26-A1-R-17bd9e9d-S/W2-LATEBOUND26-synthesis-20261208T0924Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "d38aa251a9bdc69b7b1e0ab4cad63b81d30d3fb2",
+            "path": "lab/factory/decisions/GAUSSFUB26-A1-R-093b868e-S/W2-GAUSSFUB26-synthesis-20261208T0725Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "6c9629df3f4b706b51cc47ceef59b1524d70728f",
+            "path": "lab/factory/decisions/REALSYM26-A1-R-9fe345fd-S/W2-REALSYM26-synthesis-20261208T0230Z-v1/REPORT.md"
+          }
+        ]
+      },
+      "policy_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "83266102f8f2013c7dc355f8f4675ff7e6abdb28",
+        "path": "lab/factory/DISCOVERY.json",
+        "blob_sha": "b825de87ce89d9fdec253291f8f145d3edabda0f"
+      }
     }
   },
   "ranking": [
@@ -4207,6 +4495,12 @@
     },
     {
       "id": "discovery:0826c2caee9cafe6640bea89",
+      "readiness": "ready-to-scope",
+      "pareto_scope": "ready-to-scope",
+      "pareto_tier": 2
+    },
+    {
+      "id": "discovery:5b870d44a39c81ba6e55ebba",
       "readiness": "ready-to-scope",
       "pareto_scope": "ready-to-scope",
       "pareto_tier": 2
@@ -4325,5 +4619,5 @@
     },
     "policy_digest": "73442ffce7e2820301df98e3e32297b34150c43641766d567c9e73a8626020b4"
   },
-  "digest": "cf12b15f8fc1ec85cd5d5b309e50761a1a7e104d0c3a8235407a2167b861ab4f"
+  "digest": "d4fc06c08490a16397edac7a8eda998f3fd2532c6db27b3d77950b69178aba42"
 }

@@ -511,6 +511,15 @@
       }
     },
     {
+      "id": "artifact:0c0fcab40900c2694bbbdee3cba930202ad3e0d76e69d7b699e8b8c62731a214",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "530ba0e5ee2a6f2b0d3b66dbedbd758a26cd33f6",
+        "path": "lab/factory/work/ENVWINDOW26-A1/W2-ENVWINDOW26-A1-20261208T1125Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:0c15411b44bd2f5132ae9426c4078879add785f9bc0c4698c5035d502af05c1a",
       "kind": "ArtifactRevision",
       "ref": {
@@ -6487,6 +6496,37 @@
       ]
     },
     {
+      "id": "claim:26bd3d598b4cc88ff5acef63f16250732d2ce5eb888ccc48f1f94615290d319c",
+      "kind": "ClaimRevision",
+      "logical_id": "envwindow26-a1-supplier-envelope",
+      "statement": "Pinned B1.27 turns a pointwise power upper bound into a sufficient nonnegative weighted integral envelope using |C|delta log Y; B1.29 transports the same envelope and whole window to logarithmic coordinates. For measurable abstract normalized h, h_+ is the least nonnegative pointwise majorant when integrable.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Written B1.24\u201329 and B1.33; abstract normalized measurable signals on finite windows"
+      },
+      "assumptions": [
+        "Source positive weighted family and 0<theta<1, delta>0 for criterion",
+        "For each eta>0 and late threshold, existence of a sufficiently late whole window",
+        "Measurability and positive-part integrability for abstract minimal envelope"
+      ],
+      "limitations": [
+        "Does not supply B1.33 pole data or actual arithmetic windows",
+        "No proof certification or source-effective threshold"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d75e8809724383d31a54dfaf8ee46be09f439635",
+          "path": "lab/factory/work/ENVWINDOW26-A1/W2-ENVWINDOW26-A1-20261208T1125Z-v1/SOURCE_LEDGER.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d75e8809724383d31a54dfaf8ee46be09f439635",
+          "path": "lab/factory/work/ENVWINDOW26-A1/W2-ENVWINDOW26-A1-20261208T1125Z-v1/SOURCE_MANIFEST.json"
+        }
+      ]
+    },
+    {
       "id": "claim:2813f4adc346c31fe7f6ef88930a16cb8c8bd8d16b575d4e71a72ce108756996",
       "kind": "ClaimRevision",
       "logical_id": "HP26-L1-transform-error-gate",
@@ -10586,6 +10626,41 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "a86869c79e32fcce3644045accf0a6fb8db8c767",
           "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:8deecf509e96b5a1e28efc775509e373e6bf03b38b334ecca68c1278c2abe772",
+      "kind": "ClaimRevision",
+      "logical_id": "envwindow26-a1-fixed-controls",
+      "statement": "All 64 frozen exact rational rows satisfy 2P=A+S. H1 retains bounded positive mass with growing peaks; H2 has zero signed mass on aligned windows but exponentially growing positive mass on all sufficiently late real ratio windows; H3 retains zero positive mass with exponentially growing absolute mass. Global statements follow from explicit cell bounds, not the finite grid.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Four fixed abstract normalized step functions, delta=1, integer n=1..16 exact controls with separate elementary global bounds"
+      },
+      "assumptions": [
+        "Half-open integer cells j>=1, prescribed fixed amplitudes and lengths",
+        "Right endpoint included for maxima only"
+      ],
+      "limitations": [
+        "Abstract functions, not actual g_F or counterexamples to guarded pole exclusion",
+        "Finite squared comparisons illustrate only eta=log(2)/2; global argument separately written"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d75e8809724383d31a54dfaf8ee46be09f439635",
+          "path": "lab/factory/work/ENVWINDOW26-A1/W2-ENVWINDOW26-A1-20261208T1125Z-v1/CENSUS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d75e8809724383d31a54dfaf8ee46be09f439635",
+          "path": "lab/factory/work/ENVWINDOW26-A1/W2-ENVWINDOW26-A1-20261208T1125Z-v1/census.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d75e8809724383d31a54dfaf8ee46be09f439635",
+          "path": "lab/factory/work/ENVWINDOW26-A1/W2-ENVWINDOW26-A1-20261208T1125Z-v1/SOURCE_LEDGER.md"
         }
       ]
     },
@@ -26584,6 +26659,11 @@
       "question_id": "rh26-paired-observer-composition-summary"
     },
     {
+      "id": "question:rh26-positive-envelope-versus-pointwise-window",
+      "kind": "Question",
+      "question_id": "rh26-positive-envelope-versus-pointwise-window"
+    },
+    {
       "id": "question:rh26-prime-error-converse-contract",
       "kind": "Question",
       "question_id": "rh26-prime-error-converse-contract"
@@ -34813,6 +34893,30 @@
       "selection": "declined",
       "outcome": "inapplicable",
       "relationship": "recorded disposition; a declined candidate is not an application"
+    },
+    {
+      "id": "assertion:25557672c3780c4bcceaed779e37d70d044c69aa1af23c8ba5e4861852d60988",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:8deecf509e96b5a1e28efc775509e373e6bf03b38b334ecca68c1278c2abe772"
+        ],
+        "artifact": [
+          "artifact:0c0fcab40900c2694bbbdee3cba930202ad3e0d76e69d7b699e8b8c62731a214"
+        ],
+        "question": [
+          "question:rh26-positive-envelope-versus-pointwise-window"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "530ba0e5ee2a6f2b0d3b66dbedbd758a26cd33f6",
+        "path": "lab/factory/work/ENVWINDOW26-A1/W2-ENVWINDOW26-A1-20261208T1125Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-08T11:35:25.382403Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:2581b3529b6d77cdf85a2ef4e06485bc6bd8cab5c6cea0c21070eaa552abf653",
@@ -44036,6 +44140,30 @@
       },
       "asserted_by": "W2",
       "recorded_at": "2026-12-01T21:33:06.825789Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:8634dbd74b56048267265e6682411216ebe6517371b833cfb763c8b03f7dcd87",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:26bd3d598b4cc88ff5acef63f16250732d2ce5eb888ccc48f1f94615290d319c"
+        ],
+        "artifact": [
+          "artifact:0c0fcab40900c2694bbbdee3cba930202ad3e0d76e69d7b699e8b8c62731a214"
+        ],
+        "question": [
+          "question:rh26-positive-envelope-versus-pointwise-window"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "530ba0e5ee2a6f2b0d3b66dbedbd758a26cd33f6",
+        "path": "lab/factory/work/ENVWINDOW26-A1/W2-ENVWINDOW26-A1-20261208T1125Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-08T11:35:25.382403Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -54904,5 +55032,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "0fbe5e80ea7a5a6dbe89249a4cf00890d96ad051f3690383c1488bcdf03f189a",
-  "content_sha256": "b56a2b7a61270eb834d2259c6902d99b0f77b24984a370b41868cb6f49c02999"
+  "content_sha256": "74edeb74af34f6da824314be4fc1a559160f04c23f4747d78e1b346f20966a0e"
 }

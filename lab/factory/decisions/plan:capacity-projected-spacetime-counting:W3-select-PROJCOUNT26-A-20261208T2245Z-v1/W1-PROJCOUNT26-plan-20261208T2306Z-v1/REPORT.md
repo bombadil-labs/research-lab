@@ -1,0 +1,5 @@
+# PROJCOUNT26-A planning handoff
+
+W1 administratively copies the exact accepted option designed and selected by W3 under standing delegation. Release one bounded source-and-construction checkpoint, PROJCOUNT26-A1, with exact independent review and synthesis; reviewed continuation is permitted only under the original stop gate. No additional mathematical design, derivation, experiment, method extraction or graph promotion is performed here. The investigator must conduct the frozen primary-source audit, justify the nonlinear rule and freeze any necessary tiny oracle before executing it. Preserve W3's design contribution and all actual research/adoption contributors. The five predecessor evidence pins are copied from completed canonical records, not reassessed in this administrative handoff.
+
+Frozen packet: lab/factory/decisions/plan:capacity-projected-spacetime-counting:W3-select-PROJCOUNT26-A-20261208T2245Z-v1/W1-PROJCOUNT26-plan-20261208T2306Z-v1/PACKET-PROJCOUNT26-A1.md. The substantial parameterized counting question remains open at the checkpoint; do not force terminal closure merely because the first checkpoint completes.

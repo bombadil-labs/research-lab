@@ -2311,6 +2311,15 @@
       }
     },
     {
+      "id": "artifact:ccb9673995250db6b713d5a42a31b91f2c454b7bb12181cebee4aa58001900cb",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "9fe345fdcfeed0e4bbd212b392b0829d5efcc30a",
+        "path": "lab/factory/work/REALSYM26-A1/W3-REALSYM26-A1-20261208T0140Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:ce2e4531e6d0c59372feebf739ebb5e987f4352bd31015ee4dc985927b36025f",
       "kind": "ArtifactRevision",
       "ref": {
@@ -6702,6 +6711,37 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "a87f1a8a2678923695ddb8ed0d9576935e1f6686",
           "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/eca54_output.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:2c6ca89ea8d7dea3b81f2e60c2e525e776aa7c2472075db5790254f0431000fc",
+      "kind": "ClaimRevision",
+      "logical_id": "realsym26-a1-analytic-reflection-guard",
+      "statement": "In the inspected written B1.54a(c), the real-signal Laplace equality on an open half-plane propagates by the identity theorem on a connected common punctured domain; nonzero simple principal parts then force conjugate pole support and residues. Positive real residues remain a separately supplied hypothesis used in B1.54e.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Pinned written roadmap B1.33, B1.54a,c,e; source-local explanation"
+      },
+      "assumptions": [
+        "Real Borel g and exponential bound, Laplace agreement on Re s>2",
+        "Holomorphic continuation off locally discrete genuine simple poles",
+        "Connected common punctured domain"
+      ],
+      "limitations": [
+        "Source audit not formal verification or new theorem",
+        "No RH/GRH certification"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d438be0456941282e5caaf4e23bfd0caf794cfcf",
+          "path": "lab/factory/work/REALSYM26-A1/W3-REALSYM26-A1-20261208T0140Z-v1/SOURCE_LEDGER.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d438be0456941282e5caaf4e23bfd0caf794cfcf",
+          "path": "lab/factory/work/REALSYM26-A1/W3-REALSYM26-A1-20261208T0140Z-v1/SOURCE_MANIFEST.json"
         }
       ]
     },
@@ -12976,6 +13016,48 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "a95742543fb73a0fb659551c3e6aad84ffbbbbb0",
           "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:e1fe0e4d80eb52979e5ed11853268552cb792c27f5fe6e4aeacf0a74c1dee053",
+      "kind": "ClaimRevision",
+      "logical_id": "realsym26-a1-finite-sample-and-positivity-controls",
+      "statement": "The five frozen exact Gaussian-rational fixtures distinguish full reflection from paired support, finite real samples and positive real residues: F1 support pairs but residues do not; F2 lacks a conjugate pole; F3 reflects with a negative real residue; F4 passes three real samples but fails reflection and has nonzero imaginary part at x=6.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Five frozen rational-function fixtures in Q(i)[s]",
+        "fixtures": 5
+      },
+      "assumptions": [
+        "Exact polynomial coefficients and monic denominators",
+        "Distinct simple denominator roots and nonzero numerators at every pole"
+      ],
+      "limitations": [
+        "Not actual source transforms or pole data",
+        "Fourth sample diagnoses this fixture only",
+        "No general sample test or new theorem"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d438be0456941282e5caaf4e23bfd0caf794cfcf",
+          "path": "lab/factory/work/REALSYM26-A1/W3-REALSYM26-A1-20261208T0140Z-v1/CENSUS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d438be0456941282e5caaf4e23bfd0caf794cfcf",
+          "path": "lab/factory/work/REALSYM26-A1/W3-REALSYM26-A1-20261208T0140Z-v1/census.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d438be0456941282e5caaf4e23bfd0caf794cfcf",
+          "path": "lab/factory/work/REALSYM26-A1/W3-REALSYM26-A1-20261208T0140Z-v1/SOURCE_LEDGER.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d438be0456941282e5caaf4e23bfd0caf794cfcf",
+          "path": "lab/factory/work/REALSYM26-A1/W3-REALSYM26-A1-20261208T0140Z-v1/SOURCE_MANIFEST.json"
         }
       ]
     },
@@ -26311,6 +26393,11 @@
       "question_id": "rh26-reader-route-and-coverage-map"
     },
     {
+      "id": "question:rh26-real-transform-conjugation-contract",
+      "kind": "Question",
+      "question_id": "rh26-real-transform-conjugation-contract"
+    },
+    {
       "id": "question:rh26-retained-selector-producer-contract",
       "kind": "Question",
       "question_id": "rh26-retained-selector-producer-contract"
@@ -31277,6 +31364,30 @@
       "relationship": "source projection; no new generalization"
     },
     {
+      "id": "assertion:061382f41d3e78d52b5cc36e5d2d01d9da1a17a07d7647604a7bcd7a78f5bbee",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:2c6ca89ea8d7dea3b81f2e60c2e525e776aa7c2472075db5790254f0431000fc"
+        ],
+        "artifact": [
+          "artifact:ccb9673995250db6b713d5a42a31b91f2c454b7bb12181cebee4aa58001900cb"
+        ],
+        "question": [
+          "question:rh26-real-transform-conjugation-contract"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "9fe345fdcfeed0e4bbd212b392b0829d5efcc30a",
+        "path": "lab/factory/work/REALSYM26-A1/W3-REALSYM26-A1-20261208T0140Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-08T01:50:02.328978Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:065150258641c11639ecd5da86742529bf7afaf6c3d8d64a59cbc6b27a28e4a4",
       "predicate": "used_method",
       "roles": {
@@ -33301,6 +33412,30 @@
           "method_sha256": "4d6c37fd81662488139f6ee17ebe41f470de9291e253e6e646931b631745c629"
         }
       ]
+    },
+    {
+      "id": "assertion:1858ed3583be2c9966c85c5d23fd3b84bd6888a4fbc9b064004c09096b8fdd89",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:e1fe0e4d80eb52979e5ed11853268552cb792c27f5fe6e4aeacf0a74c1dee053"
+        ],
+        "artifact": [
+          "artifact:ccb9673995250db6b713d5a42a31b91f2c454b7bb12181cebee4aa58001900cb"
+        ],
+        "question": [
+          "question:rh26-real-transform-conjugation-contract"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "9fe345fdcfeed0e4bbd212b392b0829d5efcc30a",
+        "path": "lab/factory/work/REALSYM26-A1/W3-REALSYM26-A1-20261208T0140Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-08T01:50:02.328978Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:1885668a08dbc3f387ca66343425821ca68ecf582df5c2adb860578cdf384920",
@@ -54392,5 +54527,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "0fbe5e80ea7a5a6dbe89249a4cf00890d96ad051f3690383c1488bcdf03f189a",
-  "content_sha256": "4746a85b9cd27b455220afcbd24bfd122d073f79899ea7738ec328bae4454144"
+  "content_sha256": "94250ab6515bb27955eed61ca0bf2c0b270662cd6d639fa811b33d73c99febe8"
 }

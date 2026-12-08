@@ -1,0 +1,21 @@
+# THICKAVG26-A1 — uniformization before subgroup averaging
+
+W3, original admitted run W3-THICKAVG26-A1-20261208T1349Z-v1, attempt W3-claim-THICKAVG26-A1-20261208T1349Z-v1. Frozen packet fd6410baefeaf0e1e28e1c5a9badf508cdf0a096; W1 substantive designer, W2 administrative planner. Claim accepted r1620. One bounded source audit and 64 exact integer-pair controls. Independent review is required; this is not that review.
+
+## Verdict: modest positive explanatory leverage, source-local
+
+The raw layer uses position-dependent w(r_t(g))G_alpha(a/w(r_t(g))). Replacing thick weights by the common b and deleting thin terms is an approximate transformation with two separately charged errors. The transformed sum has an exact subgroup filter because its amplitude is independent of the translation u. The proof does not require an assertion that all raw nontrivial modes cancel, nor forbid averaging the raw sum with the weights retained.
+
+The source's r_t inverse selects e1(s+u-t), and the phase factors as alpha(e1(t)) alpha(tau(-s)) alpha(tau(-u)). Under T2 subset A0, alpha restricted trivially to tau(A0) makes the last two factors 1 and |A0| after summation. Otherwise the u sum is zero. The normalization is |A0| b |T2|/f=|A0|b delta/2, not a count of globally trivial characters. The retained E0 phase matters.
+
+B2.09 bounds replacement of each thick amplitude by 3(x+1)(eta+1), using positive weights and the Lipschitz estimate. Thin deletion is justified separately by a/w>=X'/3 under x>=3, b'X'<=xb, w<=2b', then |wG_alpha(a/w)|<=(x+1)b theta. With f positions, 2f characters, and 1/f normalization, the two B2.10 cost inequalities make the aggregate errors at most b/x each. The normalized final inequality is Q(delta/2)Y*<=E+2Q/x. See immutable SOURCE_LEDGER.md for the full source and assumptions. The nontrivial global character's centering constant a ell_alpha cancels in weight changes. The globally trivial branch uses a separate signed difference of two nonnegative quantities (hinge decrease B and a log(v'/v)), each bounded by 3(a/v)(v'-v), not a generic cancellation of centering. The finite hinge-support bound and the exact group identity are analytically justified independently of the census.
+
+## Frozen C4 controls
+
+All 64 exact integer-pair rows produced, all 64 squared triangle budget comparisons pass, all 64 uniform baseline checks pass. Of 48 nontrivial rows, 12 exhibit leakage and 36 remain zero. Baseline and uniform changed weights: no leakage (0/12 nontrivial rows each). One changed translation: 10/12. Alternating changed translations: 2/12. T2={0,1} kills k=2 even for nonuniform amplitudes since the s factor is zero. The alternating pattern has only k=2 nontrivial Fourier support, so it leaks only for T2={0}, both coefficient vectors. No exact hinge equality between b=2 and w=4 occurs for these frozen vectors: F changes 4 to 2 or 3 to 2, so no hinge-cancellation row is invented. Maximum squared difference over all rows is 256. For example T2={0}, k=1, c=(1,0,0), w=(4,2,2,2): S=(-2,0), S0=(0,0), squared difference 4, budget 2. T2={0,1}, same k,c,w: S=(-2,2), squared difference 8, budget 4. Finite arithmetic uses JS exact-safe integer arithmetic with 6/n exactly 6,3,2. Source-normalization and E0 signs stripped only in the toy. No actual arithmetic host values, prime sums, or quantitative proof bound inferred.
+
+## Stop and provenance
+
+Inspected six frozen prior synthesis pins (relevant reader-facing sections): no duplicate of this exact source interface and 64 controls identified there. The source itself contains the standard orthogonality and positive-part argument; novelty not claimed. The reviewed source-contract-cutset seed was a relevant audit pattern but was not adopted; frozen procedure determined all computations. No new graph method or transport. Phase costs unmeasured except 64 rows. Source audit is documentary, not compiled Lean, proof certification or human peer review. Stop after exact independent review and terminal synthesis, regardless of outcome. No further experiment or scope extension.
+
+Evidence committed and byte-read back at 862250660731fba15225d68f357ca8531115ed52: SOURCE_LEDGER.md, SOURCE_MANIFEST.json, census.js, CENSUS.json.

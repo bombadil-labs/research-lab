@@ -1,0 +1,169 @@
+{
+  "schema": "lab-gateway-diagnostics-v1",
+  "started_at": "2026-12-08T08:31:22.314636Z",
+  "run_id": "48020339104",
+  "run_attempt": "1",
+  "event": "push",
+  "status": "success",
+  "stage": "finished",
+  "failures": [],
+  "commands_processed": 2,
+  "updated_at": "2026-12-08T08:34:35.931720Z",
+  "request_phases": {
+    "configuration": 4,
+    "storage-and-frontdesk": 95,
+    "durable-inbox": 429,
+    "state-audit": 8,
+    "projections": 10,
+    "outbox-reconciliation": 6,
+    "display-projections": 83,
+    "discovery": 8
+  },
+  "state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 1584,
+    "observed_at": "2026-12-08T08:34:33.210433Z",
+    "mode": "running",
+    "running_admissions": 1,
+    "running_tasks": 1,
+    "attempt_diagnostics": [
+      {
+        "task_id": "LATEBOUND26-A1",
+        "nonterminal_attempts": 0,
+        "needs_decomposition": false,
+        "checkpoint_count": 1,
+        "running_attempts": 1,
+        "attempts": [
+          {
+            "attempt_id": "W2-claim-LATEBOUND26-A1-20261208T0825Z-v1",
+            "worker_id": "W2",
+            "heartbeat_at": "2026-12-08T08:31:52.279762Z",
+            "progress_at": "2026-12-08T08:31:52.279762Z",
+            "heartbeat_age_seconds": 160,
+            "progress_age_seconds": 160
+          }
+        ],
+        "speculation_eligible": false,
+        "process_liveness": "unverified"
+      }
+    ],
+    "ready_tasks": 1,
+    "waiting_for_evidence": 0,
+    "ideation_recovery": [],
+    "canonical_issue_count": 0,
+    "external_effects": {
+      "schema": "lab-effect-audit-v1",
+      "observed_at": "2026-12-08T08:34:33.210433Z",
+      "pending_effect_counts": {
+        "NotifyDelegatedSelection": 1
+      },
+      "issue_count": 2,
+      "truncated": false,
+      "observation_only": true
+    },
+    "issue_count": 2,
+    "issues": [
+      {
+        "code": "cultivation-scheduler-effect-pending",
+        "generation": 94,
+        "effect_status": "intent",
+        "age_seconds": 140,
+        "next_check": "read-exact-scheduler-before-replaying-prepared-effect",
+        "delivery_verification": "unknown"
+      },
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W1-select-LATEBOUND26-A-r1577-20261208-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "effect_status": "pending",
+        "age_seconds": 1355,
+        "next_check": "inspect-original-notice-and-obsolescence-without-claiming-delivery",
+        "delivery_verification": "unknown"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true,
+    "verification": "verified",
+    "canonical_head": "5a99007e0b878af272aa981f0fdb286a8cab18b6",
+    "control_blob_sha": "07aa805227417d5c18c8205dcd9c6dddfabe39b4",
+    "observation_started_at": "2026-12-08T08:34:30.852419Z",
+    "state_updated_at": "2026-12-08T08:32:12.324529Z"
+  },
+  "graph_projection": {
+    "mode": "verified-cursor"
+  },
+  "previous_state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 1584,
+    "observed_at": "2026-12-08T08:33:59.995381Z",
+    "mode": "running",
+    "running_admissions": 1,
+    "running_tasks": 1,
+    "attempt_diagnostics": [
+      {
+        "task_id": "LATEBOUND26-A1",
+        "nonterminal_attempts": 0,
+        "needs_decomposition": false,
+        "checkpoint_count": 1,
+        "running_attempts": 1,
+        "attempts": [
+          {
+            "attempt_id": "W2-claim-LATEBOUND26-A1-20261208T0825Z-v1",
+            "worker_id": "W2",
+            "heartbeat_at": "2026-12-08T08:31:52.279762Z",
+            "progress_at": "2026-12-08T08:31:52.279762Z",
+            "heartbeat_age_seconds": 127,
+            "progress_age_seconds": 127
+          }
+        ],
+        "speculation_eligible": false,
+        "process_liveness": "unverified"
+      }
+    ],
+    "ready_tasks": 1,
+    "waiting_for_evidence": 0,
+    "ideation_recovery": [],
+    "canonical_issue_count": 0,
+    "external_effects": {
+      "schema": "lab-effect-audit-v1",
+      "observed_at": "2026-12-08T08:33:59.995381Z",
+      "pending_effect_counts": {
+        "NotifyDelegatedSelection": 1
+      },
+      "issue_count": 2,
+      "truncated": false,
+      "observation_only": true
+    },
+    "issue_count": 2,
+    "issues": [
+      {
+        "code": "cultivation-scheduler-effect-pending",
+        "generation": 94,
+        "effect_status": "intent",
+        "age_seconds": 107,
+        "next_check": "read-exact-scheduler-before-replaying-prepared-effect",
+        "delivery_verification": "unknown"
+      },
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W1-select-LATEBOUND26-A-r1577-20261208-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "effect_status": "pending",
+        "age_seconds": 1322,
+        "next_check": "inspect-original-notice-and-obsolescence-without-claiming-delivery",
+        "delivery_verification": "unknown"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true,
+    "verification": "historical",
+    "canonical_head": "c3ebf2dbea4f32d01509395cf63419a6fa79b5d0",
+    "control_blob_sha": "07aa805227417d5c18c8205dcd9c6dddfabe39b4",
+    "observation_started_at": "2026-12-08T08:33:57.588016Z",
+    "state_updated_at": "2026-12-08T08:32:12.324529Z"
+  },
+  "completed_at": "2026-12-08T08:34:35.931700Z",
+  "requests": 643,
+  "read_retries": 0,
+  "archive_cache_hits": 185
+}

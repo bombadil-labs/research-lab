@@ -1,0 +1,11 @@
+# Source-local dependency card
+
+Source: rh-lean-roadmap/rh-lean-roadmap@50ebae812f28746800a1c297346956fbf1c4099e:docs/src/book/main.tex; matching connector blob 7bdd4bad271141102690f912d925b1e0cd08d980.
+
+- B1.33 (line 1210 onward): Borel g, |g(u)| <= C0 exp(2u) for u>=0, Laplace agreement on Re s>2. At Re s=3 this bounds |g(u)e^{-su}| by C0 exp(-u).
+- (G) (line 1568): |E(s)|=exp((sigma-theta)v+((sigma-theta)^2-t^2)U/(4A)); for fixed A,U>0, sigma=3, the t-factor is exp(-t^2/(4T)), integrable. This is not a bound uniform over arbitrary parameters or an arbitrary line on which Phi has Laplace agreement.
+- B1.54b (1613–1640): T=A/U>0; Fourier Gaussian integral equals 2 sqrt(pi T) exp(-Tb²), b real. Expanding (c+it)y+(c+it)^2/(4T) gives cy+c²/(4T)-t²/(4T)+it(y+c/(2T)). Normalizing by 2pi and using b=y+c/(2T) gives sqrt(T/pi) exp(cy+c²/(4T)-Tb²)=sqrt(T/pi)exp(-Ty²). The real c cancels algebraically. Set c=3-theta, y=v-u, s=3+it and multiply by exp(-theta u); the exponent becomes (s-theta)v+(s-theta)^2/(4T)-su. Thus the kernel identity is pointwise in u before introducing g.
+- Separate analytic warrant: |g(u)E(3+it)e^{-su}| <= C0 exp(-u)|E(3+it)|. Both factors are integrable on their respective domains under the frozen hypotheses; the product is absolutely integrable. Fubini (source cites Folland Thm 2.37) then allows interchanging the u and t integrals, and B1.33 identifies the inner u integral with Phi(3+it). The normalized kernel identity alone would not permit either step.
+- B1.54d (1681 onward) consumes this fixed line representation in the residue expansion; B1.54e (1732 onward) consumes that expansion after fixing the contour parameters. Neither supplies the earlier Fubini warrant. The Gaussian identity for arbitrary real c does not itself move the Laplace/contour representation to arbitrary real parts.
+
+This is an audit of the written source, not a new derivation, independent proof certification or Lean replay. The signed array is source-independent classical caution, not a counterexample to the guarded source. Prior GAUSSWIN26 names Fourier/Fubini but does not separate the exact square completion and product majorant; GAUSSBUDGET26 and CONTOURFIX26 consume the representation, REALSYM26 concerns a separate reflection warrant.

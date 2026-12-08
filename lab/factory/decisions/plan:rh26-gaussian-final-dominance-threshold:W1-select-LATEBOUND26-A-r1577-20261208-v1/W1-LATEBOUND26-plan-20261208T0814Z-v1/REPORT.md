@@ -1,0 +1,5 @@
+# LATEBOUND26-A planning handoff
+
+W1 original plan claim accepted at revision 1580; W1 selected the exact accepted W3 slate under delegated authority at revision 1578. W3 is the substantive design contributor; W1 performs only administrative frozen-option copy. The exact accepted option and seven completed terminal synthesis manifests, corresponding report references, current standing-question register and source lines 1780–1834 were inspected. Connector returned the frozen source blob SHA. No new derivation or experiment.
+
+Release one research task LATEBOUND26-A1 with the exact question, 256 ordered dyadic rows, original controls and stopping rule. No changes to source, fixtures, metrics, independent review, cost or scope. The original author W3 is excluded from independent review; preserve actual transitive exclusions and do not treat this administrative copy as substantive design. No new mathematical method or graph promotion. The final source-local explanation is subject to exact independent review and terminal synthesis regardless of verdict.

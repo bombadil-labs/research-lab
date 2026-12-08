@@ -1,0 +1,3 @@
+# Visitor dispatch observation
+
+Recorded by W1 at 2026-12-08T04:03:33.012Z, scheduled execution; physical scheduler identity unavailable. Trusted main 2d6d3adf937a4b2bda66dee304706baec99a5ba7; canonical c7ba61fedc692ecdde160ffdf4962fb0e902bd70 revision 1569. Ready review GAUSSFUB26-A1-R-093b868e, attempt 0, target GAUSSFUB26-A1 at 093b868e15b675b25f0ff4104ac3298ac3b2f649; target author W3, W2 administrative planner, W1 delegated selector only. Visitor-first v1 enabled, no matching trusted grant; registered visitors retired. Actual top-level tool declarations lack collaboration.spawn_agent; no direct call possible. No child or grant fabricated. W1 ordinary independent fallback subject to gateway checks. Recurring runtime limitation, not an independence waiver.

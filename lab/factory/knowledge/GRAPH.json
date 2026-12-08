@@ -2374,6 +2374,15 @@
       }
     },
     {
+      "id": "artifact:d3384a1d9994a35f81e2fe8a263a0c98825834cfe60c1392186a438edbb2dce2",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "fcf3b330148f4a8f39148136e19fb0008c4277b2",
+        "path": "lab/factory/work/CONTOURFIX26-A1/W1-CONTOURFIX26-A1-20261208T0010Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:d3a49781a71696cd05c0adc4966738a5abe504e5c36b825b8dbdde74bfb53e5a",
       "kind": "ArtifactRevision",
       "ref": {
@@ -5186,6 +5195,42 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "86e60bae8f5c93b599b0953e8da8d8ca68480cad",
           "path": "lab/factory/work/BK26-CA/W2-BK26-CA-20261127T0720Z-v1/compare.js"
+        }
+      ]
+    },
+    {
+      "id": "claim:019fdf5a7698a3b259c78e6d229b29d090c512e7006f69d5da1b34aa6ac1a042",
+      "kind": "ClaimRevision",
+      "logical_id": "contourfix26-a1-local-coordinate-avoidance",
+      "statement": "All five frozen rational fixtures admit the first selected grid rectangle with anchor inside, required R guards and empty boundary intersection; the naive midpoint hits boundary in S1 and S4; S3 out-of-box points leave the S0 selection unchanged.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Five frozen abstract conjugation-symmetric rational point sets",
+        "fixtures": 5
+      },
+      "assumptions": [
+        "Frozen theta,d,A,R1, anchor and candidate grids",
+        "Unique forbidden coordinate full scans"
+      ],
+      "limitations": [
+        "Abstract points not source pole data",
+        "No optimality, general theorem or actual contour integral"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2d9db5418ac628caf4ae04f31a2b8d76cee0512f",
+          "path": "lab/factory/work/CONTOURFIX26-A1/W1-CONTOURFIX26-A1-20261208T0010Z-v1/CENSUS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2d9db5418ac628caf4ae04f31a2b8d76cee0512f",
+          "path": "lab/factory/work/CONTOURFIX26-A1/W1-CONTOURFIX26-A1-20261208T0010Z-v1/census.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2d9db5418ac628caf4ae04f31a2b8d76cee0512f",
+          "path": "lab/factory/work/CONTOURFIX26-A1/W1-CONTOURFIX26-A1-20261208T0010Z-v1/SOURCE_MANIFEST.json"
         }
       ]
     },
@@ -8906,6 +8951,41 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "87cb41ed1261d11292cd5bdd0683b87a0868d9ba",
           "path": "lab/factory/research-programs/DT26-DOMAIN-TRANSPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:6a0c0642903b48868456565857997bc94059167295ae750a0518ac9f8e2c181e",
+      "kind": "ClaimRevision",
+      "logical_id": "contourfix26-a1-clearance-proxy",
+      "statement": "Nine frozen one-pole rational proxy values at the boundary point a equal 2^k for k=4,...,12 as clearance equals 2^-k. A pole-free flag does not specify a quantitative clearance or numerical boundary maximum; the finite proxy family is bounded.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Nine local rational one-pole proxy controls",
+        "controls": 9
+      },
+      "assumptions": [
+        "Fixed a=3/8,R=130,rho=a+2^-k"
+      ],
+      "limitations": [
+        "Not realization of full source pole-data contract",
+        "No actual K1 estimate or proof of RH"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2d9db5418ac628caf4ae04f31a2b8d76cee0512f",
+          "path": "lab/factory/work/CONTOURFIX26-A1/W1-CONTOURFIX26-A1-20261208T0010Z-v1/CENSUS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2d9db5418ac628caf4ae04f31a2b8d76cee0512f",
+          "path": "lab/factory/work/CONTOURFIX26-A1/W1-CONTOURFIX26-A1-20261208T0010Z-v1/census.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2d9db5418ac628caf4ae04f31a2b8d76cee0512f",
+          "path": "lab/factory/work/CONTOURFIX26-A1/W1-CONTOURFIX26-A1-20261208T0010Z-v1/SOURCE_MANIFEST.json"
         }
       ]
     },
@@ -26108,6 +26188,11 @@
       "question_id": "rh26-finite-weil-transform-worked-example"
     },
     {
+      "id": "question:rh26-fixed-compact-contour-avoidance-contract",
+      "kind": "Question",
+      "question_id": "rh26-fixed-compact-contour-avoidance-contract"
+    },
+    {
       "id": "question:rh26-fock-base-maximal-slope-contract",
       "kind": "Question",
       "question_id": "rh26-fock-base-maximal-slope-contract"
@@ -38349,6 +38434,30 @@
       "scope": "Retrieval vocabulary hierarchy"
     },
     {
+      "id": "assertion:51a5890947977e21e2d5992a6109d8870afd9561dcb24de792d5c05c63bb9170",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:6a0c0642903b48868456565857997bc94059167295ae750a0518ac9f8e2c181e"
+        ],
+        "artifact": [
+          "artifact:d3384a1d9994a35f81e2fe8a263a0c98825834cfe60c1392186a438edbb2dce2"
+        ],
+        "question": [
+          "question:rh26-fixed-compact-contour-avoidance-contract"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "fcf3b330148f4a8f39148136e19fb0008c4277b2",
+        "path": "lab/factory/work/CONTOURFIX26-A1/W1-CONTOURFIX26-A1-20261208T0010Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-12-08T00:18:37.815308Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:51a7afd2b8b4b7fc41bd7e908279e5d24728b38788a8dcc4f9be74b0f2294b35",
       "predicate": "indexed_by",
       "roles": {
@@ -43401,6 +43510,30 @@
       },
       "asserted_by": "W2",
       "recorded_at": "2026-12-01T21:33:06.825789Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:8690c3a64ce63317d75074f045d87ac8771459d0cd2862addadb01bb86f3d40e",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:019fdf5a7698a3b259c78e6d229b29d090c512e7006f69d5da1b34aa6ac1a042"
+        ],
+        "artifact": [
+          "artifact:d3384a1d9994a35f81e2fe8a263a0c98825834cfe60c1392186a438edbb2dce2"
+        ],
+        "question": [
+          "question:rh26-fixed-compact-contour-avoidance-contract"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "fcf3b330148f4a8f39148136e19fb0008c4277b2",
+        "path": "lab/factory/work/CONTOURFIX26-A1/W1-CONTOURFIX26-A1-20261208T0010Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-12-08T00:18:37.815308Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -54221,5 +54354,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "0fbe5e80ea7a5a6dbe89249a4cf00890d96ad051f3690383c1488bcdf03f189a",
-  "content_sha256": "789d8fd954958b5c58e978f5d7eaeca9ccafc0797ba7f7ece3a6d51d4c5e217b"
+  "content_sha256": "a11154d051243f964a416abf29dcdbe176d0af15154706213a3192ae50bed3b9"
 }

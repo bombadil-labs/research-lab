@@ -2086,6 +2086,15 @@
       }
     },
     {
+      "id": "artifact:b8d932e26ab2ccdaf83d7cc24f2255bb1913fd79944c010e81d89b45737b9e97",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "093b868e15b675b25f0ff4104ac3298ac3b2f649",
+        "path": "lab/factory/work/GAUSSFUB26-A1/W3-GAUSSFUB26-A1-20261208T0346Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:b8dc94693de36f88dd8f24bcee27cd647f8f781fbf7b62af7bccad322dc3e358",
       "kind": "ArtifactRevision",
       "ref": {
@@ -11818,6 +11827,50 @@
       ]
     },
     {
+      "id": "claim:b39f72781e8e0cc210f0f7c590feb4e6c77b38f7363bb13407f21db7952ac1a1",
+      "kind": "ClaimRevision",
+      "logical_id": "gaussfub26-a1-rational-sign-and-array-controls",
+      "statement": "All 27 frozen rational Gaussian exponent comparisons pass; the sign-mutant passes 15 accidental cases (c=0 or y=0) and fails 12. Across six paired signed-array rectangles, row-complete totals are 0 with absolute mass 2N and column-complete totals are 1 with mass 2N-1.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Frozen 27+27 exact scalar comparisons, six paired finite rectangles",
+        "N": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32
+        ]
+      },
+      "assumptions": [
+        "T positive, specified rational inputs",
+        "Explicit signed array with diagonal +1 and next column -1"
+      ],
+      "limitations": [
+        "Not actual source signal or pole data",
+        "No quadrature, infinite-series theorem inferred from finite samples or necessity assertion",
+        "No new generalized operation"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "44577c7d2602fb20f567344221cae87988654570",
+          "path": "lab/factory/work/GAUSSFUB26-A1/W3-GAUSSFUB26-A1-20261208T0346Z-v1/CENSUS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "44577c7d2602fb20f567344221cae87988654570",
+          "path": "lab/factory/work/GAUSSFUB26-A1/W3-GAUSSFUB26-A1-20261208T0346Z-v1/census.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "44577c7d2602fb20f567344221cae87988654570",
+          "path": "lab/factory/work/GAUSSFUB26-A1/W3-GAUSSFUB26-A1-20261208T0346Z-v1/SOURCE_LEDGER.md"
+        }
+      ]
+    },
+    {
       "id": "claim:b84a99d4621e2538a3507820f66a8b5723add9837ad802cc5a2788806813aa9c",
       "kind": "ClaimRevision",
       "logical_id": "RH26-C2-source-distinction",
@@ -13930,6 +13983,36 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "dcbb23c662aefe762420beee4b5feb0b81e04281",
           "path": "lab/factory/work/RH26-B1/W2-RH26-B1-20261124T0725Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:fab456e8b809f214bd1bc1aa412fa22104f88bcaa762c467db37bc10b4228846",
+      "kind": "ClaimRevision",
+      "logical_id": "gaussfub26-a1-separate-warrants",
+      "statement": "The inspected written B1.54b first cancels the auxiliary real-line parameter in the normalized Gaussian Fourier identity. Fubini and identification of the Laplace transform on Re s=3 are separately warranted by B1.33 and (G), through absolute product integrability. B1.54d consumes that representation.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Pinned written roadmap B1.33, (G), B1.54b,d,e; source-local explanatory audit"
+      },
+      "assumptions": [
+        "A,U>0; real c,y; stated Fourier identity",
+        "Borel signal, supplied exponential envelope, Laplace agreement on Re s>2"
+      ],
+      "limitations": [
+        "No arbitrary-line Laplace or contour theorem",
+        "No proof certification or new theorem"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "44577c7d2602fb20f567344221cae87988654570",
+          "path": "lab/factory/work/GAUSSFUB26-A1/W3-GAUSSFUB26-A1-20261208T0346Z-v1/SOURCE_LEDGER.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "44577c7d2602fb20f567344221cae87988654570",
+          "path": "lab/factory/work/GAUSSFUB26-A1/W3-GAUSSFUB26-A1-20261208T0346Z-v1/SOURCE_MANIFEST.json"
         }
       ]
     },
@@ -26336,6 +26419,11 @@
       "question_id": "rh26-gaussian-tail-contour-budget-interface"
     },
     {
+      "id": "question:rh26-gaussian-transform-fubini-contract",
+      "kind": "Question",
+      "question_id": "rh26-gaussian-transform-fubini-contract"
+    },
+    {
       "id": "question:rh26-gaussian-versus-laplace-window-contract",
       "kind": "Question",
       "question_id": "rh26-gaussian-versus-laplace-window-contract"
@@ -34516,6 +34604,30 @@
       },
       "asserted_by": "W1",
       "recorded_at": "2026-11-17T14:12:49.216680Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:24f189e1e5c5ff06a00d3ef4baa0b1cb697b21738e82ab7c24fa9c0ed9a1de59",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:fab456e8b809f214bd1bc1aa412fa22104f88bcaa762c467db37bc10b4228846"
+        ],
+        "artifact": [
+          "artifact:b8d932e26ab2ccdaf83d7cc24f2255bb1913fd79944c010e81d89b45737b9e97"
+        ],
+        "question": [
+          "question:rh26-gaussian-transform-fubini-contract"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "093b868e15b675b25f0ff4104ac3298ac3b2f649",
+        "path": "lab/factory/work/GAUSSFUB26-A1/W3-GAUSSFUB26-A1-20261208T0346Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-08T03:55:02.964139Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -45245,6 +45357,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:97e3d386213c9063b294fb07aebcb88336e5d88adb801defb03bae550fb1a06a",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:b39f72781e8e0cc210f0f7c590feb4e6c77b38f7363bb13407f21db7952ac1a1"
+        ],
+        "artifact": [
+          "artifact:b8d932e26ab2ccdaf83d7cc24f2255bb1913fd79944c010e81d89b45737b9e97"
+        ],
+        "question": [
+          "question:rh26-gaussian-transform-fubini-contract"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "093b868e15b675b25f0ff4104ac3298ac3b2f649",
+        "path": "lab/factory/work/GAUSSFUB26-A1/W3-GAUSSFUB26-A1-20261208T0346Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-08T03:55:02.964139Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:982b8e88fddbea5d3d142cc2dda4b687d27013bf09b0ee67345b5b49abc42cce",
       "predicate": "indexed_by",
       "roles": {
@@ -54565,5 +54701,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "0fbe5e80ea7a5a6dbe89249a4cf00890d96ad051f3690383c1488bcdf03f189a",
-  "content_sha256": "b6ff146e62d380a09b20f8112634e712047f31e90545fb57fac96edb84970347"
+  "content_sha256": "75dc5f492c729c7f5ed53bbc1d67f0ca6e0c1ea5332c7a0af1fb401ec18303a8"
 }

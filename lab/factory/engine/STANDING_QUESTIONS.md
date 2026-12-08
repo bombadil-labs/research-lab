@@ -26,9 +26,15 @@ Old ideators retain their original context and contract.
 
 Myk authorized this addition on **November 25, 2026**: when the lab genuinely
 has no work, an ideation worker should synthesize its findings and propose new
-projects that shed light on long-standing questions. The initial question is
-**Human-grokkable understanding of the RH proof**. No second question has been
-specified. Do not invent one.
+projects that shed light on long-standing questions. The initial question was
+**Human-grokkable understanding of the RH proof**.
+
+On **December 8, 2026**, after reviewing the concentration of recent work in
+small RH explanations, Myk directed a broader agenda: "we have a broader mandate
+now and should pursue a wider range of topics." Register version 2 retains RH
+understanding and adds capacity/representation bindings, constructive transfer,
+Groovy dynamics and memory, and the utility of structural discovery. These are
+durable questions for proposals, not five newly admitted research projects.
 
 ## A curiosity can outlive a project
 
@@ -73,6 +79,46 @@ original context. Ideators admitted before this rollout retain their old contrac
 If no standing questions are open, wait for front-desk input rather than inventing
 a replacement curiosity. A pause or approval hold still takes precedence.
 
+## Compare opportunities across the agenda
+
+For an ideator admitted against version 2 or later, consider **every open
+question in its pinned register** before choosing the next investment. Briefly
+account for each in the existing `synthesis.coverage`: a promising unresolved
+question, relevant negative/stopping evidence, or why no worthwhile option is
+ready. Use a bounded recent sample and relevant terminal syntheses to describe
+where substantive research/discovery effort has gone and what it changed.
+Compare the yield of the whole research line, not just whether the next ticket
+has a different source section or control grid. Relabeling the same RH audit
+with additional standing-question IDs is not diversification.
+
+Normally offer two to four genuinely different investments across standing
+questions when defensible candidates exist. A singleton remains valid when
+the coverage explains why the other directions have no worthwhile ready
+candidate; do not manufacture options to satisfy a quota. Prefer an
+underexplored question when its expected learning is comparable. Recent success,
+easy source access and a convenient next lemma are not sufficient reasons to
+keep extending the same line.
+
+In the existing `expected_insight` and `difference_from_prior_work`, identify
+the consequential uncertainty, decision or reusable capability the study could
+change, including what a negative result would teach. Global novelty and a
+new graph entry are not required. For familiar mathematics, name its concrete
+use: a blocked construction, a disputed explanation, a missing contract or a
+bounded reader-facing product. Batch neighboring explanatory slices into that
+product instead of assigning each its own research/review/synthesis cycle.
+
+Use the latest relevant synthesis plus its subsequent delta; the 128-reference
+limit is a ceiling, not a target. Do not re-audit the full archive merely to
+recommend the next small study. Record this comparison in existing fields;
+there is no new schema, scoring service, required experiment or hard topic quota.
+If no defensible option remains, preserve that finding and report it through
+the existing exhaustion process rather than inventing work.
+
+This agenda takes effect on **new ideation admissions after the update**.
+Already admitted ideators and their recoveries keep their original register
+pin and artifact contract. Existing selected projects and accepted slates keep
+their frozen scope; the broader register does not cancel or rewrite them.
+
 ## Synthesize before suggesting
 
 Review what the lab has already learned about each relevant standing question.
@@ -96,7 +142,7 @@ ideation, and proposals do not become accepted graph claims.
 
 Normally propose two to four distinct, bounded projects; one is valid when only
 one deserves attention. Each option must say which open standing question it
-serves, what the user could understand afterward, how it differs from earlier
+serves, what could be learned or made possible, how it differs from earlier
 work, and which checked findings motivate it. Include the first discriminating
 test, effort, prior-art uncertainty and stop condition. Also name the expected
 graph contribution: for example a scoped transport, obstruction, reusable

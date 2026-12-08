@@ -76,10 +76,16 @@ permission to create a second ideator or run a new exhaustion epoch.
 Read the original questions, INTUITION_PUMPS.md, actual positive and negative results, prior-art corrections, and unactivated associations. Change protagonists/representations where fruitful. Keep original narrative, assistant interpretation, possible mathematical or empirical translation, and lost context distinct. Do a bounded primary-source novelty plausibility check where possible; do not promise originality or perform a new research program before approval.
 
 For standing-question ideation, first read the register at the admitted pin.
+For version 2 or later, follow
+[the agenda comparison](engine/STANDING_QUESTIONS.md#compare-opportunities-across-the-agenda):
+consider all open questions, compare the recent yield of whole research lines,
+and use the existing synthesis fields to explain the alternatives. Prefer
+worthwhile underexplored directions over another small slice of a heavily
+worked source; changing labels alone does not create a different investment.
 Synthesize reviewed successes, negative results, scope reductions and remaining
 gaps, explaining coverage of earlier work and previous proposals. Use exact
 admitted result/review/synthesis commits, including archived records when needed.
-Each option identifies its standing question, expected explanatory gain,
+Each option identifies its standing question, expected learning or useful capability,
 difference from previous work, and potential contribution to the method/domain
 graph. No reusable graph contribution is a valid answer.
 

@@ -107,15 +107,54 @@ def proposal(ideator):
 
 
 class StandingQuestions(TestCase):
-    def test_seed_is_valid_and_contains_only_the_actual_user_question(self):
+    def test_authorized_agenda_is_valid_and_preserves_the_rh_question(self):
         root = Path(__file__).resolve().parents[1]
         registry = json.loads((root / 'STANDING_QUESTIONS.json').read_text())
         validate_registry(registry)
-        self.assertEqual([q['id'] for q in registry['questions']], ['SQ-RH-UNDERSTANDING'])
-        self.assertEqual(registry['questions'][0]['original_words'],
+        self.assertEqual(registry['version'], 2)
+        self.assertIs(registry['proposal_only'], True)
+        questions = {q['id']: q for q in registry['questions']}
+        self.assertEqual(set(questions), {'SQ-RH-UNDERSTANDING', 'SQ-CAPACITY-REPRESENTATION',
+            'SQ-CONSTRUCTIVE-TRANSFER', 'SQ-GROOVY-DYNAMICS', 'SQ-DISCOVERY-UTILITY'})
+        self.assertEqual(questions['SQ-RH-UNDERSTANDING']['original_words'],
                          'Human-grokkable understanding of the RH proof')
         control = json.loads((root / 'CONTROL.json').read_text())
         self.assertEqual(control['on_exhaustion']['standing_questions_path'], REGISTRY_PATH)
+
+    def test_real_agenda_reaches_ideation_and_grounds_a_non_rh_proposal(self):
+        root = Path(__file__).resolve().parents[1]
+        registry = json.loads((root / 'STANDING_QUESTIONS.json').read_text())
+        start = evidence_state(); api = API(start)
+        api.documents[(MAIN, REGISTRY_PATH)] = deepcopy(registry)
+        with patch('runner.now', return_value=NOW):
+            facts = runner.host_facts(api, {'type': 'ideate'}, start, POLICY, {})
+        context = facts.ideation_context
+        self.assertEqual(api.head_calls, ['main'])
+        self.assertEqual(context['registry_ref']['commit'], MAIN)
+        self.assertEqual(context['registry_version'], registry['version'])
+        # Full equality covers each question's constraints and immutable source refs.
+        self.assertEqual(context['questions'], registry['questions'])
+        self.assertEqual(len(context['questions']), 5)
+        self.assertTrue(all(q['status'] == 'open' for q in context['questions']))
+        state, receipt = apply(start, cmd(start, 'ideate', None), W1, facts)
+        tid = receipt['response']['task_id']
+        self.assertEqual(task(state, tid)['ideation_context'], context)
+
+        result = proposal(task(state, tid))
+        result['options'][0].update(id='capacity-composition',
+            question_id='capacity-representation-composition',
+            question='Which retained representation preserves the composition of two operations?',
+            standing_question_ids=['SQ-CAPACITY-REPRESENTATION'])
+        api.documents[(PROPOSAL, REF['result_path'])] = result
+        api.documents[(PROPOSAL, REF['report_path'])] = 'Grounded non-RH proposal.'
+        command = cmd(state, 'propose', tid, {'artifact': REF})
+        with patch('runner.now', return_value=NOW):
+            verified = runner.host_facts(api, command, state, POLICY, {})
+        waiting, receipt = apply(state, command, W1, verified)
+        self.assertEqual(receipt['status'], 'accepted')
+        self.assertEqual(waiting['_engine']['mode'], 'awaiting_approval')
+        self.assertEqual(waiting['questions'], start['questions'])
+        self.assertFalse(any(t['status'] == 'ready' for t in waiting['tasks']))
 
     def test_host_pins_main_and_only_open_questions(self):
         api = API()

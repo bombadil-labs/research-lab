@@ -1,0 +1,123 @@
+{
+  "schema": "lab-gateway-diagnostics-v1",
+  "started_at": "2026-12-08T19:32:01.476598Z",
+  "run_id": "48143115421",
+  "run_attempt": "1",
+  "event": "push",
+  "status": "success",
+  "stage": "finished",
+  "failures": [],
+  "commands_processed": 1,
+  "updated_at": "2026-12-08T19:35:11.751348Z",
+  "request_phases": {
+    "configuration": 4,
+    "storage-and-frontdesk": 95,
+    "durable-inbox": 49,
+    "state-audit": 8,
+    "projections": 663,
+    "outbox-reconciliation": 23,
+    "display-projections": 92,
+    "discovery": 8
+  },
+  "state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 1644,
+    "observed_at": "2026-12-08T19:35:10.030632Z",
+    "mode": "running",
+    "running_admissions": 0,
+    "running_tasks": 0,
+    "attempt_diagnostics": [],
+    "ready_tasks": 1,
+    "waiting_for_evidence": 0,
+    "ideation_recovery": [],
+    "canonical_issue_count": 0,
+    "external_effects": {
+      "schema": "lab-effect-audit-v1",
+      "observed_at": "2026-12-08T19:35:10.030632Z",
+      "pending_effect_counts": {
+        "NotifyDelegatedSelection": 1
+      },
+      "issue_count": 1,
+      "truncated": false,
+      "observation_only": true
+    },
+    "issue_count": 1,
+    "issues": [
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W1-select-POINTAVG26-A-r1630-20261208-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "effect_status": "pending",
+        "age_seconds": 15799,
+        "next_check": "inspect-original-notice-and-obsolescence-without-claiming-delivery",
+        "delivery_verification": "unknown"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true,
+    "verification": "verified",
+    "canonical_head": "c41e0a8bb913b2f5781d15ada5fb2e34b7c72dc4",
+    "control_blob_sha": "14ce666adb914158f4504d40ac5a720099c57d3b",
+    "observation_started_at": "2026-12-08T19:35:08.124770Z",
+    "state_updated_at": "2026-12-08T19:34:34.095955Z"
+  },
+  "graph_projection": {
+    "mode": "full-verified"
+  },
+  "previous_state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 1643,
+    "observed_at": "2026-12-08T19:32:44.301884Z",
+    "mode": "running",
+    "running_admissions": 0,
+    "running_tasks": 0,
+    "attempt_diagnostics": [],
+    "ready_tasks": 1,
+    "waiting_for_evidence": 0,
+    "ideation_recovery": [],
+    "canonical_issue_count": 0,
+    "external_effects": {
+      "schema": "lab-effect-audit-v1",
+      "observed_at": "2026-12-08T19:32:44.301884Z",
+      "pending_effect_counts": {
+        "NotifyDelegatedSelection": 1,
+        "ProjectReview": 1
+      },
+      "issue_count": 2,
+      "truncated": false,
+      "observation_only": true
+    },
+    "issue_count": 2,
+    "issues": [
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W1-select-POINTAVG26-A-r1630-20261208-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "effect_status": "pending",
+        "age_seconds": 15653,
+        "next_check": "inspect-original-notice-and-obsolescence-without-claiming-delivery",
+        "delivery_verification": "unknown"
+      },
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W2-complete-POINTAVG26-review-20261208T1926Z-v1:0",
+        "kind": "ProjectReview",
+        "effect_status": "pending",
+        "age_seconds": 20,
+        "next_check": "retry-derived-projection-from-original-accepted-effect",
+        "delivery_verification": "unknown"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true,
+    "verification": "historical",
+    "canonical_head": "6a1bff34e1e3dcc1fa65f4e713b5f47bf1be83cc",
+    "control_blob_sha": "14ce666adb914158f4504d40ac5a720099c57d3b",
+    "observation_started_at": "2026-12-08T19:32:42.440756Z",
+    "state_updated_at": "2026-12-08T19:32:23.557887Z"
+  },
+  "completed_at": "2026-12-08T19:35:11.751320Z",
+  "requests": 942,
+  "read_retries": 0,
+  "archive_cache_hits": 191
+}

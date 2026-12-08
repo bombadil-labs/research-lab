@@ -1,0 +1,139 @@
+{
+  "schema": "lab-gateway-diagnostics-v1",
+  "started_at": "2026-12-08T09:18:30.678949Z",
+  "run_id": "48028019161",
+  "run_attempt": "1",
+  "event": "push",
+  "status": "success",
+  "stage": "finished",
+  "failures": [],
+  "commands_processed": 1,
+  "updated_at": "2026-12-08T09:24:31.359027Z",
+  "request_phases": {
+    "configuration": 4,
+    "storage-and-frontdesk": 95,
+    "durable-inbox": 49,
+    "state-audit": 8,
+    "projections": 642,
+    "outbox-reconciliation": 23,
+    "display-projections": 89,
+    "discovery": 8
+  },
+  "state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 1593,
+    "observed_at": "2026-12-08T09:24:27.527045Z",
+    "mode": "running",
+    "running_admissions": 0,
+    "running_tasks": 0,
+    "attempt_diagnostics": [],
+    "ready_tasks": 1,
+    "waiting_for_evidence": 0,
+    "ideation_recovery": [],
+    "canonical_issue_count": 0,
+    "external_effects": {
+      "schema": "lab-effect-audit-v1",
+      "observed_at": "2026-12-08T09:24:27.527045Z",
+      "pending_effect_counts": {
+        "NotifyDelegatedSelection": 1
+      },
+      "issue_count": 2,
+      "truncated": false,
+      "observation_only": true
+    },
+    "issue_count": 2,
+    "issues": [
+      {
+        "code": "cultivation-scheduler-effect-pending",
+        "generation": 95,
+        "effect_status": "intent",
+        "age_seconds": 642,
+        "next_check": "read-exact-scheduler-before-replaying-prepared-effect",
+        "delivery_verification": "unknown"
+      },
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W1-select-LATEBOUND26-A-r1577-20261208-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "effect_status": "pending",
+        "age_seconds": 4350,
+        "next_check": "inspect-original-notice-and-obsolescence-without-claiming-delivery",
+        "delivery_verification": "unknown"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true,
+    "verification": "verified",
+    "canonical_head": "dc325b3b0626875ff3134c1634338e1fcb620024",
+    "control_blob_sha": "07aa805227417d5c18c8205dcd9c6dddfabe39b4",
+    "observation_started_at": "2026-12-08T09:24:24.501284Z",
+    "state_updated_at": "2026-12-08T09:23:30.593839Z"
+  },
+  "graph_projection": {
+    "mode": "full-verified"
+  },
+  "previous_state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 1592,
+    "observed_at": "2026-12-08T09:19:42.470201Z",
+    "mode": "running",
+    "running_admissions": 0,
+    "running_tasks": 0,
+    "attempt_diagnostics": [],
+    "ready_tasks": 1,
+    "waiting_for_evidence": 0,
+    "ideation_recovery": [],
+    "canonical_issue_count": 0,
+    "external_effects": {
+      "schema": "lab-effect-audit-v1",
+      "observed_at": "2026-12-08T09:19:42.470201Z",
+      "pending_effect_counts": {
+        "NotifyDelegatedSelection": 1,
+        "ProjectReview": 1
+      },
+      "issue_count": 3,
+      "truncated": false,
+      "observation_only": true
+    },
+    "issue_count": 3,
+    "issues": [
+      {
+        "code": "cultivation-scheduler-effect-pending",
+        "generation": 95,
+        "effect_status": "intent",
+        "age_seconds": 357,
+        "next_check": "read-exact-scheduler-before-replaying-prepared-effect",
+        "delivery_verification": "unknown"
+      },
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W1-select-LATEBOUND26-A-r1577-20261208-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "effect_status": "pending",
+        "age_seconds": 4065,
+        "next_check": "inspect-original-notice-and-obsolescence-without-claiming-delivery",
+        "delivery_verification": "unknown"
+      },
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W1-complete-LATEBOUND26-review-20261208T0908Z-v1:0",
+        "kind": "ProjectReview",
+        "effect_status": "pending",
+        "age_seconds": 30,
+        "next_check": "retry-derived-projection-from-original-accepted-effect",
+        "delivery_verification": "unknown"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true,
+    "verification": "historical",
+    "canonical_head": "cc58bcde089f38f4fc2d11865e36e904fc9ebb8b",
+    "control_blob_sha": "07aa805227417d5c18c8205dcd9c6dddfabe39b4",
+    "observation_started_at": "2026-12-08T09:19:39.472458Z",
+    "state_updated_at": "2026-12-08T09:19:11.479625Z"
+  },
+  "completed_at": "2026-12-08T09:24:31.359000Z",
+  "requests": 918,
+  "read_retries": 0,
+  "archive_cache_hits": 186
+}

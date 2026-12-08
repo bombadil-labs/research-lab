@@ -2,11 +2,13 @@
 
 **A collaborative mathematics lab that keeps findings, methods and their limits connected.**
 
-People bring questions, examples and judgment. AI assistants help turn them into
-bounded investigations, preserve the evidence, review the results and extract
-what may be useful elsewhere. The aim is cumulative learning: remember both
-what we found and how we found it, including the assumptions and counterexamples
-that determine where a method works.
+People bring ambitious questions, examples and judgment. AI assistants help
+pursue uncertain investigations through cumulative checkpoints: develop ideas,
+test alternatives, preserve useful partial results and learn from failed
+approaches. Each commitment is bounded while the research question can sustain
+work across sessions. The aim is cumulative learning: remember both what we
+found and how we found it, including the assumptions and counterexamples that
+determine where a method works.
 
 The lab grew out of a Yang–Mills investigation. It now supports multiple research
 programs, a reusable-method graph, graph cultivation, and a literature-discovery
@@ -36,24 +38,28 @@ See the [Observatory guide](dashboard/README.md) for refresh and access details.
 
 ```mermaid
 flowchart TD
-    Q["Question and source material"] --> P["Bounded, authorized study"]
+    Q["Question and source material"] --> P["Authorized study and next checkpoint"]
     P --> E["Investigation and evidence"]
     E --> R["Separate assistant review"]
     R --> S["Synthesis: continue, narrow or stop"]
+    S -->|"Continue within scope"| P
     S --> M["Reusable methods and constraints"]
     M -->|"Inform later authorized work"| P
     R -->|"Correction or missing evidence"| P
 ```
 
-Before a study starts, it states the question, domain, assumptions, controls,
-what would count against the idea, and when to stop. Results retain exact source
-versions and an explicit evidence class. A separate reviewer checks scientific
-correctness and whether the work still answers the originating question.
-Synthesis keeps positive and negative findings and decides what follows.
+Before a study starts, it states the substantial question, domain, assumptions,
+controls for the first discriminating step, and conditions for continuing or
+stopping. Each checkpoint preserves what changed and what remains unresolved.
+Results retain exact source versions and an explicit evidence class. A separate
+reviewer checks scientific correctness and whether the evidence advances the
+originating question. Synthesis keeps positive and negative findings and can
+carry a productive investigation into its next reviewed stage.
 
 Independent assistant review is part of the research process; it is not human
 peer review or a guarantee of correctness. A negative result can complete a
-useful investigation. See the [research contract](RESEARCH_CONTRACT.md).
+useful investigation. See how we
+[pursue a substantial question through checkpoints](RESEARCH_CONTRACT.md#pursue-a-substantial-question-through-checkpoints).
 
 ## The graph remembers useful moves
 

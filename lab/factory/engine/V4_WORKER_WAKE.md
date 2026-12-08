@@ -1,5 +1,15 @@
 # Dual-mode wake policy for hourly W1/W2/W3
 
+**Depth of investigation (December 8):** follow the
+[research contract](../../../RESEARCH_CONTRACT.md#pursue-a-substantial-question-through-checkpoints).
+Choose consequential unresolved questions and pursue them through bounded
+commitments and reviewed continuations. One task per wake governs execution;
+it does not require the scientific question to end after one task. Keep the
+larger target, what this checkpoint changes and the next decision visible.
+Use meaningful partial and negative results honestly. Preserve existing frozen
+scope and terminal stops; new proposals should not preordain terminal closure
+merely to fit a convenient small test.
+
 **Broader research agenda (December 8):** for new ideation admitted against
 standing-question register version 2 or later, follow
 [the agenda comparison](STANDING_QUESTIONS.md#compare-opportunities-across-the-agenda)

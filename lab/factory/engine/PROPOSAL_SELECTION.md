@@ -22,6 +22,19 @@ a heavily worked line needs a concrete use. Correctness, readiness and ease of
 completion alone do not establish priority. No mandatory rotation, new scoring
 system or global novelty claim is required.
 
+**Depth of investigation (December 8):** choose for the consequence of the
+unresolved question and the credibility of the proposed approach. A difficult,
+uncertain investigation can deserve priority over a guaranteed demonstration.
+Consider what failure or partial progress would teach and how the first
+checkpoint bears on the larger target. Follow the
+[research contract](../../../RESEARCH_CONTRACT.md#pursue-a-substantial-question-through-checkpoints)
+and [proposal framing](STANDING_QUESTIONS.md#make-the-research-question-larger-than-its-first-checkpoint-when-warranted).
+Sustained attention to a productive line is compatible with the broader agenda;
+underexploration is a tie-break, not a demand for rotation. Exposition and
+replication remain useful when they answer a concrete need or enable a
+consequential next step. Neither difficulty nor a claim of novelty earns
+priority by itself.
+
 An older accepted slate remains frozen and is selectable under its original
 contract while its standing question remains open. Do not retrofit new options,
 rewrite its evidence or discard unfinished work to adopt the broader agenda.
@@ -33,8 +46,8 @@ When version 1 of the policy is enabled, its named W1/W2/W3 residents may submit
 gate, accepted immutable proposal, pinned standing-question register, reviewed
 evidence and existing obligations first. Prefer the recommended starting option
 when its rationale remains sound; otherwise select the option with the clearest
-bounded learning opportunity and explain why. Selection is judgment, not a
-scientific endorsement.
+consequential learning opportunity and a credible first checkpoint, and explain
+why. Selection is judgment, not a scientific endorsement.
 
 The immutable command contains:
 
@@ -47,7 +60,7 @@ The immutable command contains:
   "data": {
     "proposal_commit": "<exact accepted 40-character slate commit>",
     "option_ids": ["EXAMPLE-A"],
-    "selection_reason": "The bounded source audit addresses the clearest remaining explanatory gap."
+    "selection_reason": "This unresolved construction would enable a useful capability. The first checkpoint tests its key obstruction; either a construction or a counterexample would determine the next worthwhile step."
   }
 }
 ```
@@ -87,7 +100,7 @@ slate with `arm_followon` and:
   "proposal_commit": "<exact accepted slate commit>",
   "option_id": "EXAMPLE-B",
   "after_question_id": "<already-authorized question from that same slate>",
-  "selection_reason": "The second audit addresses a distinct gap and should follow the reviewed first audit."
+  "selection_reason": "The second option tests a distinct unresolved consequence using the reviewed first option's evidence, under its own frozen question and limits."
 }
 ```
 

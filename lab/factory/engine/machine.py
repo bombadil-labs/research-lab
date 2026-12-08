@@ -33,6 +33,7 @@ SCIENCE = {'research','discovery'}
 ACTIVE = {'ready','running','blocked','needs_recovery'}
 BOUNDED_FOLLOWON = 'bounded-slate-v1'
 DESIGN_CONTRIBUTOR_POLICY = 'design-contributors-v1'
+ATOMIC_RENEWAL_HANDOFF = 'atomic-descendants-v1'
 
 def canonical(x):
     return json.dumps(x, sort_keys=True, separators=(',', ':'), ensure_ascii=False, allow_nan=False)
@@ -708,6 +709,49 @@ def apply(old,c,p,f):
         require(not any(x['id']==t['id'] or x.get('dedupe_key')==t.get('dedupe_key') for x in s['tasks']),
                 'Duplicate task/dedupe key')
         s['tasks'].append(t)
+    def enqueue_descendants(parent,items,*,renewal_review=None):
+        require(isinstance(items,list) and 0<len(items)<=4,'One to four bounded descendants')
+        for raw in items:
+            if renewal_review is not None:
+                require(isinstance(raw,dict),'Renewal descendant must be an object')
+                parents=raw.get('parent_task_ids');commits=raw.get('parent_result_commits')
+                require(isinstance(parents,list) and isinstance(commits,list) and
+                        renewal_review['id'] in parents and renewal_review.get('result',{}).get('commit') in commits,
+                        'Renewal descendants must retain the reviewed progress')
+            require(raw.get('question_id')==parent['question_id'],'New agenda needs user authority')
+            admitted_question(s,raw['question_id'],f)
+            require(raw.get('origin')=='continuation' and raw.get('lineage_reason'),'Continuation provenance required')
+            first_plan=renewal_review is None and parent['kind']=='plan' and (parent.get('dedupe_key','').startswith('intake:') or parent.get('origin') in {'user-approved-proposal','user-approved-conditional-followon','user-explicit-intake','delegated-proposal-selection','bounded-proposal-followon'})
+            if not first_plan:
+                require(raw.get('parent_task_ids') and raw.get('parent_result_commits'),'Immutable parent refs required')
+                for pid in raw['parent_task_ids']:
+                    pt=task(s,pid)
+                    require(pt.get('question_id')==parent['question_id'] and pt['status']=='completed' and pt.get('result',{}).get('commit') in raw['parent_result_commits'],'Unverified/cross-question parent')
+                    if pt['kind'] in SCIENCE:
+                        require(pt.get('result',{}).get('review_status') in {'narrow','approve-with-scope','correct-with-scope','fail'},'Research parent still needs independent review')
+            q=question(s,parent['question_id'])
+            require(raw.get('round',q.get('round',1))==q.get('round',1),'Cannot bypass round budget by relabelling')
+            require(isinstance(raw.get('dedupe_key'),str) and raw['dedupe_key'],'Dedupe key required')
+            require(raw.get('kind') in SCIENCE|{'plan','publish'},'Cannot forge review/control tasks')
+            require(isinstance(raw.get('task'),str) and raw.get('success') and raw.get('stop'),'Frozen bounded test required')
+            new=deepcopy(raw);new.update(status='ready',attempt=0,generation=0,owner=None,authored_by=[],approval_required=False,created_at=f.now,round=q.get('round',1))
+            new['depends_on']=sorted(set(new.get('depends_on',[]))|{parent['id']})
+            if first_plan:
+                new['parent_task_ids']=[parent['id']]
+                new['intake_authorization_ref']=f.command_ref
+            new['resource_keys']=sorted(resources(new));add(new)
+        question(s,parent['question_id'])['status']='ready'
+    def finalize_descendants(parent,items):
+        from handoffs import finish_handoff, verify_descendants
+        require(f.artifact is not None,'Verified planning artifact required')
+        verify_descendants(s,parent,items,f.artifact)
+        result=finish_handoff(s,parent,c,p,f)
+        result['enqueued_task_ids']=[raw['id'] for raw in items]
+        for raw in items:
+            child=task(s,raw['id'])
+            child['parent_task_ids']=sorted(set(child.get('parent_task_ids',[]))|{parent['id']})
+            child['parent_result_commits']=sorted(set(child.get('parent_result_commits',[]))|{f.artifact['ref']['commit']})
+        return result
 
     if typ=='install_cultivation':
         from cultivation import install
@@ -1262,41 +1306,10 @@ def apply(old,c,p,f):
         require(m['mode']=='running' and parent['kind'] in {'synthesis','plan'},'Only running planner may enqueue')
         planner_finalization(s,parent,data,handoff=True)
         require(type(data.get('finalize',False)) is bool,'finalize must be boolean')
-        items=data.get('tasks');require(isinstance(items,list) and 0<len(items)<=4,'One to four bounded descendants')
-        for raw in items:
-            require(raw.get('question_id')==parent['question_id'],'New agenda needs user authority')
-            admitted_question(s,raw['question_id'],f)
-            require(raw.get('origin')=='continuation' and raw.get('lineage_reason'),'Continuation provenance required')
-            first_plan=parent['kind']=='plan' and (parent.get('dedupe_key','').startswith('intake:') or parent.get('origin') in {'user-approved-proposal','user-approved-conditional-followon','user-explicit-intake','delegated-proposal-selection','bounded-proposal-followon'})
-            if not first_plan:
-                require(raw.get('parent_task_ids') and raw.get('parent_result_commits'),'Immutable parent refs required')
-                for pid in raw['parent_task_ids']:
-                    pt=task(s,pid)
-                    require(pt.get('question_id')==parent['question_id'] and pt['status']=='completed' and pt.get('result',{}).get('commit') in raw['parent_result_commits'],'Unverified/cross-question parent')
-                    if pt['kind'] in SCIENCE:
-                        require(pt.get('result',{}).get('review_status') in {'narrow','approve-with-scope','correct-with-scope','fail'},'Research parent still needs independent review')
-            q=question(s,parent['question_id'])
-            require(raw.get('round',q.get('round',1))==q.get('round',1),'Cannot bypass round budget by relabelling')
-            require(isinstance(raw.get('dedupe_key'),str) and raw['dedupe_key'],'Dedupe key required')
-            require(raw.get('kind') in SCIENCE|{'plan','publish'},'Cannot forge review/control tasks')
-            require(isinstance(raw.get('task'),str) and raw.get('success') and raw.get('stop'),'Frozen bounded test required')
-            new=deepcopy(raw);new.update(status='ready',attempt=0,generation=0,owner=None,authored_by=[],approval_required=False,created_at=f.now,round=q.get('round',1))
-            new['depends_on']=sorted(set(new.get('depends_on',[]))|{parent['id']})
-            if first_plan:
-                new['parent_task_ids']=[parent['id']]
-                new['intake_authorization_ref']=f.command_ref
-            new['resource_keys']=sorted(resources(new));add(new)
-        question(s,parent['question_id'])['status']='ready'
+        items=data.get('tasks')
+        enqueue_descendants(parent,items)
         if data.get('finalize') is True:
-            from handoffs import finish_handoff, verify_descendants
-            require(f.artifact is not None,'Verified planning artifact required')
-            verify_descendants(s,parent,items,f.artifact)
-            response=finish_handoff(s,parent,c,p,f)
-            response['enqueued_task_ids']=[raw['id'] for raw in items]
-            for raw in items:
-                child=task(s,raw['id'])
-                child['parent_task_ids']=sorted(set(child.get('parent_task_ids',[]))|{parent['id']})
-                child['parent_result_commits']=sorted(set(child.get('parent_result_commits',[]))|{f.artifact['ref']['commit']})
+            response=finalize_descendants(parent,items)
     elif typ=='decision':
         parent=owned(s,c,p,f)
         require(m['mode']=='running' and parent['kind'] in {'synthesis','plan'},'Owned planner required')
@@ -1305,6 +1318,14 @@ def apply(old,c,p,f):
         require(f.artifact and f.artifact.get('ref')==data.get('artifact'),'Read-back decision artifact required')
         action=data.get('action');q=question(s,parent['question_id'])
         require(action in {'pause','stop','renew'},'Unknown question decision')
+        # Opt in explicitly: historical renew decisions and their replay keep
+        # their original effects, including legacy two-step handoff recovery.
+        renewal_handoff='renewal_handoff' in data
+        if renewal_handoff:
+            require(data['renewal_handoff']==ATOMIC_RENEWAL_HANDOFF,'Unknown renewal handoff policy')
+            require(action=='renew' and data.get('finalize') is True,'Renewal handoff requires renew and atomic finalization')
+            admitted_question(s,q['id'],f)
+            require(f.artifact.get('no_continuation') is not True,'Renewal must retain a continuation')
         if action=='renew':
             require(q.get('consecutive_no_leverage',0)<f.control['budgets']['pause_after_consecutive_no_leverage_units'],'Cannot renew stalled method')
             reviews=[x for x in s['tasks'] if x.get('question_id')==q['id'] and x['kind']=='review' and x['status']=='completed' and x.get('result',{}).get('decision_leverage')=='meaningful']
@@ -1320,7 +1341,12 @@ def apply(old,c,p,f):
                 if child.get('question_id')==q['id'] and child['id']!=parent['id'] and child['status'] in {'ready','blocked'} and child['kind'] in SCIENCE|{'plan','synthesis'}:
                     child['status']='cancelled';child['cancelled_by_decision']=deepcopy(f.artifact['ref'])
         q.setdefault('decisions',[]).append({'action':action,'artifact':deepcopy(f.artifact['ref']),'at':f.now})
-        if data.get('finalize') is True:
+        if renewal_handoff:
+            items=data.get('tasks')
+            enqueue_descendants(parent,items,renewal_review=latest)
+            response=finalize_descendants(parent,items)
+            response.update(renewal_handoff=ATOMIC_RENEWAL_HANDOFF,round=q['round'])
+        elif data.get('finalize') is True:
             from handoffs import finish_handoff
             response=finish_handoff(s,parent,c,p,f)
     elif typ=='reconcile_external_effect':

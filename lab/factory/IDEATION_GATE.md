@@ -79,9 +79,13 @@ For standing-question ideation, first read the register at the admitted pin.
 For version 2 or later, follow
 [the agenda comparison](engine/STANDING_QUESTIONS.md#compare-opportunities-across-the-agenda):
 consider all open questions, compare the recent yield of whole research lines,
-and use the existing synthesis fields to explain the alternatives. Prefer
-worthwhile underexplored directions over another small slice of a heavily
-worked source; changing labels alone does not create a different investment.
+and use the existing synthesis fields to explain the alternatives. Prefer an
+underexplored direction when expected learning is comparable; keep pursuing a
+productive established line when its unresolved next step warrants the effort.
+Follow the [research contract](../../RESEARCH_CONTRACT.md#pursue-a-substantial-question-through-checkpoints):
+choose the substantial question and bound its first commitment. A small
+calibration exercise can prepare that investigation without becoming its
+entire ambition. Changing labels alone does not create a different investment.
 Synthesize reviewed successes, negative results, scope reductions and remaining
 gaps, explaining coverage of earlier work and previous proposals. Use exact
 admitted result/review/synthesis commits, including archived records when needed.
@@ -94,7 +98,9 @@ Return a small slate, normally **two to four genuinely different options**, fewe
 - The question in ordinary language and why it matters.
 - Which finding, failed approach or intuition motivates it; what would be new relative to work already done.
 - What is known, what is conjectural, and uncertainty about prior art.
-- The first bounded discriminating test, expected learning, effort category, and stop condition.
+- The first bounded inquiry, expected learning and effort; distinguish reaching
+  that checkpoint from the evidence for continuing, changing approach or ending
+  the route. A full answer or positive result need not fit one unit.
 - A recommended starting option with a reason, for the resident or front desk to select under the applicable authority.
 
 Preserve more speculative associations as fallow rather than inflating the slate. Never manufacture experiments, theorem claims or citations to make an idea look promising. Ideas are proposals, not research results.

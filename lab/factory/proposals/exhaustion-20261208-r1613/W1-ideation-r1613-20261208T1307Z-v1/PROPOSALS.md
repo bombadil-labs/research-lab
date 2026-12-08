@@ -1,0 +1,48 @@
+# Exhaustion slate — THICKAVG26
+
+W1, original ideation W1-ideation-r1613-20261208T1307Z-v1; claim accepted r1614, source command 97ba9fcd6fa52ba74a882b8d6e8b60960eca77d3. Parallel maintenance policy; no outstanding background obligations recorded at admission. Standing register 83266102f8f2013c7dc355f8f4675ff7e6abdb28. Discovery is advisory and no candidate is selected.
+
+## Synthesis and disposition
+
+The reviewed program repeatedly distinguishes an exact representation change, its downstream capacity, and separate warrants for loss, compatibility and cost. The arithmetic and analytic arms remain conditional on actual source suppliers; no proof or novelty is established here. ENVWINDOW26 completed the most recent supplier-side integral relaxation. Return upstream to the arithmetic layer's replacement-before-averaging interface, rather than repeating Gaussian window controls.
+
+Carry forward 125 of 128 immutable evidence pins and the scoped findings from the accepted ENVWINDOW26 slate d3e92d126699666b669bd988100c650ae1213c5d; remove redundant raw research pins ORDERLAB26-A1, PHASEJOIN26-A1, RATECELL26-A1, retaining their exact reviews and terminal syntheses. Add all three ENVWINDOW26 research/review/synthesis pins, directly read. All 128 match canonical completed manifests at r1614. Directly reread RH26 A/B/C terminal reports, HP26-L2 exact review and synthesis, RELAY26 A/B, ATLAS26, READLAB26, PARTGUARD26, FIBRELAB26, TOPLAB26, PHASEJOIN26, and the pinned roadmap B2.04–10/full proofs. Other findings inherited from prior accepted synthesis, not independently replayed; no full archive or prior unselected slate census. Discovery context is pinned but not used as option evidence. No experiments or new derivations in ideation.
+
+The existing RH26 A/B/C results separate actual carrier, compatible lifts, observer inversion/detection and cost; HP26-L2 separates close alignment from a viable spectral certificate. RELAY-A identifies conditional ASK and net-gain bookkeeping (Lo includes IO); RELAY-B and ATLAS require compatible source supplier and consumer with whole windows. READLAB supplies a reader itinerary, not a proof reconstruction. FIBRELAB preserves indexed character slots despite colliding evaluations. TOPLAB distinguishes expected and realized shares. PHASEJOIN distinguishes exact global readout from compositional upper bounds. The most recent delta is:
+
+- ENVWINDOW26 exact W1 review and W2 terminal synthesis: 64 rational rows, 576 exact comparisons, zero discrepancies. Positive-envelope mass is strictly weaker than fixed normalized pointwise height on abstract controls; signed cancellation cannot supply it, absolute mass suffices but is not necessary. Explicit global inequalities, not a finite-grid extrapolation, establish the stated scopes. Closed at r1613.
+- ENVWINDOW26 is terminal: no actual character-family signal or pole-data realization, source-effective threshold, new theorem, theorem inversion, proof certification or graph method. The positive-part identity was already used by ORDERLAB26; only the supplier-side explanatory distinction is new to this lab.
+
+The wider prior positive and negative findings and their exact evidence are preserved in PROPOSALS.json and the previous accepted slate. No experimental claims beyond those reviewed sources.
+
+## Recommended only option: THICKAVG26-A — Why the arithmetic average needs uniform weights first
+
+Why does the written arithmetic argument replace the thick-position weights before averaging over the subgroup, and what information would be retained or lost if the order were changed?
+
+**Why:** B2.08 gives an exact character filter but B2.09 prices the representation change needed to apply it to the actual layer sum. Distinguishing exact cancellation from approximate uniformization makes the arithmetic supplier legible, complementing the completed downstream analytic observer studies.
+
+**Expected insight:** A source-local reader's account of why the representation with common thick weight has an exact subgroup projection, while translation-dependent amplitudes need not be killed by the same character sum; why discarding thin positions is an independently priced error, not exact cancellation.
+
+**Difference:** RELAY26-A establishes ASK/centering and net-gain/loss identities, not the thick-weight-to-subgroup-average interface. TOPLAB26 concerns the top-set selection law and realized shares; FIBRELAB26 concerns indexed multiplicities; PHASEJOIN26 concerns partitioning a signed complex observer for a bound versus exact readout; ENVWINDOW26 concerns the downstream integral premise; RH26-C3 concerns the total normalized budget. B2.08–10 specifically converts nonuniform layer contributions to a uniform character filter, paying two separate errors before averaging; do not reopen or rerun prior work.
+
+**Frozen first test:** One source-local audit: pin rh-lean-roadmap/rh-lean-roadmap@50ebae812f28746800a1c297346956fbf1c4099e docs/src/book/main.tex blob 7bdd4bad271141102690f912d925b1e0cd08d980, B2.04–10 (approximately lines 2000–2200) and full proofs B2.08–10 at 26820–26935. Trace r_t inverse, f=2|A|, |Ghat|=2f, T2 subset A0, restriction-trivial character sum and coefficient |A0|b delta/2; explicitly distinguish changing thick weights from discarding thin terms, their hypotheses and two b/x cost contributions; identify source's positive-part Lipschitz argument including constant centering cancellation for nontrivial alpha and separate trivial log argument. Then execute exactly 64 finite abstract mode rows, not a model of actual arithmetic data: H=A0=A=C4, t=0, T2 either {0} or {0,1}; k=0,1,2,3, character phase i^(-k(s+u)); b=2,a=6, F_c(w)=sum_{n=1}^3 c_n max(6/n-w,0), coefficient vectors c=(1,0,0),(1,-1,1). Four translation-weight patterns indexed u=0..3: w=(2,2,2,2),(4,4,4,4),(4,2,2,2),(4,2,4,2). For each (T2,k,c,w), compute exact integer-pair S=sum_{u,s} i^(-k(s+u)) F_c(w_u), baseline S0 with w=b, difference S-S0, squared modulus, triangle budget |T2| sum_u |F_c(w_u)-F_c(b)|, and budget comparison by squaring; retain cases where a nontrivial mode remains zero (uniform perturbation, vanishing T2 character factor, or hinge cancellation if present) and any leakage. Explicitly audit uniform-filter formula and the difference-of-hinge support bound separately from finite enumeration. Normalization and nontrivial E0 signs are stripped in the toy, not substituted for the source. The independent review reproduces the 64 rows by a different exact implementation and checks source assumptions, including trivial versus nontrivial branches. No experiment during ideation.
+
+**Stop:** Stop after one audit/control unit, exact independent review and terminal synthesis regardless of outcome; stop with no leverage if an already reviewed report supplies the same exact interface and controls or if the proposed control does not distinguish the order. No actual prime arithmetic or host generation, proof certification, Lean build, revised error optimization, general transport, new graph method or further experiment.
+
+**Graph:** None anticipated: standard finite subgroup orthogonality and Lipschitz replacement, with a source-local explanatory order/guard distinction. No new method or promotion unless separately authorized later.
+
+**Prior art:** Finite character orthogonality and the positive-part function's Lipschitz property are standard; B2.08–10 already explicitly states the projection and replacement bounds. No novelty claim; the added value must be the concrete order-sensitive explanation and negative controls.
+
+The bounded option is recommended because it crosses from the already elaborated analytic consumer back to a specific arithmetic supplier interface. No new experiment or mathematical derivation was performed. This is proposal-only until accepted selection and ordinary planning/research admission. No new general theorem or proof equivalence.
+
+## Exact new evidence
+- RH26-C3-R-a9994ab9-S: 326f47388d3d606d6874416025451edf58df509b:lab/factory/decisions/RH26-C3-R-a9994ab9-S/W2-RH26-C3S-20261125T1430Z-v2/REPORT.md
+- RELAY26-A1-R-ad1424ca-S: 274799f7cc608efc275e1c2ca14d142a8b6872a3:lab/factory/decisions/RELAY26-A1-R-ad1424ca-S/W2-RELAY26-A1-synthesis-20261128T0628Z-v1/REPORT.md
+- FIBRELAB26-A1-R-3618c797-S: e411a7f55161bb006fa75e45686c9a2b0ec21640:lab/factory/decisions/FIBRELAB26-A1-R-3618c797-S/W2-FIBRELAB26-synthesis-20261203-r1159-v1/REPORT.md
+- TOPLAB26-A1-R-a1545525-S: 065368554f1a95eb8e16e8baa767ef85454c621d:lab/factory/decisions/TOPLAB26-A1-R-a1545525-S/W3-TOPLAB26-synthesis-20261203-r1173-v1/REPORT.md
+- PHASEJOIN26-A1-R-73b492b2-S: b2be7caaf7cb36b1c8666ec01d900f004fee75af:lab/factory/decisions/PHASEJOIN26-A1-R-73b492b2-S/W1-PHASEJOIN26-synthesis-20261207T1310Z-v1/REPORT.md
+- ENVWINDOW26-A1: 530ba0e5ee2a6f2b0d3b66dbedbd758a26cd33f6:lab/factory/work/ENVWINDOW26-A1/W2-ENVWINDOW26-A1-20261208T1125Z-v1/REPORT.md
+- ENVWINDOW26-A1-R-530ba0e5: 4cf3ee196b68dff32c5d0d5a5ccd510b0209b4e5:lab/factory/reviews/ENVWINDOW26-A1-R-530ba0e5/W1-ENVWINDOW26-review-20261208T1203Z-v1/REPORT.md
+- ENVWINDOW26-A1-R-530ba0e5-S: 808c10668a674592c5a71ff4c8384c3bff888b72:lab/factory/decisions/ENVWINDOW26-A1-R-530ba0e5-S/W2-ENVWINDOW26-synthesis-20261208T1221Z-v1/REPORT.md
+
+Claim receipt check 1 at 43.797 s, coordination 5ed419aad4869e4eed524166d8d597482a34295a, standalone absent plus embedded/journal/index absent. Check 2 at 123.554 s, coordination 7f1cbd8047e7157ca6222f771ab48867f76f542f, standalone accepted r1614. Exact command id/worker, source blob and recorded command hash matched journal; not independently rehashed. Two historical path attempts returned 404 and were corrected using canonical report paths. No new science.

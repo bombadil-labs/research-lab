@@ -1,0 +1,32 @@
+{
+  "schema": "lab-frontdesk-authorization-v1",
+  "id": "fence-partial-projcount-synthesis-20261209-v1",
+  "user_decision_ref": "current-chat:2026-12-09:fix-research-followthrough",
+  "user_words": "Can you fix it?",
+  "scope": "Recover the expired PROJCOUNT26 synthesis admission using the trusted complete pinned inventory. Preserve W2's original report, authorship and admission history, and return the same synthesis obligation to ready for a fresh registered-worker claim. The worker must read the preserved report and reviewed sources before finishing the existing within-scope continuation handoff. This authorization does not complete the synthesis, enqueue research, change its scientific scope or alter schedules, models or budgets.",
+  "evidence": [
+    {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "329880f7023f1165d7355119b932c81f0a85aebf",
+      "path": "lab/factory/POOL.json",
+      "purpose": "Verified canonical revision 1688: original synthesis still owned by W2, generation 1, with lease expired since 2026-12-09T01:54:44.171622Z and no accepted handoff."
+    },
+    {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "b2462505534b34b7480a661f1bde59ed797c5456",
+      "path": "lab/factory/decisions/PROJCOUNT26-A1-R-c7695907-S/W2-PROJCOUNT26-synthesis-20261209T0022Z-v1/REPORT.md",
+      "purpose": "Original partial report; the same 4922-byte blob fff219d7da4261be2014503115fef29ca54b2054 remains the only file in its namespace at the observed canonical snapshot."
+    }
+  ],
+  "command": {
+    "schema": "lab-command-v1",
+    "id": "frontdesk:fence-partial-projcount-synthesis-20261209-v1",
+    "type": "fence_partial_planner",
+    "expected_revision": 1688,
+    "task_id": "PROJCOUNT26-A1-R-c7695907-S",
+    "data": {
+      "source_run_id": "W2-PROJCOUNT26-synthesis-20261209T0022Z-v1",
+      "source_generation": 1
+    }
+  }
+}

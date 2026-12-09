@@ -7,6 +7,7 @@ original-run artifacts; machine.apply supplies the journal/receipt/CAS boundary.
 from copy import deepcopy
 
 PLANNERS = frozenset({'plan', 'synthesis'})
+PARTIAL_REPORT_POLICY = 'report-without-result-v1'
 
 
 def _artifact(task, command, facts):
@@ -266,6 +267,11 @@ def fence_partial_planner(state, command, principal, facts, *, wait_for_evidence
         require(t.get('attempt', 0) <= facts.control['budgets']['max_execution_retries'],
                 'Planner recovery retry budget exhausted')
     observation = (facts.artifact or {}).get('partial_planner_namespace') or {}
+    partial_policy = observation.get('policy')
+    require(partial_policy in {None, PARTIAL_REPORT_POLICY},
+            'Unknown partial planner recovery policy')
+    require(not wait_for_evidence or partial_policy is None,
+            'Report-only recovery cannot replace evidence-wait verification')
     prefix = 'lab/factory/decisions/' + t['id'] + '/' + owner['run_id'] + '/'
     artifacts = observation.get('artifacts')
     require(observation.get('task_id') == t['id']
@@ -286,10 +292,15 @@ def fence_partial_planner(state, command, principal, facts, *, wait_for_evidence
                 and isinstance(item.get('sha'), str) and SHA.fullmatch(item['sha'])
                 and type(item.get('size')) is int and item['size'] >= 0,
                 'Invalid immutable partial planner artifact')
-        require(item['path'].split('/')[-1] not in {'RESULT.json', 'REPORT.md'},
+        name = item['path'].split('/')[-1]
+        require(name != 'RESULT.json' and
+                (name != 'REPORT.md' or partial_policy == PARTIAL_REPORT_POLICY),
                 'Final planner artifact exists; use handoff recovery')
         paths.append(item['path'])
     require(paths == sorted(set(paths)), 'Partial namespace must be complete and unique')
+    if partial_policy == PARTIAL_REPORT_POLICY:
+        require(any(path.split('/')[-1] == 'REPORT.md' for path in paths),
+                'Report-only recovery needs its preserved report')
     worker = state['workers'].get(owner['worker_id'])
     require(worker is not None and worker.get('current_task') == t['id'],
             'Original planner ownership mismatch')
@@ -300,6 +311,11 @@ def fence_partial_planner(state, command, principal, facts, *, wait_for_evidence
                     scheduler_liveness='not asserted')
     t.setdefault('attempt_history', []).append(original)
     t.setdefault('partial_planner_recoveries', []).append(deepcopy(observation))
+    if partial_policy == PARTIAL_REPORT_POLICY:
+        # This report is unfinished work, not a completed result. Keep its
+        # original contributor when another owner resumes the same obligation.
+        # Unversioned historical recoveries retain their recorded effects.
+        t['authored_by'] = sorted(set(t.get('authored_by', [])) | {owner['worker_id']})
     t.update(status='ready', owner=None, generation=t['generation'] + 1)
     t.pop('method_policy_version', None)
     worker['current_task'] = None

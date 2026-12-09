@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 1717,
-  "updated_at": "2026-12-09T20:46:18.392573Z",
+  "revision": 1719,
+  "updated_at": "2026-12-09T21:23:34.882003Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Admissions: 0 ordinary, 1 maintenance, 0 visitors; 0 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
+  "summary": "New research awaits explicit selection of proposal options: CONTRACTGEN26-A, RELCIRCUIT26-B. Authorized work, cultivation and independent visitors continue; no new agenda is activated.",
   "active_assignment": null,
   "questions": [
     {
@@ -2348,7 +2348,7 @@
   "latest_synthesis_url": "https://github.com/bombadil-labs/research-lab/blob/68f477cc518926fc2e8c98adae09e330bf6cc36e/lab/factory/decisions/SPECTASK26-A1-R-8e488541-S/W2-SPECTASK26-A1-synthesis-20261209T2026Z-v1/REPORT.md",
   "outbox_status_counts": {
     "not-required": 59,
-    "pending": 1,
+    "pending": 2,
     "superseded": 119,
     "verified": 249
   },
@@ -2373,13 +2373,22 @@
     ]
   },
   "proposal_gate": {
-    "status": "approved",
+    "status": "awaiting_selection",
     "scope": "new-research",
-    "proposal_commit": "28d090109a27afa8fbc8fb6d641db67734431fa0",
+    "proposal_commit": "cf3d113945fa25797e2c9934befb49d6fa3fc030",
     "proposed_ids": [
-      "SPECTASK26-A",
-      "ADVTASK26-B"
+      "CONTRACTGEN26-A",
+      "RELCIRCUIT26-B"
     ],
-    "background_obligations": []
+    "background_obligations": [
+      {
+        "kind": "maintenance",
+        "question_id": "graph-validation",
+        "status": "running",
+        "target_commit": null,
+        "target_methods": [],
+        "task_id": "maint:CURATOR-open-d86074e5-c75c-832d-9a34-37d39b1a31d9-r1712"
+      }
+    ]
   }
 }

@@ -2266,6 +2266,15 @@
       }
     },
     {
+      "id": "artifact:bbfb2652cbd9aa98ff03929fcd7579cfb31cf47b1065490a1769bfc69166fafc",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "8e488541de1fe8d25d84ec4aec89e4e0ff77278a",
+        "path": "lab/factory/work/SPECTASK26-A1/W2-SPECTASK26-A1-20261209T1824Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:bd2816ddd6e8492c4ddcb6f8e6a99a026258928076a46b69a09ff88a93a5ff17",
       "kind": "ArtifactRevision",
       "ref": {
@@ -8103,6 +8112,38 @@
       ]
     },
     {
+      "id": "claim:43ef691e1046baff7e3694bc8a593d9499a49c7ca4677c80a1eb9f2dc58cc39c",
+      "kind": "ClaimRevision",
+      "logical_id": "SPECTASK26-A1-exact-consumer-quotient",
+      "statement": "For lazy positive reversible level-dependent binary trees of depth M, the joint depth and signed-depth consumer family has an exact invariant realization of 2M+1 real coordinates (one normalization constraint). M additional linear coordinates beyond depth are necessary for arbitrary preparations in a nontrivial bounded L2-density ball; even root-sign alone has full M-dimensional contrast Krylov span across all horizons.",
+      "scope": {
+        "domain": "finite spherically symmetric binary tree Markov dynamics",
+        "consumer": "depth and root-sign-weighted depth payoffs",
+        "horizon": "all integer t>=0"
+      },
+      "assumptions": [
+        "Positive level rates, holding >=1/2, spherical symmetry, B>1 for linear lower bound.",
+        "Exact linear statistic; supplied initial law."
+      ],
+      "limitations": [
+        "No lower bound for pathological nonlinear real encodings.",
+        "No claim of efficient supply from depth histories or arbitrary microstate arrays."
+      ],
+      "evidence_level": "written-argument",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ad861419192d64b4b2272d7f160263c07ae14b88",
+          "path": "lab/factory/work/SPECTASK26-A1/W2-SPECTASK26-A1-20261209T1824Z-v1/DERIVATION.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c544b498e50b23c89108f5bf7ad0a30a4ea1e05a",
+          "path": "lab/factory/work/SPECTASK26-A1/W2-SPECTASK26-A1-20261209T1824Z-v1/CONTRACT.md"
+        }
+      ]
+    },
+    {
       "id": "claim:45c45d41f1c2c6346dc76a6d67810b24b4067cf08ef78ed3e7e460ba265c69b2",
       "kind": "ClaimRevision",
       "logical_id": "AR26-closed-seed-refinement-failure",
@@ -11052,6 +11093,37 @@
       ]
     },
     {
+      "id": "claim:8c9583b6be578a36d5ab3e7cf57e9c90302b407fa33583b429160cfdc037a470",
+      "kind": "ClaimRevision",
+      "logical_id": "SPECTASK26-A1-supply-cost",
+      "statement": "The exact structured quotient is O(M) in real arithmetic storage and per-step evolution, but exact initial summary of an arbitrary explicit distribution can require Omega(N) input reads even with depth law given. Equal-depth opposite-branch preparations show that depth-only histories cannot recover the additional statistic.",
+      "scope": {
+        "domain": "frozen binary-tree family",
+        "cost_model": "explicit input probability array versus level-structured supply"
+      },
+      "assumptions": [
+        "No free hidden preparation information.",
+        "Exact prediction or exact summary, not a sampling approximation."
+      ],
+      "limitations": [
+        "Not a general bit-complexity bound or measured runtime.",
+        "No exact sample-stream guarantee."
+      ],
+      "evidence_level": "written-argument",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ad861419192d64b4b2272d7f160263c07ae14b88",
+          "path": "lab/factory/work/SPECTASK26-A1/W2-SPECTASK26-A1-20261209T1824Z-v1/DERIVATION.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c544b498e50b23c89108f5bf7ad0a30a4ea1e05a",
+          "path": "lab/factory/work/SPECTASK26-A1/W2-SPECTASK26-A1-20261209T1824Z-v1/CONTRACT.md"
+        }
+      ]
+    },
+    {
       "id": "claim:8deecf509e96b5a1e28efc775509e373e6bf03b38b334ecca68c1278c2abe772",
       "kind": "ClaimRevision",
       "logical_id": "envwindow26-a1-fixed-controls",
@@ -11350,6 +11422,38 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "59fb6d6c335dc83cb4438af852efb534b6863d14",
           "path": "lab/factory/work/ET26-PILOT/W3-ET26-PILOT-20261202-r862-v1/PREFLIGHT.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:94a2e6c3eba26c38f63f7f7f55cff954e03a6f81cd529631543ca41359cb526b",
+      "kind": "ClaimRevision",
+      "logical_id": "SPECTASK26-A1-late-rank-one",
+      "statement": "In the homogeneous outward subfamily u=1/4,d=1/8, c=(sqrt(u)-sqrt(d))^2, radial plus one leading root-contrast statistic approximates all frozen unit-norm payoff expectations for initial L2-density norm <=B with error <=B(1-c)^t. The late-horizon threshold for tolerance epsilon is independent of depth.",
+      "scope": {
+        "domain": "homogeneous outward lazy binary tree",
+        "norm": "L2(pi) payoff and preparation density",
+        "consumer": "depth and signed-depth"
+      },
+      "assumptions": [
+        "Leading contrast eigenpair and its actual preparation projection are supplied or computed with priced precision.",
+        "t is nonnegative integer; 0<epsilon<B."
+      ],
+      "limitations": [
+        "Not exact at all horizons; no uniform microstate pointwise or total variation guarantee.",
+        "One real statistic is not one finite bit. Numerical eigenpair errors separately charged."
+      ],
+      "evidence_level": "written-argument",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ad861419192d64b4b2272d7f160263c07ae14b88",
+          "path": "lab/factory/work/SPECTASK26-A1/W2-SPECTASK26-A1-20261209T1824Z-v1/DERIVATION.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c544b498e50b23c89108f5bf7ad0a30a4ea1e05a",
+          "path": "lab/factory/work/SPECTASK26-A1/W2-SPECTASK26-A1-20261209T1824Z-v1/CONTRACT.md"
         }
       ]
     },
@@ -14851,6 +14955,37 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "b43e82e77c0694785314ad6341c354777bf4c694",
           "path": "lab/factory/work/ATLAS26-A1/W3-ATLAS26-A1-20261128T1647Z-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:fcf62568dc6e359b157d0b5efc6b074df5fe7d08e272415517447f93faa6231b",
+      "kind": "ClaimRevision",
+      "logical_id": "SPECTASK26-A1-worst-slow-dimension-separation",
+      "statement": "For homogeneous outward trees M>=6, at least 2^(M-5) independent full-chain modes above eigenvalue 1-c are orthogonal to both frozen payoff spaces. Depth-only prediction is exact despite radial/full gap ratio >= c(2^M-1)/d.",
+      "scope": {
+        "domain": "homogeneous outward binary tree u=1/4,d=1/8",
+        "cutoff": "1-c"
+      },
+      "assumptions": [
+        "Source sibling-contrast sector structure or direct construction.",
+        "All-slow-mode preservation means retaining the actual entire selected spectral subspace."
+      ],
+      "limitations": [
+        "Worst-slow-mode audit remains correct for its own purpose.",
+        "No generic application to nonnormal processes or universal model reduction novelty."
+      ],
+      "evidence_level": "written-argument",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ad861419192d64b4b2272d7f160263c07ae14b88",
+          "path": "lab/factory/work/SPECTASK26-A1/W2-SPECTASK26-A1-20261209T1824Z-v1/DERIVATION.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c544b498e50b23c89108f5bf7ad0a30a4ea1e05a",
+          "path": "lab/factory/work/SPECTASK26-A1/W2-SPECTASK26-A1-20261209T1824Z-v1/CONTRACT.md"
         }
       ]
     },
@@ -27063,6 +27198,11 @@
       "id": "question:capacity-projected-spacetime-counting",
       "kind": "Question",
       "question_id": "capacity-projected-spacetime-counting"
+    },
+    {
+      "id": "question:consumer-relative-spectral-memory",
+      "kind": "Question",
+      "question_id": "consumer-relative-spectral-memory"
     },
     {
       "id": "question:contextual-continuation-deficiency",
@@ -47170,6 +47310,30 @@
       "relationship": "source projection; no new generalization"
     },
     {
+      "id": "assertion:9b37fcaefa5c1c45eae5afb730249a3282ba34c618ab00ce6f7f4e72cc933358",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:43ef691e1046baff7e3694bc8a593d9499a49c7ca4677c80a1eb9f2dc58cc39c"
+        ],
+        "artifact": [
+          "artifact:bbfb2652cbd9aa98ff03929fcd7579cfb31cf47b1065490a1769bfc69166fafc"
+        ],
+        "question": [
+          "question:consumer-relative-spectral-memory"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "8e488541de1fe8d25d84ec4aec89e4e0ff77278a",
+        "path": "lab/factory/work/SPECTASK26-A1/W2-SPECTASK26-A1-20261209T1824Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-09T18:31:49.136176Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:9b8f18496be3606e7dcbae6406187d63cdd88b22530c65144fa3b9d1be41a5dc",
       "predicate": "indexed_by",
       "roles": {
@@ -47802,6 +47966,30 @@
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
+      "id": "assertion:a4115c445457847c3f207062264ecbd25125d8493939564eb54435d35d82239a",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:94a2e6c3eba26c38f63f7f7f55cff954e03a6f81cd529631543ca41359cb526b"
+        ],
+        "artifact": [
+          "artifact:bbfb2652cbd9aa98ff03929fcd7579cfb31cf47b1065490a1769bfc69166fafc"
+        ],
+        "question": [
+          "question:consumer-relative-spectral-memory"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "8e488541de1fe8d25d84ec4aec89e4e0ff77278a",
+        "path": "lab/factory/work/SPECTASK26-A1/W2-SPECTASK26-A1-20261209T1824Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-09T18:31:49.136176Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:a476891ebd3a260a5e38e758b0cac731459cf93ad9801904ec779fe3bccbf92c",
       "predicate": "reported_in",
       "roles": {
@@ -48064,6 +48252,30 @@
       ],
       "authority": "advisory-only",
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
+      "id": "assertion:a62044a26d2ea4c0c8d9528ce8ece4eda38f776a15f548a02907d5ebbeb803ef",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:8c9583b6be578a36d5ab3e7cf57e9c90302b407fa33583b429160cfdc037a470"
+        ],
+        "artifact": [
+          "artifact:bbfb2652cbd9aa98ff03929fcd7579cfb31cf47b1065490a1769bfc69166fafc"
+        ],
+        "question": [
+          "question:consumer-relative-spectral-memory"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "8e488541de1fe8d25d84ec4aec89e4e0ff77278a",
+        "path": "lab/factory/work/SPECTASK26-A1/W2-SPECTASK26-A1-20261209T1824Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-09T18:31:49.136176Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:a64d34b3734487c80905b8bcbb1bdf4305a53693fccf644c79706de1cd48f7a9",
@@ -53071,6 +53283,30 @@
       "epistemic_status": "attributed-worker-report"
     },
     {
+      "id": "assertion:dfb678fb719924e3163c9c9c259baa6b46e307e4c2cf3a3234a34b1138d0893f",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:fcf62568dc6e359b157d0b5efc6b074df5fe7d08e272415517447f93faa6231b"
+        ],
+        "artifact": [
+          "artifact:bbfb2652cbd9aa98ff03929fcd7579cfb31cf47b1065490a1769bfc69166fafc"
+        ],
+        "question": [
+          "question:consumer-relative-spectral-memory"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "8e488541de1fe8d25d84ec4aec89e4e0ff77278a",
+        "path": "lab/factory/work/SPECTASK26-A1/W2-SPECTASK26-A1-20261209T1824Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-09T18:31:49.136176Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:dffcd19fca625e46ee4fe10b617a1cb43d14c1657dec1894dae87ddf3d0709fd",
       "predicate": "operation_view_of",
       "roles": {
@@ -56129,5 +56365,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "0fbe5e80ea7a5a6dbe89249a4cf00890d96ad051f3690383c1488bcdf03f189a",
-  "content_sha256": "0ed4977f7fdc593e40fb2ba9d09ad46aebe52d8b51598db74718717366fe632d"
+  "content_sha256": "c23082ce7d53fa69e77d34a5d6a214dd645017458ed5dafe32d96556ddf9d39b"
 }

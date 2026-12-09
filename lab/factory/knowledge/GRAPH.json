@@ -1852,6 +1852,15 @@
       }
     },
     {
+      "id": "artifact:96bb1b252bb07ffac43f05b5c5d5ddb7412dc564cf6265e90874774812060614",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "8e13aa072b07d76949e65ba61723151aac89cdd6",
+        "path": "lab/factory/work/PROJCOUNT26-A2/W2-PROJCOUNT26-A2-20261209T1622Z-v1/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:9cb3ec0dd9623b2aed3c7dc8fed865e3f56797f2d3c4b3c3c1078d729b0af254",
       "kind": "ArtifactRevision",
       "ref": {
@@ -12345,6 +12354,37 @@
       ]
     },
     {
+      "id": "claim:b27d08a7c397ee651209f481dfbe0a8e24e44400a08888968a5e9e1f5413ea96",
+      "kind": "ClaimRevision",
+      "logical_id": "PROJCOUNT26-A2-total-reverse-map",
+      "statement": "For the corrected alternating-mask family, fixed retained a and observed y specify total reverse maps on T hidden seed bits; f(a) equals the number of fixed points of their indexed cyclic product. Low image rank K of any contiguous block implies f(a)<=K; rank one guarantees a unique lift.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Indexed periodic Rule30, even n=2m>2T, alternating retained mask P and observed outputs O=H+T mod n",
+        "parameter": "numerical T, not log T"
+      },
+      "assumptions": [
+        "Leftmost permutivity and all hidden pivots observed",
+        "Closure at fixed indexed cut; cyclic cut changes preserve fixed-point cardinality"
+      ],
+      "limitations": [
+        "Rank above one alone cannot decide diagonal closure",
+        "No bound on the number of reachable function tables"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1006fb1958cc5c5a67f3433f8f605aa2310de41f",
+          "path": "lab/factory/work/PROJCOUNT26-A2/W2-PROJCOUNT26-A2-20261209T1622Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1006fb1958cc5c5a67f3433f8f605aa2310de41f",
+          "path": "lab/factory/work/PROJCOUNT26-A2/W2-PROJCOUNT26-A2-20261209T1622Z-v1/SOURCES.json"
+        }
+      ]
+    },
+    {
       "id": "claim:b2b9cfee44ca7b02b40c97881311df607e46044eba5e91add5487a5a5ddfbd83",
       "kind": "ClaimRevision",
       "logical_id": "SLACK26-A1-strict-floor-allowance",
@@ -13290,6 +13330,38 @@
       ]
     },
     {
+      "id": "claim:d1492b0dc292c049736194a3ba1f6609f303917ae8f34bfe1386075a139149bc",
+      "kind": "ClaimRevision",
+      "logical_id": "PROJCOUNT26-A2-guarded-count",
+      "statement": "For fixed K, L=O(T), the population of retained words containing a cyclic length-L reverse block of image rank <=K admits exact distinct projected counting in 2^O(T) poly(n,T) time by compiled local rank predicates, cyclic history flags and guarded moments. The exceptional population size can also be counted within this bound, and if it is singly exponential in T times polynomial in n,T, exact enumeration and fixed-point testing completes M within that bound.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Indexed periodic Rule30, even n=2m>2T, alternating retained mask P and observed outputs O=H+T mod n",
+        "parameter": "numerical T, not log T"
+      },
+      "assumptions": [
+        "K constant independently of n,T",
+        "L<=m and L<=cT for fixed c",
+        "Exceptional count affordable for full M, or an independently proved fast exception counter"
+      ],
+      "limitations": [
+        "No general coverage or exception sparsity theorem",
+        "Standard synchronization and counting machinery, no novelty or performance claim"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1006fb1958cc5c5a67f3433f8f605aa2310de41f",
+          "path": "lab/factory/work/PROJCOUNT26-A2/W2-PROJCOUNT26-A2-20261209T1622Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1006fb1958cc5c5a67f3433f8f605aa2310de41f",
+          "path": "lab/factory/work/PROJCOUNT26-A2/W2-PROJCOUNT26-A2-20261209T1622Z-v1/SOURCES.json"
+        }
+      ]
+    },
+    {
       "id": "claim:d18b6cdab544a4b6aad5baa6bfc726d4bd5a00cd14df4541c505e2547b05cc98",
       "kind": "ClaimRevision",
       "logical_id": "CHEB26-B1-walk-coverage",
@@ -13399,6 +13471,38 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
           "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/EXECUTION.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:d2c79f48e290fdda6927b3f5408fc782e56e3aaaf882abf70e5ce5ffefe8d2c3",
+      "kind": "ClaimRevision",
+      "logical_id": "PROJCOUNT26-A2-edge-rank-loss",
+      "statement": "At arbitrary T>=1 a rightmost retained bit equal to one suppresses the extreme right hidden input in the light cone, giving a reverse step image rank <=2^(T-1). At T=1 any nonzero retained word yields unique lift, and the all-zero word yields two or zero according to parity(y); at T=2 any nonzero retained word has a rank<=2 step, leaving only one exceptional word.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Indexed periodic Rule30, even n=2m>2T, alternating retained mask P and observed outputs O=H+T mod n",
+        "parameter": "numerical T, not log T"
+      },
+      "assumptions": [
+        "Rule30 g(l,c,r)=l XOR(c OR r)",
+        "Corrected alternating mask; all hidden pivots observed"
+      ],
+      "limitations": [
+        "Single-bit rank loss does not compose multiplicatively in general",
+        "No constant rank bound for variable T",
+        "Fixed-horizon checks are hand algebra, not experiments"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1006fb1958cc5c5a67f3433f8f605aa2310de41f",
+          "path": "lab/factory/work/PROJCOUNT26-A2/W2-PROJCOUNT26-A2-20261209T1622Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1006fb1958cc5c5a67f3433f8f605aa2310de41f",
+          "path": "lab/factory/work/PROJCOUNT26-A2/W2-PROJCOUNT26-A2-20261209T1622Z-v1/SOURCES.json"
         }
       ]
     },
@@ -36312,6 +36416,30 @@
       ]
     },
     {
+      "id": "assertion:2e76894351cd388525b9abdc145461e7ee853bd512a4bdc7de17b8f208cd9b00",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:b27d08a7c397ee651209f481dfbe0a8e24e44400a08888968a5e9e1f5413ea96"
+        ],
+        "artifact": [
+          "artifact:96bb1b252bb07ffac43f05b5c5d5ddb7412dc564cf6265e90874774812060614"
+        ],
+        "question": [
+          "question:capacity-projected-spacetime-counting"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "8e13aa072b07d76949e65ba61723151aac89cdd6",
+        "path": "lab/factory/work/PROJCOUNT26-A2/W2-PROJCOUNT26-A2-20261209T1622Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-09T16:29:51.239825Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:2e7748a3df6c37684c0dc7663f6e29cd0d95ad43e0296ddf33b55e78c5b5a8bc",
       "predicate": "reported_in",
       "roles": {
@@ -43995,6 +44123,30 @@
       ],
       "authority": "advisory-only",
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
+      "id": "assertion:7b1c5053759beaeb1f7f14a6b4153d7e43ffd932e236b067f154674ca447f215",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:d2c79f48e290fdda6927b3f5408fc782e56e3aaaf882abf70e5ce5ffefe8d2c3"
+        ],
+        "artifact": [
+          "artifact:96bb1b252bb07ffac43f05b5c5d5ddb7412dc564cf6265e90874774812060614"
+        ],
+        "question": [
+          "question:capacity-projected-spacetime-counting"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "8e13aa072b07d76949e65ba61723151aac89cdd6",
+        "path": "lab/factory/work/PROJCOUNT26-A2/W2-PROJCOUNT26-A2-20261209T1622Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-09T16:29:51.239825Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:7b5011c878cf09cf4ee69df43e8dd3614d71d9ea9ed47ae7cdad45dbe8bd4376",
@@ -54875,6 +55027,30 @@
       "scope": "Retrieval vocabulary hierarchy"
     },
     {
+      "id": "assertion:f7a5fc843aeb3e85b61eefaa848068407b4f5566f7e8db16048d43e60ecd7d1c",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:d1492b0dc292c049736194a3ba1f6609f303917ae8f34bfe1386075a139149bc"
+        ],
+        "artifact": [
+          "artifact:96bb1b252bb07ffac43f05b5c5d5ddb7412dc564cf6265e90874774812060614"
+        ],
+        "question": [
+          "question:capacity-projected-spacetime-counting"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "8e13aa072b07d76949e65ba61723151aac89cdd6",
+        "path": "lab/factory/work/PROJCOUNT26-A2/W2-PROJCOUNT26-A2-20261209T1622Z-v1/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-09T16:29:51.239825Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:f7ce3909525499f2beeb93653e1a0eb3dc6f072fc02eb73718ce79f316942ae2",
       "predicate": "indexed_by",
       "roles": {
@@ -55915,5 +56091,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "0fbe5e80ea7a5a6dbe89249a4cf00890d96ad051f3690383c1488bcdf03f189a",
-  "content_sha256": "84f3d8b8734a163f55a485cbf4d217e4e04357f419cae0243a1f541295ebaf2e"
+  "content_sha256": "b68ab81a3324edb453e927a9b4e9153f4c49e660ba34853526d88a0e4d2a5470"
 }

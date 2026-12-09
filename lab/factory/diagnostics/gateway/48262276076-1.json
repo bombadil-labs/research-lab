@@ -1,0 +1,149 @@
+{
+  "schema": "lab-gateway-diagnostics-v1",
+  "started_at": "2026-12-09T08:35:40.701855Z",
+  "run_id": "48262276076",
+  "run_attempt": "1",
+  "event": "push",
+  "status": "success",
+  "stage": "finished",
+  "failures": [],
+  "commands_processed": 1,
+  "updated_at": "2026-12-09T08:37:49.875002Z",
+  "request_phases": {
+    "configuration": 4,
+    "storage-and-frontdesk": 95,
+    "durable-inbox": 456,
+    "state-audit": 8,
+    "projections": 10,
+    "outbox-reconciliation": 6,
+    "display-projections": 89,
+    "discovery": 8
+  },
+  "state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 1683,
+    "observed_at": "2026-12-09T08:37:48.074111Z",
+    "mode": "running",
+    "running_admissions": 1,
+    "running_tasks": 1,
+    "attempt_diagnostics": [],
+    "ready_tasks": 1,
+    "waiting_for_evidence": 0,
+    "ideation_recovery": [],
+    "canonical_issue_count": 1,
+    "external_effects": {
+      "schema": "lab-effect-audit-v1",
+      "observed_at": "2026-12-09T08:37:48.074111Z",
+      "pending_effect_counts": {
+        "NotifyDelegatedSelection": 1
+      },
+      "issue_count": 2,
+      "truncated": false,
+      "observation_only": true
+    },
+    "issue_count": 3,
+    "issues": [
+      {
+        "code": "expired-admission",
+        "task_id": "PROJCOUNT26-A1-R-c7695907-S",
+        "worker_id": "W2",
+        "kind": "synthesis",
+        "silent_seconds": 29583,
+        "recovery_candidate": true,
+        "next_check": "inspect-terminal-synthesis-or-accepted-handoff",
+        "terminal_recovery_candidate": "recover_terminal_synthesis"
+      },
+      {
+        "code": "cultivation-scheduler-effect-pending",
+        "generation": 98,
+        "effect_status": "prepared",
+        "age_seconds": 461,
+        "next_check": "read-exact-scheduler-before-replaying-prepared-effect",
+        "delivery_verification": "unknown"
+      },
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W3-select-PROJCOUNT26-A-20261208T2245Z-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "effect_status": "pending",
+        "age_seconds": 34898,
+        "next_check": "inspect-original-notice-and-obsolescence-without-claiming-delivery",
+        "delivery_verification": "unknown"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true,
+    "verification": "verified",
+    "canonical_head": "b67c9e07729bc87fe64c77f40234aa6029efcc48",
+    "control_blob_sha": "14ce666adb914158f4504d40ac5a720099c57d3b",
+    "observation_started_at": "2026-12-09T08:37:46.416233Z",
+    "state_updated_at": "2026-12-09T08:36:03.454586Z"
+  },
+  "graph_projection": {
+    "mode": "verified-cursor"
+  },
+  "previous_state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 1683,
+    "observed_at": "2026-12-09T08:37:24.443862Z",
+    "mode": "running",
+    "running_admissions": 1,
+    "running_tasks": 1,
+    "attempt_diagnostics": [],
+    "ready_tasks": 1,
+    "waiting_for_evidence": 0,
+    "ideation_recovery": [],
+    "canonical_issue_count": 1,
+    "external_effects": {
+      "schema": "lab-effect-audit-v1",
+      "observed_at": "2026-12-09T08:37:24.443862Z",
+      "pending_effect_counts": {
+        "NotifyDelegatedSelection": 1
+      },
+      "issue_count": 2,
+      "truncated": false,
+      "observation_only": true
+    },
+    "issue_count": 3,
+    "issues": [
+      {
+        "code": "expired-admission",
+        "task_id": "PROJCOUNT26-A1-R-c7695907-S",
+        "worker_id": "W2",
+        "kind": "synthesis",
+        "silent_seconds": 29560,
+        "recovery_candidate": true,
+        "next_check": "inspect-terminal-synthesis-or-accepted-handoff",
+        "terminal_recovery_candidate": "recover_terminal_synthesis"
+      },
+      {
+        "code": "cultivation-scheduler-effect-pending",
+        "generation": 98,
+        "effect_status": "prepared",
+        "age_seconds": 437,
+        "next_check": "read-exact-scheduler-before-replaying-prepared-effect",
+        "delivery_verification": "unknown"
+      },
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W3-select-PROJCOUNT26-A-20261208T2245Z-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "effect_status": "pending",
+        "age_seconds": 34874,
+        "next_check": "inspect-original-notice-and-obsolescence-without-claiming-delivery",
+        "delivery_verification": "unknown"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true,
+    "verification": "historical",
+    "canonical_head": "125f36ed894307e3dc27bf3652e7dcc52c91ca68",
+    "control_blob_sha": "14ce666adb914158f4504d40ac5a720099c57d3b",
+    "observation_started_at": "2026-12-09T08:37:22.667840Z",
+    "state_updated_at": "2026-12-09T08:36:03.454586Z"
+  },
+  "completed_at": "2026-12-09T08:37:49.874979Z",
+  "requests": 676,
+  "read_retries": 0,
+  "archive_cache_hits": 197
+}

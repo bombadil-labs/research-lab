@@ -4,6 +4,7 @@ Read the same coordination commit used for the current POOL, and require the
 publisher to CAS against that exact head. No model claim of scheduler death.
 """
 from machine import require, ID, SHA
+from handoffs import PARTIAL_REPORT_POLICY
 
 COORD = 'research/project-coordination'
 PREFIX = 'lab/factory/decisions/'
@@ -27,6 +28,12 @@ def snapshot(api, state, command, pinned):
             'Complete pinned coordination tree required')
     contents = []
     seen = set()
+    # A report written before RESULT is still unfinished work. Only the
+    # operational fence may preserve/requeue it; evidence waits keep their
+    # existing source-manifest contract. The host, not command JSON, pins this
+    # interpretation into verified inputs so historical replay stays exact.
+    allow_report = command.get('type') == 'fence_partial_planner'
+    has_report = False
     for entry in listing['tree']:
         require(isinstance(entry, dict) and isinstance(entry.get('path'), str),
                 'Invalid coordination tree entry')
@@ -48,11 +55,14 @@ def snapshot(api, state, command, pinned):
                 and isinstance(entry.get('sha'), str) and SHA.fullmatch(entry['sha'])
                 and type(entry.get('size')) is int and entry['size'] >= 0,
                 'Partial files must be regular immutable blobs')
-        require(path.rsplit('/', 1)[-1] not in {'RESULT.json', 'REPORT.md'},
+        name = path.rsplit('/', 1)[-1]
+        require(name != 'RESULT.json' and (name != 'REPORT.md' or allow_report),
                 'Final planner result exists; use completed-handoff reconciliation')
+        has_report = has_report or name == 'REPORT.md'
         contents.append({k:entry[k] for k in ('path','sha','size','mode','type')})
     contents.sort(key=lambda item:item['path'])
     require(0 < len(contents) <= 128, 'Original partial evidence required')
     return {'task_id':t['id'], 'worker_id':owner['worker_id'],
             'run_id':owner['run_id'], 'generation':owner['generation'],
-            'branch':COORD, 'observed_commit':pinned, 'artifacts':contents}
+            'branch':COORD, 'observed_commit':pinned, 'artifacts':contents,
+            **({'policy':PARTIAL_REPORT_POLICY} if has_report else {})}

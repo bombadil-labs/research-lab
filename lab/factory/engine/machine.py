@@ -953,6 +953,12 @@ def apply(old,c,p,f):
             require(p.worker not in set(source.get('authored_by',[]))|set(t.get('target_authors',[])),'Self review')
             require(t.get('target_methods') or source.get('result',{}).get('commit')==t['target_commit'],'Stale review target')
         require(f.lease_token and c.get('run_id'),'Run/host token required')
+        if t['kind'] in PLANNER_KINDS:
+            from handoffs import PARTIAL_REPORT_POLICY
+            recoveries=t.get('partial_planner_recoveries',[])
+            if any(r.get('policy')==PARTIAL_REPORT_POLICY for r in recoveries):
+                require(c['run_id'] not in {r.get('run_id') for r in recoveries},
+                        'Recovered planner requires a fresh run namespace')
         method_policy=f.command_ref.get('method_policy_version')
         method_policy=method_policy if method_policy in {1,2} and t['kind'] in {'research','discovery','review','plan','synthesis','maintenance'} else None
         if v4_task(s,t):

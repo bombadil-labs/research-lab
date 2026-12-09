@@ -53,6 +53,11 @@ failed scientific result or completed plan. Do not claim it or use ordinary
 execution retry. Independent programs can advance; dependent work cannot
 pretend the blocked evidence is available.
 
+An interrupted planner that wrote `REPORT.md` but no `RESULT.json` instead uses
+[partial planner recovery](PARTIAL_PLANNER_RECOVERY.md#report-without-a-result-december-9)
+when its ordinary recovery guards hold. That route preserves the draft and
+requeues the same task; it does not waive this evidence-wait source contract.
+
 ## Acquire source outside planning admission; resume only with evidence
 
 Source-cache preparation is nonexperimental evidence acquisition, outside a

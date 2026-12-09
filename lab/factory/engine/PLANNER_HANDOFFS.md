@@ -227,6 +227,17 @@ returns the same task to ready. The ordinary claim path applies the current
 method policy to the next execution. No scientific or external effect is
 replayed. An accepted receipt is required; no direct POOL changes.
 
+## Expired planner with an unfinished report
+
+Read [partial planner recovery](PARTIAL_PLANNER_RECOVERY.md) when original drafts
+exist but no handoff was accepted. A report without `RESULT.json` is recoverable
+through the versioned host inventory for `fence_partial_planner`; it is not an
+empty namespace or a completed handoff. The operation preserves every original
+file and contributor and requeues the same obligation. An eligible worker then
+needs a fresh claim and run namespace to inspect and finish that work. Any RESULT
+or accepted handoff still requires its appropriate reconciliation path. Never
+delete, rename or overwrite an original report to pass an empty-namespace gate.
+
 ## Expired empty ideation — same-epoch recovery (November 25, user-authorized)
 
 Ideation is singleton proposal preparation, with no scientific authority.

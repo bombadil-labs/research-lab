@@ -1,8 +1,8 @@
 {
   "schema": "lab-discovery-backlog-v1",
   "authority": "proposal-only",
-  "version": 13,
-  "updated_at": "2026-12-09T14:15:06.133197Z",
+  "version": 14,
+  "updated_at": "2026-12-10T14:39:43.057813Z",
   "items": {
     "discovery:9966e36ce8568bbb7b63ef6e": {
       "id": "discovery:9966e36ce8568bbb7b63ef6e",
@@ -3302,6 +3302,22 @@
           "source_version": "v1",
           "claim_status": "preprint",
           "disposition": "new"
+        },
+        {
+          "scan_id": "SCOUT-20261210-four-lane-v1",
+          "observed_at": "2026-12-10T14:38:28.552Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "b3e4c3cf089243b213376893717d7eea5423ece5",
+            "path": "lab/factory/discovery/scans/SCOUT-20261210-four-lane-v1.json",
+            "blob_sha": "302ff115382e23fa7a19f71a4fa3c0d51d64641b"
+          },
+          "candidate_digest": "2fee9140b93de83fdd8fdd1528e6bfa2e7fe8bceb56af5bcdf2a778eaeac63c2",
+          "source_id": "arxiv:2612.08961",
+          "source_version": "v1",
+          "claim_status": "preprint",
+          "disposition": "updated"
         }
       ],
       "current": {
@@ -3309,18 +3325,18 @@
           "id": "arxiv:2612.08961",
           "title": "Prompt, Prove, Patch: The Neuro-Symbolic Loop for General Policy Synthesis",
           "version": "v1",
-          "url": "https://arxiv.org/abs/2612.08961v1",
+          "url": "https://arxiv.org/html/2612.08961v1",
           "published_at": "2026-12-05",
-          "accessed_at": "2026-12-09T14:13:58.160Z",
-          "locator": "Official arXiv abstract and submission history (Drexler, Fritzsche, Musayev, St\u00e5hlberg); v1 HTML inaccessible.",
-          "primary_read": "abstract-only",
-          "confidence": "uncertain"
+          "accessed_at": "2026-12-10T14:38:28.552Z",
+          "locator": "Exact v1 HTML, \u00a75 synthesis procedure, \u00a76 Contribution of Adaptive Counterexample Search, Effect of Detailed Failure Information, Test Evaluation.",
+          "primary_read": "full-text",
+          "confidence": "primary-inspected"
         },
         "claim_status": "preprint",
         "aliases": [],
-        "source_claim": "Authors report an adversarial generator of solvable planning tasks on which a proposed relational policy fails, with symbolic validation before adding counterexamples. Verification explores policy-induced states, returns unhandled states or non-goal cycles and revises the policy. Authors report successful execution on 1500 larger held-out tasks across 15 domains, while bounded failure search is not a full-class proof and some training-task verifications are resource-limited.",
-        "lab_inference": "Potential discovery-utility lead: counterexamples can construct a training distribution rather than only prune candidate operations. This differs from AN26's stopped witness-bank search; the prospective question is whether adversarial task generation improves held-out generality under complete cost accounting. Not a proposal to rerun AN26.",
-        "prior_art_baseline": "Counterexample-guided inductive synthesis, generalized planning and relational policy synthesis are existing methods; no novelty claim. Only abstract inspected.",
+        "source_claim": "Authors report that first verified policies later fail in 5 of 15 domains; in those five domains the first policies execute successfully on 245/500 held-out tasks versus 500/500 for final policies. In a log-derived comparison adversarial configurations reveal failures 13/21 versus 82/210 random configurations. The comparison of initial/final policies is post hoc, not an executed ablation; no budget-matched fixed set was compared. Detailed failure feedback improved Driverlog in five trials per condition (3/5 vs 0/5 with no observed failure). Final policies execute successfully on all 1500 generated holdout tasks, but single traces do not verify all paths.",
+        "lab_inference": "Now source supports the concrete distinction between verified training-set adequacy and prospective task-family coverage, but not a matched-budget adaptive advantage. CONTRACTGEN26 already uses this idea and is at separately frozen calibration; supply documentary assessment, not duplicate proposal or scope change.",
+        "prior_art_baseline": "Generalized planning, CEGIS, description-logic relational features and ordinary random search. Source \u00a76 explicitly lacks a budget-matched fixed-set comparison. Current CONTRACTGEN26 A2 packet already predeclares independent certificates and adaptive vs fixed budget accounting.",
         "contribution_kind": "method",
         "concepts": [
           "verification",
@@ -3389,28 +3405,28 @@
               "rationale": "Training evolves with accumulated verified failures."
             },
             "trivial_reencoding": {
-              "status": "unknown",
-              "rationale": "Need manuscript and baselines to assess additional leverage beyond standard CEGIS."
+              "status": "pass",
+              "rationale": "Source reports concrete post-verification failures and revision effects; no matched budget advantage established."
             }
           }
         },
         "first_test": {
-          "question": "Does adversarial task construction help a structural discovery method generalize at fixed end-to-end cost?",
-          "test": "First obtain exact full manuscript; then propose one frozen small task family with independent oracle, unseen parameter combinations and counterexample-driven training selection versus fixed training selection.",
-          "control": "Matched generator/solver/model budgets, ordinary retrieval and fixed diverse training baseline, identical holdout and verification.",
-          "falsifier": "No improvement in independently verified held-out task coverage or cost, or improvement disappears when generator/verifier and adaptation costs are charged.",
-          "cost_estimate": "Unknown until manuscript and design are inspected; generator and adversary calls, solvability checks, exhaustive policy verification, failures and holdout isolation all count."
+          "question": "Does existing CONTRACTGEN26 design address the source's specific comparison gap?",
+          "test": "Documentary comparison of exact \u00a76 with frozen A2 protocol; record unmatched costs and the difference between single-trace success and universal policy correctness. No new test beyond existing authorization.",
+          "control": "Compare fixed-set and random-in-loop baselines already specified; independent oracle and cumulative costs, no new calibration or training.",
+          "falsifier": "No new actionable gap beyond the current frozen design; retain source as supporting evidence only.",
+          "cost_estimate": "Documentary audit small but unknown; later prospective comparison requires separate authorization, includes generator, verifier, training and all failures."
         },
-        "disposition": "watch",
-        "update_reason": "New official abstract, precise v1 metadata but inaccessible full text; candidate held on watch."
+        "disposition": "candidate",
+        "update_reason": "Recovered exact v1 full text and specific post-hoc comparisons, missing matched fixed-set control and existing portfolio overlap. Ready to scope as evidence, not separate activation."
       },
-      "observed_at": "2026-12-09T14:13:58.160Z",
+      "observed_at": "2026-12-10T14:38:28.552Z",
       "source_ref": {
         "repository": "bombadil-labs/research-lab",
         "branch": "research/discovery-scout",
-        "commit": "4730e09aaa7217126622c6c70ddfa9aeb1582b4f",
-        "path": "lab/factory/discovery/scans/SCOUT-20261209-four-lane-v1.json",
-        "blob_sha": "0539c976ebd3edac947143cd5cc1565fd31a99e1"
+        "commit": "b3e4c3cf089243b213376893717d7eea5423ece5",
+        "path": "lab/factory/discovery/scans/SCOUT-20261210-four-lane-v1.json",
+        "blob_sha": "302ff115382e23fa7a19f71a4fa3c0d51d64641b"
       }
     },
     "discovery:d6b0241870d7d2a1eaebf4de": {
@@ -3541,6 +3557,536 @@
         "commit": "4730e09aaa7217126622c6c70ddfa9aeb1582b4f",
         "path": "lab/factory/discovery/scans/SCOUT-20261209-four-lane-v1.json",
         "blob_sha": "0539c976ebd3edac947143cd5cc1565fd31a99e1"
+      }
+    },
+    "discovery:88204d029765c7353813f600": {
+      "id": "discovery:88204d029765c7353813f600",
+      "work_id": "arxiv:2612.11063",
+      "aliases": [],
+      "history": [
+        {
+          "scan_id": "SCOUT-20261210-four-lane-v1",
+          "observed_at": "2026-12-10T14:38:28.552Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "b3e4c3cf089243b213376893717d7eea5423ece5",
+            "path": "lab/factory/discovery/scans/SCOUT-20261210-four-lane-v1.json",
+            "blob_sha": "302ff115382e23fa7a19f71a4fa3c0d51d64641b"
+          },
+          "candidate_digest": "88dac3c4350007b7602803c3ec1284a571a5125b8ec35111a77ec6d6670fd00d",
+          "source_id": "arxiv:2612.11063",
+          "source_version": "v1",
+          "claim_status": "preprint",
+          "disposition": "new"
+        }
+      ],
+      "current": {
+        "source": {
+          "id": "arxiv:2612.11063",
+          "version": "v1",
+          "title": "Time-symmetry is undecidable for one-dimensional cellular automata",
+          "url": "https://arxiv.org/html/2612.11063v1",
+          "published_at": "2026-12-07",
+          "locator": "Gajardo and Salo, exact v1 HTML; Definition 1 Eq. (1), Theorem 3, end of \u00a75 reduction via Lemmas 10\u201312, \u00a76 open questions 1\u20132.",
+          "accessed_at": "2026-12-10T14:38:28.552Z",
+          "primary_read": "full-text",
+          "confidence": "primary-inspected"
+        },
+        "claim_status": "preprint",
+        "source_claim": "Authors prove joint undecidability of four time-symmetry variants and periodicity for 1D reversible CA. A supplied involutory CA H can be checked for F^{-1}=H F H by finite local-rule composition, but existence cannot generally be decided. Positive reduction cases are periodic and time-symmetric; negative ones are not even weakly abstractly time-symmetric. Authors note F times F^{-1} is time-symmetric and leave periodic-CA time-symmetry decidability open.",
+        "lab_inference": "A sharp obstruction for representation-capacity discovery: checking a supplied symmetry witness differs fundamentally from finding it, even in 1D. A symmetry introduced by extension is not evidence of that symmetry for the original dynamics. Compare native, bounded-local, and supplied-extension witnesses; no inference to particular elementary rules or the Groovy commutator.",
+        "prior_art_baseline": "Previously known undecidability in dimensions >=2 and conjugacy undecidability in 1D, periodicity and simulation by time-symmetric CA, per \u00a71 and \u00a76. This is an attributed preprint result, not independent verification.",
+        "contribution_kind": "negative-result",
+        "concepts": [
+          "cellular automata",
+          "noncommutation",
+          "representation change",
+          "locality",
+          "decidability",
+          "symmetry"
+        ],
+        "algorithm_anchors": [
+          "local rule composition",
+          "conjugacy",
+          "computable reduction",
+          "involution"
+        ],
+        "standing_question_ids": [
+          "SQ-GROOVY-DYNAMICS",
+          "SQ-CAPACITY-REPRESENTATION",
+          "SQ-CONSTRUCTIVE-TRANSFER"
+        ],
+        "mappings": [
+          {
+            "from": "reversible CA and supplied involutory local conjugacy",
+            "to": "certified time-reversal capacity",
+            "relation": "Proposed distinction between bounded witness verification, search, and extension.",
+            "preconditions": [
+              "Specified alphabet, local rules and reversibility; explicit involution and radius for local certification."
+            ],
+            "losses": [
+              "Existential decidability is unavailable in general; extension adds state and does not establish native conjugacy; finite rings cannot certify infinite shift without local identity checks."
+            ]
+          }
+        ],
+        "wetness": {
+          "axes": {
+            "memory_futurity": {
+              "level": 1,
+              "rationale": "Historical trajectories matter but theorem concerns symmetry, not memory compression."
+            },
+            "remainder_closure": {
+              "level": 2,
+              "rationale": "An extension can supply a symmetry unavailable or unknown natively."
+            },
+            "observer_representation": {
+              "level": 3,
+              "rationale": "Exact representation and witness existence are separated by an undecidability theorem."
+            },
+            "compositional_structure": {
+              "level": 3,
+              "rationale": "Composition of involutions and local conjugacy give concrete structural guards."
+            },
+            "cross_domain_transfer": {
+              "level": 3,
+              "rationale": "Direct obstruction for reusable symmetry discovery and CA witness contracts."
+            }
+          },
+          "exclusions": {
+            "frozen_short_cycle": {
+              "status": "pass",
+              "rationale": "Unbounded CA theorem not limited to a frozen short cycle; periodic cases are explicitly separated."
+            },
+            "noise": {
+              "status": "pass",
+              "rationale": "Exact algebraic identities and reduction, not statistical noise."
+            },
+            "ahistorical": {
+              "status": "not-applicable",
+              "rationale": "Symmetry classification rather than history retention."
+            },
+            "trivial_reencoding": {
+              "status": "pass",
+              "rationale": "Separates native property from extension and witness check from existence."
+            }
+          }
+        },
+        "first_test": {
+          "question": "Can a bounded symmetry address return an honest certificate rather than conflating witness search with verification?",
+          "test": "Propose a small source-faithful catalogue of supplied reversible CA examples with explicit local witnesses, one extension example and a source-backed nonconjugacy case; compare only declared witness scope, no all-rule search.",
+          "control": "Direct local composition with independently checked inverse and involution identities; separate finite-ring tests and native vs extended alphabet.",
+          "falsifier": "A proposed structural address conflates native and extended time-symmetry, or adds no checkable information beyond the direct local equations.",
+          "cost_estimate": "Unknown: witness radius/alphabet growth, local configuration enumeration, translation, proof validation and potential unbounded search; cap witness search and return unknown."
+        },
+        "disposition": "candidate",
+        "update_reason": "New primary negative result with exact version and explicit open boundary.",
+        "aliases": []
+      },
+      "observed_at": "2026-12-10T14:38:28.552Z",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "b3e4c3cf089243b213376893717d7eea5423ece5",
+        "path": "lab/factory/discovery/scans/SCOUT-20261210-four-lane-v1.json",
+        "blob_sha": "302ff115382e23fa7a19f71a4fa3c0d51d64641b"
+      }
+    },
+    "discovery:ad4399c0ca0dcd18b7ad7bce": {
+      "id": "discovery:ad4399c0ca0dcd18b7ad7bce",
+      "work_id": "arxiv:2612.12736",
+      "aliases": [],
+      "history": [
+        {
+          "scan_id": "SCOUT-20261210-four-lane-v1",
+          "observed_at": "2026-12-10T14:38:28.552Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "b3e4c3cf089243b213376893717d7eea5423ece5",
+            "path": "lab/factory/discovery/scans/SCOUT-20261210-four-lane-v1.json",
+            "blob_sha": "302ff115382e23fa7a19f71a4fa3c0d51d64641b"
+          },
+          "candidate_digest": "98e28a592fc0017465f1b0025724416ae114aaf35ace6ae31477a07a69f5c326",
+          "source_id": "arxiv:2612.12736",
+          "source_version": "v1",
+          "claim_status": "preprint",
+          "disposition": "new"
+        }
+      ],
+      "current": {
+        "source": {
+          "id": "arxiv:2612.12736",
+          "version": "v1",
+          "title": "Nested Local Optimization of Tensor-Network Contraction Trees for Quantum Simulation",
+          "url": "https://arxiv.org/html/2612.12736v1",
+          "published_at": "2026-12-08",
+          "locator": "Wang, Dong, Wu, Guo; exact v1 HTML abstract, \u00a7\u00a75.3\u20135.4 and \u00a76, Table 2 and Fig. 15 discussion, conclusion.",
+          "accessed_at": "2026-12-10T14:38:28.552Z",
+          "primary_read": "full-text",
+          "confidence": "primary-inspected"
+        },
+        "claim_status": "preprint",
+        "source_claim": "Authors introduce nested local optimization (NLO) using a randomized tree builder and inner local refinement/annealing to search large windows. In single-core equal-time comparisons on four networks, NestOpt often reaches target costs more frequently than tested Cotengra/TNCO configurations. On square PEPS L=24 at 200 seconds authors report 95/96 versus 38/96 for Cotengra HyperOptimizer. They hypothesize persistent global grouping clusters ('global pattern locking'); on two circuit benchmarks refinement does not clearly improve time per success over annealing alone.",
+        "lab_inference": "Potential competitive ordinary baseline and a concrete failure mode for CONTRACTGEN26's later prospective comparison; global grouping may constrain what local rewrites can accomplish. Do not alter frozen A2 calibration or claim quantum-network results transfer to its smaller closed multigraphs. A later separately admitted study would need objective and cost alignment.",
+        "prior_art_baseline": "Local window optimization, simulated annealing, randomized greedy, exact small-tree search and Cotengra/TNCO are established comparators in source. No independent benchmark or optimality verification.",
+        "contribution_kind": "method",
+        "concepts": [
+          "tensor networks",
+          "graph-support",
+          "composition",
+          "optimization",
+          "search cost",
+          "structural applicability"
+        ],
+        "algorithm_anchors": [
+          "simulated annealing",
+          "Cotengra HyperOptimizer",
+          "nested local optimization",
+          "contraction-tree search"
+        ],
+        "standing_question_ids": [
+          "SQ-DISCOVERY-UTILITY",
+          "SQ-CONSTRUCTIVE-TRANSFER",
+          "SQ-CAPACITY-REPRESENTATION"
+        ],
+        "mappings": [
+          {
+            "from": "large-window nested contraction-tree optimization",
+            "to": "prospective certified planning comparator and grouping diagnostic",
+            "relation": "Possible ordinary algorithm baseline with global grouping obstruction.",
+            "preconditions": [
+              "Align exact closed network domain, width/work objective, no slicing, one-core budget, independent verifier and actual implementation availability."
+            ],
+            "losses": [
+              "Paper benchmark costs need not match lab width/work; stochastic grouping hypothesis is not a proof; preparation and solver installation costs remain."
+            ]
+          }
+        ],
+        "wetness": {
+          "axes": {
+            "memory_futurity": {
+              "level": 1,
+              "rationale": "Optimization retains incumbent tree but no intrinsic memory claim."
+            },
+            "remainder_closure": {
+              "level": 2,
+              "rationale": "Global grouping may block improvement despite local refinement."
+            },
+            "observer_representation": {
+              "level": 2,
+              "rationale": "Different contraction trees implement same contraction with different costs."
+            },
+            "compositional_structure": {
+              "level": 3,
+              "rationale": "Nested inner/outer optimization directly composes scoped tree changes."
+            },
+            "cross_domain_transfer": {
+              "level": 3,
+              "rationale": "New concrete baseline and failure mode for current portfolio."
+            }
+          },
+          "exclusions": {
+            "frozen_short_cycle": {
+              "status": "not-applicable",
+              "rationale": "Optimization not a physical dynamical claim."
+            },
+            "noise": {
+              "status": "pass",
+              "rationale": "Author-reported replicated benchmark and negative cases; not independently reproduced."
+            },
+            "ahistorical": {
+              "status": "not-applicable",
+              "rationale": "Search history not the central claim."
+            },
+            "trivial_reencoding": {
+              "status": "pass",
+              "rationale": "Reorganization can alter costs without changing output; transfer still untested."
+            }
+          }
+        },
+        "first_test": {
+          "question": "Would nested window or grouping-aware ordinary optimization alter the benchmark standard for certified contraction planning?",
+          "test": "Documentary objective/API comparison first; only after separate authorization propose a frozen small disjoint graph-family benchmark, using independent tree checker and total time limits, with grouping diagnostics predeclared.",
+          "control": "Existing exact subset DP for tiny graphs and frozen ordinary Cotengra/min-fill/greedy baselines at the same width/work targets; compare all failures.",
+          "falsifier": "NLO cannot operate within aligned semantics or produces no new useful success/cost distinction at matched full budget.",
+          "cost_estimate": "Unknown; backend dependency, setup, tree conversion, search, repeated runs and independent checking; source's 200s example exceeds current calibration ceilings and is not a requested run."
+        },
+        "disposition": "candidate",
+        "update_reason": "New directly relevant comparator, without modifying ongoing frozen study.",
+        "aliases": []
+      },
+      "observed_at": "2026-12-10T14:38:28.552Z",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "b3e4c3cf089243b213376893717d7eea5423ece5",
+        "path": "lab/factory/discovery/scans/SCOUT-20261210-four-lane-v1.json",
+        "blob_sha": "302ff115382e23fa7a19f71a4fa3c0d51d64641b"
+      }
+    },
+    "discovery:d3770be500f72e08603f44e5": {
+      "id": "discovery:d3770be500f72e08603f44e5",
+      "work_id": "arxiv:2612.04971",
+      "aliases": [],
+      "history": [
+        {
+          "scan_id": "SCOUT-20261210-four-lane-v1",
+          "observed_at": "2026-12-10T14:38:28.552Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "b3e4c3cf089243b213376893717d7eea5423ece5",
+            "path": "lab/factory/discovery/scans/SCOUT-20261210-four-lane-v1.json",
+            "blob_sha": "302ff115382e23fa7a19f71a4fa3c0d51d64641b"
+          },
+          "candidate_digest": "f407c03ae9f31d03a8e07d12d01942906699c49eb3ee3028ea42853c7e1f6758",
+          "source_id": "arxiv:2612.04971",
+          "source_version": "v1",
+          "claim_status": "preprint",
+          "disposition": "new"
+        }
+      ],
+      "current": {
+        "source": {
+          "id": "arxiv:2612.04971",
+          "version": "v1",
+          "title": "Construction of solutions to the Yang-Baxter equation and the reflection equation in tensor categories",
+          "url": "https://arxiv.org/html/2612.04971v1",
+          "published_at": "2026-12-03",
+          "locator": "Takumi Shuto, v1 HTML, \u00a71, \u00a73.1 Theorem 3.8 and proof opening, \u00a73.3 Example 3.16.",
+          "accessed_at": "2026-12-10T14:38:28.552Z",
+          "primary_read": "full-text",
+          "confidence": "primary-inspected"
+        },
+        "claim_status": "preprint",
+        "source_claim": "Source gives three sufficient conditions for a Yang-Baxter morphism in a tensor category; all require multiplication preservation and joint monicity of the two adjacent multiplication maps, with different weak braidedness and auxiliary identity packages. The proof reduces the braid relation to equality after the two multiplication maps. Concrete set and quiver examples are given, including S4 conjugation endomorphisms in Example 3.16.",
+        "lab_inference": "Promising structural address for a capacity: several sufficient interface packages supply the same compositional relation; joint monicity is an explicit information-separation requirement. Candidate for operation repertoire comparisons, not a claim that Groovy operators obey the Yang-Baxter equation or that monicity is generically cheap.",
+        "prior_art_baseline": "Set-theoretic/dynamical Yang-Baxter maps, left quasigroups, monoids and categorical braided structures cited in introduction. Conditions are sufficient not necessary; no independent novelty audit.",
+        "contribution_kind": "method",
+        "concepts": [
+          "algebra",
+          "composition",
+          "representation",
+          "joint monicity",
+          "braid relation",
+          "structural applicability"
+        ],
+        "algorithm_anchors": [
+          "Yang-Baxter equation",
+          "monoid multiplication",
+          "joint monicity",
+          "weak braidedness"
+        ],
+        "standing_question_ids": [
+          "SQ-CAPACITY-REPRESENTATION",
+          "SQ-CONSTRUCTIVE-TRANSFER"
+        ],
+        "mappings": [
+          {
+            "from": "tensor category monoid and guarded weak braided morphism",
+            "to": "certified Yang-Baxter morphism in Set or quiver realization",
+            "relation": "Candidate source-backed operation contract with alternative sufficient guard sets.",
+            "preconditions": [
+              "Exact Theorem 3.8 condition package, joint monicity, multiplication preservation and relevant auxiliary maps."
+            ],
+            "losses": [
+              "Sufficient conditions not necessary; no guarantee of invertibility, efficient guard construction or transfer to CA."
+            ]
+          }
+        ],
+        "wetness": {
+          "axes": {
+            "memory_futurity": {
+              "level": 0,
+              "rationale": "No identified historical memory mechanism."
+            },
+            "remainder_closure": {
+              "level": 2,
+              "rationale": "Joint monicity makes a pair of observations sufficient for equality."
+            },
+            "observer_representation": {
+              "level": 3,
+              "rationale": "One capacity described by multiple structural guard packages in distinct categories."
+            },
+            "compositional_structure": {
+              "level": 3,
+              "rationale": "Direct identity for threefold composition, exact proof contract."
+            },
+            "cross_domain_transfer": {
+              "level": 3,
+              "rationale": "Explicit set/quiver constructions could provide reusable guarded operation."
+            }
+          },
+          "exclusions": {
+            "frozen_short_cycle": {
+              "status": "not-applicable",
+              "rationale": "Algebraic construction, not dynamical classification."
+            },
+            "noise": {
+              "status": "pass",
+              "rationale": "Exact categorical equations, not noise."
+            },
+            "ahistorical": {
+              "status": "not-applicable",
+              "rationale": "History not needed for this construction."
+            },
+            "trivial_reencoding": {
+              "status": "pass",
+              "rationale": "Alternative guards and joint separation may provide actual certificate leverage; cost untested."
+            }
+          }
+        },
+        "first_test": {
+          "question": "Do alternative sufficient contracts give usable ways to construct or certify a braid relation beyond direct enumeration?",
+          "test": "Propose a source-faithful finite Set and quiver example audit with a deliberately absent guard; compare cost/requirements of supplied guard certification with direct braid identity.",
+          "control": "Independent direct triple-composition check on a fixed finite carrier; note failed guards are not necessarily failed braid relation.",
+          "falsifier": "Guard checking costs at least direct identity checking with no explanatory or transport benefit, or the proposed mapping cannot meet source hypotheses.",
+          "cost_estimate": "Unknown; depends on category and carrier, auxiliary map construction, joint monicity verification, translation and proof checking."
+        },
+        "disposition": "candidate",
+        "update_reason": "New exact version with concrete categorical structural conditions; no speculative gauge equivalence.",
+        "aliases": []
+      },
+      "observed_at": "2026-12-10T14:38:28.552Z",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "b3e4c3cf089243b213376893717d7eea5423ece5",
+        "path": "lab/factory/discovery/scans/SCOUT-20261210-four-lane-v1.json",
+        "blob_sha": "302ff115382e23fa7a19f71a4fa3c0d51d64641b"
+      }
+    },
+    "discovery:f531d515cfb7750a9ca4347f": {
+      "id": "discovery:f531d515cfb7750a9ca4347f",
+      "work_id": "doi:10.1073/pnas.2617434123",
+      "aliases": [],
+      "history": [
+        {
+          "scan_id": "SCOUT-20261210-four-lane-v1",
+          "observed_at": "2026-12-10T14:38:28.552Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "b3e4c3cf089243b213376893717d7eea5423ece5",
+            "path": "lab/factory/discovery/scans/SCOUT-20261210-four-lane-v1.json",
+            "blob_sha": "302ff115382e23fa7a19f71a4fa3c0d51d64641b"
+          },
+          "candidate_digest": "0f2bc0184092c3a269583e04bfebbb87e38b352e04c116193ebafa9839ebb4c9",
+          "source_id": "doi:10.1073/pnas.2617434123",
+          "source_version": "PNAS 123(48) e2617434123",
+          "claim_status": "published",
+          "disposition": "new"
+        }
+      ],
+      "current": {
+        "source": {
+          "id": "doi:10.1073/pnas.2617434123",
+          "version": "PNAS 123(48) e2617434123",
+          "title": "Phase coding supports neuronal replication and enables combinatorial problem solving",
+          "url": "https://www.pnas.org/doi/10.1073/pnas.2617434123",
+          "published_at": "2026-11-23",
+          "locator": "Giaffar, Csillag, Nadasdy, Cz\u00e9gel, Szathm\u00e1ry; official PNAS abstract/significance statement, PubMed publication metadata PMID 43071870; paywalled body, PMC retrieval unavailable.",
+          "accessed_at": "2026-12-10T14:38:28.552Z",
+          "primary_read": "abstract-only",
+          "confidence": "uncertain"
+        },
+        "claim_status": "published",
+        "source_claim": "Authors report simulations of phase-coded spike pattern transfer referenced to local oscillations, with two noise thresholds separating faithful dynamic memory, variation/selection, and inherited-information collapse. They report TSP and NK landscape search competitiveness at matched evaluation counts; connectivity alters exploration/exploitation. Biological predictions are proposed, not direct evidence that brains use the mechanism.",
+        "lab_inference": "Unusually direct adjacent wetness candidate: one substrate reportedly supports retention, variation and selection, with a regime between freezing and noise. Receiver-local phase is a possible representation contract rather than a universal gauge claim. Compare to ordinary mutation-selection and persistence; full cost and mechanism unread.",
+        "prior_art_baseline": "Darwinian neurodynamics, phase coding, evolutionary search and Eigen error thresholds are existing ideas named by source. Full comparator settings not inspected.",
+        "contribution_kind": "method",
+        "concepts": [
+          "memory",
+          "dynamics",
+          "collective behavior",
+          "representation",
+          "evolutionary search",
+          "noise"
+        ],
+        "algorithm_anchors": [
+          "phase coding",
+          "coincidence detection",
+          "evolutionary algorithms",
+          "NK fitness landscape"
+        ],
+        "standing_question_ids": [
+          "SQ-GROOVY-DYNAMICS",
+          "SQ-CONSTRUCTIVE-TRANSFER"
+        ],
+        "mappings": [
+          {
+            "from": "phase-referenced spike encoding and receiver-local oscillation",
+            "to": "transferable pattern memory plus controlled variation",
+            "relation": "Proposed comparison of information-bearing replication with ordinary mutation-selection.",
+            "preconditions": [
+              "Obtain full model and exact phase/noise conventions; independent readout, selection objective and costs."
+            ],
+            "losses": [
+              "Abstract cannot establish biological implementation, threshold generality or full computational cost; local oscillation is supplied context."
+            ]
+          }
+        ],
+        "wetness": {
+          "axes": {
+            "memory_futurity": {
+              "level": 3,
+              "rationale": "Reported regimes of stable memory and productive variation."
+            },
+            "remainder_closure": {
+              "level": 2,
+              "rationale": "Two thresholds discriminate retained information from collapse."
+            },
+            "observer_representation": {
+              "level": 3,
+              "rationale": "Local phase-referenced coding and reconstruction give concrete potential observer contract."
+            },
+            "compositional_structure": {
+              "level": 2,
+              "rationale": "Replicated patterns interact with selection and topology; details unread."
+            },
+            "cross_domain_transfer": {
+              "level": 2,
+              "rationale": "A plausible adjacent comparison for memory and accessible futures."
+            }
+          },
+          "exclusions": {
+            "frozen_short_cycle": {
+              "status": "pass",
+              "rationale": "Abstract explicitly reports intermediate evolving populations, rather than only persistence."
+            },
+            "noise": {
+              "status": "pass",
+              "rationale": "Abstract distinguishes productive noise regime from error catastrophe; thresholds unverified."
+            },
+            "ahistorical": {
+              "status": "pass",
+              "rationale": "Replication and inheritance are central."
+            },
+            "trivial_reencoding": {
+              "status": "unknown",
+              "rationale": "Need model and matched full-cost comparator to assess additional leverage."
+            }
+          }
+        },
+        "first_test": {
+          "question": "Do phase-referenced replication and topology provide distinct future-search capacities beyond standard mutation-selection?",
+          "test": "First obtain manuscript and model specification; later propose one tiny frozen pattern landscape with a phase-code vs ordinary population comparator and inherited-information measurement.",
+          "control": "Matched evaluation and end-to-end cost, persistence-only, standard mutation-selection, scrambled phase and same topology controls.",
+          "falsifier": "No distinct regime or advantage survives matched costs and ordinary controls, or apparent variation is only random corruption.",
+          "cost_estimate": "Unknown; oscillator dynamics, encoding/decoding, topology, model calibration, repetitions and comparison costs not available from abstract."
+        },
+        "disposition": "watch",
+        "update_reason": "New adjacent published abstract; body paywalled; watch only.",
+        "aliases": []
+      },
+      "observed_at": "2026-12-10T14:38:28.552Z",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "b3e4c3cf089243b213376893717d7eea5423ece5",
+        "path": "lab/factory/discovery/scans/SCOUT-20261210-four-lane-v1.json",
+        "blob_sha": "302ff115382e23fa7a19f71a4fa3c0d51d64641b"
       }
     }
   },
@@ -5011,6 +5557,143 @@
         "path": "lab/factory/DISCOVERY.json",
         "blob_sha": "b825de87ce89d9fdec253291f8f145d3edabda0f"
       }
+    },
+    "SCOUT-20261210-four-lane-v1": {
+      "schema": "lab-discovery-receipt-v1",
+      "scan_id": "SCOUT-20261210-four-lane-v1",
+      "status": "accepted",
+      "scan_digest": "1b21478c1040352e0fdd458380e000ad2bf7cb4817ebeb16a1839286ea7742c0",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "b3e4c3cf089243b213376893717d7eea5423ece5",
+        "path": "lab/factory/discovery/scans/SCOUT-20261210-four-lane-v1.json",
+        "blob_sha": "302ff115382e23fa7a19f71a4fa3c0d51d64641b"
+      },
+      "recorded_at": "2026-12-10T14:39:43.057813Z",
+      "backlog_version": 14,
+      "counts": {
+        "new": 4,
+        "updated": 1,
+        "unchanged": 0,
+        "stale": 0,
+        "blocked_reopen": 0
+      },
+      "coverage": {
+        "window_start": "2026-11-10T14:38:28.552Z",
+        "window_end": "2026-12-10T14:38:28.552Z",
+        "status": "partial",
+        "queries": [
+          "site:arxiv.org December 2026 tensor network contraction planning adaptive certified policy graph decomposition after:2026-11-10",
+          "site:arxiv.org December 2026 cellular automata Ising nonlinear feedback representation symmetry after:2026-11-10",
+          "site:arxiv.org December 2026 approximate lumpability spectral memory observable leakage coarse graining after:2026-11-10",
+          "site:arxiv.org December 2026 categorical Galois symmetry representation algorithm constructive transport after:2026-11-10",
+          "December 2026 collective memory adaptive biological computation compositional morphogenesis primary research after:2026-11-10",
+          "arxiv 2612.09719 2612.08961 2612.00966 correction withdrawal revision",
+          "December 2026 arxiv tensor network contraction optimization graph decomposition symmetry representation algorithms",
+          "December 2026 arxiv mathematics categorical representation symmetry Galois constructive algorithm abstraction",
+          "December 2026 arxiv dynamical systems approximate lumpability spectral leakage observability coarse graining memory",
+          "phase coding supports neuronal replication enables combinatorial problem solving Giaffar 2026",
+          "December 2026 arxiv cellular automata representation dynamical invariants noncommuting operators",
+          "arxiv December 2026 new mathematical discovery compositional synthesis counterexample representation constructive search"
+        ],
+        "primary_sources_checked": 8,
+        "limitations": [
+          "Pinned main and coordination; CONTROL/ADMISSION/DISCOVERY enabled, POOL revision 1741 running, paused_from null. All 13 existing scout files have accepted embedded receipts; previous scan exact blob 0539c976ebd3edac947143cd5cc1565fd31a99e1 matches standalone and embedded acceptance. No pending IDs. No complete coverage watermark; rolling 30-day window, unresolved earlier partial interval Nov 6\u201310 outside current window.",
+          "All four lanes attempted. Queries with explicit date filters and broader slow follow-ups; no comprehensive literature coverage. Eight primary works checked/attempted: arXiv 2612.11063, 2612.00966, 2612.09719, 2612.08961, 2612.12736, 2611.37608, 2612.04971, DOI 10.1073/pnas.2617434123. Other search hits triaged only, no primary inspection claim.",
+          "CA-Ising official abstract recovered but v1 HTML inaccessible, version not verified; no material candidate update. Cai/Li official abs shows v1 only, no adverse notice observed. Drexler full v1 recovered; no independent verification. 2611.37608 direct HTML unavailable. PNAS body paywalled and PMC unavailable, abstract and metadata only. Correction query returned generic arXiv documents, not proof of absence of corrections; no verified adverse notice.",
+          "Standing questions and method/graph indexes inspected; exact current CONTRACTGEN26 A2 packet, terminal PROJCOUNT26 and SPECTASK26 reports read. SPECTASK26 already establishes consumer-relative spectral separation for exact tree symmetry and stops; no cheap approximate leakage supplier found in scan. Do not duplicate its study. CONTRACTGEN26 is calibration-only; new NLO source is a prospective comparator, not permission to change it.",
+          "Selected four new leads plus one material source upgrade. No new RH-specific query or candidate; broader agenda chosen, RH coverage not claimed. Older Galois category result outside bounded window and not inspected. No experiments, theorem derivations, downloaded code, graph mutation or activation."
+        ],
+        "context_refs": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "4f3ed783dbac0fd522e4168d51f5761945d31de8",
+            "path": "lab/factory/CONTROL.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "4f3ed783dbac0fd522e4168d51f5761945d31de8",
+            "path": "lab/factory/ADMISSION.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "4f3ed783dbac0fd522e4168d51f5761945d31de8",
+            "path": "lab/factory/DISCOVERY.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "4f3ed783dbac0fd522e4168d51f5761945d31de8",
+            "path": "lab/factory/engine/DISCOVERY.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "4f3ed783dbac0fd522e4168d51f5761945d31de8",
+            "path": "lab/factory/engine/GATEWAY_RELIABILITY.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "4f3ed783dbac0fd522e4168d51f5761945d31de8",
+            "path": "lab/factory/engine/WORKER_HANDOFF.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "4f3ed783dbac0fd522e4168d51f5761945d31de8",
+            "path": "lab/factory/engine/discovery.py"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "4f3ed783dbac0fd522e4168d51f5761945d31de8",
+            "path": "lab/factory/STANDING_QUESTIONS.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "4f3ed783dbac0fd522e4168d51f5761945d31de8",
+            "path": "lab/factory/engine/OPERATION_CARDS.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "e17541d8a1679a6378962c30192f0d02dec3e53c",
+            "path": "lab/factory/POOL.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "e17541d8a1679a6378962c30192f0d02dec3e53c",
+            "path": "lab/factory/discovery/BACKLOG.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "e17541d8a1679a6378962c30192f0d02dec3e53c",
+            "path": "lab/factory/knowledge/METHODS.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "e17541d8a1679a6378962c30192f0d02dec3e53c",
+            "path": "lab/factory/knowledge/GRAPH.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "a0179096346132ad3b3d7476227862772eaf4cbc",
+            "path": "lab/factory/decisions/CONTRACTGEN26-A1-R-62279ccc-S/W3-CONTRACTGEN26-A1-synthesis-20261210T0144Z-v1/PACKET-CONTRACTGEN26-A2.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "68f477cc518926fc2e8c98adae09e330bf6cc36e",
+            "path": "lab/factory/decisions/SPECTASK26-A1-R-8e488541-S/W2-SPECTASK26-A1-synthesis-20261209T2026Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "0f5cd758535ad4949cccca2b9a77aac074e9daab",
+            "path": "lab/factory/decisions/PROJCOUNT26-A2-R-8e13aa07-S/W2-PROJCOUNT26-A2-synthesis-20261209T1724Z-v1/REPORT.md"
+          }
+        ]
+      },
+      "policy_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "4f3ed783dbac0fd522e4168d51f5761945d31de8",
+        "path": "lab/factory/DISCOVERY.json",
+        "blob_sha": "b825de87ce89d9fdec253291f8f145d3edabda0f"
+      }
     }
   },
   "ranking": [
@@ -5057,7 +5740,7 @@
       "pareto_tier": 2
     },
     {
-      "id": "discovery:565b42c05e50c8f714b05068",
+      "id": "discovery:88204d029765c7353813f600",
       "readiness": "ready-to-scope",
       "pareto_scope": "ready-to-scope",
       "pareto_tier": 3
@@ -5067,6 +5750,30 @@
       "readiness": "ready-to-scope",
       "pareto_scope": "ready-to-scope",
       "pareto_tier": 3
+    },
+    {
+      "id": "discovery:565b42c05e50c8f714b05068",
+      "readiness": "ready-to-scope",
+      "pareto_scope": "ready-to-scope",
+      "pareto_tier": 4
+    },
+    {
+      "id": "discovery:d3770be500f72e08603f44e5",
+      "readiness": "ready-to-scope",
+      "pareto_scope": "ready-to-scope",
+      "pareto_tier": 4
+    },
+    {
+      "id": "discovery:ad4399c0ca0dcd18b7ad7bce",
+      "readiness": "ready-to-scope",
+      "pareto_scope": "ready-to-scope",
+      "pareto_tier": 4
+    },
+    {
+      "id": "discovery:ffa71e305634ddd1904708bb",
+      "readiness": "ready-to-scope",
+      "pareto_scope": "ready-to-scope",
+      "pareto_tier": 5
     },
     {
       "id": "discovery:7889d25bdd81ebae3a04d157",
@@ -5105,6 +5812,12 @@
       "pareto_tier": 2
     },
     {
+      "id": "discovery:f531d515cfb7750a9ca4347f",
+      "readiness": "watch",
+      "pareto_scope": "watch",
+      "pareto_tier": 2
+    },
+    {
       "id": "discovery:fa4dadf96cbacdfa2e48133f",
       "readiness": "watch",
       "pareto_scope": "watch",
@@ -5118,12 +5831,6 @@
     },
     {
       "id": "discovery:3a96b56a1aaee52a0af4ef76",
-      "readiness": "watch",
-      "pareto_scope": "watch",
-      "pareto_tier": 3
-    },
-    {
-      "id": "discovery:ffa71e305634ddd1904708bb",
       "readiness": "watch",
       "pareto_scope": "watch",
       "pareto_tier": 3
@@ -5182,5 +5889,5 @@
     },
     "policy_digest": "73442ffce7e2820301df98e3e32297b34150c43641766d567c9e73a8626020b4"
   },
-  "digest": "fc8d5f21c0af46e9c959978313754b3a577dbd538226f519a7caf8a5ea349b85"
+  "digest": "9cc960fb75d25cc2aab8ebe00fc9c7e207b7748d448d02fc0754a982b2840b6e"
 }

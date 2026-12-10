@@ -6,12 +6,20 @@ development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
 **Latest joint-scale comparison (December 10):**
+[the sampled-root transfer](SAMPLED-ROOT-TRANSFER.md) extends the unsigned
+comparison to the full adaptive root cut norm for `B=(log X)^theta`,
+`0<theta<2/3`, under explicitly adopted source estimates. Positive cylinder
+remainders compare finitely many endpoint-selected roots; bounded candidate
+sampling approximates the full matrix with error `O(B^(-.01))`. The moving
+signed profile and four-cofactor cancellation remain unpaid. This is a
+written contributor deduction awaiting assessment, not a Chowla proof.
+
+**Preceding joint-scale comparison (December 10):**
 [the endpoint-site transfer](ENDPOINT-SITE-TRANSFER.md) gives an explicit
-finite-interval total-variation estimate for all bounded tests of the
-endpoint divisibility sets. It allows `B=(log X)^theta` with `0<theta<25/33`,
-bypassing the full prime-product period. Extra candidate-root data and
-the moving signed correlation profile remain untransferred; this is an
-unsigned comparison, not a Chowla cancellation estimate.
+finite-interval total-variation estimate for all bounded endpoint tests,
+with `0<theta<25/33`. That endpoint-only result did not transfer extra
+candidate roots; the sampled-root note above supplies the unsigned
+continuation in the smaller stated range.
 
 **Latest operator check (December 10):**
 [the binary path trace bound](BINARY-PATH-TRACE.md) applies the adopted
@@ -39,7 +47,8 @@ arithmetic signs. The approximants have degree `O(log B)` and total recordwise
 Fourier cost `exp(O(B log B))`; row-sum normalization is explicitly paid.
 The proof also computes the much larger Fourier norm of the exact hard
 mask, without treating it as an obstruction to approximation. Four-sign
-cancellation and adaptive cut control remain unproved.
+cancellation remains unproved; that covariance estimate alone did not
+provide the unsigned adaptive cut transfer established above.
 
 **Preceding ternary transfer check (December 10):**
 [the decoration audit](TERNARY-DECORATION.md) identifies the extra signs in

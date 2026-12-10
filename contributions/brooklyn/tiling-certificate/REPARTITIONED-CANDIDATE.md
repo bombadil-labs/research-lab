@@ -2,6 +2,12 @@
 
 Written and exact finite contributor deductions, December 10, 2026.
 
+**Subsequent result:** [the family obstruction](FAMILY-OBSTRUCTION.md)
+now excludes the desired positive-definite T1/not-T2 complement for this
+candidate and every equal partition at the same parameters. The construction
+and two missing difference shells below remain valid; the final proposed
+full-shell search has since been completed by that stronger certificate.
+
 The earlier [fixed-candidate obstruction](README.md) cannot be extended to
 all equal partitions by asserting the same full difference coverage. We
 construct different equal partitions of the SAME source transversals for
@@ -229,13 +235,13 @@ integer/rational checks and preparation review, not a Lean build or
 independent lab assessment. The source method and original frozen
 certificates remain unchanged.
 
-The next useful search should use the proved 207 forced shells as
-constraints in a relaxed full-shell problem. A zero dual could exclude
-a larger partition family; a positive rational direction would identify
-which additional difference holes a candidate would need. Neither
-outcome has yet been established. Do not infer a counterexample merely
-from (3), or discard the new candidate because the restricted search (4)
-fails. The complete difference support of the new candidate is unknown.
+The proposed continuation was a full-shell relaxation using the 207
+forced shells. That search has now been completed: its positive rational
+point required further holes that cannot occur. Additional geometric
+constraints then yielded the exact [family obstruction](FAMILY-OBSTRUCTION.md).
+The exclusion therefore uses that stronger argument, rather than the
+restricted search (4). The complete difference support of this candidate
+has not been classified, but it is no longer needed for the exclusion.
 
 Brooklyn supplied the research direction. Root derived the zero-pool
 design, compressed recoloring scheme and support-search interface;

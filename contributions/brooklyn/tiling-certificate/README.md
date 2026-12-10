@@ -1,17 +1,28 @@
-# An exact obstruction for one positive-definite tiling candidate
+# Exact obstructions for a four-prime tiling family
 
-**Continuation:** [a balanced repartitioning](REPARTITIONED-CANDIDATE.md)
+**Latest result:** [the family obstruction](FAMILY-OBSTRUCTION.md) now
+excludes every equal partition at the fixed primes and thresholds,
+including the balanced alternative below. A geometric edge-cover bound
+and exact rational certificate force the order-N Fourier value to zero.
+This does not exclude different source parameters or solve the general
+positive-definite weak-tiling question.
+
+**Earlier construction:** [a balanced repartitioning](REPARTITIONED-CANDIDATE.md)
 escapes this particular full-difference-coverage obstruction. A clique
 argument forces 207 shells for all partitions, while a new exact coloring
 leaves two other shells empty. A separate 39-shell complement search still
-has an exact zero bound. No PD counterexample or general exclusion is claimed.
+has an exact zero bound. The family certificate above now supplies the
+stronger exclusion; the construction and its checks remain available.
 
-This packet excludes a specified four-prime set tile as a source of a
+## Original fixed-candidate certificate
+
+The original calculation below excludes a specified four-prime set tile as a source of a
 normalized nonnegative positive-definite weak complement satisfying (T1)
 and violating (T2). It gives an exact finite certificate and a short
-Fourier argument. It does **not** solve the general weak-tiling question,
-prove the ordinary Coven–Meyerowitz conjecture, or exclude every partition
-in the source construction.
+Fourier argument. By itself, that calculation does not exclude every
+partition in the source construction. Neither it nor the later family
+result solves the general weak-tiling question or proves the ordinary
+Coven–Meyerowitz conjecture.
 
 The mathematical input is the construction of Kiss, Łaba, Marshall and
 Somlai, [arXiv:2507.11672v2, Theorem 10.1](https://arxiv.org/html/2507.11672v2#S10).

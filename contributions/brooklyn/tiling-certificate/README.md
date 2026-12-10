@@ -1,0 +1,168 @@
+# An exact obstruction for one positive-definite tiling candidate
+
+This packet excludes a specified four-prime set tile as a source of a
+normalized nonnegative positive-definite weak complement satisfying (T1)
+and violating (T2). It gives an exact finite certificate and a short
+Fourier argument. It does **not** solve the general weak-tiling question,
+prove the ordinary Coven–Meyerowitz conjecture, or exclude every partition
+in the source construction.
+
+The mathematical input is the construction of Kiss, Łaba, Marshall and
+Somlai, [arXiv:2507.11672v2, Theorem 10.1](https://arxiv.org/html/2507.11672v2#S10).
+Our deterministic equal lexicographic partitions and translation are
+specified in [CONSTRUCTION.md](CONSTRUCTION.md). Set
+
+    (p1,p2,p3,p4) = (41,43,47,53), N = 4,391,633,
+    M = N^4 = 371,966,783,560,766,159,715,942,721,
+    |A| = N^3 = 84,698,968,142,548,833,137.
+
+The construction includes a direct unique-tiling certificate A+B=Z_M.
+No enumeration of A or Z_M is used. A is encoded by 565 disjoint cyclic
+boxes. Exact Ramanujan traces give all 625 Fourier order classes:
+439 zero classes and 186 nonzero classes.
+
+## Target and prior art
+
+Use unnormalized convolution and Fourier transform on Z_M. The target is
+f>=0, f(0)=1, fhat>=0 and 1_A*f=1, with (T1) but not (T2).
+[Kiss–Marshall–Matolcsi–Somlai, arXiv:2611.13593v1, Section 7](https://arxiv.org/html/2611.13593v1#S7)
+leaves this positive-definite set-complement question open; its explicit
+nonnegative weak complements are not positive definite.
+[Kiss–Londner–Matolcsi–Somlai, arXiv:2411.03854v3](https://arxiv.org/html/2411.03854v3)
+already uses unit averaging, Fourier order classes and linear programming.
+Those methods are prior art, not inventions of this packet.
+
+For this A, the required (T1) signature of f is {p1,p2,p3,p4}.
+Every nonempty proper squarefree order dividing N is a nonzero Fourier
+order of A. Thus convolution forces fhat to vanish there. Only order N
+can violate (T2); A vanishes at that order. The proof below forces fhat
+to vanish at N too, without requiring (T1).
+
+## The obstruction
+
+First average f over multiplication by units modulo M, obtaining fbar.
+This preserves nonnegativity, normalization and positive definiteness.
+It also preserves 1_A*fbar=1: the integer mask A has whole cyclotomic
+order classes of zeros, so each Fourier value forced to zero remains zero
+under this averaging. Denote the constant Fourier value of fbar at order
+q by F_q. Its mass is F_1=M/|A|=N.
+
+At a point a in A, the equation
+
+    1 = (1_A*fbar)(a) = fbar(0) + sum_(a' in A, a' != a) fbar(a-a')
+
+forces every summand after fbar(0)=1 to vanish. Therefore fbar vanishes
+on each gcd shell containing a nonzero difference from A-A.
+
+Write a shell as beta=(beta1,...,beta4), where gcd(x,M)=product p_i^beta_i
+and 0<=beta_i<=4. The origin is beta=(4,4,4,4). Let
+
+    T(q) = sum_(characters of exact order q) |Ahat(character)|^2.
+
+The unit-averaged number of representations x=a-a' at this shell is
+
+    h_beta = (1/M) sum_(q|M) T(q) c_q(d)/phi(q),
+    d = product p_i^beta_i.
+
+This follows by Fourier inversion of the autocorrelation of 1_A and
+unit averaging. If q=product p_i^alpha_i, each local factor of
+c_q(d)/phi(q) is 1 for alpha_i<=beta_i, -1/(p_i-1) for
+alpha_i=beta_i+1, and 0 otherwise. Every computation is rational and exact.
+
+The supplied certificate checks h_beta>0 on all **255** nonorigin shells
+with beta_i>=1 for every i. Consequently fbar vanishes on every nonzero
+element of H=N Z_M, and
+
+    sum_(x in H) fbar(x) = 1.
+
+Character orthogonality for this subgroup gives
+
+    sum_(x in H) fbar(x) = (1/N) sum_(q|N) phi(q) F_q
+                        = (1/N) [N + phi(N) F_N].
+
+The second equality uses the fourteen proper nonempty squarefree orders,
+where Ahat is nonzero and hence F_q=0. It follows that F_N=0. Finally,
+each original Fourier value fhat at order N is nonnegative, and their
+average F_N is zero. They therefore all vanish. This proves the claimed
+fixed-candidate exclusion for arbitrary positive-definite complements,
+not merely those initially invariant under units.
+
+More generally, the same elementary obstruction applies when these
+squarefree Fourier constraints and this difference-shell coverage hold.
+We have verified the coverage only for the specified instance. A future
+candidate must escape at least one of these conditions; another numerical
+optimization of this unchanged instance cannot produce a witness.
+
+## Reproduce and inspect
+
+From this directory, with ordinary Python (without `-O`), run:
+
+```text
+python tiling_obstruction_check.py
+```
+
+This standard-library checker verifies the frozen signature's SHA256,
+schema, total mass, Parseval identity, all required shell inequalities,
+and the equivalent expanded indicator identity on all 625 shells. It
+also checks 75 prime-local formulas, a directly enumerated small set,
+and rejection of three deliberately corrupted inputs. The saved result
+is [tiling-obstruction-result.json](tiling-obstruction-result.json).
+The obstruction calculation took about 0.10 seconds on the preparation
+host; this is a local measurement, not an asymptotic performance claim.
+
+The upstream signature can be regenerated with `tiling_symbolic_trace.py`.
+It includes 24,300 interval controls, 83 lexicographic-slice controls,
+240 local Ramanujan controls, 25 small two-prime traces, disjointness and
+Parseval checks. Its frozen run took 4.67 seconds with CPython 3.14.2.
+The receipt records the source hash and 13,158,562 nonzero tensor terms.
+For regeneration, copy this directory to scratch first: generated receipts
+contain runtime metadata, so compare `signature`, `boxes`, `families`,
+`controls`, `cost`, `primes`, `N`, `M`, `volume`, `parseval_verified` and
+`zero_count` rather than byte identity. Preserve
+the supplied frozen receipt, whose exact bytes the obstruction checker pins.
+
+`tiling_symbolic_qa.py` additionally needs NumPy; it was run with Python
+3.11.15 and NumPy 1.26.4. It checks wrapped small-box traces, lexicographic
+boundaries, 1,104 rank memberships across all 184 equal blocks, and a
+separate residue-histogram witness before importing the implementation.
+Its saved receipt is included. Actual-packet regeneration in a scratch
+directory also passed with Python 3.11.15 and NumPy 2.4.6, with identical
+deterministic trace fields. A separate direct common-denominator inversion
+passed for all 625 difference-shell averages, without importing the checker
+or using its tensor contraction. The minimum of the 255 required positive
+averages is exactly 170179971911600171/46.
+No Lean proof or independent lab review is claimed.
+
+## A qualification of an auxiliary source assertion
+
+For these permitted equal lexicographic partitions, the complete signature
+has 27 nonzero full-support orders with exactly one exponent equal to one.
+For example, alpha=(2,2,2,1) gives
+
+    q = 363,895,102,013,
+    T(q) = 54,079,251,675,955,988,561,157,886 > 0.
+
+The independent histogram calculation in `tiling_symbolic_qa.py` gives
+the same value. This qualifies the stronger informal zero assertion in
+the source's Section 10.2 for arbitrary equal partitions. The main
+Theorem 10.1 and the tiling construction remain intact. We use the actual
+certified signature throughout, not that extra assertion.
+
+## Method selection and attribution
+
+OpenAI's [November 24 LP release](https://github.com/openai/math/blob/main/preprints/Strongly-polynomial-linear-programming-November-24-2026/README.md)
+motivated looking for explicit rational primal/dual certificates. We did
+not implement its algorithm or audit its complete proof. A conventional
+SciPy/HiGHS experiment proposed a zero optimum; separate exact rational
+primal/dual verification agreed. That local numerical investigation is
+not needed for this packet's simpler structural certificate.
+
+Brooklyn supplied the research agenda. The cited authors retain credit
+for their construction and earlier methods. Root specified the symbolic
+trace approach and difference-support argument; preparation contributor
+`codec_engine` implemented the trace and obstruction checks;
+`codec_design_review` recovered the exact source instance and supplied
+separate derivations and implementation checks. These contributors belong
+to source session `codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a` and are not
+independent lab reviewers. This is an external contribution for review,
+not an admitted or lab-assessed research result.

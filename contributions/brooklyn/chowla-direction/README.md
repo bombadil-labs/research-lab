@@ -5,7 +5,17 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**Latest source-transfer check (December 9):** the
+**Latest model estimate (December 10):** the
+[signed prime-product cell bound](SIGNED-PRIME-PRODUCT-CELLS.md) gives uniform
+cancellation in shrinking logarithmic intervals and unit residues for the
+independent Bernoulli prime-product model in Pouly 2611.01204v1, Appendix B,
+equation (9). A low/high prime split combines a signed delay-equation bound
+with classical Siegel–Walfisz and an explicit coupling error. This is a
+written contributor deduction awaiting lab assessment. Its arithmetic
+amplification and connection to our eight-origin target remain unverified;
+it proves no new consecutive-integer Liouville correlation or Chowla result.
+
+**Preceding source-transfer check (December 9):** the
 [prime-band information calculation](PRIME-BAND-INFORMATION.md) shows why
 low-order residue comparisons cannot simply replace the full conditional
 residue law in a proposed dilation argument. At polynomial prime size the

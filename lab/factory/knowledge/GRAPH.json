@@ -1546,6 +1546,15 @@
       }
     },
     {
+      "id": "artifact:69a9a90d8b6229ed9c80f0c4bb9a27c9107c4b251e25775714b025b65c18245c",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "e670a1cecb5679d7034e78740db16d0f4501268b",
+        "path": "lab/factory/work/CONTRACTGEN26-A2/W3-CONTRACTGEN26-A2-17081078-432b-41f4-b94d-d02c114b08ff/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:69df4acff9c0ba3538df629db238443434977b60c25cfe6ab186158227ab2e96",
       "kind": "ArtifactRevision",
       "ref": {
@@ -14752,6 +14761,47 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "fcd4ab4acc82f3b7b1054e908e416f100e5cb922",
           "path": "lab/factory/work/COVERLAB26-A1/W2-COVERLAB26-A1-20261203-r1125-v1/enumerate.mjs"
+        }
+      ]
+    },
+    {
+      "id": "claim:f57fe6ca63be17262b500fc6297afb6641a959bdafc906898466c2efbeb52935",
+      "kind": "ClaimRevision",
+      "logical_id": "contractgen26-a2-baseline-access-obstruction",
+      "statement": "In W3's admitted runtime on 2026-12-10, the frozen baseline dependencies were absent and both PyPI host DNS checks failed; the calibration stopped before graph generation.",
+      "evidence_level": "operational",
+      "scope": {
+        "task_id": "CONTRACTGEN26-A2",
+        "environment": "observed W3 Python 3.13.5 execution",
+        "graph_attempts": 0
+      },
+      "assumptions": [
+        "The recorded preflight accurately reports the observed environment"
+      ],
+      "limitations": [
+        "No scientific inference or comparative calibration",
+        "No general claim of package unavailability"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "0a9d8733492534d303bf24a75acd470716783120",
+          "path": "lab/factory/work/CONTRACTGEN26-A2/W3-CONTRACTGEN26-A2-17081078-432b-41f4-b94d-d02c114b08ff/PREFLIGHT.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "0a9d8733492534d303bf24a75acd470716783120",
+          "path": "lab/factory/work/CONTRACTGEN26-A2/W3-CONTRACTGEN26-A2-17081078-432b-41f4-b94d-d02c114b08ff/preflight.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "0a9d8733492534d303bf24a75acd470716783120",
+          "path": "lab/factory/work/CONTRACTGEN26-A2/W3-CONTRACTGEN26-A2-17081078-432b-41f4-b94d-d02c114b08ff/SOURCE_MANIFEST.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a0179096346132ad3b3d7476227862772eaf4cbc",
+          "path": "lab/factory/decisions/CONTRACTGEN26-A1-R-62279ccc-S/W3-CONTRACTGEN26-A1-synthesis-20261210T0144Z-v1/PACKET-CONTRACTGEN26-A2.md"
         }
       ]
     },
@@ -40764,6 +40814,30 @@
       ]
     },
     {
+      "id": "assertion:576a0cfd08d180988aa6efe9d950994efd778808459f526660dd486941177096",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:f57fe6ca63be17262b500fc6297afb6641a959bdafc906898466c2efbeb52935"
+        ],
+        "artifact": [
+          "artifact:69a9a90d8b6229ed9c80f0c4bb9a27c9107c4b251e25775714b025b65c18245c"
+        ],
+        "question": [
+          "question:adaptive-certified-contraction-planning"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "e670a1cecb5679d7034e78740db16d0f4501268b",
+        "path": "lab/factory/work/CONTRACTGEN26-A2/W3-CONTRACTGEN26-A2-17081078-432b-41f4-b94d-d02c114b08ff/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-10T21:47:08.634647Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:5801f9cca5515200d74347e36d196c6433d29e31670b0f7ef8fd43570d7c3ac3",
       "predicate": "reported_in",
       "roles": {
@@ -56553,5 +56627,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "0fbe5e80ea7a5a6dbe89249a4cf00890d96ad051f3690383c1488bcdf03f189a",
-  "content_sha256": "b09646da4a72a743c2ae08eb8b46f78ab1eefc69e3080f8bf5c9816da24061aa"
+  "content_sha256": "77985b0a17fb122bac69007287d3de2e0f68aa0aacc3d6ba8a118a6de1c49af8"
 }

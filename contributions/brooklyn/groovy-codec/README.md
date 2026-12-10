@@ -17,6 +17,13 @@ The existing tree-mixture method accounts for these results without a new
 predictive coding algorithm. This extension reuses the already observed targets
 and is exploratory; its specification was frozen before its own outcomes.
 
+A separate [raw-state reconstruction audit](RAW-RECONSTRUCTION.md) now
+identifies the missing conditional information and checks exact preimage
+fibers on a frozen finite population. Coarse-field coding gains do not by
+themselves price a raw-trajectory codec. For a known deterministic CA, its
+initial row already reconstructs its history. This audit preserves the
+original predictive target and adds no new codec performance claim.
+
 ## Actual complete file sizes
 
 Every target is 128 by 128 binary cells. All 32 files decoded exactly; file hashes,

@@ -11,6 +11,16 @@ to zero. This settles the zero-atom question left open in that manuscript.
 It does **not** determine whether the observable's support approaches zero,
 give a decay rate, or establish a resonance at fixed positive flip strength.
 
+The [exact resonant projection](RESONANT-PROJECTION.md) specifies the next
+moment calculation: seven frequency-group angles retain all degenerate-mode
+relative phases. The [frame marginal](FRAME-MARGINAL.md) eliminates the 4,096
+frame configurations from the resonant operator using nine explicit rate
+terms. [Hermite approximation bounds](HERMITE-BOUNDS.md) give analytic tail
+and moment-error estimates, including a 29-coefficient resonant space through
+degree three whose coefficients reduce to four-dimensional Gaussian integrals.
+These supplementary deductions and exact finite checks do not yet certify
+the continuous moments or observable mass below a positive threshold.
+
 ## Source and scope
 
 The original is *Round 8 — Resonant response and the final mechanism synthesis*,

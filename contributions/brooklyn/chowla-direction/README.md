@@ -5,7 +5,24 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**Latest arithmetic cost bound (December 10):**
+**Latest joint-scale comparison (December 10):**
+[the endpoint-site transfer](ENDPOINT-SITE-TRANSFER.md) gives an explicit
+finite-interval total-variation estimate for all bounded tests of the
+endpoint divisibility sets. It allows `B=(log X)^theta` with `0<theta<25/33`,
+bypassing the full prime-product period. Extra candidate-root data and
+the moving signed correlation profile remain untransferred; this is an
+unsigned comparison, not a Chowla cancellation estimate.
+
+**Latest operator check (December 10):**
+[the binary path trace bound](BINARY-PATH-TRACE.md) applies the adopted
+two-point theorem directly to the actual primitive-root sign vector.
+Its trace-norm cost lies between one-half and all of the unsigned candidate
+mass, and forest sign switching removes the coefficient signs from that
+cost. This specific domination therefore provides no vanishing relative
+gain. It is not a lower bound on the actual signed correlation or a
+rejection of every use of binary cancellation.
+
+**Preceding arithmetic cost bound (December 10):**
 [the density-relative cylinder argument](DENSITY-RELATIVE-CYLINDERS.md)
 proves a polynomial total coefficient cost when each term is charged its
 actual progression density. It also extracts the selected primes' local

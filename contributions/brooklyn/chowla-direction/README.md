@@ -5,7 +5,17 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**Latest ternary transfer check (December 10):**
+**Latest covariance approximation (December 10):**
+[the prime-cylinder mask argument](PRIME-CYLINDER-MASKS.md) replaces all six
+quotient masks in the actual same-edge covariance with arbitrarily small
+total error, preserving candidate multiplicities, endpoint gates and bounded
+arithmetic signs. The approximants have degree `O(log B)` and total recordwise
+Fourier cost `exp(O(B log B))`; row-sum normalization is explicitly paid.
+The proof also computes the much larger Fourier norm of the exact hard
+mask, without treating it as an obstruction to approximation. Four-sign
+cancellation and adaptive cut control remain unproved.
+
+**Preceding ternary transfer check (December 10):**
 [the decoration audit](TERNARY-DECORATION.md) identifies the extra signs in
 the three-point amplification. An exact counterexample rules out extending
 the signed channel to arbitrary split-aware inputs, even conditionally

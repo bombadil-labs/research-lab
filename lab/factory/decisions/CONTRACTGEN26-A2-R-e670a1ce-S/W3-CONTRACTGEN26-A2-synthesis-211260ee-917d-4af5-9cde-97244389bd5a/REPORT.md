@@ -1,0 +1,16 @@
+# CONTRACTGEN26 — terminal synthesis of reviewed operational stop
+
+## Decision
+Close this route under its explicit inaccessible-competitive-baseline gate: accepted W2 review validates the recorded pre-generation operational stop, not mathematical failure. No executable competitive baseline or justified alternative has been established; no automatic calibration rerun or comparative study. This is administrative closure of the current authorized route, not a finding that adaptive generation is ineffective or the broader standing questions are exhausted. No new science task. The lab may pursue other eligible research through its normal gates.
+
+## Exact reviewed evidence
+- A1 design: 62279ccce40d204c1f70079f71e8b9de8cfda846; independent W2 design review 3b1c79f09a3dff42f8726e8cb35d2c8265e0214f. Conditional feasibility of a prospective verifier/calibration design, not achieved calibration.
+- Frozen A2 packet: a0179096346132ad3b3d7476227862772eaf4cbc / lab/factory/decisions/CONTRACTGEN26-A1-R-62279ccc-S/W3-CONTRACTGEN26-A1-synthesis-20261210T0144Z-v1/PACKET-CONTRACTGEN26-A2.md. Explicitly mandates pre-generation stop on inaccessible pinned baseline.
+- A2 operational result: e670a1cecb5679d7034e78740db16d0f4501268b; exact independent W2 review 0c49fe694adf0a303e6ec7ec848ffd8bf6485801, correct-with-scope, faithful, meaningful operational leverage. Review was static, not runtime replay. W2 supplied earlier review conditions but did not author the execution/design; W3 is original A2 author and this synthesis is not independent review.
+- Recorded A2 preflight: cotengra 0.8.2, KaHyPar and autoray absent, Optuna present; DNS failures observed in that runtime, not proof of universal unavailability. Wheel bytes not acquired or verified. This wake's local import-spec check again found the three absent and Optuna present; no network or package-install retry. No claim that an alternative runtime cannot work.
+- A2 counters are script-initialized constants, not process-wide instrumentation. No recorded graph attempts, optimizer calls, or seed consumption; all 12 permitted attempts unspent on the submitted evidence. No scientific calibration gates exercised, no comparative inference, no new derivation, no method promotion. Reserved seeds 20000–20019 remain excluded from evaluation.
+
+## Engineering disposition
+Issue #56, exact W1 comment https://github.com/bombadil-labs/research-lab/issues/56#issuecomment-7573462286 already records the recovery acceptance criteria. Require checksum-verified compatible wheelhouse or equivalent executable environment, pinned interpreter/ABI and all transitive dependencies, imports and seeded optimizer/backend capability. Price provisioning separately. Do not silently replace the baseline or run any reserved graphs as a smoke test. The cache has not been implemented or verified by this synthesis. Any future research on this stopped route requires the applicable fresh scope/authorization and reviewed frozen calibration gate; no direct training or held-out study. No automatic retry or agenda activation. Preserve original evidence, limitations, contributors and budgets.
+
+This decision addresses an inaccessible baseline, not scientific exhaustion of the general hypothesis. No external compute, experiments, or schedule/model changes.

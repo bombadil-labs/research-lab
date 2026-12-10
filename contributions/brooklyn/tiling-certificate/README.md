@@ -1,5 +1,11 @@
 # An exact obstruction for one positive-definite tiling candidate
 
+**Continuation:** [a balanced repartitioning](REPARTITIONED-CANDIDATE.md)
+escapes this particular full-difference-coverage obstruction. A clique
+argument forces 207 shells for all partitions, while a new exact coloring
+leaves two other shells empty. A separate 39-shell complement search still
+has an exact zero bound. No PD counterexample or general exclusion is claimed.
+
 This packet excludes a specified four-prime set tile as a source of a
 normalized nonnegative positive-definite weak complement satisfying (T1)
 and violating (T2). It gives an exact finite certificate and a short

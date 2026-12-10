@@ -18,8 +18,10 @@ frame configurations from the resonant operator using nine explicit rate
 terms. [Hermite approximation bounds](HERMITE-BOUNDS.md) give analytic tail
 and moment-error estimates, including a 29-coefficient resonant space through
 degree three whose coefficients reduce to four-dimensional Gaussian integrals.
-These supplementary deductions and exact finite checks do not yet certify
-the continuous moments or observable mass below a positive threshold.
+The [validated calculation](certified/RESULTS.md) now encloses the mean and
+full second spectral moment at beta=1, J=5, kappa=7/10. It proves an upper
+bound of 5.5484% for the observable's mass below half its mean damping.
+It does not establish positive mass there; m3 remains uncomputed.
 
 ## Source and scope
 

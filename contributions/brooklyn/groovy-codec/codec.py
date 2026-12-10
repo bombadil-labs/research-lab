@@ -2,13 +2,16 @@
 
 Modes: 0 marginal rescaled KT; 1 previous-row radius-two rescaled KT;
 2 count and combinadic rank of causal hard-prediction error locations;
-3 raw packed cells. No predictor state is learned from the literal first row.
+3 raw packed cells; 4 numerical CTW on five previous-row features.
+No predictor state is learned from the literal first row.
 No CA seed, generating rule, fitted table or target is available to decode.
 The fixed decoder is shared format machinery, not included in file size.
 """
 import math
 import struct
 import zlib
+
+from ctw import CTW
 
 HEADER = struct.Struct(">4sBIII")  # magic, mode, rows, columns, payload bytes
 MASK, HALF, QUARTER = (1 << 32) - 1, 1 << 31, 1 << 30
@@ -98,6 +101,11 @@ def update(counts, bit):
         counts[:] = [max(1, (n + 1) // 2) for n in counts]
 
 
+def tree_context(previous, column):
+    return tuple(previous[(column + offset) % len(previous)]
+                 for offset in (0, -1, 1, -2, 2))
+
+
 def rank_support(positions):
     return sum(math.comb(p, j + 1) for j, p in enumerate(positions))
 
@@ -121,8 +129,8 @@ def unrank_support(rank, count, width):
 
 def encode(grid, mode=1):
     rows = [list(row) for row in grid]
-    if mode not in (0, 1, 2, 3) or not rows or not rows[0]:
-        raise ValueError("nonempty grid and mode 0, 1, 2 or 3 required")
+    if mode not in (0, 1, 2, 3, 4) or not rows or not rows[0]:
+        raise ValueError("nonempty grid and mode 0, 1, 2, 3 or 4 required")
     width = len(rows[0])
     if any(len(row) != width or any(x not in (0, 1) for x in row) for row in rows):
         raise ValueError("rectangular binary grid required")
@@ -130,7 +138,8 @@ def encode(grid, mode=1):
     first, payload = Bits(), Bits()
     for bit in rows[0]:
         first.put(bit)
-    coder = Arithmetic(payload) if mode < 2 else None
+    coder = Arithmetic(payload) if mode in (0, 1, 4) else None
+    tree = CTW() if mode == 4 else None
     tables = [[1, 1] for _ in range(1 if mode == 0 else 32)]
     for previous, row in zip(rows, rows[1:]):
         if mode == 3:
@@ -139,6 +148,11 @@ def encode(grid, mode=1):
             continue
         errors = []
         for col, bit in enumerate(row):
+            if tree is not None:
+                features = tree_context(previous, col)
+                coder.symbol(tree.counts(features), bit)
+                tree.update(features, bit)
+                continue
             counts = tables[context(previous, col, mode)]
             if coder:
                 coder.symbol(counts, bit)
@@ -160,7 +174,7 @@ def decode(blob, max_cells=16_777_216):
     if len(blob) < HEADER.size + 4:
         raise ValueError("truncated header")
     magic, mode, height, width, size = HEADER.unpack_from(blob)
-    if magic != b"GPC1" or mode not in (0, 1, 2, 3) or not height or not width:
+    if magic != b"GPC1" or mode not in (0, 1, 2, 3, 4) or not height or not width:
         raise ValueError("unsupported header")
     if height * width > max_cells:
         raise ValueError("grid exceeds decode limit")
@@ -170,7 +184,8 @@ def decode(blob, max_cells=16_777_216):
     first = Bits(blob[HEADER.size:start])
     rows = [[first.get() for _ in range(width)]]
     payload = Bits(blob[start:start + size])
-    coder = Arithmetic(payload, True) if mode < 2 else None
+    coder = Arithmetic(payload, True) if mode in (0, 1, 4) else None
+    tree = CTW() if mode == 4 else None
     tables = [[1, 1] for _ in range(1 if mode == 0 else 32)]
     for _ in range(1, height):
         if mode == 3:
@@ -188,6 +203,12 @@ def decode(blob, max_cells=16_777_216):
             errors = unrank_support(rank, count, width)
         row = []
         for col in range(width):
+            if tree is not None:
+                features = tree_context(rows[-1], col)
+                bit = coder.symbol(tree.counts(features))
+                tree.update(features, bit)
+                row.append(bit)
+                continue
             counts = tables[context(rows[-1], col, mode)]
             bit = (coder.symbol(counts) if coder
                    else int(counts[1] > counts[0]) ^ int(col in errors))

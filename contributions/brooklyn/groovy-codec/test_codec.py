@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from codec import HEADER, decode, encode, rank_support, unrank_support, update
+from ctw import CTW
 
 
 class CodecTests(unittest.TestCase):
@@ -15,13 +16,13 @@ class CodecTests(unittest.TestCase):
                 examples = [[[b] * width for _ in range(height)] for b in (0, 1)]
                 examples += [[[rng.randrange(2) for _ in range(width)] for _ in range(height)]]
                 for grid in examples:
-                    for mode in range(4):
+                    for mode in range(5):
                         self.assertEqual(decode(encode(grid, mode)), grid)
 
     def test_exhaustive_small(self):
         for bits in itertools.product((0, 1), repeat=9):
             grid = [list(bits[i:i + 3]) for i in range(0, 9, 3)]
-            for mode in range(4):
+            for mode in range(5):
                 self.assertEqual(decode(encode(grid, mode)), grid)
 
     def test_combinadic(self):
@@ -62,6 +63,29 @@ class CodecTests(unittest.TestCase):
                 decode(invalid)
         with self.assertRaises(ValueError):
             decode(data, max_cells=3)
+
+    def test_tree_encoder_prefix_and_corruption(self):
+        rng = random.Random(407)
+        prefix = [[rng.randrange(2) for _ in range(7)] for _ in range(9)]
+        suffix = [[rng.randrange(2) for _ in range(7)] for _ in range(6)]
+        original = CTW.counts
+        def queries(grid):
+            observed = []
+            def capture(model, features):
+                counts = original(model, features)
+                observed.append((features, tuple(counts)))
+                return counts
+            with patch.object(CTW, "counts", capture):
+                encode(grid, 4)
+            return observed
+        first = queries(prefix)
+        self.assertEqual(first, queries(prefix + suffix)[:len(first)])
+        blob = encode(prefix, 4)
+        bad = bytearray(blob)
+        bad[-1] ^= 1
+        for damaged in (blob[:-1], blob + b"x", bad):
+            with self.assertRaises(ValueError):
+                decode(damaged)
 
 
 if __name__ == "__main__":

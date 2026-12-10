@@ -5,7 +5,15 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**Latest model estimate (December 10):** the
+**Latest model consequence (December 10):** the
+[signed fair-split channel](SIGNED-PRIME-PRODUCT-CHANNEL.md) now has the full
+operator bound `sup_(d<=B) ||U_d^lambda||_(2->2) << B^(-1/80)`, including
+residue-constant modes and arbitrary square-integrable inputs. The deduction
+checks both sides of the discarded-event Schur bound and all cell/residue
+normalizations. This remains an independent random-product result; its
+arithmetic amplification and the eight-origin transfer are not proved.
+
+**Preceding model estimate (December 10):** the
 [signed prime-product cell bound](SIGNED-PRIME-PRODUCT-CELLS.md) gives uniform
 cancellation in shrinking logarithmic intervals and unit residues for the
 independent Bernoulli prime-product model in Pouly 2611.01204v1, Appendix B,

@@ -5,7 +5,15 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**Latest model consequence (December 10):** the
+**Latest arithmetic interface (December 10):** the
+[single-sign amplification transfer](SIGNED-AMPLIFICATION-TRANSFER.md) verifies
+that the actual rough-part labels produce exactly `lambda(ab)` while preserving
+the positive amplification lower bound. Arbitrary separate readers, varying
+unitary twists and a fixed progression are included. The note states the
+remaining arithmetic cut-norm premise explicitly; it does not claim that the
+independent channel bound already proves that premise or higher-order Chowla.
+
+**Preceding model consequence (December 10):** the
 [signed fair-split channel](SIGNED-PRIME-PRODUCT-CHANNEL.md) now has the full
 operator bound `sup_(d<=B) ||U_d^lambda||_(2->2) << B^(-1/80)`, including
 residue-constant modes and arbitrary square-integrable inputs. The deduction

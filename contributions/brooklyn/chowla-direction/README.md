@@ -5,6 +5,16 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
+**Latest ternary transfer check (December 10):**
+[the decoration audit](TERNARY-DECORATION.md) identifies the extra signs in
+the three-point amplification. An exact counterexample rules out extending
+the signed channel to arbitrary split-aware inputs, even conditionally
+centered ones. Under the cited binary theorem, fixed-residue means and
+shared-root covariances vanish; the diagonal/shared-root sector also has a
+paid absolute bound. Disjoint-root correlations and adaptive tail control
+remain unproved. This narrows the next signed-root task without claiming a
+higher-order Chowla proof or an independent audit of the upstream theorem.
+
 **Latest conditional arithmetic deduction (December 10):** the
 [signed arithmetic kernel argument](SIGNED-ARITHMETIC-KERNEL.md) completes
 the integrated-test, adaptive-sampling and root-comparison chain under

@@ -5,21 +5,34 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**Latest arithmetic interface (December 10):** the
+**Latest conditional arithmetic deduction (December 10):** the
+[signed arithmetic kernel argument](SIGNED-ARITHMETIC-KERNEL.md) completes
+the integrated-test, adaptive-sampling and root-comparison chain under
+explicitly adopted unsigned source estimates. Together with the preceding
+amplification note, it deduces the qualitative single-sign Question B.2
+under those inputs. The variance envelope stays unsigned, and the complete
+box, denominator and parameter-limit accounting is included. This is a
+written contributor deduction awaiting assessment, not an independent audit
+of the full upstream proof or a proof of higher-order Chowla. The growing
+masked quartic/eight-origin estimate still has no established transfer.
+
+**Preceding arithmetic interface (December 10):** the
 [single-sign amplification transfer](SIGNED-AMPLIFICATION-TRANSFER.md) verifies
 that the actual rough-part labels produce exactly `lambda(ab)` while preserving
 the positive amplification lower bound. Arbitrary separate readers, varying
 unitary twists and a fixed progression are included. The note states the
-remaining arithmetic cut-norm premise explicitly; it does not claim that the
-independent channel bound already proves that premise or higher-order Chowla.
+arithmetic cut-norm premise explicitly. The new note above supplies that
+premise conditional on its additional stated unsigned inputs; the independent
+channel bound alone did not establish it.
 
 **Preceding model consequence (December 10):** the
 [signed fair-split channel](SIGNED-PRIME-PRODUCT-CHANNEL.md) now has the full
 operator bound `sup_(d<=B) ||U_d^lambda||_(2->2) << B^(-1/80)`, including
 residue-constant modes and arbitrary square-integrable inputs. The deduction
 checks both sides of the discarded-event Schur bound and all cell/residue
-normalizations. This remains an independent random-product result; its
-arithmetic amplification and the eight-origin transfer are not proved.
+normalizations. This note alone concerns independent random products; the
+new arithmetic deduction above is separate, and the eight-origin transfer
+remains unproved.
 
 **Preceding model estimate (December 10):** the
 [signed prime-product cell bound](SIGNED-PRIME-PRODUCT-CELLS.md) gives uniform
@@ -27,9 +40,9 @@ cancellation in shrinking logarithmic intervals and unit residues for the
 independent Bernoulli prime-product model in Pouly 2611.01204v1, Appendix B,
 equation (9). A low/high prime split combines a signed delay-equation bound
 with classical Siegel–Walfisz and an explicit coupling error. This is a
-written contributor deduction awaiting lab assessment. Its arithmetic
-amplification and connection to our eight-origin target remain unverified;
-it proves no new consecutive-integer Liouville correlation or Chowla result.
+written contributor deduction awaiting lab assessment. This note alone
+concerns the independent model; the later arithmetic deduction adopts
+additional unsigned inputs, and the eight-origin transfer remains unproved.
 
 **Preceding source-transfer check (December 9):** the
 [prime-band information calculation](PRIME-BAND-INFORMATION.md) shows why

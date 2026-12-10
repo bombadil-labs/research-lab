@@ -8,6 +8,12 @@ twist do not obstruct that step. We give the precise conditional transfer
 below. The signed arithmetic cut-norm estimate remains an explicit premise;
 this note does not claim that Question B.2 or higher-order Chowla is proved.
 
+**Subsequent deduction, December 10:** [SIGNED-ARITHMETIC-KERNEL.md](SIGNED-ARITHMETIC-KERNEL.md)
+supplies (Klambda) under its explicitly adopted unsigned arithmetic and
+moment inputs, and combines it with this interface to deduce the qualitative
+Question B.2 conditionally. The original premise and source boundaries below
+are retained. The higher-order Chowla transfer remains unproved.
+
 ## Target, sources and adopted unsigned inputs
 
 For y>1 define R_y(n)=product_(p>y) p^v_p(n). Fix an integer b0>=1 and

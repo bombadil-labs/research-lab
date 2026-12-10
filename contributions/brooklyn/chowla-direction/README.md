@@ -5,7 +5,15 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**Latest written deduction (December 8):** the
+**Latest source-transfer check (December 9):** the
+[prime-band information calculation](PRIME-BAND-INFORMATION.md) shows why
+low-order residue comparisons cannot simply replace the full conditional
+residue law in a proposed dilation argument. At polynomial prime size the
+discarded relative-entropy cost is of order the prime size, even when the
+conditional mutual information vanishes. This is a scoped negative result;
+it provides no new Liouville cancellation estimate.
+
+**Latest arithmetic reduction (December 8):** the
 [square-divisor reduction](QUARTIC-MOBIUS-REDUCTION.md) replaces the retained
 quartic Liouville sum by four-Mobius sums on progressions, with all original
 weights and masks. Truncating each square-part root at `(log X)^8` costs

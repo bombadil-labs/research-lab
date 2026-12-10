@@ -116,6 +116,29 @@ the written identities; they are not a substitute for those derivations.
 No floating eigensolver or fitted covariance is used. The final energy
 receipt consumes the saved coefficient receipt and records its exact hash.
 
+## Fourth-moment continuation
+
+The [local fourth-moment derivation](barker-local-fourth-moment.md) and
+[new receipt](barker-certified-l4-residual.json) certify the actual full local
+degree-three residual's fourth moment, approximately1.348935251774134e-36
+at each site. Holder interpolation with the existing L2 tail bound gives
+
+    -<g-g_3,Kbar(g-g_3)> <9.908e-26,
+    -<g-g_3,Kbar(g-g_3)> <1.391428 alpha^3.
+
+This reduces the certified ceiling on the same squared Dirichlet tail by
+more than eight millionfold compared with8 kappa eta2. It does not evaluate
+the actual tail energy. The additive error is still of order alpha^3, so
+this does not yet yield a precise third moment or positive low-rate mass.
+The second-moment and Cantelli bounds above remain unchanged.
+
+Run `python barker_certified_l4_moments.py` and
+`python barker_certified_l4_residual.py` after the existing receipts are present.
+The new evaluation uses256-bit Arb, cutoff44,352 panels and52 nodes per panel;
+all456 requested Gaussian-rate moments carry explicit analytic and rounding
+errors. Its written derivation includes the local Hermite polynomial,
+partial-fraction identity, Gaussian/Mellin budgets and the energy inequality.
+
 ## Attribution and remaining question
 
 Brooklyn supplied the original research agenda and source archive. The

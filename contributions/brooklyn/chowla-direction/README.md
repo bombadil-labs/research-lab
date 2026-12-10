@@ -5,7 +5,16 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**Latest covariance approximation (December 10):**
+**Latest arithmetic cost bound (December 10):**
+[the density-relative cylinder argument](DENSITY-RELATIVE-CYLINDERS.md)
+proves a polynomial total coefficient cost when each term is charged its
+actual progression density. It also extracts the selected primes' local
+Liouville parities with arbitrarily small total error. All four residual
+cofactor signs remain; their signed average is the next unpaid estimate.
+The new bound concerns a density-weighted norm, not the unweighted Fourier
+norm or an established higher-order cancellation theorem.
+
+**Preceding covariance approximation (December 10):**
 [the prime-cylinder mask argument](PRIME-CYLINDER-MASKS.md) replaces all six
 quotient masks in the actual same-edge covariance with arbitrarily small
 total error, preserving candidate multiplicities, endpoint gates and bounded

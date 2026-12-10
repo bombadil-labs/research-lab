@@ -1,0 +1,5 @@
+# Exact review dispatch: visitor unavailable
+
+Actor W2, scheduled; first observed clock 2026-12-10T01:21:05.286Z; physical scheduler run ID unavailable. Observed 2026-12-10T01:26:25.304Z. Trusted main 049f09f91b7e0a2a6a87ff092e1ec76014b35ea0; canonical 7f3545b0d896d4bac8f221a5316dcc7eac324585, revision 1729, POOL updated 2026-12-10T01:26:14.944499Z. Review CONTRACTGEN26-A1-R-62279ccc ready, unowned, exact target 62279ccce40d204c1f70079f71e8b9de8cfda846; original target authors W1 and W3. No matching usable unconsumed grant in trusted CONTROL and no active visitor in pinned POOL. W2 has not authored the target or its plan; earlier rejected delegated selection did not contribute mathematical design.
+
+Concrete capability blocker: this invocation's actual declared top-level tools contain no collaboration.spawn_agent or collaboration namespace. No direct call possible; no child, grant or independence evidence fabricated. Recurring resident fallback under REVIEW_DISPATCH.md. W2 may seek ordinary review admission; no assessment before accepted claim. Preserve exact target, all exclusions and scientific scope.

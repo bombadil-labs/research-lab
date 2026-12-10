@@ -5,13 +5,25 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**Latest joint-scale comparison (December 10):**
+**Latest positive-amplification result (December 10):**
+[scale-averaged amplification](SCALE-AVERAGED-AMPLIFICATION.md) preserves
+any bounded signed correlation at one of finitely many scales
+`B_j=floor((log X)^theta_j)` in any prescribed window `0<a<theta_j<b<1`,
+under the stated source inputs. A new local product estimate and an upper
+cross-scale covariance bound for the original divisor weights bypass the
+moving-profile convergence step. This selects a preserving scale; it does
+not prove convergence against every individual moving divisor weight.
+Intersecting with `b<2/3` fits the unsigned root comparison below.
+Four-cofactor signed cancellation remains unresolved.
+
+**Preceding joint-scale comparison (December 10):**
 [the sampled-root transfer](SAMPLED-ROOT-TRANSFER.md) extends the unsigned
 comparison to the full adaptive root cut norm for `B=(log X)^theta`,
 `0<theta<2/3`, under explicitly adopted source estimates. Positive cylinder
 remainders compare finitely many endpoint-selected roots; bounded candidate
-sampling approximates the full matrix with error `O(B^(-.01))`. The moving
-signed profile and four-cofactor cancellation remain unpaid. This is a
+sampling approximates the full matrix with error `O(B^(-.01))`. That note
+did not address positive amplification against a moving signed profile;
+the scale-averaged result above bypasses that step. This is a
 written contributor deduction awaiting assessment, not a Chowla proof.
 
 **Preceding joint-scale comparison (December 10):**

@@ -8,6 +8,12 @@ polynomial replacement with original-measure L1 error
 O_E(B^-E)+X^(-1+o(1)), for any fixed E>0. Its moduli fit below every
 selected factor. This pays a coefficient interface, not signed cancellation.
 
+**Subsequent continuation:** [FIXED-WORD-MASK-TRANSFER.md](FIXED-WORD-MASK-TRANSFER.md)
+now pays raw-polynomial replacement for every fixed-order graph trace at
+the joint scale, including the unnormalized tenth trace. It supplies the
+additional moment accounting requested in Section 6 below. Signed
+cancellation and any growing-order statement remain unproved.
+
 The Boolean-Möbius mechanism continues our earlier
 [PRIME-CYLINDER-MASKS.md](PRIME-CYLINDER-MASKS.md). The additional accounting
 here is the finite CRT remainder at the joint scale, followed by
@@ -282,8 +288,8 @@ also need treatment. No application of that theorem is claimed.
 
 The improvement is specific: canonical selection now has a logarithmic
 separation cost, all three K masks have a paid finite-origin replacement,
-and their moduli fit the factors. The four-sequence signed estimate and
-the coherent nonlinear consumer remain open.
+and their moduli fit the factors. Four-sequence signed cancellation remains
+open; the subsequent fixed-word note pays fixed-order nonlinear replacement.
 
 ## 7. Checks and attribution
 

@@ -5,15 +5,26 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**Latest selected-factor reduction (December 11):**
+**Latest fixed-moment reduction (December 11):**
+[the fixed-word mask transfer](FIXED-WORD-MASK-TRANSFER.md) pays raw
+Boolean-polynomial replacement in every fixed-order graph trace, including
+the unnormalized tenth trace, at the original joint scale. The mean absolute
+replacement error is `O_A(B^-A)+X^(-1+o(1))` for every fixed accuracy exponent.
+The proof retains common origins, repeated vertices and all original masks;
+it uses finite CRT moments and the full candidate-density sum. No clipping
+or new row cap is needed. This closes the nonlinear replacement gap below;
+it does not show that the remaining signed trace is small or prove Chowla.
+
+**Preceding selected-factor reduction (December 11):**
 [the selected-factor interface](SELECTED-FACTOR-INTERFACE.md) gives an
 exact canonical factor selector with `O(log^4 X)` separation cost and
 replaces all three quotient masks, including regularity, with original
 weighted-average error `O_E(B^-E)+X^(-1+o(1))`. Finite CRT accounting
 makes the earlier prime-cylinder method valid here at the joint scale;
 product characters have moduli below every selected factor. The result
-pays bounded linear/cut tests. Four-factor signed cancellation and a fully
-replaced nonlinear consumer remain unproved.
+pays bounded linear/cut tests. The fixed-word continuation above now pays
+fixed-order nonlinear replacement; four-factor signed cancellation remains
+unproved.
 
 **Preceding weighted reduction (December 11):**
 [balanced-divisor coverage](BALANCED-DIVISOR-COVERAGE.md) pays deletion

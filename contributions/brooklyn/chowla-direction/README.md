@@ -5,7 +5,16 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**Latest fixed-moment reduction (December 11):**
+**Latest factor-fibre reduction (December 11):**
+[long potential factor fibres](LONG-FACTOR-FIBRES.md) removes near-square
+canonical factors with a paid original-weight and fixed-trace error. Every
+retained cross-pair then has a long bare origin progression, and the extra
+oriented selector has only a fixed power of log X in coefficient cost.
+The remaining masks need not occupy a positive fraction of that progression;
+signed cancellation remains unproved. The estimate adopts the same source
+weighted sieve and coefficient bound as the preceding coverage result.
+
+**Preceding fixed-moment reduction (December 11):**
 [the fixed-word mask transfer](FIXED-WORD-MASK-TRANSFER.md) pays raw
 Boolean-polynomial replacement in every fixed-order graph trace, including
 the unnormalized tenth trace, at the original joint scale. The mean absolute

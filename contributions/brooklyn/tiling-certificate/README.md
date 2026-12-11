@@ -1,6 +1,16 @@
 # Exact obstructions for a four-prime tiling family
 
-**Latest result:** [a smaller 75-shell obstruction](ALTERNATE-THRESHOLDS.md)
+**Latest result:** [a 123-shell central-threshold obstruction](CENTRAL-THRESHOLDS.md)
+excludes every equal partition throughout the admissible region
+`2209 <= d1 <= 68919`, `1681 <= d2 <= 67240`, `1849 <= d3 <= 77658`
+at the fixed primes `(41,43,47,53)`, including `(51906,34443,40185)`.
+All source bounds and equal-block divisibility conditions remain required.
+The proof uses 87 positive-exponent and 36 cross-family spatial zeros;
+the earlier large-valuation clique is unnecessary. An exact rational dual
+forces every order-N Fourier value to zero without a T1 assumption.
+Run `python tiling_central_check.py`; only the standard library is needed.
+
+**Alternate thresholds:** [a smaller 75-shell obstruction](ALTERNATE-THRESHOLDS.md)
 also excludes every equal partition at the alternate thresholds `(1,2021,705)`
 and throughout a stated wider threshold region at the fixed primes.
 The four absent shells genuinely remain absent; a different exact rational

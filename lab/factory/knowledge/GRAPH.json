@@ -1969,6 +1969,15 @@
       }
     },
     {
+      "id": "artifact:9421d08000ce06ce8a1a0112ca3567aac3c6dfa964ed8ee4596b34286a9ba482",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ce466048f275f612a7512ddcfd1c0cc3ce18635d",
+        "path": "lab/factory/work/BRAIDLIFT26-A1/W3-BRAIDLIFT26-A1-4e8bbd6a-3683-4e3b-bb66-fe5c8a848ea0/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:94506ed46fec5f8c1c5ade737c3226a1121029074c9c88dfb9aad8794b3bfbef",
       "kind": "ArtifactRevision",
       "ref": {
@@ -12266,6 +12275,39 @@
       ]
     },
     {
+      "id": "claim:a0878d9a2bc8b44ce1f5da76c615f9d8db0e2a5e8f190a652ffcb767e3074fcd",
+      "kind": "ClaimRevision",
+      "logical_id": "braidlift26-a1-restricted-cokernel",
+      "statement": "For the frozen fiber-swap translations, involution and braid impose homogeneous linear equations, while multiplication is an affine sum condition d_c in P(Z). Section changes preserve its cokernel class.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "quotient": "F2^2",
+        "fiber": "F2",
+        "witness": "prescribed r and translation corrections f,g",
+        "extension": "fixed normalized central group factor set"
+      },
+      "assumptions": [
+        "Exact fixed quotient braid and normalized factor set",
+        "Witness remains in declared fiber-swap translation class"
+      ],
+      "limitations": [
+        "No nonsplit consistency result or rank computed",
+        "Elementary reformulation; novelty unverified; independent review outstanding"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "6657bff1126c2f0ed8ee4bae2341f45a0f4edcfd",
+          "path": "lab/factory/work/BRAIDLIFT26-A1/W3-BRAIDLIFT26-A1-4e8bbd6a-3683-4e3b-bb66-fe5c8a848ea0/PROOF-DESIGN.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "b8c52ad5bfd2163fe0963eb4fc795c2b62950ebe",
+          "path": "lab/factory/decisions/plan:multiplication-constrained-braid-lifting:W1-select-BRAIDLIFT26-B-r1810-20261211T1408Z-v1/W2-BRAIDLIFT26-plan-a9c84812-23e3-4ac6-89c8-152d58e4e0ef/PACKET-BRAIDLIFT26-A1.md"
+        }
+      ]
+    },
+    {
       "id": "claim:a0d0ac4aede57966811cd2a3e6eed56dca0b2102a09b18b38156c51bc8286100",
       "kind": "ClaimRevision",
       "logical_id": "HP26-L1-two-controls",
@@ -12857,6 +12899,36 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "3f584165a6b4c6c3bb3a0d4db321f33787f17406",
           "path": "lab/factory/work/RELAY26-B1/W1-RELAY26-B1-20261128T0707Z-v1/SOURCE-EVIDENCE.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:af8f48033a2202f10bb0c7dc208b2bff409240e6c4ae10d6913c6f1899a4e97d",
+      "kind": "ClaimRevision",
+      "logical_id": "braidlift26-a1-guard-separation",
+      "statement": "On the frozen actual carriers joint monicity holds, but Shuto's auxiliary sufficient packages 2 and 3 cannot certify a lift of the prescribed quotient; the split supplied witness works regardless.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "carrier": "two frozen order-eight central extensions",
+        "source": "Shuto arXiv:2612.04971v1 Theorem 3.8"
+      },
+      "assumptions": [
+        "Fixed multiplication and quotient; group inverses project to inverse quotient"
+      ],
+      "limitations": [
+        "Failure of sufficient guard is not a no-lift theorem",
+        "No claim about the first package on arbitrary lifts"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "6657bff1126c2f0ed8ee4bae2341f45a0f4edcfd",
+          "path": "lab/factory/work/BRAIDLIFT26-A1/W3-BRAIDLIFT26-A1-4e8bbd6a-3683-4e3b-bb66-fe5c8a848ea0/PROOF-DESIGN.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "b8c52ad5bfd2163fe0963eb4fc795c2b62950ebe",
+          "path": "lab/factory/decisions/plan:multiplication-constrained-braid-lifting:W1-select-BRAIDLIFT26-B-r1810-20261211T1408Z-v1/W2-BRAIDLIFT26-plan-a9c84812-23e3-4ac6-89c8-152d58e4e0ef/PACKET-BRAIDLIFT26-A1.md"
         }
       ]
     },
@@ -28108,6 +28180,11 @@
       "question_id": "linear-ca-reversing-witness-obstructions"
     },
     {
+      "id": "question:multiplication-constrained-braid-lifting",
+      "kind": "Question",
+      "question_id": "multiplication-constrained-braid-lifting"
+    },
+    {
       "id": "question:os26-capacity-under-observation",
       "kind": "Question",
       "question_id": "os26-capacity-under-observation"
@@ -43275,6 +43352,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:64935f3aad466759febfdc456fc8f83fb3003c0ff18c6fd8aa20ab4a8d78f5b1",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:af8f48033a2202f10bb0c7dc208b2bff409240e6c4ae10d6913c6f1899a4e97d"
+        ],
+        "artifact": [
+          "artifact:9421d08000ce06ce8a1a0112ca3567aac3c6dfa964ed8ee4596b34286a9ba482"
+        ],
+        "question": [
+          "question:multiplication-constrained-braid-lifting"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ce466048f275f612a7512ddcfd1c0cc3ce18635d",
+        "path": "lab/factory/work/BRAIDLIFT26-A1/W3-BRAIDLIFT26-A1-4e8bbd6a-3683-4e3b-bb66-fe5c8a848ea0/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-11T14:59:28.370097Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:64d0acbe293fcd596b60dda1d8d3c4cc8a2087098123abbb7cba0e7e8de8f789",
       "predicate": "transport_contract",
       "roles": {
@@ -56981,6 +57082,30 @@
       ]
     },
     {
+      "id": "assertion:f8a5ae1fb4701e0ca6fa2e8525cd209a3c1d343e83d1d4103d80330663d04fd9",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:a0878d9a2bc8b44ce1f5da76c615f9d8db0e2a5e8f190a652ffcb767e3074fcd"
+        ],
+        "artifact": [
+          "artifact:9421d08000ce06ce8a1a0112ca3567aac3c6dfa964ed8ee4596b34286a9ba482"
+        ],
+        "question": [
+          "question:multiplication-constrained-braid-lifting"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ce466048f275f612a7512ddcfd1c0cc3ce18635d",
+        "path": "lab/factory/work/BRAIDLIFT26-A1/W3-BRAIDLIFT26-A1-4e8bbd6a-3683-4e3b-bb66-fe5c8a848ea0/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-11T14:59:28.370097Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:f8d0727ced35690c486bca11954bb45abde495ba55c08d74155de978e8311c60",
       "predicate": "operation_context",
       "roles": {
@@ -57920,5 +58045,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "38de89587bfe936fa5898c1adf5e6f7bc6046b262bd8b129079adc29a790cccb",
-  "content_sha256": "a8dc3f62a2291d5e168163933df8b677ab168afcef16bf0fcf9d1e5d7a31c40d"
+  "content_sha256": "1029e1087540a72a90e8645560412e1492f2231ff6071b6e7f7fbeed5bf2d1bf"
 }

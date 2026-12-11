@@ -4,14 +4,89 @@ Brooklyn Rose Ludlow proposed retaining all sufficiently explanatory rhythmic
 refittings, including finer subdivisions, rather than selecting one preferred
 interpretation or imposing a simplicity penalty. This contribution implements
 an exact first specialization: fixed meter, supplied event saliences, regular
-grids and a hard timing tolerance. It returns complete phase sets.
+grids and a hard timing tolerance. It returns complete phase sets. A separate
+Gaussian-affinity extension now returns certified inner/outer phase covers
+with explicit unresolved cells.
 
 The originating proposal also discusses Gaussian timing clouds, multiscale
-accents, related meter durations and a fuzzy subdivision limit. Those are not
-implemented here. The hard tolerance and minimum spacing are explicit model
-choices, not recovered perceptual constants or a reconstruction of an unseen
-source image. The original text was checked during preparation; this public
-note supplies the complete specification needed to check the narrower claim.
+accents, related meter durations and a fuzzy subdivision limit. The new
+[Gaussian model note](GAUSSIAN-COMPATIBILITY.md) shows why nearest-event
+affinity and averaged Gaussian comb correlation have different refinement
+behavior. The implementation chooses the former as an explicit proposal;
+it is not the full original model. Timing widths, tolerance and minimum
+spacing are supplied model choices, not recovered perceptual constants or
+a reconstruction of an unseen source image.
+
+## Gaussian affinity and certified phase covers
+
+`gaussian_refitting.py` uses the dimensionless score
+`sum_i w_i exp(-d_tau(phi,t_i)^2/(2*sigma_i^2))`, with positive supplied
+widths. A fixed mixture of widths is represented by weighted duplicate
+events. Increasing the grid's subdivision count by an integer factor cannot
+reduce this score at the same physical phase. All compatible refinements
+remain eligible; no preferred meter or phase is selected.
+
+```python
+from fractions import Fraction as F
+from gaussian_refitting import gaussian_phase_cells, gaussian_subdivision_atlas
+
+cells = gaussian_phase_cells(
+    [0], [1], [F(1, 10)], period=F(1, 2), threshold=F(9, 10),
+    max_depth=8, precision_bits=24,
+)
+atlas = gaussian_subdivision_atlas(
+    [0], [1], [F(1, 10)], meter=1, minimum_spacing=F(1, 2),
+    threshold=F(9, 10), max_depth=8, precision_bits=24,
+)
+```
+
+Each `PhaseCell(left, right, score_lower, score_upper, status)` encloses
+the score on its ENTIRE closed interval. The ordered cells cover `[0,tau]`;
+neighbors share endpoints, and zero and tau represent one phase. Accepted
+cells have lower bound at least the threshold; rejected cells have upper
+bound strictly below it. The rest remain unresolved at the depth budget.
+The true feasible set contains the accepted union and is contained in the
+accepted-plus-unresolved union. No accepted cells does not mean no solutions.
+
+The example returns 16 cells: eight accepted, six rejected and two unresolved.
+After merging adjacent cells of the same status, the certified sets are:
+
+| Meaning | Closed intervals |
+|---|---|
+| Accepted inner set | [0,23/512] and [233/512,1/2] |
+| Rejected cells | [3/64,29/64] |
+| Unresolved cells | [23/512,3/64] and [29/64,233/512] |
+| Feasible outer set | [0,3/64] and [29/64,1/2] |
+
+Shared endpoints can appear in an unresolved cell and an already classified
+neighbor. These labels are not a disjoint partition of individual points.
+The atlas yields both S=1 and S=2, including every cell for each.
+
+Every data input must be int/Fraction; bool/float values are rejected.
+Widths must be positive even on zero-weight events. Weights are nonnegative
+and sum exactly to one. `max_depth` is a nonnegative integer and
+`precision_bits` a positive integer. The atlas validates on iteration,
+including when its subdivision range is empty.
+
+Exact circular-distance extrema and rational Taylor brackets certify every
+cell bound. `exp_negative_bounds(x, precision_bits=p)` returns an enclosure
+of exp(-x) of width at most 2^-p, without floating-point exponentials. At
+most 2^max_depth cells are returned; arithmetic costs depend on rational input
+sizes and precision. Increasing depth alone need not overcome fixed numerical
+error. Equality points may remain unresolved indefinitely. The proof and
+model comparison are in [GAUSSIAN-COMPATIBILITY.md](GAUSSIAN-COMPATIBILITY.md).
+
+Run the Gaussian and original unit tests from the repository root:
+
+```text
+python -B -m unittest discover -s contributions/brooklyn/metric-refitting -p "test_*.py" -v
+```
+
+Seventeen test methods pass, including eight Gaussian tests covering an
+independent reciprocal-Taylor exponential bound, complete cover, cusp/seam
+extrema, retained equality, very large exponents, transformations and input
+validation. These finite controls supplement the enclosure proof; they do
+not establish perception or an exact finite description of Gaussian roots.
 
 ## Problem and output
 
@@ -122,18 +197,19 @@ They do not replace the general proof or establish perception or audio behavior.
 
 ## Scope and next research question
 
-This resolves the exact hard-tolerance phase enumeration subproblem. It does
-not infer events or saliences from audio, implement Gaussian uncertainty or
-multiscale accents, search varying meters, or represent unequal/hierarchical
-grids. No listening experiment, preferred-meter model, FFT speedup, physical
+The hard-tolerance API resolves exact phase enumeration; the Gaussian API
+certifies inner/outer sets for the separate proposed affinity. Neither infers
+events or saliences from audio, implements a full multiscale accent theory,
+searches varying meters, or represents unequal/hierarchical grids. Literal
+Gaussian probability-of-coverage is also a separate, unimplemented model.
+No listening experiment, preferred-meter model, FFT speedup, physical
 qualification or solution of an open mathematical conjecture is claimed.
 
-The next substantial model question is how to preserve all interpretations
-when the input really is a timing cloud with multiscale salience, rather than
-silently replacing it with this hard threshold. A proposed Gaussian score
-would need its own definition, certified evaluation error and explicit
-unresolved threshold regions. Exact equality need not be decidable by finite
-mesh refinement. The existing rhythm-readouts contribution addresses a
+The remaining model question is how to define and obtain multiscale salience
+and which uncertainty semantics express the intended rhythmic equivalence.
+The Gaussian note supplies an exact counterexample to treating event affinity
+and average grid-site density as interchangeable. It does not settle that
+choice perceptually. The existing rhythm-readouts contribution addresses a
 different two-prototype classifier; this code does not change that model.
 
 Brooklyn Rose Ludlow supplied the objective. In preparation session
@@ -141,7 +217,9 @@ Brooklyn Rose Ludlow supplied the objective. In preparation session
 sweep, implemented the solver and unit tests, and integrated the contribution;
 codec_design_review checked the mathematical lemma, original source and code;
 continuation wrote the independent distance oracle and checked the actual
-implementation. These are preparation contributors, not independent lab
-reviewers. Requested review: mathematical scope, complete phase-set semantics,
-closed endpoint handling and whether this specialization is a useful basis for
-the original multiscale research question. No lab admission or merge is implied.
+implementation. Gaussian contributions and their roles are recorded in
+GAUSSIAN-COMPATIBILITY.md. These are preparation contributors, not independent
+lab reviewers. Requested review: model correspondence, complete phase-set and
+enclosure semantics, certified numerical errors, closed endpoint handling and
+usefulness for the original multiscale question. No lab admission or merge is
+implied.

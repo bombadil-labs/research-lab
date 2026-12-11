@@ -5,7 +5,17 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**Latest candidate simplification (December 11):**
+**Latest weighted reduction (December 11):**
+[balanced-divisor coverage](BALANCED-DIVISOR-COVERAGE.md) pays deletion
+of candidates for which either decorated Liouville argument lacks a
+suitable factorization. A four-root upper sieve retains the actual three
+quotient weights and gives bad mass `O(delta+1/log X)+X^(-2/15+o(1))`
+at the stated joint scale. Choosing `delta=B^(-1/2)` pays the stated
+fixed-cap trace-deletion cost while all four selected factors exceed
+`exp(4B)`. The remaining signed, jointly weighted product estimate is
+unproved; this is a contributor deduction awaiting lab assessment.
+
+**Preceding candidate simplification (December 11):**
 [shift-fiber isolation](SHIFT-FIBER-ISOLATION.md) removes every candidate
 on a fixed `(u,b,c)` that supports more than one shift, at mean weight cost
 `O(W_B(exp(-B)+T^3 exp(4B)/X))`. Under the stated original row cap, the

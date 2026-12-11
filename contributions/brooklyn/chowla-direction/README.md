@@ -5,7 +5,15 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**Latest factor-fibre reduction (December 11):**
+**Latest binary-proof transfer check (December 11):**
+[the sparse-window obstruction](SPARSE-WINDOW-OBSTRUCTION.md) proves that
+on the current long but sparse progressions, the source's short-window
+absolute Fourier norm equals its point count. A density-relative vanishing
+bound for that same norm is false at these window lengths. This rules out
+one proposed repair; it does not rule out signed correlation cancellation
+or contradict the source's fixed-parameter theorem.
+
+**Preceding factor-fibre reduction (December 11):**
 [long potential factor fibres](LONG-FACTOR-FIBRES.md) removes near-square
 canonical factors with a paid original-weight and fixed-trace error. Every
 retained cross-pair then has a long bare origin progression, and the extra

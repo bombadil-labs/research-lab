@@ -5,7 +5,16 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**Latest directional-energy reduction (December 11):**
+**Latest tenth-trace reduction (December 11):**
+[Anchoring a positive cycle](CYCLE-ANCHOR-REDUCTION.md) pays every sector
+with at most eight distinct atoms in the original capped ordinary tenth
+trace, at mean absolute cost `O(B^(-.03))`. It adopts the source latent
+row moment for fixed allowed lags and transfers only fixed-length positive
+cycles before summing the rest of each walk. The nine- and ten-atom signed
+sums remain open. A separately conditional cavity extension states its
+coefficient and support assumptions explicitly; neither result proves Chowla.
+
+**Preceding directional-energy reduction (December 11):**
 [integer-translated root pairs](INTEGER-TRANSLATE-PAIRS.md) removes every
 distinct same-origin coefficient pair whose normalized affine roots differ
 by an integer. Roughness makes its four endpoint coefficients coprime, or

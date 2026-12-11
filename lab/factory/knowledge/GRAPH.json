@@ -934,6 +934,15 @@
       }
     },
     {
+      "id": "artifact:2e600bee0758a1a7406539895cb8f9012446a304b060ec62c9a82955b6890f56",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "920fb1b8c1fcc507786ac2322b497f1c44403c33",
+        "path": "lab/factory/work/PORTTREE26-A1/W2-PORTTREE26-A1-38b62242-2476-4aa7-9501-18b43ba05c4b/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:301f8f6926b96e7cb45629e746744eaec180a48ff466353ba193a14a69c8abab",
       "kind": "ArtifactRevision",
       "ref": {
@@ -6581,6 +6590,39 @@
       ]
     },
     {
+      "id": "claim:18b6eb7fcb1d9d72a12c61c122fe31e44575023cf4a6204474383d942e8938c9",
+      "kind": "ClaimRevision",
+      "logical_id": "PORTTREE26-A1-dense-reset-support",
+      "statement": "For the declared dense homogeneous code, strict decoded reset at zero noise requires and admits a fixed port hitting each of the B=3^(h-2) bottom stars; B centers suffice under fair updates.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "K": 3,
+        "R": 2,
+        "noise": 0,
+        "endpoint": "strict decoded codeword",
+        "height": "h>=2",
+        "geometry": "finite Cayley tree, disjoint target subtrees one per parent"
+      },
+      "assumptions": [
+        "Fixed predetermined port, single-site overrides, all other updates deterministic, successful fair visitation; target begins in its homogeneous codeword"
+      ],
+      "limitations": [
+        "Not a lower bound for logical root-only write; no stochastic retention guarantee"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e874a057050917745312162f95bc0f35343db511",
+          "path": "lab/factory/work/PORTTREE26-A1/W2-PORTTREE26-A1-38b62242-2476-4aa7-9501-18b43ba05c4b/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "0da8cd8050d14beee1412a7372258f609807fc5d",
+          "path": "lab/factory/decisions/plan:active-tree-addressable-memory:W2-select-PORTTREE26-A-r1837-1756-v1/W2-PORTTREE26-plan-f58a1ec3-212d-470a-a0d0-4560ff10e221/PACKET-PORTTREE26-A1.md"
+        }
+      ]
+    },
+    {
       "id": "claim:18ba7e2f3029849a9c6a4584c177b3fadd072d7e6a11f09795fa5d489b7dcad4",
       "kind": "ClaimRevision",
       "logical_id": "RELAY26-A1-lattice-boundary",
@@ -10027,6 +10069,38 @@
       ]
     },
     {
+      "id": "claim:67f066425a392abb28f881bc6b583d8ac66217a7e6b4315c1e61da8aaf5c4c62",
+      "kind": "ClaimRevision",
+      "logical_id": "PORTTREE26-A1-noisy-reset-necessary",
+      "statement": "For U>0 unhit-by-port bottom stars and a=(1-4T/N)^H>0, strict decoded dense reset probability is at most min(1,1/(Ua)), with impossibility if H<U.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "K": 3,
+        "R": 2,
+        "endpoint": "strict decoded dense reset",
+        "noise": "unbiased iid randomization at selected site",
+        "fixed_port": true
+      },
+      "assumptions": [
+        "Uniform independent site draws; per-step randomization coin probability T; untouched bottom stars initially plus"
+      ],
+      "limitations": [
+        "Conservative necessary event, not sufficient, not a coarse independent-bit law or rare-event lifetime"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e874a057050917745312162f95bc0f35343db511",
+          "path": "lab/factory/work/PORTTREE26-A1/W2-PORTTREE26-A1-38b62242-2476-4aa7-9501-18b43ba05c4b/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "0da8cd8050d14beee1412a7372258f609807fc5d",
+          "path": "lab/factory/decisions/plan:active-tree-addressable-memory:W2-select-PORTTREE26-A-r1837-1756-v1/W2-PORTTREE26-plan-f58a1ec3-212d-470a-a0d0-4560ff10e221/PACKET-PORTTREE26-A1.md"
+        }
+      ]
+    },
+    {
       "id": "claim:695a410088f3a846bf781f73da03fe5f094ec4904928e05481abb4477d248838",
       "kind": "ClaimRevision",
       "logical_id": "gaussbudget26-a1-separated-guard-census",
@@ -12506,6 +12580,38 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "6c858495c348a403e18aaddf7740a2467f01027e",
           "path": "lab/factory/source-cache/7b71950d47bea41760b3e32908c7f90f470074d2d8e289c5daec01c139559b22/readable.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:a0fbd6050f39e4937345a447458a065f74b996b62de22fc4e1b3a88b4ef13216",
+      "kind": "ClaimRevision",
+      "logical_id": "PORTTREE26-A1-sparse-write-fragility",
+      "statement": "A distinct sparse fixed-point code admits guarded zero-noise selective writes using 1+3(h-2) predetermined port sites; one randomization plus a finite deterministic cascade can erase a negative logical bit.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "K": 3,
+        "R": 2,
+        "geometry": "declared sparse skeleton",
+        "height": "h>=2",
+        "endpoint": "exact sparse word and root decoder"
+      },
+      "assumptions": [
+        "Common plus ancestor convention, fixed paths, site-conditioned overrides, fair visits for deterministic construction; specified update sequence for erasure"
+      ],
+      "limitations": [
+        "Not dense restoration, not a sharp stochastic lifetime or robust storage theorem; no optimality claim"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e874a057050917745312162f95bc0f35343db511",
+          "path": "lab/factory/work/PORTTREE26-A1/W2-PORTTREE26-A1-38b62242-2476-4aa7-9501-18b43ba05c4b/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "0da8cd8050d14beee1412a7372258f609807fc5d",
+          "path": "lab/factory/decisions/plan:active-tree-addressable-memory:W2-select-PORTTREE26-A-r1837-1756-v1/W2-PORTTREE26-plan-f58a1ec3-212d-470a-a0d0-4560ff10e221/PACKET-PORTTREE26-A1.md"
         }
       ]
     },
@@ -28223,6 +28329,11 @@
       "authority": "advisory-only"
     },
     {
+      "id": "question:active-tree-addressable-memory",
+      "kind": "Question",
+      "question_id": "active-tree-addressable-memory"
+    },
+    {
       "id": "question:adaptive-certified-contraction-planning",
       "kind": "Question",
       "question_id": "adaptive-certified-contraction-planning"
@@ -39456,6 +39567,30 @@
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
+      "id": "assertion:3df99a968b5643ec6ea04748230d8f9d7224e2800fa49d45281b02e3fdf9b30c",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:18b6eb7fcb1d9d72a12c61c122fe31e44575023cf4a6204474383d942e8938c9"
+        ],
+        "artifact": [
+          "artifact:2e600bee0758a1a7406539895cb8f9012446a304b060ec62c9a82955b6890f56"
+        ],
+        "question": [
+          "question:active-tree-addressable-memory"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "920fb1b8c1fcc507786ac2322b497f1c44403c33",
+        "path": "lab/factory/work/PORTTREE26-A1/W2-PORTTREE26-A1-38b62242-2476-4aa7-9501-18b43ba05c4b/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-11T18:33:54.009414Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:3e0d13152a2ca0e1c4efdd72b28acceca4846ee20cf86fea714625e8632b6562",
       "predicate": "reported_in",
       "roles": {
@@ -46032,6 +46167,30 @@
       ]
     },
     {
+      "id": "assertion:7c12c5b97e789c829bace26e4f083ed3822a96180368ab038a1a5ae015716fc2",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:67f066425a392abb28f881bc6b583d8ac66217a7e6b4315c1e61da8aaf5c4c62"
+        ],
+        "artifact": [
+          "artifact:2e600bee0758a1a7406539895cb8f9012446a304b060ec62c9a82955b6890f56"
+        ],
+        "question": [
+          "question:active-tree-addressable-memory"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "920fb1b8c1fcc507786ac2322b497f1c44403c33",
+        "path": "lab/factory/work/PORTTREE26-A1/W2-PORTTREE26-A1-38b62242-2476-4aa7-9501-18b43ba05c4b/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-11T18:33:54.009414Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:7c7596544ca557fbe7a3d47c1687d98db7dd063efabf55d8ed8a3d3a0fb6bb38",
       "predicate": "reported_in",
       "roles": {
@@ -52194,6 +52353,30 @@
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
+      "id": "assertion:c1124359de8de1ed77b043235345c3deeae8c37a450a3e2004630100f361c97f",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:a0fbd6050f39e4937345a447458a065f74b996b62de22fc4e1b3a88b4ef13216"
+        ],
+        "artifact": [
+          "artifact:2e600bee0758a1a7406539895cb8f9012446a304b060ec62c9a82955b6890f56"
+        ],
+        "question": [
+          "question:active-tree-addressable-memory"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "920fb1b8c1fcc507786ac2322b497f1c44403c33",
+        "path": "lab/factory/work/PORTTREE26-A1/W2-PORTTREE26-A1-38b62242-2476-4aa7-9501-18b43ba05c4b/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-11T18:33:54.009414Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:c1982067b934818e4db871c59f40fa20d65e0fa362ff941d72011bd8a0aa8fb8",
       "predicate": "operation_context",
       "roles": {
@@ -58276,5 +58459,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "38de89587bfe936fa5898c1adf5e6f7bc6046b262bd8b129079adc29a790cccb",
-  "content_sha256": "e5a8c94e5c6a12c5190a7a04b37c0440754e54a22def32f1135dc321d2cead2c"
+  "content_sha256": "4b4e49592650beb56bc07dc5ef4b577d9be8f141deac2110fe44d639cb4de147"
 }

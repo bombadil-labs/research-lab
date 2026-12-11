@@ -5,7 +5,17 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**Latest weighted reduction (December 11):**
+**Latest selected-factor reduction (December 11):**
+[the selected-factor interface](SELECTED-FACTOR-INTERFACE.md) gives an
+exact canonical factor selector with `O(log^4 X)` separation cost and
+replaces all three quotient masks, including regularity, with original
+weighted-average error `O_E(B^-E)+X^(-1+o(1))`. Finite CRT accounting
+makes the earlier prime-cylinder method valid here at the joint scale;
+product characters have moduli below every selected factor. The result
+pays bounded linear/cut tests. Four-factor signed cancellation and a fully
+replaced nonlinear consumer remain unproved.
+
+**Preceding weighted reduction (December 11):**
 [balanced-divisor coverage](BALANCED-DIVISOR-COVERAGE.md) pays deletion
 of candidates for which either decorated Liouville argument lacks a
 suitable factorization. A four-root upper sieve retains the actual three

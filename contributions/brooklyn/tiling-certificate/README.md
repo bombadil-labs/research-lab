@@ -1,5 +1,15 @@
 # Exact obstructions for a four-prime tiling family
 
+**Expanded coverage:** [the symbolic region proof](COVERAGE-REGIONS.md)
+extends the alternate, central and thin results at `(41,43,47,53)` using
+their unchanged exact certificates. Boundary edge counts give larger
+threshold ranges; a zero-color projection argument removes the old thin
+component-divisibility restriction and covers the new admissible example
+`(21,19,7593)`. Every equal partition in the stated admissible regions has
+order-N Fourier vanishing for normalized nonnegative positive-definite
+weak complements, without T1. The note gives exact remaining coverage
+strips. No new LP or threshold grid was used; general weak tiling remains open.
+
 **Thin thresholds:** [a two-branch exact obstruction](THIN-THRESHOLDS.md)
 now excludes every equal partition at `(21,1,62369)` and primes
 `(41,43,47,53)`. A fourth-coordinate neighborhood argument supplies an

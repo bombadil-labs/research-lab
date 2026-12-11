@@ -1,11 +1,17 @@
 # Exact obstructions for a four-prime tiling family
 
-**Latest result:** [the family obstruction](FAMILY-OBSTRUCTION.md) now
-excludes every equal partition at the fixed primes and thresholds,
-including the balanced alternative below. A geometric edge-cover bound
-and exact rational certificate force the order-N Fourier value to zero.
-This does not exclude different source parameters or solve the general
-positive-definite weak-tiling question.
+**Latest result:** [the symbolic parameter obstruction](PARAMETER-FAMILY.md)
+excludes every equal partition for every prime quadruple in the source's
+canonical threshold recipe. Uniform geometry and a three-coordinate
+polynomial certificate force the order-N Fourier value to zero.
+[Different admissible thresholds](PARAMETER-GEOMETRY.md) can escape the
+required difference-shell pattern; no positive-definite complement or
+general weak-tiling theorem follows from that escape.
+
+The earlier [fixed-parameter family obstruction](FAMILY-OBSTRUCTION.md),
+including its balanced alternative, remains available. Verify the new
+universal polynomial certificate with `python tiling_parameter_check.py`;
+no solver or third-party package is required.
 
 **Earlier construction:** [a balanced repartitioning](REPARTITIONED-CANDIDATE.md)
 escapes this particular full-difference-coverage obstruction. A clique

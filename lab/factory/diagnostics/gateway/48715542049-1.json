@@ -1,0 +1,123 @@
+{
+  "schema": "lab-gateway-diagnostics-v1",
+  "started_at": "2026-12-11T04:45:10.957578Z",
+  "run_id": "48715542049",
+  "run_attempt": "1",
+  "event": "push",
+  "status": "success",
+  "stage": "finished",
+  "failures": [],
+  "commands_processed": 1,
+  "updated_at": "2026-12-11T04:48:33.376542Z",
+  "request_phases": {
+    "configuration": 4,
+    "storage-and-frontdesk": 97,
+    "durable-inbox": 54,
+    "state-audit": 8,
+    "projections": 720,
+    "outbox-reconciliation": 23,
+    "display-projections": 97,
+    "discovery": 8
+  },
+  "state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 1776,
+    "observed_at": "2026-12-11T04:48:31.287179Z",
+    "mode": "running",
+    "running_admissions": 0,
+    "running_tasks": 0,
+    "attempt_diagnostics": [],
+    "ready_tasks": 1,
+    "waiting_for_evidence": 0,
+    "ideation_recovery": [],
+    "canonical_issue_count": 0,
+    "external_effects": {
+      "schema": "lab-effect-audit-v1",
+      "observed_at": "2026-12-11T04:48:31.287179Z",
+      "pending_effect_counts": {
+        "NotifyDelegatedSelection": 1
+      },
+      "issue_count": 1,
+      "truncated": false,
+      "observation_only": true
+    },
+    "issue_count": 1,
+    "issues": [
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W1-select-REVLIN26-A-r1758-20261210T2318Z-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "effect_status": "pending",
+        "age_seconds": 19780,
+        "next_check": "inspect-original-notice-and-obsolescence-without-claiming-delivery",
+        "delivery_verification": "unknown"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true,
+    "verification": "verified",
+    "canonical_head": "0db2e3fbd7ed8ea1ecc5ff3422f34d55cfb12c2a",
+    "control_blob_sha": "14ce666adb914158f4504d40ac5a720099c57d3b",
+    "observation_started_at": "2026-12-11T04:48:29.420710Z",
+    "state_updated_at": "2026-12-11T04:47:54.159270Z"
+  },
+  "graph_projection": {
+    "mode": "full-verified"
+  },
+  "previous_state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 1775,
+    "observed_at": "2026-12-11T04:45:54.310742Z",
+    "mode": "running",
+    "running_admissions": 0,
+    "running_tasks": 0,
+    "attempt_diagnostics": [],
+    "ready_tasks": 1,
+    "waiting_for_evidence": 0,
+    "ideation_recovery": [],
+    "canonical_issue_count": 0,
+    "external_effects": {
+      "schema": "lab-effect-audit-v1",
+      "observed_at": "2026-12-11T04:45:54.310742Z",
+      "pending_effect_counts": {
+        "NotifyDelegatedSelection": 1,
+        "ProjectFindingBundle": 1
+      },
+      "issue_count": 2,
+      "truncated": false,
+      "observation_only": true
+    },
+    "issue_count": 2,
+    "issues": [
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W1-select-REVLIN26-A-r1758-20261210T2318Z-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "effect_status": "pending",
+        "age_seconds": 19623,
+        "next_check": "inspect-original-notice-and-obsolescence-without-claiming-delivery",
+        "delivery_verification": "unknown"
+      },
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W2-complete-REVLIN26-A2-e18975c8:0",
+        "kind": "ProjectFindingBundle",
+        "effect_status": "pending",
+        "age_seconds": 20,
+        "next_check": "retry-derived-projection-from-original-accepted-effect",
+        "delivery_verification": "unknown"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true,
+    "verification": "historical",
+    "canonical_head": "1dd288c4563c4674c5693feef258f17ddbc0c33e",
+    "control_blob_sha": "14ce666adb914158f4504d40ac5a720099c57d3b",
+    "observation_started_at": "2026-12-11T04:45:52.340594Z",
+    "state_updated_at": "2026-12-11T04:45:33.312918Z"
+  },
+  "completed_at": "2026-12-11T04:48:33.376512Z",
+  "requests": 1011,
+  "read_retries": 0,
+  "archive_cache_hits": 208
+}

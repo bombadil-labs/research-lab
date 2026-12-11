@@ -5,6 +5,15 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
+**Latest candidate simplification (December 11):**
+[shift-fiber isolation](SHIFT-FIBER-ISOLATION.md) removes every candidate
+on a fixed `(u,b,c)` that supports more than one shift, at mean weight cost
+`O(W_B(exp(-B)+T^3 exp(4B)/X))`. Under the stated original row cap, the
+same-origin quadratic expression changes negligibly. Each retained fiber
+therefore has at most one shift; a short-interval average in that shift
+cannot be assumed. Cancellation between distinct coefficient fibers remains
+unproved. This is a written contributor deduction awaiting lab assessment.
+
 **Latest positive-amplification result (December 10):**
 [scale-averaged amplification](SCALE-AVERAGED-AMPLIFICATION.md) preserves
 any bounded signed correlation at one of finitely many scales

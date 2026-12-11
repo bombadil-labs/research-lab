@@ -5,7 +5,17 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**Latest binary-proof transfer check (December 11):**
+**Latest directional-energy reduction (December 11):**
+[integer-translated root pairs](INTEGER-TRANSLATE-PAIRS.md) removes every
+distinct same-origin coefficient pair whose normalized affine roots differ
+by an integer. Roughness makes its four endpoint coefficients coprime, or
+makes its endpoint requirements incompatible. Exact CRT counting pays the
+whole shift-summed sector at faster than any fixed inverse power of B.
+This includes all proportional-form off-diagonal pairs. The remaining
+signed four-form aggregate and the stronger final cut-norm rate are open;
+the h sum must remain outside the energy square.
+
+**Preceding binary-proof transfer check (December 11):**
 [the sparse-window obstruction](SPARSE-WINDOW-OBSTRUCTION.md) proves that
 on the current long but sparse progressions, the source's short-window
 absolute Fourier norm equals its point count. A density-relative vanishing

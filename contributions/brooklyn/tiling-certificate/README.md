@@ -1,6 +1,14 @@
 # Exact obstructions for a four-prime tiling family
 
-**Latest result:** [a 123-shell central-threshold obstruction](CENTRAL-THRESHOLDS.md)
+**Thin thresholds:** a [conditional support obstruction](SUPPORT-DISJUNCTION.md)
+at `(21,1,62369)` proves that avoiding difference shell `0031` forces
+sixteen other shells to occur, for every equal partition. Consequently,
+a normalized nonnegative weak complement obeys sixteen product-zero
+constraints on its shell masses. These reject a positive point of the
+necessary linear relaxation without excluding the entire thin family.
+The proof does not require positive definiteness or (T1).
+
+**Central thresholds:** [a 123-shell central-threshold obstruction](CENTRAL-THRESHOLDS.md)
 excludes every equal partition throughout the admissible region
 `2209 <= d1 <= 68919`, `1681 <= d2 <= 67240`, `1849 <= d3 <= 77658`
 at the fixed primes `(41,43,47,53)`, including `(51906,34443,40185)`.

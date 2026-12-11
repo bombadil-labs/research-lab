@@ -1,0 +1,178 @@
+{
+  "schema": "lab-gateway-diagnostics-v1",
+  "started_at": "2026-12-11T21:28:32.036692Z",
+  "run_id": "48879517329",
+  "run_attempt": "1",
+  "event": "push",
+  "status": "degraded",
+  "stage": "finished",
+  "failures": [
+    {
+      "stage": "display-projections",
+      "kind": "runtime_error"
+    }
+  ],
+  "commands_processed": 1,
+  "updated_at": "2026-12-11T21:33:14.489509Z",
+  "request_phases": {
+    "configuration": 4,
+    "storage-and-frontdesk": 97,
+    "durable-inbox": 501,
+    "state-audit": 8,
+    "projections": 10,
+    "outbox-reconciliation": 6,
+    "display-projections": 48,
+    "discovery": 8
+  },
+  "state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 1853,
+    "observed_at": "2026-12-11T21:33:10.606690Z",
+    "mode": "running",
+    "running_admissions": 1,
+    "running_tasks": 1,
+    "attempt_diagnostics": [
+      {
+        "task_id": "PORTTREE26-A1-R-920fb1b8",
+        "nonterminal_attempts": 0,
+        "needs_decomposition": false,
+        "checkpoint_count": 0,
+        "running_attempts": 1,
+        "attempts": [
+          {
+            "attempt_id": "W1-claim-PORTTREE26-A1-review-fb65a51a",
+            "worker_id": "W1",
+            "heartbeat_at": "2026-12-11T19:08:01.963861Z",
+            "progress_at": "2026-12-11T19:08:01.963861Z",
+            "heartbeat_age_seconds": 8708,
+            "progress_age_seconds": 8708
+          }
+        ],
+        "speculation_eligible": false,
+        "process_liveness": "unverified"
+      }
+    ],
+    "ready_tasks": 0,
+    "waiting_for_evidence": 0,
+    "ideation_recovery": [],
+    "canonical_issue_count": 1,
+    "external_effects": {
+      "schema": "lab-effect-audit-v1",
+      "observed_at": "2026-12-11T21:33:10.606690Z",
+      "pending_effect_counts": {
+        "NotifyDelegatedSelection": 1
+      },
+      "issue_count": 1,
+      "truncated": false,
+      "observation_only": true
+    },
+    "issue_count": 2,
+    "issues": [
+      {
+        "code": "attempt-progress-suspect",
+        "task_id": "PORTTREE26-A1-R-920fb1b8",
+        "worker_id": "W1",
+        "attempt_id": "W1-claim-PORTTREE26-A1-review-fb65a51a",
+        "progress_age_seconds": 8708,
+        "heartbeat_age_seconds": 8708,
+        "recovery_candidate": false,
+        "next_check": "inspect-original-attempt-checkpoints-and-speculation-gates"
+      },
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W2-select-PORTTREE26-A-r1837-1756-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "effect_status": "pending",
+        "age_seconds": 12975,
+        "next_check": "inspect-original-notice-and-obsolescence-without-claiming-delivery",
+        "delivery_verification": "unknown"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true,
+    "verification": "verified",
+    "canonical_head": "cee5eb5dc912192132d638241e8bb69e89186603",
+    "control_blob_sha": "14ce666adb914158f4504d40ac5a720099c57d3b",
+    "observation_started_at": "2026-12-11T21:33:07.529352Z",
+    "state_updated_at": "2026-12-11T21:29:16.506725Z"
+  },
+  "graph_projection": {
+    "mode": "verified-cursor"
+  },
+  "previous_state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 1853,
+    "observed_at": "2026-12-11T21:32:19.772875Z",
+    "mode": "running",
+    "running_admissions": 1,
+    "running_tasks": 1,
+    "attempt_diagnostics": [
+      {
+        "task_id": "PORTTREE26-A1-R-920fb1b8",
+        "nonterminal_attempts": 0,
+        "needs_decomposition": false,
+        "checkpoint_count": 0,
+        "running_attempts": 1,
+        "attempts": [
+          {
+            "attempt_id": "W1-claim-PORTTREE26-A1-review-fb65a51a",
+            "worker_id": "W1",
+            "heartbeat_at": "2026-12-11T19:08:01.963861Z",
+            "progress_at": "2026-12-11T19:08:01.963861Z",
+            "heartbeat_age_seconds": 8657,
+            "progress_age_seconds": 8657
+          }
+        ],
+        "speculation_eligible": false,
+        "process_liveness": "unverified"
+      }
+    ],
+    "ready_tasks": 0,
+    "waiting_for_evidence": 0,
+    "ideation_recovery": [],
+    "canonical_issue_count": 1,
+    "external_effects": {
+      "schema": "lab-effect-audit-v1",
+      "observed_at": "2026-12-11T21:32:19.772875Z",
+      "pending_effect_counts": {
+        "NotifyDelegatedSelection": 1
+      },
+      "issue_count": 1,
+      "truncated": false,
+      "observation_only": true
+    },
+    "issue_count": 2,
+    "issues": [
+      {
+        "code": "attempt-progress-suspect",
+        "task_id": "PORTTREE26-A1-R-920fb1b8",
+        "worker_id": "W1",
+        "attempt_id": "W1-claim-PORTTREE26-A1-review-fb65a51a",
+        "progress_age_seconds": 8657,
+        "heartbeat_age_seconds": 8657,
+        "recovery_candidate": false,
+        "next_check": "inspect-original-attempt-checkpoints-and-speculation-gates"
+      },
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W2-select-PORTTREE26-A-r1837-1756-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "effect_status": "pending",
+        "age_seconds": 12924,
+        "next_check": "inspect-original-notice-and-obsolescence-without-claiming-delivery",
+        "delivery_verification": "unknown"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true,
+    "verification": "historical",
+    "canonical_head": "8129b78034219f2d487878b6bd7a85a73cb9f9d5",
+    "control_blob_sha": "14ce666adb914158f4504d40ac5a720099c57d3b",
+    "observation_started_at": "2026-12-11T21:32:16.696514Z",
+    "state_updated_at": "2026-12-11T21:29:16.506725Z"
+  },
+  "completed_at": "2026-12-11T21:33:14.489485Z",
+  "requests": 682,
+  "read_retries": 0,
+  "archive_cache_hits": 217
+}

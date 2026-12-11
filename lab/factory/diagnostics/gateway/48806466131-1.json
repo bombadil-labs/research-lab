@@ -1,0 +1,169 @@
+{
+  "schema": "lab-gateway-diagnostics-v1",
+  "started_at": "2026-12-11T14:50:36.212300Z",
+  "run_id": "48806466131",
+  "run_attempt": "1",
+  "event": "push",
+  "status": "success",
+  "stage": "finished",
+  "failures": [],
+  "commands_processed": 1,
+  "updated_at": "2026-12-11T14:51:46.623603Z",
+  "request_phases": {
+    "configuration": 4,
+    "storage-and-frontdesk": 97,
+    "durable-inbox": 42,
+    "state-audit": 8,
+    "projections": 10,
+    "outbox-reconciliation": 6,
+    "display-projections": 93,
+    "discovery": 8
+  },
+  "state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 1818,
+    "observed_at": "2026-12-11T14:51:44.834278Z",
+    "mode": "running",
+    "running_admissions": 1,
+    "running_tasks": 1,
+    "attempt_diagnostics": [
+      {
+        "task_id": "BRAIDLIFT26-A1",
+        "nonterminal_attempts": 0,
+        "needs_decomposition": false,
+        "checkpoint_count": 0,
+        "running_attempts": 1,
+        "attempts": [
+          {
+            "attempt_id": "W3-claim-BRAIDLIFT26-A1-37068715-retry1",
+            "worker_id": "W3",
+            "heartbeat_at": "2026-12-11T14:51:00.691085Z",
+            "progress_at": "2026-12-11T14:51:00.691085Z",
+            "heartbeat_age_seconds": 44,
+            "progress_age_seconds": 44
+          }
+        ],
+        "speculation_eligible": false,
+        "process_liveness": "unverified"
+      }
+    ],
+    "ready_tasks": 0,
+    "waiting_for_evidence": 0,
+    "ideation_recovery": [],
+    "canonical_issue_count": 0,
+    "external_effects": {
+      "schema": "lab-effect-audit-v1",
+      "observed_at": "2026-12-11T14:51:44.834278Z",
+      "pending_effect_counts": {
+        "NotifyDelegatedSelection": 1
+      },
+      "issue_count": 2,
+      "truncated": false,
+      "observation_only": true
+    },
+    "issue_count": 2,
+    "issues": [
+      {
+        "code": "cultivation-scheduler-effect-pending",
+        "generation": 107,
+        "effect_status": "prepared",
+        "age_seconds": 589,
+        "next_check": "read-exact-scheduler-before-replaying-prepared-effect",
+        "delivery_verification": "unknown"
+      },
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W1-select-BRAIDLIFT26-B-r1810-20261211T1408Z-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "effect_status": "pending",
+        "age_seconds": 2542,
+        "next_check": "inspect-original-notice-and-obsolescence-without-claiming-delivery",
+        "delivery_verification": "unknown"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true,
+    "verification": "verified",
+    "canonical_head": "c9d3696d5acf954913d9fd4c5f849f13cbab8d2f",
+    "control_blob_sha": "14ce666adb914158f4504d40ac5a720099c57d3b",
+    "observation_started_at": "2026-12-11T14:51:42.569148Z",
+    "state_updated_at": "2026-12-11T14:51:00.691085Z"
+  },
+  "graph_projection": {
+    "mode": "verified-cursor"
+  },
+  "previous_state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 1818,
+    "observed_at": "2026-12-11T14:51:20.143734Z",
+    "mode": "running",
+    "running_admissions": 1,
+    "running_tasks": 1,
+    "attempt_diagnostics": [
+      {
+        "task_id": "BRAIDLIFT26-A1",
+        "nonterminal_attempts": 0,
+        "needs_decomposition": false,
+        "checkpoint_count": 0,
+        "running_attempts": 1,
+        "attempts": [
+          {
+            "attempt_id": "W3-claim-BRAIDLIFT26-A1-37068715-retry1",
+            "worker_id": "W3",
+            "heartbeat_at": "2026-12-11T14:51:00.691085Z",
+            "progress_at": "2026-12-11T14:51:00.691085Z",
+            "heartbeat_age_seconds": 19,
+            "progress_age_seconds": 19
+          }
+        ],
+        "speculation_eligible": false,
+        "process_liveness": "unverified"
+      }
+    ],
+    "ready_tasks": 0,
+    "waiting_for_evidence": 0,
+    "ideation_recovery": [],
+    "canonical_issue_count": 0,
+    "external_effects": {
+      "schema": "lab-effect-audit-v1",
+      "observed_at": "2026-12-11T14:51:20.143734Z",
+      "pending_effect_counts": {
+        "NotifyDelegatedSelection": 1
+      },
+      "issue_count": 2,
+      "truncated": false,
+      "observation_only": true
+    },
+    "issue_count": 2,
+    "issues": [
+      {
+        "code": "cultivation-scheduler-effect-pending",
+        "generation": 107,
+        "effect_status": "prepared",
+        "age_seconds": 564,
+        "next_check": "read-exact-scheduler-before-replaying-prepared-effect",
+        "delivery_verification": "unknown"
+      },
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W1-select-BRAIDLIFT26-B-r1810-20261211T1408Z-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "effect_status": "pending",
+        "age_seconds": 2518,
+        "next_check": "inspect-original-notice-and-obsolescence-without-claiming-delivery",
+        "delivery_verification": "unknown"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true,
+    "verification": "historical",
+    "canonical_head": "f632ea11d3caeb0d339514ea6a2b5c17400b72dd",
+    "control_blob_sha": "14ce666adb914158f4504d40ac5a720099c57d3b",
+    "observation_started_at": "2026-12-11T14:51:17.945473Z",
+    "state_updated_at": "2026-12-11T14:51:00.691085Z"
+  },
+  "completed_at": "2026-12-11T14:51:46.623587Z",
+  "requests": 268,
+  "read_retries": 0,
+  "archive_cache_hits": 213
+}

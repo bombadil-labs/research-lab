@@ -1,6 +1,13 @@
 # Exact obstructions for a four-prime tiling family
 
-**Latest result:** [the symbolic parameter obstruction](PARAMETER-FAMILY.md)
+**Latest result:** [a smaller 75-shell obstruction](ALTERNATE-THRESHOLDS.md)
+also excludes every equal partition at the alternate thresholds `(1,2021,705)`
+and throughout a stated wider threshold region at the fixed primes.
+The four absent shells genuinely remain absent; a different exact rational
+dual forces the order-N Fourier value to zero. Verify with
+`python tiling_alternate_check.py`, using only the standard library.
+
+**Canonical family:** [the symbolic parameter obstruction](PARAMETER-FAMILY.md)
 excludes every equal partition for every prime quadruple in the source's
 canonical threshold recipe. Uniform geometry and a three-coordinate
 polynomial certificate force the order-N Fourier value to zero.

@@ -1,12 +1,14 @@
 # Exact obstructions for a four-prime tiling family
 
-**Thin thresholds:** a [conditional support obstruction](SUPPORT-DISJUNCTION.md)
-at `(21,1,62369)` proves that avoiding difference shell `0031` forces
-sixteen other shells to occur, for every equal partition. Consequently,
-a normalized nonnegative weak complement obeys sixteen product-zero
-constraints on its shell masses. These reject a positive point of the
-necessary linear relaxation without excluding the entire thin family.
-The proof does not require positive definiteness or (T1).
+**Thin thresholds:** [a two-branch exact obstruction](THIN-THRESHOLDS.md)
+now excludes every equal partition at `(21,1,62369)` and primes
+`(41,43,47,53)`. A fourth-coordinate neighborhood argument supplies an
+exhaustive support disjunction; 125 unconditional spatial zeros and two
+rational dual certificates force every order-N Fourier value to vanish.
+No (T1) assumption is needed. Run `python tiling_thin_family_check.py`.
+The earlier [single-trigger support constraint](SUPPORT-DISJUNCTION.md)
+remains valid; the new proof excludes the entire specified family.
+General positive-definite weak tiling remains open.
 
 **Central thresholds:** [a 123-shell central-threshold obstruction](CENTRAL-THRESHOLDS.md)
 excludes every equal partition throughout the admissible region

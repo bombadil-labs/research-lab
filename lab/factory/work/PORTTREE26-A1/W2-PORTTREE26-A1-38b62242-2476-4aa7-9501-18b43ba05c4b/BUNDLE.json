@@ -1,0 +1,98 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "active-tree-addressable-memory",
+  "claims": [
+    {
+      "id": "PORTTREE26-A1-dense-reset-support",
+      "statement": "For the declared dense homogeneous code, strict decoded reset at zero noise requires and admits a fixed port hitting each of the B=3^(h-2) bottom stars; B centers suffice under fair updates.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "K": 3,
+        "R": 2,
+        "noise": 0,
+        "endpoint": "strict decoded codeword",
+        "height": "h>=2",
+        "geometry": "finite Cayley tree, disjoint target subtrees one per parent"
+      },
+      "assumptions": [
+        "Fixed predetermined port, single-site overrides, all other updates deterministic, successful fair visitation; target begins in its homogeneous codeword"
+      ],
+      "limitations": [
+        "Not a lower bound for logical root-only write; no stochastic retention guarantee"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e874a057050917745312162f95bc0f35343db511",
+          "path": "lab/factory/work/PORTTREE26-A1/W2-PORTTREE26-A1-38b62242-2476-4aa7-9501-18b43ba05c4b/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "0da8cd8050d14beee1412a7372258f609807fc5d",
+          "path": "lab/factory/decisions/plan:active-tree-addressable-memory:W2-select-PORTTREE26-A-r1837-1756-v1/W2-PORTTREE26-plan-f58a1ec3-212d-470a-a0d0-4560ff10e221/PACKET-PORTTREE26-A1.md"
+        }
+      ]
+    },
+    {
+      "id": "PORTTREE26-A1-noisy-reset-necessary",
+      "statement": "For U>0 unhit-by-port bottom stars and a=(1-4T/N)^H>0, strict decoded dense reset probability is at most min(1,1/(Ua)), with impossibility if H<U.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "K": 3,
+        "R": 2,
+        "endpoint": "strict decoded dense reset",
+        "noise": "unbiased iid randomization at selected site",
+        "fixed_port": true
+      },
+      "assumptions": [
+        "Uniform independent site draws; per-step randomization coin probability T; untouched bottom stars initially plus"
+      ],
+      "limitations": [
+        "Conservative necessary event, not sufficient, not a coarse independent-bit law or rare-event lifetime"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e874a057050917745312162f95bc0f35343db511",
+          "path": "lab/factory/work/PORTTREE26-A1/W2-PORTTREE26-A1-38b62242-2476-4aa7-9501-18b43ba05c4b/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "0da8cd8050d14beee1412a7372258f609807fc5d",
+          "path": "lab/factory/decisions/plan:active-tree-addressable-memory:W2-select-PORTTREE26-A-r1837-1756-v1/W2-PORTTREE26-plan-f58a1ec3-212d-470a-a0d0-4560ff10e221/PACKET-PORTTREE26-A1.md"
+        }
+      ]
+    },
+    {
+      "id": "PORTTREE26-A1-sparse-write-fragility",
+      "statement": "A distinct sparse fixed-point code admits guarded zero-noise selective writes using 1+3(h-2) predetermined port sites; one randomization plus a finite deterministic cascade can erase a negative logical bit.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "K": 3,
+        "R": 2,
+        "geometry": "declared sparse skeleton",
+        "height": "h>=2",
+        "endpoint": "exact sparse word and root decoder"
+      },
+      "assumptions": [
+        "Common plus ancestor convention, fixed paths, site-conditioned overrides, fair visits for deterministic construction; specified update sequence for erasure"
+      ],
+      "limitations": [
+        "Not dense restoration, not a sharp stochastic lifetime or robust storage theorem; no optimality claim"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e874a057050917745312162f95bc0f35343db511",
+          "path": "lab/factory/work/PORTTREE26-A1/W2-PORTTREE26-A1-38b62242-2476-4aa7-9501-18b43ba05c4b/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "0da8cd8050d14beee1412a7372258f609807fc5d",
+          "path": "lab/factory/decisions/plan:active-tree-addressable-memory:W2-select-PORTTREE26-A-r1837-1756-v1/W2-PORTTREE26-plan-f58a1ec3-212d-470a-a0d0-4560ff10e221/PACKET-PORTTREE26-A1.md"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

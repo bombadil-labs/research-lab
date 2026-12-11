@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 1815,
+  "revision": 1816,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -114,79 +114,31 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-12-11T14:41:55.380310Z",
+    "enabled": true,
+    "epoch": "2a808ef418e4562a63b4f392aaf99dd3034a148fd20421a05d359500921398cc",
+    "generation": 107,
+    "hours": 12,
+    "reason": "waiting-for-research",
+    "recovery_action": "restore",
+    "recovery_task_id": "maint:CURATOR-open-1af00755-1484-832b-8d21-65a6ccd6130f-r1793",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "inventory_policy_version": 2,
     "epoch": "2a808ef418e4562a63b4f392aaf99dd3034a148fd20421a05d359500921398cc",
     "evidence_epoch": "2cb4ca477278575c37f05689bd648983711e0cc02bedd14b721665ed27cf2a37",
     "catalog_digest": "38de89587bfe936fa5898c1adf5e6f7bc6046b262bd8b129079adc29a790cccb",
-    "items": [
-      {
-        "id": "prospect:method:a92cd8dad7a3c6cf9a4121e92869436d8c2bf2520cd8740e85ed75964b1c91cb",
-        "mode": "prospect",
-        "method_ref": {
-          "repository": "bombadil-labs/ym-frontier-lab",
-          "commit": "33cff1151829161ffab37207fd2635141cad1390",
-          "path": "lab/factory/work/REVLIN26-A2/W2-REVLIN26-A2-e18975c8-3c69-430f-927b-39760796abe5/METHODS.json",
-          "method_id": "split-laurent-native-reversal-glue",
-          "method_sha256": "26b6ace5962d41d731a3e80bf90fc349870e7b223b3a822044ed8492e2ef6d2f"
-        },
-        "scope": "R=F5[z,z^-1], F in GL3(R) with distinct rational eigenvalues z,z^-1,1; same three-track alphabet and native shift-commuting linear reversors only.",
-        "review_state": "supported-within-scope",
-        "contributors": [
-          "W2"
-        ],
-        "evidence": [
-          {
-            "repository": "bombadil-labs/research-lab",
-            "commit": "f5bf21b30d04717cde0591b75da0859f139b6e0e",
-            "path": "lab/factory/work/REVLIN26-A2/W2-REVLIN26-A2-e18975c8-3c69-430f-927b-39760796abe5/PARTIAL-PROOF.md"
-          },
-          {
-            "repository": "bombadil-labs/research-lab",
-            "commit": "e09c798204febb847a700181a71d6cf1d23820de",
-            "path": "lab/factory/work/REVLIN26-A2/W2-REVLIN26-A2-e18975c8-3c69-430f-927b-39760796abe5/checks.py"
-          },
-          {
-            "repository": "bombadil-labs/research-lab",
-            "commit": "582eba2faec13225932aa58aecd1561efeec1d2f",
-            "path": "lab/factory/decisions/REVLIN26-A1-R-3c522215-S/W1-REVLIN26-A1-synthesis-10dfa079-2652-4468-99b2-674b2107f6de/PACKET-REVLIN26-A2.md"
-          }
-        ],
-        "priority": 0,
-        "inspection_fingerprint": "1983ee515bfad2b95aebb84ecad9792e2971b83588b2f7db7461f92cbb3a9af5",
-        "previously_inspected": false,
-        "status": "eligible",
-        "falsifier": "Contrary existing evidence or an unstated guard invalidates the stated scope.",
-        "stop": "No trials. New evidence needed -> bounded Graph Validation request."
-      }
-    ],
+    "items": [],
     "research_obligations": [
       "BRAIDLIFT26-A1"
     ],
     "unresolved_references": 0
   },
   "recent_passes": [
-    {
-      "artifact": {
-        "branch": "research/project-coordination",
-        "commit": "3a50ae76a49cabd67035328f635b563c412a9670",
-        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-f006d424-9c28-8321-b9ba-71f6c76a2bb2-r1359/f006d424-9c28-8321-b9ba-71f6c76a2bb2/CULTIVATION.json",
-        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-f006d424-9c28-8321-b9ba-71f6c76a2bb2-r1359/f006d424-9c28-8321-b9ba-71f6c76a2bb2/METHODS.json",
-        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-f006d424-9c28-8321-b9ba-71f6c76a2bb2-r1359/f006d424-9c28-8321-b9ba-71f6c76a2bb2/REPORT.md",
-        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-f006d424-9c28-8321-b9ba-71f6c76a2bb2-r1359/f006d424-9c28-8321-b9ba-71f6c76a2bb2/RESULT.json"
-      },
-      "coverage_complete": false,
-      "epoch": "8140ffc55564bd7f43efb102a06277bd63f1bcab4e97919c135a0c164e869bce",
-      "experiment_tasks": [],
-      "hours": 6,
-      "mode": "prospect",
-      "outcome": "waiting-for-research",
-      "remaining_eligible": 1,
-      "review_tasks": [],
-      "task_id": "maint:CURATOR-open-f006d424-9c28-8321-b9ba-71f6c76a2bb2-r1359",
-      "useful": false
-    },
     {
       "artifact": {
         "branch": "research/project-coordination",
@@ -406,23 +358,32 @@
       "review_tasks": [],
       "task_id": "maint:CURATOR-open-02e8e747-c91c-832b-855b-fd3c10a57f17-r1741",
       "useful": false
+    },
+    {
+      "artifact": {
+        "branch": "research/project-coordination",
+        "commit": "7fdfc1f1a8416faf22dc88c18ff9cd00b08bd2cb",
+        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-1af00755-1484-832b-8d21-65a6ccd6130f-r1793/09415cc6-eea7-4745-9f9e-6403cee45c2e/CULTIVATION.json",
+        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-1af00755-1484-832b-8d21-65a6ccd6130f-r1793/09415cc6-eea7-4745-9f9e-6403cee45c2e/METHODS.json",
+        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-1af00755-1484-832b-8d21-65a6ccd6130f-r1793/09415cc6-eea7-4745-9f9e-6403cee45c2e/REPORT.md",
+        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-1af00755-1484-832b-8d21-65a6ccd6130f-r1793/09415cc6-eea7-4745-9f9e-6403cee45c2e/RESULT.json"
+      },
+      "coverage_complete": true,
+      "epoch": "2a808ef418e4562a63b4f392aaf99dd3034a148fd20421a05d359500921398cc",
+      "experiment_tasks": [],
+      "hours": 12,
+      "mode": "prospect",
+      "outcome": "waiting-for-research",
+      "remaining_eligible": 0,
+      "review_tasks": [],
+      "task_id": "maint:CURATOR-open-1af00755-1484-832b-8d21-65a6ccd6130f-r1793",
+      "useful": false
     }
   ],
   "request_lineage": {},
   "noops": [],
-  "admissions": [
-    {
-      "task_id": "maint:CURATOR-open-1af00755-1484-832b-8d21-65a6ccd6130f-r1793",
-      "worker_id": "CURATOR",
-      "pool": "maintenance",
-      "kind": "maintenance",
-      "admission_status": "held",
-      "accepted_checkpoints": 0,
-      "progress_status": "no-checkpoint-recorded",
-      "runtime_status": "not-established-by-admission"
-    }
-  ],
+  "admissions": [],
   "inventory_status": "current",
-  "inventory_source_revision": 1815,
+  "inventory_source_revision": 1816,
   "inventory_catalog_sha256": "38de89587bfe936fa5898c1adf5e6f7bc6046b262bd8b129079adc29a790cccb"
 }

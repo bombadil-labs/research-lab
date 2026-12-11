@@ -2770,6 +2770,15 @@
       }
     },
     {
+      "id": "artifact:d95146d0f759ce7182e8ef42e49634e74c04c6823e878ee8916e138250d5d96b",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "b3e0e6e512c4a8cb6d760e1742781d773b656258",
+        "path": "lab/factory/work/RESETCEGIS26-A1/W2-RESETCEGIS26-A1-7c408d5f-77d1-4e8d-9825-372e5146608b/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:da08430653356688ff9047910a0d2ce818b3aec3b973b269a214878afcba0bac",
       "kind": "ArtifactRevision",
       "ref": {
@@ -8717,6 +8726,36 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "a902e9cd8c4b8149a4a7273486b762d281134bc6",
           "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/SOURCE-MANIFEST.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:4858f8eebb5db46dba149e4299737e7af701f704787632b3679ed2459a54a7a5",
+      "kind": "ClaimRevision",
+      "logical_id": "resetcegis26-a1-design",
+      "statement": "A bounded matched-cost comparison of verified-failure-prioritized training instance selection versus fixed and random selection is specified; benefit and baseline readiness remain untested.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "domain": "finite complete deterministic automata",
+        "unit": "source/design checkpoint",
+        "status": "candidate design only"
+      },
+      "assumptions": [
+        "Same finite pair-merging macro grammar and fitter across arms; held-out sizes distinct; independent exact oracle on training/calibration; strong comparator verified before execution."
+      ],
+      "limitations": [
+        "No experiments or measured improvement; adaptive hybrid not pure CEGIS; modern comparator not built; no novelty claim."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "cf626dd0fde890db8dd64f415d15504cd5dda94c",
+          "path": "lab/factory/work/RESETCEGIS26-A1/W2-RESETCEGIS26-A1-7c408d5f-77d1-4e8d-9825-372e5146608b/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "4bf3398a64f04340b83bb10aec6e7bec746a7781",
+          "path": "lab/factory/decisions/plan:counterexample-guided-reset-word-policy:W3-select-RESETCEGIS26-A-r1783-20261211T0650Z-v1/W3-RESETCEGIS26-A-plan-05103b9a-83d4-4a6e-8a0d-08862ef292f3/PACKET-RESETCEGIS26-A1.md"
         }
       ]
     },
@@ -27924,6 +27963,11 @@
       "question_id": "contextual-continuation-deficiency"
     },
     {
+      "id": "question:counterexample-guided-reset-word-policy",
+      "kind": "Question",
+      "question_id": "counterexample-guided-reset-word-policy"
+    },
+    {
       "id": "question:ctc26-source-extraction",
       "kind": "Question",
       "question_id": "ctc26-source-extraction"
@@ -46014,6 +46058,30 @@
       ]
     },
     {
+      "id": "assertion:80800d8089b6c3123cdabe286990aab259a6a79d487860b36e7663af8d25c470",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:4858f8eebb5db46dba149e4299737e7af701f704787632b3679ed2459a54a7a5"
+        ],
+        "artifact": [
+          "artifact:d95146d0f759ce7182e8ef42e49634e74c04c6823e878ee8916e138250d5d96b"
+        ],
+        "question": [
+          "question:counterexample-guided-reset-word-policy"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "b3e0e6e512c4a8cb6d760e1742781d773b656258",
+        "path": "lab/factory/work/RESETCEGIS26-A1/W2-RESETCEGIS26-A1-7c408d5f-77d1-4e8d-9825-372e5146608b/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-11T07:33:36.996988Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:80f020a61f032737ff55e269a9dd67eb1b841a79d510ab46f44eea1eda10223a",
       "predicate": "operation_context",
       "roles": {
@@ -57708,5 +57776,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "38de89587bfe936fa5898c1adf5e6f7bc6046b262bd8b129079adc29a790cccb",
-  "content_sha256": "7aeb0013a15f73bd48e182a21df4f8d10c1c865fe548b796de6245fb70b06586"
+  "content_sha256": "b37759e6cb08b31ebd129e9bdc449a479210e85edd6b251798035b07e305b492"
 }

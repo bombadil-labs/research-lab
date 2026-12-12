@@ -1,0 +1,55 @@
+{
+  "schema": "lab-command-v1",
+  "id": "W1-enqueue-LOCK26-A1-5454c1a0-corrected-v2",
+  "type": "enqueue",
+  "expected_revision": 1873,
+  "task_id": "plan:contraction-tree-reconfiguration-barrier:W1-select-LOCK26-A-r1870-0109-v1",
+  "run_id": "W1-LOCK26-plan-5454c1a0-eccd-42a4-a484-79062ccc4af1",
+  "generation": 1,
+  "data": {
+    "finalize": true,
+    "artifact": {
+      "branch": "research/project-coordination",
+      "commit": "25954e4a574eb51af427773d6a5c881c1c9df516",
+      "report_path": "lab/factory/decisions/plan:contraction-tree-reconfiguration-barrier:W1-select-LOCK26-A-r1870-0109-v1/W1-LOCK26-plan-5454c1a0-eccd-42a4-a484-79062ccc4af1/REPORT.md",
+      "result_path": "lab/factory/decisions/plan:contraction-tree-reconfiguration-barrier:W1-select-LOCK26-A-r1870-0109-v1/W1-LOCK26-plan-5454c1a0-eccd-42a4-a484-79062ccc4af1/RESULT.json",
+      "methods_path": "lab/factory/decisions/plan:contraction-tree-reconfiguration-barrier:W1-select-LOCK26-A-r1870-0109-v1/W1-LOCK26-plan-5454c1a0-eccd-42a4-a484-79062ccc4af1/METHODS.json"
+    },
+    "tasks": [
+      {
+        "id": "LOCK26-A1",
+        "kind": "research",
+        "question_id": "contraction-tree-reconfiguration-barrier",
+        "origin": "continuation",
+        "lineage_reason": "First source/proof-design checkpoint of the exact accepted LOCK26-A, preserving the fixed family target, legal-rotation and unrestricted-control distinction, resource metric, source comparison, independent review and stop gate.",
+        "parent_task_ids": [
+          "plan:contraction-tree-reconfiguration-barrier:W1-select-LOCK26-A-r1870-0109-v1"
+        ],
+        "parent_result_commits": [
+          "25954e4a574eb51af427773d6a5c881c1c9df516"
+        ],
+        "depends_on": [
+          "plan:contraction-tree-reconfiguration-barrier:W1-select-LOCK26-A-r1870-0109-v1"
+        ],
+        "dedupe_key": "LOCK26-A1-contraction-tree-reconfiguration-barrier",
+        "resource_keys": [
+          "research:contraction-tree-reconfiguration-barrier"
+        ],
+        "priority": 30,
+        "authored_by": [
+          "W1",
+          "W3"
+        ],
+        "task": "For a fixed family of weighted finite tensor-network graphs, can two valid contraction-tree representations with comparable endpoint cost be separated by a provable cost barrier under a specified local tree-reconfiguration move? Seek a structural certificate or a family-level bound that predicts when changing a global separator is necessary, rather than fitting a new optimizer or merely observing slow search.",
+        "success": "One bounded source/proof-design checkpoint: read Wang et al. v1 §§2.2,4.4,5.3 and appendix 5, O’Gorman's precise contraction-cost definitions and primary work on width-bounded decomposition reconfiguration/rotations. Specify simple connected closed networks with uniform bond dimension two (no slicing, no hyperedges), rooted binary leaf-labeled contraction trees; allow only a declared reversible associativity rotation with legal connected intermediates, and separately record the unrestricted-move variant. Freeze a cost as integer maximum edge congestion (individual tensor size proxy, not total resident memory or FLOPs), and distinguish it from the paper's total arithmetic cost. Seek a graph family with two natural incompatible separator hierarchies and a candidate cut invariant forcing an intermediate congestion bound. First prove or disprove the proposed obstruction on the family, or freeze a small exact sublevel connectivity calibration with independent enumeration and verifiable cut/path certificates; no experiments in ideation and no solver race. Compare all allowed local rotations and global re-root/repartition controls without conflating them. Use standard-library exact arithmetic and graph/tree enumeration only if needed for certificates; exact reachability is the reference in this finite mathematical problem, not a substitute for a modern contraction optimizer. Check source and runtime access before any later implementation. If a family-level proof requires more than a checkpoint, preserve the partial obstruction and only continue on a reviewed concrete lemma or construction.",
+        "stop": "Bound first checkpoint to one proof/source unit and exact review. Stop if existing reconfiguration theory settles the chosen question without a useful new application, if the proposed barrier is only caused by a gratuitous connectivity restriction, or if no structural invariant or informative exact counterexample emerges. Continue on a reviewed nontrivial barrier/escape construction or a precise gap requiring proof; no arbitrary n sweep, no comparative performance claim, no revival of CONTRACTGEN26. Any later solver comparison requires a separately reviewed competitive executable baseline.",
+        "packet_ref": {
+          "branch": "research/project-coordination",
+          "commit": "25954e4a574eb51af427773d6a5c881c1c9df516",
+          "path": "lab/factory/decisions/plan:contraction-tree-reconfiguration-barrier:W1-select-LOCK26-A-r1870-0109-v1/W1-LOCK26-plan-5454c1a0-eccd-42a4-a484-79062ccc4af1/PACKET-LOCK26-A1.md"
+        }
+      }
+    ]
+  },
+  "lease_token": "122195cb8b3704815d6220d2223b584fab6f7fee"
+}

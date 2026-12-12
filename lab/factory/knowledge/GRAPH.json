@@ -1240,6 +1240,15 @@
       }
     },
     {
+      "id": "artifact:451fd6a7d6a1e97ccc05375b2f9e8ad4b3f1ea278c175a39c70ae2ff91aa980c",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+        "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:455ec4d1b90d6c0f07edcbc437faa0c8d5013ead7162f802125877b748afafb5",
       "kind": "ArtifactRevision",
       "ref": {
@@ -7775,6 +7784,38 @@
       ]
     },
     {
+      "id": "claim:29a3048bad4257f34bab9f89893f9ab20e1e8934a44f6fe8961f4fc232e16ae6",
+      "kind": "ClaimRevision",
+      "logical_id": "PASTEN26-A1-unbounded-shared-prime-cost",
+      "statement": "There exist pairs of distinct positive coprime additive triples with individual minimum Pasten coefficient infinity norms both one, common support exactly {2}, and both integer shared-coordinate projections surjective, for which the finite joint minimum tends to infinity. For R>=5 the constructed family has minimum >= R log R/[2(K+1)] for an absolute K.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Two integer additive triples with nonzero individual arithmetic Wronskians",
+        "metric": "Original prime-labelled integer coefficient infinity norm, one shared vector",
+        "family": "(1,2,3), (5,q,5+q); q prime chosen by CRT and Linnik"
+      },
+      "assumptions": [
+        "Classical unconditional Linnik theorem, absolute C,L; elementary CRT and prime factorization."
+      ],
+      "limitations": [
+        "Written argument pending independent review; no formal proof compilation.",
+        "No exact asymptotic upper bound or exact family minimum; explicit integer witness establishes finiteness and lower bound establishes divergence.",
+        "No efficiency, abc or RH claim; targeted literature search not exhaustive; novelty unestablished."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "279c4c73c698c2aa2380970f232b723c881b9f42",
+          "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "97ee792ae44cc159c6a731c66bb77136081a3afd",
+          "path": "lab/factory/decisions/plan:pasten-shared-arithmetic-derivatives:W1-intake-pasten-20261212-160820/W1-pasten-plan-fd6cee6d-5d19-4f0c-b16b-0aec4fa65c1c/PACKET-PASTEN26-A1.md"
+        }
+      ]
+    },
+    {
       "id": "claim:2a16640b697b8e36f568dc5b63d31a0da29ef03282346dfc16e6e59e182318c5",
       "kind": "ClaimRevision",
       "logical_id": "RETAIN26-A1-same-selector",
@@ -14074,6 +14115,36 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "44577c7d2602fb20f567344221cae87988654570",
           "path": "lab/factory/work/GAUSSFUB26-A1/W3-GAUSSFUB26-A1-20261208T0346Z-v1/SOURCE_LEDGER.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:b5ccd4079ed09b20299ce009999010baaa434d355b61d01b909f81c108aeec93",
+      "kind": "ClaimRevision",
+      "logical_id": "PASTEN26-A1-one-prime-fiber",
+      "statement": "Two individually admissible positive coprime additive triples sharing only prime 2 always have finite joint cost; for each private row beta and shared coefficient alpha the bare projected lattice is (gcd(beta)/gcd(gcd(beta),alpha)) Z. Nondegenerate projection is either that subgroup or its nonzero subset, determined by proportionality of the private Wronskian row to beta. Bare projection indices do not bound extension norm.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Two positive coprime additive triples with only prime 2 shared, locally admissible",
+        "metric": "Prime-coordinate integer feasibility and extension costs"
+      },
+      "assumptions": [
+        "Private row nonzero for locally admissible triple; exact rational proportionality."
+      ],
+      "limitations": [
+        "Qualitative finite feasibility; not a uniform norm bound.",
+        "Not independently reviewed."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "279c4c73c698c2aa2380970f232b723c881b9f42",
+          "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "97ee792ae44cc159c6a731c66bb77136081a3afd",
+          "path": "lab/factory/decisions/plan:pasten-shared-arithmetic-derivatives:W1-intake-pasten-20261212-160820/W1-pasten-plan-fd6cee6d-5d19-4f0c-b16b-0aec4fa65c1c/PACKET-PASTEN26-A1.md"
         }
       ]
     },
@@ -29485,6 +29556,11 @@
       "id": "question:os26-capacity-under-observation",
       "kind": "Question",
       "question_id": "os26-capacity-under-observation"
+    },
+    {
+      "id": "question:pasten-shared-arithmetic-derivatives",
+      "kind": "Question",
+      "question_id": "pasten-shared-arithmetic-derivatives"
     },
     {
       "id": "question:residual-lstm-clock-transport",
@@ -44977,6 +45053,30 @@
       ]
     },
     {
+      "id": "assertion:628085cb946884c9aba8201f64f4d0499d681e14de55780bd8dc5ee3b0b240aa",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:b5ccd4079ed09b20299ce009999010baaa434d355b61d01b909f81c108aeec93"
+        ],
+        "artifact": [
+          "artifact:451fd6a7d6a1e97ccc05375b2f9e8ad4b3f1ea278c175a39c70ae2ff91aa980c"
+        ],
+        "question": [
+          "question:pasten-shared-arithmetic-derivatives"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+        "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-12T16:33:56.438126Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:6280c79aca4aae46707de23674cc94f6ab000eee3cf41e40eec20360819dbe57",
       "predicate": "operation_context",
       "roles": {
@@ -55203,6 +55303,30 @@
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
+      "id": "assertion:c8df8af79d7f143877515655b109696d89c01184693fb241454b3c5e9dea3e2d",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:29a3048bad4257f34bab9f89893f9ab20e1e8934a44f6fe8961f4fc232e16ae6"
+        ],
+        "artifact": [
+          "artifact:451fd6a7d6a1e97ccc05375b2f9e8ad4b3f1ea278c175a39c70ae2ff91aa980c"
+        ],
+        "question": [
+          "question:pasten-shared-arithmetic-derivatives"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+        "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-12T16:33:56.438126Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:c8ea848f130c3e2ba513cbf259fe1b2833a1296e73d90172d684da202cdb3cbc",
       "predicate": "reported_in",
       "roles": {
@@ -60371,5 +60495,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "83854f9dda8c0de7daeeacf503a42e9239266b0a1a9a24a2e8b265afb18dc3ff",
-  "content_sha256": "99f73d833e7337ed2b25bafb363d6aa942e613df0d2a52bf83a58befc3343583"
+  "content_sha256": "4a4e3ae6bd29c186aeea0db15f50d2402c2aa6d2fef2e2c6974349cbaebb604f"
 }

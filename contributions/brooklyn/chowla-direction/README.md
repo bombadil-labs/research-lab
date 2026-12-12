@@ -5,7 +5,14 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**Latest simple-cycle reduction (December 12):**
+**Latest cycle-weighted measure (December 12):**
+[Two incident divisor choices](CYCLE-WEIGHTED-MEASURE.md) give an exact
+quarter-tilted endpoint law, including the shared-prime correction and the
+compatible joint Haar-origin normalizer. Auxiliary roots and all specified
+finite-residue masks remain inside the reader. These elementary identities
+do not transfer the finite-origin Liouville signs or prove cancellation.
+
+**Preceding simple-cycle reduction (December 12):**
 [A latent edge deletion](EDGE-TRIM-REDUCTION.md) costs `O(B^(-.05))` in
 expected normalized cut norm and pays the nonsimple high-order supports of
 the modified matrix. An atom-resolved backtrack identity absorbs the remaining

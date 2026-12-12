@@ -1,6 +1,6 @@
 {
   "schema": "research-factory-inbox-v1",
-  "updated_at": "2026-11-14T22:50:00Z",
+  "updated_at": "2026-12-12T15:45:47.957Z",
   "editing_authority": "user/front-desk chat only; director consumes but does not rewrite user intake",
   "seed_template": {
     "id": "stable-kebab-case-id",
@@ -45,6 +45,32 @@
       "max_units": 0,
       "constraints": ["Do not activate without a front-desk/user decision", "Do not force an unformed idea into an experiment"],
       "submitted_at": "2026-11-14T22:50:00Z"
+    },
+    {
+      "id": "pasten-shared-arithmetic-derivatives",
+      "original_words": "Myk, 2026-12-12, accepting the suggestion to add Pasten’s arithmetic derivatives to the lab: “Sure add it to the lab! You’re the lab director! :)”\nFront-desk research question (Astra): Can two coprime additive triples each admit a cost-one Pasten derivative while the cheapest single derivative that works for both has arbitrarily large finite cost? Read the full seed in lab/factory/INBOX.json before planning.",
+      "origin": "assistant-proposed-with-user-authorized-program",
+      "domain": "Number theory / geometry of numbers / reciprocal capacity and representation indexing",
+      "intent": "research",
+      "purpose": "Identify when an operation adapted to one relation can be reused across relations, and what arithmetic data govern the price. Connect to SQ-CAPACITY-REPRESENTATION and SQ-CONSTRUCTIVE-TRANSFER. If the gap can grow, seek a structural predictor for it. If bounded, identify what enforces cheap reuse.",
+      "sources": [
+        "https://arxiv.org/pdf/2106.16165v3 (Hector Pasten, Arithmetic derivatives through geometry of numbers, sections 1–3, especially 1.2, Theorem 3.3, Example 3.8 and Conjecture 3.9)",
+        "https://arxiv.org/pdf/2610.26490v1 (R. Laniewski and K. Müller, Pasten’s arithmetic derivatives and the decomposition into gains, single-triple Wronskian image and norm comparisons)",
+        "https://github.com/bombadil-labs/research-lab/blob/cbfa56590303a074aed6111c1898af31001d8209/lab/factory/STANDING_QUESTIONS.json"
+      ],
+      "privacy": "public",
+      "priority": "normal",
+      "max_units": 3,
+      "constraints": [
+        "First plan one bounded checkpoint. Pin sources and check prior work on simultaneous constraints before claiming novelty. Pheidas’s finite-additivity idea is already in Pasten. Separate that observation and single-triple bounds from the assistant-proposed joint norm problem.",
+        "Each triple has positive a+b=c, a<=b, gcd(a,b)=1. Take two distinct triples. A single integer weight u_p per prime dividing either product abc, zero elsewhere, defines D(n)=sum_{p|n} v_p(n)(n/p)u_p, D(1)=0. For EACH triple require D(a)+D(b)=D(c) and aD(b)-bD(a) != 0. Local tests restrict the shared weights to that triple’s primes. No separate rescaling or sign choice per triple after gluing.",
+        "Cost = min max_p |u_p| over admissible weights, infinity if none. Require both individual costs 1 and finite joint cost for the unboundedness question. This measures coefficient size, not runtime or a bound for abc.",
+        "Calibration only, verify independently: 1+2=3 with 1+5=6 costs 1 each and 5 jointly. In prime order (2,3,5), u_3=u_2 forces u_5=3u_2+2u_3=5u_2. The second alone allows (1,-1,1). Pair the first instead with 1+8=9 to test incompatibility, and with 2+5=7 for joint cost 1 with only prime 2 shared (every positive triple contains an even term).",
+        "Target a general bound or an unconditional family. At the first checkpoint, project each integer solution lattice to the common primes and study the minimal extension cost subject to both nonvanishing tests. Separate rational feasibility, integral index and size of private coordinates. Compare with ordinary elimination/minors. A useful partial result isolates a provable obstruction or solves a meaningful overlap class. Count only genuine additive triples, not arbitrary matrices or unproved infinite prime patterns.",
+        "Require exact witnesses and matching lower bounds for claimed minima. No inference of unboundedness from a search or of impossibility from a cutoff. Stop for independent review at a decisive argument, a documented unresolved bottleneck, or prior art settling the question. No generic sweeps, paid resources, or inference about Alpöge’s undisclosed method. No proof of abc is requested.",
+        "Provenance: Myk authorized the topic. OpenAI Astra, front-desk session 25f21567-20da-4cae-a530-a9869d2e3d34, proposed the shared-cost target and calibration examples. Carry adopted contributions into planning and review eligibility. This is a research request, not a lab finding."
+      ],
+      "submitted_at": "2026-12-12T15:45:47.957Z"
     }
   ]
 }

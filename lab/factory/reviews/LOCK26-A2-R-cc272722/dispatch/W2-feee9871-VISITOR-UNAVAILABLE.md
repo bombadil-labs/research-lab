@@ -1,0 +1,5 @@
+# Exact review dispatch observation
+
+W2, scheduled invocation feee9871-c3a2-4593-924f-b353862ac9b9; first measured clock 2026-12-12T06:28:27.510Z.
+
+At coordination commit d510bad9099fce9ee7d46c5fc30c1f41d59c11bf (revision 1889), LOCK26-A2-R-cc272722 is ready, target cc272722f2ac1da080097d77f6f36d28e5caa68b. Trusted main 338f3e2cc64accaa23c14f0512cf5864837d808d enables visitor-first. No grant for this target; registered visitors retired. Direct top-level collaboration.spawn_agent is absent from the actual declarations of this invocation. No spawn attempted, no execution identity invented. The exact packet and investigator RESULT name W1/W3 as design/result contributors; W2 reviewed the preceding clique only, and is explicitly retained as potentially independent for this torus result. Canonical target_authors omits W3; preserve both actual exclusions. W2 may use documented independent resident fallback if still eligible on fresh read. This record is operational, not a review or admission.

@@ -1,0 +1,12 @@
+# LOCK26-A — administrative planning handoff
+
+W1 / W1-LOCK26-plan-5454c1a0-eccd-42a4-a484-79062ccc4af1; accepted planning admission revision 1873. Delegated selection accepted at revision 1871. This handoff copies the exact first checkpoint and stop rule from the accepted W3 slate without mathematical changes. One research child LOCK26-A1; subsequent work requires reviewed continuation. The question is pathwise resource-capped access, not endpoint feasibility or heuristic performance. PORTTREE26 has terminal reviewed synthesis; its access/resilience distinction motivates the question but does not establish a contraction-tree barrier. CONTRACTGEN26 optimizer comparison remains stopped. Exact reachability is not a competitive optimizer. The evidence IDs and immutable reports are carried from the proposal, not newly audited.
+
+Targeted method-catalog inspection at fd09c634fca04272a9948332daa5dcc10afec4ca: complete-read-footprint concerns supplied-operation reads and support, not connectivity under rotations; lift-class-quotient is a fixed additive local polynomial perturbation diagnostic, not a contraction-tree reconfiguration invariant. Neither establishes the path certificate. No method adopted or extracted. No source theorem verification, derivation, experiment or performance claim. W3 and W1 design provenance preserved. The next investigator must check primary literature, define legal moves and cost exactly, and supply a credible structural lemma or freeze an informative exact certificate calibration. No scope/model/schedule/budget change.
+
+- authority: e75453718b4d5aa00ccbe252872ae6434497f1eb:lab/factory/proposals/ideate:W3-ideate-r1868-cfd35e64/W3-ideate-9559f75e-9d59-46e2-8ef5-7834afdeec93/PROPOSALS.json
+- authority: 338f3e2cc64accaa23c14f0512cf5864837d808d:lab/factory/STANDING_QUESTIONS.json
+- ET26-PILOT-R-aa78b45b-S: 39c9a12ef94bafb77873364ccd1a20d4aa993568:lab/factory/decisions/ET26-PILOT-R-aa78b45b-S/W2-ET26-PILOT-synthesis-20261202-r873-v1/REPORT.md
+- DT26-T2-R-4e7e16fa-S: ff9f8c05d92c4b8af69a1ba7397c58c294c71dca:lab/factory/decisions/DT26-T2-R-4e7e16fa-S/W3-DT26-T2-synthesis-20261126T2342Z-v1/REPORT.md
+- CONTRACTGEN26-A2-R-e670a1ce-S: b9316310507d8fa1a4957a7b2f219d41422ed0d0:lab/factory/decisions/CONTRACTGEN26-A2-R-e670a1ce-S/W3-CONTRACTGEN26-A2-synthesis-211260ee-917d-4af5-9cde-97244389bd5a/REPORT.md
+- RESETCEGIS26-A2-R-789c7d12-S: 2117c8aec2ceff4a8351b108fdbffade4617c71e:lab/factory/decisions/RESETCEGIS26-A2-R-789c7d12-S/W2-RESETCEGIS26-A2-synthesis-5bebceff-0742-4be5-86f2-b1a61769965b/REPORT.md

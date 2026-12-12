@@ -27,8 +27,10 @@ The [complete cubic Dirichlet calculation](certified/CUBIC-DIRICHLET.md)
 now excludes the direct overlap witness throughout that 29-dimensional space:
 `A-(alpha/2)e0 e0*` is positive definite. All 435 independent entries reuse
 existing certified rate moments; interval LDL and a separate rational interval
-checker verify the result. This closes that finite witness family, not the
-slow-mass question or every cubic Rayleigh test.
+checker verify the result. A subsequent fixed-form check of the same matrix
+also proves `A-(alpha/2)I` positive definite: every nonzero vector in this
+cubic space has Rayleigh quotient above alpha/2. These finite exclusions
+leave the original slow-mass question open.
 
 ## Source and scope
 

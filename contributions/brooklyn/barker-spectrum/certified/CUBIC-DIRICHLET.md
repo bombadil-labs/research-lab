@@ -12,7 +12,7 @@ This excludes every vector in that space from satisfying the direct overlap witn
 
 `<v,Cv> < (alpha/2)|<f,v>|²`.                              (1)
 
-It does **not** prove a spectral gap, absence of observable mass below alpha/2, or positivity of `A−(alpha/2)I`. The original slow-mass question remains open. The calculation uses saved certified rate moments; it adds no quadrature and makes no inference from numerical eigenvalues alone.
+A subsequent fixed-form check also certifies `A−(alpha/2)I` positive definite on this same space. Thus every nonzero cubic-space vector has Rayleigh quotient strictly above alpha/2. Neither finite result proves a full-operator spectral gap or absence of observable mass below alpha/2. The original slow-mass question remains open. Both calculations use saved certified rate moments; they add no quadrature and make no inference from numerical eigenvalues alone.
 
 ## Why this is a relevant but limited witness
 
@@ -105,6 +105,50 @@ The separate [standard-library checker](barker_cubic_matrix_check.py) reads the 
 
 The published-layout full run took approximately 4.36 seconds under CPython 3.14.2. This is an execution observation for this finite calculation, not an asymptotic speed or hardware guarantee. Caches retain scalar contractions and are released between sites; no full polynomial expansion in 24 variables is cached. Publication changes only made paths portable, fixed output newlines, and rejected optimized Python mode; the matrix intervals, certificate and controls exactly match the earlier preparation run.
 
+## Follow-up: every cubic Rayleigh quotient exceeds alpha/2
+
+After the overlap result was frozen and published, a separate test fixed
+`Q_R=A/alpha-(1/2)I_29`, with unchanged basis, input intervals, precision and
+threshold. The [Rayleigh checker](barker_cubic_rayleigh_check.py) validates the
+pinned original packet, normalizes every entry by the positive alpha enclosure,
+and subtracts 1/2 from **all 29 diagonal entries**. It reuses the original
+checker's rational interval operations; it does not reconstruct the matrix.
+
+The [receipt](barker-cubic-rayleigh-results.json) certifies all 29 strictly
+positive Schur pivot intervals. Identity, indefinite and singular controls
+pass; a failed pivot is recorded as inconclusive, not as a negative vector.
+For any nonzero coefficient vector z, orthonormality gives
+
+`<v,Cv>/||v||² = z*Az/(z*z) > alpha/2`.
+
+This closes the cubic Rayleigh search at this threshold as well as the earlier
+overlap family. It provides no bound for vectors outside the finite span.
+In particular, compression eigenvalues are not lower bounds for the full
+operator's spectral support, and low spectral mass of f remains undecided.
+
+Root replayed the published layout and compared every mathematical interval
+and control with the preparation receipt: they agree exactly. Packaging only
+removed a local protocol-file dependency, made the validation receipt path
+relative, and fixed output newlines. Codec independently reimplemented
+outward 160-bit rational LDL without importing either submitted checker and
+confirmed 29 positive pivots overlapping the saved Schur pivots. This is
+contributor QA of the saved matrix, not a second matrix derivation, new
+quadrature, formal proof compilation, or independent lab assessment.
+
+The runner rejects optimized Python mode and outputs inside its input packet.
+It writes an input-validation receipt beside the requested output. The saved
+validation hash equals the existing `barker-cubic-matrix-check.json` hash;
+that unchanged file supplies the validation contents. Reproduce with only
+Python's standard library, from this directory:
+
+```text
+python barker_cubic_rayleigh_check.py --packet-dir . --output ../rayleigh-check.json
+```
+
+The runner SHA256 is `c0b4c6cb58c199214e3823296fa5d3bab2f4ec347e9aa796c9cee727e0985363`;
+the saved Rayleigh receipt SHA256 is
+`0996d9a99529985e59a99639ecf0fc1f176d4b3f867f8c216e3b58ed36a26028`.
+
 ## Reproduction and provenance
 
 From this `certified` directory with the existing [pinned dependency](requirements.txt), without Python's `-O` option:
@@ -133,4 +177,10 @@ Brooklyn supplied the research agenda and original archive. The R8 manuscript su
 
 In preparation session `codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a`, root proposed and froze the full-family test, specified its scope, and executed it. derivative_audit implemented the conditioned Wick matrix and interval certificate. codec_design_review reviewed the physical-flip/conditioning design and actual code; continuation independently checked the certificate/provenance and saved receipt. These are contributor-side checks, not independent lab assessment or proof-assistant compilation.
 
-The specific finite overlap-witness family is now exhausted at the frozen threshold. The result does not compute the full third spectral moment, decide whether nu_f([0,alpha/2)) is positive, or locate spectral support near zero. A next approach must change the justified witness or its space; it should not rerun this same 29-dimensional calculation as an open question.
+For the Rayleigh follow-up in the same session, root fixed the form before
+execution, replayed and packaged the result; derivative_audit implemented the
+saved-matrix extension; codec_design_review independently checked the finite
+implication, code and rational certificate. The prior source and matrix
+contributors above remain part of the result's provenance.
+
+The finite overlap and Rayleigh witness families are now exhausted at the frozen threshold. The result does not compute the full third spectral moment, decide whether nu_f([0,alpha/2)) is positive, or locate spectral support near zero. A next approach must change the justified witness or its space; it should not rerun this same 29-dimensional calculation as an open question.

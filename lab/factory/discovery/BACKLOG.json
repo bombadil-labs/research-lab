@@ -1,8 +1,8 @@
 {
   "schema": "lab-discovery-backlog-v1",
   "authority": "proposal-only",
-  "version": 15,
-  "updated_at": "2026-12-11T14:23:25.311132Z",
+  "version": 16,
+  "updated_at": "2026-12-12T14:24:10.409834Z",
   "items": {
     "discovery:9966e36ce8568bbb7b63ef6e": {
       "id": "discovery:9966e36ce8568bbb7b63ef6e",
@@ -4486,6 +4486,542 @@
         "path": "lab/factory/discovery/scans/SCOUT-20261211-four-lane-v1.json",
         "blob_sha": "c0ed2a390e03bda5d51d6379de164a498be454a6"
       }
+    },
+    "discovery:867feda886a61e3fddf85905": {
+      "id": "discovery:867feda886a61e3fddf85905",
+      "work_id": "arxiv:2612.15264",
+      "aliases": [],
+      "history": [
+        {
+          "scan_id": "SCOUT-20261212-four-lane-v1",
+          "observed_at": "2026-12-12T14:22:46.466Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "ceadbc0d8a6ad98af53a0fe689fad921f3e097d6",
+            "path": "lab/factory/discovery/scans/SCOUT-20261212-four-lane-v1.json",
+            "blob_sha": "9193dbad769b8912ff573c8c832e4486d2507f6c"
+          },
+          "candidate_digest": "fbf3ac9a1acc8fb5d6b536b77103d51bffa4514c06851d82a7c468c1701bc615",
+          "source_id": "arxiv:2612.15264",
+          "source_version": "v1",
+          "claim_status": "preprint",
+          "disposition": "new"
+        }
+      ],
+      "current": {
+        "source": {
+          "id": "arxiv:2612.15264",
+          "title": "Noether\u2019s problem for alternating groups",
+          "url": "https://arxiv.org/html/2612.15264v1",
+          "version": "v1",
+          "published_at": "2026-12-09",
+          "accessed_at": "2026-12-12T14:22:46.466Z",
+          "locator": "Introduction, \u00a72 Lemma 2, Propositions 3\u20134, equations (2.5)\u2013(2.7), proof of Theorem 1 and Remark 5; v1 HTML inspected at these loci, not independent proof audit.",
+          "primary_read": "full-text",
+          "confidence": "primary-inspected"
+        },
+        "claim_status": "preprint",
+        "source_claim": "Scavia, Tschinkel and Zhang claim pure transcendence of the natural permutation invariant field k(x_1,...,x_n)^A_n over arbitrary k. With zero-momentum Calogero\u2013Moser Lax matrix L and M=LD, they construct symmetric generators from the characteristic polynomial and traces; a cyclic-vector and shifted Sylvester-map argument recovers the symmetric field. An integral Pfaffian generator p obeys p\u00b2+p=c_1+4c_2+...+4^(m-1)c_m, so c_1 can be eliminated even in characteristic two. The authors credit AI assistance with developing the construction.",
+        "lab_inference": "A concrete high-value instance of capacity-indexed representation: select coordinates not for generic invariant compression but for a specified downstream elimination operation. A prospective reusable contract would characterize when an index-two extension admits adapted generators with unit coefficient, and distinguish genuine constructive transport from merely knowing a rationality theorem. This is not a claim of a universal method or original lab result.",
+        "prior_art_baseline": "Fundamental theorem of symmetric functions, discriminant quadratic extensions (Artin\u2013Schreier in characteristic two), cyclic-vector reconstruction, Sylvester equation and Pfaffian identities are established. Earlier natural-action results through A5 and existing conic-bundle methods are acknowledged by the manuscript. General Noether regular-representation rationality is a different question.",
+        "contribution_kind": "result",
+        "concepts": [
+          "algebra",
+          "operator",
+          "composition",
+          "information-loss",
+          "adequacy",
+          "arithmetic"
+        ],
+        "algorithm_anchors": [
+          "Calogero\u2013Moser Lax matrix",
+          "Sylvester equation",
+          "Pfaffian",
+          "operator-change-of-representation"
+        ],
+        "standing_question_ids": [
+          "SQ-CAPACITY-REPRESENTATION",
+          "SQ-CONSTRUCTIVE-TRANSFER",
+          "SQ-DISCOVERY-UTILITY"
+        ],
+        "mappings": [
+          {
+            "from": "natural permutation invariant-field extension",
+            "to": "characteristic polynomial and trace coordinates plus integral Pfaffian generator",
+            "relation": "Exact rational coordinate replacement on the generic field, followed by elimination",
+            "preconditions": [
+              "algebraically independent variables; natural S_n/A_n actions; cyclic vector and coprime shifted polynomial; integral Pfaffian construction"
+            ],
+            "losses": [
+              "not a pointwise coordinate chart on collision loci; does not establish a regular-representation or arbitrary finite-group analogue; no cost bound supplied"
+            ]
+          }
+        ],
+        "wetness": {
+          "axes": {
+            "memory_futurity": {
+              "level": 0,
+              "rationale": "No temporal memory claim."
+            },
+            "remainder_closure": {
+              "level": 3,
+              "rationale": "Index-two extension is made explicitly eliminable rather than discarded."
+            },
+            "observer_representation": {
+              "level": 3,
+              "rationale": "Coordinates tailored to downstream operation."
+            },
+            "compositional_structure": {
+              "level": 3,
+              "rationale": "Composition of invariant extraction, reconstruction and elimination has explicit guards."
+            },
+            "cross_domain_transfer": {
+              "level": 3,
+              "rationale": "Candidate source of a reusable adapted-coordinate design contract."
+            }
+          },
+          "exclusions": {
+            "frozen_short_cycle": {
+              "status": "not-applicable",
+              "rationale": "Algebraic construction, not a temporal memory claim."
+            },
+            "noise": {
+              "status": "not-applicable",
+              "rationale": "Algebraic construction, not a temporal memory claim."
+            },
+            "ahistorical": {
+              "status": "not-applicable",
+              "rationale": "Algebraic construction, not a temporal memory claim."
+            },
+            "trivial_reencoding": {
+              "status": "pass",
+              "rationale": "Coordinates enable a specific rational elimination, not just a relabeling."
+            }
+          }
+        },
+        "first_test": {
+          "question": "Can the source\u2019s adapted-coordinate mechanism be expressed as an independently useful construction contract for a genuinely different invariant-field consumer?",
+          "test": "First perform a source-only mechanism and prior-art audit of Propositions 3\u20134, then if separately approved freeze one small different index-two invariant presentation, compare applicability of cyclic reconstruction and unit-coefficient elimination, and stop before broad generalization.",
+          "control": "Ordinary symmetric generators and standard discriminant/Artin\u2013Schreier or existing rational parametrization for the chosen consumer.",
+          "falsifier": "The proposed contract only restates known elimination, relies on already knowing the desired generators, or fails to preserve the field on the declared domain.",
+          "cost_estimate": "Documentary audit bounded to one source and two baseline references; any symbolic verification, generator search and proof effort unknown, no paid compute authorized."
+        },
+        "disposition": "candidate",
+        "update_reason": "New versioned primary result directly relevant to reciprocal representation-capacity indexing; not previously in backlog.",
+        "aliases": []
+      },
+      "observed_at": "2026-12-12T14:22:46.466Z",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "ceadbc0d8a6ad98af53a0fe689fad921f3e097d6",
+        "path": "lab/factory/discovery/scans/SCOUT-20261212-four-lane-v1.json",
+        "blob_sha": "9193dbad769b8912ff573c8c832e4486d2507f6c"
+      }
+    },
+    "discovery:eff5f69bfa50bf81de3265be": {
+      "id": "discovery:eff5f69bfa50bf81de3265be",
+      "work_id": "arxiv:2612.15257",
+      "aliases": [],
+      "history": [
+        {
+          "scan_id": "SCOUT-20261212-four-lane-v1",
+          "observed_at": "2026-12-12T14:22:46.466Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "ceadbc0d8a6ad98af53a0fe689fad921f3e097d6",
+            "path": "lab/factory/discovery/scans/SCOUT-20261212-four-lane-v1.json",
+            "blob_sha": "9193dbad769b8912ff573c8c832e4486d2507f6c"
+          },
+          "candidate_digest": "27f257f460d18d9b46809b1dc268c62655d34214eef5c914c0b377e8d949fb81",
+          "source_id": "arxiv:2612.15257",
+          "source_version": "v1",
+          "claim_status": "preprint",
+          "disposition": "new"
+        }
+      ],
+      "current": {
+        "source": {
+          "id": "arxiv:2612.15257",
+          "title": "Oda\u2019s conjecture in dimension 3",
+          "url": "https://arxiv.org/html/2612.15257v1",
+          "version": "v1",
+          "published_at": "2026-12-09",
+          "accessed_at": "2026-12-12T14:22:46.466Z",
+          "locator": "Introduction Theorems 2\u20133, \u00a7\u00a74\u20136 Theorem 13, Proposition 14, Theorems 18\u201319, selected proof passages; v1 HTML.",
+          "primary_read": "full-text",
+          "confidence": "primary-inspected"
+        },
+        "claim_status": "preprint",
+        "source_claim": "Tschinkel and Zhang claim strong factorization for smooth rank-three fans with identical support using ordinary star subdivisions, and via existing toroidalization a common smooth model reached from both sides by smooth-center blowups for smooth projective threefolds over an algebraically closed characteristic-zero field. The proof uses a primitive anchor, a cap on its coordinates, synchronized plane adaptation and matching of maximal-height cones, then induction on the cap; cap one is treated via projected strips. AI assistance is disclosed.",
+        "lab_inference": "Rather than finding a path in a fixed reconfiguration graph, construct a common refinement while preserving a progress certificate and already-matched regions. The possible transferable capacity is guarded synchronized refinement, not an assertion of confluence for arbitrary graph rewrites.",
+        "prior_art_baseline": "Weak factorization, weighted strong factorization, smooth toric subdivisions, earlier anchor and coordinate-bound methods, and Cutkosky toroidalization predate the claimed result. Unweighted rank three is the paper's distinct target.",
+        "contribution_kind": "result",
+        "concepts": [
+          "geometry",
+          "integer-lattice",
+          "composition",
+          "local-filtration",
+          "adequacy",
+          "optimization"
+        ],
+        "algorithm_anchors": [
+          "ordinary star subdivision",
+          "anchor-height induction",
+          "synchronized refinement",
+          "representation-interface-gate"
+        ],
+        "standing_question_ids": [
+          "SQ-CONSTRUCTIVE-TRANSFER",
+          "SQ-CAPACITY-REPRESENTATION",
+          "SQ-DISCOVERY-UTILITY"
+        ],
+        "mappings": [
+          {
+            "from": "two smooth rank-three fans with common support",
+            "to": "common smooth refinement under ordinary star subdivisions",
+            "relation": "Monotone synchronized construction with preserved cap and matched regions, then decreasing cap",
+            "preconditions": [
+              "rank three; smooth fans; common support; source adaptation eligibility and synchronized centers"
+            ],
+            "losses": [
+              "refinement changes combinatorial size; no uniform complexity bound inferred; general rewriting and higher-dimensional analogues unproved"
+            ]
+          }
+        ],
+        "wetness": {
+          "axes": {
+            "memory_futurity": {
+              "level": 0,
+              "rationale": "No history-dependent memory claim."
+            },
+            "remainder_closure": {
+              "level": 2,
+              "rationale": "Refinement resolves representation mismatch via bounded obstruction."
+            },
+            "observer_representation": {
+              "level": 3,
+              "rationale": "Anchor supplies an alternate view of progress."
+            },
+            "compositional_structure": {
+              "level": 3,
+              "rationale": "Matched regions persist under synchronized refinements."
+            },
+            "cross_domain_transfer": {
+              "level": 3,
+              "rationale": "Potential construction pattern for guarded reconfiguration, only with actual invariants."
+            }
+          },
+          "exclusions": {
+            "frozen_short_cycle": {
+              "status": "not-applicable",
+              "rationale": "Algebraic construction, not a temporal memory claim."
+            },
+            "noise": {
+              "status": "not-applicable",
+              "rationale": "Algebraic construction, not a temporal memory claim."
+            },
+            "ahistorical": {
+              "status": "not-applicable",
+              "rationale": "Algebraic construction, not a temporal memory claim."
+            },
+            "trivial_reencoding": {
+              "status": "pass",
+              "rationale": "Common refinement is a construction with legal moves and termination, not a mere isomorphism label."
+            }
+          }
+        },
+        "first_test": {
+          "question": "Can cap-preserving synchronized matching offer a useful construction pattern for a different bounded reconfiguration domain?",
+          "test": "Source-only extract the preservation/termination interfaces of Proposition 14 and Theorem 19; propose one independently selected finite refinement system with a native legality oracle and check later if all interface guards can be supplied.",
+          "control": "Generic common-refinement algorithm or direct search in the target's legal-move graph, with identical start/goal definitions.",
+          "falsifier": "No target admits the needed monotone cap or previously matched regions break under legal refinements; no advantage over native algorithm.",
+          "cost_estimate": "One documentary checkpoint proposed; mathematical adaptation, size blowup, enumeration and verification effort unknown."
+        },
+        "disposition": "candidate",
+        "update_reason": "New exact manuscript and complementary representation-construction mechanism, not a claim of accepted breakthrough.",
+        "aliases": []
+      },
+      "observed_at": "2026-12-12T14:22:46.466Z",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "ceadbc0d8a6ad98af53a0fe689fad921f3e097d6",
+        "path": "lab/factory/discovery/scans/SCOUT-20261212-four-lane-v1.json",
+        "blob_sha": "9193dbad769b8912ff573c8c832e4486d2507f6c"
+      }
+    },
+    "discovery:37faf0de947d8357773aba7a": {
+      "id": "discovery:37faf0de947d8357773aba7a",
+      "work_id": "arxiv:2612.16837",
+      "aliases": [],
+      "history": [
+        {
+          "scan_id": "SCOUT-20261212-four-lane-v1",
+          "observed_at": "2026-12-12T14:22:46.466Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "ceadbc0d8a6ad98af53a0fe689fad921f3e097d6",
+            "path": "lab/factory/discovery/scans/SCOUT-20261212-four-lane-v1.json",
+            "blob_sha": "9193dbad769b8912ff573c8c832e4486d2507f6c"
+          },
+          "candidate_digest": "9fd6211b761371395e1019b3a659777f89757d4baefffc594ccc7c9e5c5fb096",
+          "source_id": "arxiv:2612.16837",
+          "source_version": "v1",
+          "claim_status": "preprint",
+          "disposition": "new"
+        }
+      ],
+      "current": {
+        "source": {
+          "id": "arxiv:2612.16837",
+          "title": "Opening the Black-Box Operator: Mechanistic Interpretability for LLM-Driven Algorithm Design",
+          "url": "https://arxiv.org/html/2612.16837v1",
+          "version": "v1",
+          "published_at": "2026-12-10",
+          "accessed_at": "2026-12-12T14:22:46.466Z",
+          "locator": "Abstract, \u00a7\u00a75\u20137, equation (1), Table 6, Appendix B Tables B.2\u2013B.3; v1 HTML.",
+          "primary_read": "full-text",
+          "confidence": "primary-inspected"
+        },
+        "claim_status": "preprint",
+        "source_claim": "Niki van Stein reports activation-based prediction and steering of the LLM variation operator in automatic heuristic design. Single-parent score interventions have small effects relative to parent code/error trace interventions. Residual-stream exploration/exploitation steering changes candidate diversity and performance; exploit steering harms some tasks and exploration is not uniformly advantageous. In Appendix B the fixed probe catches 71% of crashes but loses 16% of working offspring (11% of top decile); a smoke test catches 85% without losing working offspring in that dataset. Weight-access loop trials use Qwen3-8B; transfer to closed frontier models is unresolved.",
+        "lab_inference": "Direct operational neighbor for the lab's hypothesis about addressable latent mathematical operations: an internal intervention can change the distribution of generated algorithms, but a direction is not a typed capacity or a proof of internal algorithm identity. A useful comparison would isolate whether internal steering buys access to new valid structural operations rather than simply changing code-family frequencies. Also flags danger of pruning legitimate future capacity on a learned proxy.",
+        "prior_art_baseline": "Evolutionary variation operators, adaptive exploration/exploitation, FunSearch/LLaMEA, linear probes, activation steering and ordinary smoke tests are established. No Kegan-stage identification or mathematical operation manifold demonstrated.",
+        "contribution_kind": "method",
+        "concepts": [
+          "computation",
+          "operator",
+          "optimization",
+          "memory",
+          "information-loss",
+          "counterexample",
+          "adequacy"
+        ],
+        "algorithm_anchors": [
+          "activation steering",
+          "linear probe",
+          "LLaMEA",
+          "smoke test",
+          "falsifier-ladder"
+        ],
+        "standing_question_ids": [
+          "SQ-DISCOVERY-UTILITY",
+          "SQ-CAPACITY-REPRESENTATION"
+        ],
+        "mappings": [
+          {
+            "from": "open-weight LLM residual-stream interventions",
+            "to": "distribution over generated heuristic families and verified operation contracts",
+            "relation": "Probabilistic control, not exact semantic transport",
+            "preconditions": [
+              "model weights/activations access; held-out tasks; frozen intervention and independent validator; matched evaluation and preparation costs"
+            ],
+            "losses": [
+              "family label is approximate; failure predictor may discard valid high-performing algorithms; transfer across model and task not assured"
+            ]
+          }
+        ],
+        "wetness": {
+          "axes": {
+            "memory_futurity": {
+              "level": 2,
+              "rationale": "Prior candidates and failure traces affect later generation, but no long-term memory claim."
+            },
+            "remainder_closure": {
+              "level": 2,
+              "rationale": "Screening removes some valid future options."
+            },
+            "observer_representation": {
+              "level": 3,
+              "rationale": "Internal intervention vs prompt and score gives concrete observer distinction."
+            },
+            "compositional_structure": {
+              "level": 2,
+              "rationale": "Operator is embedded in evolutionary composition; benefit is context-dependent."
+            },
+            "cross_domain_transfer": {
+              "level": 3,
+              "rationale": "Direct relevance to structural-address hypothesis and competitive baselines."
+            }
+          },
+          "exclusions": {
+            "frozen_short_cycle": {
+              "status": "pass",
+              "rationale": "Generated families vary and are externally evaluated."
+            },
+            "noise": {
+              "status": "pass",
+              "rationale": "Causal interventions and baselines distinguish effects from mere random variation, within reported scope."
+            },
+            "ahistorical": {
+              "status": "unknown",
+              "rationale": "History dependence beyond parent prompt/selection is not established."
+            },
+            "trivial_reencoding": {
+              "status": "pass",
+              "rationale": "Steering changes behavior, although no typed capacity is established."
+            }
+          }
+        },
+        "first_test": {
+          "question": "Does a representation-level intervention help discover a previously inaccessible valid operation, rather than change superficial diversity?",
+          "test": "Propose a preregistered comparison on a small held-out operation-synthesis benchmark with a frozen contract verifier; only if access and separate authorization exist compare internal steering, prompt, temperature and unsteered baselines at equal total budget.",
+          "control": "Ordinary retrieval and prompt/temperature exploration plus simple validator or smoke test; random direction with matched norm.",
+          "falsifier": "No improvement in verified operation coverage or total cost, lost useful candidates, or apparent improvement disappears under matched context.",
+          "cost_estimate": "Model access, activation extraction, training probes, task design, generation and verification costs unknown; no experiments or paid compute authorized."
+        },
+        "disposition": "candidate",
+        "update_reason": "New source-backed direct relevance to latent-operation agenda; not a Kegan mechanism and not a claim about closed models.",
+        "aliases": []
+      },
+      "observed_at": "2026-12-12T14:22:46.466Z",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "ceadbc0d8a6ad98af53a0fe689fad921f3e097d6",
+        "path": "lab/factory/discovery/scans/SCOUT-20261212-four-lane-v1.json",
+        "blob_sha": "9193dbad769b8912ff573c8c832e4486d2507f6c"
+      }
+    },
+    "discovery:95f3f41a4f060283e56e82d2": {
+      "id": "discovery:95f3f41a4f060283e56e82d2",
+      "work_id": "arxiv:2611.39857",
+      "aliases": [],
+      "history": [
+        {
+          "scan_id": "SCOUT-20261212-four-lane-v1",
+          "observed_at": "2026-12-12T14:22:46.466Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "ceadbc0d8a6ad98af53a0fe689fad921f3e097d6",
+            "path": "lab/factory/discovery/scans/SCOUT-20261212-four-lane-v1.json",
+            "blob_sha": "9193dbad769b8912ff573c8c832e4486d2507f6c"
+          },
+          "candidate_digest": "bfda6dc30853b666a73958165878c318c8b7b8bcdf3c0275d1ec098283142d15",
+          "source_id": "arxiv:2611.39857",
+          "source_version": "v1",
+          "claim_status": "preprint",
+          "disposition": "new"
+        }
+      ],
+      "current": {
+        "source": {
+          "id": "arxiv:2611.39857",
+          "title": "Exact structure and metastability in a probabilistic cellular automaton between Wolfram rules 23, 77, 178 and 232",
+          "url": "https://arxiv.org/html/2611.39857v1",
+          "version": "v1",
+          "published_at": "2026-11-29",
+          "accessed_at": "2026-12-12T14:22:46.466Z",
+          "locator": "\u00a7\u00a71\u20134 equation (3), Proposition 1, Proposition 4, Theorem 5 and Remark 1; \u00a77.2 Theorem 11, equation (10), Remark 3 and Figure 2 discussion; v1 HTML.",
+          "primary_read": "full-text",
+          "confidence": "primary-inspected"
+        },
+        "claim_status": "preprint",
+        "source_claim": "Mu\u00f1oz and Nu\u00f1o report an all-ring-size exact stationary Ising measure on stride-two cycles at fair tie-breaking p=1/2, with two cycles for even L and one for odd L. The proof uses rank-one emission matrices, giving conditional independence, and an invariant spin-monomial filtration for the spectral gap. For fixed even L near deterministic edges, the first-order metastable rate follows from mapping a single defect to compact directed percolation and gambler's ruin. Odd-L closed-form conjecture is only finitely checked; higher-order defect processes can dominate before the asymptotic regime.",
+        "lab_inference": "Particularly direct external discriminator for Groovy's cadence/parity hypotheses: stride-two spacetime geometry can yield exact conditional independence and memory times without implying a new useful capacity. Candidate for examining whether a groovy observer reveals a different continuation distinction from the ordinary parity decomposition and group-orbit lumping, not repeating stopped grids.",
+        "prior_art_baseline": "Prior small-ring exact results, dihedral/complement lumpability, Ising transfer matrices, Markov-chain perturbation, compact directed percolation and gambler's ruin. Source provides a new external all-size benchmark; no claim that these mechanisms are newly discovered by the lab.",
+        "contribution_kind": "result",
+        "concepts": [
+          "finite-state",
+          "dynamics",
+          "memory",
+          "conditional-independence",
+          "recurrence",
+          "composition",
+          "adequacy"
+        ],
+        "algorithm_anchors": [
+          "strong lumpability",
+          "transfer matrix",
+          "Walsh spin monomial filtration",
+          "gambler\u2019s ruin",
+          "compact directed percolation",
+          "recurrence-window-control"
+        ],
+        "standing_question_ids": [
+          "SQ-GROOVY-DYNAMICS",
+          "SQ-CAPACITY-REPRESENTATION",
+          "SQ-CONSTRUCTIVE-TRANSFER"
+        ],
+        "mappings": [
+          {
+            "from": "probabilistic binary ring update at specified parameters",
+            "to": "stride-two Ising law / single-defect width chain",
+            "relation": "Exact stationary representation on fair-tie line; separate first-order edge reduction",
+            "preconditions": [
+              "p=1/2 for stationary law; even L and fixed ring near edge for closed-form rate; one-defect and asymptotic assumptions"
+            ],
+            "losses": [
+              "stationary law not full trajectory identity; even-ring width proof does not extend automatically to odd L; slow persistence not proof of useful accessible futures"
+            ]
+          }
+        ],
+        "wetness": {
+          "axes": {
+            "memory_futurity": {
+              "level": 3,
+              "rationale": "Exact parity-dependent metastable retention and explicit time-scale guard."
+            },
+            "remainder_closure": {
+              "level": 3,
+              "rationale": "Order of limits and unproved odd-ring rate identify boundaries."
+            },
+            "observer_representation": {
+              "level": 3,
+              "rationale": "Stride-two coordinates and rank-one conditional independence."
+            },
+            "compositional_structure": {
+              "level": 3,
+              "rationale": "Sublattice exchange and two-step structure determine reducibility."
+            },
+            "cross_domain_transfer": {
+              "level": 3,
+              "rationale": "Strong external control for cadence and observer questions."
+            }
+          },
+          "exclusions": {
+            "frozen_short_cycle": {
+              "status": "unknown",
+              "rationale": "Edge short cycles can dominate; need separate useful-continuation discriminator."
+            },
+            "noise": {
+              "status": "pass",
+              "rationale": "Exact nontrivial correlation and metastability, not simply noise."
+            },
+            "ahistorical": {
+              "status": "pass",
+              "rationale": "Initial-condition dependence at edges and slow relaxation near them are explicit."
+            },
+            "trivial_reencoding": {
+              "status": "pass",
+              "rationale": "Exact stationary law and rate become accessible in changed representation."
+            }
+          }
+        },
+        "first_test": {
+          "question": "Does a Groovy-inspired observer expose continuation-relevant information beyond the known stride-two and orbit structure?",
+          "test": "First map source parity and rank-one conditions to the existing observer vocabulary; if later approved freeze one even and one odd ring, a fair-tie and a nearby nonfair parameter, a defined continuation consumer, and compare the proposed observer with ordinary parity/quotient controls using exact finite Markov analysis.",
+          "control": "Source exact fair-tie law, standard parity decomposition, full-state oracle, and matched static observer with equal state budget.",
+          "falsifier": "All additional distinctions follow from ordinary parity or reflect only short-cycle persistence; no new usable consumer or cost benefit.",
+          "cost_estimate": "One documentary comparison initially; exact matrix growth, observer preparation, validation and asymptotic proof costs unknown; no experiments here."
+        },
+        "disposition": "candidate",
+        "update_reason": "New to backlog within rolling window, with explicit source-proved cadence/parity and closure boundaries.",
+        "aliases": []
+      },
+      "observed_at": "2026-12-12T14:22:46.466Z",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "ceadbc0d8a6ad98af53a0fe689fad921f3e097d6",
+        "path": "lab/factory/discovery/scans/SCOUT-20261212-four-lane-v1.json",
+        "blob_sha": "9193dbad769b8912ff573c8c832e4486d2507f6c"
+      }
     }
   },
   "receipts": {
@@ -6207,104 +6743,250 @@
         "path": "lab/factory/DISCOVERY.json",
         "blob_sha": "b825de87ce89d9fdec253291f8f145d3edabda0f"
       }
+    },
+    "SCOUT-20261212-four-lane-v1": {
+      "schema": "lab-discovery-receipt-v1",
+      "scan_id": "SCOUT-20261212-four-lane-v1",
+      "status": "accepted",
+      "scan_digest": "55b5bfb48f9b967b0c581d9d76c06da437df0faea1473083ac22c8e548d4a047",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "ceadbc0d8a6ad98af53a0fe689fad921f3e097d6",
+        "path": "lab/factory/discovery/scans/SCOUT-20261212-four-lane-v1.json",
+        "blob_sha": "9193dbad769b8912ff573c8c832e4486d2507f6c"
+      },
+      "recorded_at": "2026-12-12T14:24:10.409834Z",
+      "backlog_version": 16,
+      "counts": {
+        "new": 4,
+        "updated": 0,
+        "unchanged": 0,
+        "stale": 0,
+        "blocked_reopen": 0
+      },
+      "coverage": {
+        "window_start": "2026-11-12T14:18:31Z",
+        "window_end": "2026-12-12T14:22:46.466Z",
+        "status": "partial",
+        "queries": [
+          "arxiv December 2026 mechanistic interpretability circuit representation abstraction compositional reasoning causal intervention December 10 11 2026",
+          "arxiv December 2026 mathematical representation change constructive algorithms obstruction symmetry lifting December 10 11 2026",
+          "arxiv December 2026 structured state space realization sampling discrete time composition memory neural networks",
+          "arxiv December 2026 cellular automata coarse graining dynamical observer memory noncommutative",
+          "arxiv December 2026 Mori Zwanzig closure predictive memory information dynamics",
+          "December 2026 collective biological computation adaptive memory morphogenesis primary research",
+          "arxiv December 2026 algorithm synthesis compositional representations invariant search proof construction",
+          "arxiv 2612.07321 2612.15477 2612.08654 correction revision withdrawal",
+          "site:arxiv.org/abs/2612 \"memory\" \"coarse-graining\" dynamics",
+          "site:arxiv.org/abs/2612 \"cellular automaton\" \"reversible\"",
+          "site:arxiv.org/abs/2612 \"collective\" \"memory\" biological cells",
+          "December 2026 Noether Oda conjecture birational blowups invariant field integrable system arxiv"
+        ],
+        "primary_sources_checked": 11,
+        "limitations": [
+          "Pinned POOL revision 1916 running, CONTROL/ADMISSION/DISCOVERY enabled; all 15 scout filenames match embedded receipt IDs; Dec 11 standalone accepted and matches prior commit. No pending scan. No successful watermark; rolling bootstrap window; previous partial November 6\u201312 interval remains an explicit gap.",
+          "All four lanes attempted; searches concentrated on recent December sources, not comprehensive coverage of the rolling window. Adjacent biological queries yielded no suitable inspected source; adjacent mechinterp yielded a substantive candidate. No RH-specific search; priority expanded agenda and current CLOCKLSTM26 program, no RH coverage claim.",
+          "Eleven primary works inspected or attempted: 2612.15264, 2612.15257, 2612.16837, 2612.13645 (official HTML title mismatch versus aggregator for CRT; not retained), 2612.12852 (HTML/abs inaccessible), 2612.07321, 2612.15477, 2612.08654 (abs inaccessible), 2612.11063 (indexed official abstract), 2611.39857, 2612.00966. No comprehensive retraction check; official abs histories of Gottwald, Tobias and Zhu show v1 only with no displayed adverse notice; quandle status unresolved.",
+          "Versioned HTML inspection of selected loci, not independent line-by-line proof review. Source access timestamps rounded to scan assembly time; no independent replication. New candidates remain proposal-only.",
+          "Read current standing questions, pinned active CLOCKLSTM26-A1 packet and method/concept/graph indexes (44 method revisions, 53 concepts, 1101 nodes). Existing checkpoint review pending; no interference. No experiments, derivations, downloaded code, research activation or other writes."
+        ],
+        "context_refs": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "cbfa56590303a074aed6111c1898af31001d8209",
+            "path": "lab/factory/CONTROL.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "cbfa56590303a074aed6111c1898af31001d8209",
+            "path": "lab/factory/ADMISSION.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "cbfa56590303a074aed6111c1898af31001d8209",
+            "path": "lab/factory/DISCOVERY.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "cbfa56590303a074aed6111c1898af31001d8209",
+            "path": "lab/factory/engine/DISCOVERY.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "cbfa56590303a074aed6111c1898af31001d8209",
+            "path": "lab/factory/engine/GATEWAY_RELIABILITY.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "cbfa56590303a074aed6111c1898af31001d8209",
+            "path": "lab/factory/engine/WORKER_HANDOFF.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "cbfa56590303a074aed6111c1898af31001d8209",
+            "path": "lab/factory/engine/discovery.py"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "cbfa56590303a074aed6111c1898af31001d8209",
+            "path": "lab/factory/STANDING_QUESTIONS.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "a30dfbb4aff782dccdd6cefcf49549c48671e644",
+            "path": "lab/factory/POOL.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "a30dfbb4aff782dccdd6cefcf49549c48671e644",
+            "path": "lab/factory/discovery/BACKLOG.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "a30dfbb4aff782dccdd6cefcf49549c48671e644",
+            "path": "lab/factory/knowledge/METHODS.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "a30dfbb4aff782dccdd6cefcf49549c48671e644",
+            "path": "lab/factory/knowledge/GRAPH.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "3690ee85bddf5d2062762f76b8b2dc89f2bf51f3",
+            "path": "lab/factory/decisions/plan:residual-lstm-clock-transport:W2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/PACKET-CLOCKLSTM26-A1.md"
+          }
+        ]
+      },
+      "policy_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "cbfa56590303a074aed6111c1898af31001d8209",
+        "path": "lab/factory/DISCOVERY.json",
+        "blob_sha": "b825de87ce89d9fdec253291f8f145d3edabda0f"
+      }
     }
   },
   "ranking": [
     {
-      "id": "discovery:539ff1eb4f6aa0ff61ad8efc",
+      "id": "discovery:95f3f41a4f060283e56e82d2",
       "readiness": "ready-to-scope",
       "pareto_scope": "ready-to-scope",
       "pareto_tier": 1
+    },
+    {
+      "id": "discovery:539ff1eb4f6aa0ff61ad8efc",
+      "readiness": "ready-to-scope",
+      "pareto_scope": "ready-to-scope",
+      "pareto_tier": 2
     },
     {
       "id": "discovery:a8fbf1b1dffeb5564f2626d5",
       "readiness": "ready-to-scope",
       "pareto_scope": "ready-to-scope",
-      "pareto_tier": 1
+      "pareto_tier": 2
     },
     {
       "id": "discovery:e94462a645358baeae877d68",
       "readiness": "ready-to-scope",
       "pareto_scope": "ready-to-scope",
-      "pareto_tier": 1
+      "pareto_tier": 2
     },
     {
       "id": "discovery:ffc3966dac9b45d2689f8464",
       "readiness": "ready-to-scope",
       "pareto_scope": "ready-to-scope",
-      "pareto_tier": 1
+      "pareto_tier": 2
     },
     {
       "id": "discovery:e0b19664ec7ad44aff8e9276",
       "readiness": "ready-to-scope",
       "pareto_scope": "ready-to-scope",
-      "pareto_tier": 1
+      "pareto_tier": 2
     },
     {
       "id": "discovery:54f02448b4b06c8c0a4a5691",
       "readiness": "ready-to-scope",
       "pareto_scope": "ready-to-scope",
-      "pareto_tier": 1
+      "pareto_tier": 2
     },
     {
       "id": "discovery:cb1c5d2b1fa80337b1f872eb",
       "readiness": "ready-to-scope",
       "pareto_scope": "ready-to-scope",
-      "pareto_tier": 2
+      "pareto_tier": 3
     },
     {
       "id": "discovery:0826c2caee9cafe6640bea89",
       "readiness": "ready-to-scope",
       "pareto_scope": "ready-to-scope",
-      "pareto_tier": 2
+      "pareto_tier": 3
     },
     {
       "id": "discovery:5b870d44a39c81ba6e55ebba",
       "readiness": "ready-to-scope",
       "pareto_scope": "ready-to-scope",
-      "pareto_tier": 2
+      "pareto_tier": 3
+    },
+    {
+      "id": "discovery:867feda886a61e3fddf85905",
+      "readiness": "ready-to-scope",
+      "pareto_scope": "ready-to-scope",
+      "pareto_tier": 3
     },
     {
       "id": "discovery:88204d029765c7353813f600",
       "readiness": "ready-to-scope",
       "pareto_scope": "ready-to-scope",
-      "pareto_tier": 3
+      "pareto_tier": 4
+    },
+    {
+      "id": "discovery:37faf0de947d8357773aba7a",
+      "readiness": "ready-to-scope",
+      "pareto_scope": "ready-to-scope",
+      "pareto_tier": 4
     },
     {
       "id": "discovery:68dd51bc990e59c90869183f",
       "readiness": "ready-to-scope",
       "pareto_scope": "ready-to-scope",
-      "pareto_tier": 3
+      "pareto_tier": 4
     },
     {
       "id": "discovery:565b42c05e50c8f714b05068",
       "readiness": "ready-to-scope",
       "pareto_scope": "ready-to-scope",
-      "pareto_tier": 4
+      "pareto_tier": 5
     },
     {
       "id": "discovery:d3770be500f72e08603f44e5",
       "readiness": "ready-to-scope",
       "pareto_scope": "ready-to-scope",
-      "pareto_tier": 4
+      "pareto_tier": 5
     },
     {
       "id": "discovery:b7cdf46b38ff6ae79e7329d2",
       "readiness": "ready-to-scope",
       "pareto_scope": "ready-to-scope",
-      "pareto_tier": 4
+      "pareto_tier": 5
     },
     {
       "id": "discovery:ad4399c0ca0dcd18b7ad7bce",
       "readiness": "ready-to-scope",
       "pareto_scope": "ready-to-scope",
-      "pareto_tier": 4
+      "pareto_tier": 5
+    },
+    {
+      "id": "discovery:eff5f69bfa50bf81de3265be",
+      "readiness": "ready-to-scope",
+      "pareto_scope": "ready-to-scope",
+      "pareto_tier": 5
     },
     {
       "id": "discovery:ffa71e305634ddd1904708bb",
       "readiness": "ready-to-scope",
       "pareto_scope": "ready-to-scope",
-      "pareto_tier": 5
+      "pareto_tier": 6
     },
     {
       "id": "discovery:7889d25bdd81ebae3a04d157",
@@ -6420,5 +7102,5 @@
     },
     "policy_digest": "73442ffce7e2820301df98e3e32297b34150c43641766d567c9e73a8626020b4"
   },
-  "digest": "e322e88822f00371bbea2d8e9d9fcea04c0a79a6088a1dcef7cbb74fa689dc1c"
+  "digest": "0f0d96d8b2faa959fab0ab033e91bd9d6363394bc5c27fbb56a6336945ac813a"
 }

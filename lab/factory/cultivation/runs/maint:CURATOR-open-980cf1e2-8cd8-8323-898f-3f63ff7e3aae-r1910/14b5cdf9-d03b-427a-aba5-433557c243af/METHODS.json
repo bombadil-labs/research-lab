@@ -1,0 +1,59 @@
+{
+  "schema": "research-method-bundle-v1",
+  "task_id": "maint:CURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910",
+  "question_id": "graph-validation",
+  "retrieval": {
+    "outcome": "candidates-found",
+    "queries": [
+      "fixed-readout-cell-first-realization exact admitted definition and argument"
+    ],
+    "rationale": "Audit only the exact pinned method; no new extraction, application, transfer or cost claim.",
+    "catalog_ref": {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "76df3f714cb83f3eb862acb8f6030b9d4ae69da1",
+      "path": "lab/factory/knowledge/METHODS.json"
+    }
+  },
+  "methods": [],
+  "uses": [],
+  "assessments": [
+    {
+      "method_ref": {
+        "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+        "method_id": "fixed-readout-cell-first-realization",
+        "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8",
+        "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
+        "repository": "bombadil-labs/ym-frontier-lab"
+      },
+      "verdict": "supported-within-scope",
+      "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+      "rationale": "The exact definition faithfully packages the pinned written argument for invertible real linear maps on equal-dimensional h,c with full fixed observed axes, positive finite step, legal diagonal D (strictly below the target step), arbitrary B and diagonal retention F strictly in (0,1). Section 2 supplies both directions: Q invertibility is necessary because the native upper-right block D F is invertible and a permitted fiber change preserves its rank. With Q invertible, two successive full h observations give invertible coordinates, in which the source's unique recurrence coefficients A=P+Q S Q^-1 and V=Q R-Q S Q^-1 P are invariant under the allowed fiber maps. In the target alphabet V=-F; the source gives the explicit construction of B and the invertible c' map and establishes equality for all initial linear states. The source's full-matrix F_eff repair relies on invertible Q and N and is not legal elementwise sigmoid retention. The stored scalar direct-failure/fiber-success control distinguishes direct equality from conjugacy; scalar alias Q=0 excludes the same repair; decoupled and uniform-retention positives and the stable unequal-decay coupled off-diagonal negative control delimit the claim. The fixed-bias determinant obstruction is a separate restricted claim, not evidence for arbitrary reparameterization failure. No extra isolated-equilibrium restriction is inferred: if required, invertibility of B must be checked separately. This assessment supports the exact algebraic method in its written linear scope, not the entire result's source-model fidelity, numerical controls by fresh reproduction, nonlinear or trained-network closure, general minimality, timing or novelty. The result's independent scientific review remains a separate obligation. W1 definition/checkpoint and W1/W2 design provenance preserved; no adopted checkpoints and CURATOR is not a contributor. The prior CURATOR prospect retained the original unassessed definition without alteration. No new experiment, derivation or cross-domain graph claim.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/BUNDLE.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3690ee85bddf5d2062762f76b8b2dc89f2bf51f3",
+          "path": "lab/factory/decisions/plan:residual-lstm-clock-transport:W2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/PACKET-CLOCKLSTM26-A1.md"
+        }
+      ]
+    }
+  ],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "no-change",
+    "rationale": "The scoped method assessment does not itself establish a new directed transport or composition; retain singular-Q frontier and full result review debt.",
+    "transitions": [],
+    "constraints": [],
+    "frontier": [],
+    "encounters": []
+  }
+}

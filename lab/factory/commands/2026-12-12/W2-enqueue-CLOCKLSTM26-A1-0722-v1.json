@@ -1,0 +1,46 @@
+{
+  "schema": "lab-command-v1",
+  "id": "W2-enqueue-CLOCKLSTM26-A1-0722-v1",
+  "type": "enqueue",
+  "expected_revision": 1899,
+  "task_id": "plan:residual-lstm-clock-transport:W2-select-CLOCKLSTM26-A-r1896-0722-v1",
+  "lease_token": "a0b4e1d33caec0a07c44afc2e1fa9d7d4998bb31",
+  "generation": 1,
+  "data": {
+    "finalize": true,
+    "artifact": {
+      "branch": "research/project-coordination",
+      "commit": "06f25e4550cc90f091554b4dc1765ca4630e7e89",
+      "report_path": "lab/factory/decisions/plan:residual-lstm-clock-transport:W2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/REPORT.md",
+      "result_path": "lab/factory/decisions/plan:residual-lstm-clock-transport:W2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/RESULT.json"
+    },
+    "tasks": [
+      {
+        "id": "CLOCKLSTM26-A1",
+        "kind": "research",
+        "question_id": "residual-lstm-clock-transport",
+        "origin": "continuation",
+        "lineage_reason": "First bounded investigation from the accepted CLOCKLSTM26-A option and original frozen planning packet; preserve source and exact scope.",
+        "parent_task_ids": [],
+        "parent_result_commits": [],
+        "dedupe_key": "CLOCKLSTM26-A1-native-finite-clock-transport",
+        "task": "One source/proof-design checkpoint followed by exact independent review. Pin Gottwald eqs.3–8, 10–11, 22–28 and IV.3/A.1. At fixed input and c*=0 freeze the actual finite-step linearization (cell update first, residual hidden update second) for general m, not the continuum generator. For integer k>=2 compare F_dt^k with a single native step at k*dt. Separate the original fixed-bias scaling, arbitrary legal reparameterization at the same dimension and an invertible linear fiber coordinate change preserving the actual h readout (h'=h, c'=S c+T h). Do not allow arbitrary relabeling of observed h or free encoding of the target map. Derive a necessary invariant of the structured block family under the declared fiber equivalence; seek a sufficient construction or a counterfamily showing it cannot be sufficient. Scalar damped control, decoupled multimode control and a genuinely coupled stable m>=2 family; use exact symbolic matrices or rational examples only after admission. Compare direct repeated native updates and unconstrained exact linear state-space transport as positive controls, with operator equality on all initial states and induced observed sequences clearly distinguished. Account for parameters, state dimension, conversion work and application work; no network training or claimed speedup. If same-dimension fiber transport fails, freeze a specific minimal-coupling/extra-state realization question for reviewed continuation rather than trying arbitrary widths. Consult structured second-order realization, sampled-data/embedding and backward-error sources before any novelty statement; do not assume a finite-step no-go from the first-order convergence theorem.",
+        "success": "An exact architecture-relative closure or failure criterion for finite-time coarsening, with explicit readout and auxiliary-coordinate guards. A negative result should locate which hidden coupling, rather than mere additional storage, is required. A constructive result would give a precise transport contract and distinguish what bias rescaling approximates from what it implements exactly.",
+        "stop": "One substantive proof-design or proof checkpoint and independent exact review. Stop if structured realization theory already resolves the specific question with no useful architecture-level translation, or if the only effect is the expected truncation error of a first-order integrator. Continue only with a reviewed nontrivial obstruction, exact native transport construction or lower/upper bound question for a specified repair and fixed readout. No broad neural-network benchmark, no Lorenz retraining, no generic first-order Taylor replication, and no new architecture family without reviewed lineage.",
+        "resource_keys": [
+          "research:residual-lstm-clock-transport"
+        ],
+        "priority": 30,
+        "design_contributors": [
+          "W1",
+          "W2"
+        ],
+        "packet_ref": {
+          "branch": "research/project-coordination",
+          "commit": "06f25e4550cc90f091554b4dc1765ca4630e7e89",
+          "path": "lab/factory/decisions/plan:residual-lstm-clock-transport:W2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/PACKET-CLOCKLSTM26-A1.md"
+        }
+      }
+    ]
+  }
+}

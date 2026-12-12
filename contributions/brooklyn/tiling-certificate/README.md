@@ -1,5 +1,15 @@
 # Exact obstructions for a four-prime tiling family
 
+**Low-threshold region:** [a new 175-shell certificate](LOW-THRESHOLD-REGION.md)
+forces order-N Fourier vanishing for every equal partition at the fixed
+primes when `1928 <= d1 <= 68919` and `1 <= d3 <= 3697`, with any
+admissible d2. This closes the previously uncovered `(10865,1505,47)`.
+Its four missing central-certificate shells can genuinely be absent;
+the new certificate succeeds using other forced differences. All source
+bounds and equal-block divisibilities remain required. No T1 assumption
+is needed, and general weak tiling remains open. Run
+`python tiling_boundary_check.py` using only the standard library.
+
 **Expanded coverage:** [the symbolic region proof](COVERAGE-REGIONS.md)
 extends the alternate, central and thin results at `(41,43,47,53)` using
 their unchanged exact certificates. Boundary edge counts give larger

@@ -1,5 +1,11 @@
 # Wider threshold coverage from the existing exact certificates
 
+Subsequent result: [LOW-THRESHOLD-REGION.md](LOW-THRESHOLD-REGION.md)
+adds `1928<=d1<=68919`, `1<=d3<=3697`, with arbitrary admissible d2.
+It closes the example `(10865,1505,47)` in the remaining-region discussion
+below. The three certificates and historical coverage calculation here
+remain unchanged; that discussion precedes the new 175-shell certificate.
+
 Written contributor deductions, December 11, 2026. Fix primes
 `(p1,p2,p3,p4)=(41,43,47,53)`. For every admissible threshold triple in
 ANY of the following three regions, and every equal partition in the

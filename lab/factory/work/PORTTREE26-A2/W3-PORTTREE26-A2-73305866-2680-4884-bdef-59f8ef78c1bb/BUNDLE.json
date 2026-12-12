@@ -1,0 +1,210 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "active-tree-addressable-memory",
+  "claims": [
+    {
+      "id": "PORTTREE26-A2-profile-strict-support",
+      "statement": "Every declared branching profile needs at least B selected bottom-star port hits for strict zero-noise reset and admits a q=sum of selected internal sites port under the stated two-block visit bound. For b_j=2, B=3*2^(h-3) and B<=q_min<=2B-2, hence Theta(n^(log_3 2)).",
+      "evidence_level": "written-argument",
+      "scope": {
+        "K": 3,
+        "R": 2,
+        "noise": 0,
+        "geometry": "frozen full finite tree, disjoint targets one per parent d>=2",
+        "height": "h>=4 for binary profile",
+        "endpoint": "strict decoded word"
+      },
+      "assumptions": [
+        "Fixed port, initial exact word, desired sign supplied, site-conditioned overrides and actual unclamped ancestors."
+      ],
+      "limitations": [
+        "Not a root-only support lower bound; no exact intermediate minimum or lifetime claim."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "cf08a01b9ada4e52a6a8bf47ae3a33262e8b0061",
+          "path": "lab/factory/work/PORTTREE26-A2/W3-PORTTREE26-A2-73305866-2680-4884-bdef-59f8ef78c1bb/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f16ae4d1c13aba0d458f045b68d3d5b17f738c91",
+          "path": "lab/factory/decisions/PORTTREE26-A1-R-920fb1b8-S/W2-PORTTREE26-A1-synthesis-28c44f20-0958-49b6-8d21-3bd69de9a714/PACKET-PORTTREE26-A2.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e874a057050917745312162f95bc0f35343db511",
+          "path": "lab/factory/work/PORTTREE26-A1/W2-PORTTREE26-A1-38b62242-2476-4aa7-9501-18b43ba05c4b/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2b6d736e9c23d6df331323a92ecbc6111aa7f475",
+          "path": "lab/factory/reviews/PORTTREE26-A1-R-920fb1b8/W1-PORTTREE26-A1-review-571439cd-3f72-4fbf-b963-72a5d30afd66/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "PORTTREE26-A2-intermediate-one-event",
+      "statement": "For the frozen b_j=2 profile with h>=4, minimum negative-to-positive logical erasure count is one, with a two-site stable plus certificate, actual unchanged physical ancestors and spectators; outside events cannot improve it.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "K": 3,
+        "R": 2,
+        "profile": "all b_j=2",
+        "height": "h>=4",
+        "noise_metric": "adversarial randomization count",
+        "endpoint": "root sign of S-infinity"
+      },
+      "assumptions": [
+        "Exact initial negative word, common plus outside convention, deterministic microsteps free only for count, offline deterministic decoder."
+      ],
+      "limitations": [
+        "Not strict reset, stochastic rate, lifetime, arbitrary code or reverse-bit minimum."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "cf08a01b9ada4e52a6a8bf47ae3a33262e8b0061",
+          "path": "lab/factory/work/PORTTREE26-A2/W3-PORTTREE26-A2-73305866-2680-4884-bdef-59f8ef78c1bb/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f16ae4d1c13aba0d458f045b68d3d5b17f738c91",
+          "path": "lab/factory/decisions/PORTTREE26-A1-R-920fb1b8-S/W2-PORTTREE26-A1-synthesis-28c44f20-0958-49b6-8d21-3bd69de9a714/PACKET-PORTTREE26-A2.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e874a057050917745312162f95bc0f35343db511",
+          "path": "lab/factory/work/PORTTREE26-A1/W2-PORTTREE26-A1-38b62242-2476-4aa7-9501-18b43ba05c4b/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2b6d736e9c23d6df331323a92ecbc6111aa7f475",
+          "path": "lab/factory/reviews/PORTTREE26-A1-R-920fb1b8/W1-PORTTREE26-A1-review-571439cd-3f72-4fbf-b963-72a5d30afd66/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "PORTTREE26-A2-dense-logarithmic-erasure",
+      "statement": "Dense negative target has exact guarded minimum ceil((h-1)/2) randomization events for logical erasure, even permitting outside noise: disjoint path blocks force the lower bound, and alternate path-site seeds achieve it with unchanged outside guards.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "K": 3,
+        "R": 2,
+        "profile": "dense all minus",
+        "height": "h>=2",
+        "noise_metric": "adversarial randomization count",
+        "endpoint": "root sign of S-infinity"
+      },
+      "assumptions": [
+        "Initial dense negative word; deterministic decoder and arbitrary legal site-update path; every random replacement counted; actual parent motion allowed in lower bound."
+      ],
+      "limitations": [
+        "Not a stochastic probability or lifetime estimate; no reverse exact minimum; only prescribed family."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "cf08a01b9ada4e52a6a8bf47ae3a33262e8b0061",
+          "path": "lab/factory/work/PORTTREE26-A2/W3-PORTTREE26-A2-73305866-2680-4884-bdef-59f8ef78c1bb/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f16ae4d1c13aba0d458f045b68d3d5b17f738c91",
+          "path": "lab/factory/decisions/PORTTREE26-A1-R-920fb1b8-S/W2-PORTTREE26-A1-synthesis-28c44f20-0958-49b6-8d21-3bd69de9a714/PACKET-PORTTREE26-A2.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e874a057050917745312162f95bc0f35343db511",
+          "path": "lab/factory/work/PORTTREE26-A1/W2-PORTTREE26-A1-38b62242-2476-4aa7-9501-18b43ba05c4b/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2b6d736e9c23d6df331323a92ecbc6111aa7f475",
+          "path": "lab/factory/reviews/PORTTREE26-A1-R-920fb1b8/W1-PORTTREE26-A1-review-571439cd-3f72-4fbf-b963-72a5d30afd66/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "PORTTREE26-A2-outside-only-invariance",
+      "statement": "Without target-internal randomization, either exact target codeword remains invariant under arbitrary time-varying external parent, even during deterministic decoding; outside guard failure need not be target erasure.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "K": 3,
+        "R": 2,
+        "profile": "all frozen profiles",
+        "height": "h>=2",
+        "endpoint": "exact target word"
+      },
+      "assumptions": [
+        "No target-internal override or randomization; actual local deterministic dynamics."
+      ],
+      "limitations": [
+        "Outside spectator and ancestor guards may fail under outside noise; no statistical independence."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "cf08a01b9ada4e52a6a8bf47ae3a33262e8b0061",
+          "path": "lab/factory/work/PORTTREE26-A2/W3-PORTTREE26-A2-73305866-2680-4884-bdef-59f8ef78c1bb/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f16ae4d1c13aba0d458f045b68d3d5b17f738c91",
+          "path": "lab/factory/decisions/PORTTREE26-A1-R-920fb1b8-S/W2-PORTTREE26-A1-synthesis-28c44f20-0958-49b6-8d21-3bd69de9a714/PACKET-PORTTREE26-A2.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e874a057050917745312162f95bc0f35343db511",
+          "path": "lab/factory/work/PORTTREE26-A1/W2-PORTTREE26-A1-38b62242-2476-4aa7-9501-18b43ba05c4b/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2b6d736e9c23d6df331323a92ecbc6111aa7f475",
+          "path": "lab/factory/reviews/PORTTREE26-A1-R-920fb1b8/W1-PORTTREE26-A1-review-571439cd-3f72-4fbf-b963-72a5d30afd66/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "PORTTREE26-A2-decoder-cost",
+      "statement": "For the frozen full tree, integer edge weights w_parent=2w_child give a decreasing deterministic energy, at most 8(3^D-2^D) flips, and O(N^2) worst-case local work for repeated complete root-first sweeps.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "K": 3,
+        "R": 2,
+        "geometry": "finite complete tree",
+        "depth": "D=d+h-1",
+        "endpoint": "offline S-infinity fixed point"
+      },
+      "assumptions": [
+        "Tie retention, deterministic single-site sweeps, all reads priced."
+      ],
+      "limitations": [
+        "Conservative bound, not measured, no stochastic equilibrium implication."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "cf08a01b9ada4e52a6a8bf47ae3a33262e8b0061",
+          "path": "lab/factory/work/PORTTREE26-A2/W3-PORTTREE26-A2-73305866-2680-4884-bdef-59f8ef78c1bb/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f16ae4d1c13aba0d458f045b68d3d5b17f738c91",
+          "path": "lab/factory/decisions/PORTTREE26-A1-R-920fb1b8-S/W2-PORTTREE26-A1-synthesis-28c44f20-0958-49b6-8d21-3bd69de9a714/PACKET-PORTTREE26-A2.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e874a057050917745312162f95bc0f35343db511",
+          "path": "lab/factory/work/PORTTREE26-A1/W2-PORTTREE26-A1-38b62242-2476-4aa7-9501-18b43ba05c4b/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2b6d736e9c23d6df331323a92ecbc6111aa7f475",
+          "path": "lab/factory/reviews/PORTTREE26-A1-R-920fb1b8/W1-PORTTREE26-A1-review-571439cd-3f72-4fbf-b963-72a5d30afd66/REPORT.md"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

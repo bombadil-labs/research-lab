@@ -5,7 +5,17 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**Latest tenth-trace reduction (December 11):**
+**Latest simple-cycle reduction (December 12):**
+[A latent edge deletion](EDGE-TRIM-REDUCTION.md) costs `O(B^(-.05))` in
+expected normalized cut norm and pays the nonsimple high-order supports of
+the modified matrix. An atom-resolved backtrack identity absorbs the remaining
+doubled pendant through the eighth trace and Young's inequality. Only the
+expected signed simple ten-cycle sum remains as a sufficient trace target.
+Original retention decisions stay fixed; this is not a bound on the change
+of unnormalized tenth traces. Source estimates are adopted and signed
+cancellation remains unproved.
+
+**Preceding tenth-trace reduction (December 11):**
 [Anchoring a positive cycle](CYCLE-ANCHOR-REDUCTION.md) pays every sector
 with at most eight distinct atoms in the original capped ordinary tenth
 trace, at mean absolute cost `O(B^(-.03))`. It adopts the source latent

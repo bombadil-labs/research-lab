@@ -23,6 +23,13 @@ full second spectral moment at beta=1, J=5, kappa=7/10. It proves an upper
 bound of 5.5484% for the observable's mass below half its mean damping.
 It does not establish positive mass there; m3 remains uncomputed.
 
+The [complete cubic Dirichlet calculation](certified/CUBIC-DIRICHLET.md)
+now excludes the direct overlap witness throughout that 29-dimensional space:
+`A-(alpha/2)e0 e0*` is positive definite. All 435 independent entries reuse
+existing certified rate moments; interval LDL and a separate rational interval
+checker verify the result. This closes that finite witness family, not the
+slow-mass question or every cubic Rayleigh test.
+
 ## Source and scope
 
 The original is *Round 8 — Resonant response and the final mechanism synthesis*,
@@ -193,7 +200,10 @@ The next meaningful target remains observable mass below a specified
 positive threshold, initially alpha/2 with alpha=<f,C_omega f> certified
 in the actual model. Cyclic polynomial witnesses require actual projected
 moments, and a noncyclic compression's eigenvalues are not spectral atoms.
-The new kernel result does not make those higher moments free.
+The cubic direct-overlap family is now excluded by the linked Dirichlet
+calculation. Repeating its optimization cannot advance that witness; a next
+approach needs a different justified test or space. The new kernel result
+does not make higher moments free.
 
 ## Attribution and assessment boundary
 

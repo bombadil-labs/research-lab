@@ -297,6 +297,15 @@
       ]
     },
     {
+      "id": "algorithm:observability-coordinate-realization",
+      "kind": "NamedAlgorithm",
+      "algorithm_id": "observability-coordinate-realization",
+      "names": [
+        "Observability coordinate realization"
+      ],
+      "aliases": []
+    },
+    {
       "id": "algorithm:pareto-frontier",
       "kind": "NamedAlgorithm",
       "algorithm_id": "pareto-frontier",
@@ -1084,6 +1093,15 @@
         "repository": "bombadil-labs/ym-frontier-lab",
         "commit": "ef3758cb4f30ba0f6c40916939aeb00a455ca567",
         "path": "lab/factory/reviews/PHASEJOIN26-A1-R-73b492b2/W3-PHASEJOIN26-A1-review-20261207T1243Z-v1/RESULT.json"
+      }
+    },
+    {
+      "id": "artifact:3812528aa2604ac6e5ed92c4ee50f4736b5b1391eaafeec92f19fe5c51b92afb",
+      "kind": "EvidenceReference",
+      "ref": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+        "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
       }
     },
     {
@@ -1984,6 +2002,15 @@
         "repository": "bombadil-labs/ym-frontier-lab",
         "commit": "7a4e4200f3c663d3d5ab7e2d4484fe477deb6136",
         "path": "lab/factory/reviews/REVLIN26-A2-R-33cff115/W3-REVLIN26-A2-review-251284e1-b51d-40ee-8724-720f2a1ebd46/RESULT.json"
+      }
+    },
+    {
+      "id": "artifact:885eb60aa696902681ce54d2a0bb96e726a251af89c9a3b29cd6e811f421809f",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+        "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/BUNDLE.json"
       }
     },
     {
@@ -5704,6 +5731,38 @@
       "authority": "none"
     },
     {
+      "kind": "UnvisitedFrontier",
+      "id": "cartography:c15edf39b5d4931bb3f00f9c94bd0c9d5f6f82d8bbb41d132fd0d2fdc04804e5",
+      "record": {
+        "id": "clock-singular-observation-repair",
+        "question": "What repair alphabet with fixed h and explicitly priced initial-state embedding handles singular Q without assuming extra memory repairs rank?",
+        "status": "unvisited",
+        "origin": "breakdown",
+        "basis": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+            "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+          }
+        ],
+        "scope": "Linear exact coarse residual-LSTM operator with singular Q; no new task authorized."
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json"
+        },
+        "task_id": "CLOCKLSTM26-A1",
+        "contributors": [
+          "W1"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "epistemic_status": "attributed-worker-report",
+      "authority": "none"
+    },
+    {
       "id": "claim:000a9311ea8b8ff6d9419fade05c9c8076dd26117361fa7ec96fe95d2b389f03",
       "kind": "ClaimRevision",
       "logical_id": "F001-U3:nearflat-contrast:v1",
@@ -7059,6 +7118,41 @@
       ]
     },
     {
+      "id": "claim:1da8b1f567ed567c20eef0198f6fe01cf413533c4a6f2e527c31a3b73386f0a3",
+      "kind": "ClaimRevision",
+      "logical_id": "CLOCKLSTM26-A1-coupling-repair",
+      "statement": "For invertible Q, allowing full real cell-to-cell retention suffices for exact transport with no added state; within that cell-first alphabet each nonzero off-diagonal of F_eff is required. This does not repair singular Q.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Gottwald v1 residual LSTM Jacobian at fixed input and c*=0",
+        "observable": "all h coordinates fixed",
+        "state": "2m-dimensional real (h,c)",
+        "clock": "integer k>=2, finite positive step delta",
+        "equivalence": "invertible linear h'=h, c'=Xc+Yh"
+      },
+      "assumptions": [
+        "Legal finite sigmoid gates, fixed input and zero cell equilibrium for source Jacobian; exact real arithmetic, all initial linear states."
+      ],
+      "limitations": [
+        "Written linearized proof and exact rational check; independent review pending. No global nonlinear LSTM closure or trained network prediction asserted.",
+        "Full fixed h readout; invertible linear fiber transformations only. Unique isolated equilibrium requires separate invertible B check.",
+        "Observability/companion realizations standard; mathematical novelty unestablished. Harvard pinned source unavailable; limited other prior-art access.",
+        "Dense arithmetic counts are not bit complexity, numerical conditioning, wall time or a speedup."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3690ee85bddf5d2062762f76b8b2dc89f2bf51f3",
+          "path": "lab/factory/decisions/plan:residual-lstm-clock-transport:W2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/PACKET-CLOCKLSTM26-A1.md"
+        }
+      ]
+    },
+    {
       "id": "claim:1ed209b3cf7ddb1bfa1f87c8fa8bb009817b916b36bffd478564ae61e5140679",
       "kind": "ClaimRevision",
       "logical_id": "ET26-AUDIT-price-contract",
@@ -7919,6 +8013,41 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "862250660731fba15225d68f357ca8531115ed52",
           "path": "lab/factory/work/THICKAVG26-A1/W3-THICKAVG26-A1-20261208T1349Z-v1/SOURCE_LEDGER.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:2d69e9b0e3abfcf76236c3b2521c0a6e6175f1404ca259ad1e5849c3b46b8c67",
+      "kind": "ClaimRevision",
+      "logical_id": "CLOCKLSTM26-A1-coupled-obstruction",
+      "statement": "At k=2, U=I+D B+F; if U invertible, F_eff=U F U^-1 F. A stable rational 2x2 coupled unequal-decay example has nonzero off-diagonals. Singular U gives singular Q2, a distinct obstruction.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Gottwald v1 residual LSTM Jacobian at fixed input and c*=0",
+        "observable": "all h coordinates fixed",
+        "state": "2m-dimensional real (h,c)",
+        "clock": "integer k>=2, finite positive step delta",
+        "equivalence": "invertible linear h'=h, c'=Xc+Yh"
+      },
+      "assumptions": [
+        "Legal finite sigmoid gates, fixed input and zero cell equilibrium for source Jacobian; exact real arithmetic, all initial linear states."
+      ],
+      "limitations": [
+        "Written linearized proof and exact rational check; independent review pending. No global nonlinear LSTM closure or trained network prediction asserted.",
+        "Full fixed h readout; invertible linear fiber transformations only. Unique isolated equilibrium requires separate invertible B check.",
+        "Observability/companion realizations standard; mathematical novelty unestablished. Harvard pinned source unavailable; limited other prior-art access.",
+        "Dense arithmetic counts are not bit complexity, numerical conditioning, wall time or a speedup."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3690ee85bddf5d2062762f76b8b2dc89f2bf51f3",
+          "path": "lab/factory/decisions/plan:residual-lstm-clock-transport:W2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/PACKET-CLOCKLSTM26-A1.md"
         }
       ]
     },
@@ -12938,6 +13067,41 @@
       ]
     },
     {
+      "id": "claim:a017ee78f6b80c7fe10857d5a3fd2edfdc88e960c370f7cee2fa2d602004010f",
+      "kind": "ClaimRevision",
+      "logical_id": "CLOCKLSTM26-A1-fiber-criterion",
+      "statement": "An invertible target N on R^(2m) admits exact same-dimension native cell-first residual-LSTM Jacobian under fixed-h invertible fiber change iff Q is invertible and F_eff=Q S Q^-1 P-Q R is diagonal with entries in (0,1).",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Gottwald v1 residual LSTM Jacobian at fixed input and c*=0",
+        "observable": "all h coordinates fixed",
+        "state": "2m-dimensional real (h,c)",
+        "clock": "integer k>=2, finite positive step delta",
+        "equivalence": "invertible linear h'=h, c'=Xc+Yh"
+      },
+      "assumptions": [
+        "Legal finite sigmoid gates, fixed input and zero cell equilibrium for source Jacobian; exact real arithmetic, all initial linear states."
+      ],
+      "limitations": [
+        "Written linearized proof and exact rational check; independent review pending. No global nonlinear LSTM closure or trained network prediction asserted.",
+        "Full fixed h readout; invertible linear fiber transformations only. Unique isolated equilibrium requires separate invertible B check.",
+        "Observability/companion realizations standard; mathematical novelty unestablished. Harvard pinned source unavailable; limited other prior-art access.",
+        "Dense arithmetic counts are not bit complexity, numerical conditioning, wall time or a speedup."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3690ee85bddf5d2062762f76b8b2dc89f2bf51f3",
+          "path": "lab/factory/decisions/plan:residual-lstm-clock-transport:W2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/PACKET-CLOCKLSTM26-A1.md"
+        }
+      ]
+    },
+    {
       "id": "claim:a0878d9a2bc8b44ce1f5da76c615f9d8db0e2a5e8f190a652ffcb767e3074fcd",
       "kind": "ClaimRevision",
       "logical_id": "braidlift26-a1-restricted-cokernel",
@@ -14296,6 +14460,41 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "b43e82e77c0694785314ad6341c354777bf4c694",
           "path": "lab/factory/work/ATLAS26-A1/W3-ATLAS26-A1-20261128T1647Z-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:c067671e3ecbb50d46e06b25b89437c8531e0657d053b979efc9f9a46a09de57",
+      "kind": "ClaimRevision",
+      "logical_id": "CLOCKLSTM26-A1-bias-determinant",
+      "statement": "Fixed-bias rescaling at k>=2 gives a determinant strictly greater than det(M^k), even under invertible conjugacy.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Gottwald v1 residual LSTM Jacobian at fixed input and c*=0",
+        "observable": "all h coordinates fixed",
+        "state": "2m-dimensional real (h,c)",
+        "clock": "integer k>=2, finite positive step delta",
+        "equivalence": "invertible linear h'=h, c'=Xc+Yh"
+      },
+      "assumptions": [
+        "Legal finite sigmoid gates, fixed input and zero cell equilibrium for source Jacobian; exact real arithmetic, all initial linear states."
+      ],
+      "limitations": [
+        "Written linearized proof and exact rational check; independent review pending. No global nonlinear LSTM closure or trained network prediction asserted.",
+        "Full fixed h readout; invertible linear fiber transformations only. Unique isolated equilibrium requires separate invertible B check.",
+        "Observability/companion realizations standard; mathematical novelty unestablished. Harvard pinned source unavailable; limited other prior-art access.",
+        "Dense arithmetic counts are not bit complexity, numerical conditioning, wall time or a speedup."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3690ee85bddf5d2062762f76b8b2dc89f2bf51f3",
+          "path": "lab/factory/decisions/plan:residual-lstm-clock-transport:W2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/PACKET-CLOCKLSTM26-A1.md"
         }
       ]
     },
@@ -21614,6 +21813,101 @@
       ]
     },
     {
+      "id": "method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52",
+      "kind": "MethodRevision",
+      "revision_id": "method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+        "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
+        "method_id": "fixed-readout-cell-first-realization",
+        "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8"
+      },
+      "method": {
+        "id": "fixed-readout-cell-first-realization",
+        "title": "Test exact cell-first transport in two-observation coordinates",
+        "kind": "proof-technique",
+        "purpose": "Decide exact finite linear step closure of a cell-first gated residual update under invertible fiber change preserving all observed axes.",
+        "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+        "inputs": "Exact N=[[P,Q],[R,S]], positive target step, fixed h readout and allowed fiber changes.",
+        "outputs": "Native membership decision, explicit fiber map if legal, rank/retention obstruction otherwise; full linear cell coupling repair on Q-invertible stratum.",
+        "procedure": "Check rank Q. If singular, native realization impossible under invertible fixed-h fiber map. Otherwise compute A=P+Q S Q^-1 and F_eff=Q S Q^-1 P-Q R. Test F_eff diagonal with entries in (0,1). Choose legal D, B=D^-1(A-I-F_eff), and c'=F_eff^-1 D^-1[h_next-(I+D B)h] to construct conjugacy. For full linear retention repair use F_eff directly, not sigmoid gates. Price matrix power and coordinate conversion separately.",
+        "concepts": [
+          "dynamics",
+          "memory",
+          "operator",
+          "composition",
+          "rank",
+          "exact-arithmetic"
+        ],
+        "preconditions": [
+          {
+            "key": "fixed_full_h_readout",
+            "equals": true,
+            "meaning": "All observed axes fixed; no h mixing."
+          },
+          {
+            "key": "invertible_linear_target",
+            "equals": true,
+            "meaning": "Exact invertible real linear map on equal-dimensional observed and auxiliary coordinates."
+          },
+          {
+            "key": "cell_first_native_alphabet",
+            "equals": true,
+            "meaning": "Cell-first target with diagonal legal retention and output step."
+          }
+        ],
+        "assumptions": [
+          "Full-state equality; invertible fiber coordinates; arbitrary B; positive finite step."
+        ],
+        "limitations": [
+          "Written linearized proof and exact rational check; independent review pending. No global nonlinear LSTM closure or trained network prediction asserted.",
+          "Full fixed h readout; invertible linear fiber transformations only. Unique isolated equilibrium requires separate invertible B check.",
+          "Observability/companion realizations standard; mathematical novelty unestablished. Harvard pinned source unavailable; limited other prior-art access.",
+          "Dense arithmetic counts are not bit complexity, numerical conditioning, wall time or a speedup."
+        ],
+        "failure_modes": [
+          "Singular Q; off-diagonal or out-of-range effective retention; rotating h or matching only restricted trajectories; treating full matrix repair as legal sigmoid gate."
+        ],
+        "evidence_level": "written-argument",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+            "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+          }
+        ],
+        "algorithm_anchors": [
+          {
+            "id": "observability-coordinate-realization",
+            "name": "Observability coordinate realization",
+            "relationship": "uses",
+            "note": "Standard two-observation coordinates specialized to fixed-readout cell-first update.",
+            "aliases": []
+          }
+        ],
+        "aliases": [
+          "fixed-readout finite-clock criterion",
+          "two-observation native realization"
+        ],
+        "mappings": []
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json"
+        },
+        "task_id": "CLOCKLSTM26-A1",
+        "contributors": [
+          "W1"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "id": "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703",
       "kind": "MethodRevision",
       "revision_id": "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703",
@@ -27134,6 +27428,92 @@
     },
     {
       "kind": "OperationCard",
+      "id": "operation-card:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52",
+      "method_revision_id": "method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+        "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
+        "method_id": "fixed-readout-cell-first-realization",
+        "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8"
+      },
+      "title": "Test exact cell-first transport in two-observation coordinates",
+      "method_kind": "proof-technique",
+      "purpose": "Decide exact finite linear step closure of a cell-first gated residual update under invertible fiber change preserving all observed axes.",
+      "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+      "inputs": "Exact N=[[P,Q],[R,S]], positive target step, fixed h readout and allowed fiber changes.",
+      "outputs": "Native membership decision, explicit fiber map if legal, rank/retention obstruction otherwise; full linear cell coupling repair on Q-invertible stratum.",
+      "procedure": "Check rank Q. If singular, native realization impossible under invertible fixed-h fiber map. Otherwise compute A=P+Q S Q^-1 and F_eff=Q S Q^-1 P-Q R. Test F_eff diagonal with entries in (0,1). Choose legal D, B=D^-1(A-I-F_eff), and c'=F_eff^-1 D^-1[h_next-(I+D B)h] to construct conjugacy. For full linear retention repair use F_eff directly, not sigmoid gates. Price matrix power and coordinate conversion separately.",
+      "preconditions": [
+        {
+          "key": "fixed_full_h_readout",
+          "equals": true,
+          "meaning": "All observed axes fixed; no h mixing."
+        },
+        {
+          "key": "invertible_linear_target",
+          "equals": true,
+          "meaning": "Exact invertible real linear map on equal-dimensional observed and auxiliary coordinates."
+        },
+        {
+          "key": "cell_first_native_alphabet",
+          "equals": true,
+          "meaning": "Cell-first target with diagonal legal retention and output step."
+        }
+      ],
+      "assumptions": [
+        "Full-state equality; invertible fiber coordinates; arbitrary B; positive finite step."
+      ],
+      "limitations": [
+        "Written linearized proof and exact rational check; independent review pending. No global nonlinear LSTM closure or trained network prediction asserted.",
+        "Full fixed h readout; invertible linear fiber transformations only. Unique isolated equilibrium requires separate invertible B check.",
+        "Observability/companion realizations standard; mathematical novelty unestablished. Harvard pinned source unavailable; limited other prior-art access.",
+        "Dense arithmetic counts are not bit complexity, numerical conditioning, wall time or a speedup."
+      ],
+      "failure_modes": [
+        "Singular Q; off-diagonal or out-of-range effective retention; rotating h or matching only restricted trajectories; treating full matrix repair as legal sigmoid gate."
+      ],
+      "context_concepts": [
+        "composition",
+        "dynamics",
+        "exact-arithmetic",
+        "memory",
+        "operator",
+        "rank"
+      ],
+      "mappings": [],
+      "transports": [],
+      "composition": null,
+      "revision_of": null,
+      "revision_relation": null,
+      "method_review_state": "unassessed-extraction",
+      "evidence_level": "written-argument",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+        }
+      ],
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json"
+        },
+        "task_id": "CLOCKLSTM26-A1",
+        "contributors": [
+          "W1"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "assessment_ids": [],
+      "use_ids": [],
+      "projection": "exact-method-view",
+      "authority": "advisory-only"
+    },
+    {
+      "kind": "OperationCard",
       "id": "operation-card:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703",
       "method_revision_id": "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703",
       "definition_ref": {
@@ -29011,6 +29391,11 @@
       "id": "question:os26-capacity-under-observation",
       "kind": "Question",
       "question_id": "os26-capacity-under-observation"
+    },
+    {
+      "id": "question:residual-lstm-clock-transport",
+      "kind": "Question",
+      "question_id": "residual-lstm-clock-transport"
     },
     {
       "id": "question:residual-memory-closure",
@@ -34253,6 +34638,28 @@
       ]
     },
     {
+      "id": "assertion:01c64bc430a9cc91681da45afaabc450b6dcae9b0fcf4edee6b953a2ffd05e26",
+      "predicate": "cartographic_basis",
+      "roles": {
+        "record": [
+          "cartography:c15edf39b5d4931bb3f00f9c94bd0c9d5f6f82d8bbb41d132fd0d2fdc04804e5"
+        ],
+        "source": [
+          "artifact:3812528aa2604ac6e5ed92c4ee50f4736b5b1391eaafeec92f19fe5c51b92afb"
+        ]
+      },
+      "scope": "Linear exact coarse residual-LSTM operator with singular Q; no new task authorized.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+        }
+      ],
+      "authority": "none",
+      "epistemic_status": "attributed-worker-report"
+    },
+    {
       "id": "assertion:020ee9a5951a1d020aded22aa3616b321fa953cd7a25e1f59de4a3778d666bf2",
       "predicate": "operation_view_of",
       "roles": {
@@ -35513,6 +35920,30 @@
           "method_sha256": "c9641a7d28119b884d5bfc073b22bab55217cd70ed954b49d3bbb394a9b72651"
         }
       ]
+    },
+    {
+      "id": "assertion:0d84bb5aa25193d578e3a91fcb02d34fb0b2a8e1827727b40dd229bcbbd7b02f",
+      "predicate": "operation_view_of",
+      "roles": {
+        "card": [
+          "operation-card:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52"
+        ],
+        "method": [
+          "method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52"
+        ]
+      },
+      "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
+          "method_id": "fixed-readout-cell-first-realization",
+          "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8"
+        }
+      ],
+      "authority": "advisory-only",
+      "relationship": "source projection; no new generalization"
     },
     {
       "id": "assertion:0e06ed26e5f534530f000cfe50d859eebee87b84c741daf9147a86f5e5ca3a90",
@@ -37208,6 +37639,30 @@
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
+      "id": "assertion:1d9c581dd743858ca905399cd52dee1f96797852b5fa25a4ef24d529e8851c62",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52"
+        ],
+        "concept": [
+          "concept:composition"
+        ]
+      },
+      "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
+          "method_id": "fixed-readout-cell-first-realization",
+          "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
       "id": "assertion:1dac763cf090c5e1fe1649ec48375f04157071f6de69392259fba316241a81ff",
       "predicate": "indexed_by",
       "roles": {
@@ -37836,6 +38291,30 @@
           "path": "lab/factory/work/DT26-E-G/W1-DT26-E-G-20261126T1909Z-v1/PLAN.md"
         }
       ]
+    },
+    {
+      "id": "assertion:2438c5ff54e93cbfbedcd96d3b505fc8fd18af63798af488b3e13ea07f064f4b",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:c067671e3ecbb50d46e06b25b89437c8531e0657d053b979efc9f9a46a09de57"
+        ],
+        "artifact": [
+          "artifact:885eb60aa696902681ce54d2a0bb96e726a251af89c9a3b29cd6e811f421809f"
+        ],
+        "question": [
+          "question:residual-lstm-clock-transport"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+        "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-12-12T08:13:00.256438Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:2447d5c306fc9f1221935b44d1733b08e617dde26f92b6bce035a15eb80c0ce3",
@@ -38912,6 +39391,30 @@
       ],
       "authority": "advisory-only",
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
+      "id": "assertion:2fb5334ccbebb21d38dc4427cda2274c899fd7e6193cb8dc63bfe3049a585871",
+      "predicate": "algorithm_anchor",
+      "roles": {
+        "method": [
+          "method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52"
+        ],
+        "algorithm": [
+          "algorithm:observability-coordinate-realization"
+        ]
+      },
+      "relationship": "uses",
+      "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+      "note": "Standard two-observation coordinates specialized to fixed-readout cell-first update.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
+          "method_id": "fixed-readout-cell-first-realization",
+          "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8"
+        }
+      ]
     },
     {
       "id": "assertion:3009604f6945e908f7b71cb8d1fb8b9b48eb2f2228dbc90d2a2aee067d24a549",
@@ -40028,6 +40531,28 @@
       ]
     },
     {
+      "id": "assertion:3ab493dba630c90916152c7605a4746378bb9f310445d1edcc0b8a76e7213677",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52"
+        ],
+        "concept": [
+          "concept:exact-arithmetic"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
+          "method_id": "fixed-readout-cell-first-realization",
+          "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8"
+        }
+      ]
+    },
+    {
       "id": "assertion:3ae33a6874569e8c5bb8d8319d4ac7f5a5512613a52215578d445dd62ea1825c",
       "predicate": "operation_context",
       "roles": {
@@ -40738,6 +41263,30 @@
           "path": "lab/factory/knowledge/methods/seeds/20261125.json",
           "method_id": "fixed-lattice-prime-filtration",
           "method_sha256": "ccd9de18b7059719c336997e500591b0ece9ffff197f1a86a80d18e2e88dffb6"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
+      "id": "assertion:429f0f25f112a6c3218b868526652c04f04c528a94a5211f5c2b6ea4c14ff447",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52"
+        ],
+        "concept": [
+          "concept:dynamics"
+        ]
+      },
+      "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
+          "method_id": "fixed-readout-cell-first-realization",
+          "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8"
         }
       ],
       "authority": "advisory-only",
@@ -41859,6 +42408,28 @@
       "relationship": "source projection; no new generalization"
     },
     {
+      "id": "assertion:4c6ac275fdb1ae4410690be5a18b898cd9c48a37240f45baffdf01dda971a9bb",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52"
+        ],
+        "concept": [
+          "concept:composition"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
+          "method_id": "fixed-readout-cell-first-realization",
+          "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8"
+        }
+      ]
+    },
+    {
       "id": "assertion:4cd49db21bf0702ecfb671e3e726470cdc6c6f27ca11ddca62e291fd92e97c71",
       "predicate": "revealed_constraint",
       "roles": {
@@ -42480,6 +43051,28 @@
           "path": "lab/factory/cultivation/runs/maint:CURATOR-open-d08a9822-7f10-8333-b2ee-b52578546530-r584/d08a9822-7f10-8333-b2ee-b52578546530/METHODS.json",
           "method_id": "lift-class-quotient",
           "method_sha256": "383ee31114e8366a2dcc772953453e0963e6e9dac2d3ae4c1321a0aa99b667c2"
+        }
+      ]
+    },
+    {
+      "id": "assertion:5265808627998516d63591146a7686a11f6c51c1413f53cf04e71ffb00672c53",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52"
+        ],
+        "concept": [
+          "concept:operator"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
+          "method_id": "fixed-readout-cell-first-realization",
+          "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8"
         }
       ]
     },
@@ -43164,6 +43757,30 @@
       "selection": "declined",
       "outcome": "inapplicable",
       "relationship": "recorded disposition; a declined candidate is not an application"
+    },
+    {
+      "id": "assertion:596418e03ee3dec26adfab285ded5a8da524163bf38da4ef2c96a3b3ce1e979d",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52"
+        ],
+        "concept": [
+          "concept:exact-arithmetic"
+        ]
+      },
+      "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
+          "method_id": "fixed-readout-cell-first-realization",
+          "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
       "id": "assertion:59f4dcff3d2b1546594467a94af0b15fda9502aa0e9ecf470afee8261d04605e",
@@ -43995,6 +44612,30 @@
       "asserted_by": "W1",
       "recorded_at": "2026-11-28T20:15:18.556430Z",
       "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:5fb9456125cb31b65ad7a20e60b5eda8e44594c3a2bedefcc0dfbd9fc8bbe182",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52"
+        ],
+        "concept": [
+          "concept:rank"
+        ]
+      },
+      "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
+          "method_id": "fixed-readout-cell-first-realization",
+          "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
       "id": "assertion:5ff894ba700e0f2e6b3e2cd9c9b7f8f9273098be1775d2a934f313ca6f4624ee",
@@ -47008,6 +47649,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:7c7e869003391622b2864c61cde19f6778cbfac64aa25438d2e1e3bbaa8d4540",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:2d69e9b0e3abfcf76236c3b2521c0a6e6175f1404ca259ad1e5849c3b46b8c67"
+        ],
+        "artifact": [
+          "artifact:885eb60aa696902681ce54d2a0bb96e726a251af89c9a3b29cd6e811f421809f"
+        ],
+        "question": [
+          "question:residual-lstm-clock-transport"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+        "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-12-12T08:13:00.256438Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:7d0795441d58d078adbdb13bccbc741468cc9210f0ee2291071084e03c38c16c",
       "predicate": "reported_in",
       "roles": {
@@ -47508,6 +48173,30 @@
           "method_sha256": "b931723ebb1b02700f91b92991c3538d23bf55a2bee2078fb4d7effd83ff5db4"
         }
       ]
+    },
+    {
+      "id": "assertion:8172c22ea98ce126dfc5221f668a8e1fb78dde8cbf98c704f61db7352b66ae3b",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:a017ee78f6b80c7fe10857d5a3fd2edfdc88e960c370f7cee2fa2d602004010f"
+        ],
+        "artifact": [
+          "artifact:885eb60aa696902681ce54d2a0bb96e726a251af89c9a3b29cd6e811f421809f"
+        ],
+        "question": [
+          "question:residual-lstm-clock-transport"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+        "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-12-12T08:13:00.256438Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:818e5d239e6848b23798789bbd1a30b7b772599acc9b2687e5e235f219902855",
@@ -51582,6 +52271,28 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:ab9bb12c34ea55a44d9576aa921f3c5dd59bd9b937294df538b039be31f4c921",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52"
+        ],
+        "concept": [
+          "concept:rank"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
+          "method_id": "fixed-readout-cell-first-realization",
+          "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8"
+        }
+      ]
+    },
+    {
       "id": "assertion:abdff21b72cc37b70663fa6de03c41f4967be3542c56073e5eb95dfca004c7b0",
       "predicate": "reported_in",
       "roles": {
@@ -51629,6 +52340,30 @@
           "path": "lab/factory/reviews/RH26-C1-R-be086608/W2-RH26-C1R-20261124T1425Z-v1/REPORT.md"
         }
       ]
+    },
+    {
+      "id": "assertion:ac55d0f42416d697d8247f3d58343ace1f462bd7f6d788e8496211b583f3fff1",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52"
+        ],
+        "concept": [
+          "concept:memory"
+        ]
+      },
+      "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
+          "method_id": "fixed-readout-cell-first-realization",
+          "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
       "id": "assertion:ac8d704ef74c1f2f88c8aa65821086a114a3f56411f0975fa2d47e78368146b6",
@@ -51872,6 +52607,30 @@
       "asserted_by": "W3",
       "recorded_at": "2026-12-02T07:52:59.140154Z",
       "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:af02dbe23f554473e4336d116fb8515319401a030232474dea5f3a529a8f30c4",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52"
+        ],
+        "concept": [
+          "concept:operator"
+        ]
+      },
+      "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
+          "method_id": "fixed-readout-cell-first-realization",
+          "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
       "id": "assertion:af2b6f369bae442f3078dc22f8895b56f6217283fbe929588b90faa74d314f99",
@@ -52392,6 +53151,30 @@
       },
       "asserted_by": "W3",
       "recorded_at": "2026-12-02T07:52:59.140154Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:b40ffb99d88e72dd85a8a88d846ef1eb656eb8a3d03d8b4b73c67526b5b0dfd7",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:1da8b1f567ed567c20eef0198f6fe01cf413533c4a6f2e527c31a3b73386f0a3"
+        ],
+        "artifact": [
+          "artifact:885eb60aa696902681ce54d2a0bb96e726a251af89c9a3b29cd6e811f421809f"
+        ],
+        "question": [
+          "question:residual-lstm-clock-transport"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+        "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-12-12T08:13:00.256438Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -55768,6 +56551,28 @@
       ]
     },
     {
+      "id": "assertion:d7d4b397a31246c4b6946898417d1b269ac044fb02e2d20faa096ab71f9046b3",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52"
+        ],
+        "concept": [
+          "concept:memory"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
+          "method_id": "fixed-readout-cell-first-realization",
+          "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8"
+        }
+      ]
+    },
+    {
       "id": "assertion:d880e429f94000b398d18f653acaf1bcdc5f725bdc1264c9bd0095a336fbf907",
       "predicate": "operation_context",
       "roles": {
@@ -55814,6 +56619,28 @@
       "asserted_by": "W2",
       "recorded_at": "2026-12-02T12:26:27.297882Z",
       "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:d8a90512b2090a20dc5058a8380b53abafa18955a051761f8826ca892772f862",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52"
+        ],
+        "concept": [
+          "concept:dynamics"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
+          "method_id": "fixed-readout-cell-first-realization",
+          "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8"
+        }
+      ]
     },
     {
       "id": "assertion:d8ae5e7f49f3828547f57c698ef3dcabc9b3fb297f1906d1d65721c0fa797f21",
@@ -59419,6 +60246,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "38de89587bfe936fa5898c1adf5e6f7bc6046b262bd8b129079adc29a790cccb",
-  "content_sha256": "477e7dc66299e306b21c6c915ae9e6ed82becfcea6555a406d3595779296a685"
+  "methods_digest": "a4091a4140c5aab5683ca4409f8624725c3697ae4a108b339c85fa11da21ec6e",
+  "content_sha256": "c68f1c3b700194eb5ce8328f51d2679eaf8c1e566511dd70b4c427fc8fc44f03"
 }

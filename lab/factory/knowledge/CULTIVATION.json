@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 1913,
+  "revision": 1914,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -82,16 +82,28 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-12-12T10:41:41.509830Z",
+    "enabled": true,
+    "epoch": "6e8c730509109c8d4b1922fd661daae4615ad313a578c46439618a72a69a507a",
+    "generation": 113,
+    "hours": 12,
+    "reason": "progress",
+    "recovery_action": "restore",
+    "recovery_task_id": "maint:CURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "inventory_policy_version": 2,
-    "epoch": "6e8c730509109c8d4b1922fd661daae4615ad313a578c46439618a72a69a507a",
+    "epoch": "316313ca89e01bd7d4961242bf5b1e6983f9f8b66d20920e79bf0e8e94076a9e",
     "evidence_epoch": "b46e3489b0678f662709bf984c3c7ef3ef6f1a99d9c9fce7daf0e7ff14a54f3e",
-    "catalog_digest": "a4091a4140c5aab5683ca4409f8624725c3697ae4a108b339c85fa11da21ec6e",
+    "catalog_digest": "83854f9dda8c0de7daeeacf503a42e9239266b0a1a9a24a2e8b265afb18dc3ff",
     "items": [
       {
-        "id": "audit:method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52",
-        "mode": "audit",
+        "id": "prospect:method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52",
+        "mode": "prospect",
         "method_ref": {
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
@@ -100,7 +112,7 @@
           "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8"
         },
         "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
-        "review_state": "unassessed-extraction",
+        "review_state": "supported-within-scope",
         "contributors": [
           "W1"
         ],
@@ -112,8 +124,8 @@
           }
         ],
         "priority": 0,
-        "inspection_fingerprint": "79b65aa569cb7f7185e2eb893b0856e369a8f7c629c3f83cfcf7152791bab42b",
-        "previously_inspected": false,
+        "inspection_fingerprint": "ccfd312636e379e8500109771987555d76908f86bf542c738ab63ea2700534ff",
+        "previously_inspected": true,
         "status": "eligible",
         "falsifier": "Contrary existing evidence or an unstated guard invalidates the stated scope.",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
@@ -125,26 +137,6 @@
     "unresolved_references": 0
   },
   "recent_passes": [
-    {
-      "artifact": {
-        "branch": "research/project-coordination",
-        "commit": "412f3a3b3c69e7fe4229622bf42989d6d858b7a3",
-        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-c572292f-e798-832d-a632-d70aaac0420c-r1460/c572292f-e798-832d-a632-d70aaac0420c/CULTIVATION.json",
-        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-c572292f-e798-832d-a632-d70aaac0420c-r1460/c572292f-e798-832d-a632-d70aaac0420c/METHODS.json",
-        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-c572292f-e798-832d-a632-d70aaac0420c-r1460/c572292f-e798-832d-a632-d70aaac0420c/REPORT.md",
-        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-c572292f-e798-832d-a632-d70aaac0420c-r1460/c572292f-e798-832d-a632-d70aaac0420c/RESULT.json"
-      },
-      "coverage_complete": true,
-      "epoch": "679eab8d40b2d132e39b6195b24ff1703ba65955c013a69ab07dea935d7eeb9a",
-      "experiment_tasks": [],
-      "hours": 1,
-      "mode": "prospect",
-      "outcome": "waiting-for-research",
-      "remaining_eligible": 1,
-      "review_tasks": [],
-      "task_id": "maint:CURATOR-open-c572292f-e798-832d-a632-d70aaac0420c-r1460",
-      "useful": false
-    },
     {
       "artifact": {
         "branch": "research/project-coordination",
@@ -364,23 +356,32 @@
       "review_tasks": [],
       "task_id": "maint:CURATOR-open-0d194979-edc4-8323-a4df-a27f06d1b9b3-r1904",
       "useful": false
+    },
+    {
+      "artifact": {
+        "branch": "research/project-coordination",
+        "commit": "934fa6e45efd8bdde23148152d26fbe80351a6ca",
+        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910/14b5cdf9-d03b-427a-aba5-433557c243af/CULTIVATION.json",
+        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910/14b5cdf9-d03b-427a-aba5-433557c243af/METHODS.json",
+        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910/14b5cdf9-d03b-427a-aba5-433557c243af/REPORT.md",
+        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910/14b5cdf9-d03b-427a-aba5-433557c243af/RESULT.json"
+      },
+      "coverage_complete": true,
+      "epoch": "6e8c730509109c8d4b1922fd661daae4615ad313a578c46439618a72a69a507a",
+      "experiment_tasks": [],
+      "hours": 12,
+      "mode": "audit",
+      "outcome": "progress",
+      "remaining_eligible": 0,
+      "review_tasks": [],
+      "task_id": "maint:CURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910",
+      "useful": true
     }
   ],
   "request_lineage": {},
   "noops": [],
-  "admissions": [
-    {
-      "task_id": "maint:CURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910",
-      "worker_id": "CURATOR",
-      "pool": "maintenance",
-      "kind": "maintenance",
-      "admission_status": "held",
-      "accepted_checkpoints": 0,
-      "progress_status": "no-checkpoint-recorded",
-      "runtime_status": "not-established-by-admission"
-    }
-  ],
+  "admissions": [],
   "inventory_status": "current",
-  "inventory_source_revision": 1913,
-  "inventory_catalog_sha256": "a4091a4140c5aab5683ca4409f8624725c3697ae4a108b339c85fa11da21ec6e"
+  "inventory_source_revision": 1914,
+  "inventory_catalog_sha256": "83854f9dda8c0de7daeeacf503a42e9239266b0a1a9a24a2e8b265afb18dc3ff"
 }

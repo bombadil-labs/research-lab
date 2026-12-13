@@ -1,8 +1,8 @@
 {
   "schema": "lab-discovery-backlog-v1",
   "authority": "proposal-only",
-  "version": 16,
-  "updated_at": "2026-12-12T14:24:10.409834Z",
+  "version": 17,
+  "updated_at": "2026-12-13T14:09:14.044682Z",
   "items": {
     "discovery:9966e36ce8568bbb7b63ef6e": {
       "id": "discovery:9966e36ce8568bbb7b63ef6e",
@@ -3449,114 +3449,133 @@
           "source_version": "unverified",
           "claim_status": "preprint",
           "disposition": "new"
+        },
+        {
+          "scan_id": "SCOUT-20261213-four-lane-v1",
+          "observed_at": "2026-12-13T14:08:00.640Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "4e39720311cef6397a71c8f8f205da7749435870",
+            "path": "lab/factory/discovery/scans/SCOUT-20261213-four-lane-v1.json",
+            "blob_sha": "19aff22635cf876fc1eb564c4fbee3f94d3c17fe"
+          },
+          "candidate_digest": "914115966c5f2de3f06bcd2ed646fb2e3e978f8719f6647096606cd04ee10ded",
+          "source_id": "arxiv:2612.00966",
+          "source_version": "v1",
+          "claim_status": "preprint",
+          "disposition": "updated"
         }
       ],
       "current": {
         "source": {
           "id": "arxiv:2612.00966",
           "title": "Mapping of Binary Cellular Automata to Synchronous Update Dynamics of Ising Models with Nonlinear Feedback",
-          "version": "unverified",
-          "url": "https://arxiv.org/abs/2612.00966",
+          "url": "https://arxiv.org/html/2612.00966v1",
+          "version": "v1",
           "published_at": "2026-12-01",
-          "accessed_at": "2026-12-09T14:13:58.160Z",
-          "locator": "Zhu and Chen; mirror-indexed author abstract and submission metadata only; original arXiv abs and exact v1 HTML inaccessible.",
-          "primary_read": "abstract-only",
-          "confidence": "uncertain"
+          "accessed_at": "2026-12-13T14:08:00.640Z",
+          "locator": "Zi-Heng Zhu and Yu Chen; \u00a7III.2 equations 8\u20139, \u00a7III.3 equations 11\u201313, \u00a7IV equations 16\u201317, \u00a7V and Appendix A eq.19; exact v1 HTML inspected.",
+          "primary_read": "full-text",
+          "confidence": "primary-inspected"
         },
         "claim_status": "preprint",
-        "aliases": [],
-        "source_claim": "Indexed abstract reports an exact representation of finite-neighborhood binary CA by synchronous Ising-type fields with state-dependent symmetric couplings where a local triangle is available. Game of Life is given a compact quadratic field. The authors distinguish following a gradient from having one energy functional decrease along the evolution.",
-        "lab_inference": "Potentially useful counterexample to conflating representation-level gradient structure with trajectory-level Lyapunov structure. This would be a different consumer from stopped TANGENT26, namely conditional energy descent rather than first-order perturbation composition. No assertion of a physical equivalence or conserved energy.",
-        "prior_art_baseline": "Boolean threshold representations, spin systems and synchronous CA mappings are established; a configuration-dependent coupling changes the usual fixed-Hamiltonian contract. Novelty and exact hypotheses need source audit.",
+        "source_claim": "For an allowed coupling graph with a local triangle at each site, the authors construct symmetric state-dependent edge contributions realizing arbitrary finite-neighborhood target fields exactly, with off-target contributions canceling. Life has a four-term quadratic sign field and three-term coupling formula. The instantaneous frozen-coupling gradient is not a guarantee of joint synchronous descent, nor of descent of the configuration-dependent functional. The authors explicitly leave representation-independent coupling properties and inverse structure questions open.",
+        "lab_inference": "The existence construction embeds the target rule in the couplings and should not by itself be considered a new explanatory operation. The interesting target is whether a restricted coupling family supports an invariant or distinguishes useful rule structure independently of the chosen representation. The global-versus-local cost negative from ET26 is a guard, not a new reason to rerun its grid; no physical equilibrium claim.",
+        "prior_art_baseline": "Boolean multilinear interpolation, threshold representations, synchronous spin updates and fixed-Hamiltonian Lyapunov conditions are known. Need compare nullspace freedom in coupling representation and ordinary Boolean sign-margin diagnostics before claiming new leverage.",
         "contribution_kind": "method",
         "concepts": [
-          "cellular automata",
           "dynamics",
-          "representation change",
-          "state-dependent coupling",
-          "Lyapunov function"
+          "operator",
+          "boolean-lift",
+          "adequacy",
+          "information-loss",
+          "composition"
         ],
         "algorithm_anchors": [
-          "Boolean polynomial lift",
+          "Boolean M\u00f6bius transform",
           "operator-change-of-representation",
-          "representation-interface-gate"
+          "representation-interface-gate",
+          "sign-margin bound"
         ],
         "standing_question_ids": [
           "SQ-GROOVY-DYNAMICS",
-          "SQ-CONSTRUCTIVE-TRANSFER"
+          "SQ-CONSTRUCTIVE-TRANSFER",
+          "SQ-CAPACITY-REPRESENTATION"
         ],
         "mappings": [
           {
-            "from": "local binary CA rule",
-            "to": "configuration-dependent synchronous Ising-type fields",
-            "relation": "Source-reported representation, provisional until primary retrieval.",
+            "from": "local binary CA field",
+            "to": "symmetric configuration-dependent edge couplings",
+            "relation": "Exact synchronous sign-field realization on allowed triangles, with compact Life-specific representation.",
             "preconditions": [
-              "Allowed local triangle and synchronous update per abstract; recover exact field and coupling definitions before any test."
+              "Synchronous read-before-write update; allowed local triangle for each site for general construction; finite-neighborhood fields; nonzero sign margin."
             ],
             "losses": [
-              "Does not establish fixed Hamiltonian, physical equilibrium, asynchronous equivalence or global energy monotonicity."
+              "Target field is supplied; coupling representation not unique or minimal; no fixed-energy monotonicity, asynchronous equivalence or physical equilibrium follows."
             ]
           }
         ],
         "wetness": {
           "axes": {
             "memory_futurity": {
-              "level": 1,
-              "rationale": "History relevance not established; dynamics retains current configuration."
+              "level": 0,
+              "rationale": "No additional history variable supplied."
             },
             "remainder_closure": {
               "level": 2,
-              "rationale": "Difference between local gradient and global descent could expose missing contract."
+              "rationale": "Local gradient versus global descent is a sharp contract boundary."
             },
             "observer_representation": {
               "level": 3,
-              "rationale": "Explicit alternative realization of binary rule, pending verification."
+              "rationale": "Exact mapping with explicit representational nonuniqueness."
             },
             "compositional_structure": {
               "level": 2,
-              "rationale": "Synchronous composition is central but exact transport guard uninspected."
+              "rationale": "Off-target field cancellation composes; trajectory descent not preserved."
             },
             "cross_domain_transfer": {
               "level": 3,
-              "rationale": "Direct CA to statistical mechanics connection with a plausible negative boundary."
+              "rationale": "Useful prospective transfer or negative control between CA and spin models."
             }
           },
           "exclusions": {
             "frozen_short_cycle": {
               "status": "unknown",
-              "rationale": "Must separate nontrivial dynamics from fixed points and cycles."
+              "rationale": "Rule-level mapping alone does not distinguish short cycles."
             },
             "noise": {
               "status": "pass",
-              "rationale": "Deterministic rule mapping rather than noise claim, per indexed abstract."
+              "rationale": "Deterministic update identity."
             },
             "ahistorical": {
-              "status": "unknown",
-              "rationale": "No history-dependent behavior established."
+              "status": "not-applicable",
+              "rationale": "No memory claim; candidate is a representation method."
             },
             "trivial_reencoding": {
               "status": "unknown",
-              "rationale": "May only be re-encoding unless it enables a new analysis or useful obstruction."
+              "rationale": "Generic construction is re-encoding; only retain if a restricted representation supports additional analysis or an obstruction."
             }
           }
         },
         "first_test": {
-          "question": "Does the proposed mapping support an additional valid dynamical diagnostic, rather than reproducing truth tables?",
-          "test": "Retrieve primary manuscript; inspect exact conditions for field, symmetric couplings and update. Propose one source-supported rule and a fixed-Hamiltonian control to compare actual Lyapunov implications without rerunning prior CA grids.",
-          "control": "Direct CA local truth table and a genuine fixed-energy dynamics baseline; distinguish synchronous and asynchronous updates.",
-          "falsifier": "Archive if no additional diagnostic or obstruction beyond the ordinary rule encoding, or if claimed transfer relies on an unjustified fixed-energy assumption.",
-          "cost_estimate": "Unknown until source inspection; coupling construction, representation size, per-step update and verification cost must be included."
+          "question": "Can a restricted symmetric coupling representation supply a diagnostic not already given by Boolean fields?",
+          "test": "If approved, first audit one Life-specific or one elementary-rule coupling family and its allowed graph; freeze one diagnostic of representation freedom or descent and compare two exact coupling choices with identical target fields. No broad CA sweep or new derivation during scout.",
+          "control": "Direct truth table and sign-margin analysis, plus fixed-coupling synchronous versus sequential control where appropriate.",
+          "falsifier": "All proposed observables depend on arbitrary coupling choices, or reduce to direct Boolean field evaluation without useful obstruction or cost advantage.",
+          "cost_estimate": "Documentary scope initially bounded; representation construction, constraint solving, evaluation and verification costs unknown, no paid compute."
         },
-        "disposition": "watch",
-        "update_reason": "Adjacent statistical mechanics lead; original primary inaccessible, indexed abstract only and exact version unverified."
+        "disposition": "candidate",
+        "update_reason": "Material upgrade from Dec 9 unverified abstract watch to exact v1 primary text, including explicit triangle construction and source's stated nonuniqueness/gradient limitations.",
+        "aliases": []
       },
-      "observed_at": "2026-12-09T14:13:58.160Z",
+      "observed_at": "2026-12-13T14:08:00.640Z",
       "source_ref": {
         "repository": "bombadil-labs/research-lab",
         "branch": "research/discovery-scout",
-        "commit": "4730e09aaa7217126622c6c70ddfa9aeb1582b4f",
-        "path": "lab/factory/discovery/scans/SCOUT-20261209-four-lane-v1.json",
-        "blob_sha": "0539c976ebd3edac947143cd5cc1565fd31a99e1"
+        "commit": "4e39720311cef6397a71c8f8f205da7749435870",
+        "path": "lab/factory/discovery/scans/SCOUT-20261213-four-lane-v1.json",
+        "blob_sha": "19aff22635cf876fc1eb564c4fbee3f94d3c17fe"
       }
     },
     "discovery:88204d029765c7353813f600": {
@@ -5021,6 +5040,271 @@
         "commit": "ceadbc0d8a6ad98af53a0fe689fad921f3e097d6",
         "path": "lab/factory/discovery/scans/SCOUT-20261212-four-lane-v1.json",
         "blob_sha": "9193dbad769b8912ff573c8c832e4486d2507f6c"
+      }
+    },
+    "discovery:08da2e0e7bcbc18b7c0c9e49": {
+      "id": "discovery:08da2e0e7bcbc18b7c0c9e49",
+      "work_id": "arxiv:2612.15693",
+      "aliases": [],
+      "history": [
+        {
+          "scan_id": "SCOUT-20261213-four-lane-v1",
+          "observed_at": "2026-12-13T14:08:00.640Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "4e39720311cef6397a71c8f8f205da7749435870",
+            "path": "lab/factory/discovery/scans/SCOUT-20261213-four-lane-v1.json",
+            "blob_sha": "19aff22635cf876fc1eb564c4fbee3f94d3c17fe"
+          },
+          "candidate_digest": "7ab2d354ad317b425be8db2c7c1800b183f4c804cd1cc46711ea5ca66493fa7d",
+          "source_id": "arxiv:2612.15693",
+          "source_version": "v1",
+          "claim_status": "preprint",
+          "disposition": "new"
+        }
+      ],
+      "current": {
+        "source": {
+          "id": "arxiv:2612.15693",
+          "title": "An Outrageous Bijective Proof of the q,t-Symmetry Property of Macdonald Polynomials",
+          "url": "https://arxiv.org/html/2612.15693v1",
+          "version": "v1",
+          "published_at": "2026-12-09",
+          "accessed_at": "2026-12-13T14:08:00.640Z",
+          "locator": "Nicholas A. Loehr; abstract, introduction, Definition 15/Theorem 16 in \u00a75.5, \u00a75.6 outline and \u00a79 comparison; versioned HTML and official submission history inspected, not full proof verification.",
+          "primary_read": "full-text",
+          "confidence": "primary-inspected"
+        },
+        "claim_status": "preprint",
+        "source_claim": "Loehr presents a repaired explicit bijective proof of known q,t symmetry, using AI-suggested constructions but replacing steps whose bijectivity relied on algebraic counts. Theorem 16 allows cancellation of a signed weighted combinatorial scalar with a unique exposed unit under the specified support and local finiteness assumptions, via a geometric-series inverse and confluence. A leading term of the generating function alone does not ensure the combinatorial condition. The paper reports Hawkes independently announced a different bijective solution on the same day, and explicitly disclaims computational efficiency or new Macdonald properties.",
+        "lab_inference": "This is an unusually concrete constructive-transfer success and failure in one paper: decategorified equality is insufficient as an explicit operation witness; a richer signed carrier and structural guard make division available. A prospective reusable card for exposing units and lifting cancellation should distinguish existence from executable bijections and avoid importing the desired equality as an oracle. This is not a novel lab theorem.",
+        "prior_art_baseline": "Macdonald q,t identity already known; Haglund-Haiman-Loehr formulas, Garsia\u2013Milne involution principle, signed combinatorial matrix algebra and q-series geometric inversion predate this work. Hawkes alternative is reported by Loehr, not independently inspected here.",
+        "contribution_kind": "method",
+        "concepts": [
+          "algebra",
+          "composition",
+          "adequacy",
+          "information-loss",
+          "verification",
+          "prior-art"
+        ],
+        "algorithm_anchors": [
+          "Garsia\u2013Milne involution principle",
+          "combinatorial matrix algebra",
+          "geometric-series inversion",
+          "operator-change-of-representation"
+        ],
+        "standing_question_ids": [
+          "SQ-CONSTRUCTIVE-TRANSFER",
+          "SQ-CAPACITY-REPRESENTATION",
+          "SQ-DISCOVERY-UTILITY"
+        ],
+        "mappings": [
+          {
+            "from": "formal weighted polynomial equality",
+            "to": "explicit signed weighted cancellation and bijective division",
+            "relation": "Conditional constructive lift via exposed unit and confluence, not an automatic lift of every equality.",
+            "preconditions": [
+              "Locally finite signed weighted scalar with a unique exposed unit; remaining weights in appropriate cone; finite consumer T; supplied cancellation witness for ST."
+            ],
+            "losses": [
+              "Efficiency not established; raw polynomial coefficient cancellation forgets actual objects and pairing; not every exposed generating-function term gives an exposed combinatorial unit."
+            ]
+          }
+        ],
+        "wetness": {
+          "axes": {
+            "memory_futurity": {
+              "level": 0,
+              "rationale": "No temporal claim."
+            },
+            "remainder_closure": {
+              "level": 3,
+              "rationale": "Object-level cancellations can obstruct lifting even when the decategorified term appears invertible."
+            },
+            "observer_representation": {
+              "level": 3,
+              "rationale": "Signed carrier retains witnesses absent from coefficient equality."
+            },
+            "compositional_structure": {
+              "level": 3,
+              "rationale": "Explicit division and confluence compose under local finiteness guards."
+            },
+            "cross_domain_transfer": {
+              "level": 3,
+              "rationale": "Strong candidate for transferring guarded constructive cancellation to other combinatorial arguments."
+            }
+          },
+          "exclusions": {
+            "frozen_short_cycle": {
+              "status": "not-applicable",
+              "rationale": "Algebraic construction, no temporal memory assertion."
+            },
+            "noise": {
+              "status": "not-applicable",
+              "rationale": "Algebraic construction, no temporal memory assertion."
+            },
+            "ahistorical": {
+              "status": "not-applicable",
+              "rationale": "Algebraic construction, no temporal memory assertion."
+            },
+            "trivial_reencoding": {
+              "status": "pass",
+              "rationale": "Adds an explicit witness rather than just stating equal counts."
+            }
+          }
+        },
+        "first_test": {
+          "question": "Does exposed-unit cancellation supply a usable operation in an unrelated signed enumeration without assuming the target equality?",
+          "test": "After separate approval, first extract a source-faithful operation contract and select one small signed combinatorial determinant or generating-function identity outside Macdonald theory with explicit cancellation witness. Compare a prospective witness construction with established involution methods; include a case with a leading coefficient but no raw exposed unit. Stop if known methods fully subsume the contract.",
+          "control": "Ordinary coefficient proof as existence-only baseline and standard Garsia\u2013Milne bijective construction as constructive baseline.",
+          "falsifier": "Witness relies on counting the identity being proved, local finiteness fails, or no useful guard beyond established methods survives.",
+          "cost_estimate": "Initial documentary comparison one paper and two baselines; size of signed carrier, involution iterations, proof and verification effort unknown; no paid compute."
+        },
+        "disposition": "candidate",
+        "update_reason": "New versioned primary method with a rare documented AI proof repair and structural cancellation guard.",
+        "aliases": []
+      },
+      "observed_at": "2026-12-13T14:08:00.640Z",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "4e39720311cef6397a71c8f8f205da7749435870",
+        "path": "lab/factory/discovery/scans/SCOUT-20261213-four-lane-v1.json",
+        "blob_sha": "19aff22635cf876fc1eb564c4fbee3f94d3c17fe"
+      }
+    },
+    "discovery:4e624b3b78b290201256e655": {
+      "id": "discovery:4e624b3b78b290201256e655",
+      "work_id": "arxiv:2611.31795",
+      "aliases": [],
+      "history": [
+        {
+          "scan_id": "SCOUT-20261213-four-lane-v1",
+          "observed_at": "2026-12-13T14:08:00.640Z",
+          "source_ref": {
+            "repository": "bombadil-labs/research-lab",
+            "branch": "research/discovery-scout",
+            "commit": "4e39720311cef6397a71c8f8f205da7749435870",
+            "path": "lab/factory/discovery/scans/SCOUT-20261213-four-lane-v1.json",
+            "blob_sha": "19aff22635cf876fc1eb564c4fbee3f94d3c17fe"
+          },
+          "candidate_digest": "2cf6225c250778a99b15de278fdf6fc67a8bb4b49cfeac4ec5ee0190c3239d54",
+          "source_id": "arxiv:2611.31795",
+          "source_version": "unverified",
+          "claim_status": "preprint",
+          "disposition": "new"
+        }
+      ],
+      "current": {
+        "source": {
+          "id": "arxiv:2611.31795",
+          "title": "Constructive Causal Abstraction and a Case Study in Mechanistic Interpretability",
+          "url": "https://arxiv.org/abs/2611.31795",
+          "version": "unverified",
+          "published_at": "2026-11-24",
+          "accessed_at": "2026-12-13T14:08:00.640Z",
+          "locator": "Yuchen Zhu, Sergio Hernan Garrido Mejia, Dominik Janzing; unversioned official abs URL returned manuscript text, Definitions 3\u20135, \u00a75 Proposition 1 and Theorems 2\u20133, \u00a76 Theorem 4; version-specific HTML and abs retrieval failed.",
+          "primary_read": "full-text",
+          "confidence": "uncertain"
+        },
+        "claim_status": "preprint",
+        "source_claim": "Authors introduce a complementary variable q of microstate and noise to specify which implementations of a macro intervention are admissible. Definition 3 requires macro-target agreement and preservation of q. For a linear solvable SCM x=Ax+n, full-rank block aggregation P and chosen macro matrix Abar, Proposition 1 gives q=(PA-Abar P)x+Pn. Theorem 2 asserts agreement for interventions with at least one implementation; Theorem 3 supplies additional dimension and independence conditions for shift implementability. Keeping too much information can eliminate nontrivial implementations. Exact version unverified.",
+        "lab_inference": "The remainder here is not necessarily additional dynamic memory but an intervention contract: retaining a complementary quantity can make an operation well-defined, while over-retention may remove the operation. Distinct from OS26 passive/repertoire identity and ET26 directional locality: the target is intervention implementability, not CA quotient conversion or CLOCKLSTM finite-step transport. Potentially relevant to causal editing versus auditing, not evidence of a Kegan ladder.",
+        "prior_art_baseline": "Structural causal models, exact causal transformations, kernel-factorization criteria, intervention consistency and constrained control are established. Source novelty not assessed; fixed macro mechanism is supplied rather than discovered.",
+        "contribution_kind": "method",
+        "concepts": [
+          "adequacy",
+          "information-loss",
+          "operator",
+          "composition",
+          "response-quotient",
+          "verification"
+        ],
+        "algorithm_anchors": [
+          "quotient-obstruction",
+          "summary-collision",
+          "causal abstraction",
+          "kernel inclusion"
+        ],
+        "standing_question_ids": [
+          "SQ-CAPACITY-REPRESENTATION",
+          "SQ-CONSTRUCTIVE-TRANSFER"
+        ],
+        "mappings": [
+          {
+            "from": "micro causal model plus aggregation",
+            "to": "macro causal model with complementary noise coordinate",
+            "relation": "Proposed exact implementation-relative macro causal consistency, subject to existence and source assumptions.",
+            "preconditions": [
+              "Unique solutions; declared macro mechanism; preservation of complementary q under micro implementation; additional rank/dimension conditions for shifts."
+            ],
+            "losses": [
+              "Not generic unconstrained micro intervention equivalence; overly strict q can forbid nonzero macro actions; not automatically temporal memory or a learned macro model."
+            ]
+          }
+        ],
+        "wetness": {
+          "axes": {
+            "memory_futurity": {
+              "level": 1,
+              "rationale": "Complementary information can distinguish future interventions but no temporal history theorem."
+            },
+            "remainder_closure": {
+              "level": 3,
+              "rationale": "Explicit discarded-information contract can resolve implementation ambiguity."
+            },
+            "observer_representation": {
+              "level": 3,
+              "rationale": "Reciprocal dependence of macro representation and admissible operations."
+            },
+            "compositional_structure": {
+              "level": 2,
+              "rationale": "Intervention compatibility, general sequential composition not yet established."
+            },
+            "cross_domain_transfer": {
+              "level": 3,
+              "rationale": "Potential bridge from quotient adequacy to active causal control."
+            }
+          },
+          "exclusions": {
+            "frozen_short_cycle": {
+              "status": "not-applicable",
+              "rationale": "No cycle-dynamics claim."
+            },
+            "noise": {
+              "status": "not-applicable",
+              "rationale": "SCM exogenous noise is a modeled variable, not a complexity claim."
+            },
+            "ahistorical": {
+              "status": "not-applicable",
+              "rationale": "Intervention rather than temporal history criterion."
+            },
+            "trivial_reencoding": {
+              "status": "unknown",
+              "rationale": "Need distinguish actual realizability from supplying a chosen macro mechanism and reparameterizing."
+            }
+          }
+        },
+        "first_test": {
+          "question": "Does complementary-variable preservation produce a useful nonvacuous intervention contract in a small fixed causal consumer?",
+          "test": "First recover exact source version; then if approved freeze one linear SCM with aggregation and specified admissible micro shifts, compare target-only and q-preserving realizations plus an overrestrictive q control. No CA grid rerun.",
+          "control": "Ordinary linear constraint solve and target-only consistency; count nonempty implementations separately from effect agreement.",
+          "falsifier": "Consistency is vacuous because no desired intervention is realizable, or all useful conclusions follow from the ordinary constraint formulation with no additional leverage.",
+          "cost_estimate": "Document audit and exact rank comparison bounded initially; nonlinear solution and intervention search costs unknown."
+        },
+        "disposition": "watch",
+        "update_reason": "New work in rolling window; substantive manuscript loci recovered under unversioned URL, exact version-specific retrieval unavailable; watch only.",
+        "aliases": []
+      },
+      "observed_at": "2026-12-13T14:08:00.640Z",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "4e39720311cef6397a71c8f8f205da7749435870",
+        "path": "lab/factory/discovery/scans/SCOUT-20261213-four-lane-v1.json",
+        "blob_sha": "19aff22635cf876fc1eb564c4fbee3f94d3c17fe"
       }
     }
   },
@@ -6865,6 +7149,134 @@
         "path": "lab/factory/DISCOVERY.json",
         "blob_sha": "b825de87ce89d9fdec253291f8f145d3edabda0f"
       }
+    },
+    "SCOUT-20261213-four-lane-v1": {
+      "schema": "lab-discovery-receipt-v1",
+      "scan_id": "SCOUT-20261213-four-lane-v1",
+      "status": "accepted",
+      "scan_digest": "9c41504bdbf03df4e49f5314ea446c1f768d32fafc42217309835707c8275645",
+      "source_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "branch": "research/discovery-scout",
+        "commit": "4e39720311cef6397a71c8f8f205da7749435870",
+        "path": "lab/factory/discovery/scans/SCOUT-20261213-four-lane-v1.json",
+        "blob_sha": "19aff22635cf876fc1eb564c4fbee3f94d3c17fe"
+      },
+      "recorded_at": "2026-12-13T14:09:14.044682Z",
+      "backlog_version": 17,
+      "counts": {
+        "new": 2,
+        "updated": 1,
+        "unchanged": 0,
+        "stale": 0,
+        "blocked_reopen": 0
+      },
+      "coverage": {
+        "window_start": "2026-11-13T14:05:17Z",
+        "window_end": "2026-12-13T14:08:00.640Z",
+        "status": "partial",
+        "queries": [
+          "arxiv December 2026 mathematical representation change constructive algorithms symmetry obstruction category after:2026-11-13",
+          "arxiv December 2026 structured state space discrete sampling exact realization composition recurrent networks memory",
+          "arxiv December 2026 cellular automata coarse graining observer memory noncommutation dynamics",
+          "arxiv December 2026 Mori Zwanzig memory closure predictive state representation reduction",
+          "December 2026 primary research collective biological computation adaptive memory morphogenesis",
+          "arxiv December 2026 mechanistic interpretability compositional reasoning causal abstraction circuit representation",
+          "arxiv 2612.15264 2612.15257 2612.16837 correction withdrawal revision",
+          "arxiv December 2026 algorithm synthesis constructive operation composition mathematical proof search"
+        ],
+        "primary_sources_checked": 8,
+        "limitations": [
+          "Pinned POOL revision 1944 running and CONTROL/ADMISSION/DISCOVERY enabled. All 16 original scan filenames match embedded receipts. Dec 12 standalone accepted at 14:24:10 UTC matching original commit; no pending original. No successful watermark, bounded rolling bootstrap window; Nov 6\u201313 prior partial interval remains an explicit gap.",
+          "All four lanes attempted in eight queries; no suitable new adjacent biological source recovered, adjacent mechanistic/causal abstraction yielded a lead. Search results sparse and uneven; no RH-specific query or comprehensive RH coverage claimed.",
+          "Eight primary works inspected or attempted: 2612.15693, 2611.31795, 2612.03340, 2611.07396, 2612.15264, 2612.15257, 2612.16837, 2612.00966. DHO and role-aware circuit HTML inaccessible; role-aware abs also inaccessible. Causal abstraction unversioned abs returned manuscript text but exact-version HTML and abs failed. Other indexed hits triaged only.",
+          "Official histories for Noether, Oda and van Stein show v1 only without displayed adverse notice. Loehr official v1 history inspected; independent Hawkes result reported by Loehr not inspected. No comprehensive correction/retraction check. Source access timestamps rounded to scan assembly, selected loci not independent proof verification.",
+          "Read open standing questions, pinned CLOCKLSTM26 packet, OS26 and ET26 terminal syntheses, methods and graph indexes (44 methods, 53 concepts, 1108 nodes). CLOCKLSTM26 result review pending; no interference. Focused on distinct structural/causal contracts and one source upgrade, not a redundant finite-step study. No experiments, derivations, downloaded research code or activation."
+        ],
+        "context_refs": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "754405ba0b8679548dc3537a96689b74abee9a05",
+            "path": "lab/factory/CONTROL.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "754405ba0b8679548dc3537a96689b74abee9a05",
+            "path": "lab/factory/ADMISSION.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "754405ba0b8679548dc3537a96689b74abee9a05",
+            "path": "lab/factory/DISCOVERY.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "754405ba0b8679548dc3537a96689b74abee9a05",
+            "path": "lab/factory/engine/DISCOVERY.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "754405ba0b8679548dc3537a96689b74abee9a05",
+            "path": "lab/factory/engine/GATEWAY_RELIABILITY.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "754405ba0b8679548dc3537a96689b74abee9a05",
+            "path": "lab/factory/engine/WORKER_HANDOFF.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "754405ba0b8679548dc3537a96689b74abee9a05",
+            "path": "lab/factory/engine/discovery.py"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "754405ba0b8679548dc3537a96689b74abee9a05",
+            "path": "lab/factory/STANDING_QUESTIONS.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "cee45a3a88294536dc75013945124347460fc72e",
+            "path": "lab/factory/POOL.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "cee45a3a88294536dc75013945124347460fc72e",
+            "path": "lab/factory/discovery/BACKLOG.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "cee45a3a88294536dc75013945124347460fc72e",
+            "path": "lab/factory/knowledge/METHODS.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "cee45a3a88294536dc75013945124347460fc72e",
+            "path": "lab/factory/knowledge/GRAPH.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "3690ee85bddf5d2062762f76b8b2dc89f2bf51f3",
+            "path": "lab/factory/decisions/plan:residual-lstm-clock-transport:W2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/PACKET-CLOCKLSTM26-A1.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "288ba4ec5ca463fedbf5fa6abe49a77c16449caa",
+            "path": "lab/factory/decisions/OS26-AUDIT-R-0b7d6e3a-S/W2-OS26-terminal-synthesis-20261201-r842-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "39c9a12ef94bafb77873364ccd1a20d4aa993568",
+            "path": "lab/factory/decisions/ET26-PILOT-R-aa78b45b-S/W2-ET26-PILOT-synthesis-20261202-r873-v1/REPORT.md"
+          }
+        ]
+      },
+      "policy_ref": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "754405ba0b8679548dc3537a96689b74abee9a05",
+        "path": "lab/factory/DISCOVERY.json",
+        "blob_sha": "b825de87ce89d9fdec253291f8f145d3edabda0f"
+      }
     }
   },
   "ranking": [
@@ -6935,6 +7347,12 @@
       "pareto_tier": 3
     },
     {
+      "id": "discovery:08da2e0e7bcbc18b7c0c9e49",
+      "readiness": "ready-to-scope",
+      "pareto_scope": "ready-to-scope",
+      "pareto_tier": 3
+    },
+    {
       "id": "discovery:88204d029765c7353813f600",
       "readiness": "ready-to-scope",
       "pareto_scope": "ready-to-scope",
@@ -6983,6 +7401,12 @@
       "pareto_tier": 5
     },
     {
+      "id": "discovery:d6b0241870d7d2a1eaebf4de",
+      "readiness": "ready-to-scope",
+      "pareto_scope": "ready-to-scope",
+      "pareto_tier": 6
+    },
+    {
       "id": "discovery:ffa71e305634ddd1904708bb",
       "readiness": "ready-to-scope",
       "pareto_scope": "ready-to-scope",
@@ -7019,7 +7443,7 @@
       "pareto_tier": 2
     },
     {
-      "id": "discovery:d6b0241870d7d2a1eaebf4de",
+      "id": "discovery:4e624b3b78b290201256e655",
       "readiness": "watch",
       "pareto_scope": "watch",
       "pareto_tier": 2
@@ -7102,5 +7526,5 @@
     },
     "policy_digest": "73442ffce7e2820301df98e3e32297b34150c43641766d567c9e73a8626020b4"
   },
-  "digest": "0f0d96d8b2faa959fab0ab033e91bd9d6363394bc5c27fbb56a6336945ac813a"
+  "digest": "7b452a33995de0a4f1c5f29498c815a332c742fac6030b3c94371018645eb65e"
 }

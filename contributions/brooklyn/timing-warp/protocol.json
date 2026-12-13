@@ -1,0 +1,17 @@
+{
+  "declared_before_outcomes": true,
+  "purpose": "Timestamp-label representability for a declared shared-warp output class; no audio efficacy or perceptual claim",
+  "recording_selection": "See timing-gmd-selection-protocol-20261213.md; one deterministically selected public recorded performance",
+  "window_seconds": [0, 8],
+  "events": "All positive-velocity MIDI note-on events in inclusive window; retain exact original performed times as targets, not claims of optimal groove",
+  "midi_timing": "Exact rational integration of ticks and tempo changes via mido.merge_tracks; reject SMPTE division",
+  "seeds": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  "randomization": "SHA256 of arm:seed:index; first eight bytes unsigned big-endian modulo21, minus10, yielding integers -10..10",
+  "common_map": "Piecewise-linear input corruption with knots every250ms on [0,8s]; endpoint displacements zero, interior displacement in integer milliseconds -10..10. Apply same map to every event. Its inverse is a feasibility control by construction.",
+  "independent_event": "Independent indexed event displacement q/10 times min(10ms,t,8s-t), q in -10..10; includes boundary taper to keep events in window. This is event jitter, not a recovered stem renderer.",
+  "output_warp_slopes": ["1/2", "2"],
+  "fixed_anchors": [["0", "0"], ["8", "8"]],
+  "target_halfwidth_seconds": ["0", "1/500", "1/200", "1/100"],
+  "report": "Per-arm/seed/tolerance exact feasibility; validate constructed witnesses; retain one independently checked pair certificate for each infeasible case where available. Counts summarize augmentation draws on ONE recording only.",
+  "stopping_rule": "Run this frozen grid once; do not tune seeds, window, amplitudes, slopes or tolerances after seeing results. If source unavailable/short/empty, report limitation rather than silently substitute."
+}

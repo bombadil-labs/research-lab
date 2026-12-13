@@ -1,0 +1,39 @@
+# Can one shared time warp represent the correction labels?
+
+External contributor preparation, not an admitted lab experiment or independent lab assessment.
+
+Brooklyn's original aim was a "structured timing denoiser": learned timing correction that preserves structured groove, layer offsets and rubato, using synthetic timing corruption for training. That aim is contributor-reported historical provenance; the original chat is not supplied here. **One shared scalar input-to-output time map** is our narrower modeling choice, not a requirement attributed to Brooklyn.
+
+The representative claim is exact: finite timestamp target intervals admit a continuous piecewise-linear shared warp with slopes in `[ell, u]`, `0 < ell <= u`, precisely when the interval recurrence in [MODEL.md](MODEL.md) remains nonempty. The supplied rational checker returns either a warp witness or an original-constraint contradiction. Independent event jitter can create labels outside this output class; training a stronger model within the same class cannot remove that representability failure. This is elementary interval feasibility, not a novelty claim.
+
+## Frozen recorded-MIDI example
+
+One deterministically selected Groove MIDI Dataset performance supplies 79 positive-velocity note-on timestamps in the inclusive first eight seconds. These performed times are targets, not claims of optimal groove. We apply synthetic corruptions, with 16 fixed seeds per arm, fixed endpoints `0 -> 0`, `8 -> 8`, output slopes `[1/2, 2]`, and the exact protocol in [protocol.json](protocol.json). Selection was frozen separately in [the selection protocol](timing-gmd-selection-protocol-20261213.md).
+
+| Target interval halfwidth | Common-map corruption: feasible / 16 | Independent-event corruption: feasible / 16 |
+| --- | ---: | ---: |
+| 0 ms | 16 | 0 |
+| 2 ms | 16 | 0 |
+| 5 ms | 16 | 2 |
+| 10 ms | 16 | 16 |
+
+All 82 accepted cases have checked rational witnesses; all 46 rejected cases have directly checked pairs of original constraints. The common-map arm has a representable inverse by construction. At 10 ms the identity map is a predetermined control for both arms. Counts are a finite annotation audit, not population failure rates, a trained-model benchmark, an audio experiment, or perceptual evidence. No source stems or rendered audio are supplied; MIDI pitches denote articulations, not independent stems. This does not settle the original timing-correction research question.
+
+## Reproduce
+
+From this directory, use Python with `mido==1.3.3` installed (the supplied run used Python 3.14.2). Run without `-O`, because the unchanged checker and runner use assertions for verification:
+
+```text
+python timing_warp_audit.py --self-test
+python run_timing_gmd_audit.py
+```
+
+The first command needs only the standard library and checks eight examples, 125 cases against an exact vertex-enumeration oracle, three corrupted certificates and seven invalid inputs. The second parses the supplied MIDI, verifies its hash, and writes ignored `data/augmentation-results.json` with all inputs, witnesses and contradiction pairs. [results-summary.json](results-summary.json) retains compact counts and source/code pins, not the million-byte generated report. Its generated-report hash records this supplied run; differing newline conventions can change output bytes without changing the parsed scientific content. No archive download is required.
+
+Please check the recurrence and certificates, reproduce the frozen counts, and assess whether a shared warp is the appropriate output restriction for the originating question. A per-layer correction model is a different question. Maintainers retain registration and reviewer-eligibility decisions.
+
+## Data, source and contributors
+
+The byte-identical 8,484-byte MIDI is redistributed from the [Groove MIDI Dataset](https://magenta.tensorflow.org/datasets/groove), Google LLC, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Cite Jon Gillick, Adam Roberts, Jesse Engel, Douglas Eck and David Bamman, [*Learning to Groove with Inverse Sequence Transformations*, ICML 2019](https://proceedings.mlr.press/v97/gillick19a.html). Original filename: `drummer1/session1/100_neworleans-secondline_94_beat_4-4.mid`. We renamed the copy `selected-performance.mid` without changing its bytes; corruptions are generated separately. The distributed dataset already normalizes MIDI tracks/channels. The archive URL/hash, source filename, license and selection metadata remain in [data/selection-receipt.json](data/selection-receipt.json). Local executable/module paths were removed; the original metadata CSV and archive are not included, so independently checking the selection ranking requires those upstream inputs.
+
+Brooklyn supplied the original aim. Within source session `codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a`, `/root` set the protocol, implemented the runner and coordinated import; `/root/derivative_audit` derived the recurrence, implemented the checker and checked saved result arithmetic; `/root/codec_design_review` recovered primary sources, selected the public MIDI and provided preparation QA; `/root/continuation` packaged the files and reproduced the portable layout. These are contributor declarations, not lab identities or a determination of reviewer independence. The core checker is unchanged; the runner differs only in input-path layout. The frozen protocols retain their original bytes.

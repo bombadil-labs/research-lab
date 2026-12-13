@@ -2,7 +2,14 @@
 
 External contributor preparation, not an admitted lab experiment or independent lab assessment.
 
-Latest experiment: [observed-event correction without supplied phase](prediction/observed-correction/README.md) increased the prespecified mean relative timing MSE by 48.41816% on ten newly selected recordings: three recording means improved and seven worsened. The specified privileged-correspondence reference also worsened its aggregate. Both changed untouched performed timestamps. This is a negative result for the frozen annotation estimator, not a general failure of timing denoising or a perceptual result.
+Latest experiment: [causal recent-history adaptation](prediction/recent-adaptation/README.md)
+improves over its matched STATIC model on five of nine further recordings and
+worsens four. The prespecified complete-cohort aggregate is withheld because
+one drummer has no remaining eligible recording. Both fitted arms change clean
+inputs; a large repair can still lose to identity. This is a mixed annotation
+result, not an established timing denoiser or perceptual benefit.
+
+Earlier [observed-event correction without supplied phase](prediction/observed-correction/README.md) increased the prespecified mean relative timing MSE by 48.41816% on ten newly selected recordings: three recording means improved and seven worsened. The specified privileged-correspondence reference also worsened its aggregate. Both changed untouched performed timestamps. This is a negative result for the frozen annotation estimator, not a general failure of timing denoising or a perceptual result.
 
 Earlier control: [phase refinement versus pitch-only timing on eight other recordings](prediction/phase-control/README.md) gives five improvements and three deteriorations, with a descriptive 5.08294% mean relative MSE gain. Supplied clock/correspondence and within-record fitting remain explicit; no universal or perceptual benefit is claimed. Its task, comparator and cohort differ from the new correction experiment.
 

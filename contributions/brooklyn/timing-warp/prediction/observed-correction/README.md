@@ -6,6 +6,13 @@ Brooklyn's larger question is structured timing denoising while preserving inten
 
 The [saved-output failure analysis](FAILURE-ANALYSIS.md) decomposes the excess error and specifies what clipping and a stronger interval-based abstention rule would actually guarantee. It fits no new model and leaves all original outcomes unchanged.
 
+A separate [causal recent-history comparison](../recent-adaptation/README.md)
+now tests one scalar-offset adaptation on nine further recordings. Five
+recording means improve over its matched STATIC arm and four worsen; the
+prespecified complete-cohort aggregate is withheld because one drummer has no
+remaining eligible recording. That cohort and comparison do not revise the
+negative result reported here.
+
 Ten Groove MIDI recordings were selected by metadata before scores, excluding previously selected recordings. Each received two fixed pseudorandom jitter sequences, uniformly drawn in integer microseconds from -10,000 through +10,000. Training uses corrupted timestamps in `[0,16)` seconds; scoring uses those in `[16,32)`. The ordinary model receives only timestamp/pitch pairs. Its fixed period search, one slot reassignment and training-only residual groups are specified in [protocol.md](protocol.md). A separate reference receives pristine MIDI slots; its advantage includes correspondence as well as clock information. Known corruption variance and a 16-slot template remain explicit side information.
 
 The primary statistic averages two relative MSE improvements within each recording, then weights recordings equally. Negative values mean worse than leaving timestamps unchanged. All 20 recording/seed cases completed; `PASS` means protocol/eligibility completion, not improvement.

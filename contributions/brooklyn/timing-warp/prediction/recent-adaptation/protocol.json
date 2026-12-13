@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "frozen_utc": "2026-12-13 14:21:03 UTC",
+  "question": "Does a causal recent-history scalar offset improve the fixed observed-event correction model on new recordings?",
+  "base_producer_sha256": "ba56ac0d141303b96be18df4145c227442f106008db3b81cf1342944ec457871",
+  "archive_sha256": "651cbc524ffb891be1a3e46d89dc82a1cecb09a57c748c7b45b844c4841dcc1e",
+  "csv_sha256": "3e17eef2f18012c0160c183ad5b106964eb429876cceb1eee1b746def4e6b11b",
+  "selection": {
+    "exclusions": "All members in separately frozen exclusions.json, including earlier selections and cumulative excluded lists; ledger hash frozen by selection receipt before MIDI parsing.",
+    "eligibility": "Metadata split=train, beat_type=beat, time_signature=4-4, session has no eval ignoring case, finite BPM>0, finite duration>=40 seconds.",
+    "rule": "For every drummer in CSV choose lexicographically smallest midi_filename among eligible unexcluded rows. Hash raw chosen bytes without parsing; write exclusive selection receipt before run. No replacement for failure or missing eligibility.",
+    "macro": "Require every drummer selected, both seeds PASS, all relevant denominators positive; otherwise withhold complete-cohort macro."
+  },
+  "seeds": [
+    2026121301,
+    2026121302
+  ],
+  "jitter": "Pinned base scheme: random.Random(int SHA256(member:seed)); draw integer microseconds uniformly in [-10000,10000] in source event order. Convert clean rational seconds plus jitter to float; sort observed/source_index. Retain collisions.",
+  "loader": "Reuse pinned base load_midi unchanged; evaluator-only tempo/ticks/identities never enter model calls.",
+  "training_seconds": [
+    0,
+    16
+  ],
+  "test_seconds": [
+    16,
+    32
+  ],
+  "intervals": "Half-open intervals. Minimum32 noisy training and32 noisy test observations, nonempty clean control. No posthoc exclusion.",
+  "model": "Fit pinned base fit_inferred once on training timestamp/pitch pairs. STATIC uses pinned predict unchanged. Clock, slot rule, groups, means, variances and gains remain fixed for both arms.",
+  "updates_seconds": [
+    16,
+    20,
+    24,
+    28
+  ],
+  "history_seconds": 8,
+  "minimum_eligible_history": 16,
+  "offset": "At b use eligible raw pairs in [b-8,b), evaluated with final fixed prediction rule. mu=A+H*slot+group.mean. Offset=mean(y-mu)recent minus mean(y-mu)eligible original training using same final rule. If fewer16 recent eligible or no eligible training, offset0. No corrected outputs in history.",
+  "prediction": "For y in[b,b+4), RECENT=STATIC.value+STATIC.alpha*offset_b; identity fallback alpha0. Updates exclude events at b and later. Output follows current observation without future lookahead/waiting; equal-time batches get identical prior state. No clipping or gate tuning.",
+  "clean_control": "Same noisy training model; history noisy training[0,16) then pristine observations with clean times[16,32). Score pristine suffix. At b16 only noisy pre16 history available. Report source IDs repeated or omitted versus a pristine[0,32) stream; do not deduplicate using evaluator IDs. This stitched control is not a separate natural take.",
+  "aliases": {
+    "initial_periods": "Primary reuses exact original model. Alternates primary final H/2 and2H, in that order, only if within[.075,.300]. Exact identical initial periods marked duplicate; no tolerance pruning.",
+    "fit": "For alternate h take circular mean phase h*atan2(sum sin(2pi*t/h),sum cos(2pi*t/h))/(2pi). Nearest floor(x+.5), OLS, nearest reassignment, second OLS, then pinned group_table using second labels. Final H outside[.075,.300] or degenerate => retain STOP/reason. No outcome-based refit.",
+    "report": "Retain successful models and noisy/clean STATIC/RECENT prediction arrays with offsets. Retain out-of-range/STOP branches. Flag exact final-H equality and full-core-model equality(A,H,training_slots,groups) with primary separately, keep branches. Per-event min/max successful RECENT predictions including primary. No test-target selection; bank incomplete, ranges not calibrated."
+  },
+  "metrics": "For each population/arm count,MSE,MAE,max absolute change from observed,fraction moved>1ms. Primary percase=(MSE_STATIC-MSE_RECENT)/MSE_STATIC; mean2seeds perrecord then equalrecord macro. Also noisy relative gains vsidentity, null ifzero denominator. Clean identity MSE0 retained without relative division. Report perrecord signs; no iid pvalues.",
+  "stop": "Retain every selected STOP. No parameter sweep, replacement, alias cherry-picking or retune after outcomes. Positive vsSTATIC but negative vsidentity is less-bad repair, not efficacy. Clean damage separate without hidden utility weighting.",
+  "scope": "Average-risk observed-event annotation in known MIDI archive, not forecasting, all-compatible rhythm inference, audio/perception, unseen-drummer generalization or pointwise safety.",
+  "attribution": "Brooklyn agenda; Google LLC Groove MIDI v1.0.0, CC BY4.0; Gillick et al. ICML2019. Preparation codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a."
+}

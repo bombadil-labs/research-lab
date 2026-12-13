@@ -1,0 +1,133 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "transfer-cost-and-causal-cones",
+  "claims": [
+    {
+      "id": "CAUSAL26-A2-exact-swap",
+      "statement": "For T>=4m+k-2, encoded swap optimum is max((6m+1)k,(8m-2)k-(4m-6)max(0,T-6m)), infeasible earlier; disjoint partitions and causal cut lower bounds match a full-duplex split-routing schedule even against arbitrary deterministic coding.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "A1 fixed non-induced grid graph; m even>=4, k=1..2m",
+        "clock": "integer ticks, bit arrives next tick",
+        "metric": "all directed scheduled bit-hops",
+        "outputs": "designated pairs at adjacent terminal/predecessor sites; ordinary workspace unrestricted"
+      },
+      "assumptions": [
+        "Only s knows X initially; other initial state fixed; deterministic zero-error causal coding; schedule independent of X; full duplex one bit per directed unit edge each tick; no free nonlocal operations."
+      ],
+      "limitations": [
+        "Unreviewed written argument; no formal proof compilation or experiments. Novelty not established.",
+        "Exact fixed physical A1 graph, even m>=4, integer 1<=k<=2m, deterministic input-independent binary schedule, full duplex, free local computation/storage, exact source word; no arbitrary graph/CA or physical c claim.",
+        "Shear intermediate band is bounded, not solved exactly; promise-specific local reset not global reversible implementation; no forced inverse cost lower bound with arbitrary informative workspace.",
+        "Primary prior-art checks limited; specified CA v4 and cs/0503064v2 exact endpoints inaccessible this wake. A1's reviewed geometric cut does not establish tensor-protocol equivalence."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3f39c63c5c24268ef5c3ded5eb6ea81119e78253",
+          "path": "lab/factory/work/CAUSAL26-A2/83715e91-8bf4-430b-9cd1-34e8db61a8ac/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "4f48b5bca142f533c2c120fd813a5ef7539bf6bf",
+          "path": "lab/factory/decisions/CAUSAL26-A1-R-e20a52b3-S/97e1b3da-0cb6-4f51-bc50-665880d48c83/PACKET-CAUSAL26-A2.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "db92ef3a13017dd124579db476e5309babb52d7b",
+          "path": "lab/factory/work/CAUSAL26-A1/42daa11b-8bf1-4b45-8669-fefab73ca61f/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "bddea4d010d64070e3536a4f9b715459b6b28afe",
+          "path": "lab/factory/reviews/CAUSAL26-A1-R-e20a52b3/W2-CAUSAL26-review-c8f7b9d2-6af1-4f12-b891-9a12de02c753/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "CAUSAL26-A2-shear-bounded",
+      "statement": "Shear needs X at all four port sites. Earliest time 4m+k-1; traffic exactly 8mk for feasible T<6m and exactly (6m+1)k when T>=6m+ceil(k/2). For intervening T, q=max(0,T-6m), q0=max(0,T-6m+1), upper 8mk-(2m-1)min(k,2q); lower max(C_sw,C_0,4mk+(4m-2)(k-q)_++2(k-q0)_+). Remaining gap <=2q+2; strict encoded-only cost differences under same radius.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "A1 fixed non-induced grid graph; m even>=4, k=1..2m",
+        "clock": "integer ticks, bit arrives next tick",
+        "metric": "all directed scheduled bit-hops",
+        "outputs": "designated pairs at adjacent terminal/predecessor sites; ordinary workspace unrestricted"
+      },
+      "assumptions": [
+        "Only s knows X initially; other initial state fixed; deterministic zero-error causal coding; schedule independent of X; full duplex one bit per directed unit edge each tick; no free nonlocal operations."
+      ],
+      "limitations": [
+        "Unreviewed written argument; no formal proof compilation or experiments. Novelty not established.",
+        "Exact fixed physical A1 graph, even m>=4, integer 1<=k<=2m, deterministic input-independent binary schedule, full duplex, free local computation/storage, exact source word; no arbitrary graph/CA or physical c claim.",
+        "Shear intermediate band is bounded, not solved exactly; promise-specific local reset not global reversible implementation; no forced inverse cost lower bound with arbitrary informative workspace.",
+        "Primary prior-art checks limited; specified CA v4 and cs/0503064v2 exact endpoints inaccessible this wake. A1's reviewed geometric cut does not establish tensor-protocol equivalence."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3f39c63c5c24268ef5c3ded5eb6ea81119e78253",
+          "path": "lab/factory/work/CAUSAL26-A2/83715e91-8bf4-430b-9cd1-34e8db61a8ac/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "4f48b5bca142f533c2c120fd813a5ef7539bf6bf",
+          "path": "lab/factory/decisions/CAUSAL26-A1-R-e20a52b3-S/97e1b3da-0cb6-4f51-bc50-665880d48c83/PACKET-CAUSAL26-A2.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "db92ef3a13017dd124579db476e5309babb52d7b",
+          "path": "lab/factory/work/CAUSAL26-A1/42daa11b-8bf1-4b45-8669-fefab73ca61f/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "bddea4d010d64070e3536a4f9b715459b6b28afe",
+          "path": "lab/factory/reviews/CAUSAL26-A1-R-e20a52b3/W2-CAUSAL26-review-c8f7b9d2-6af1-4f12-b891-9a12de02c753/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "CAUSAL26-A2-priced-observer",
+      "statement": "Moving both output sites one hop nearer source reduces fastest swap time by one tick, but increases minimum traffic by k and delays its first attainment by one tick relative to canonical A1. Swap and shear have the same radius/inverse radius and min traffic but distinct tight joint frontiers. Original-observer optimum is unchanged when no encoding is mandated; promised direct-link conversion gives C_sw(T+k),C_sh(T+k)<=C_0(T)+2k, C_0(T+k)<=C_sw(T)+2k and C_0(T)<=C_sh(T) with free promise-specific reset.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "A1 fixed non-induced grid graph; m even>=4, k=1..2m",
+        "clock": "integer ticks, bit arrives next tick",
+        "metric": "all directed scheduled bit-hops",
+        "outputs": "designated pairs at adjacent terminal/predecessor sites; ordinary workspace unrestricted"
+      },
+      "assumptions": [
+        "Only s knows X initially; other initial state fixed; deterministic zero-error causal coding; schedule independent of X; full duplex one bit per directed unit edge each tick; no free nonlocal operations."
+      ],
+      "limitations": [
+        "Unreviewed written argument; no formal proof compilation or experiments. Novelty not established.",
+        "Exact fixed physical A1 graph, even m>=4, integer 1<=k<=2m, deterministic input-independent binary schedule, full duplex, free local computation/storage, exact source word; no arbitrary graph/CA or physical c claim.",
+        "Shear intermediate band is bounded, not solved exactly; promise-specific local reset not global reversible implementation; no forced inverse cost lower bound with arbitrary informative workspace.",
+        "Primary prior-art checks limited; specified CA v4 and cs/0503064v2 exact endpoints inaccessible this wake. A1's reviewed geometric cut does not establish tensor-protocol equivalence."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3f39c63c5c24268ef5c3ded5eb6ea81119e78253",
+          "path": "lab/factory/work/CAUSAL26-A2/83715e91-8bf4-430b-9cd1-34e8db61a8ac/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "4f48b5bca142f533c2c120fd813a5ef7539bf6bf",
+          "path": "lab/factory/decisions/CAUSAL26-A1-R-e20a52b3-S/97e1b3da-0cb6-4f51-bc50-665880d48c83/PACKET-CAUSAL26-A2.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "db92ef3a13017dd124579db476e5309babb52d7b",
+          "path": "lab/factory/work/CAUSAL26-A1/42daa11b-8bf1-4b45-8669-fefab73ca61f/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "bddea4d010d64070e3536a4f9b715459b6b28afe",
+          "path": "lab/factory/reviews/CAUSAL26-A1-R-e20a52b3/W2-CAUSAL26-review-c8f7b9d2-6af1-4f12-b891-9a12de02c753/REPORT.md"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

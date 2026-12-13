@@ -6539,6 +6539,92 @@
       ]
     },
     {
+      "revision_id": "method:bd68b8deb04b5b355c6ba5f7808a114fd72062a3b195cc31da8a642569c39c84",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "239f3f028719918e3360589bb09ae992de970a06",
+        "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/METHODS.json",
+        "method_id": "rule90-quadratic-discrepancy-peeling",
+        "method_sha256": "e79c2237b3078cf4e8f7709120b087b1d1725eef9a64ea20456e6dae2456bb05"
+      },
+      "method": {
+        "id": "rule90-quadratic-discrepancy-peeling",
+        "title": "Invert Rule 90 quadratic discrepancy by maximal pair-span peeling",
+        "kind": "algorithm",
+        "purpose": "Decide realizability and reconstruct a minimum-radius representative for a prescribed local quadratic discrepancy.",
+        "scope": "Full two-sided binary shift F2^Z; fixed E=S^-1+S; single scalar finite-local zero-preserving equivariant observer; target zero-preserving ANF of degree <=2; unrestricted observer degree by top-degree survival lemma.",
+        "inputs": "Finite squarefree target ANF, singleton and pair coefficients.",
+        "outputs": "Unique quadratic observer representative modulo additive kernel or nonzero terminal residual; minimum radius and essential index set for realizable targets.",
+        "procedure": "Peel all current pairs of greatest separation >=3, shifting both endpoints inward by one to reconstruct source coefficients. XOR each exact defect, including reversal at distance one and singleton collision at two. Repeat until maximum separation <=2; accept iff residual is zero. Verify returned representative by direct expansion. For nonzero success read minimum radius from reconstructed quadratic supports; use zero observer for zero target.",
+        "concepts": [
+          "algebra",
+          "composition",
+          "graph-support"
+        ],
+        "aliases": [
+          "quadratic inverse Groovy",
+          "pair-span elimination"
+        ],
+        "preconditions": [
+          {
+            "key": "full_binary_shift",
+            "equals": true,
+            "meaning": "Full two-sided binary shift, all finite words independent."
+          },
+          {
+            "key": "finite_radius_scalar_observer",
+            "equals": true,
+            "meaning": "One fixed finite-local scalar zero-preserving equivariant observer without hidden tracks."
+          },
+          {
+            "key": "rule90_quadratic_target",
+            "equals": true,
+            "meaning": "Rule 90 base, target finite ANF of degree at most two and zero constant."
+          }
+        ],
+        "assumptions": [
+          "Characteristic two; unique squarefree ANF; exact equality; degree survival lemma and additive kernel."
+        ],
+        "limitations": [
+          "No higher-degree target classification; no periodic or other base extension; no measured complexity advantage."
+        ],
+        "failure_modes": [
+          "Dropping singleton collision or adjacent reversal",
+          "Using a fixed radius matrix as all-radius proof",
+          "Ignoring degree collisions or aliasing on rings"
+        ],
+        "evidence_level": "written-argument",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
+            "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/PROOF.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
+            "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/checks.json"
+          }
+        ],
+        "mappings": [],
+        "algorithm_anchors": []
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "239f3f028719918e3360589bb09ae992de970a06",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/METHODS.json"
+        },
+        "task_id": "INVGR26-A2",
+        "contributors": [
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "revision_id": "method:c117f42bdfe39c779cbdfa4969f7cbfbffc275a532a03caf8f9687c78265be45",
       "definition_ref": {
         "repository": "bombadil-labs/ym-frontier-lab",
@@ -16904,6 +16990,92 @@
         "authority": "advisory-only"
       },
       {
+        "id": "operation-card:bd68b8deb04b5b355c6ba5f7808a114fd72062a3b195cc31da8a642569c39c84",
+        "method_revision_id": "method:bd68b8deb04b5b355c6ba5f7808a114fd72062a3b195cc31da8a642569c39c84",
+        "definition_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "239f3f028719918e3360589bb09ae992de970a06",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/METHODS.json",
+          "method_id": "rule90-quadratic-discrepancy-peeling",
+          "method_sha256": "e79c2237b3078cf4e8f7709120b087b1d1725eef9a64ea20456e6dae2456bb05"
+        },
+        "title": "Invert Rule 90 quadratic discrepancy by maximal pair-span peeling",
+        "method_kind": "algorithm",
+        "purpose": "Decide realizability and reconstruct a minimum-radius representative for a prescribed local quadratic discrepancy.",
+        "scope": "Full two-sided binary shift F2^Z; fixed E=S^-1+S; single scalar finite-local zero-preserving equivariant observer; target zero-preserving ANF of degree <=2; unrestricted observer degree by top-degree survival lemma.",
+        "inputs": "Finite squarefree target ANF, singleton and pair coefficients.",
+        "outputs": "Unique quadratic observer representative modulo additive kernel or nonzero terminal residual; minimum radius and essential index set for realizable targets.",
+        "procedure": "Peel all current pairs of greatest separation >=3, shifting both endpoints inward by one to reconstruct source coefficients. XOR each exact defect, including reversal at distance one and singleton collision at two. Repeat until maximum separation <=2; accept iff residual is zero. Verify returned representative by direct expansion. For nonzero success read minimum radius from reconstructed quadratic supports; use zero observer for zero target.",
+        "preconditions": [
+          {
+            "key": "full_binary_shift",
+            "equals": true,
+            "meaning": "Full two-sided binary shift, all finite words independent."
+          },
+          {
+            "key": "finite_radius_scalar_observer",
+            "equals": true,
+            "meaning": "One fixed finite-local scalar zero-preserving equivariant observer without hidden tracks."
+          },
+          {
+            "key": "rule90_quadratic_target",
+            "equals": true,
+            "meaning": "Rule 90 base, target finite ANF of degree at most two and zero constant."
+          }
+        ],
+        "assumptions": [
+          "Characteristic two; unique squarefree ANF; exact equality; degree survival lemma and additive kernel."
+        ],
+        "limitations": [
+          "No higher-degree target classification; no periodic or other base extension; no measured complexity advantage."
+        ],
+        "failure_modes": [
+          "Dropping singleton collision or adjacent reversal",
+          "Using a fixed radius matrix as all-radius proof",
+          "Ignoring degree collisions or aliasing on rings"
+        ],
+        "context_concepts": [
+          "algebra",
+          "composition",
+          "graph-support"
+        ],
+        "mappings": [],
+        "transports": [],
+        "composition": null,
+        "revision_of": null,
+        "revision_relation": null,
+        "method_review_state": "unassessed-extraction",
+        "evidence_level": "written-argument",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
+            "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/PROOF.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
+            "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/checks.json"
+          }
+        ],
+        "origin": {
+          "artifact": {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "239f3f028719918e3360589bb09ae992de970a06",
+            "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/METHODS.json"
+          },
+          "task_id": "INVGR26-A2",
+          "contributors": [
+            "W2"
+          ],
+          "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+        },
+        "assessment_ids": [],
+        "use_ids": [],
+        "projection": "exact-method-view",
+        "authority": "advisory-only"
+      },
+      {
         "id": "operation-card:c117f42bdfe39c779cbdfa4969f7cbfbffc275a532a03caf8f9687c78265be45",
         "method_revision_id": "method:c117f42bdfe39c779cbdfa4969f7cbfbffc275a532a03caf8f9687c78265be45",
         "definition_ref": {
@@ -17914,7 +18086,7 @@
         "authority": "advisory-only"
       }
     ],
-    "content_sha256": "9d7ca2602014a1e5fd43488d6c7d7415673fac91856b154cc8bfa1cb82f54390"
+    "content_sha256": "6a4a0a49307c19e7d407e2ff190ed44204e5cb925e002dca387983195b862462"
   },
-  "content_sha256": "a6fbad812600c6b78867079604e22d20f959d069382dc7c84e08c7a539e79311"
+  "content_sha256": "8b050d840c66a95dbad3cb5df9137840344409e9271889c523e8dcff921684d6"
 }

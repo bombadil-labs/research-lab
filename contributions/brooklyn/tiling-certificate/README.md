@@ -1,5 +1,15 @@
 # Exact obstructions for a four-prime tiling family
 
+**A genuine high-threshold gap:** [an explicit balanced partition](HIGH-THRESHOLD-HOLES.md)
+at `(d1,d2,d3)=(10865,1505,77785)` omits all four difference shells
+`(3,2,4,d)`, `d=1,2,3,4`. All four families have exactly equal color blocks;
+the argument includes every within-family and cross-family pair. These are
+actual missing premises of the central certificate, so its existing spatial
+zero proof cannot simply be extended to this case. This supplies no
+positive-definite weak complement and does not settle the remaining threshold
+case. Run `python tiling_high_threshold_holes.py` for exact count and residue
+checks; the written proof handles the unenumerated set and all pair types.
+
 **Low-threshold region:** [a new 175-shell certificate](LOW-THRESHOLD-REGION.md)
 forces order-N Fourier vanishing for every equal partition at the fixed
 primes when `1928 <= d1 <= 68919` and `1 <= d3 <= 3697`, with any

@@ -1,5 +1,11 @@
 # Wider threshold coverage from the existing exact certificates
 
+Subsequent high-threshold result: [HIGH-THRESHOLD-HOLES.md](HIGH-THRESHOLD-HOLES.md)
+constructs a legal equal partition at `(10865,1505,77785)` with all four
+`(3,2,4,d)` shells absent. That case remains outside the proved exclusion
+regions; this construction shows a genuine gap in the central certificate's
+premises, not a positive-definite weak complement.
+
 Subsequent result: [LOW-THRESHOLD-REGION.md](LOW-THRESHOLD-REGION.md)
 adds `1928<=d1<=68919`, `1<=d3<=3697`, with arbitrary admissible d2.
 It closes the example `(10865,1505,47)` in the remaining-region discussion

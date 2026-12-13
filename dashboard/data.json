@@ -2,37 +2,37 @@
   "schema": "bombadil-observatory-v1",
   "meta": {
     "repository": "bombadil-labs/research-lab",
-    "coordination_commit": "c084f4166fb85e538deef0ac266212d1fb1b6da2",
+    "coordination_commit": "34ee1c014ba2b4770ae42b89a2ef4f76f6465938",
     "main_commit": "932645bf284fddcbff3734c398ac0d008bc005f1",
-    "revision": 1908,
-    "snapshot_at": "2026-12-12T03:46:45-05:00",
-    "state_updated_at": "2026-12-12T08:43:19.360725Z",
-    "evidence_at": "2026-12-12T08:13:00.256438Z",
-    "last_result_at": "2026-12-12T08:13:00.256438Z",
-    "feed_total": 498,
+    "revision": 1934,
+    "snapshot_at": "2026-12-12T21:34:46Z",
+    "state_updated_at": "2026-12-12T21:32:49.068235Z",
+    "evidence_at": "2026-12-12T17:54:19.539048Z",
+    "last_result_at": "2026-12-12T20:49:45.362261Z",
+    "feed_total": 505,
     "feed_limit": 60,
     "feed_count": 60,
     "sources": [
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "c084f4166fb85e538deef0ac266212d1fb1b6da2",
+        "commit": "34ee1c014ba2b4770ae42b89a2ef4f76f6465938",
         "path": "lab/factory/POOL.json",
         "label": "Canonical queue",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/c084f4166fb85e538deef0ac266212d1fb1b6da2/lab/factory/POOL.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/34ee1c014ba2b4770ae42b89a2ef4f76f6465938/lab/factory/POOL.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "c084f4166fb85e538deef0ac266212d1fb1b6da2",
+        "commit": "34ee1c014ba2b4770ae42b89a2ef4f76f6465938",
         "path": "lab/factory/knowledge/METHODS.json",
         "label": "Method catalog",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/c084f4166fb85e538deef0ac266212d1fb1b6da2/lab/factory/knowledge/METHODS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/34ee1c014ba2b4770ae42b89a2ef4f76f6465938/lab/factory/knowledge/METHODS.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "c084f4166fb85e538deef0ac266212d1fb1b6da2",
+        "commit": "34ee1c014ba2b4770ae42b89a2ef4f76f6465938",
         "path": "lab/factory/knowledge/GRAPH.json",
         "label": "Knowledge graph",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/c084f4166fb85e538deef0ac266212d1fb1b6da2/lab/factory/knowledge/GRAPH.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/34ee1c014ba2b4770ae42b89a2ef4f76f6465938/lab/factory/knowledge/GRAPH.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
@@ -54,13 +54,13 @@
     "enabled": true,
     "approval_gate": "approved",
     "counts": {
-      "programs_total": 86,
+      "programs_total": 87,
       "programs_open": 1,
-      "tasks_total": 574,
+      "tasks_total": 580,
       "tasks_ready": 1,
-      "tasks_admitted": 1,
+      "tasks_admitted": 0,
       "tasks_blocked": 0,
-      "tasks_completed": 568,
+      "tasks_completed": 575,
       "review_pending": 1,
       "accepted_checkpoints": 0,
       "pending_effects": 1
@@ -76,7 +76,7 @@
         "capacity": 2
       },
       "maintenance": {
-        "admitted": 1,
+        "admitted": 0,
         "capacity": 1
       },
       "visitor": {
@@ -88,11 +88,11 @@
       {
         "id": "CURATOR",
         "role": "maintenance",
-        "state": "admitted",
-        "task_id": "maint:CURATOR-open-0d194979-edc4-8323-a4df-a27f06d1b9b3-r1904",
+        "state": "unassigned",
+        "task_id": null,
         "runtime": "unknown",
         "progress_at": null,
-        "checkpoint_count": 0
+        "checkpoint_count": null
       },
       {
         "id": "HEALTH",
@@ -212,74 +212,14 @@
   },
   "programs": [
     {
-      "id": "residual-lstm-clock-transport",
-      "code": "LAB",
-      "title": "Residual Lstm Clock Transport",
-      "domain": "Discrete dynamical systems, structured state-space realization and numerical analysis",
-      "status": "review_pending",
-      "standing_project": false,
-      "phase": "Review ready",
-      "summary": "supported-with-scope",
-      "task_ids": [
-        "plan:residual-lstm-clock-transport:W2-select-CLOCKLSTM26-A-r1896-0722-v1",
-        "CLOCKLSTM26-A1",
-        "CLOCKLSTM26-A1-R-c0b33778"
-      ],
-      "active_tasks": [
-        "CLOCKLSTM26-A1-R-c0b33778"
-      ],
-      "latest_at": "2026-12-12T08:13:00.256438Z",
-      "latest_finding": {
-        "title": "One source/proof-design checkpoint followed by exact independent review. Pin Gottwald eqs.3–8, 10–11, 22–28 and IV.3/A.1. At fixed input and c*=0 freeze the actual finite-step linearization (cell update first, residual hidden update second) for general m, not the continuum generator. For integer k>=2 compare F_dt^k with a single native step at k*dt. Separate the original fixed-bias scaling, arbitrary legal reparameterization at the same dimension and an invertible linear fiber coordinate change ",
-        "summary": "supported-with-scope",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/c0b337789a9c8230d47d7cbf751ce28cd86cdd11/lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/REPORT.md",
-        "at": "2026-12-12T08:13:00.256438Z",
-        "type": "research"
-      },
-      "links": {
-        "packet": null,
-        "synthesis": null
-      },
-      "milestones": [
-        {
-          "id": "plan",
-          "label": "Plan",
-          "state": "recorded"
-        },
-        {
-          "id": "research",
-          "label": "Investigate",
-          "state": "recorded"
-        },
-        {
-          "id": "review",
-          "label": "Review",
-          "state": "pending"
-        },
-        {
-          "id": "synthesis",
-          "label": "Synthesize",
-          "state": "not-recorded"
-        }
-      ],
-      "standing_question_ids": [
-        "SQ-GROOVY-DYNAMICS",
-        "SQ-CONSTRUCTIVE-TRANSFER",
-        "SQ-CAPACITY-REPRESENTATION"
-      ],
-      "units_consumed": 1,
-      "units_limit": null,
-      "decision": null
-    },
-    {
       "id": "graph-validation",
       "code": "GRAPH",
       "title": "Graph Validation",
       "domain": "Existing-evidence maintenance of the admitted research method graph; bounded experiments by W1–W3 only to validate exact graph claims, guards, transports, representations and composition boundaries. No unrelated scientific agenda, stopped-question reopening, or HP26 activation.",
       "status": "ready",
       "standing_project": true,
-      "phase": "Maintenance admitted",
-      "summary": "Empty admitted audit inventory; waiting for outstanding admitted PORTTREE26-A1-R-920fb1b8 review, not quiet exhaustion.",
+      "phase": "Ready",
+      "summary": "inspected",
       "task_ids": [
         "maint:CURATOR-open-4fd844ec-b6c8-8333-a2f9-3b0b7c8f9bdc",
         "method-review:13d029ed1202b329d81532a2",
@@ -370,17 +310,17 @@
         "maint:CURATOR-open-02e8e747-c91c-832b-855b-fd3c10a57f17-r1741",
         "maint:CURATOR-open-1af00755-1484-832b-8d21-65a6ccd6130f-r1793",
         "maint:CURATOR-open-616538d1-3694-8323-9f29-a25a30197e49-r1846",
-        "maint:CURATOR-open-0d194979-edc4-8323-a4df-a27f06d1b9b3-r1904"
+        "maint:CURATOR-open-0d194979-edc4-8323-a4df-a27f06d1b9b3-r1904",
+        "maint:CURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910",
+        "maint:CURATOR-open-72ba525b-8efc-832f-a3e3-8afb0724798d-r1927"
       ],
-      "active_tasks": [
-        "maint:CURATOR-open-0d194979-edc4-8323-a4df-a27f06d1b9b3-r1904"
-      ],
-      "latest_at": "2026-12-11T20:43:03.954967Z",
+      "active_tasks": [],
+      "latest_at": "2026-12-12T20:49:45.362261Z",
       "latest_finding": {
         "title": "Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation.",
-        "summary": "Empty admitted audit inventory; waiting for outstanding admitted PORTTREE26-A1-R-920fb1b8 review, not quiet exhaustion.",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/0119ca50b0fb2cdad72c2fffee9fd142eeeca55e/lab/factory/cultivation/runs/maint%3ACURATOR-open-616538d1-3694-8323-9f29-a25a30197e49-r1846/a2684b99-af65-447f-bfd1-f21034cbfe22/REPORT.md",
-        "at": "2026-12-11T20:43:03.954967Z",
+        "summary": "inspected",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/9830a37c1071c01162ec8d71d054e401c8eb4707/lab/factory/cultivation/runs/maint%3ACURATOR-open-72ba525b-8efc-832f-a3e3-8afb0724798d-r1927/42b73632-4ca5-4040-a49c-ab705de90543/REPORT.md",
+        "at": "2026-12-12T20:49:45.362261Z",
         "type": "maintenance"
       },
       "links": {
@@ -413,6 +353,125 @@
       "units_consumed": 0,
       "units_limit": null,
       "decision": null
+    },
+    {
+      "id": "residual-lstm-clock-transport",
+      "code": "LAB",
+      "title": "Residual Lstm Clock Transport",
+      "domain": "Discrete dynamical systems, structured state-space realization and numerical analysis",
+      "status": "review_pending",
+      "standing_project": false,
+      "phase": "Review ready",
+      "summary": "supported-with-scope",
+      "task_ids": [
+        "plan:residual-lstm-clock-transport:W2-select-CLOCKLSTM26-A-r1896-0722-v1",
+        "CLOCKLSTM26-A1",
+        "CLOCKLSTM26-A1-R-c0b33778"
+      ],
+      "active_tasks": [
+        "CLOCKLSTM26-A1-R-c0b33778"
+      ],
+      "latest_at": "2026-12-12T08:13:00.256438Z",
+      "latest_finding": {
+        "title": "One source/proof-design checkpoint followed by exact independent review. Pin Gottwald eqs.3–8, 10–11, 22–28 and IV.3/A.1. At fixed input and c*=0 freeze the actual finite-step linearization (cell update first, residual hidden update second) for general m, not the continuum generator. For integer k>=2 compare F_dt^k with a single native step at k*dt. Separate the original fixed-bias scaling, arbitrary legal reparameterization at the same dimension and an invertible linear fiber coordinate change ",
+        "summary": "supported-with-scope",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/c0b337789a9c8230d47d7cbf751ce28cd86cdd11/lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/REPORT.md",
+        "at": "2026-12-12T08:13:00.256438Z",
+        "type": "research"
+      },
+      "links": {
+        "packet": null,
+        "synthesis": null
+      },
+      "milestones": [
+        {
+          "id": "plan",
+          "label": "Plan",
+          "state": "recorded"
+        },
+        {
+          "id": "research",
+          "label": "Investigate",
+          "state": "recorded"
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "state": "pending"
+        },
+        {
+          "id": "synthesis",
+          "label": "Synthesize",
+          "state": "not-recorded"
+        }
+      ],
+      "standing_question_ids": [
+        "SQ-GROOVY-DYNAMICS",
+        "SQ-CONSTRUCTIVE-TRANSFER",
+        "SQ-CAPACITY-REPRESENTATION"
+      ],
+      "units_consumed": 1,
+      "units_limit": null,
+      "decision": null
+    },
+    {
+      "id": "pasten-shared-arithmetic-derivatives",
+      "code": "LAB",
+      "title": "Pasten Shared Arithmetic Derivatives",
+      "domain": "Number theory / geometry of numbers / reciprocal capacity and representation indexing",
+      "status": "stopped",
+      "standing_project": false,
+      "phase": "Closed",
+      "summary": "correct-with-scope",
+      "task_ids": [
+        "plan:pasten-shared-arithmetic-derivatives:W1-intake-pasten-20261212-160820",
+        "PASTEN26-A1",
+        "PASTEN26-A1-R-69b8eb3a",
+        "PASTEN26-A1-R-69b8eb3a-S"
+      ],
+      "active_tasks": [],
+      "latest_at": "2026-12-12T17:54:19.539048Z",
+      "latest_finding": {
+        "title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+        "summary": "correct-with-scope",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/7bf2e708864c180d422b7a60dcd34011037e8a63/lab/factory/decisions/PASTEN26-A1-R-69b8eb3a-S/W3-PASTEN26-synthesis-20261212T1749Z-v1/REPORT.md",
+        "at": "2026-12-12T17:54:19.539048Z",
+        "type": "synthesis"
+      },
+      "links": {
+        "packet": null,
+        "synthesis": "https://github.com/bombadil-labs/research-lab/blob/7bf2e708864c180d422b7a60dcd34011037e8a63/lab/factory/decisions/PASTEN26-A1-R-69b8eb3a-S/W3-PASTEN26-synthesis-20261212T1749Z-v1/REPORT.md"
+      },
+      "milestones": [
+        {
+          "id": "plan",
+          "label": "Plan",
+          "state": "recorded"
+        },
+        {
+          "id": "research",
+          "label": "Investigate",
+          "state": "recorded"
+        },
+        {
+          "id": "review",
+          "label": "Review",
+          "state": "recorded"
+        },
+        {
+          "id": "synthesis",
+          "label": "Synthesize",
+          "state": "recorded"
+        }
+      ],
+      "standing_question_ids": [],
+      "units_consumed": 1,
+      "units_limit": null,
+      "decision": {
+        "action": "stop",
+        "at": "2026-12-12T17:54:19.539048Z",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/7bf2e708864c180d422b7a60dcd34011037e8a63/lab/factory/decisions/PASTEN26-A1-R-69b8eb3a-S/W3-PASTEN26-synthesis-20261212T1749Z-v1/REPORT.md"
+      }
     },
     {
       "id": "contraction-tree-reconfiguration-barrier",
@@ -566,7 +625,7 @@
       "active_tasks": [],
       "latest_at": "2026-12-11T17:32:29.069818Z",
       "latest_finding": {
-        "title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+        "title": "BRAIDLIFT26 A2 R 7cc129e0 S",
         "summary": "correct-with-scope",
         "url": "https://github.com/bombadil-labs/research-lab/blob/1f03c670dc3d6000488b341630b07ab3c06f8430/lab/factory/decisions/BRAIDLIFT26-A2-R-7cc129e0-S/W2-BRAIDLIFT26-A2-synthesis-0fd50d66-394b-432c-aff6-fcd8a7d6fbd8/REPORT.md",
         "at": "2026-12-11T17:32:29.069818Z",
@@ -41586,7 +41645,7 @@
     {
       "id": "BRAIDLIFT26-A1-R-ce466048-S",
       "question_id": "multiplication-constrained-braid-lifting",
-      "title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "title": "BRAIDLIFT26 A1 R Ce466048 S",
       "kind": "synthesis",
       "status": "completed",
       "canonical_status": "completed",
@@ -41599,7 +41658,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-11T16:36:30.831139Z",
       "progress_at": null,
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "correct-with-scope",
       "verdict": "correct-with-scope",
@@ -41645,12 +41704,12 @@
       "target_task": "",
       "target_commit": "",
       "priority": 30,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "BRAIDLIFT26-A2",
       "question_id": "multiplication-constrained-braid-lifting",
-      "title": "Execute only the frozen BRAIDLIFT26-A2 exact certificate and fixed-family linear obstruction checkpoint. Prefer W2 or W3 investigator to preserve W1 independence where possible, check actual provenance. No new quotient or lift class.",
+      "title": "BRAIDLIFT26 A2",
       "kind": "research",
       "status": "completed",
       "canonical_status": "completed",
@@ -41663,7 +41722,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-11T16:57:07.327328Z",
       "progress_at": "2026-12-11T16:54:49.933402Z",
-      "checkpoint_count": 1,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "supported-with-scope",
       "verdict": "supported-with-scope",
@@ -41711,8 +41770,8 @@
         "url": "https://github.com/bombadil-labs/research-lab/blob/210a49896ad01ae6133bed92756f886e38256825/lab/factory/reviews/BRAIDLIFT26-A2-R-7cc129e0/W1-BRAIDLIFT26-A2-review-8ecfe7af-b6f2-4b35-989e-815c038b516f/REPORT.md"
       },
       "blocker": "",
-      "stop": "One bounded validation/proof unit, subcap 120 CPU seconds, no external optimizer or paid compute. Stop for failed controls, known complete classification without useful application, lost product/quotient/fiber scope or unverified characterization. Preserve partial results. No automatic new family.",
-      "success": "Exact raw/reduced GF(2) certificates for the original split/nonsplit controls, independent replay/row verification, bounded fixed-family image/kernel characterization if justified, explicit primary-source comparison and end-to-end cost accounting. Independent review.",
+      "stop": "",
+      "success": "",
       "depends_on": [
         "BRAIDLIFT26-A1",
         "BRAIDLIFT26-A1-R-ce466048",
@@ -41726,7 +41785,7 @@
       "target_task": "",
       "target_commit": "",
       "priority": 30,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "BRAIDLIFT26-A2-R-7cc129e0",
@@ -41744,7 +41803,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-11T17:07:04.056723Z",
       "progress_at": "2026-12-11T17:03:15.504215Z",
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "correct-with-scope",
       "verdict": "correct-with-scope",
@@ -41790,12 +41849,12 @@
       "target_task": "BRAIDLIFT26-A2",
       "target_commit": "7cc129e06fe63fefb54c70526d122067cf98f46d",
       "priority": 20,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "BRAIDLIFT26-A2-R-7cc129e0-S",
       "question_id": "multiplication-constrained-braid-lifting",
-      "title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "title": "BRAIDLIFT26 A2 R 7cc129e0 S",
       "kind": "synthesis",
       "status": "completed",
       "canonical_status": "completed",
@@ -41808,7 +41867,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-11T17:32:29.069818Z",
       "progress_at": null,
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "correct-with-scope",
       "verdict": "correct-with-scope",
@@ -41854,7 +41913,7 @@
       "target_task": "",
       "target_commit": "",
       "priority": 30,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "ideate:W3-ideate-r1835-a4064402",
@@ -41872,7 +41931,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-11T17:54:38.589092Z",
       "progress_at": null,
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "",
       "verdict": "",
@@ -41916,12 +41975,12 @@
       "target_task": "",
       "target_commit": "",
       "priority": null,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "plan:active-tree-addressable-memory:W2-select-PORTTREE26-A-r1837-1756-v1",
       "question_id": "active-tree-addressable-memory",
-      "title": "For the nonreciprocal majority-vote Cayley tree of Tobias, Stahl and Khemani, can a hierarchy of metastable subtree states implement independently addressable information with a provable retention/write-access/cross-talk tradeoff under bounded local interventions? Seek an asymptotic constructive or impossibility bound on the number of independently usable bits at a declared lifetime, write locality and intervention budget, rather than merely counting fixed points or measuring root polarization.",
+      "title": "Plan:Active Tree Addressable Memory:W2 Select PORTTREE26 A R1837 1756 V1",
       "kind": "plan",
       "status": "completed",
       "canonical_status": "completed",
@@ -41934,7 +41993,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-11T18:03:53.002951Z",
       "progress_at": null,
-      "checkpoint_count": 0,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "not-applicable: frozen design checkpoint only",
       "verdict": "not-applicable: frozen design checkpoint only",
@@ -41971,19 +42030,19 @@
       "packet": null,
       "review": null,
       "blocker": "",
-      "stop": "First commitment: one substantive source/argument checkpoint plus exact independent review. Continue toward a family-level result only if a real unresolved selective-control/retention bottleneck, concrete recurrence/obstruction lemma or constructive selective-write protocol survives ordinary control theory comparison. If the source or existing regional control theory already resolves the precise target, if every useful protocol silently forces ancestors or requires global rewrite, or if no nontrivial control-versus-retention question remains, stop or narrow with exact evidence. Do not launch a parameter sweep, claim a proof of the source's predicted asymptotic memory time, or fit a universal Groovy invariant. A reviewed negative selective-write bound may be substantive progress; stop rather than replace with a different CA without authorization.",
-      "success": "One source/argument-design checkpoint: pin Tobias et al. v1 §§II.2–7 (eqs. 5–8, 16–18, 22), III.2–6, V and VI and Appendix C; audit Bagnoli et al.'s exact regional-control contracts and standard robust-memory baselines. Freeze the source's K=3, R=2 tree (root K+1 children, leaves, ties retained), distinguish random single-site noisy updates from the deterministic root-to-leaf relaxation S∞; do not treat the latter as a stochastic trajectory. Define a coding family with m labelled disjoint subtree bits, all 2^m words valid with a common spectator/ancestor convention; local write ports chosen before seeing outcomes, fixed finite horizon, per-action spin override cost and time; specify whether control is open-loop or feedback with all read costs, noise/error law, and decoded target plus spectator error. Seek a source-derived recurrence or barrier for a selective single-bit write followed by uncontrolled retention, including a certified construction or obstruction for an increasing family of subtrees. Compare reciprocal R=1, a global two-state latch with matched sites/read/write budgets, and exact finite-state controlled reachability/dynamic programming as reference on a tiny frozen domain. First checkpoint should establish which joint control/retention statement is not already implied by source results, and a credible compositional proof lemma or a precise obstruction to it. If no full argument yet, freeze the smallest exact controlled transition certificate calibration and separate future stochastic robustness test; no simulation during ideation. Count intervention support, total forced updates, stochastic horizon and probability, decoder cost, supplied ancestor state, and full proof/solver cost. A conditional fixed-parent result does not imply independence in an unclamped tree; compare with actual parent dynamics. Do not estimate rare-event lifetime from tiny trees or assume the source's hierarchy is rigorously exact.",
+      "stop": "",
+      "success": "",
       "depends_on": [],
       "parent_task_ids": [],
       "target_task": "",
       "target_commit": "",
       "priority": 30,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "PORTTREE26-A1",
       "question_id": "active-tree-addressable-memory",
-      "title": "Execute the frozen PORTTREE26-A1 source and argument checkpoint: For the nonreciprocal majority-vote Cayley tree of Tobias, Stahl and Khemani, can a hierarchy of metastable subtree states implement independently addressable information with a provable retention/write-access/cross-talk tradeoff under bounded local interventions? Seek an asymptotic constructive or impossibility bound on the number of independently usable bits at a declared lifetime, write locality and intervention budget, rather t",
+      "title": "PORTTREE26 A1",
       "kind": "research",
       "status": "completed",
       "canonical_status": "completed",
@@ -41996,7 +42055,7 @@
       "admitted_at": null,
       "completed_at": "2026-12-11T18:33:54.009414Z",
       "progress_at": "2026-12-11T18:31:59.790350Z",
-      "checkpoint_count": 1,
+      "checkpoint_count": null,
       "admitted_checkpoint_count": 0,
       "summary": "supported-with-scope",
       "verdict": "supported-with-scope",
@@ -42044,8 +42103,8 @@
         "url": "https://github.com/bombadil-labs/research-lab/blob/2b6d736e9c23d6df331323a92ecbc6111aa7f475/lab/factory/reviews/PORTTREE26-A1-R-920fb1b8/W1-PORTTREE26-A1-review-571439cd-3f72-4fbf-b963-72a5d30afd66/REPORT.md"
       },
       "blocker": "",
-      "stop": "First commitment: one substantive source/argument checkpoint plus exact independent review. Continue toward a family-level result only if a real unresolved selective-control/retention bottleneck, concrete recurrence/obstruction lemma or constructive selective-write protocol survives ordinary control theory comparison. If the source or existing regional control theory already resolves the precise target, if every useful protocol silently forces ancestors or requires global rewrite, or if no nontrivial control-versus-retention question remains, stop or narrow with exact evidence. Do not launch a parameter sweep, claim a proof of the source's predicted asymptotic memory time, or fit a universal Groovy invariant. A reviewed negative selective-write bound may be substantive progress; stop rather than replace with a different CA without authorization.",
-      "success": "One source/argument-design checkpoint: pin Tobias et al. v1 §§II.2–7 (eqs. 5–8, 16–18, 22), III.2–6, V and VI and Appendix C; audit Bagnoli et al.'s exact regional-control contracts and standard robust-memory baselines. Freeze the source's K=3, R=2 tree (root K+1 children, leaves, ties retained), distinguish random single-site noisy updates from the deterministic root-to-leaf relaxation S∞; do not treat the latter as a stochastic trajectory. Define a coding family with m labelled disjoint subtree bits, all 2^m words valid with a common spectator/ancestor convention; local write ports chosen before seeing outcomes, fixed finite horizon, per-action spin override cost and time; specify whether control is open-loop or feedback with all read costs, noise/error law, and decoded target plus spectator error. Seek a source-derived recurrence or barrier for a selective single-bit write followed by uncontrolled retention, including a certified construction or obstruction for an increasing family of subtrees. Compare reciprocal R=1, a global two-state latch with matched sites/read/write budgets, and exact finite-state controlled reachability/dynamic programming as reference on a tiny frozen domain. First checkpoint should establish which joint control/retention statement is not already implied by source results, and a credible compositional proof lemma or a precise obstruction to it. If no full argument yet, freeze the smallest exact controlled transition certificate calibration and separate future stochastic robustness test; no simulation during ideation. Count intervention support, total forced updates, stochastic horizon and probability, decoder cost, supplied ancestor state, and full proof/solver cost. A conditional fixed-parent result does not imply independence in an unclamped tree; compare with actual parent dynamics. Do not estimate rare-event lifetime from tiny trees or assume the source's hierarchy is rigorously exact.",
+      "stop": "",
+      "success": "",
       "depends_on": [
         "plan:active-tree-addressable-memory:W2-select-PORTTREE26-A-r1837-1756-v1"
       ],
@@ -42055,7 +42114,7 @@
       "target_task": "",
       "target_commit": "",
       "priority": 30,
-      "archived_detail": false
+      "archived_detail": true
     },
     {
       "id": "PORTTREE26-A1-R-920fb1b8",
@@ -43234,30 +43293,442 @@
       "question_id": "graph-validation",
       "title": "Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation.",
       "kind": "maintenance",
-      "status": "admitted",
-      "canonical_status": "running",
-      "owner": "CURATOR",
-      "recorded_owner": "CURATOR",
-      "admitted_workers": [
-        "CURATOR"
-      ],
-      "active_attempt_count": 1,
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
       "runtime": "unknown",
       "created_at": null,
-      "admitted_at": "2026-12-12T08:43:19.360725Z",
-      "completed_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-12T08:48:08.350205Z",
       "progress_at": null,
       "checkpoint_count": 0,
       "admitted_checkpoint_count": 0,
-      "summary": "Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation.",
-      "verdict": "",
-      "review_status": "unreviewed",
-      "recorded_review_status": "",
-      "contributors": [],
-      "evidence_class": "",
-      "no_continuation": null,
-      "url": null,
-      "artifact": null,
+      "summary": "inspected",
+      "verdict": "inspected",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "CURATOR"
+      ],
+      "evidence_class": "existing-evidence-audit",
+      "no_continuation": false,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/c084f4166fb85e538deef0ac266212d1fb1b6da2/lab/factory/cultivation/runs/maint%3ACURATOR-open-0d194979-edc4-8323-a4df-a27f06d1b9b3-r1904/5dfe4ab6-07e1-467c-bfcf-c5f7c1688e0c/REPORT.md",
+      "artifact": {
+        "commit": "c084f4166fb85e538deef0ac266212d1fb1b6da2",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/c084f4166fb85e538deef0ac266212d1fb1b6da2/lab/factory/cultivation/runs/maint%3ACURATOR-open-0d194979-edc4-8323-a4df-a27f06d1b9b3-r1904/5dfe4ab6-07e1-467c-bfcf-c5f7c1688e0c/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/c084f4166fb85e538deef0ac266212d1fb1b6da2/lab/factory/cultivation/runs/maint%3ACURATOR-open-0d194979-edc4-8323-a4df-a27f06d1b9b3-r1904/5dfe4ab6-07e1-467c-bfcf-c5f7c1688e0c/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "c084f4166fb85e538deef0ac266212d1fb1b6da2",
+            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-0d194979-edc4-8323-a4df-a27f06d1b9b3-r1904/5dfe4ab6-07e1-467c-bfcf-c5f7c1688e0c/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/c084f4166fb85e538deef0ac266212d1fb1b6da2/lab/factory/cultivation/runs/maint%3ACURATOR-open-0d194979-edc4-8323-a4df-a27f06d1b9b3-r1904/5dfe4ab6-07e1-467c-bfcf-c5f7c1688e0c/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "c084f4166fb85e538deef0ac266212d1fb1b6da2",
+            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-0d194979-edc4-8323-a4df-a27f06d1b9b3-r1904/5dfe4ab6-07e1-467c-bfcf-c5f7c1688e0c/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/c084f4166fb85e538deef0ac266212d1fb1b6da2/lab/factory/cultivation/runs/maint%3ACURATOR-open-0d194979-edc4-8323-a4df-a27f06d1b9b3-r1904/5dfe4ab6-07e1-467c-bfcf-c5f7c1688e0c/RESULT.json"
+          }
+        ]
+      },
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "Missing evidence, new experiment, incomplete scan or permission issue is not a no-op.",
+      "success": "Immutable REPORT, RESULT, METHODS and CULTIVATION dispositions; all uncertainty and contrary evidence retained.",
+      "depends_on": [],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 40,
+      "archived_detail": false
+    },
+    {
+      "id": "maint:CURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910",
+      "question_id": "graph-validation",
+      "title": "Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation.",
+      "kind": "maintenance",
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-12T10:41:41.509830Z",
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "inspected",
+      "verdict": "inspected",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "CURATOR"
+      ],
+      "evidence_class": "existing-evidence-audit",
+      "no_continuation": false,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/934fa6e45efd8bdde23148152d26fbe80351a6ca/lab/factory/cultivation/runs/maint%3ACURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910/14b5cdf9-d03b-427a-aba5-433557c243af/REPORT.md",
+      "artifact": {
+        "commit": "934fa6e45efd8bdde23148152d26fbe80351a6ca",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/934fa6e45efd8bdde23148152d26fbe80351a6ca/lab/factory/cultivation/runs/maint%3ACURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910/14b5cdf9-d03b-427a-aba5-433557c243af/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/934fa6e45efd8bdde23148152d26fbe80351a6ca/lab/factory/cultivation/runs/maint%3ACURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910/14b5cdf9-d03b-427a-aba5-433557c243af/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "934fa6e45efd8bdde23148152d26fbe80351a6ca",
+            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910/14b5cdf9-d03b-427a-aba5-433557c243af/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/934fa6e45efd8bdde23148152d26fbe80351a6ca/lab/factory/cultivation/runs/maint%3ACURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910/14b5cdf9-d03b-427a-aba5-433557c243af/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "934fa6e45efd8bdde23148152d26fbe80351a6ca",
+            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910/14b5cdf9-d03b-427a-aba5-433557c243af/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/934fa6e45efd8bdde23148152d26fbe80351a6ca/lab/factory/cultivation/runs/maint%3ACURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910/14b5cdf9-d03b-427a-aba5-433557c243af/RESULT.json"
+          }
+        ]
+      },
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "Missing evidence, new experiment, incomplete scan or permission issue is not a no-op.",
+      "success": "Immutable REPORT, RESULT, METHODS and CULTIVATION dispositions; all uncertainty and contrary evidence retained.",
+      "depends_on": [],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 40,
+      "archived_detail": false
+    },
+    {
+      "id": "plan:pasten-shared-arithmetic-derivatives:W1-intake-pasten-20261212-160820",
+      "question_id": "pasten-shared-arithmetic-derivatives",
+      "title": "Myk, 2026-12-12, accepting the suggestion to add Pasten’s arithmetic derivatives to the lab: “Sure add it to the lab! You’re the lab director! :)”\nFront-desk research question (Astra): Can two coprime additive triples each admit a cost-one Pasten derivative while the cheapest single derivative that works for both has arbitrarily large finite cost? Read the full seed in lab/factory/INBOX.json before planning.",
+      "kind": "plan",
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-12T16:15:33.460993Z",
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "not-applicable: frozen design checkpoint only",
+      "verdict": "not-applicable: frozen design checkpoint only",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "W1"
+      ],
+      "evidence_class": "source-grounded prospective planning handoff; no scientific execution",
+      "no_continuation": false,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/97ee792ae44cc159c6a731c66bb77136081a3afd/lab/factory/decisions/plan%3Apasten-shared-arithmetic-derivatives%3AW1-intake-pasten-20261212-160820/W1-pasten-plan-fd6cee6d-5d19-4f0c-b16b-0aec4fa65c1c/REPORT.md",
+      "artifact": {
+        "commit": "97ee792ae44cc159c6a731c66bb77136081a3afd",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/97ee792ae44cc159c6a731c66bb77136081a3afd/lab/factory/decisions/plan%3Apasten-shared-arithmetic-derivatives%3AW1-intake-pasten-20261212-160820/W1-pasten-plan-fd6cee6d-5d19-4f0c-b16b-0aec4fa65c1c/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/97ee792ae44cc159c6a731c66bb77136081a3afd/lab/factory/decisions/plan%3Apasten-shared-arithmetic-derivatives%3AW1-intake-pasten-20261212-160820/W1-pasten-plan-fd6cee6d-5d19-4f0c-b16b-0aec4fa65c1c/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "97ee792ae44cc159c6a731c66bb77136081a3afd",
+            "path": "lab/factory/decisions/plan:pasten-shared-arithmetic-derivatives:W1-intake-pasten-20261212-160820/W1-pasten-plan-fd6cee6d-5d19-4f0c-b16b-0aec4fa65c1c/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/97ee792ae44cc159c6a731c66bb77136081a3afd/lab/factory/decisions/plan%3Apasten-shared-arithmetic-derivatives%3AW1-intake-pasten-20261212-160820/W1-pasten-plan-fd6cee6d-5d19-4f0c-b16b-0aec4fa65c1c/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "97ee792ae44cc159c6a731c66bb77136081a3afd",
+            "path": "lab/factory/decisions/plan:pasten-shared-arithmetic-derivatives:W1-intake-pasten-20261212-160820/W1-pasten-plan-fd6cee6d-5d19-4f0c-b16b-0aec4fa65c1c/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/97ee792ae44cc159c6a731c66bb77136081a3afd/lab/factory/decisions/plan%3Apasten-shared-arithmetic-derivatives%3AW1-intake-pasten-20261212-160820/W1-pasten-plan-fd6cee6d-5d19-4f0c-b16b-0aec4fa65c1c/RESULT.json"
+          }
+        ]
+      },
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "Missing permission, ambiguous goal or no discriminating test: report rather than invent.",
+      "success": "Freeze one bounded source-grounded task for this actual user request, not a substituted question.",
+      "depends_on": [],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
+    },
+    {
+      "id": "PASTEN26-A1",
+      "question_id": "pasten-shared-arithmetic-derivatives",
+      "title": "Execute the frozen PASTEN26-A1 packet: investigate exact joint Pasten derivative cost for two coprime additive triples with individual cost one using the projected lattice/extension cost criterion, and seek an unconditional family, a general bound or a proved meaningful overlap-class result.",
+      "kind": "research",
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": "2026-12-12T16:15:33.460993Z",
+      "admitted_at": null,
+      "completed_at": "2026-12-12T16:33:56.438126Z",
+      "progress_at": "2026-12-12T16:27:38.799565Z",
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "supported-with-scope",
+      "verdict": "supported-with-scope",
+      "review_status": "correct-with-scope",
+      "recorded_review_status": "correct-with-scope",
+      "contributors": [
+        "W2"
+      ],
+      "evidence_class": "written-argument",
+      "no_continuation": false,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/REPORT.md",
+      "artifact": {
+        "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+        "branch": "research/factory-work",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+            "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+            "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/RESULT.json"
+          }
+        ]
+      },
+      "packet": {
+        "repository": "bombadil-labs/research-lab",
+        "commit": "97ee792ae44cc159c6a731c66bb77136081a3afd",
+        "path": "lab/factory/decisions/plan:pasten-shared-arithmetic-derivatives:W1-intake-pasten-20261212-160820/W1-pasten-plan-fd6cee6d-5d19-4f0c-b16b-0aec4fa65c1c/PACKET-PASTEN26-A1.md",
+        "label": "Frozen packet",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/97ee792ae44cc159c6a731c66bb77136081a3afd/lab/factory/decisions/plan%3Apasten-shared-arithmetic-derivatives%3AW1-intake-pasten-20261212-160820/W1-pasten-plan-fd6cee6d-5d19-4f0c-b16b-0aec4fa65c1c/PACKET-PASTEN26-A1.md"
+      },
+      "review": {
+        "task_id": "PASTEN26-A1-R-69b8eb3a",
+        "target_commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+        "status": "correct-with-scope",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/e015bfec06fdfbe033b624630987a88831ce5f33/lab/factory/reviews/PASTEN26-A1-R-69b8eb3a/W3-PASTEN26-A1-review-20261212T1645Z-v1/REPORT.md"
+      },
+      "blocker": "",
+      "stop": "Stop at decisive argument, proved partial result or documented bottleneck, or prior art settling the question; no generic sweep, conditional prime patterns as proof, or inference from search cutoff. Exact independent review before continuation.",
+      "success": "A source-grounded argument or exact scoped partial obstruction with matching witnesses and lower bounds, explicit local and joint nondegeneracy, independently checked calibration, prior-art boundary and original-coordinate norm.",
+      "depends_on": [
+        "plan:pasten-shared-arithmetic-derivatives:W1-intake-pasten-20261212-160820"
+      ],
+      "parent_task_ids": [
+        "plan:pasten-shared-arithmetic-derivatives:W1-intake-pasten-20261212-160820"
+      ],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
+    },
+    {
+      "id": "PASTEN26-A1-R-69b8eb3a",
+      "question_id": "pasten-shared-arithmetic-derivatives",
+      "title": "PASTEN26 A1 R 69b8eb3a",
+      "kind": "review",
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-12T17:44:26.610943Z",
+      "progress_at": "2026-12-12T16:45:40.432095Z",
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "correct-with-scope",
+      "verdict": "correct-with-scope",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "W3"
+      ],
+      "evidence_class": "written-argument",
+      "no_continuation": false,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/e015bfec06fdfbe033b624630987a88831ce5f33/lab/factory/reviews/PASTEN26-A1-R-69b8eb3a/W3-PASTEN26-A1-review-20261212T1645Z-v1/REPORT.md",
+      "artifact": {
+        "commit": "e015bfec06fdfbe033b624630987a88831ce5f33",
+        "branch": "research/new-project-review",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/e015bfec06fdfbe033b624630987a88831ce5f33/lab/factory/reviews/PASTEN26-A1-R-69b8eb3a/W3-PASTEN26-A1-review-20261212T1645Z-v1/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/e015bfec06fdfbe033b624630987a88831ce5f33/lab/factory/reviews/PASTEN26-A1-R-69b8eb3a/W3-PASTEN26-A1-review-20261212T1645Z-v1/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "e015bfec06fdfbe033b624630987a88831ce5f33",
+            "path": "lab/factory/reviews/PASTEN26-A1-R-69b8eb3a/W3-PASTEN26-A1-review-20261212T1645Z-v1/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/e015bfec06fdfbe033b624630987a88831ce5f33/lab/factory/reviews/PASTEN26-A1-R-69b8eb3a/W3-PASTEN26-A1-review-20261212T1645Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "e015bfec06fdfbe033b624630987a88831ce5f33",
+            "path": "lab/factory/reviews/PASTEN26-A1-R-69b8eb3a/W3-PASTEN26-A1-review-20261212T1645Z-v1/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/e015bfec06fdfbe033b624630987a88831ce5f33/lab/factory/reviews/PASTEN26-A1-R-69b8eb3a/W3-PASTEN26-A1-review-20261212T1645Z-v1/RESULT.json"
+          }
+        ]
+      },
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "",
+      "success": "",
+      "depends_on": [
+        "PASTEN26-A1"
+      ],
+      "parent_task_ids": [],
+      "target_task": "PASTEN26-A1",
+      "target_commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+      "priority": 20,
+      "archived_detail": false
+    },
+    {
+      "id": "PASTEN26-A1-R-69b8eb3a-S",
+      "question_id": "pasten-shared-arithmetic-derivatives",
+      "title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "kind": "synthesis",
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-12T17:54:19.539048Z",
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "correct-with-scope",
+      "verdict": "correct-with-scope",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "W3"
+      ],
+      "evidence_class": "reviewed written-argument synthesis",
+      "no_continuation": true,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/7bf2e708864c180d422b7a60dcd34011037e8a63/lab/factory/decisions/PASTEN26-A1-R-69b8eb3a-S/W3-PASTEN26-synthesis-20261212T1749Z-v1/REPORT.md",
+      "artifact": {
+        "commit": "7bf2e708864c180d422b7a60dcd34011037e8a63",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/7bf2e708864c180d422b7a60dcd34011037e8a63/lab/factory/decisions/PASTEN26-A1-R-69b8eb3a-S/W3-PASTEN26-synthesis-20261212T1749Z-v1/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/7bf2e708864c180d422b7a60dcd34011037e8a63/lab/factory/decisions/PASTEN26-A1-R-69b8eb3a-S/W3-PASTEN26-synthesis-20261212T1749Z-v1/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "7bf2e708864c180d422b7a60dcd34011037e8a63",
+            "path": "lab/factory/decisions/PASTEN26-A1-R-69b8eb3a-S/W3-PASTEN26-synthesis-20261212T1749Z-v1/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/7bf2e708864c180d422b7a60dcd34011037e8a63/lab/factory/decisions/PASTEN26-A1-R-69b8eb3a-S/W3-PASTEN26-synthesis-20261212T1749Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "7bf2e708864c180d422b7a60dcd34011037e8a63",
+            "path": "lab/factory/decisions/PASTEN26-A1-R-69b8eb3a-S/W3-PASTEN26-synthesis-20261212T1749Z-v1/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/7bf2e708864c180d422b7a60dcd34011037e8a63/lab/factory/decisions/PASTEN26-A1-R-69b8eb3a-S/W3-PASTEN26-synthesis-20261212T1749Z-v1/RESULT.json"
+          }
+        ]
+      },
+      "packet": null,
+      "review": null,
+      "blocker": "",
+      "stop": "",
+      "success": "",
+      "depends_on": [
+        "PASTEN26-A1-R-69b8eb3a"
+      ],
+      "parent_task_ids": [],
+      "target_task": "",
+      "target_commit": "",
+      "priority": 30,
+      "archived_detail": false
+    },
+    {
+      "id": "maint:CURATOR-open-72ba525b-8efc-832f-a3e3-8afb0724798d-r1927",
+      "question_id": "graph-validation",
+      "title": "Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation.",
+      "kind": "maintenance",
+      "status": "completed",
+      "canonical_status": "completed",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
+      "runtime": "unknown",
+      "created_at": null,
+      "admitted_at": null,
+      "completed_at": "2026-12-12T20:49:45.362261Z",
+      "progress_at": null,
+      "checkpoint_count": 0,
+      "admitted_checkpoint_count": 0,
+      "summary": "inspected",
+      "verdict": "inspected",
+      "review_status": "not-applicable",
+      "recorded_review_status": "not-applicable",
+      "contributors": [
+        "CURATOR"
+      ],
+      "evidence_class": "existing-evidence-audit",
+      "no_continuation": false,
+      "url": "https://github.com/bombadil-labs/research-lab/blob/9830a37c1071c01162ec8d71d054e401c8eb4707/lab/factory/cultivation/runs/maint%3ACURATOR-open-72ba525b-8efc-832f-a3e3-8afb0724798d-r1927/42b73632-4ca5-4040-a49c-ab705de90543/REPORT.md",
+      "artifact": {
+        "commit": "9830a37c1071c01162ec8d71d054e401c8eb4707",
+        "branch": "research/project-coordination",
+        "report_url": "https://github.com/bombadil-labs/research-lab/blob/9830a37c1071c01162ec8d71d054e401c8eb4707/lab/factory/cultivation/runs/maint%3ACURATOR-open-72ba525b-8efc-832f-a3e3-8afb0724798d-r1927/42b73632-4ca5-4040-a49c-ab705de90543/REPORT.md",
+        "result_url": "https://github.com/bombadil-labs/research-lab/blob/9830a37c1071c01162ec8d71d054e401c8eb4707/lab/factory/cultivation/runs/maint%3ACURATOR-open-72ba525b-8efc-832f-a3e3-8afb0724798d-r1927/42b73632-4ca5-4040-a49c-ab705de90543/RESULT.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "9830a37c1071c01162ec8d71d054e401c8eb4707",
+            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-72ba525b-8efc-832f-a3e3-8afb0724798d-r1927/42b73632-4ca5-4040-a49c-ab705de90543/REPORT.md",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/9830a37c1071c01162ec8d71d054e401c8eb4707/lab/factory/cultivation/runs/maint%3ACURATOR-open-72ba525b-8efc-832f-a3e3-8afb0724798d-r1927/42b73632-4ca5-4040-a49c-ab705de90543/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "9830a37c1071c01162ec8d71d054e401c8eb4707",
+            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-72ba525b-8efc-832f-a3e3-8afb0724798d-r1927/42b73632-4ca5-4040-a49c-ab705de90543/RESULT.json",
+            "label": "Result",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/9830a37c1071c01162ec8d71d054e401c8eb4707/lab/factory/cultivation/runs/maint%3ACURATOR-open-72ba525b-8efc-832f-a3e3-8afb0724798d-r1927/42b73632-4ca5-4040-a49c-ab705de90543/RESULT.json"
+          }
+        ]
+      },
       "packet": null,
       "review": null,
       "blocker": "",
@@ -43272,6 +43743,130 @@
     }
   ],
   "feed": [
+    {
+      "id": "result:maint:CURATOR-open-72ba525b-8efc-832f-a3e3-8afb0724798d-r1927:9830a37c1071c01162ec8d71d054e401c8eb4707",
+      "task_id": "maint:CURATOR-open-72ba525b-8efc-832f-a3e3-8afb0724798d-r1927",
+      "question_id": "graph-validation",
+      "type": "maintenance",
+      "title": "Graph Validation · Maintenance",
+      "task_title": "Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation.",
+      "summary": "inspected",
+      "status": "completed",
+      "verdict": "inspected",
+      "at": "2026-12-12T20:49:45.362261Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/9830a37c1071c01162ec8d71d054e401c8eb4707/lab/factory/cultivation/runs/maint%3ACURATOR-open-72ba525b-8efc-832f-a3e3-8afb0724798d-r1927/42b73632-4ca5-4040-a49c-ab705de90543/REPORT.md",
+      "evidence_class": "existing-evidence-audit",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": false
+    },
+    {
+      "id": "result:PASTEN26-A1-R-69b8eb3a-S:7bf2e708864c180d422b7a60dcd34011037e8a63",
+      "task_id": "PASTEN26-A1-R-69b8eb3a-S",
+      "question_id": "pasten-shared-arithmetic-derivatives",
+      "type": "synthesis",
+      "title": "Pasten Shared Arithmetic Derivatives · Synthesis",
+      "task_title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "summary": "correct-with-scope",
+      "status": "completed",
+      "verdict": "correct-with-scope",
+      "at": "2026-12-12T17:54:19.539048Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/7bf2e708864c180d422b7a60dcd34011037e8a63/lab/factory/decisions/PASTEN26-A1-R-69b8eb3a-S/W3-PASTEN26-synthesis-20261212T1749Z-v1/REPORT.md",
+      "evidence_class": "reviewed written-argument synthesis",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": true
+    },
+    {
+      "id": "result:PASTEN26-A1-R-69b8eb3a:e015bfec06fdfbe033b624630987a88831ce5f33",
+      "task_id": "PASTEN26-A1-R-69b8eb3a",
+      "question_id": "pasten-shared-arithmetic-derivatives",
+      "type": "review",
+      "title": "Pasten Shared Arithmetic Derivatives · Review",
+      "task_title": "PASTEN26 A1 R 69b8eb3a",
+      "summary": "correct-with-scope",
+      "status": "completed",
+      "verdict": "correct-with-scope",
+      "at": "2026-12-12T17:44:26.610943Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/e015bfec06fdfbe033b624630987a88831ce5f33/lab/factory/reviews/PASTEN26-A1-R-69b8eb3a/W3-PASTEN26-A1-review-20261212T1645Z-v1/REPORT.md",
+      "evidence_class": "written-argument",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": false
+    },
+    {
+      "id": "result:PASTEN26-A1:69b8eb3a8e351d552c900b301421e8826c9c34fb",
+      "task_id": "PASTEN26-A1",
+      "question_id": "pasten-shared-arithmetic-derivatives",
+      "type": "research",
+      "title": "Pasten Shared Arithmetic Derivatives · Research",
+      "task_title": "Execute the frozen PASTEN26-A1 packet: investigate exact joint Pasten derivative cost for two coprime additive triples with individual cost one using the projected lattice/extension cost criterion, and seek an unconditional family, a general bound or a proved meaningful overlap-class result.",
+      "summary": "supported-with-scope",
+      "status": "completed",
+      "verdict": "supported-with-scope",
+      "at": "2026-12-12T16:33:56.438126Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/REPORT.md",
+      "evidence_class": "written-argument",
+      "review_status": "correct-with-scope",
+      "review": {
+        "task_id": "PASTEN26-A1-R-69b8eb3a",
+        "target_commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+        "status": "correct-with-scope",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/e015bfec06fdfbe033b624630987a88831ce5f33/lab/factory/reviews/PASTEN26-A1-R-69b8eb3a/W3-PASTEN26-A1-review-20261212T1645Z-v1/REPORT.md"
+      },
+      "no_continuation": false
+    },
+    {
+      "id": "result:plan:pasten-shared-arithmetic-derivatives:W1-intake-pasten-20261212-160820:97ee792ae44cc159c6a731c66bb77136081a3afd",
+      "task_id": "plan:pasten-shared-arithmetic-derivatives:W1-intake-pasten-20261212-160820",
+      "question_id": "pasten-shared-arithmetic-derivatives",
+      "type": "plan",
+      "title": "Pasten Shared Arithmetic Derivatives · Plan",
+      "task_title": "Myk, 2026-12-12, accepting the suggestion to add Pasten’s arithmetic derivatives to the lab: “Sure add it to the lab! You’re the lab director! :)”\nFront-desk research question (Astra): Can two coprime additive triples each admit a cost-one Pasten derivative while the cheapest single derivative that works for both has arbitrarily large finite cost? Read the full seed in lab/factory/INBOX.json before planning.",
+      "summary": "not-applicable: frozen design checkpoint only",
+      "status": "completed",
+      "verdict": "not-applicable: frozen design checkpoint only",
+      "at": "2026-12-12T16:15:33.460993Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/97ee792ae44cc159c6a731c66bb77136081a3afd/lab/factory/decisions/plan%3Apasten-shared-arithmetic-derivatives%3AW1-intake-pasten-20261212-160820/W1-pasten-plan-fd6cee6d-5d19-4f0c-b16b-0aec4fa65c1c/REPORT.md",
+      "evidence_class": "source-grounded prospective planning handoff; no scientific execution",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": false
+    },
+    {
+      "id": "result:maint:CURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910:934fa6e45efd8bdde23148152d26fbe80351a6ca",
+      "task_id": "maint:CURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910",
+      "question_id": "graph-validation",
+      "type": "maintenance",
+      "title": "Graph Validation · Maintenance",
+      "task_title": "Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation.",
+      "summary": "inspected",
+      "status": "completed",
+      "verdict": "inspected",
+      "at": "2026-12-12T10:41:41.509830Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/934fa6e45efd8bdde23148152d26fbe80351a6ca/lab/factory/cultivation/runs/maint%3ACURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910/14b5cdf9-d03b-427a-aba5-433557c243af/REPORT.md",
+      "evidence_class": "existing-evidence-audit",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": false
+    },
+    {
+      "id": "result:maint:CURATOR-open-0d194979-edc4-8323-a4df-a27f06d1b9b3-r1904:c084f4166fb85e538deef0ac266212d1fb1b6da2",
+      "task_id": "maint:CURATOR-open-0d194979-edc4-8323-a4df-a27f06d1b9b3-r1904",
+      "question_id": "graph-validation",
+      "type": "maintenance",
+      "title": "Graph Validation · Maintenance",
+      "task_title": "Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation.",
+      "summary": "inspected",
+      "status": "completed",
+      "verdict": "inspected",
+      "at": "2026-12-12T08:48:08.350205Z",
+      "url": "https://github.com/bombadil-labs/research-lab/blob/c084f4166fb85e538deef0ac266212d1fb1b6da2/lab/factory/cultivation/runs/maint%3ACURATOR-open-0d194979-edc4-8323-a4df-a27f06d1b9b3-r1904/5dfe4ab6-07e1-467c-bfcf-c5f7c1688e0c/REPORT.md",
+      "evidence_class": "existing-evidence-audit",
+      "review_status": "not-applicable",
+      "review": null,
+      "no_continuation": false
+    },
     {
       "id": "result:CLOCKLSTM26-A1:c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
       "task_id": "CLOCKLSTM26-A1",
@@ -43548,7 +44143,7 @@
       "question_id": "active-tree-addressable-memory",
       "type": "research",
       "title": "Active Tree Addressable Memory · Research",
-      "task_title": "Execute the frozen PORTTREE26-A1 source and argument checkpoint: For the nonreciprocal majority-vote Cayley tree of Tobias, Stahl and Khemani, can a hierarchy of metastable subtree states implement independently addressable information with a provable retention/write-access/cross-talk tradeoff under bounded local interventions? Seek an asymptotic constructive or impossibility bound on the number of independently usable bits at a declared lifetime, write locality and intervention budget, rather t",
+      "task_title": "PORTTREE26 A1",
       "summary": "supported-with-scope",
       "status": "completed",
       "verdict": "supported-with-scope",
@@ -43570,7 +44165,7 @@
       "question_id": "active-tree-addressable-memory",
       "type": "plan",
       "title": "Active Tree Addressable Memory · Plan",
-      "task_title": "For the nonreciprocal majority-vote Cayley tree of Tobias, Stahl and Khemani, can a hierarchy of metastable subtree states implement independently addressable information with a provable retention/write-access/cross-talk tradeoff under bounded local interventions? Seek an asymptotic constructive or impossibility bound on the number of independently usable bits at a declared lifetime, write locality and intervention budget, rather than merely counting fixed points or measuring root polarization.",
+      "task_title": "Plan:Active Tree Addressable Memory:W2 Select PORTTREE26 A R1837 1756 V1",
       "summary": "not-applicable: frozen design checkpoint only",
       "status": "completed",
       "verdict": "not-applicable: frozen design checkpoint only",
@@ -43587,7 +44182,7 @@
       "question_id": "multiplication-constrained-braid-lifting",
       "type": "synthesis",
       "title": "Multiplication Constrained Braid Lifting · Synthesis",
-      "task_title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "task_title": "BRAIDLIFT26 A2 R 7cc129e0 S",
       "summary": "correct-with-scope",
       "status": "completed",
       "verdict": "correct-with-scope",
@@ -43621,7 +44216,7 @@
       "question_id": "multiplication-constrained-braid-lifting",
       "type": "research",
       "title": "Multiplication Constrained Braid Lifting · Research",
-      "task_title": "Execute only the frozen BRAIDLIFT26-A2 exact certificate and fixed-family linear obstruction checkpoint. Prefer W2 or W3 investigator to preserve W1 independence where possible, check actual provenance. No new quotient or lift class.",
+      "task_title": "BRAIDLIFT26 A2",
       "summary": "supported-with-scope",
       "status": "completed",
       "verdict": "supported-with-scope",
@@ -43643,7 +44238,7 @@
       "question_id": "multiplication-constrained-braid-lifting",
       "type": "synthesis",
       "title": "Multiplication Constrained Braid Lifting · Synthesis",
-      "task_title": "Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop.",
+      "task_title": "BRAIDLIFT26 A1 R Ce466048 S",
       "summary": "correct-with-scope",
       "status": "completed",
       "verdict": "correct-with-scope",
@@ -44236,135 +44831,6 @@
       "evidence_class": "administrative source-pinned frozen-option copy",
       "review_status": "not-applicable",
       "review": null,
-      "no_continuation": false
-    },
-    {
-      "id": "result:PROJCOUNT26-A2-R-8e13aa07-S:0f5cd758535ad4949cccca2b9a77aac074e9daab",
-      "task_id": "PROJCOUNT26-A2-R-8e13aa07-S",
-      "question_id": "capacity-projected-spacetime-counting",
-      "type": "synthesis",
-      "title": "Capacity Projected Spacetime Counting · Synthesis",
-      "task_title": "PROJCOUNT26 A2 R 8e13aa07 S",
-      "summary": "conditional-positive-with-scope; unrestricted alternating variable-T projected counting unresolved",
-      "status": "completed",
-      "verdict": "conditional-positive-with-scope; unrestricted alternating variable-T projected counting unresolved",
-      "at": "2026-12-09T17:30:37.252355Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/0f5cd758535ad4949cccca2b9a77aac074e9daab/lab/factory/decisions/PROJCOUNT26-A2-R-8e13aa07-S/W2-PROJCOUNT26-A2-synthesis-20261209T1724Z-v1/REPORT.md",
-      "evidence_class": "Terminal synthesis of exact independently reviewed conditional written counting bounds; no new science",
-      "review_status": "not-applicable",
-      "review": null,
-      "no_continuation": true
-    },
-    {
-      "id": "result:PROJCOUNT26-A2-R-8e13aa07:3f82a086f2b24cbb7da9fc2f930099aeae31eea8",
-      "task_id": "PROJCOUNT26-A2-R-8e13aa07",
-      "question_id": "capacity-projected-spacetime-counting",
-      "type": "review",
-      "title": "Capacity Projected Spacetime Counting · Review",
-      "task_title": "PROJCOUNT26 A2 R 8e13aa07",
-      "summary": "correct-with-scope",
-      "status": "completed",
-      "verdict": "correct-with-scope",
-      "at": "2026-12-09T17:09:47.374138Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/3f82a086f2b24cbb7da9fc2f930099aeae31eea8/lab/factory/reviews/PROJCOUNT26-A2-R-8e13aa07/W1-PROJCOUNT26-A2-review-20261209T1704Z-v1/REPORT.md",
-      "evidence_class": "Independent written proof audit and targeted primary-source verification; no formal compilation or experiments",
-      "review_status": "not-applicable",
-      "review": null,
-      "no_continuation": true
-    },
-    {
-      "id": "result:PROJCOUNT26-A2:8e13aa072b07d76949e65ba61723151aac89cdd6",
-      "task_id": "PROJCOUNT26-A2",
-      "question_id": "capacity-projected-spacetime-counting",
-      "type": "research",
-      "title": "Capacity Projected Spacetime Counting · Research",
-      "task_title": "PROJCOUNT26 A2",
-      "summary": "conditional partial positive: exact projected-counting on locally low-rank population with explicitly priced exceptions; unrestricted alternating variable-T family unresolved",
-      "status": "completed",
-      "verdict": "conditional partial positive: exact projected-counting on locally low-rank population with explicitly priced exceptions; unrestricted alternating variable-T family unresolved",
-      "at": "2026-12-09T16:29:51.239825Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/8e13aa072b07d76949e65ba61723151aac89cdd6/lab/factory/work/PROJCOUNT26-A2/W2-PROJCOUNT26-A2-20261209T1622Z-v1/REPORT.md",
-      "evidence_class": "Source-grounded written proof of local rank and priced exception guard; symbolic Rule30 special cases; not formally compiled",
-      "review_status": "correct-with-scope",
-      "review": {
-        "task_id": "PROJCOUNT26-A2-R-8e13aa07",
-        "target_commit": "8e13aa072b07d76949e65ba61723151aac89cdd6",
-        "status": "correct-with-scope",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/3f82a086f2b24cbb7da9fc2f930099aeae31eea8/lab/factory/reviews/PROJCOUNT26-A2-R-8e13aa07/W1-PROJCOUNT26-A2-review-20261209T1704Z-v1/REPORT.md"
-      },
-      "no_continuation": true
-    },
-    {
-      "id": "result:PROJCOUNT26-A1-R-c7695907-S:e90a250c203252028e898f2892d740cde36e4c6d",
-      "task_id": "PROJCOUNT26-A1-R-c7695907-S",
-      "question_id": "capacity-projected-spacetime-counting",
-      "type": "synthesis",
-      "title": "Capacity Projected Spacetime Counting · Synthesis",
-      "task_title": "PROJCOUNT26 A1 R C7695907 S",
-      "summary": "correct-with-scope reviewed A1; one bounded unresolved continuation justified",
-      "status": "completed",
-      "verdict": "correct-with-scope reviewed A1; one bounded unresolved continuation justified",
-      "at": "2026-12-09T16:10:46.577371Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/e90a250c203252028e898f2892d740cde36e4c6d/lab/factory/decisions/PROJCOUNT26-A1-R-c7695907-S/W1-PROJCOUNT26-synthesis-20261209T1606Z-v1/REPORT.md",
-      "evidence_class": "Source-pinned synthesis of independently reviewed result and preserved W2 draft; administrative freeze only",
-      "review_status": "not-applicable",
-      "review": null,
-      "no_continuation": false
-    },
-    {
-      "id": "result:maint:CURATOR-open-0d270b3f-eac8-8321-ad41-0240defb12ae-r1681:1ce0b3e9c140d0cddc8f7522b11e088a463ec2cb",
-      "task_id": "maint:CURATOR-open-0d270b3f-eac8-8321-ad41-0240defb12ae-r1681",
-      "question_id": "graph-validation",
-      "type": "maintenance",
-      "title": "Graph Validation · Maintenance",
-      "task_title": "Maint:CURATOR Open 0d270b3f Eac8 8321 Ad41 0240defb12ae R1681",
-      "summary": "Empty admitted prospect inventory; waiting for unfinished research synthesis, not quiet exhaustion.",
-      "status": "completed",
-      "verdict": "Empty admitted prospect inventory; waiting for unfinished research synthesis, not quiet exhaustion.",
-      "at": "2026-12-09T08:45:33.745944Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/1ce0b3e9c140d0cddc8f7522b11e088a463ec2cb/lab/factory/cultivation/runs/maint%3ACURATOR-open-0d270b3f-eac8-8321-ad41-0240defb12ae-r1681/ad619024-46d9-4aa2-b4ba-f6c6654a7b63/REPORT.md",
-      "evidence_class": "existing-evidence-audit",
-      "review_status": "not-applicable",
-      "review": null,
-      "no_continuation": true
-    },
-    {
-      "id": "result:PROJCOUNT26-A1-R-c7695907:584b9056d812ae99263d25d6deaca42f39d3059c",
-      "task_id": "PROJCOUNT26-A1-R-c7695907",
-      "question_id": "capacity-projected-spacetime-counting",
-      "type": "review",
-      "title": "Capacity Projected Spacetime Counting · Review",
-      "task_title": "PROJCOUNT26 A1 R C7695907",
-      "summary": "correct-with-scope",
-      "status": "completed",
-      "verdict": "correct-with-scope",
-      "at": "2026-12-09T00:09:22.348579Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/584b9056d812ae99263d25d6deaca42f39d3059c/lab/factory/reviews/PROJCOUNT26-A1-R-c7695907/W1-PROJCOUNT26-A1-R-20261209T0004Z-v1/REPORT.md",
-      "evidence_class": "Independent written proof, exact symbolic witness, targeted primary-source and scope audit",
-      "review_status": "not-applicable",
-      "review": null,
-      "no_continuation": false
-    },
-    {
-      "id": "result:PROJCOUNT26-A1:c7695907e613c92ecc80390f6726ec73e275c389",
-      "task_id": "PROJCOUNT26-A1",
-      "question_id": "capacity-projected-spacetime-counting",
-      "type": "research",
-      "title": "Capacity Projected Spacetime Counting · Research",
-      "task_title": "PROJCOUNT26 A1",
-      "summary": "conditional positive exact projected-counting upper bounds under two distinct structural guards; arbitrary-mask variable-horizon nonlinear regime unresolved; established tools, novelty not claimed",
-      "status": "completed",
-      "verdict": "conditional positive exact projected-counting upper bounds under two distinct structural guards; arbitrary-mask variable-horizon nonlinear regime unresolved; established tools, novelty not claimed",
-      "at": "2026-12-08T23:38:43.008483Z",
-      "url": "https://github.com/bombadil-labs/research-lab/blob/c7695907e613c92ecc80390f6726ec73e275c389/lab/factory/work/PROJCOUNT26-A1/W2-PROJCOUNT26-A1-20261208T2326Z-v1/REPORT.md",
-      "evidence_class": "Source-grounded written constructive bounds and hand-derived exact witness; not compiled proof or experimental benchmark",
-      "review_status": "correct-with-scope",
-      "review": {
-        "task_id": "PROJCOUNT26-A1-R-c7695907",
-        "target_commit": "c7695907e613c92ecc80390f6726ec73e275c389",
-        "status": "correct-with-scope",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/584b9056d812ae99263d25d6deaca42f39d3059c/lab/factory/reviews/PROJCOUNT26-A1-R-c7695907/W1-PROJCOUNT26-A1-R-20261209T0004Z-v1/REPORT.md"
-      },
       "no_continuation": false
     }
   ],
@@ -48449,7 +48915,7 @@
       "title": "Test exact cell-first transport in two-observation coordinates",
       "label": "Test exact cell-first transport in two-observation coordinates",
       "kind": "proof-technique",
-      "status": "unassessed-extraction",
+      "status": "supported-within-scope",
       "summary": "Decide exact finite linear step closure of a cell-first gated residual update under invertible fiber change preserving all observed axes.",
       "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
       "procedure": "Check rank Q. If singular, native realization impossible under invertible fixed-h fiber map. Otherwise compute A=P+Q S Q^-1 and F_eff=Q S Q^-1 P-Q R. Test F_eff diagonal with entries in (0,1). Choose legal D, B=D^-1(A-I-F_eff), and c'=F_eff^-1 D^-1[h_next-(I+D B)h] to construct conjugacy. For full linear retention repair use F_eff directly, not sigmoid gates. Price matrix power and coordinate conversion separately.",
@@ -48519,7 +48985,42 @@
       ],
       "task_id": "CLOCKLSTM26-A1",
       "attribution": "accepted task artifact; assessment remains a separate scoped assertion",
-      "assessments": [],
+      "assessments": [
+        {
+          "id": "assessment:1d1b533a4e6c5d81a68ba448583672d22b1daf1c98c0cdd9f099cb8d130dccbe",
+          "verdict": "supported-within-scope",
+          "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+          "rationale": "The exact definition faithfully packages the pinned written argument for invertible real linear maps on equal-dimensional h,c with full fixed observed axes, positive finite step, legal diagonal D (strictly below the target step), arbitrary B and diagonal retention F strictly in (0,1). Section 2 supplies both directions: Q invertibility is necessary because the native upper-right block D F is invertible and a permitted fiber change preserves its rank. With Q invertible, two successive full h observations give invertible coordinates, in which the source's unique recurrence coefficients A=P+Q S Q^-1 and V=Q R-Q S Q^-1 P are invariant under the allowed fiber maps. In the target alphabet V=-F; the source gives the explicit construction of B and the invertible c' map and establishes equality for all initial linear states. The source's full-matrix F_eff repair relies on invertible Q and N and is not legal elementwise sigmoid retention. The stored scalar direct-failure/fiber-success control distinguishes direct equality from conjugacy; scalar alias Q=0 excludes the same repair; decoupled and uniform-retention positives and the stable unequal-decay coupled off-diagonal negative control delimit the claim. The fixed-bias determinant obstruction is a separate restricted claim, not evidence for arbitrary reparameterization failure. No extra isolated-equilibrium restriction is inferred: if required, invertibility of B must be checked separately. This assessment supports the exact algebraic method in its written linear scope, not the entire result's source-model fidelity, numerical controls by fresh reproduction, nonlinear or trained-network closure, general minimality, timing or novelty. The result's independent scientific review remains a separate obligation. W1 definition/checkpoint and W1/W2 design provenance preserved; no adopted checkpoints and CURATOR is not a contributor. The prior CURATOR prospect retained the original unassessed definition without alteration. No new experiment, derivation or cross-domain graph claim.",
+          "independent": true,
+          "contributors": [
+            "CURATOR"
+          ],
+          "evidence": [
+            {
+              "repository": "bombadil-labs/research-lab",
+              "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+              "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md",
+              "label": "ARGUMENT.md",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/7fc056f69568bff9a42f2cc824f6186c34a2d3d9/lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+            },
+            {
+              "repository": "bombadil-labs/research-lab",
+              "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+              "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/BUNDLE.json",
+              "label": "BUNDLE.json",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/c0b337789a9c8230d47d7cbf751ce28cd86cdd11/lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/BUNDLE.json"
+            },
+            {
+              "repository": "bombadil-labs/research-lab",
+              "commit": "3690ee85bddf5d2062762f76b8b2dc89f2bf51f3",
+              "path": "lab/factory/decisions/plan:residual-lstm-clock-transport:W2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/PACKET-CLOCKLSTM26-A1.md",
+              "label": "PACKET-CLOCKLSTM26-A1.md",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/3690ee85bddf5d2062762f76b8b2dc89f2bf51f3/lab/factory/decisions/plan%3Aresidual-lstm-clock-transport%3AW2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/PACKET-CLOCKLSTM26-A1.md"
+            }
+          ],
+          "url": "https://github.com/bombadil-labs/research-lab/blob/934fa6e45efd8bdde23148152d26fbe80351a6ca/lab/factory/cultivation/runs/maint%3ACURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910/14b5cdf9-d03b-427a-aba5-433557c243af/METHODS.json"
+        }
+      ],
       "uses": []
     },
     {
@@ -53350,6 +53851,25 @@
         "evidence_class": ""
       },
       {
+        "id": "artifact:451fd6a7d6a1e97ccc05375b2f9e8ad4b3f1ea278c175a39c70ae2ff91aa980c",
+        "type": "ArtifactRevision",
+        "kind": "ArtifactRevision",
+        "label": "BUNDLE.json",
+        "title": "BUNDLE.json",
+        "status": "recorded",
+        "summary": "",
+        "scope": "",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
         "id": "artifact:455ec4d1b90d6c0f07edcbc437faa0c8d5013ead7162f802125877b748afafb5",
         "type": "ArtifactRevision",
         "kind": "ArtifactRevision",
@@ -56390,6 +56910,25 @@
         "evidence_class": ""
       },
       {
+        "id": "artifact:c52a2b3b4cbea1eb3fc72935a9d083fae5a6ef42e56ac926c11e548b283b8d53",
+        "type": "ArtifactRevision",
+        "kind": "ArtifactRevision",
+        "label": "RESULT.json",
+        "title": "RESULT.json",
+        "status": "recorded",
+        "summary": "",
+        "scope": "",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/RESULT.json",
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
         "id": "artifact:c5670f2d451c45554aad80f46461998c2558f13656f2b374c99036474b1faee3",
         "type": "ArtifactRevision",
         "kind": "ArtifactRevision",
@@ -57454,6 +57993,25 @@
         "evidence_class": ""
       },
       {
+        "id": "artifact:e89c4843bbe9d261a283a3d5ccf68b09f103cf6c336390744a46e804d964a6ba",
+        "type": "ArtifactRevision",
+        "kind": "ArtifactRevision",
+        "label": "RESULT.json",
+        "title": "RESULT.json",
+        "status": "recorded",
+        "summary": "",
+        "scope": "",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/e015bfec06fdfbe033b624630987a88831ce5f33/lab/factory/reviews/PASTEN26-A1-R-69b8eb3a/W3-PASTEN26-A1-review-20261212T1645Z-v1/RESULT.json",
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
         "id": "artifact:e8b325867007266c5fed7a7115eadef4ce73a5fc392bcf8c4c08f9673c5a4678",
         "type": "ArtifactRevision",
         "kind": "ArtifactRevision",
@@ -58333,6 +58891,81 @@
             }
           ],
           "url": "https://github.com/bombadil-labs/research-lab/blob/abeffe05538cc06ded822354d474d8b2dff9992d/lab/factory/cultivation/runs/maint%3ACURATOR-open-2327bff2-03fc-832b-b451-5238185c495d/2327bff2-03fc-832b-b451-5238185c495d/METHODS.json"
+        }
+      },
+      {
+        "id": "assessment:1d1b533a4e6c5d81a68ba448583672d22b1daf1c98c0cdd9f099cb8d130dccbe",
+        "type": "MethodAssessment",
+        "kind": "MethodAssessment",
+        "label": "fixed-readout-cell-first-realization assessment",
+        "title": "fixed-readout-cell-first-realization assessment",
+        "status": "supported-within-scope",
+        "summary": "The exact definition faithfully packages the pinned written argument for invertible real linear maps on equal-dimensional h,c with full fixed observed axes, positive finite step, legal diagonal D (strictly below the target step), arbitrary B and diagonal retention F strictly in (0,1). Section 2 supplies both directions: Q invertibility is necessary because the native upper-right block D F is invertible and a permitted fiber change preserves its rank. With Q invertible, two successive full h observations give invertible coordinates, in which the source's unique recurrence coefficients A=P+Q S Q^-1 and V=Q R-Q S Q^-1 P are invariant under the allowed fiber maps. In the target alphabet V=-F; the source gives the explicit construction of B and the invertible c' map and establishes equality for all initial linear states. The source's full-matrix F_eff repair relies on invertible Q and N and is not legal elementwise sigmoid retention. The stored scalar direct-failure/fiber-success control distinguishes direct equality from conjugacy; scalar alias Q=0 excludes the same repair; decoupled and uniform-retention positives and the stable unequal-decay coupled off-diagonal negative control delimit the claim. The fixed-bias determinant obstruction is a separate restricted claim, not evidence for arbitrary reparameterization failure. No extra isolated-equilibrium restriction is inferred: if required, invertibility of B must be checked separately. This assessment supports the exact algebraic method in its written linear scope, not the entire result's source-model fidelity, numerical controls by fresh reproduction, nonlinear or trained-network closure, general minimality, timing or novelty. The result's independent scientific review remains a separate obligation. W1 definition/checkpoint and W1/W2 design provenance preserved; no adopted checkpoints and CURATOR is not a contributor. The prior CURATOR prospect retained the original unassessed definition without alteration. No new experiment, derivation or cross-domain graph claim.",
+        "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/934fa6e45efd8bdde23148152d26fbe80351a6ca/lab/factory/cultivation/runs/maint%3ACURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910/14b5cdf9-d03b-427a-aba5-433557c243af/METHODS.json",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+            "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md",
+            "label": "ARGUMENT.md",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/7fc056f69568bff9a42f2cc824f6186c34a2d3d9/lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+            "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/BUNDLE.json",
+            "label": "BUNDLE.json",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/c0b337789a9c8230d47d7cbf751ce28cd86cdd11/lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/BUNDLE.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "3690ee85bddf5d2062762f76b8b2dc89f2bf51f3",
+            "path": "lab/factory/decisions/plan:residual-lstm-clock-transport:W2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/PACKET-CLOCKLSTM26-A1.md",
+            "label": "PACKET-CLOCKLSTM26-A1.md",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/3690ee85bddf5d2062762f76b8b2dc89f2bf51f3/lab/factory/decisions/plan%3Aresidual-lstm-clock-transport%3AW2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/PACKET-CLOCKLSTM26-A1.md"
+          }
+        ],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": "",
+        "assessment": {
+          "id": "assessment:1d1b533a4e6c5d81a68ba448583672d22b1daf1c98c0cdd9f099cb8d130dccbe",
+          "verdict": "supported-within-scope",
+          "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+          "rationale": "The exact definition faithfully packages the pinned written argument for invertible real linear maps on equal-dimensional h,c with full fixed observed axes, positive finite step, legal diagonal D (strictly below the target step), arbitrary B and diagonal retention F strictly in (0,1). Section 2 supplies both directions: Q invertibility is necessary because the native upper-right block D F is invertible and a permitted fiber change preserves its rank. With Q invertible, two successive full h observations give invertible coordinates, in which the source's unique recurrence coefficients A=P+Q S Q^-1 and V=Q R-Q S Q^-1 P are invariant under the allowed fiber maps. In the target alphabet V=-F; the source gives the explicit construction of B and the invertible c' map and establishes equality for all initial linear states. The source's full-matrix F_eff repair relies on invertible Q and N and is not legal elementwise sigmoid retention. The stored scalar direct-failure/fiber-success control distinguishes direct equality from conjugacy; scalar alias Q=0 excludes the same repair; decoupled and uniform-retention positives and the stable unequal-decay coupled off-diagonal negative control delimit the claim. The fixed-bias determinant obstruction is a separate restricted claim, not evidence for arbitrary reparameterization failure. No extra isolated-equilibrium restriction is inferred: if required, invertibility of B must be checked separately. This assessment supports the exact algebraic method in its written linear scope, not the entire result's source-model fidelity, numerical controls by fresh reproduction, nonlinear or trained-network closure, general minimality, timing or novelty. The result's independent scientific review remains a separate obligation. W1 definition/checkpoint and W1/W2 design provenance preserved; no adopted checkpoints and CURATOR is not a contributor. The prior CURATOR prospect retained the original unassessed definition without alteration. No new experiment, derivation or cross-domain graph claim.",
+          "independent": true,
+          "contributors": [
+            "CURATOR"
+          ],
+          "evidence": [
+            {
+              "repository": "bombadil-labs/research-lab",
+              "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+              "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md",
+              "label": "ARGUMENT.md",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/7fc056f69568bff9a42f2cc824f6186c34a2d3d9/lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+            },
+            {
+              "repository": "bombadil-labs/research-lab",
+              "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+              "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/BUNDLE.json",
+              "label": "BUNDLE.json",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/c0b337789a9c8230d47d7cbf751ce28cd86cdd11/lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/BUNDLE.json"
+            },
+            {
+              "repository": "bombadil-labs/research-lab",
+              "commit": "3690ee85bddf5d2062762f76b8b2dc89f2bf51f3",
+              "path": "lab/factory/decisions/plan:residual-lstm-clock-transport:W2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/PACKET-CLOCKLSTM26-A1.md",
+              "label": "PACKET-CLOCKLSTM26-A1.md",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/3690ee85bddf5d2062762f76b8b2dc89f2bf51f3/lab/factory/decisions/plan%3Aresidual-lstm-clock-transport%3AW2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/PACKET-CLOCKLSTM26-A1.md"
+            }
+          ],
+          "url": "https://github.com/bombadil-labs/research-lab/blob/934fa6e45efd8bdde23148152d26fbe80351a6ca/lab/factory/cultivation/runs/maint%3ACURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910/14b5cdf9-d03b-427a-aba5-433557c243af/METHODS.json"
         }
       },
       {
@@ -63969,6 +64602,46 @@
           "No optimal rate-distortion code or operational observer feature demonstrated."
         ],
         "evidence_class": "exact-finite-test"
+      },
+      {
+        "id": "claim:29a3048bad4257f34bab9f89893f9ab20e1e8934a44f6fe8961f4fc232e16ae6",
+        "type": "ClaimRevision",
+        "kind": "ClaimRevision",
+        "label": "PASTEN26-A1-unbounded-shared-prime-cost",
+        "title": "PASTEN26-A1-unbounded-shared-prime-cost",
+        "status": "recorded",
+        "summary": "There exist pairs of distinct positive coprime additive triples with individual minimum Pasten coefficient infinity norms both one, common support exactly {2}, and both integer shared-coordinate projections surjective, for which the finite joint minimum tends to infinity. For R>=5 the constructed family has minimum >= R log R/[2(K+1)] for an absolute K.",
+        "scope": "Domain: Two integer additive triples with nonzero individual arithmetic Wronskians; Metric: Original prime-labelled integer coefficient infinity norm, one shared vector; Family: (1,2,3), (5,q,5+q); q prime chosen by CRT and Linnik",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/279c4c73c698c2aa2380970f232b723c881b9f42/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/ARGUMENT.md",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "279c4c73c698c2aa2380970f232b723c881b9f42",
+            "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/ARGUMENT.md",
+            "label": "ARGUMENT.md",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/279c4c73c698c2aa2380970f232b723c881b9f42/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/ARGUMENT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "97ee792ae44cc159c6a731c66bb77136081a3afd",
+            "path": "lab/factory/decisions/plan:pasten-shared-arithmetic-derivatives:W1-intake-pasten-20261212-160820/W1-pasten-plan-fd6cee6d-5d19-4f0c-b16b-0aec4fa65c1c/PACKET-PASTEN26-A1.md",
+            "label": "PACKET-PASTEN26-A1.md",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/97ee792ae44cc159c6a731c66bb77136081a3afd/lab/factory/decisions/plan%3Apasten-shared-arithmetic-derivatives%3AW1-intake-pasten-20261212-160820/W1-pasten-plan-fd6cee6d-5d19-4f0c-b16b-0aec4fa65c1c/PACKET-PASTEN26-A1.md"
+          }
+        ],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [
+          "Classical unconditional Linnik theorem, absolute C,L; elementary CRT and prime factorization."
+        ],
+        "limitations": [
+          "Written argument pending independent review; no formal proof compilation.",
+          "No exact asymptotic upper bound or exact family minimum; explicit integer witness establishes finiteness and lower bound establishes divergence.",
+          "No efficiency, abc or RH claim; targeted literature search not exhaustive; novelty unestablished."
+        ],
+        "evidence_class": "written-argument"
       },
       {
         "id": "claim:2a16640b697b8e36f568dc5b63d31a0da29ef03282346dfc16e6e59e182318c5",
@@ -71704,6 +72377,45 @@
           "No new generalized operation"
         ],
         "evidence_class": "exact-finite-test"
+      },
+      {
+        "id": "claim:b5ccd4079ed09b20299ce009999010baaa434d355b61d01b909f81c108aeec93",
+        "type": "ClaimRevision",
+        "kind": "ClaimRevision",
+        "label": "PASTEN26-A1-one-prime-fiber",
+        "title": "PASTEN26-A1-one-prime-fiber",
+        "status": "recorded",
+        "summary": "Two individually admissible positive coprime additive triples sharing only prime 2 always have finite joint cost; for each private row beta and shared coefficient alpha the bare projected lattice is (gcd(beta)/gcd(gcd(beta),alpha)) Z. Nondegenerate projection is either that subgroup or its nonzero subset, determined by proportionality of the private Wronskian row to beta. Bare projection indices do not bound extension norm.",
+        "scope": "Domain: Two positive coprime additive triples with only prime 2 shared, locally admissible; Metric: Prime-coordinate integer feasibility and extension costs",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/279c4c73c698c2aa2380970f232b723c881b9f42/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/ARGUMENT.md",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "279c4c73c698c2aa2380970f232b723c881b9f42",
+            "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/ARGUMENT.md",
+            "label": "ARGUMENT.md",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/279c4c73c698c2aa2380970f232b723c881b9f42/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/ARGUMENT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "97ee792ae44cc159c6a731c66bb77136081a3afd",
+            "path": "lab/factory/decisions/plan:pasten-shared-arithmetic-derivatives:W1-intake-pasten-20261212-160820/W1-pasten-plan-fd6cee6d-5d19-4f0c-b16b-0aec4fa65c1c/PACKET-PASTEN26-A1.md",
+            "label": "PACKET-PASTEN26-A1.md",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/97ee792ae44cc159c6a731c66bb77136081a3afd/lab/factory/decisions/plan%3Apasten-shared-arithmetic-derivatives%3AW1-intake-pasten-20261212-160820/W1-pasten-plan-fd6cee6d-5d19-4f0c-b16b-0aec4fa65c1c/PACKET-PASTEN26-A1.md"
+          }
+        ],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [
+          "Private row nonzero for locally admissible triple; exact rational proportionality."
+        ],
+        "limitations": [
+          "Qualitative finite feasibility; not a uniform norm bound.",
+          "Not independently reviewed."
+        ],
+        "evidence_class": "written-argument"
       },
       {
         "id": "claim:b6e04f3b4f04279f65730e6f36f040ed5a5afd705ac56e3e4b249f457625d6ad",
@@ -81652,7 +82364,7 @@
         "kind": "MethodRevision",
         "label": "Test exact cell-first transport in two-observation coordinates",
         "title": "Test exact cell-first transport in two-observation coordinates",
-        "status": "unassessed-extraction",
+        "status": "supported-within-scope",
         "summary": "Decide exact finite linear step closure of a cell-first gated residual update under invertible fiber change preserving all observed axes.",
         "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
         "url": "https://github.com/bombadil-labs/research-lab/blob/c0b337789a9c8230d47d7cbf751ce28cd86cdd11/lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
@@ -81692,7 +82404,7 @@
           "title": "Test exact cell-first transport in two-observation coordinates",
           "label": "Test exact cell-first transport in two-observation coordinates",
           "kind": "proof-technique",
-          "status": "unassessed-extraction",
+          "status": "supported-within-scope",
           "summary": "Decide exact finite linear step closure of a cell-first gated residual update under invertible fiber change preserving all observed axes.",
           "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
           "procedure": "Check rank Q. If singular, native realization impossible under invertible fixed-h fiber map. Otherwise compute A=P+Q S Q^-1 and F_eff=Q S Q^-1 P-Q R. Test F_eff diagonal with entries in (0,1). Choose legal D, B=D^-1(A-I-F_eff), and c'=F_eff^-1 D^-1[h_next-(I+D B)h] to construct conjugacy. For full linear retention repair use F_eff directly, not sigmoid gates. Price matrix power and coordinate conversion separately.",
@@ -81762,7 +82474,42 @@
           ],
           "task_id": "CLOCKLSTM26-A1",
           "attribution": "accepted task artifact; assessment remains a separate scoped assertion",
-          "assessments": [],
+          "assessments": [
+            {
+              "id": "assessment:1d1b533a4e6c5d81a68ba448583672d22b1daf1c98c0cdd9f099cb8d130dccbe",
+              "verdict": "supported-within-scope",
+              "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+              "rationale": "The exact definition faithfully packages the pinned written argument for invertible real linear maps on equal-dimensional h,c with full fixed observed axes, positive finite step, legal diagonal D (strictly below the target step), arbitrary B and diagonal retention F strictly in (0,1). Section 2 supplies both directions: Q invertibility is necessary because the native upper-right block D F is invertible and a permitted fiber change preserves its rank. With Q invertible, two successive full h observations give invertible coordinates, in which the source's unique recurrence coefficients A=P+Q S Q^-1 and V=Q R-Q S Q^-1 P are invariant under the allowed fiber maps. In the target alphabet V=-F; the source gives the explicit construction of B and the invertible c' map and establishes equality for all initial linear states. The source's full-matrix F_eff repair relies on invertible Q and N and is not legal elementwise sigmoid retention. The stored scalar direct-failure/fiber-success control distinguishes direct equality from conjugacy; scalar alias Q=0 excludes the same repair; decoupled and uniform-retention positives and the stable unequal-decay coupled off-diagonal negative control delimit the claim. The fixed-bias determinant obstruction is a separate restricted claim, not evidence for arbitrary reparameterization failure. No extra isolated-equilibrium restriction is inferred: if required, invertibility of B must be checked separately. This assessment supports the exact algebraic method in its written linear scope, not the entire result's source-model fidelity, numerical controls by fresh reproduction, nonlinear or trained-network closure, general minimality, timing or novelty. The result's independent scientific review remains a separate obligation. W1 definition/checkpoint and W1/W2 design provenance preserved; no adopted checkpoints and CURATOR is not a contributor. The prior CURATOR prospect retained the original unassessed definition without alteration. No new experiment, derivation or cross-domain graph claim.",
+              "independent": true,
+              "contributors": [
+                "CURATOR"
+              ],
+              "evidence": [
+                {
+                  "repository": "bombadil-labs/research-lab",
+                  "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+                  "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md",
+                  "label": "ARGUMENT.md",
+                  "url": "https://github.com/bombadil-labs/research-lab/blob/7fc056f69568bff9a42f2cc824f6186c34a2d3d9/lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+                },
+                {
+                  "repository": "bombadil-labs/research-lab",
+                  "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+                  "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/BUNDLE.json",
+                  "label": "BUNDLE.json",
+                  "url": "https://github.com/bombadil-labs/research-lab/blob/c0b337789a9c8230d47d7cbf751ce28cd86cdd11/lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/BUNDLE.json"
+                },
+                {
+                  "repository": "bombadil-labs/research-lab",
+                  "commit": "3690ee85bddf5d2062762f76b8b2dc89f2bf51f3",
+                  "path": "lab/factory/decisions/plan:residual-lstm-clock-transport:W2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/PACKET-CLOCKLSTM26-A1.md",
+                  "label": "PACKET-CLOCKLSTM26-A1.md",
+                  "url": "https://github.com/bombadil-labs/research-lab/blob/3690ee85bddf5d2062762f76b8b2dc89f2bf51f3/lab/factory/decisions/plan%3Aresidual-lstm-clock-transport%3AW2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/PACKET-CLOCKLSTM26-A1.md"
+                }
+              ],
+              "url": "https://github.com/bombadil-labs/research-lab/blob/934fa6e45efd8bdde23148152d26fbe80351a6ca/lab/factory/cultivation/runs/maint%3ACURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910/14b5cdf9-d03b-427a-aba5-433557c243af/METHODS.json"
+            }
+          ],
           "uses": []
         }
       },
@@ -87350,6 +88097,25 @@
         "evidence_class": ""
       },
       {
+        "id": "question:pasten-shared-arithmetic-derivatives",
+        "type": "Question",
+        "kind": "Question",
+        "label": "Pasten Shared Arithmetic Derivatives",
+        "title": "Pasten Shared Arithmetic Derivatives",
+        "status": "stopped",
+        "summary": "correct-with-scope",
+        "scope": "",
+        "url": null,
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "pasten-shared-arithmetic-derivatives",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
         "id": "question:residual-lstm-clock-transport",
         "type": "Question",
         "kind": "Question",
@@ -89430,6 +90196,25 @@
         "summary": "",
         "scope": "",
         "url": "https://github.com/bombadil-labs/research-lab/blob/0a8cbd6975979fadad835ae5929123cb8fd6687e/lab/factory/reviews/MELLIN26-A1-R-f6eceb5b/W3-MELLIN26-A1-review-20261129-r698-v1/RESULT.json",
+        "evidence": [],
+        "aliases": [],
+        "concepts": [],
+        "method_id": null,
+        "question_id": "",
+        "assumptions": [],
+        "limitations": [],
+        "evidence_class": ""
+      },
+      {
+        "id": "review:77613c2fa83c19cc8c52f4b976a9eaa75c54aa38fcb1c59f5e3b194e59efb693",
+        "type": "Review",
+        "kind": "Review",
+        "label": "Review · correct-with-scope",
+        "title": "Review · correct-with-scope",
+        "status": "recorded",
+        "summary": "",
+        "scope": "",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/e015bfec06fdfbe033b624630987a88831ce5f33/lab/factory/reviews/PASTEN26-A1-R-69b8eb3a/W3-PASTEN26-A1-review-20261212T1645Z-v1/RESULT.json",
         "evidence": [],
         "aliases": [],
         "concepts": [],
@@ -99918,6 +100703,65 @@
         "title": "Reported In"
       },
       {
+        "assertion_id": "assertion:628085cb946884c9aba8201f64f4d0499d681e14de55780bd8dc5ee3b0b240aa",
+        "type": "Assertion",
+        "relationship": "reported_in",
+        "label": "Reported In",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+            "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:451fd6a7d6a1e97ccc05375b2f9e8ad4b3f1ea278c175a39c70ae2ff91aa980c"
+          },
+          {
+            "role": "claim",
+            "id": "claim:b5ccd4079ed09b20299ce009999010baaa434d355b61d01b909f81c108aeec93"
+          },
+          {
+            "role": "question",
+            "id": "question:pasten-shared-arithmetic-derivatives"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+        "artifact": {
+          "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+              "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W2",
+        "recorded_at": "2026-12-12T16:33:56.438126Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "relation:assertion:628085cb946884c9aba8201f64f4d0499d681e14de55780bd8dc5ee3b0b240aa",
+        "kind": "Assertion",
+        "title": "Reported In"
+      },
+      {
         "assertion_id": "assertion:63c88dfa6d505f095fd1fd5167293ea287bb5897d7e5ac6670ba8ebeaf1d654c",
         "type": "Assertion",
         "relationship": "reported_in",
@@ -109166,6 +110010,65 @@
         "recorded_at": "2026-11-25T01:27:45.943695Z",
         "extraction": "worker-reported, not automatic verification",
         "id": "relation:assertion:c83816eb49e66a2bb0d45c2830dc35f484fa056294bb8b667a3e22e064395a24",
+        "kind": "Assertion",
+        "title": "Reported In"
+      },
+      {
+        "assertion_id": "assertion:c8df8af79d7f143877515655b109696d89c01184693fb241454b3c5e9dea3e2d",
+        "type": "Assertion",
+        "relationship": "reported_in",
+        "label": "Reported In",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+            "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:451fd6a7d6a1e97ccc05375b2f9e8ad4b3f1ea278c175a39c70ae2ff91aa980c"
+          },
+          {
+            "role": "claim",
+            "id": "claim:29a3048bad4257f34bab9f89893f9ab20e1e8934a44f6fe8961f4fc232e16ae6"
+          },
+          {
+            "role": "question",
+            "id": "question:pasten-shared-arithmetic-derivatives"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+        "artifact": {
+          "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+              "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W2",
+        "recorded_at": "2026-12-12T16:33:56.438126Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "relation:assertion:c8df8af79d7f143877515655b109696d89c01184693fb241454b3c5e9dea3e2d",
         "kind": "Assertion",
         "title": "Reported In"
       },
@@ -122938,6 +123841,63 @@
         "source_role": "question",
         "target_role": "assertion",
         "assertion_type": "reported_in"
+      },
+      {
+        "id": "assertion:1d707b73ad788b3d99d5ea0233ef4248815694f70acb711b76170f99f84b7ef6",
+        "source": "method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52",
+        "target": "assessment:1d1b533a4e6c5d81a68ba448583672d22b1daf1c98c0cdd9f099cb8d130dccbe",
+        "source_role": "method",
+        "target_role": "record",
+        "assertion_id": "assertion:1d707b73ad788b3d99d5ea0233ef4248815694f70acb711b76170f99f84b7ef6",
+        "type": "assessed_method",
+        "relationship": "assessed_method",
+        "label": "Assessed Method",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+        "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+            "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md",
+            "label": "ARGUMENT.md",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/7fc056f69568bff9a42f2cc824f6186c34a2d3d9/lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+            "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/BUNDLE.json",
+            "label": "BUNDLE.json",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/c0b337789a9c8230d47d7cbf751ce28cd86cdd11/lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/BUNDLE.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "3690ee85bddf5d2062762f76b8b2dc89f2bf51f3",
+            "path": "lab/factory/decisions/plan:residual-lstm-clock-transport:W2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/PACKET-CLOCKLSTM26-A1.md",
+            "label": "PACKET-CLOCKLSTM26-A1.md",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/3690ee85bddf5d2062762f76b8b2dc89f2bf51f3/lab/factory/decisions/plan%3Aresidual-lstm-clock-transport%3AW2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/PACKET-CLOCKLSTM26-A1.md"
+          }
+        ],
+        "roles": [
+          {
+            "role": "method",
+            "id": "method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52"
+          },
+          {
+            "role": "record",
+            "id": "assessment:1d1b533a4e6c5d81a68ba448583672d22b1daf1c98c0cdd9f099cb8d130dccbe"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/7fc056f69568bff9a42f2cc824f6186c34a2d3d9/lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md",
+        "artifact": null,
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "",
+        "recorded_at": null,
+        "extraction": ""
       },
       {
         "id": "assertion:1d8e440f4e411268896665208f7a34e3e0694e2da4ca4665c5f73a1afa809d18",
@@ -149921,6 +150881,192 @@
         "asserted_by": "",
         "recorded_at": null,
         "extraction": ""
+      },
+      {
+        "assertion_id": "assertion:628085cb946884c9aba8201f64f4d0499d681e14de55780bd8dc5ee3b0b240aa",
+        "type": "assertion_role",
+        "relationship": "artifact",
+        "label": "Artifact",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+            "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:451fd6a7d6a1e97ccc05375b2f9e8ad4b3f1ea278c175a39c70ae2ff91aa980c"
+          },
+          {
+            "role": "claim",
+            "id": "claim:b5ccd4079ed09b20299ce009999010baaa434d355b61d01b909f81c108aeec93"
+          },
+          {
+            "role": "question",
+            "id": "question:pasten-shared-arithmetic-derivatives"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+        "artifact": {
+          "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+              "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W2",
+        "recorded_at": "2026-12-12T16:33:56.438126Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:628085cb946884c9aba8201f64f4d0499d681e14de55780bd8dc5ee3b0b240aa:artifact:artifact:451fd6a7d6a1e97ccc05375b2f9e8ad4b3f1ea278c175a39c70ae2ff91aa980c",
+        "source": "artifact:451fd6a7d6a1e97ccc05375b2f9e8ad4b3f1ea278c175a39c70ae2ff91aa980c",
+        "target": "relation:assertion:628085cb946884c9aba8201f64f4d0499d681e14de55780bd8dc5ee3b0b240aa",
+        "source_role": "artifact",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
+        "assertion_id": "assertion:628085cb946884c9aba8201f64f4d0499d681e14de55780bd8dc5ee3b0b240aa",
+        "type": "assertion_role",
+        "relationship": "claim",
+        "label": "Claim",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+            "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:451fd6a7d6a1e97ccc05375b2f9e8ad4b3f1ea278c175a39c70ae2ff91aa980c"
+          },
+          {
+            "role": "claim",
+            "id": "claim:b5ccd4079ed09b20299ce009999010baaa434d355b61d01b909f81c108aeec93"
+          },
+          {
+            "role": "question",
+            "id": "question:pasten-shared-arithmetic-derivatives"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+        "artifact": {
+          "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+              "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W2",
+        "recorded_at": "2026-12-12T16:33:56.438126Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:628085cb946884c9aba8201f64f4d0499d681e14de55780bd8dc5ee3b0b240aa:claim:claim:b5ccd4079ed09b20299ce009999010baaa434d355b61d01b909f81c108aeec93",
+        "source": "claim:b5ccd4079ed09b20299ce009999010baaa434d355b61d01b909f81c108aeec93",
+        "target": "relation:assertion:628085cb946884c9aba8201f64f4d0499d681e14de55780bd8dc5ee3b0b240aa",
+        "source_role": "claim",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
+        "assertion_id": "assertion:628085cb946884c9aba8201f64f4d0499d681e14de55780bd8dc5ee3b0b240aa",
+        "type": "assertion_role",
+        "relationship": "question",
+        "label": "Question",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+            "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:451fd6a7d6a1e97ccc05375b2f9e8ad4b3f1ea278c175a39c70ae2ff91aa980c"
+          },
+          {
+            "role": "claim",
+            "id": "claim:b5ccd4079ed09b20299ce009999010baaa434d355b61d01b909f81c108aeec93"
+          },
+          {
+            "role": "question",
+            "id": "question:pasten-shared-arithmetic-derivatives"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+        "artifact": {
+          "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+              "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W2",
+        "recorded_at": "2026-12-12T16:33:56.438126Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:628085cb946884c9aba8201f64f4d0499d681e14de55780bd8dc5ee3b0b240aa:question:question:pasten-shared-arithmetic-derivatives",
+        "source": "question:pasten-shared-arithmetic-derivatives",
+        "target": "relation:assertion:628085cb946884c9aba8201f64f4d0499d681e14de55780bd8dc5ee3b0b240aa",
+        "source_role": "question",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
       },
       {
         "id": "assertion:6280c79aca4aae46707de23674cc94f6ab000eee3cf41e40eec20360819dbe57",
@@ -191180,6 +192326,192 @@
         "extraction": ""
       },
       {
+        "assertion_id": "assertion:c8df8af79d7f143877515655b109696d89c01184693fb241454b3c5e9dea3e2d",
+        "type": "assertion_role",
+        "relationship": "artifact",
+        "label": "Artifact",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+            "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:451fd6a7d6a1e97ccc05375b2f9e8ad4b3f1ea278c175a39c70ae2ff91aa980c"
+          },
+          {
+            "role": "claim",
+            "id": "claim:29a3048bad4257f34bab9f89893f9ab20e1e8934a44f6fe8961f4fc232e16ae6"
+          },
+          {
+            "role": "question",
+            "id": "question:pasten-shared-arithmetic-derivatives"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+        "artifact": {
+          "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+              "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W2",
+        "recorded_at": "2026-12-12T16:33:56.438126Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:c8df8af79d7f143877515655b109696d89c01184693fb241454b3c5e9dea3e2d:artifact:artifact:451fd6a7d6a1e97ccc05375b2f9e8ad4b3f1ea278c175a39c70ae2ff91aa980c",
+        "source": "artifact:451fd6a7d6a1e97ccc05375b2f9e8ad4b3f1ea278c175a39c70ae2ff91aa980c",
+        "target": "relation:assertion:c8df8af79d7f143877515655b109696d89c01184693fb241454b3c5e9dea3e2d",
+        "source_role": "artifact",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
+        "assertion_id": "assertion:c8df8af79d7f143877515655b109696d89c01184693fb241454b3c5e9dea3e2d",
+        "type": "assertion_role",
+        "relationship": "claim",
+        "label": "Claim",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+            "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:451fd6a7d6a1e97ccc05375b2f9e8ad4b3f1ea278c175a39c70ae2ff91aa980c"
+          },
+          {
+            "role": "claim",
+            "id": "claim:29a3048bad4257f34bab9f89893f9ab20e1e8934a44f6fe8961f4fc232e16ae6"
+          },
+          {
+            "role": "question",
+            "id": "question:pasten-shared-arithmetic-derivatives"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+        "artifact": {
+          "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+              "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W2",
+        "recorded_at": "2026-12-12T16:33:56.438126Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:c8df8af79d7f143877515655b109696d89c01184693fb241454b3c5e9dea3e2d:claim:claim:29a3048bad4257f34bab9f89893f9ab20e1e8934a44f6fe8961f4fc232e16ae6",
+        "source": "claim:29a3048bad4257f34bab9f89893f9ab20e1e8934a44f6fe8961f4fc232e16ae6",
+        "target": "relation:assertion:c8df8af79d7f143877515655b109696d89c01184693fb241454b3c5e9dea3e2d",
+        "source_role": "claim",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
+        "assertion_id": "assertion:c8df8af79d7f143877515655b109696d89c01184693fb241454b3c5e9dea3e2d",
+        "type": "assertion_role",
+        "relationship": "question",
+        "label": "Question",
+        "directed": false,
+        "status": "recorded assertion",
+        "summary": "reported claim; no truth promotion",
+        "scope": "reported claim; no truth promotion",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+            "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+            "label": "Report",
+            "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json"
+          }
+        ],
+        "roles": [
+          {
+            "role": "artifact",
+            "id": "artifact:451fd6a7d6a1e97ccc05375b2f9e8ad4b3f1ea278c175a39c70ae2ff91aa980c"
+          },
+          {
+            "role": "claim",
+            "id": "claim:29a3048bad4257f34bab9f89893f9ab20e1e8934a44f6fe8961f4fc232e16ae6"
+          },
+          {
+            "role": "question",
+            "id": "question:pasten-shared-arithmetic-derivatives"
+          }
+        ],
+        "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+        "artifact": {
+          "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+          "branch": "",
+          "report_url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+          "result_url": null,
+          "evidence": [
+            {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "69b8eb3a8e351d552c900b301421e8826c9c34fb",
+              "path": "lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json",
+              "label": "Report",
+              "url": "https://github.com/bombadil-labs/research-lab/blob/69b8eb3a8e351d552c900b301421e8826c9c34fb/lab/factory/work/PASTEN26-A1/W2-PASTEN26-A1-7281658d-8e57-4fcf-aba6-b67663b8d817/BUNDLE.json"
+            }
+          ]
+        },
+        "transport": null,
+        "mapping": null,
+        "authority": "",
+        "qualification": "",
+        "asserted_by": "W2",
+        "recorded_at": "2026-12-12T16:33:56.438126Z",
+        "extraction": "worker-reported, not automatic verification",
+        "id": "assertion:c8df8af79d7f143877515655b109696d89c01184693fb241454b3c5e9dea3e2d:question:question:pasten-shared-arithmetic-derivatives",
+        "source": "question:pasten-shared-arithmetic-derivatives",
+        "target": "relation:assertion:c8df8af79d7f143877515655b109696d89c01184693fb241454b3c5e9dea3e2d",
+        "source_role": "question",
+        "target_role": "assertion",
+        "assertion_type": "reported_in"
+      },
+      {
         "assertion_id": "assertion:c8ea848f130c3e2ba513cbf259fe1b2833a1296e73d90172d684da202cdb3cbc",
         "type": "assertion_role",
         "relationship": "artifact",
@@ -207546,10 +208878,10 @@
       }
     ],
     "counts": {
-      "source_nodes": 1100,
-      "source_assertions": 1074,
-      "nodes": 1439,
-      "edges": 1752,
+      "source_nodes": 1108,
+      "source_assertions": 1077,
+      "nodes": 1449,
+      "edges": 1759,
       "dangling_assertions": 0
     },
     "dangling": [],
@@ -207893,6 +209225,45 @@
     ],
     "leads": [
       {
+        "id": "discovery:95f3f41a4f060283e56e82d2",
+        "title": "Exact structure and metastability in a probabilistic cellular automaton between Wolfram rules 23, 77, 178 and 232",
+        "status": "candidate",
+        "summary": "Particularly direct external discriminator for Groovy's cadence/parity hypotheses: stride-two spacetime geometry can yield exact conditional independence and memory times without implying a new useful capacity. Candidate for examining whether a groovy observer reveals a different continuation distinction from the ordinary parity decomposition and group-orbit lumping, not repeating stopped grids.",
+        "source_claim": "Muñoz and Nuño report an all-ring-size exact stationary Ising measure on stride-two cycles at fair tie-breaking p=1/2, with two cycles for even L and one for odd L. The proof uses rank-one emission matrices, giving conditional independence, and an invariant spin-monomial filtration for the spectral gap. For fixed even L near deterministic edges, the first-order metastable rate follows from mapping a single defect to compact directed percolation and gambler's ruin. Odd-L closed-form conjecture is only finitely checked; higher-order defect processes can dominate before the asymptotic regime.",
+        "prior_art": "Prior small-ring exact results, dihedral/complement lumpability, Ising transfer matrices, Markov-chain perturbation, compact directed percolation and gambler's ruin. Source provides a new external all-size benchmark; no claim that these mechanisms are newly discovered by the lab.",
+        "claim_status": "preprint",
+        "primary_read": "full-text",
+        "source_version": "v1",
+        "url": "https://arxiv.org/html/2611.39857v1",
+        "evidence_url": "https://github.com/bombadil-labs/research-lab/blob/ceadbc0d8a6ad98af53a0fe689fad921f3e097d6/lab/factory/discovery/scans/SCOUT-20261212-four-lane-v1.json",
+        "observed_at": "2026-12-12T14:22:46.466Z",
+        "published_at": "2026-11-29",
+        "concepts": [
+          "finite-state",
+          "dynamics",
+          "memory",
+          "conditional-independence",
+          "recurrence",
+          "composition",
+          "adequacy"
+        ],
+        "standing_question_ids": [
+          "SQ-GROOVY-DYNAMICS",
+          "SQ-CAPACITY-REPRESENTATION",
+          "SQ-CONSTRUCTIVE-TRANSFER"
+        ],
+        "first_test": {
+          "question": "Does a Groovy-inspired observer expose continuation-relevant information beyond the known stride-two and orbit structure?",
+          "test": "First map source parity and rank-one conditions to the existing observer vocabulary; if later approved freeze one even and one odd ring, a fair-tie and a nearby nonfair parameter, a defined continuation consumer, and compare the proposed observer with ordinary parity/quotient controls using exact finite Markov analysis.",
+          "control": "Source exact fair-tie law, standard parity decomposition, full-state oracle, and matched static observer with equal state budget.",
+          "falsifier": "All additional distinctions follow from ordinary parity or reflect only short-cycle persistence; no new usable consumer or cost benefit.",
+          "cost": "One documentary comparison initially; exact matrix growth, observer preparation, validation and asymptotic proof costs unknown; no experiments here."
+        },
+        "readiness": "ready-to-scope",
+        "rank": 1,
+        "authorized": false
+      },
+      {
         "id": "discovery:539ff1eb4f6aa0ff61ad8efc",
         "title": "Efficient simulation of the generalized Langevin equation using a basis of dynamically relevant histories for memory and noise",
         "status": "candidate",
@@ -207925,7 +209296,7 @@
           "cost": "Unknown end-to-end. Source integration complexity assumes fixed kernel/rank; include construction of full R, covariance factorization, eigendecomposition, recurrence convergence, horizon/storage, trajectory count and independent validation. No paid compute."
         },
         "readiness": "ready-to-scope",
-        "rank": 1,
+        "rank": 2,
         "authorized": false
       },
       {
@@ -207963,7 +209334,7 @@
           "cost": "Unknown: state explosion, long rare-event times, exact transition enumeration, root/boundary conventions and readout cost. Cap finite size and horizon; report censoring."
         },
         "readiness": "ready-to-scope",
-        "rank": 1,
+        "rank": 2,
         "authorized": false
       },
       {
@@ -208000,7 +209371,7 @@
           "cost": "Exhaustive intervention counts grow exponentially with region area; first fixture must be tiny. Full paper's algorithmic quantities are not generally computable; no estimate for general implementation or proof."
         },
         "readiness": "ready-to-scope",
-        "rank": 1,
+        "rank": 2,
         "authorized": false
       },
       {
@@ -208039,7 +209410,7 @@
           "cost": "Unknown: constructing full state graph, stationary law, eigenspaces, conditioning, consumer specification, adaptation, validation and precision may dominate. Source finite braid enumeration not a cheap general algorithm."
         },
         "readiness": "ready-to-scope",
-        "rank": 1,
+        "rank": 2,
         "authorized": false
       },
       {
@@ -208073,7 +209444,7 @@
           "cost": "Unknown full costs: finite trace enumeration, tracking metadata, global observation, queued request latency, failure model adaptation, proof and independent review; no measured speedup."
         },
         "readiness": "ready-to-scope",
-        "rank": 1,
+        "rank": 2,
         "authorized": false
       },
       {
@@ -208111,7 +209482,7 @@
           "cost": "Unknown: training/fit, basis choice, initial unresolved-state recovery, discretization error, parameter rescaling and verification. No neural training authorized."
         },
         "readiness": "ready-to-scope",
-        "rank": 1,
+        "rank": 2,
         "authorized": false
       },
       {
@@ -208147,7 +209518,7 @@
           "cost": "Finite enumeration likely small; history-dependent or stochastic controls, option-set growth, training and learned benchmark replication are not bounded by this toy; full cost unknown."
         },
         "readiness": "ready-to-scope",
-        "rank": 2,
+        "rank": 3,
         "authorized": false
       },
       {
@@ -208182,7 +209553,45 @@
           "cost": "Small finite fixtures likely tractable but no measurements; include oracle specification/independent check, adaptation, exhaustive search, validation, state retention and failed-probe costs. Scaling and generalization unknown."
         },
         "readiness": "ready-to-scope",
-        "rank": 2,
+        "rank": 3,
+        "authorized": false
+      },
+      {
+        "id": "discovery:867feda886a61e3fddf85905",
+        "title": "Noether’s problem for alternating groups",
+        "status": "candidate",
+        "summary": "A concrete high-value instance of capacity-indexed representation: select coordinates not for generic invariant compression but for a specified downstream elimination operation. A prospective reusable contract would characterize when an index-two extension admits adapted generators with unit coefficient, and distinguish genuine constructive transport from merely knowing a rationality theorem. This is not a claim of a universal method or original lab result.",
+        "source_claim": "Scavia, Tschinkel and Zhang claim pure transcendence of the natural permutation invariant field k(x_1,...,x_n)^A_n over arbitrary k. With zero-momentum Calogero–Moser Lax matrix L and M=LD, they construct symmetric generators from the characteristic polynomial and traces; a cyclic-vector and shifted Sylvester-map argument recovers the symmetric field. An integral Pfaffian generator p obeys p²+p=c_1+4c_2+...+4^(m-1)c_m, so c_1 can be eliminated even in characteristic two. The authors credit AI assistance with developing the construction.",
+        "prior_art": "Fundamental theorem of symmetric functions, discriminant quadratic extensions (Artin–Schreier in characteristic two), cyclic-vector reconstruction, Sylvester equation and Pfaffian identities are established. Earlier natural-action results through A5 and existing conic-bundle methods are acknowledged by the manuscript. General Noether regular-representation rationality is a different question.",
+        "claim_status": "preprint",
+        "primary_read": "full-text",
+        "source_version": "v1",
+        "url": "https://arxiv.org/html/2612.15264v1",
+        "evidence_url": "https://github.com/bombadil-labs/research-lab/blob/ceadbc0d8a6ad98af53a0fe689fad921f3e097d6/lab/factory/discovery/scans/SCOUT-20261212-four-lane-v1.json",
+        "observed_at": "2026-12-12T14:22:46.466Z",
+        "published_at": "2026-12-09",
+        "concepts": [
+          "algebra",
+          "operator",
+          "composition",
+          "information-loss",
+          "adequacy",
+          "arithmetic"
+        ],
+        "standing_question_ids": [
+          "SQ-CAPACITY-REPRESENTATION",
+          "SQ-CONSTRUCTIVE-TRANSFER",
+          "SQ-DISCOVERY-UTILITY"
+        ],
+        "first_test": {
+          "question": "Can the source’s adapted-coordinate mechanism be expressed as an independently useful construction contract for a genuinely different invariant-field consumer?",
+          "test": "First perform a source-only mechanism and prior-art audit of Propositions 3–4, then if separately approved freeze one small different index-two invariant presentation, compare applicability of cyclic reconstruction and unit-coefficient elimination, and stop before broad generalization.",
+          "control": "Ordinary symmetric generators and standard discriminant/Artin–Schreier or existing rational parametrization for the chosen consumer.",
+          "falsifier": "The proposed contract only restates known elimination, relies on already knowing the desired generators, or fails to preserve the field on the declared domain.",
+          "cost": "Documentary audit bounded to one source and two baseline references; any symbolic verification, generator search and proof effort unknown, no paid compute authorized."
+        },
+        "readiness": "ready-to-scope",
+        "rank": 3,
         "authorized": false
       },
       {
@@ -208217,7 +209626,45 @@
           "cost": "Original experiments include up to 6400 particles and 50 repeats with long trajectories on HPC. Small model first; reproduction, stochastic precision and total cost unknown."
         },
         "readiness": "ready-to-scope",
-        "rank": 2,
+        "rank": 3,
+        "authorized": false
+      },
+      {
+        "id": "discovery:37faf0de947d8357773aba7a",
+        "title": "Opening the Black-Box Operator: Mechanistic Interpretability for LLM-Driven Algorithm Design",
+        "status": "candidate",
+        "summary": "Direct operational neighbor for the lab's hypothesis about addressable latent mathematical operations: an internal intervention can change the distribution of generated algorithms, but a direction is not a typed capacity or a proof of internal algorithm identity. A useful comparison would isolate whether internal steering buys access to new valid structural operations rather than simply changing code-family frequencies. Also flags danger of pruning legitimate future capacity on a learned proxy.",
+        "source_claim": "Niki van Stein reports activation-based prediction and steering of the LLM variation operator in automatic heuristic design. Single-parent score interventions have small effects relative to parent code/error trace interventions. Residual-stream exploration/exploitation steering changes candidate diversity and performance; exploit steering harms some tasks and exploration is not uniformly advantageous. In Appendix B the fixed probe catches 71% of crashes but loses 16% of working offspring (11% of top decile); a smoke test catches 85% without losing working offspring in that dataset. Weight-access loop trials use Qwen3-8B; transfer to closed frontier models is unresolved.",
+        "prior_art": "Evolutionary variation operators, adaptive exploration/exploitation, FunSearch/LLaMEA, linear probes, activation steering and ordinary smoke tests are established. No Kegan-stage identification or mathematical operation manifold demonstrated.",
+        "claim_status": "preprint",
+        "primary_read": "full-text",
+        "source_version": "v1",
+        "url": "https://arxiv.org/html/2612.16837v1",
+        "evidence_url": "https://github.com/bombadil-labs/research-lab/blob/ceadbc0d8a6ad98af53a0fe689fad921f3e097d6/lab/factory/discovery/scans/SCOUT-20261212-four-lane-v1.json",
+        "observed_at": "2026-12-12T14:22:46.466Z",
+        "published_at": "2026-12-10",
+        "concepts": [
+          "computation",
+          "operator",
+          "optimization",
+          "memory",
+          "information-loss",
+          "counterexample",
+          "adequacy"
+        ],
+        "standing_question_ids": [
+          "SQ-DISCOVERY-UTILITY",
+          "SQ-CAPACITY-REPRESENTATION"
+        ],
+        "first_test": {
+          "question": "Does a representation-level intervention help discover a previously inaccessible valid operation, rather than change superficial diversity?",
+          "test": "Propose a preregistered comparison on a small held-out operation-synthesis benchmark with a frozen contract verifier; only if access and separate authorization exist compare internal steering, prompt, temperature and unsteered baselines at equal total budget.",
+          "control": "Ordinary retrieval and prompt/temperature exploration plus simple validator or smoke test; random direction with matched norm.",
+          "falsifier": "No improvement in verified operation coverage or total cost, lost useful candidates, or apparent improvement disappears under matched context.",
+          "cost": "Model access, activation extraction, training probes, task design, generation and verification costs unknown; no experiments or paid compute authorized."
+        },
+        "readiness": "ready-to-scope",
+        "rank": 4,
         "authorized": false
       },
       {
@@ -208252,7 +209699,7 @@
           "cost": "Documentary scoping may be modest, but supplement retrieval, model adaptation, calibration, repeated trajectories, validation and comparison of horizons have unknown total cost; no biological wet-lab reproduction proposed."
         },
         "readiness": "ready-to-scope",
-        "rank": 3,
+        "rank": 4,
         "authorized": false
       },
       {
@@ -208290,7 +209737,7 @@
           "cost": "Unknown: witness radius/alphabet growth, local configuration enumeration, translation, proof validation and potential unbounded search; cap witness search and return unknown."
         },
         "readiness": "ready-to-scope",
-        "rank": 3,
+        "rank": 4,
         "authorized": false
       },
       {
@@ -208324,7 +209771,7 @@
           "cost": "Unknown reviewer time, adapter effort, independent parser and specification checks; no paid compute."
         },
         "readiness": "ready-to-scope",
-        "rank": 4,
+        "rank": 5,
         "authorized": false
       },
       {
@@ -208362,7 +209809,7 @@
           "cost": "Unknown; backend dependency, setup, tree conversion, search, repeated runs and independent checking; source's 200s example exceeds current calibration ceilings and is not a requested run."
         },
         "readiness": "ready-to-scope",
-        "rank": 4,
+        "rank": 5,
         "authorized": false
       },
       {
@@ -208398,7 +209845,7 @@
           "cost": "Unknown: finite unit-map search can be exponential, translation to central extension and checking all pairs and triples; no new experiment requested."
         },
         "readiness": "ready-to-scope",
-        "rank": 4,
+        "rank": 5,
         "authorized": false
       },
       {
@@ -208435,7 +209882,45 @@
           "cost": "Unknown; depends on category and carrier, auxiliary map construction, joint monicity verification, translation and proof checking."
         },
         "readiness": "ready-to-scope",
-        "rank": 4,
+        "rank": 5,
+        "authorized": false
+      },
+      {
+        "id": "discovery:eff5f69bfa50bf81de3265be",
+        "title": "Oda’s conjecture in dimension 3",
+        "status": "candidate",
+        "summary": "Rather than finding a path in a fixed reconfiguration graph, construct a common refinement while preserving a progress certificate and already-matched regions. The possible transferable capacity is guarded synchronized refinement, not an assertion of confluence for arbitrary graph rewrites.",
+        "source_claim": "Tschinkel and Zhang claim strong factorization for smooth rank-three fans with identical support using ordinary star subdivisions, and via existing toroidalization a common smooth model reached from both sides by smooth-center blowups for smooth projective threefolds over an algebraically closed characteristic-zero field. The proof uses a primitive anchor, a cap on its coordinates, synchronized plane adaptation and matching of maximal-height cones, then induction on the cap; cap one is treated via projected strips. AI assistance is disclosed.",
+        "prior_art": "Weak factorization, weighted strong factorization, smooth toric subdivisions, earlier anchor and coordinate-bound methods, and Cutkosky toroidalization predate the claimed result. Unweighted rank three is the paper's distinct target.",
+        "claim_status": "preprint",
+        "primary_read": "full-text",
+        "source_version": "v1",
+        "url": "https://arxiv.org/html/2612.15257v1",
+        "evidence_url": "https://github.com/bombadil-labs/research-lab/blob/ceadbc0d8a6ad98af53a0fe689fad921f3e097d6/lab/factory/discovery/scans/SCOUT-20261212-four-lane-v1.json",
+        "observed_at": "2026-12-12T14:22:46.466Z",
+        "published_at": "2026-12-09",
+        "concepts": [
+          "geometry",
+          "integer-lattice",
+          "composition",
+          "local-filtration",
+          "adequacy",
+          "optimization"
+        ],
+        "standing_question_ids": [
+          "SQ-CONSTRUCTIVE-TRANSFER",
+          "SQ-CAPACITY-REPRESENTATION",
+          "SQ-DISCOVERY-UTILITY"
+        ],
+        "first_test": {
+          "question": "Can cap-preserving synchronized matching offer a useful construction pattern for a different bounded reconfiguration domain?",
+          "test": "Source-only extract the preservation/termination interfaces of Proposition 14 and Theorem 19; propose one independently selected finite refinement system with a native legality oracle and check later if all interface guards can be supplied.",
+          "control": "Generic common-refinement algorithm or direct search in the target's legal-move graph, with identical start/goal definitions.",
+          "falsifier": "No target admits the needed monotone cap or previously matched regions break under legal refinements; no advantage over native algorithm.",
+          "cost": "One documentary checkpoint proposed; mathematical adaptation, size blowup, enumeration and verification effort unknown."
+        },
+        "readiness": "ready-to-scope",
+        "rank": 5,
         "authorized": false
       },
       {
@@ -208471,7 +209956,7 @@
           "cost": "Documentary audit small but unknown; later prospective comparison requires separate authorization, includes generator, verifier, training and all failures."
         },
         "readiness": "ready-to-scope",
-        "rank": 5,
+        "rank": 6,
         "authorized": false
       },
       {
@@ -209068,24 +210553,23 @@
         "authorized": false
       }
     ],
-    "backlog_at": "2026-12-11T14:23:25.311132Z",
+    "backlog_at": "2026-12-12T14:24:10.409834Z",
     "approval_gate": "approved",
     "authority": "Literature leads and standing questions are proposal material; they do not authorize research.",
-    "url": "https://github.com/bombadil-labs/research-lab/blob/c084f4166fb85e538deef0ac266212d1fb1b6da2/lab/factory/discovery/BACKLOG.json"
+    "url": "https://github.com/bombadil-labs/research-lab/blob/34ee1c014ba2b4770ae42b89a2ef4f76f6465938/lab/factory/discovery/BACKLOG.json"
   },
   "cultivation": {
     "installed": true,
     "enabled": true,
-    "mode": "prospect",
+    "mode": "audit",
     "scheduler_state": "enabled",
     "reconciliation_required": false,
-    "passes": 72,
+    "passes": 75,
     "methods": 44,
-    "assessments": 43,
+    "assessments": 44,
     "method_status_counts": {
       "needs-revision": 7,
-      "supported-within-scope": 36,
-      "unassessed-extraction": 1
+      "supported-within-scope": 37
     },
     "recorded_uses": 36,
     "use_mode_counts": {
@@ -209098,16 +210582,16 @@
       "no-gain": 3
     },
     "uses_with_measured_cost": 0,
-    "inventory_items": 2,
-    "next_pass_not_before": "2026-12-12T08:25:00Z",
+    "inventory_items": 0,
+    "next_pass_not_before": "2026-12-13T08:25:00Z",
     "pending_effect": false,
     "latest_pass": {
-      "task_id": "maint:CURATOR-open-616538d1-3694-8323-9f29-a25a30197e49-r1846",
-      "mode": "audit",
+      "task_id": "maint:CURATOR-open-72ba525b-8efc-832f-a3e3-8afb0724798d-r1927",
+      "mode": "prospect",
       "outcome": "waiting-for-research",
       "useful": false,
       "remaining_eligible": 0,
-      "url": "https://github.com/bombadil-labs/research-lab/blob/0119ca50b0fb2cdad72c2fffee9fd142eeeca55e/lab/factory/cultivation/runs/maint%3ACURATOR-open-616538d1-3694-8323-9f29-a25a30197e49-r1846/a2684b99-af65-447f-bfd1-f21034cbfe22/REPORT.md"
+      "url": "https://github.com/bombadil-labs/research-lab/blob/9830a37c1071c01162ec8d71d054e401c8eb4707/lab/factory/cultivation/runs/maint%3ACURATOR-open-72ba525b-8efc-832f-a3e3-8afb0724798d-r1927/42b73632-4ca5-4040-a49c-ab705de90543/REPORT.md"
     },
     "interpretation": "Recorded reuse and assessment are not a measured research speedup. Missing costs remain unknown."
   }

@@ -1,0 +1,134 @@
+{
+  "schema": "research-method-bundle-v1",
+  "task_id": "maint:CURATOR-open-f5bfcaeb-b39c-8327-b074-93be4f35ff9a-r1964",
+  "question_id": "graph-validation",
+  "retrieval": {
+    "outcome": "candidates-found",
+    "queries": [
+      "fixed-readout-cell-first-realization",
+      "exact diagonal-gate dense repair and conflicting assessments"
+    ],
+    "rationale": "Exact admitted definition, its positive CURATOR assessment, independent needs-revision assessment, original argument, stored rational checks and completed synthesis inspected. Catalog contains no existing corrected revision. No method execution.",
+    "catalog_ref": {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "628e02cd9e45af0b454d27bedea7d41cb45432ff",
+      "path": "lab/factory/knowledge/METHODS.json"
+    }
+  },
+  "methods": [
+    {
+      "id": "fixed-readout-cell-first-realization",
+      "title": "Test exact cell-first transport in two-observation coordinates",
+      "kind": "proof-technique",
+      "purpose": "Decide exact finite linear step closure of a cell-first gated residual update under invertible fiber change preserving all observed axes.",
+      "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+      "inputs": "Exact N=[[P,Q],[R,S]], positive target step, fixed h readout and allowed fiber changes.",
+      "outputs": "Native membership decision and explicit fiber map if legal; rank or native retention obstruction otherwise; corrected full linear cell coupling repair on invertible-Q stratum, with fixed-D support pattern.",
+      "procedure": "Check rank Q. If singular, native realization is impossible under an invertible fixed-h fiber map; the full-retention repair below does not remove this rank obstruction. Otherwise compute A=P+Q S Q^-1 and E=Q S Q^-1 P-Q R. Native iff E is diagonal with entries in (0,1). Choose legal positive diagonal D, B=D^-1(A-I-E), and c'=E^-1 D^-1[h_next-(I+D B)h] for native conjugacy. In the enlarged alphabet allowing full invertible linear retention, use G=D^-1 E D, the same B, and c'=G^-1 D^-1[h_next-(I+D B)h]. The unscaled choice G=E is permitted only if D commutes with E; scalar D suffices. This is not legal sigmoid retention in general. Price matrix power and coordinate conversion separately.",
+      "concepts": [
+        "dynamics",
+        "memory",
+        "operator",
+        "composition",
+        "rank",
+        "exact-arithmetic"
+      ],
+      "preconditions": [
+        {
+          "key": "fixed_full_h_readout",
+          "equals": true,
+          "meaning": "All observed axes fixed; no h mixing."
+        },
+        {
+          "key": "invertible_linear_target",
+          "equals": true,
+          "meaning": "Exact invertible real linear map on equal-dimensional observed and auxiliary coordinates."
+        },
+        {
+          "key": "cell_first_native_alphabet",
+          "equals": true,
+          "meaning": "Cell-first target with diagonal legal retention and output step."
+        }
+      ],
+      "assumptions": [
+        "Full-state equality; invertible fiber coordinates; arbitrary B; positive finite step."
+      ],
+      "limitations": [
+        "Written linearized proof and stored independent exact rational checks; this corrected immutable definition is unassessed. No global nonlinear LSTM closure or trained network prediction asserted.",
+        "Full fixed h readout; invertible linear fiber transformations only. Unique isolated equilibrium requires separate invertible B check.",
+        "On invertible Q, full linear retention suffices without added state, but no global minimality is claimed; positive diagonal D preserves G's support pattern relative to E. Singular Q is not repaired by this alphabet.",
+        "Observability/companion realizations standard; mathematical novelty unestablished. Original source-access limitations remain.",
+        "Dense arithmetic counts are not bit complexity, numerical conditioning, wall time or a speedup."
+      ],
+      "failure_modes": [
+        "Singular Q; off-diagonal or out-of-range effective retention for native realization; replacing G by E without commuting D; rotating h or matching only restricted trajectories; treating full matrix repair as legal sigmoid gates."
+      ],
+      "evidence_level": "written-argument",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "979689eb276fb37b93727ce8367002e1429f7636",
+          "path": "lab/factory/reviews/CLOCKLSTM26-A1-R-c0b33778/visitor-clocklstm26-20261213-81b463/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "979689eb276fb37b93727ce8367002e1429f7636",
+          "path": "lab/factory/reviews/CLOCKLSTM26-A1-R-c0b33778/visitor-clocklstm26-20261213-81b463/METHODS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "27f557b42971f63ca35dc90ff5ad25b86c37ee19",
+          "path": "lab/factory/reviews/CLOCKLSTM26-A1-R-c0b33778/visitor-clocklstm26-20261213-81b463/BACKWARD.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7da829aa938e9f7c3d6287026050fadd753fe405",
+          "path": "lab/factory/reviews/CLOCKLSTM26-A1-R-c0b33778/visitor-clocklstm26-20261213-81b463/checks.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c9d81fea4c44df249dd368e03f7a417d8c558dbb",
+          "path": "lab/factory/decisions/CLOCKLSTM26-A1-R-c0b33778-S/52b6662e-f7b6-4228-8a6f-8d9e686f3336/REPORT.md"
+        }
+      ],
+      "algorithm_anchors": [
+        {
+          "id": "observability-coordinate-realization",
+          "name": "Observability coordinate realization",
+          "relationship": "uses",
+          "note": "Standard two-observation coordinates specialized to fixed-readout cell-first update.",
+          "aliases": []
+        }
+      ],
+      "aliases": [
+        "fixed-readout finite-clock criterion",
+        "two-observation native realization"
+      ],
+      "mappings": [],
+      "revision_of": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+        "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
+        "method_id": "fixed-readout-cell-first-realization",
+        "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8"
+      },
+      "revision_relation": "corrects-summary"
+    }
+  ],
+  "uses": [],
+  "assessments": [],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "no-change",
+    "rationale": "Correct an existing procedure; do not assert a new transport or cross-domain edge.",
+    "transitions": [],
+    "constraints": [],
+    "frontier": [],
+    "encounters": []
+  }
+}

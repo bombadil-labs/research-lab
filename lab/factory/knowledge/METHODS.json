@@ -7030,6 +7030,99 @@
       ]
     },
     {
+      "revision_id": "method:e02b76765313d2e1abb7ea775b6064edc3b676d194d99e6ab246a940d2f5ce58",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "737367d74b8e63202543e612ed271387809086c7",
+        "path": "lab/factory/work/INVGR26-A1/fbd06886-6d11-4f46-abfa-cdd8e8e94b42/METHODS.json",
+        "method_id": "rule90-frobenius-separated-window-rigidity",
+        "method_sha256": "8d2ac21382753615289e8a06ea0a994af87643f2d3387c47b538774ea8b544a1"
+      },
+      "method": {
+        "id": "rule90-frobenius-separated-window-rigidity",
+        "title": "Force additivity by Frobenius-separated local windows",
+        "kind": "proof-technique",
+        "purpose": "Decide the additive sector of the inverse discrepancy for a rule-90 observer and certify its commuting kernel.",
+        "scope": "Full two-sided binary shift F2^Z, E=S^-1+S, scalar finite-radius zero-preserving translation-equivariant observer D, target F additive local. Exact equality on all configurations.",
+        "inputs": "Declared finite radius r, fixed E, target local Laurent polynomial F (or hypothesis G_E(D)=F).",
+        "outputs": "All-radius nonexistence if F is nonzero additive; if F=0, the solution set is precisely additive finite local observers.",
+        "procedure": "Use FE=EF and linearity of E to derive DE^2=E^2D without distributing D. Choose even power of two L>r; Frobenius gives E^L=S^-L+S^L. The two radius-r input windows are disjoint and independently arbitrary on the full shift. Commutation forces d(a+b)=d(a)+d(b). Therefore D is a Laurent polynomial, G_E(D)=0. Test zero, identity, E, shift-base and neighbor-product controls.",
+        "concepts": [
+          "algebra",
+          "composition",
+          "graph-support"
+        ],
+        "aliases": [
+          "Rule 90 inverse Groovy additive image",
+          "Frobenius-separated window"
+        ],
+        "preconditions": [
+          {
+            "key": "full_binary_shift",
+            "equals": true,
+            "meaning": "Full two-sided binary shift; all finite words can be independently placed."
+          },
+          {
+            "key": "finite_radius_scalar_observer",
+            "equals": true,
+            "meaning": "One fixed zero-preserving scalar shift-equivariant finite local rule, no hidden tracks."
+          },
+          {
+            "key": "rule90_additive_target",
+            "equals": true,
+            "meaning": "Base is rule 90 and required discrepancy is additive local."
+          }
+        ],
+        "assumptions": [
+          "Characteristic two and commuting translations",
+          "Exact rather than sampled equality"
+        ],
+        "limitations": [
+          "Not for arbitrary bases or nonlinear target classification",
+          "No independent review or novelty claim at extraction"
+        ],
+        "failure_modes": [
+          "Distributing nonlinear D over sums before additivity is established",
+          "Overlapping or aliased windows on rings",
+          "Using fixed finite radius enumeration as all-radius proof"
+        ],
+        "evidence_level": "written-argument",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "58c86599c516f3c6f4a640f49c2d1811eb2552a3",
+            "path": "lab/factory/work/INVGR26-A1/fbd06886-6d11-4f46-abfa-cdd8e8e94b42/PROOF.md"
+          }
+        ],
+        "mappings": [],
+        "algorithm_anchors": [
+          {
+            "id": "frobenius",
+            "name": "Characteristic-p Frobenius power identity",
+            "relationship": "uses",
+            "note": "For commuting shifts in characteristic two, dyadic powers separate the two summands.",
+            "aliases": [
+              "Freshman's dream"
+            ]
+          }
+        ]
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "737367d74b8e63202543e612ed271387809086c7",
+          "path": "lab/factory/work/INVGR26-A1/fbd06886-6d11-4f46-abfa-cdd8e8e94b42/METHODS.json"
+        },
+        "task_id": "INVGR26-A1",
+        "contributors": [
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "revision_id": "method:e5911f2a74743c31126924ad4771e9e203acc740050af1f9c972f91499410e43",
       "definition_ref": {
         "repository": "bombadil-labs/ym-frontier-lab",
@@ -17041,6 +17134,89 @@
         "authority": "advisory-only"
       },
       {
+        "id": "operation-card:e02b76765313d2e1abb7ea775b6064edc3b676d194d99e6ab246a940d2f5ce58",
+        "method_revision_id": "method:e02b76765313d2e1abb7ea775b6064edc3b676d194d99e6ab246a940d2f5ce58",
+        "definition_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "737367d74b8e63202543e612ed271387809086c7",
+          "path": "lab/factory/work/INVGR26-A1/fbd06886-6d11-4f46-abfa-cdd8e8e94b42/METHODS.json",
+          "method_id": "rule90-frobenius-separated-window-rigidity",
+          "method_sha256": "8d2ac21382753615289e8a06ea0a994af87643f2d3387c47b538774ea8b544a1"
+        },
+        "title": "Force additivity by Frobenius-separated local windows",
+        "method_kind": "proof-technique",
+        "purpose": "Decide the additive sector of the inverse discrepancy for a rule-90 observer and certify its commuting kernel.",
+        "scope": "Full two-sided binary shift F2^Z, E=S^-1+S, scalar finite-radius zero-preserving translation-equivariant observer D, target F additive local. Exact equality on all configurations.",
+        "inputs": "Declared finite radius r, fixed E, target local Laurent polynomial F (or hypothesis G_E(D)=F).",
+        "outputs": "All-radius nonexistence if F is nonzero additive; if F=0, the solution set is precisely additive finite local observers.",
+        "procedure": "Use FE=EF and linearity of E to derive DE^2=E^2D without distributing D. Choose even power of two L>r; Frobenius gives E^L=S^-L+S^L. The two radius-r input windows are disjoint and independently arbitrary on the full shift. Commutation forces d(a+b)=d(a)+d(b). Therefore D is a Laurent polynomial, G_E(D)=0. Test zero, identity, E, shift-base and neighbor-product controls.",
+        "preconditions": [
+          {
+            "key": "full_binary_shift",
+            "equals": true,
+            "meaning": "Full two-sided binary shift; all finite words can be independently placed."
+          },
+          {
+            "key": "finite_radius_scalar_observer",
+            "equals": true,
+            "meaning": "One fixed zero-preserving scalar shift-equivariant finite local rule, no hidden tracks."
+          },
+          {
+            "key": "rule90_additive_target",
+            "equals": true,
+            "meaning": "Base is rule 90 and required discrepancy is additive local."
+          }
+        ],
+        "assumptions": [
+          "Characteristic two and commuting translations",
+          "Exact rather than sampled equality"
+        ],
+        "limitations": [
+          "Not for arbitrary bases or nonlinear target classification",
+          "No independent review or novelty claim at extraction"
+        ],
+        "failure_modes": [
+          "Distributing nonlinear D over sums before additivity is established",
+          "Overlapping or aliased windows on rings",
+          "Using fixed finite radius enumeration as all-radius proof"
+        ],
+        "context_concepts": [
+          "algebra",
+          "composition",
+          "graph-support"
+        ],
+        "mappings": [],
+        "transports": [],
+        "composition": null,
+        "revision_of": null,
+        "revision_relation": null,
+        "method_review_state": "unassessed-extraction",
+        "evidence_level": "written-argument",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "58c86599c516f3c6f4a640f49c2d1811eb2552a3",
+            "path": "lab/factory/work/INVGR26-A1/fbd06886-6d11-4f46-abfa-cdd8e8e94b42/PROOF.md"
+          }
+        ],
+        "origin": {
+          "artifact": {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "737367d74b8e63202543e612ed271387809086c7",
+            "path": "lab/factory/work/INVGR26-A1/fbd06886-6d11-4f46-abfa-cdd8e8e94b42/METHODS.json"
+          },
+          "task_id": "INVGR26-A1",
+          "contributors": [
+            "W2"
+          ],
+          "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+        },
+        "assessment_ids": [],
+        "use_ids": [],
+        "projection": "exact-method-view",
+        "authority": "advisory-only"
+      },
+      {
         "id": "operation-card:e5911f2a74743c31126924ad4771e9e203acc740050af1f9c972f91499410e43",
         "method_revision_id": "method:e5911f2a74743c31126924ad4771e9e203acc740050af1f9c972f91499410e43",
         "definition_ref": {
@@ -17665,7 +17841,7 @@
         "authority": "advisory-only"
       }
     ],
-    "content_sha256": "74750196706f702e9cc3f5bfb53c2e64e2361bedfd9a66bace7b415058a1b40f"
+    "content_sha256": "eaf076db67a2455dcee3017770cbb57cdb514354d44bb738150438650903fddd"
   },
-  "content_sha256": "85ebbeadd6de343e58363e776a884791ce66b2b119beac2092145b27f67e2f1c"
+  "content_sha256": "5349f0dc590d47d66221756863815140943aa41f50793fef0e5158b74bfcdd64"
 }

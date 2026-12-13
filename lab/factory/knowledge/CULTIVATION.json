@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 1971,
+  "revision": 1974,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -111,13 +111,135 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-12-13T20:47:23.603910Z",
+    "enabled": true,
+    "epoch": "2075f875cd70b997d82918891b02844a41e5c1fc14bf24dbed35a4bc93dc22c9",
+    "generation": 119,
+    "hours": 1,
+    "reason": "progress",
+    "recovery_action": "restore",
+    "recovery_task_id": "maint:CURATOR-open-f5bfcaeb-b39c-8327-b074-93be4f35ff9a-r1964",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "inventory_policy_version": 2,
-    "epoch": "2075f875cd70b997d82918891b02844a41e5c1fc14bf24dbed35a4bc93dc22c9",
+    "epoch": "cc404b525e5c736051c2c1a8b0897959f319dcffdfe9772741d1cd50cfb0d645",
     "evidence_epoch": "f20aeb0ba7247b28526c315c9cd089e4b5a6d0df91894c940ab77b0f81f998d0",
-    "catalog_digest": "7253ddc8e143774ec6c55467b6e020240cbe012423b149025dcc80ce4ef98ade",
+    "catalog_digest": "85ebbeadd6de343e58363e776a884791ce66b2b119beac2092145b27f67e2f1c",
     "items": [
+      {
+        "id": "audit:method:1eb34b482eb8df6fa3272513df95531e74ad367ca9dc6b9ae0b9791600d93969",
+        "mode": "audit",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "b50ccff952b8e854c670a2a951e7d3225da4a151",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f5bfcaeb-b39c-8327-b074-93be4f35ff9a-r1964/b1cce58a-3f3e-408c-8b15-a316cb377a0d/METHODS.json",
+          "method_id": "fixed-readout-cell-first-realization",
+          "method_sha256": "8cdcf67887203e07572f218636b16e2f05bdc565738d25701aafb58639eec164"
+        },
+        "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+        "review_state": "unassessed-extraction",
+        "contributors": [
+          "CURATOR",
+          "W1"
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+            "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "979689eb276fb37b93727ce8367002e1429f7636",
+            "path": "lab/factory/reviews/CLOCKLSTM26-A1-R-c0b33778/visitor-clocklstm26-20261213-81b463/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "979689eb276fb37b93727ce8367002e1429f7636",
+            "path": "lab/factory/reviews/CLOCKLSTM26-A1-R-c0b33778/visitor-clocklstm26-20261213-81b463/METHODS.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "27f557b42971f63ca35dc90ff5ad25b86c37ee19",
+            "path": "lab/factory/reviews/CLOCKLSTM26-A1-R-c0b33778/visitor-clocklstm26-20261213-81b463/BACKWARD.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "7da829aa938e9f7c3d6287026050fadd753fe405",
+            "path": "lab/factory/reviews/CLOCKLSTM26-A1-R-c0b33778/visitor-clocklstm26-20261213-81b463/checks.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "c9d81fea4c44df249dd368e03f7a417d8c558dbb",
+            "path": "lab/factory/decisions/CLOCKLSTM26-A1-R-c0b33778-S/52b6662e-f7b6-4228-8a6f-8d9e686f3336/REPORT.md"
+          }
+        ],
+        "priority": 0,
+        "inspection_fingerprint": "382d4cf4267282a029b50a349a0c522e9715e7d6e71b214f3f9689cf252c4602",
+        "previously_inspected": false,
+        "status": "pending-review",
+        "falsifier": "Contrary existing evidence or an unstated guard invalidates the stated scope.",
+        "stop": "No trials. New evidence needed -> bounded Graph Validation request."
+      },
+      {
+        "id": "prospect:method:1eb34b482eb8df6fa3272513df95531e74ad367ca9dc6b9ae0b9791600d93969",
+        "mode": "prospect",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "b50ccff952b8e854c670a2a951e7d3225da4a151",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f5bfcaeb-b39c-8327-b074-93be4f35ff9a-r1964/b1cce58a-3f3e-408c-8b15-a316cb377a0d/METHODS.json",
+          "method_id": "fixed-readout-cell-first-realization",
+          "method_sha256": "8cdcf67887203e07572f218636b16e2f05bdc565738d25701aafb58639eec164"
+        },
+        "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+        "review_state": "unassessed-extraction",
+        "contributors": [
+          "CURATOR",
+          "W1"
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+            "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "979689eb276fb37b93727ce8367002e1429f7636",
+            "path": "lab/factory/reviews/CLOCKLSTM26-A1-R-c0b33778/visitor-clocklstm26-20261213-81b463/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "979689eb276fb37b93727ce8367002e1429f7636",
+            "path": "lab/factory/reviews/CLOCKLSTM26-A1-R-c0b33778/visitor-clocklstm26-20261213-81b463/METHODS.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "27f557b42971f63ca35dc90ff5ad25b86c37ee19",
+            "path": "lab/factory/reviews/CLOCKLSTM26-A1-R-c0b33778/visitor-clocklstm26-20261213-81b463/BACKWARD.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "7da829aa938e9f7c3d6287026050fadd753fe405",
+            "path": "lab/factory/reviews/CLOCKLSTM26-A1-R-c0b33778/visitor-clocklstm26-20261213-81b463/checks.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "c9d81fea4c44df249dd368e03f7a417d8c558dbb",
+            "path": "lab/factory/decisions/CLOCKLSTM26-A1-R-c0b33778-S/52b6662e-f7b6-4228-8a6f-8d9e686f3336/REPORT.md"
+          }
+        ],
+        "priority": 0,
+        "inspection_fingerprint": "382d4cf4267282a029b50a349a0c522e9715e7d6e71b214f3f9689cf252c4602",
+        "previously_inspected": false,
+        "status": "pending-review",
+        "falsifier": "Contrary existing evidence or an unstated guard invalidates the stated scope.",
+        "stop": "No trials. New evidence needed -> bounded Graph Validation request."
+      },
       {
         "id": "audit:method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52",
         "mode": "audit",
@@ -146,63 +268,14 @@
         "status": "eligible",
         "falsifier": "Contrary existing evidence or an unstated guard invalidates the stated scope.",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
-      },
-      {
-        "id": "prospect:method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52",
-        "mode": "prospect",
-        "method_ref": {
-          "repository": "bombadil-labs/ym-frontier-lab",
-          "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
-          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
-          "method_id": "fixed-readout-cell-first-realization",
-          "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8"
-        },
-        "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
-        "review_state": "conflicting-assessments",
-        "contributors": [
-          "W1"
-        ],
-        "evidence": [
-          {
-            "repository": "bombadil-labs/research-lab",
-            "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
-            "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
-          }
-        ],
-        "priority": 0,
-        "inspection_fingerprint": "3054ca900445cbd1eff0efdd4594e59bd0a1f8ad9e1d3723b004e149beb68db3",
-        "previously_inspected": true,
-        "status": "eligible",
-        "falsifier": "Contrary existing evidence or an unstated guard invalidates the stated scope.",
-        "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       }
     ],
     "research_obligations": [
-      "CAUSAL26-A2-R-3ee5bbba-S"
+      "method-review:1eb34b482eb8df6fa3272513"
     ],
     "unresolved_references": 0
   },
   "recent_passes": [
-    {
-      "artifact": {
-        "branch": "research/project-coordination",
-        "commit": "9df2b4e30e1901104c5a837fee554a9fcf00ef51",
-        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-9473a864-959c-8329-8c08-61b1e3d91c7d-r1582/9473a864-959c-8329-8c08-61b1e3d91c7d/CULTIVATION.json",
-        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-9473a864-959c-8329-8c08-61b1e3d91c7d-r1582/9473a864-959c-8329-8c08-61b1e3d91c7d/METHODS.json",
-        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-9473a864-959c-8329-8c08-61b1e3d91c7d-r1582/9473a864-959c-8329-8c08-61b1e3d91c7d/REPORT.md",
-        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-9473a864-959c-8329-8c08-61b1e3d91c7d-r1582/9473a864-959c-8329-8c08-61b1e3d91c7d/RESULT.json"
-      },
-      "coverage_complete": true,
-      "epoch": "e43e729c8bdcc890b16a0af4d19037464b6de03b116a2d8b81f8815a422dd23f",
-      "experiment_tasks": [],
-      "hours": 12,
-      "mode": "prospect",
-      "outcome": "waiting-for-research",
-      "remaining_eligible": 0,
-      "review_tasks": [],
-      "task_id": "maint:CURATOR-open-9473a864-959c-8329-8c08-61b1e3d91c7d-r1582",
-      "useful": false
-    },
     {
       "artifact": {
         "branch": "research/project-coordination",
@@ -422,23 +495,34 @@
       "review_tasks": [],
       "task_id": "maint:CURATOR-open-668110b8-9744-832f-8198-5d4540abbe51-r1934",
       "useful": false
+    },
+    {
+      "artifact": {
+        "branch": "research/project-coordination",
+        "commit": "b50ccff952b8e854c670a2a951e7d3225da4a151",
+        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-f5bfcaeb-b39c-8327-b074-93be4f35ff9a-r1964/b1cce58a-3f3e-408c-8b15-a316cb377a0d/CULTIVATION.json",
+        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-f5bfcaeb-b39c-8327-b074-93be4f35ff9a-r1964/b1cce58a-3f3e-408c-8b15-a316cb377a0d/METHODS.json",
+        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-f5bfcaeb-b39c-8327-b074-93be4f35ff9a-r1964/b1cce58a-3f3e-408c-8b15-a316cb377a0d/REPORT.md",
+        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-f5bfcaeb-b39c-8327-b074-93be4f35ff9a-r1964/b1cce58a-3f3e-408c-8b15-a316cb377a0d/RESULT.json"
+      },
+      "coverage_complete": true,
+      "epoch": "2075f875cd70b997d82918891b02844a41e5c1fc14bf24dbed35a4bc93dc22c9",
+      "experiment_tasks": [],
+      "hours": 1,
+      "mode": "prospect",
+      "outcome": "progress",
+      "remaining_eligible": 1,
+      "review_tasks": [
+        "method-review:1eb34b482eb8df6fa3272513"
+      ],
+      "task_id": "maint:CURATOR-open-f5bfcaeb-b39c-8327-b074-93be4f35ff9a-r1964",
+      "useful": true
     }
   ],
   "request_lineage": {},
   "noops": [],
-  "admissions": [
-    {
-      "task_id": "maint:CURATOR-open-f5bfcaeb-b39c-8327-b074-93be4f35ff9a-r1964",
-      "worker_id": "CURATOR",
-      "pool": "maintenance",
-      "kind": "maintenance",
-      "admission_status": "held",
-      "accepted_checkpoints": 0,
-      "progress_status": "no-checkpoint-recorded",
-      "runtime_status": "not-established-by-admission"
-    }
-  ],
+  "admissions": [],
   "inventory_status": "current",
-  "inventory_source_revision": 1971,
-  "inventory_catalog_sha256": "7253ddc8e143774ec6c55467b6e020240cbe012423b149025dcc80ce4ef98ade"
+  "inventory_source_revision": 1974,
+  "inventory_catalog_sha256": "85ebbeadd6de343e58363e776a884791ce66b2b119beac2092145b27f67e2f1c"
 }

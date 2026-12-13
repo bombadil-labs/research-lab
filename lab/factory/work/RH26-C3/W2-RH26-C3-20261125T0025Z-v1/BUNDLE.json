@@ -1,0 +1,119 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "rh26-analytic-observers",
+  "claims": [
+    {
+      "id": "RH26-C3:source-cost-balance:v1",
+      "statement": "For the conditional four-cost upper-bound ledger x/m+xm/k+m+k/n², the optimal schematic maximum exponent is 1/2. The actual epsilon-shifted source parameters obey the displayed SizeKRel exponent margin and keep costs at most x^(1/2+O(ε)); rounded leading parameters fail SizeKRel.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "source": "S1 v2 (I.35), III.8, III.10, III.11",
+        "model": "conditional upper-bound ledger"
+      },
+      "assumptions": [
+        "Fixed small positive epsilon; source parameter sizes and rounding.",
+        "Other source hypotheses are not supplied by minimax."
+      ],
+      "limitations": [
+        "Not a lower bound on actual error; no proof of M or RH.",
+        "Underlying Lean declarations not independently inspected."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "794a121afb1f1fe15dd2c0a5e771f0a9a46ada60",
+          "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ef8e3049d07daa3d8a10093e02f04491c954a3f9",
+          "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/SOURCE_MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "RH26-C3:directional-ledger:v1",
+      "statement": "For the frozen rank-two diagonal chain, the normalized endpoint norm excess over uniform divisibility is (x+|U−V|)/m. Aligned and alternating directional schedules have identical per-step determinants, norms and minimal divisibility, yet alternating linear spread yields bounded uncapped cost instead of Θ(sqrt(x)); alternating quadratic spread exactly matches aligned linear cost.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "model": "fixed Z², diagonal p-power maps, scalar endpoint metric",
+        "schedules": [
+          "zero",
+          "constant",
+          "linear",
+          "quadratic"
+        ],
+        "normalization": "step count m"
+      },
+      "assumptions": [
+        "p prime; fixed endpoint metric p^x; nonnegative integer spread; m≤x in uncapped comparison."
+      ],
+      "limitations": [
+        "Known elementary algebra; h_i chosen by construction.",
+        "Endpoint metric offset cancels in slope-corrected inequality; not a universal invariant or actual source loss.",
+        "No automorphic or RH conclusion."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "794a121afb1f1fe15dd2c0a5e771f0a9a46ada60",
+          "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ef8e3049d07daa3d8a10093e02f04491c954a3f9",
+          "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/SOURCE_MANIFEST.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ce13155f6edff5bf6482899f4794376a8b5483e6",
+          "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/experiment.js"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c6301799189e4dcda43edafed7f544a0fa1cb88b",
+          "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/checks.json"
+        }
+      ]
+    },
+    {
+      "id": "RH26-C3:exact-controls:v1",
+      "statement": "The frozen grid of 14848 rational costs and 120 BigInt matrix witnesses passed 75801 assertions; the recorded minimizers distinguish cap-limited schedules, aligned linear/quadratic and alternating controls.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "scales": [
+          64,
+          256,
+          1024,
+          4096,
+          16384
+        ],
+        "max_depth": 512,
+        "small_primes": [
+          2,
+          3,
+          5
+        ]
+      },
+      "assumptions": [
+        "Committed algorithm and fixed test set."
+      ],
+      "limitations": [
+        "Finite test not general proof; independent review pending."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ce13155f6edff5bf6482899f4794376a8b5483e6",
+          "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/experiment.js"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c6301799189e4dcda43edafed7f544a0fa1cb88b",
+          "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/checks.json"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

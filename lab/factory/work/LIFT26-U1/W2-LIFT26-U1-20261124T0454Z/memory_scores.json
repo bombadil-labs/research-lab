@@ -1,0 +1,157 @@
+{
+  "schema": "finite-lift-memory-control-v1",
+  "task_id": "LIFT26-U1",
+  "scope": "Exact empirical Bayes-optimal joint (t+1,t+2) coarse-output classification under uniform initial s0; not B's TV score",
+  "label_budget": "compare coarse plus 1 current micro bit versus coarse plus 1 historical coarse bit; both same nominal representation budget, actual occupied labels reported",
+  "cases": [
+    {
+      "rule": 54,
+      "n": 8,
+      "scores": {
+        "coarse_only": {
+          "bayes_0_1_success_numerator": 68,
+          "denominator": 256,
+          "occupied_observation_labels": 16,
+          "max_nominal_labels": 16
+        },
+        "present_micro_bit": {
+          "bayes_0_1_success_numerator": 92,
+          "denominator": 256,
+          "occupied_observation_labels": 32,
+          "max_nominal_labels": 32
+        },
+        "past_coarse_bit": {
+          "bayes_0_1_success_numerator": 84,
+          "denominator": 256,
+          "occupied_observation_labels": 30,
+          "max_nominal_labels": 32
+        }
+      }
+    },
+    {
+      "rule": 90,
+      "n": 8,
+      "scores": {
+        "coarse_only": {
+          "bayes_0_1_success_numerator": 128,
+          "denominator": 256,
+          "occupied_observation_labels": 8,
+          "max_nominal_labels": 16
+        },
+        "present_micro_bit": {
+          "bayes_0_1_success_numerator": 128,
+          "denominator": 256,
+          "occupied_observation_labels": 16,
+          "max_nominal_labels": 32
+        },
+        "past_coarse_bit": {
+          "bayes_0_1_success_numerator": 128,
+          "denominator": 256,
+          "occupied_observation_labels": 16,
+          "max_nominal_labels": 32
+        }
+      }
+    },
+    {
+      "rule": 110,
+      "n": 8,
+      "scores": {
+        "coarse_only": {
+          "bayes_0_1_success_numerator": 57,
+          "denominator": 256,
+          "occupied_observation_labels": 16,
+          "max_nominal_labels": 16
+        },
+        "present_micro_bit": {
+          "bayes_0_1_success_numerator": 86,
+          "denominator": 256,
+          "occupied_observation_labels": 32,
+          "max_nominal_labels": 32
+        },
+        "past_coarse_bit": {
+          "bayes_0_1_success_numerator": 80,
+          "denominator": 256,
+          "occupied_observation_labels": 32,
+          "max_nominal_labels": 32
+        }
+      }
+    },
+    {
+      "rule": 54,
+      "n": 12,
+      "scores": {
+        "coarse_only": {
+          "bayes_0_1_success_numerator": 426,
+          "denominator": 4096,
+          "occupied_observation_labels": 64,
+          "max_nominal_labels": 64
+        },
+        "present_micro_bit": {
+          "bayes_0_1_success_numerator": 643,
+          "denominator": 4096,
+          "occupied_observation_labels": 128,
+          "max_nominal_labels": 128
+        },
+        "past_coarse_bit": {
+          "bayes_0_1_success_numerator": 578,
+          "denominator": 4096,
+          "occupied_observation_labels": 120,
+          "max_nominal_labels": 128
+        }
+      }
+    },
+    {
+      "rule": 90,
+      "n": 12,
+      "scores": {
+        "coarse_only": {
+          "bayes_0_1_success_numerator": 256,
+          "denominator": 4096,
+          "occupied_observation_labels": 32,
+          "max_nominal_labels": 64
+        },
+        "present_micro_bit": {
+          "bayes_0_1_success_numerator": 256,
+          "denominator": 4096,
+          "occupied_observation_labels": 64,
+          "max_nominal_labels": 128
+        },
+        "past_coarse_bit": {
+          "bayes_0_1_success_numerator": 256,
+          "denominator": 4096,
+          "occupied_observation_labels": 64,
+          "max_nominal_labels": 128
+        }
+      }
+    },
+    {
+      "rule": 110,
+      "n": 12,
+      "scores": {
+        "coarse_only": {
+          "bayes_0_1_success_numerator": 383,
+          "denominator": 4096,
+          "occupied_observation_labels": 64,
+          "max_nominal_labels": 64
+        },
+        "present_micro_bit": {
+          "bayes_0_1_success_numerator": 620,
+          "denominator": 4096,
+          "occupied_observation_labels": 128,
+          "max_nominal_labels": 128
+        },
+        "past_coarse_bit": {
+          "bayes_0_1_success_numerator": 571,
+          "denominator": 4096,
+          "occupied_observation_labels": 128,
+          "max_nominal_labels": 128
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Historical bit extracted from P(s0) for trajectories observed at s1; this is one fixed bit not optimized memory",
+    "Present micro bit is a deliberately stronger same-cost comparator, no proof it is universally optimal",
+    "A classification score from finite samples is not general causal-state sufficiency or automorphic scale statement"
+  ]
+}

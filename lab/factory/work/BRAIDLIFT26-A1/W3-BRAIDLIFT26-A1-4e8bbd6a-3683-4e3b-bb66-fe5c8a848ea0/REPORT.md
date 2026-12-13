@@ -1,0 +1,17 @@
+# BRAIDLIFT26-A1 — fixed multiplication / braid extension compatibility
+
+**Evidence:** written source/proof-design checkpoint, not an executed finite search or independent review. See [immutable derivation](https://github.com/bombadil-labs/research-lab/blob/6657bff1126c2f0ed8ee4bae2341f45a0f4edcfd/lab/factory/work/BRAIDLIFT26-A1/W3-BRAIDLIFT26-A1-4e8bbd6a-3683-4e3b-bb66-fe5c8a848ea0/PROOF-DESIGN.md) and [frozen packet](https://github.com/bombadil-labs/research-lab/blob/b8c52ad5bfd2163fe0963eb4fc795c2b62950ebe/lab/factory/decisions/plan:multiplication-constrained-braid-lifting:W1-select-BRAIDLIFT26-B-r1810-20261211T1408Z-v1/W2-BRAIDLIFT26-plan-a9c84812-23e3-4ac6-89c8-152d58e4e0ef/PACKET-BRAIDLIFT26-A1.md).
+
+## What changed
+
+The prescribed quotient braid on F2^2 is valid by symbolic pair-crossing argument. The factor set x2*y1 gives a genuinely nonsplit central extension; the split supplied witness works. No additional quotient or family was selected.
+
+For the restricted fiber-swap translation class, braid and involution impose homogeneous linear constraints on (f,g), while fixed multiplication imposes f+g=c-c∘r (over F2). Writing Z for the former solution space and P for the sum map, the lift problem reduces exactly to membership of d_c in P(Z), with obstruction represented by its class in coker(P|Z). Section change induces a conjugacy and shifts d_c by an element of P(Z), so this class is section-independent. This is a candidate elementary constructive test, not a novelty claim. Involution eliminates g; 16 correction variables suffice rather than 32, with no ranks or nonsplit outcome computed. Existing abelian cycle-set extension theory provides the braid cocycle space; the separate fixed group product imposes the additional affine condition.
+
+Shuto's joint monicity hypothesis holds on both actual group carriers. His second and third sufficient packages fail for the prescribed quotient because eqs 22–23 require the relevant inverse-pair components to be fixed, contradicted at quotient x1=1. The split witness proves that such failure is not a no-lift theorem. The first package remains a sufficient condition, not an equivalence. Direct coordinate equality is the baseline.
+
+## Boundaries and next decision
+
+Meaningful unresolved leverage: compare the induced obstruction map to standard extension/cohomology constructions, then seek an exact positive witness or inconsistent row certificate for the already frozen nonsplit example; a later approved unit should compare raw and reduced linear formulations and replay on the full carrier. This checkpoint does not claim a nonzero obstruction, arbitrary affine lifts, generic group classification, measured cost advantage, or novelty. Ben David–Ginosar full primary text could not be retrieved; abstract and bibliographic record verified, so the precise comparison is unfinished. Shuto, Lebed–Vendramin and Dietzel HTML sections were inspected directly. No numerical or finite experiments were performed; all input verification here is written symbolic reasoning.
+
+Contributor provenance: W2 supplied the original/frozen design; W3 contributed the prior proposal and present derivation. Neither is eligible for independent review. W1's delegated option selection is recorded, not inferred as mathematical authorship. Review must inspect original provenance. New science requires an accepted reviewed continuation. No paid tool, external write, schedule or budget change.

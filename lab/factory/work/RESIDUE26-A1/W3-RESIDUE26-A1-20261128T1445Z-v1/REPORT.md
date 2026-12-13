@@ -1,0 +1,18 @@
+# RESIDUE26-A1 — what survives weighted character aggregation
+
+**Disposition:** meaningful, source-specific explanatory alignment; established mathematics, not a novel theorem. Stop after this audit, exact independent review and terminal synthesis. W1 contributed original design; W3 performed this audit; W2 is administrative planner only and is eligible to review if no other substantive contribution. Do not allow W1 to independently review merely because the generated exclusions omit design contributors.
+
+At a fixed relevant zero rho, all character transforms contribute their natural zero multiplicity times precisely the same complex factor -1/[rho(rho-1)]. A nonvanishing constituent contributes zero to the pole coefficient. The real-part projection of the real-axis signal is implemented by pairing the character with its inverse at half weight, not by taking the real part of a function at arbitrary complex s. This is why the source counts zeros of either the character at rho or the character at conjugate rho. The inverse-character pairing carries that reflected support into the meromorphic transform.
+
+The exact source writes
+```
+S = sum_i (a_i / 2) (m1_i + m2_i)
+c = S * (-1 / (rho * (rho - 1)))
+```
+where a_i > 0, m1_i,m2_i natural, and the zero-set witness implies at least one multiplicity is positive. Thus S>0, and the shared nonzero factor cannot cancel. Coincident zeros add their weighted multiplicities; if the inverse partner also vanishes, its multiplicity also enters, not a fictitious second independent observation. At a real zero, the guard 0<rho<1 (positive real part plus a named classical nonvanishing theorem) makes c real positive. At complex zeros only nonzero c is asserted. The observable preserves existence of a relevant pole and its weighted total, not the original individual labels or complete arithmetic coefficients.
+
+The result is a particularly exact example of preservation under an observer change: positivity is useful only after identifying the common factor and the appropriate index/zero set. Positive family weights do not mean arbitrary signed observables or their arithmetic coefficients are positive. Removing the common-factor or positivity guard invalidates the local inference; no experiment or general derivation is authorized. The principal branch also needs the special normalization at 1: (s-1)zeta regularized at 1, k=1; nonprincipal branch k=0. The 0 and 1 exceptional points are explicitly excluded for relevant poles; real exceptional zeros inside the strip remain allowed. See SOURCE-EVIDENCE.md for the exact declaration ledger and distinctions.
+
+**Prior-art check:** Slijepčević Prop 2.2, pp.8–9, already states the weight-vs-series-coefficient distinction and real-residue positivity. Rubinstein v2 II.1 eq. (II.1), p.30 gives the single-zeta residue, I.10 p.24 gives the weighted-product multiplicity explanation. The incremental contribution is the precise implementation of conjugation, inverse-character multiplicities, common factor and the two residue guards in the mirror's PoleData provider. No claim that its mathematical principle is novel. These are local source observations, not compiled verification. The classical zero-free Re≥1 theorem, local log-derivative expansion, subordinate conjugation, Mellin integrability and pole isolation are explicit dependencies not independently re-proved; no release byte identity established. No new method promotion or universal wet-math transfer. The already reviewed WINDOW26-A consumer is not reopened.
+
+Source evidence pin: f01178f508255a809033c82dd2969d0b66cea6d2:lab/factory/work/RESIDUE26-A1/W3-RESIDUE26-A1-20261128T1445Z-v1/SOURCE-EVIDENCE.md.

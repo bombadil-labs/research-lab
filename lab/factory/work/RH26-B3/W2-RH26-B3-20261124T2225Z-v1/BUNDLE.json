@@ -1,0 +1,146 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "rh26-lattice-transport",
+  "claims": [
+    {
+      "id": "RH26-B3-coverage-bound",
+      "statement": "For a positive weighted sum M of normalized real rank-one projectors in dimension d, delta=||M-alpha I||_F^2/alpha^2 with alpha=tr(M)/d satisfies rank M=rank B>=d^2/(d+delta)>=d-delta.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "finite Euclidean vector families",
+        "weights": "positive",
+        "alpha": "positive"
+      },
+      "assumptions": [
+        "nonzero columns",
+        "fixed Euclidean metric"
+      ],
+      "limitations": [
+        "standard PSD rank argument",
+        "no automorphic trace estimate"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "5647fa25be9b9cf5522e03c9389e19c128101101",
+          "path": "lab/factory/work/RH26-B3/W2-RH26-B3-20261124T2225Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "RH26-B3-index-obstruction",
+      "statement": "Positive integer scaling of individual columns leaves normalized projectors unchanged, yet I, p^a I, and diag(p^a,1,...,1) have respective saturation indices 1, p^(ad), p^a. Uniform scaling of a rank-r lattice multiplies its saturation index by scale^r.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "integer column lattices with fixed ambient lattice and metric"
+      },
+      "assumptions": [
+        "nonzero columns",
+        "saturation in rational span"
+      ],
+      "limitations": [
+        "not ambient finite index when rank deficient",
+        "not intrinsic theta lift arithmetic",
+        "standard lattice facts"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "5647fa25be9b9cf5522e03c9389e19c128101101",
+          "path": "lab/factory/work/RH26-B3/W2-RH26-B3-20261124T2225Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "RH26-B3-exact-controls",
+      "statement": "738 bounded integer column families (138 structured, 600 seeded random) yielded 19098 successful exact assertions of rank, normalized second moment, saturation and norm bounds.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "dimensions": [
+          2,
+          3,
+          4
+        ],
+        "column_counts": "d and 2d",
+        "primes": [
+          2,
+          3,
+          5
+        ],
+        "seed": 2603
+      },
+      "assumptions": [
+        "Python Fraction and integer determinants",
+        "13 zero draws rejected"
+      ],
+      "limitations": [
+        "finite sample",
+        "not a probability theorem"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ebf03459aa7660ed796181fb025ee456fc9f2c88",
+          "path": "lab/factory/work/RH26-B3/W2-RH26-B3-20261124T2225Z-v1/frame_index.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "ab3e110f4f473f77c14314593d94221345ff5c74",
+          "path": "lab/factory/work/RH26-B3/W2-RH26-B3-20261124T2225Z-v1/checks.json"
+        }
+      ]
+    },
+    {
+      "id": "RH26-B3-height-debt",
+      "statement": "For a full-rank integral column family, any independent d-column subset gives a determinant divisible by the full lattice index, bounded above by the product of selected norms. Thus a uniform prime-power divisibility gain carries a norm burden at fixed standard metric and ambient lattice.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "full-rank integer column families"
+      },
+      "assumptions": [
+        "fixed Euclidean metric",
+        "fixed ambient Z^d"
+      ],
+      "limitations": [
+        "Hadamard inequality, not novel",
+        "no source mean-slope or denominator estimate"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "5647fa25be9b9cf5522e03c9389e19c128101101",
+          "path": "lab/factory/work/RH26-B3/W2-RH26-B3-20261124T2225Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "RH26-B3-source-separation",
+      "statement": "The human-readable exposition's rank mechanism uses weighted Gram operators, near-isometry, second moments and restricted images; its mean-slope derivation needs independent lattice inclusion, height and slope-filtration hypotheses. A normalized projector toy cannot establish any of these arithmetic bridge conditions.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "source": "S1 v2 I.7, II.6.9–10, III.8, III.11 H8; S2 §4 and §11"
+      },
+      "assumptions": [
+        "source versions in manifest"
+      ],
+      "limitations": [
+        "conditional working exposition",
+        "not a Lean verification",
+        "no automorphic equivalence"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "5647fa25be9b9cf5522e03c9389e19c128101101",
+          "path": "lab/factory/work/RH26-B3/W2-RH26-B3-20261124T2225Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "71e3a3a32adbbea1ff10a7739169a8c210df610b",
+          "path": "lab/factory/work/RH26-B3/W2-RH26-B3-20261124T2225Z-v1/SOURCE_MANIFEST.json"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

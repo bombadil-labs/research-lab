@@ -1,0 +1,21 @@
+run_all.py lines 68-80
+def exp_mdl(scope):
+    """MDL closure. Rule 110 in its rest frame (vel=(1,2)); the rule-30 null
+    in the lab frame (vel=None) — identical semantics in both scopes."""
+    res = {}
+    seeds = range(300, 310) if scope == "full" else range(300, 303)
+    svals = (4, 8, 16) if scope == "full" else (8,)
+    for seed in seeds:
+        for s in svals:
+            r = gl.mdl_closure(110, seed, s=s, vel=(1, 2))
+            res[f"110_s{s}_seed{seed}"] = {str(k): v for k, v in r.items()}
+        r30 = gl.mdl_closure(30, seed, s=8, vel=None)
+        res[f"30_s8_seed{seed}"] = {str(k): v for k, v in r30.items()}
+    save("mdl_v2", res, scope)
+
+run_all.py lines 304-308
+    m = gl.mdl_closure(110, 13, s=8, vel=(1, 2))
+    print(f"  mdl 110 s8 r2: {m[2]['conditional']:.3f} b/cell, "
+          f"net {m[2]['net_gain_kbit']:+.2f} kbit (anchor 0.349, ~+19.9 net)")
+    m30 = gl.mdl_closure(30, 13, s=8, vel=None)
+    print(f"  mdl 30 null: net {m30[2]['net_gain_kbit']:+.2f} kbit (anchor ~0 or below)")

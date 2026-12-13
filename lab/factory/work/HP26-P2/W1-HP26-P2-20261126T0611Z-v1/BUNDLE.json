@@ -1,0 +1,151 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "hp26-prime-spectral-model",
+  "claims": [
+    {
+      "id": "HP26-P2-fixed-observer-bottom-parity",
+      "statement": "In the frozen L=log(14), N=16 numerical experiment the full matrix has an apparently even minimizing vector; omission of p=13 alone or all finite-prime terms gives an apparently odd minimizing vector with evenness defect 2 and numerically cancelling endpoint. Minimum-subtracted forms differ in Frobenius norm by 1.330229219 and 14.04292186 respectively. Thus the prescribed normalization is blocked under these interventions.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "N": 16,
+        "dps": [
+          80,
+          160
+        ],
+        "lambda_squared": [
+          14
+        ],
+        "basis": "signed modes -16..16",
+        "source": "arXiv:2511.22755v1, P1 reconciled diagonal"
+      },
+      "assumptions": [
+        "same signed coefficient basis and endpoint",
+        "corrected source matrix",
+        "bottom eigenvectors computed by eigsy"
+      ],
+      "limitations": [
+        "not interval certified",
+        "no general theorem for other prime omissions",
+        "no completed normalized quotient spectrum"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/run.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/OBSERVED.csv"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/COMPARISON.csv"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "95f9e41054eafe1bf825fcf0fc2a8f0bcc3567e6",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "HP26-P2-inherited-gap-gate",
+      "statement": "All three frozen full-matrix cases have positive observed bottom gap below the inherited P1 absolute cutoff 1e-30 at both precisions, so no quotient eigensolve is admitted by this implementation even though raw eigenpair residuals are much smaller. This is not a proof of nonsimplicity.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "N": 16,
+        "dps": [
+          80,
+          160
+        ],
+        "lambda_squared": [
+          12,
+          13,
+          14
+        ],
+        "basis": "signed modes -16..16",
+        "source": "arXiv:2511.22755v1, P1 reconciled diagonal"
+      },
+      "assumptions": [
+        "retain P1 absolute gap gate"
+      ],
+      "limitations": [
+        "conservative operational threshold",
+        "relative conditioning and spectral convergence not determined"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/run.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/OBSERVED.csv"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/COMPARISON.csv"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "95f9e41054eafe1bf825fcf0fc2a8f0bcc3567e6",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "HP26-P2-sham",
+      "statement": "Reversing the identical prime summand list at lambda²=14 produces identical raw array hashes at each precision; 80/160 precision differences are far smaller than fixed-observer intervention effects in the raw W and minimizing direction.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "N": 16,
+        "dps": [
+          80,
+          160
+        ],
+        "lambda_squared": [
+          14
+        ],
+        "basis": "signed modes -16..16",
+        "source": "arXiv:2511.22755v1, P1 reconciled diagonal"
+      },
+      "assumptions": [
+        "mpmath fsum",
+        "same executed builder"
+      ],
+      "limitations": [
+        "empirical precision comparison only",
+        "no bound on infinite operator"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/run.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/OBSERVED.csv"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1bfc216cb1e3cf16d3c3cc0a7d1b2decc55d768b",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/COMPARISON.csv"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "95f9e41054eafe1bf825fcf0fc2a8f0bcc3567e6",
+          "path": "lab/factory/work/HP26-P2/W1-HP26-P2-20261126T0611Z-v1/REPORT.md"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

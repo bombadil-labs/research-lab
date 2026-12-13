@@ -1,0 +1,85 @@
+{
+  "schema": "research-method-bundle-v1",
+  "task_id": "DT26-T2",
+  "question_id": "dt26-partial-transport",
+  "retrieval": {
+    "outcome": "candidates-found",
+    "queries": [
+      "summary collision",
+      "partition refinement",
+      "partial continuation"
+    ],
+    "rationale": "Exact reviewed summary-collision is useful as reference for validating the frozen signature/fiber test, but not an algorithm for stable minimization. Catalog scanned by method identifiers; no other method was selected; no code or derivation adoption.",
+    "catalog_ref": {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "f83defafb555d2aadc5c47feeea4be8d813be16d",
+      "path": "lab/factory/knowledge/METHODS.json"
+    }
+  },
+  "methods": [],
+  "uses": [
+    {
+      "id": "DT26-T2-summary-collision-reference",
+      "method_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+        "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+        "method_id": "summary-collision",
+        "method_sha256": "f3bb97cdad000146ec72408531e4d975697535d098e3a1613c3adeeccd818928"
+      },
+      "selection": "selected",
+      "use_mode": "reference",
+      "outcome": "useful-positive",
+      "rationale": "Reviewed exact target/fiber criterion informed the independent signature and pairwise validation plan; no implementation adopted and no savings measured.",
+      "scope": "Only frozen two 64-state finite partial CA instances.",
+      "context": {
+        "finite_domain": true,
+        "exact_target": true
+      },
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/PLAN.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/refine.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1e280306ad62269aef95ed6f200794e00e972067",
+          "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/TABLES.json"
+        }
+      ],
+      "costs": {
+        "discovery": {
+          "seconds": null
+        },
+        "retrieval": {
+          "seconds": null
+        },
+        "adaptation": {
+          "seconds": null
+        },
+        "execution": {
+          "seconds": 0.001
+        },
+        "validation": {
+          "seconds": 0.002
+        }
+      }
+    }
+  ],
+  "assessments": [],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "no-change",
+    "rationale": "Known finite refinement gives scoped explanatory results, including a tiny invariant safe restriction; no new transport method or generalization established.",
+    "transitions": [],
+    "constraints": [],
+    "frontier": [],
+    "encounters": []
+  }
+}

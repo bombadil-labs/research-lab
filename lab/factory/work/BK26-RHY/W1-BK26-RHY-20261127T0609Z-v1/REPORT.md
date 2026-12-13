@@ -1,0 +1,25 @@
+# BK26-RHY — independent validation of the frozen rhythm readout
+
+**Disposition:** correct-with-scope, pending separate exact-commit independent review. Brooklyn Rose and her agents (LynCo, Music Theory Division) supplied the claim; W1 independently implemented the frozen model. The original source preparation is attributed to Codex session 01a21a8d-14b0-72a2-be27-b5ea53bd5d7a, /root/rhythm, with /root coordination. Unknown historical agents remain unknown. No verified mapping of those external identities to resident workers was supplied; eligibility must be established before a reviewer claims independence. W1 performed the validation and cannot review it. The prior W1 plan was administrative copying, not new design. The incoming derivation/expected coefficients were read as target specification, not independently discovered; no incoming implementation, result table, or registered method code was adopted.
+
+## Exact question and source
+The claim is a fixed mathematical classifier on a continuous one-parameter interval family, not listener perception. Incoming source: 298b1dab7fba2a733074bf8cf5798de2b6d5ad22:contributions/brooklyn/rhythm-readouts/ (README, manuscript excerpts, BIP107, SOURCE_MANIFEST). Frozen packet 9bcbc657a89dbec43aacb9759472a7d43d2b9cf5, copied verbatim in FROZEN_CLAIM.md. The full originals, images and historical experiment data are not present. The excerpts agree with this bounded model; full historical correspondence remains unverified. Manuscript itself cites prior work on continuous rhythm geometry and categorical partitions; the present calculation uses elementary least-squares geometry, no novelty asserted.
+
+## Written calculation
+For T>0 and r in [5/2,3], s=T/(3+2r). The cumulative onsets are x(s)=(0,s,2s,3s,(T+3s)/2). All intervals positive, total T, three equal short intervals and two equal long intervals, so SSSLL throughout. Compare x(s)+a to x(s0) by F(a)=mean((x_i(s)-x_i(s0)+a)^2). With d_i=x_i(s)-x_i(s0), F(a)=mean((d_i-mean(d))^2)+(a+mean(d))^2, since centered differences sum to zero. Thus unique a*=-mean(d)=-3(s-s0)/2. Centered coefficients are (-3/2,-1/2,1/2,3/2,0); squared sum 5, mean square 1. Hence minimized MSE=(s-s0)^2, for all stated ratios, not only the finite controls. At s0=T/8 and T/9, equality occurs at s=17T/144, giving r=(144/17-3)/2=93/34. s decreases strictly with r, so the prototype choice switches there. Translation of the 12/8-associated endpoint toward the 4/4-associated one is +T/48; aligned differences T*(1/48,1/144,-1/144,-1/48,0), RMS=T/72. Reversing the comparison changes the shift sign, not the RMS. T scaling by k>0 scales onsets, shifts and RMS by k, MSE by k^2; ordinal and prototype label unchanged.
+
+## Independent executable checks
+The fresh BigInt rational JavaScript script constructs cumulative onsets from intervals and minimizes using the actual residual vector, rather than directly evaluating the asserted closed form. CHECKS.json records 140 passed assertions over the five frozen ratios at T=1,2; includes residual derivative zero, strictly larger objective for shifts plus/minus 1/17, identity of MSE with squared s difference, endpoints, tie, positivity and normalization, scale and ordinal controls. No source verifier executed. EXECUTION.json records actual tool execution and combined execution/validation wall time (2 ms), not a benchmark. At T=1:
+
+| r | MSE to 4-associated | MSE to 12-associated | choice |
+|---|---|---|---|
+| 5/2 | 0 | 1/5184 | 4 |
+| 8/3 | 1/40000 | 4/50625 | 4 |
+| 93/34 | 1/20736 | 1/20736 | tie |
+| 14/5 | 9/118336 | 4/149769 | 12 |
+| 3 | 1/5184 | 0 | 12 |
+
+The pair 8/3 and 14/5 has equal SSSLL but different exact classifier outputs. This finite witness proves the ordinal word is not adequate for this readout on the continuous family; no enumeration of the continuum is claimed. Continuous result follows separately from the written quadratic calculation. No falsifier triggered in the frozen scope.
+
+## Method and interpretation
+Pinned catalog eddd8a6f46b31dadc69c510025cabb366b259e6d; selected summary-collision as reference only, for the two-point witness on a supplied finite subcollection with exact deterministic outputs (not exhaustive on the continuous family). Read exact seed c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1 and visitor independent assessment e78de586a47ab3ad7a0392b9d8bfb6b8ead301d5. No new extraction; elementary least-squares translation quotient is standard; no claim of general transport to CONT without actual map. Source supplied its own proposed collision connection, not a newly discovered transfer. The ordinal map forgets absolute and relative timing within its chamber; translation quotient preserves centered timing up to common offset, while the specified classifier depends on that geometry. They are different readouts. No listener data or broad Ghanaian meter inference. No scale-covariant perceptual model established. Unknown discovery, retrieval, adaptation and separately attributed execution/validation costs remain unknown. All source and local evidence pinned in SOURCE_PINS and bundle. Preserve other BK26 siblings; this unit alone cannot close the question.

@@ -1,0 +1,169 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "hp26-spectral-transfer",
+  "claims": [
+    {
+      "id": "HP26-L2-setting-validation",
+      "statement": "The exact lambda=3, N=16 frozen finite setting passes P1 numerical gates at both precisions. The raw bottom gap is approximately 1.7193e-26; metric condition approximately 1.7569e26.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "lambda": 3,
+        "N": 16,
+        "decimal_precision": [
+          80,
+          160
+        ],
+        "even_legendre_counts": [
+          32,
+          64
+        ],
+        "quadrature_orders": [
+          96,
+          128
+        ]
+      },
+      "assumptions": [
+        "source P1 matrix/metric conventions"
+      ],
+      "limitations": [
+        "not an interval enclosure; no additional setting validated"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a902e9cd8c4b8149a4a7273486b762d281134bc6",
+          "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/NUMERICAL-RECEIPT.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a902e9cd8c4b8149a4a7273486b762d281134bc6",
+          "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/baseline.py"
+        }
+      ]
+    },
+    {
+      "id": "HP26-L2-alignment",
+      "statement": "The source-defined zero-integral prolate arithmetic projection at 64 even modes has overlap amplitude 0.99986214557082 with the raw finite bottom eigenvector (angle 0.016604673835962 radians), versus 0.5858833 and 0.7313330 for projected constant and Gaussian. This is a finite comparison, not novel prolate proximity in general.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "lambda": 3,
+        "N": 16,
+        "decimal_precision": [
+          80,
+          160
+        ],
+        "even_legendre_counts": [
+          32,
+          64
+        ],
+        "quadrature_orders": [
+          96,
+          128
+        ]
+      },
+      "assumptions": [
+        "source h4-(I4/I0)h0 regular prolate combination",
+        "full signed projection and fixed controls"
+      ],
+      "limitations": [
+        "no limit inference; truncation not rigorously enclosed"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a902e9cd8c4b8149a4a7273486b762d281134bc6",
+          "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/NUMERICAL-RECEIPT.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a902e9cd8c4b8149a4a7273486b762d281134bc6",
+          "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/projection.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a902e9cd8c4b8149a4a7273486b762d281134bc6",
+          "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/SOURCE-MANIFEST.md"
+        }
+      ]
+    },
+    {
+      "id": "HP26-L2-certificate-negative",
+      "statement": "Despite close angular alignment and residual 2.51467e-12, separation from other raw eigenvalues at the Rayleigh value is 1.67409e-22, making residual/separation about 1.50211e10 and the standard angle bound vacuous. Both controls and 32-mode candidate also have vacuous bounds.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "lambda": 3,
+        "N": 16,
+        "decimal_precision": [
+          80,
+          160
+        ],
+        "even_legendre_counts": [
+          32,
+          64
+        ],
+        "quadrature_orders": [
+          96,
+          128
+        ]
+      },
+      "assumptions": [
+        "Hermitian finite raw matrix; normalized vectors; reference eigenvalues used for separation"
+      ],
+      "limitations": [
+        "does not rule out a different certificate; no claim about infinite Weil ground"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a902e9cd8c4b8149a4a7273486b762d281134bc6",
+          "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/NUMERICAL-RECEIPT.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a902e9cd8c4b8149a4a7273486b762d281134bc6",
+          "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/projection.py"
+        }
+      ]
+    },
+    {
+      "id": "HP26-L2-cost-negative",
+      "statement": "Measured finite candidate construction and projection cost exceed the reference eigensolve in this setting; the separation diagnostic itself uses that eigensolve. No cheaper certified route or end-to-end speedup is demonstrated.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "lambda": 3,
+        "N": 16,
+        "decimal_precision": [
+          80,
+          160
+        ],
+        "even_legendre_counts": [
+          32,
+          64
+        ],
+        "quadrature_orders": [
+          96,
+          128
+        ]
+      },
+      "assumptions": [
+        "same local execution environment; phase wall seconds"
+      ],
+      "limitations": [
+        "not an asymptotic benchmark; some discovery/adaptation/retrieval and interrupted work unmeasured"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a902e9cd8c4b8149a4a7273486b762d281134bc6",
+          "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/NUMERICAL-RECEIPT.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a902e9cd8c4b8149a4a7273486b762d281134bc6",
+          "path": "lab/factory/work/HP26-L2/W2-HP26-L2-20261126T0823Z-v1/SOURCE-MANIFEST.md"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

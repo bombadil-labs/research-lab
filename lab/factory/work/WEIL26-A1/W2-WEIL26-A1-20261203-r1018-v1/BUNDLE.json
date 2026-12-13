@@ -1,0 +1,98 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "task_id": "WEIL26-A1",
+  "question_id": "rh26-finite-weil-phase-interface",
+  "claims": [
+    {
+      "id": "WEIL26-A1-finite-analytic-normalizations",
+      "statement": "The pinned source defines the discriminant quotient using trace-dual and comap, chooses drep and defines qDiscr by the trace diagonal exponential. WeilFinite states S² reversal, squared-norm preservation and (ST)³ reversal times normalized Gauss sum, under IsUQuad and Nondeg on a finite additive group. ThetaLSLaw separately states an analytic trace-dual sum with a covolume factor and complex weight; ThetaWeil states a finite-transform theta law with rank weight and cardinal normalization. These are distinct proposition interfaces, not identified proof inhabitants.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "source": "CocoSgt/riemann-hypothesis-lean@7cbf7a0c32fca1badf05931879a37c3f8a2b03b4",
+        "declarations": [
+          "discr",
+          "drep",
+          "qDiscr",
+          "polar",
+          "IsUQuad",
+          "Nondeg",
+          "weilS",
+          "weilT",
+          "WeilFinite",
+          "GaussAbs",
+          "ThetaSEuclid",
+          "ThetaLEuclid",
+          "ThetaLSLaw",
+          "ThetaWeil",
+          "DiscrFinite"
+        ]
+      },
+      "assumptions": [
+        "Exact stated finite-group and quadratic-form guards; analytic symmetry, positivity, pairing-preserving embedding, full discrete lattice and upper half-plane conditions as applicable; ThetaWeil additionally assumes trace-dual inclusion, evenness and Fintype."
+      ],
+      "limitations": [
+        "No proof of representative independence, finite/analytic normalization and kernel sign alignment, or exact bridge inhabitants/global consumer located.",
+        "No claim that finite quotient reconstructs lattice or theta vector, or that qRef in ZMod 2 is qDiscr.",
+        "Statement-level audit only; no compiled Lean."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3bf1e3737a6f4d79461587aa8fdf205fc9bafa62",
+          "path": "lab/factory/work/WEIL26-A1/W2-WEIL26-A1-20261203-r1018-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3bf1e3737a6f4d79461587aa8fdf205fc9bafa62",
+          "path": "lab/factory/work/WEIL26-A1/W2-WEIL26-A1-20261203-r1018-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "WEIL26-A1-thetaBasic-local-phase-supplier",
+      "statement": "The inspected written theorem thetaBasic : ThetaBasic proves shift invariance of thetaL by lattice-sum reindexing and proves the tau+1 phase law by Hermitian trace expansion, even diagonal and integral cross traces and cancellation of an integer multiple of 2πi. It supplies a local theta identity, not the complete specialization to ThetaWeil or the finite Fourier inversion bridge.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "source": "same pinned Lean mirror",
+        "declarations": [
+          "ThetaBasic",
+          "thetaBasic",
+          "thetaBasic_trace_star",
+          "thetaBasic_eqv",
+          "thetaL",
+          "thetaN",
+          "thetaVec"
+        ]
+      },
+      "assumptions": [
+        "Hermitian symmetry; for T phase, even diagonal trace on L and integral cross trace with γ."
+      ],
+      "limitations": [
+        "Proof body inspected but not compiled; specialization of the cross-integrality premise to drep and qDiscr choice independence remain unresolved.",
+        "No new derivation or experiment."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3bf1e3737a6f4d79461587aa8fdf205fc9bafa62",
+          "path": "lab/factory/work/WEIL26-A1/W2-WEIL26-A1-20261203-r1018-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3bf1e3737a6f4d79461587aa8fdf205fc9bafa62",
+          "path": "lab/factory/work/WEIL26-A1/W2-WEIL26-A1-20261203-r1018-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    }
+  ],
+  "relations": [],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "no-change",
+    "rationale": "Source-specific finite/analytic distinction and a verified written local thetaBasic argument; missing bridge suppliers and choice-independence remain unresolved. No new reusable procedure or transport justified.",
+    "transitions": [],
+    "constraints": [],
+    "frontier": [],
+    "encounters": []
+  }
+}

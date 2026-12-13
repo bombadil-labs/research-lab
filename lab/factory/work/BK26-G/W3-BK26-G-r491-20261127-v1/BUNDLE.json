@@ -1,0 +1,113 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "bk26-collaborator-validation",
+  "claims": [
+    {
+      "id": "BK26-G1:local-null-census:v1",
+      "statement": "For the frozen four-term ECA defect, the 8192 local cases agree with an independently written synchronous five-cell ring cross-check. Exactly 18 rules are null: the 16 affine rules and nonlinear rules 4 and 200; every remaining rule has a retained nonzero witness.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "256 ECA rules x 32 five-bit neighborhoods; periodic five-cell ring center",
+        "formula": "phi(S XOR phi(S)) XOR phi(S) XOR phi(phi(S)) XOR phi(0)",
+        "index": "4*left+2*center+right",
+        "null_rules": [
+          0,
+          4,
+          15,
+          51,
+          60,
+          85,
+          90,
+          102,
+          105,
+          150,
+          153,
+          165,
+          170,
+          195,
+          200,
+          204,
+          240,
+          255
+        ]
+      },
+      "assumptions": [
+        "Synchronous periodic ECA, GF(2), phi(0) included exactly once; neighborhood distinct positions."
+      ],
+      "limitations": [
+        "Exhaustive local stencil, or periodic rings of length at least five; no shorter-ring, arbitrary-map or physical-field assertion.",
+        "Original archive/PDF/catalogue full bytes and individual historical assistant identities unavailable; exact source snapshot is not new evidence of historical fidelity.",
+        "No novelty or general theorem beyond the declared finite census."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7cb0c55f604b2cb759feca6934fbcfe33c541055",
+          "path": "lab/factory/work/BK26-G/W3-BK26-G-r491-20261127-v1/validate-controls.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7cb0c55f604b2cb759feca6934fbcfe33c541055",
+          "path": "lab/factory/work/BK26-G/W3-BK26-G-r491-20261127-v1/CONTROLS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7cb0c55f604b2cb759feca6934fbcfe33c541055",
+          "path": "lab/factory/work/BK26-G/W3-BK26-G-r491-20261127-v1/EXECUTION.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7cb0c55f604b2cb759feca6934fbcfe33c541055",
+          "path": "lab/factory/work/BK26-G/W3-BK26-G-r491-20261127-v1/incoming/README.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7cb0c55f604b2cb759feca6934fbcfe33c541055",
+          "path": "lab/factory/work/BK26-G/W3-BK26-G-r491-20261127-v1/incoming/SOURCE_MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "BK26-G2:scorer-accounting-control:v1",
+      "statement": "On the frozen deterministic 70x11 fixture the scalar and independently grouped-array count scorers agree within 1.12e-15 bits/cell at all four radii, with exact training-bin counts and 352 scored cells. The frozen 512x512 next-row split has 130560 scored cells, not 131072. The right-shift and parity-block boundary control passes. The 22 seed-specific predictive scores remain unverified.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Deterministic 70x11 fixture, radii -1,1,2,3; exact count of next-row holdout; single sparse frame/pooling control",
+        "scored_cells": 352,
+        "full_protocol_holdout_cells": 130560,
+        "historical_multiplier": 131072
+      },
+      "assumptions": [
+        "Alternating 32-transition-row train/test blocks, periodic leftmost-LSB patches, 0.5 smoothing and unquantized probabilities."
+      ],
+      "limitations": [
+        "Floating-point scores compared numerically; grouped-array ECMAScript control, not a run of archived NumPy scorer.",
+        "No 4096x4096 seed-specific trajectories were executed; required NumPy 1.26.4 unavailable in local Python 3.13.5 environment. No substitute environment accepted.",
+        "No predictive gain sign, ensemble summary, frame superiority, complete codec, or full historical reproduction established."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7cb0c55f604b2cb759feca6934fbcfe33c541055",
+          "path": "lab/factory/work/BK26-G/W3-BK26-G-r491-20261127-v1/validate-controls.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7cb0c55f604b2cb759feca6934fbcfe33c541055",
+          "path": "lab/factory/work/BK26-G/W3-BK26-G-r491-20261127-v1/CONTROLS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7cb0c55f604b2cb759feca6934fbcfe33c541055",
+          "path": "lab/factory/work/BK26-G/W3-BK26-G-r491-20261127-v1/EXECUTION.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7cb0c55f604b2cb759feca6934fbcfe33c541055",
+          "path": "lab/factory/work/BK26-G/W3-BK26-G-r491-20261127-v1/FROZEN_PACKET.md"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

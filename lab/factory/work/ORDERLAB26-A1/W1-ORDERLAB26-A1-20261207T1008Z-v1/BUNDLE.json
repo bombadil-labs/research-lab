@@ -1,0 +1,64 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "rh26-one-sided-complex-observer-correction",
+  "claims": [
+    {
+      "id": "orderlab26-a1-finite-census",
+      "statement": "For the four frozen unit-modulus profiles, exactly nine grid coefficient pairs bound all 625 signals; the nonunit profile only passes (2,4). G=S<=P passes all 3,125 profile-signal checks.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Frozen four-cell finite signed-signal census",
+        "comparisons": 93750
+      },
+      "assumptions": [
+        "Weights (1,2,3,4), exact rational phases and frozen coefficient grid",
+        "Sign checked before squared norm comparison"
+      ],
+      "limitations": [
+        "No continuous window, tail or pole inference",
+        "Nonunit phase is deliberately inadmissible source control"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2eb6ca26c23b15913db0d823aece346656834fdb",
+          "path": "lab/factory/work/ORDERLAB26-A1/W1-ORDERLAB26-A1-20261207T1008Z-v1/CENSUS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2eb6ca26c23b15913db0d823aece346656834fdb",
+          "path": "lab/factory/work/ORDERLAB26-A1/W1-ORDERLAB26-A1-20261207T1008Z-v1/census.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "31a79031091053671413dc2697eb291ec0e87e26",
+          "path": "lab/factory/work/ORDERLAB26-A1/W1-ORDERLAB26-A1-20261207T1008Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "orderlab26-a1-sharp-ray-guard",
+      "statement": "For a fixed finite vector of complex phases and strictly positive weights, the uniform bound |Z|+aS<=bP for all real signals holds iff a>=c and b>=a+c, c=max_j |z_j|. Negative and positive single-cell rays attain the necessary constraints.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Finite signed real vectors under the frozen weighted linear observers"
+      },
+      "assumptions": [
+        "Same positive weights for complex and real observers",
+        "Arbitrary signed real inputs including single-coordinate rays"
+      ],
+      "limitations": [
+        "Elementary triangle inequality, not novel mathematics",
+        "No transport to pole exclusion or asymptotic analytic theorem"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "31a79031091053671413dc2697eb291ec0e87e26",
+          "path": "lab/factory/work/ORDERLAB26-A1/W1-ORDERLAB26-A1-20261207T1008Z-v1/REPORT.md"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

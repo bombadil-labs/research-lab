@@ -1,0 +1,118 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "groovy-finite-perturbation-composition",
+  "claims": [
+    {
+      "id": "tangent26-a1-first-order-failure",
+      "statement": "In the frozen six-cell grid first-order second-step perturbation prediction fails 192/384 times for rule 30, 216/384 for 110, and 0/384 for 204 and 90.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "rules": [
+          204,
+          90,
+          30,
+          110
+        ],
+        "ring_size": 6,
+        "states": 64,
+        "intervention": "single-site",
+        "steps": 2
+      },
+      "assumptions": [
+        "Synchronous ECA, periodic boundaries and explicit Wolfram bit order"
+      ],
+      "limitations": [
+        "No class or asymptotic claim; independent review pending"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ca875f6b9bbab1df3016b5841df7f4d9c6ce4834",
+          "path": "lab/factory/work/TANGENT26-A1/W1-TANGENT26-A1-20261208T2111Z-v1/controls.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ca875f6b9bbab1df3016b5841df7f4d9c6ce4834",
+          "path": "lab/factory/work/TANGENT26-A1/W1-TANGENT26-A1-20261208T2111Z-v1/controls.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "cf1ed3fc47d60cf0dbd4b7a9604cff2ce6f9d6f6",
+          "path": "lab/factory/work/TANGENT26-A1/W1-TANGENT26-A1-20261208T2111Z-v1/SOURCES.json"
+        }
+      ]
+    },
+    {
+      "id": "tangent26-a1-interaction-residual",
+      "statement": "The standard Boolean Taylor mixed differences reconstruct all 1536 exact two-step perturbations; rule 30 has quadratic residuals, rule 110 also has cubic contributions in all 24 support-three cases, 12 with partial cross-order bit cancellation.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "rules": [
+          204,
+          90,
+          30,
+          110
+        ],
+        "ring_size": 6,
+        "steps": 2
+      },
+      "assumptions": [
+        "XOR mixed differences over support submasks"
+      ],
+      "limitations": [
+        "Known calculus; no novel invariant; full cancellation not observed"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ca875f6b9bbab1df3016b5841df7f4d9c6ce4834",
+          "path": "lab/factory/work/TANGENT26-A1/W1-TANGENT26-A1-20261208T2111Z-v1/controls.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ca875f6b9bbab1df3016b5841df7f4d9c6ce4834",
+          "path": "lab/factory/work/TANGENT26-A1/W1-TANGENT26-A1-20261208T2111Z-v1/controls.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "cf1ed3fc47d60cf0dbd4b7a9604cff2ce6f9d6f6",
+          "path": "lab/factory/work/TANGENT26-A1/W1-TANGENT26-A1-20261208T2111Z-v1/SOURCES.json"
+        }
+      ]
+    },
+    {
+      "id": "tangent26-a1-cost-boundary",
+      "statement": "Under the declared full-E and vector-XOR model, full naive tangent construction costs more per fresh query, equals the direct baseline in E calls across six same-base queries but costs extra XOR; subcube repair includes direct target evaluation.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "cost_model": "full six-site E calls and vector XORs",
+        "ring_size": 6,
+        "queries": "single or six same-base flips"
+      },
+      "assumptions": [
+        "Raw singleton results retained in modeled repair; fixed dense construction"
+      ],
+      "limitations": [
+        "No timing claim or optimized locality comparison; known-failure repair counts retrospective"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ca875f6b9bbab1df3016b5841df7f4d9c6ce4834",
+          "path": "lab/factory/work/TANGENT26-A1/W1-TANGENT26-A1-20261208T2111Z-v1/controls.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ca875f6b9bbab1df3016b5841df7f4d9c6ce4834",
+          "path": "lab/factory/work/TANGENT26-A1/W1-TANGENT26-A1-20261208T2111Z-v1/controls.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "cf1ed3fc47d60cf0dbd4b7a9604cff2ce6f9d6f6",
+          "path": "lab/factory/work/TANGENT26-A1/W1-TANGENT26-A1-20261208T2111Z-v1/SOURCES.json"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

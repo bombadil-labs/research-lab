@@ -1,0 +1,211 @@
+{
+  "schema": "hp26-l1-source-dependency-map-v1",
+  "nodes": [
+    {
+      "id": "q",
+      "object": "raw semilocal Weil closed form",
+      "locator": "CCM25 (3.19), Prop 3.3",
+      "domain": "H_lambda, du/u, zero extension, raw absolute normalization"
+    },
+    {
+      "id": "w",
+      "object": "associated self-adjoint W_lambda",
+      "locator": "CCM25 Thm 3.6",
+      "domain": "fixed lambda, discrete lower bounded spectrum"
+    },
+    {
+      "id": "ritz",
+      "object": "finite raw W_lambda,N and its bottom",
+      "locator": "CCM25 Prop 3.4",
+      "domain": "signed E_N in same H_lambda; unit norm Ritz vector"
+    },
+    {
+      "id": "mark",
+      "object": "finite marked quotient and scaling tail",
+      "locator": "CCM25 Thm 5.10",
+      "domain": "simple even bottom, endpoint nonzero, W-epsilon I, D, delta"
+    },
+    {
+      "id": "det",
+      "object": "entire regularized determinant",
+      "locator": "CCM25 (5.25), Thm 5.10",
+      "domain": "finite N, real zeros, endpoint convention"
+    },
+    {
+      "id": "pw",
+      "object": "regular prolate Sturm-Liouville modes",
+      "locator": "CCM25 (7.5), CC21 (3.3)",
+      "domain": "x=lambda*t, n=0,4, compressed Fourier"
+    },
+    {
+      "id": "hl",
+      "object": "zero-integral prolate combination h_lambda",
+      "locator": "CCM25 (7.6), Lemma 7.2",
+      "domain": "zero extension, Hermite matching scale"
+    },
+    {
+      "id": "kl",
+      "object": "arithmetic candidate k_lambda",
+      "locator": "CCM25 (7.2), (7.6)",
+      "domain": "sqrt(u) sum h_lambda(nu), restrict [1/lambda,lambda]"
+    },
+    {
+      "id": "kh",
+      "object": "candidate transform",
+      "locator": "CCM25 Lemma 7.3",
+      "domain": "closed substrips, |Im z|<1/2"
+    },
+    {
+      "id": "ground",
+      "object": "normalized true Weil bottom transform",
+      "locator": "CCM25 §8",
+      "domain": "same H_lambda and scalar/phase; identification unproved"
+    },
+    {
+      "id": "xi",
+      "object": "Xi analytic target",
+      "locator": "CCM25 Lemma 7.1, §§7–8",
+      "domain": "nontrivial analytic limit; local uniform on strip"
+    },
+    {
+      "id": "con",
+      "object": "relative local/global trace comparison",
+      "locator": "CON98 Thms 4,5",
+      "domain": "finite S/character/test/cutoff; global positive characteristic"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q",
+      "to": "w",
+      "status": "established",
+      "map": "closed form association",
+      "quantifiers": "fixed lambda",
+      "topology": "form representation",
+      "locator": "CCM25 Thm 3.6",
+      "unmet": "none"
+    },
+    {
+      "from": "w",
+      "to": "ritz",
+      "status": "established",
+      "map": "nested conforming form-core Ritz projection",
+      "quantifiers": "N→∞ fixed lambda",
+      "topology": "bottom eigenvalue monotone convergence",
+      "locator": "CCM25 Prop 3.4",
+      "unmet": "none for bottom eigenvalue"
+    },
+    {
+      "from": "ritz",
+      "to": "ground",
+      "status": "conditional",
+      "map": "phase-aligned unit vectors; compact-support transform",
+      "quantifiers": "N→∞ fixed lambda",
+      "topology": "L² then local uniform transform",
+      "locator": "Prop 3.4 + elementary gap estimate in SOURCE-AUDIT",
+      "unmet": "simple bottom and fixed positive gap; separate scale/endpoint control"
+    },
+    {
+      "from": "ritz",
+      "to": "mark",
+      "status": "established conditional",
+      "map": "minimum subtraction and quotient; retain D and delta",
+      "quantifiers": "each lambda,N",
+      "topology": "finite algebra",
+      "locator": "CCM25 Thm 5.10",
+      "unmet": "simple even bottom and nonzero endpoint"
+    },
+    {
+      "from": "mark",
+      "to": "det",
+      "status": "established conditional",
+      "map": "regularized determinant including complement",
+      "quantifiers": "each lambda,N",
+      "topology": "entire identity",
+      "locator": "CCM25 (5.25), Thm 5.10",
+      "unmet": "same hypotheses"
+    },
+    {
+      "from": "pw",
+      "to": "hl",
+      "status": "established as cited",
+      "map": "compressed Fourier and zero-integral linear combination",
+      "quantifiers": "lambda→∞ fixed n=0,4",
+      "topology": "uniform on growing support",
+      "locator": "CCM25 Lemma 7.2 pp29–30",
+      "unmet": "cited prolate asymptotics not independently reproved"
+    },
+    {
+      "from": "hl",
+      "to": "kl",
+      "status": "defined",
+      "map": "zero-extend then arithmetic sum and restrict",
+      "quantifiers": "each lambda",
+      "topology": "finite sum on interval",
+      "locator": "CCM25 (7.2),(7.6)",
+      "unmet": "not an isometry or exact bottom identification"
+    },
+    {
+      "from": "kl",
+      "to": "kh",
+      "status": "defined",
+      "map": "multiplicative Fourier transform",
+      "quantifiers": "each lambda",
+      "topology": "analytic transform",
+      "locator": "CCM25 Lemma 7.3",
+      "unmet": "none"
+    },
+    {
+      "from": "kh",
+      "to": "xi",
+      "status": "established as cited",
+      "map": "Hermite limit with Gaussian tail",
+      "quantifiers": "lambda→∞, each fixed a<1/2",
+      "topology": "uniform on closed substrips",
+      "locator": "CCM25 Lemmas 7.1,7.3; tail bound in SOURCE-AUDIT",
+      "unmet": "not a statement about true ground"
+    },
+    {
+      "from": "kl",
+      "to": "ground",
+      "status": "missing",
+      "map": "compare candidate to true raw bottom in same measure and scale",
+      "quantifiers": "lambda→∞",
+      "topology": "sufficient weighted L1 or growing-support L² rate",
+      "locator": "CCM25 §8",
+      "unmet": "simple even bottom and quantitative normalized identification"
+    },
+    {
+      "from": "ground",
+      "to": "xi",
+      "status": "conditional",
+      "map": "transform error controlled against k_lambda then scalar-normalized finite determinants",
+      "quantifiers": "lambda→∞ after fixed-lambda N or justified diagonal",
+      "topology": "locally uniform, nonzero limit",
+      "locator": "CCM25 §§7–8; SOURCE-AUDIT",
+      "unmet": "identification and endpoint/phase gate"
+    },
+    {
+      "from": "det",
+      "to": "xi",
+      "status": "missing",
+      "map": "normalizations and compatible cutoff choice",
+      "quantifiers": "joint N,lambda or constructed diagonal",
+      "topology": "locally uniform then Hurwitz",
+      "locator": "CCM25 §7",
+      "unmet": "do not infer from finite real spectra"
+    },
+    {
+      "from": "con",
+      "to": "xi",
+      "status": "not supplied",
+      "map": "no CCM quotient identification from trace theorem",
+      "quantifiers": "fixed S then cutoff; separate global problem",
+      "topology": "renormalized traces not operator convergence",
+      "locator": "CON98 Thms 4,5",
+      "unmet": "char-zero global trace and relation to CCM not supplied"
+    }
+  ],
+  "source_audit": "SOURCE-AUDIT.md",
+  "normalization": "raw H_lambda unit norm for Ritz comparison; endpoint delta=1 for finite determinant; nonzero scalar/phase explicitly tracked across transfer"
+}

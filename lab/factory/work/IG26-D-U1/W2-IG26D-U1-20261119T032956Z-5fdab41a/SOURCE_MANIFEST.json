@@ -1,0 +1,77 @@
+{
+  "schema": "lab-source-manifest-v1",
+  "task_id": "IG26-D-U1",
+  "question_id": "contextual-continuation-deficiency",
+  "frozen_packet": {
+    "repository": "bombadil-labs/ym-frontier-lab",
+    "branch": "research/project-coordination",
+    "commit": "e4706a49b54b9fd8bcb55b76f3eabc41222487a3",
+    "path": "lab/factory/decisions/plan:contextual-continuation-deficiency:frontdesk:approve-ig26-d-20261119/W1-IG26D-plan-20261119T0304Z-5h8c2/PACKET-IG26-D-U1.md"
+  },
+  "executed_evidence": [
+    {
+      "branch": "research/factory-work",
+      "commit": "f6af51af789ab93854df2d7981dc4738c74d4968",
+      "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/contextual_census.py",
+      "access": "source read; prior run checked direct and matrix methods"
+    },
+    {
+      "branch": "research/factory-work",
+      "commit": "758bcfc5dc75f9b2762fc4d5dda97de616d27387",
+      "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/RUN_LOG.txt",
+      "access": "source read; exact log"
+    },
+    {
+      "branch": "research/factory-work",
+      "commit": "4c09bc9022e1da64a06bbe2642d5bcf16cd0651c",
+      "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/checkpoints/1.json",
+      "access": "accepted stage-1 checkpoint; not a review"
+    }
+  ],
+  "literature": [
+    {
+      "title": "Bian & Abate (2017), On the Relationship between Bisimulation and Trace Equivalence in an Approximate Probabilistic Context",
+      "url": "https://arxiv.org/html/1701.04547v3",
+      "access": "primary HTML abstract, introduction, and definition of epsilon-bisimulation and finite-horizon TV bound; theorem implication read, not independently re-proved",
+      "scope": "tight trace bound requires epsilon-bisimulation and does not follow from prior-only one-step risk"
+    },
+    {
+      "title": "Spork et al. (2024), A Spectrum of Approximate Probabilistic Bisimulations",
+      "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.CONCUR.2024.37",
+      "access": "primary conference abstract and bibliographic metadata, not complete PDF proof",
+      "scope": "multiple structural notions, no theorem checked specifically for current toy"
+    },
+    {
+      "title": "Blackwell (1951), Comparison of Experiments",
+      "url": "https://doi.org/10.1525/9780520411586-009",
+      "access": "bibliography/planning source only; DOI body inaccessible during wake, no full proof read",
+      "scope": "background randomization/decision deficiency; no novel claim imported"
+    },
+    {
+      "title": "Fritz et al., Dilations and information flow axioms in categorical probability",
+      "url": "https://arxiv.org/abs/2211.02507",
+      "access": "primary abstract only",
+      "scope": "categorical setting background, not bound for experiment"
+    }
+  ],
+  "prior_reviewed_typed_controls": [
+    {
+      "question_id": "gluing-adequacy",
+      "research_commit": "66eec7540fc167afd4424c956d320aae8b91b785",
+      "review_commit": "a2007394fce62d7caabab68682f61fa364586fb6",
+      "role": "historical separate spatial-context case"
+    },
+    {
+      "question_id": "residual-memory-closure",
+      "research_commit": "2411bc6db6be390d0dadfaa123d76178da383735",
+      "review_commit": "f1a2fc0361793fa620d66b8b3bde3e10f13cf542",
+      "role": "historical separate temporal-context case"
+    }
+  ],
+  "limitations": [
+    "No new formal proof or physical rate.",
+    "No full Blackwell proof inspected.",
+    "No theorem beyond the enumerated four-state restricted-prior counterexample.",
+    "No novel composition metric proposed."
+  ]
+}

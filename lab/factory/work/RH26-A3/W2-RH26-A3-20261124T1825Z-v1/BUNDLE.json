@@ -1,0 +1,147 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "rh26-local-height",
+  "claims": [
+    {
+      "id": "rh26-a3:lift-difference",
+      "statement": "For D=T-I and coefficient-even lift perturbations E'=E+2H, G(E')-G(E)=2(DH-H∘D). Rule 90 on a six-cell single-pulse state has zero canonical defect and nonzero defect under +2lc.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "integer polynomial radius-one cyclic CA",
+        "ring": "Z/2^r",
+        "r": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "assumptions": [
+        "fixed D and input",
+        "same Boolean rule",
+        "coefficient-even local perturbation"
+      ],
+      "limitations": [
+        "No intrinsic higher valuation for arbitrary lift",
+        "no automorphic implication"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "99563e022e6088138a706c232feccba1df895f05",
+          "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "4446dc9ac60334173977d59b6b8ef416066f51dc",
+          "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/a3.py"
+        }
+      ]
+    },
+    {
+      "id": "rh26-a3:conditional-cokernel",
+      "statement": "On a binary state with even G, the class of G/2 modulo 2 in the cokernel of H↦DH-H∘D is invariant under coefficient-even translation-equivariant radius-one polynomial lift perturbations; for Rule 110 alternating input this class is nonzero.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "fixed binary state, first coefficient, translation-equivariant radius-one integer polynomial lift group"
+      },
+      "assumptions": [
+        "G even",
+        "same fixed D",
+        "coefficient-even perturbations"
+      ],
+      "limitations": [
+        "Statewise quotient, not simultaneous global lift",
+        "does not cover all polynomial lifts agreeing on the Boolean cube",
+        "no priority claim"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "99563e022e6088138a706c232feccba1df895f05",
+          "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "4446dc9ac60334173977d59b6b8ef416066f51dc",
+          "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/a3.py"
+        }
+      ]
+    },
+    {
+      "id": "rh26-a3:wider-lift-falsifier",
+      "statement": "On alternating Rule 110 input, replacing E by E-c(c-1) leaves its binary values unchanged but makes G exactly zero; the restricted cokernel obstruction does not survive arbitrary polynomial extensions.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "even cyclic rings n>=4, alternating binary state"
+      },
+      "assumptions": [
+        "D=T-I",
+        "canonical multilinear starting lift",
+        "c denotes center coordinate"
+      ],
+      "limitations": [
+        "Not a statement about all inputs or all rules",
+        "no RH equivalence"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "99563e022e6088138a706c232feccba1df895f05",
+          "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "4446dc9ac60334173977d59b6b8ef416066f51dc",
+          "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/a3.py"
+        }
+      ]
+    },
+    {
+      "id": "rh26-a3:finite-comparison",
+      "statement": "Exact enumeration of 17,664 rule/state pairs for rules 54,90,110,150 on n=6,8,12 passes 243,796 assertions; full eight-monomial obstruction counts are 8,18,104 for Rule 54, 2,2,2 for Rule 110, and zero for both F2-linear controls.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "rules": [
+          54,
+          90,
+          110,
+          150
+        ],
+        "ring_sizes": [
+          6,
+          8,
+          12
+        ],
+        "r": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "states": "binary; higher comparisons conditional on mod2 zero defect"
+      },
+      "assumptions": [
+        "specified left-center-right convention",
+        "frozen perturbations and labeled full-span extension"
+      ],
+      "limitations": [
+        "Finite counts; independent review pending",
+        "not a universal CA discriminator"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "99563e022e6088138a706c232feccba1df895f05",
+          "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "4446dc9ac60334173977d59b6b8ef416066f51dc",
+          "path": "lab/factory/work/RH26-A3/W2-RH26-A3-20261124T1825Z-v1/a3.py"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

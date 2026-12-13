@@ -1,0 +1,75 @@
+{
+  "schema": "research-method-bundle-v1",
+  "task_id": "AR26-BASELINE",
+  "question_id": "ar26-constructive-closure",
+  "retrieval": {
+    "outcome": "candidates-found",
+    "queries": [
+      "summary-collision",
+      "partition-refinement",
+      "whole-observer successor closure"
+    ],
+    "rationale": "Exact summary-collision supports the target distinction; method read as a reference, no implementation or existing derivation adopted. Other lifts have different domains.",
+    "catalog_ref": {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "68644545196f37ca2c2eb2c444f0961deedb391b",
+      "path": "lab/factory/knowledge/METHODS.json"
+    }
+  },
+  "methods": [],
+  "uses": [
+    {
+      "id": "ar26-baseline-summary-reference",
+      "method_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+        "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+        "method_id": "summary-collision",
+        "method_sha256": "f3bb97cdad000146ec72408531e4d975697535d098e3a1613c3adeeccd818928"
+      },
+      "selection": "selected",
+      "use_mode": "reference",
+      "outcome": "useful-positive",
+      "rationale": "Whole successor target must be Q(E(x)), not P(E(x)); hand-checked exact witness independently establishes distinction.",
+      "scope": "Four-state full deterministic finite domain; written check only.",
+      "context": {
+        "finite_domain": true,
+        "exact_target": true
+      },
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "b734613f26f339209a00029533cb9a7b48760bd8",
+          "path": "lab/factory/work/AR26-BASELINE/W3-AR26-BASELINE-20261202-r849-v1/REPORT.md"
+        }
+      ],
+      "costs": {
+        "discovery": {
+          "seconds": null
+        },
+        "retrieval": {
+          "seconds": null
+        },
+        "adaptation": {
+          "seconds": null
+        },
+        "execution": {
+          "seconds": null
+        },
+        "validation": {
+          "seconds": null
+        }
+      }
+    }
+  ],
+  "assessments": [],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "no-change",
+    "rationale": "The frozen whole-observer and finite refinement distinctions are established mathematics and already have summary-collision/partition-refinement coverage; no additional reusable transport is warranted.",
+    "transitions": [],
+    "constraints": [],
+    "frontier": [],
+    "encounters": []
+  }
+}

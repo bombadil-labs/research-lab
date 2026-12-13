@@ -1,0 +1,60 @@
+{
+  "schema": "lab-research-result-v1",
+  "task_id": "LIFT26-U1",
+  "question_id": "iterated-lift-multiplicity",
+  "attempt_id": "W2-claim-LIFT26-U1-20261124T0454Z",
+  "worker_id": "W2",
+  "run_id": "W2-LIFT26-U1-20261124T0454Z",
+  "evidence_class": "exact-finite-test: exhaustive ECA enumeration with fixed-seed shuffled control; source-aligned written interpretation",
+  "scientific_verdict": "scoped finite negative for interpreting linear defect-rank accumulation as increasing zero-set multiplicity; invariant finite zero cores and matched-budget prediction diagnostics",
+  "narrative_verdict": "faithful to a loosely proposed D-as-scale analogy without asserting actual theta-lift equivalence",
+  "review_status": "pending exact-commit independent stable-worker review",
+  "no_continuation": false,
+  "formal_proof": false,
+  "physical_rh_implication": false,
+  "novelty": "likely substantial overlap with semiconjugacy, coarse-graining and nonlumpability; not established",
+  "runnable_files": [
+    "experiment.py",
+    "memory_control.py"
+  ],
+  "result_files": [
+    "checks.json",
+    "zero_cores.json",
+    "memory_scores.json"
+  ],
+  "bundle_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/BUNDLE.json",
+  "source_manifest_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/SOURCE_MANIFEST.json",
+  "checkpoint_path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/checkpoints/1.json",
+  "constraints": {
+    "rules": [
+      54,
+      90,
+      110
+    ],
+    "rings": [
+      8,
+      12
+    ],
+    "depths": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "projection": "adjacent-block XOR",
+    "comparison": "same ECA rule on half-sized ring"
+  },
+  "key_observations": [
+    "Rules 54,110: rank increases to 24 by depth4 for n12, while common zero sets stabilize at 6 and 4 by depth2",
+    "Rule90: rank saturates at 7 for n12 and same-resolution XOR derivative commutes",
+    "Memory bit helps finite 54/110 classification over coarse only, but current micro bit at same nominal bit budget is better"
+  ],
+  "limitations": [
+    "No theta lift implementation or transfer theorem",
+    "Rank and zero-set filtration are inequivalent notions",
+    "One seeded shuffle, not randomization inference",
+    "History/current bit comparison uses Bayes-optimal 0-1 score, not IG26-B TV",
+    "No independent review yet"
+  ],
+  "recommendation": "Independently reproduce exact finite data and review source/narrative scope; stop or sharply narrow unless a structure-preserving nontrivial lift filtration survives prior-art checks."
+}

@@ -1,0 +1,139 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "residual-lstm-clock-transport",
+  "claims": [
+    {
+      "id": "CLOCKLSTM26-A1-bias-determinant",
+      "statement": "Fixed-bias rescaling at k>=2 gives a determinant strictly greater than det(M^k), even under invertible conjugacy.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Gottwald v1 residual LSTM Jacobian at fixed input and c*=0",
+        "observable": "all h coordinates fixed",
+        "state": "2m-dimensional real (h,c)",
+        "clock": "integer k>=2, finite positive step delta",
+        "equivalence": "invertible linear h'=h, c'=Xc+Yh"
+      },
+      "assumptions": [
+        "Legal finite sigmoid gates, fixed input and zero cell equilibrium for source Jacobian; exact real arithmetic, all initial linear states."
+      ],
+      "limitations": [
+        "Written linearized proof and exact rational check; independent review pending. No global nonlinear LSTM closure or trained network prediction asserted.",
+        "Full fixed h readout; invertible linear fiber transformations only. Unique isolated equilibrium requires separate invertible B check.",
+        "Observability/companion realizations standard; mathematical novelty unestablished. Harvard pinned source unavailable; limited other prior-art access.",
+        "Dense arithmetic counts are not bit complexity, numerical conditioning, wall time or a speedup."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3690ee85bddf5d2062762f76b8b2dc89f2bf51f3",
+          "path": "lab/factory/decisions/plan:residual-lstm-clock-transport:W2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/PACKET-CLOCKLSTM26-A1.md"
+        }
+      ]
+    },
+    {
+      "id": "CLOCKLSTM26-A1-fiber-criterion",
+      "statement": "An invertible target N on R^(2m) admits exact same-dimension native cell-first residual-LSTM Jacobian under fixed-h invertible fiber change iff Q is invertible and F_eff=Q S Q^-1 P-Q R is diagonal with entries in (0,1).",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Gottwald v1 residual LSTM Jacobian at fixed input and c*=0",
+        "observable": "all h coordinates fixed",
+        "state": "2m-dimensional real (h,c)",
+        "clock": "integer k>=2, finite positive step delta",
+        "equivalence": "invertible linear h'=h, c'=Xc+Yh"
+      },
+      "assumptions": [
+        "Legal finite sigmoid gates, fixed input and zero cell equilibrium for source Jacobian; exact real arithmetic, all initial linear states."
+      ],
+      "limitations": [
+        "Written linearized proof and exact rational check; independent review pending. No global nonlinear LSTM closure or trained network prediction asserted.",
+        "Full fixed h readout; invertible linear fiber transformations only. Unique isolated equilibrium requires separate invertible B check.",
+        "Observability/companion realizations standard; mathematical novelty unestablished. Harvard pinned source unavailable; limited other prior-art access.",
+        "Dense arithmetic counts are not bit complexity, numerical conditioning, wall time or a speedup."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3690ee85bddf5d2062762f76b8b2dc89f2bf51f3",
+          "path": "lab/factory/decisions/plan:residual-lstm-clock-transport:W2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/PACKET-CLOCKLSTM26-A1.md"
+        }
+      ]
+    },
+    {
+      "id": "CLOCKLSTM26-A1-coupled-obstruction",
+      "statement": "At k=2, U=I+D B+F; if U invertible, F_eff=U F U^-1 F. A stable rational 2x2 coupled unequal-decay example has nonzero off-diagonals. Singular U gives singular Q2, a distinct obstruction.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Gottwald v1 residual LSTM Jacobian at fixed input and c*=0",
+        "observable": "all h coordinates fixed",
+        "state": "2m-dimensional real (h,c)",
+        "clock": "integer k>=2, finite positive step delta",
+        "equivalence": "invertible linear h'=h, c'=Xc+Yh"
+      },
+      "assumptions": [
+        "Legal finite sigmoid gates, fixed input and zero cell equilibrium for source Jacobian; exact real arithmetic, all initial linear states."
+      ],
+      "limitations": [
+        "Written linearized proof and exact rational check; independent review pending. No global nonlinear LSTM closure or trained network prediction asserted.",
+        "Full fixed h readout; invertible linear fiber transformations only. Unique isolated equilibrium requires separate invertible B check.",
+        "Observability/companion realizations standard; mathematical novelty unestablished. Harvard pinned source unavailable; limited other prior-art access.",
+        "Dense arithmetic counts are not bit complexity, numerical conditioning, wall time or a speedup."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3690ee85bddf5d2062762f76b8b2dc89f2bf51f3",
+          "path": "lab/factory/decisions/plan:residual-lstm-clock-transport:W2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/PACKET-CLOCKLSTM26-A1.md"
+        }
+      ]
+    },
+    {
+      "id": "CLOCKLSTM26-A1-coupling-repair",
+      "statement": "For invertible Q, allowing full real cell-to-cell retention suffices for exact transport with no added state; within that cell-first alphabet each nonzero off-diagonal of F_eff is required. This does not repair singular Q.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Gottwald v1 residual LSTM Jacobian at fixed input and c*=0",
+        "observable": "all h coordinates fixed",
+        "state": "2m-dimensional real (h,c)",
+        "clock": "integer k>=2, finite positive step delta",
+        "equivalence": "invertible linear h'=h, c'=Xc+Yh"
+      },
+      "assumptions": [
+        "Legal finite sigmoid gates, fixed input and zero cell equilibrium for source Jacobian; exact real arithmetic, all initial linear states."
+      ],
+      "limitations": [
+        "Written linearized proof and exact rational check; independent review pending. No global nonlinear LSTM closure or trained network prediction asserted.",
+        "Full fixed h readout; invertible linear fiber transformations only. Unique isolated equilibrium requires separate invertible B check.",
+        "Observability/companion realizations standard; mathematical novelty unestablished. Harvard pinned source unavailable; limited other prior-art access.",
+        "Dense arithmetic counts are not bit complexity, numerical conditioning, wall time or a speedup."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3690ee85bddf5d2062762f76b8b2dc89f2bf51f3",
+          "path": "lab/factory/decisions/plan:residual-lstm-clock-transport:W2-select-CLOCKLSTM26-A-r1896-0722-v1/W2-CLOCKLSTM26-plan-20261212T0722Z-v1/PACKET-CLOCKLSTM26-A1.md"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

@@ -1,0 +1,9 @@
+function enumerate(){
+ const L=[0,1,2,3], psi=(x,y)=>((x&1)*(y>>1)+(x>>1)*(y&1))%2, all=f=>L.every(f), pair=f=>all(x=>all(y=>f(x,y))), triple=f=>all(x=>all(y=>all(z=>f(x,y,z))));
+ const alt=all(x=>psi(x,x)===0), bilinear=triple((x,y,z)=>psi(x^y,z)===(psi(x,z)^psi(y,z))&&psi(x,y^z)===(psi(x,y)^psi(x,z)));
+ const rows=Array.from({length:16},(_,i)=>{const q=L.map(x=>(i>>(3-x))&1);return {q,refines:pair((x,y)=>q[x^y]===(q[x]^q[y]^psi(x,y)))}});
+ const phases=rows.filter(r=>r.refines).map(({q})=>{let Q=q.map(v=>1-2*v),p=(x,y)=>Q[x^y]*Q[x]*Q[y],gsum=Q.reduce((a,b)=>a+b,0);return {q,Q,polar:L.map(x=>L.map(y=>p(x,y))),IsUQuad:{norm_eq:all(x=>Math.abs(Q[x])===1),neg:all(x=>Q[x]===Q[x]),polar_add:triple((x,y,z)=>p(x^y,z)===p(x,z)*p(y,z))},Nondeg:all(y=>!all(x=>p(x,y)===1)||y===0),gsum,gsum_abs_squared:gsum*gsum}});
+ const settings=[{name:"cycle",s:x=>(x>>1)|(((x&1)^(x>>1))<<1)},{name:"identity",s:x=>x}].map(({name,s})=>{let orbits=L.map(x=>[x,s(x),s(s(x))]),orbit_sums=orbits.map(a=>a.reduce((x,y)=>x^y,0)),guards={odd_l:3%2===1,alternating:alt,bilinear,additive:pair((x,y)=>s(x^y)===(s(x)^s(y))),psi_invariant:pair((x,y)=>psi(s(x),s(y))===psi(x,y)),orbit_sum_zero:orbit_sums.every(x=>x===0)},qRef=orbits.map(a=>{let v=0;for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)v^=psi(a[i],a[j]);return v}),valid=Object.values(guards).every(Boolean),invariant_refinements=phases.filter(({q})=>all(x=>q[s(x)]===q[x])).map(({q})=>q);return {name,sigma:L.map(s),orbits,orbit_sums,guards,qRef,qRef_refines:pair((x,y)=>qRef[x^y]===(qRef[x]^qRef[y]^psi(x,y))),qRef_invariant:all(x=>qRef[s(x)]===qRef[x]),invariant_refinements,valid_guard_unique_match:valid?invariant_refinements.length===1&&JSON.stringify(invariant_refinements[0])===JSON.stringify(qRef):null}});
+ return {order:["00","10","01","11"],l:3,psi:L.map(x=>L.map(y=>psi(x,y))),candidates:rows,refinement_phases:phases,settings};
+}
+console.log(JSON.stringify(enumerate(),null,2));

@@ -1,0 +1,75 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "rh26-smoothed-prime-error-bracket",
+  "claims": [
+    {
+      "id": "BRACKET26-A1-positive-smoothing",
+      "statement": "The pinned source uses positive smoothing and termwise nonnegativity to obtain a lower bound on psi. The strict smoothed sum may include n=x without changing its value; the noncollision guard excludes positive even lambda, and RH licenses the critical-line norm comparison with W(lambda+1/2).",
+      "scope": {
+        "domain": "pinned existing Lean source",
+        "target": "sub_psi_le_of_RH",
+        "x": "natural x>=2",
+        "lambda": "real lambda>2, lambda not even"
+      },
+      "assumptions": [
+        "RH for zero-norm comparison",
+        "positive smoothing exponent",
+        "nonnegative von Mangoldt weights",
+        "trivial-zero noncollision"
+      ],
+      "limitations": [
+        "No reconstruction",
+        "No unconditional RH or numerical bound",
+        "No independent Lean compilation"
+      ],
+      "evidence_level": "literature-synthesis",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "4885089b87a4c266ae927b686275f67d2e3ea460",
+          "path": "lab/factory/work/BRACKET26-A1/W1-BRACKET26-A1-20261129-r715-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "b79ffaf95c27107fb7553736dfc74bdd2161b122",
+          "path": "lab/factory/work/BRACKET26-A1/W1-BRACKET26-A1-20261129-r715-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "BRACKET26-A1-negative-smoothing",
+      "statement": "Negative smoothing uses an exact inclusive partial-series correction to restore psi, followed by domination by the nonnegative summable full Dirichlet series. The negative log derivative expansion cancels the x^lambda terms in the spectral formula, leaving the RH-dependent W(lambda-1/2) norm bound with numerator sqrt(x).",
+      "scope": {
+        "domain": "pinned existing Lean source",
+        "target": "psi_sub_le_of_RH",
+        "x": "natural x>=2",
+        "lambda": "real lambda>2"
+      },
+      "assumptions": [
+        "RH for zero-norm comparison",
+        "positive scaling factor x^lambda",
+        "summability and nonnegative Dirichlet terms",
+        "source cancellation and endpoint identity"
+      ],
+      "limitations": [
+        "Full-series correction is a one-sided comparison, not exact recovery",
+        "No estimate of omitted arithmetic tail alone",
+        "No new theorem or unconditional bound"
+      ],
+      "evidence_level": "literature-synthesis",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "4885089b87a4c266ae927b686275f67d2e3ea460",
+          "path": "lab/factory/work/BRACKET26-A1/W1-BRACKET26-A1-20261129-r715-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "b79ffaf95c27107fb7553736dfc74bdd2161b122",
+          "path": "lab/factory/work/BRACKET26-A1/W1-BRACKET26-A1-20261129-r715-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

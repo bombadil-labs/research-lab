@@ -1,0 +1,118 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "task_id": "AN26-PILOT",
+  "question_id": "an26-symbolic-observer-discovery",
+  "claims": [
+    {
+      "id": "AN26-pilot-bank-coverage",
+      "statement": "Under the recorded synthetic cap, witness bank proves 30 candidate-specific rejections but never improves informative distinct-partition coverage over the same-order early-exit baseline at the recorded checkpoints; full accounting verdict is inconclusive.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "rules": [
+          204,
+          184,
+          90
+        ],
+        "ring_sizes": [
+          4,
+          6
+        ],
+        "candidate_count": 37,
+        "search_work_cap": 4000
+      },
+      "assumptions": [
+        "Frozen grammar, exact label equality, fixed training split and synthetic cost weights"
+      ],
+      "limitations": [
+        "Prefix verifier-start counts incomplete; host and validation overhead unpriced",
+        "Not a general inefficacy or speed result"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "99a8a72f1a7381ba51118f85aa2685612bd425c2",
+          "path": "lab/factory/work/AN26-PILOT/W3-AN26-PILOT-20261202-r901-v1/PILOT-DATA.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "872dd868594a93ead1162875c76307629dc73731",
+          "path": "lab/factory/work/AN26-PILOT/W3-AN26-PILOT-20261202-r901-v1/pilot.js"
+        }
+      ]
+    },
+    {
+      "id": "AN26-pilot-ring-dependent-dynamic",
+      "statement": "Within the frozen grammar, Rule 90 has an informative genuinely dynamic four-label P+X quotient at ring size four, whereas at ring size six no informative genuinely dynamic candidate closes.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "rules": [
+          90
+        ],
+        "ring_sizes": [
+          4,
+          6
+        ],
+        "candidate_count": 37
+      },
+      "assumptions": [
+        "P is global parity; X is x0 XOR x1; periodic ring; exact full census"
+      ],
+      "limitations": [
+        "Grammar and sizes only; no all-size statement"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "99a8a72f1a7381ba51118f85aa2685612bd425c2",
+          "path": "lab/factory/work/AN26-PILOT/W3-AN26-PILOT-20261202-r901-v1/PILOT-DATA.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "872dd868594a93ead1162875c76307629dc73731",
+          "path": "lab/factory/work/AN26-PILOT/W3-AN26-PILOT-20261202-r901-v1/pilot.js"
+        }
+      ]
+    },
+    {
+      "id": "AN26-pilot-continuity-controls",
+      "statement": "Rule184 reproduces the known particle-number density/current pair; no nonzero candidate in the frozen phase list is anti-invariant in the six cases. Two-step invariance alone is not anti-invariance.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "rules": [
+          204,
+          184,
+          90
+        ],
+        "ring_sizes": [
+          4,
+          6
+        ],
+        "candidate_count": 37,
+        "search_work_cap": 4000
+      },
+      "assumptions": [
+        "Integer equality and periodic sites"
+      ],
+      "limitations": [
+        "Restricted grammar only; known control, not novel conservation law"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "99a8a72f1a7381ba51118f85aa2685612bd425c2",
+          "path": "lab/factory/work/AN26-PILOT/W3-AN26-PILOT-20261202-r901-v1/PILOT-DATA.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "872dd868594a93ead1162875c76307629dc73731",
+          "path": "lab/factory/work/AN26-PILOT/W3-AN26-PILOT-20261202-r901-v1/pilot.js"
+        }
+      ]
+    }
+  ],
+  "relations": [],
+  "cartography": {
+    "status": "no-change",
+    "reason": "No new generic method or transport; preserve exact finite outcomes and cost limitation."
+  }
+}

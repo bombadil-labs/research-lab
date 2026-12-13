@@ -1,0 +1,150 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "hp26-prime-spectral-model",
+  "claims": [
+    {
+      "id": "HP26-P1-arch-constant-discrepancy",
+      "statement": "In arXiv:2511.22755v1 (4.11)-(4.14), using the combined printed constant produces a scalar archimedean diagonal overcount relative to (4.4), 1.15043876931582198819 at lambda=3. The separately printed c integral differs from the required c.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "source": "arXiv:2511.22755v1",
+        "lambda": 3
+      },
+      "assumptions": [
+        "combined printed c+w formula read literally"
+      ],
+      "limitations": [
+        "apparent printed issue only, no authors' code audit"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "fa2307fe01216fa405863ead076fddfe489c8ce1",
+          "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/SOURCE-CHECK.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "fa2307fe01216fa405863ead076fddfe489c8ce1",
+          "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/entry_check.py"
+        }
+      ]
+    },
+    {
+      "id": "HP26-P1-shift-invariant-quotient",
+      "statement": "For symmetric finite W with simple even minimum eigenspace and nonzero endpoint evaluation, W+aI preserves W-epsilon I and normalized bottom eigenvector, hence the constructed quotient operator and metric, but not raw absolute eigenvalues.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "object": "finite Weil-form quotient"
+      },
+      "assumptions": [
+        "same dimension D and delta"
+      ],
+      "limitations": [
+        "elementary identity",
+        "no raw positivity or limit implication"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "fa2307fe01216fa405863ead076fddfe489c8ce1",
+          "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/SOURCE-CHECK.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "972e0267c8c4340068ce832f8c8c3f03c3c634b1",
+          "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/FROZEN-CANDIDATES.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "972e0267c8c4340068ce832f8c8c3f03c3c634b1",
+          "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/build.py"
+        }
+      ]
+    },
+    {
+      "id": "HP26-P1-ordered-spectrum",
+      "statement": "At lambda=3,N=16 both tested precisions give five lowest positive full-spectrum candidates from quotient, ordered discrepancies against first five separately looked-up zeta ordinates from 1.2577e-25 to 1.7653e-15. At N=4,8 tail values intrude.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "lambda": 3,
+        "N": [
+          4,
+          8,
+          16
+        ],
+        "dps": [
+          80,
+          160
+        ],
+        "targets": 5
+      },
+      "assumptions": [
+        "corrected constant",
+        "target lookup after freeze"
+      ],
+      "limitations": [
+        "finite reproduction",
+        "not interval certified, RH or historical blind test",
+        "raw matrices not uploaded, exact builder generates them"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "972e0267c8c4340068ce832f8c8c3f03c3c634b1",
+          "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/FROZEN-CANDIDATES.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "972e0267c8c4340068ce832f8c8c3f03c3c634b1",
+          "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/build.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "653d9b9f5a18a98ac7fc5ee4054779c0c444f9cd",
+          "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/EVALUATION.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "653d9b9f5a18a98ac7fc5ee4054779c0c444f9cd",
+          "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/evaluate.py"
+        }
+      ]
+    },
+    {
+      "id": "HP26-P1-metric-conditioning",
+      "statement": "In the frozen runs quotient metric gates pass but condition number grows from about 8.17e9 to 1.76e26 between N=4 and N=16; weighted-adjoint and square-root similarity checks pass while Euclidean adjoint defect is substantial.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "lambda": 3,
+        "N": [
+          4,
+          8,
+          16
+        ],
+        "dps": [
+          80,
+          160
+        ]
+      },
+      "assumptions": [
+        "resolved numerical bottom gap and normalization"
+      ],
+      "limitations": [
+        "no uniform bound or interval certification"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "972e0267c8c4340068ce832f8c8c3f03c3c634b1",
+          "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/FROZEN-CANDIDATES.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "972e0267c8c4340068ce832f8c8c3f03c3c634b1",
+          "path": "lab/factory/work/HP26-P1/W2-HP26-P1-20261126T0330Z-v1/build.py"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

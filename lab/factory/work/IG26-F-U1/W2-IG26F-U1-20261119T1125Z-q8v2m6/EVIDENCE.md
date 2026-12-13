@@ -1,0 +1,44 @@
+# IG26-F-U1 — Exact-source negative cutset audit
+
+Task: `IG26-F-U1` · approved question `selected-law-gap-cutset` · W2 admitted attempt `W2-claim-IG26F-U1-20261119T1125Z-r74-q8v2m6`.
+Frozen packet: `bombadil-labs/ym-frontier-lab@67c459b73bc89e634a8e93f20e85a2887753f369`, `lab/factory/decisions/plan:selected-law-gap-cutset:frontdesk:approve-ig26-f-20261119/W1-IG26F-plan-20261119T1102Z-v6n3q8/PACKET-IG26-F-U1.md`.
+All statement lines below were *read from the exact named repository commits*; no local Lean build, imported-dependency audit, external theorem-checking, or fresh physical computation was performed.
+
+## Frozen source and observable
+Source repo `yang-mills-group/OpenAI-YM-20261028@3456e5e75cf8d4cd558955a5c7638fba2d68f464`. Fix the witness `g` with `g.IsSimple`, `C`, `p`, `q`, and `T : Hierarchy C` supplied by `YangMills.jointExistence`. For the intended SU(2) exemplar, no separate global SU(2) specialization or build was made. Fix the *selected* `T.selected` and the degree-four centered field `F = ⟨4,T.centeredTrace⟩`, not `correlation none`.
+
+`ChallengeSpec.lean:145-148` defines `timePair r` at times `-r/2,r/2` and `traceTwo r = T.correlation (some T.selected) ... (timePair r)`. The fixed *not-proved target* is
+[
+\exists m,C_0,R\in\mathbb R,\; m>0\land C_0>0\land R\ge0\land
+\forall r\in\mathbb R,\; r\ge R\to
+\|T.\mathrm{traceTwo}(r)\|\le C_0 e^{-mr}.
+]
+Same witness `T`, same selected phase, same continuum Euclidean-time physical separation `r`; constants are independent of `r`. A proof here would concern one connected trace channel, not the full mass gap across all local fields.
+
+## Explicit public declaration route (published, not locally recompiled)
+1. `Solution.lean:4-10`: `YangMills.jointExistence : YangMills.JointExistence` is proved via `YangMills.constructed`, selecting `C`, `q`, `F`, `Q`, `hierarchy F Q`, and `Properties` for each refinement.
+2. `ChallengeSpec.lean:181-188` defines `JointExistence`; `ChallengeSpec.lean:177-181` defines `Properties`, whose `reconstruction : T.Reconstructed` and `nonfree : T.TraceTest` are for **the same T**.
+3. `ChallengeSpec.lean:117-144` defines `T.Reconstructed`, where `axioms : T.theory.Axioms`; the `root` clause identifies ordered imaginary-time continuation with `T.correlation (some T.selected)`. The `boundary` clause gives only smeared boundary vacuum expectations (product tests). `HierarchyBridge.lean:28-42,87-133` identifies the concrete selected `hierarchy` and proves `publicReconstruction`; phase data `selected := F.α.atPoint` and `continuation := F.A.waves.F` are source-declared.
+4. `PublicTheory.lean:255-279,315-320`: `T.theory.Axioms.w0` includes `W0.positiveEnergy : projection forwardConeᶜ = 0` and `W0.uniqueVacuum` for vectors fixed by all translations. Neither contains `\exists m>0` excluding the nonvacuum spectrum below `m`.
+5. `ChallengeSpec.lean:168-176`: `TraceTest.centered` identifies zero smeared vacuum expectation of `T.centeredTrace`; `shortDistance` is a **right limit at r→0** of `r^8 log²(1/r) traceTwo(r)`; `excludes` rejects specified finite Wick profiles only near 0. `TraceBridge.lean:35-43` transports these via `euclidean F`; `YM/Nonperturbative/HeadlineSpec.lean:63-84` defines the matching selected centered stress-trace test. The centered point-pair interpretation is source-supported, but no extra IR identity or quantitative large-r estimate is emitted by these clauses.
+6. `PublicWilson.lean:79-92`: `C.Converges` takes a *full* cutoff limit at each admissible fixed volume then a selected volume-subsequence limit of **smeared unselected** moments. It has no uniform large-physical-distance estimate and no transfer of one into `some T.selected`.
+7. `Construction.lean:15-40` projects the nonperturbative existence witness to `Properties` and additional headline clauses; `YM/Nonperturbative/Continuum.lean:27-56` assembles `Core`, OPE, contact and position tests. `YM/Nonperturbative/HeadlineSpec.lean:16-45` explicitly controls **small r** OPE/coefficient remainders. No inspected conclusion is an exponential large-r bound for the fixed `traceTwo`.
+
+## Cutset and logical witness
+**Already established:** one selected hierarchy has W0 forward-cone spectral support and a unique invariant vacuum, smearing-centered trace, ordered analytic continuation, short-distance trace asymptotics, and the stated extracted Wilson construction. **Not established:** a quantitative low-energy spectral exclusion for this channel (let alone all channels), a matching pointwise spectral/Laplace representation with controlled normalization at every large physical `r`, or a selected-phase physical-distance uniform IR bound. Their absence is not proof they are false.
+
+A purely **logical spectral-measure witness**, not a Yang–Mills model: a positive spectral measure supported on `0<E<1` with density `E,dE` yields `K(r)=∫_0^1 E e^{-rE}dE=(1-(1+r)e^{-r})/r²`. It has no zero-energy atom, so a unique vacuum can coexist with arbitrarily low positive spectral excitations; `K(r)∼r^{-2}` fails `K(r)≤C e^{-mr}` for all large `r` and any fixed `m>0`. This establishes non-implication **from the general spectral support/uniqueness pattern**, not a counterexample to the entire October Lean `JointExistence` conjunction, and not gaplessness of the selected Yang–Mills theory.
+
+A putative bridge would require (a) a source-matched spectral/OS representation identifying the same selected phase and `T.traceTwo` with controlled field-domain and point-evaluation issues, plus (b) an exclusion of arbitrarily low positive energies carrying *this field's* spectral weight, yielding suitable constants. The latter is effectively a one-channel positive spectral threshold or equivalently a strong IR conclusion, **not** a discovered independent source lemma. Declaring (b) as an unproved assumption simply restates the missing physics. A global mass gap is even stronger and not equivalent to one-channel decay.
+
+## Novelty / independent maps
+- `yang-mills-group/YM@b379615f559643d30b49fb2e05e1efb83d755fc8:README.md:1-11` (November 10 assessment) explicitly endorses construction but excludes proof of mass gap and uniqueness of the infinite-volume limit. `submissions/openai-20261028/docs/checks.md:1-31` describes separate compiled combined witness A1–A7, the source OPE check A8 and the **A5 positive lattice probe**, which explicitly does **not** give nonzero intrinsic continuum reference mass. `checks.md:33-65` explains the scalar OS correspondence, extra OPE scope and negative controls. These are *group-reported checks*, not recompiled here.
+- `scottnarmstrong/yang-mills-informalization@86d5be312abafa24eef6d92c90ed0e7599a17c0c:faq.md:5-8` already states W0 plus unique invariant vacuum does not produce positive energy threshold and that detailed low-energy and heat bounds are **polynomial**, proving neither gap nor gaplessness.
+- `outline/README.md:58-68` independently says the heat bound is polynomial and no mass gap follows. `statement.md:564-578` catalogs failure of phase/subsequence uniqueness, clustering and positive spectral gap; `statement.md:179-222` maps W0, selected trace, R14/R15 continuation, UV trace law, and OPE in detail. `outline/work-items.md:130-142` maps strict-time spectral cone and analytic-continuation components. This is existing source-map coverage, not a new bridge.
+- Independent Yang–Mills group's published checks of the selected scalar OS bridge do not yield a positive mass; `checks.md:20-26,33-42` distinguishes centered trace OS axioms and positivity from an intrinsic nonzero continuum mass scale.
+- Existing F001, IG26-A, IG26-B and IG26-D finite negative/limited results provide motivations only and are **not** imported as YM lemmas.
+
+## Decision and bounded stop
+Classifications: (a) **missing channel spectral-support threshold / IR control**; (e) **point-correlation to spectral matrix-element link not explicitly extracted in the public target**; (c,d) **phase/physical scaling transfer not justified by the public Wilson limits**. These are already described sufficiently by the pinned Armstrong and group maps. Source-specific intermediate candidates we can name are either (i) the **desired IR conclusion or spectral threshold as an assumption** or (ii) a technical identity between constructed fields and spectral measures that would not itself imply exponential decay. No genuinely independent, novel, type-correct source-specific bridge was located under this frozen one-channel audit.
+
+**Scientific audit verdict: NO LEVERAGE / NEGATIVE.** The desired implication is not established by inspected published claims; it is not disproved for the selected theory. The approved one-unit stop gate is reached. Independent exact-commit review should check the phase interpretation, pointwise-vs-smeared caveat, the simple spectral witness, and the prior-art comparison before synthesis decides terminal no-continuation. No unrelated agenda is authorized.

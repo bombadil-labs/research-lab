@@ -1,0 +1,27 @@
+command: python3 contextual_census.py > OUTPUT.json
+direct-vs-matrix / transition / exact arithmetic checks: {'all_fractional_calculations_exact': True, 'direct_equals_matrix_for_all_4_states_and_both_contexts': True, 'matrix_power_verified': True, 'not_lumpable_on_reachable_intermediate_states': True, 'source_prior_one_step_zero_gap_but_two_step_nonzero': True, 'transition_row_normalization': True}
+
+prior=initial
+S2 global_states= 2 occupied= 1 H_bits= 0.0
+  C1 Brier= 0 Delta_Brier= 0 Bayes-point-TV= 0 posterior-mean-TV= 0 posterior-max-TV= 0
+  C12 Brier= 1/2 Delta_Brier= 1/2 Bayes-point-TV= 1/2 posterior-mean-TV= 1/2 posterior-max-TV= 1/2
+S3 global_states= 3 occupied= 2 H_bits= 1.0
+  C1 Brier= 0 Delta_Brier= 0 Bayes-point-TV= 0 posterior-mean-TV= 0 posterior-max-TV= 0
+  C12 Brier= 0 Delta_Brier= 0 Bayes-point-TV= 0 posterior-mean-TV= 0 posterior-max-TV= 0
+S4 global_states= 4 occupied= 2 H_bits= 1.0
+  C1 Brier= 0 Delta_Brier= 0 Bayes-point-TV= 0 posterior-mean-TV= 0 posterior-max-TV= 0
+  C12 Brier= 0 Delta_Brier= 0 Bayes-point-TV= 0 posterior-mean-TV= 0 posterior-max-TV= 0
+
+prior=uniform
+S2 global_states= 2 occupied= 2 H_bits= 1.0
+  C1 Brier= 1/4 Delta_Brier= 1/4 Bayes-point-TV= 1/4 posterior-mean-TV= 1/4 posterior-max-TV= 1/2
+  C12 Brier= 1/2 Delta_Brier= 1/2 Bayes-point-TV= 1/2 posterior-mean-TV= 1/2 posterior-max-TV= 1/2
+S3 global_states= 3 occupied= 3 H_bits= 1.5
+  C1 Brier= 1/4 Delta_Brier= 1/4 Bayes-point-TV= 1/4 posterior-mean-TV= 1/4 posterior-max-TV= 1/2
+  C12 Brier= 1/4 Delta_Brier= 1/4 Bayes-point-TV= 1/4 posterior-mean-TV= 1/4 posterior-max-TV= 1/2
+S4 global_states= 4 occupied= 4 H_bits= 2.0
+  C1 Brier= 0 Delta_Brier= 0 Bayes-point-TV= 0 posterior-mean-TV= 0 posterior-max-TV= 0
+  C12 Brier= 0 Delta_Brier= 0 Bayes-point-TV= 0 posterior-mean-TV= 0 posterior-max-TV= 0
+primary witness: {'different_C12': ['(1, 0)', '(1, 1)'], 'distinct_next_observations': [0, 1], 'reachable_one_step_states': ['c', 'd'], 'same_C1': '(1,)', 'same_S2': '0', 'same_observation': 1, 'states': ['a', 'b']}
+
+Execution used Python 3 and exact fractions. Complete OUTPUT.json exists in the isolated run environment; the original script deterministically regenerates it. Its sha256 was e6a7739c50846a7031cf3cec2a4c9d554153174bb0b443fbf7123f7487a42ed2 (10,914 bytes).

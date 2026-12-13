@@ -1,0 +1,114 @@
+{
+  "schema": "research-method-bundle-v1",
+  "task_id": "CLOCKLSTM26-A1",
+  "question_id": "residual-lstm-clock-transport",
+  "retrieval": {
+    "outcome": "no-applicable-method",
+    "queries": [
+      "fixed-readout structured realization, native composition, operator change of representation, memory capacity"
+    ],
+    "rationale": "Inspected pinned catalog and exact operator-change-of-representation and memory-capacity-control definitions. Arithmetic retarded ramp and finite-prior predictive scoring have incompatible domains; no adoption; direct observability-coordinate derivation.",
+    "catalog_ref": {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "56da95811b3c79d24dcc6dc3b26ca72cf00cd1ae",
+      "path": "lab/factory/knowledge/METHODS.json"
+    }
+  },
+  "methods": [
+    {
+      "id": "fixed-readout-cell-first-realization",
+      "title": "Test exact cell-first transport in two-observation coordinates",
+      "kind": "proof-technique",
+      "purpose": "Decide exact finite linear step closure of a cell-first gated residual update under invertible fiber change preserving all observed axes.",
+      "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+      "inputs": "Exact N=[[P,Q],[R,S]], positive target step, fixed h readout and allowed fiber changes.",
+      "outputs": "Native membership decision, explicit fiber map if legal, rank/retention obstruction otherwise; full linear cell coupling repair on Q-invertible stratum.",
+      "procedure": "Check rank Q. If singular, native realization impossible under invertible fixed-h fiber map. Otherwise compute A=P+Q S Q^-1 and F_eff=Q S Q^-1 P-Q R. Test F_eff diagonal with entries in (0,1). Choose legal D, B=D^-1(A-I-F_eff), and c'=F_eff^-1 D^-1[h_next-(I+D B)h] to construct conjugacy. For full linear retention repair use F_eff directly, not sigmoid gates. Price matrix power and coordinate conversion separately.",
+      "concepts": [
+        "dynamics",
+        "memory",
+        "operator",
+        "composition",
+        "rank",
+        "exact-arithmetic"
+      ],
+      "preconditions": [
+        {
+          "key": "fixed_full_h_readout",
+          "equals": true,
+          "meaning": "All observed axes fixed; no h mixing."
+        },
+        {
+          "key": "invertible_linear_target",
+          "equals": true,
+          "meaning": "Exact invertible real linear map on equal-dimensional observed and auxiliary coordinates."
+        },
+        {
+          "key": "cell_first_native_alphabet",
+          "equals": true,
+          "meaning": "Cell-first target with diagonal legal retention and output step."
+        }
+      ],
+      "assumptions": [
+        "Full-state equality; invertible fiber coordinates; arbitrary B; positive finite step."
+      ],
+      "limitations": [
+        "Written linearized proof and exact rational check; independent review pending. No global nonlinear LSTM closure or trained network prediction asserted.",
+        "Full fixed h readout; invertible linear fiber transformations only. Unique isolated equilibrium requires separate invertible B check.",
+        "Observability/companion realizations standard; mathematical novelty unestablished. Harvard pinned source unavailable; limited other prior-art access.",
+        "Dense arithmetic counts are not bit complexity, numerical conditioning, wall time or a speedup."
+      ],
+      "failure_modes": [
+        "Singular Q; off-diagonal or out-of-range effective retention; rotating h or matching only restricted trajectories; treating full matrix repair as legal sigmoid gate."
+      ],
+      "evidence_level": "written-argument",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+        }
+      ],
+      "algorithm_anchors": [
+        {
+          "id": "observability-coordinate-realization",
+          "name": "Observability coordinate realization",
+          "relationship": "uses",
+          "note": "Standard two-observation coordinates specialized to fixed-readout cell-first update.",
+          "aliases": []
+        }
+      ],
+      "aliases": [
+        "fixed-readout finite-clock criterion",
+        "two-observation native realization"
+      ],
+      "mappings": []
+    }
+  ],
+  "uses": [],
+  "assessments": [],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "recorded",
+    "rationale": "Exact fixed-readout criterion packaged as an unassessed method; rank-deficient alias obstruction is a distinct unvisited repair frontier.",
+    "transitions": [],
+    "constraints": [],
+    "frontier": [
+      {
+        "id": "clock-singular-observation-repair",
+        "question": "What repair alphabet with fixed h and explicitly priced initial-state embedding handles singular Q without assuming extra memory repairs rank?",
+        "status": "unvisited",
+        "origin": "breakdown",
+        "basis": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
+            "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+          }
+        ],
+        "scope": "Linear exact coarse residual-LSTM operator with singular Q; no new task authorized."
+      }
+    ],
+    "encounters": []
+  }
+}

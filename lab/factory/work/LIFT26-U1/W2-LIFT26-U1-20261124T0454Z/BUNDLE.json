@@ -1,0 +1,148 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "iterated-lift-multiplicity",
+  "claims": [
+    {
+      "id": "lift26-u1-rank-versus-common-zero",
+      "statement": "For n=8,12 periodic ECAs 54 and 110 under the specified block-parity scale defect, cumulative GF(2) truth-table rank increases by n/2 on each of depths 1..4, yet the common zero-defect set stops shrinking after depth 2 (n=12: Rule 54 six states; Rule 110 four states).",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "systems": "periodic 1D ECA 54 and 110",
+        "sizes": [
+          8,
+          12
+        ],
+        "time_depths": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "projection": "adjacent-block XOR",
+        "measure": "Boolean truth-table function rank and nested exact zero sets"
+      },
+      "assumptions": [
+        "Use usual ECA local truth-table convention and same rule on coarse ring",
+        "Uniform enumeration of all 2^n initial microstates"
+      ],
+      "limitations": [
+        "No result for arbitrary n or theta lifts",
+        "Truth-table rank does not imply independent vanishing conditions, and these zero cores may be familiar invariant sets",
+        "Single shuffled-label control not statistical evidence"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "54a3920583ba2540ec4b64f9ebfca250f5456ce9",
+          "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/experiment.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a710d7b4a66b0f7412eeabdede9d0996e03f04ca",
+          "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/checks.json"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "20287404c2a8e21fbbaaba9a673c5548e79c711f",
+          "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/zero_cores.json"
+        }
+      ]
+    },
+    {
+      "id": "lift26-u1-rule90-linear-control",
+      "statement": "For the same finite ring sizes 8 and 12, rule 90's cumulative defect-function rank saturates by depth 2 and its same-resolution nearest-neighbor XOR derivative commutes with one-step evolution on all enumerated states.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "systems": "ECA90 periodic binary rings",
+        "sizes": [
+          8,
+          12
+        ],
+        "time_depths": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "derivative": "nearest-neighbor XOR"
+      },
+      "assumptions": [
+        "Specified ECA convention and periodic boundaries"
+      ],
+      "limitations": [
+        "A finite exact check, not an asymptotic proof; additive linearity is established prior art"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "54a3920583ba2540ec4b64f9ebfca250f5456ce9",
+          "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/experiment.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a710d7b4a66b0f7412eeabdede9d0996e03f04ca",
+          "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/checks.json"
+        }
+      ]
+    },
+    {
+      "id": "lift26-u1-memory-budget",
+      "statement": "Under uniform s0 and a fixed Bayes-optimal 0–1 joint two-step coarse-outcome classifier, one old coarse bit improves on coarse-only for finite rules 54 and 110, but one current microstate bit at equal nominal label budget yields higher accuracy for n=8 and 12; rule 90 shows no improvement.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "systems": "ECA54,90,110",
+        "sizes": [
+          8,
+          12
+        ],
+        "sampling": "uniform all s0",
+        "target": "joint P(s2),P(s3)",
+        "metric": "Bayes-optimal 0-1 success under finite law"
+      },
+      "assumptions": [
+        "One preselected bit only; no hyperparameter search"
+      ],
+      "limitations": [
+        "Does not reproduce IG26-B's TV objective",
+        "Occupied observation labels differ despite equal nominal bit budget",
+        "No claim of universal optimality"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "8f98d2a225b5cd63c1f3f108f45f4ecfb10931ba",
+          "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/memory_control.py"
+        },
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a61a35d3b36ebf21554032712a81b32715cbb312",
+          "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/memory_scores.json"
+        }
+      ]
+    },
+    {
+      "id": "lift26-u1-no-theta-equivalence",
+      "statement": "The finite ECA scale-map calculations do not implement or substantiate a theta-correspondence/Stepanov multiplicity mechanism; interpreting block-parity P as Alpöge's automorphic theta lifts remains an untested analogy.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "interpretation only; not a mathematical theorem",
+        "source": "motivating expositions"
+      },
+      "assumptions": [
+        "Use terms 'theta lift', 'scale map' and Wet Math D with distinct domains/codomains"
+      ],
+      "limitations": [
+        "Human formal reading of full Lean GRH development not performed",
+        "No novelty claim and no RH implication"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a3dfbd6306d85de7d61afd432ae04c3bcfc85e30",
+          "path": "lab/factory/work/LIFT26-U1/W2-LIFT26-U1-20261124T0454Z/SOURCE_MANIFEST.json"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

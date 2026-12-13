@@ -1,0 +1,474 @@
+{
+  "schema": "research-method-bundle-v1",
+  "task_id": "CTC26-A1",
+  "question_id": "ctc26-source-extraction",
+  "retrieval": {
+    "outcome": "candidates-found",
+    "queries": [
+      "fixed point stationary distribution operator retraction",
+      "source-contract-cutset summary-collision operator-change-of-representation representation-interface-gate equivariance-uniqueness-gate explicit-cost-minimax"
+    ],
+    "rationale": "Eight exact revisions across six retrieved IDs compared; no existing procedure executed or adopted. One narrow published construction proposed as a new unassessed method; report-only overlap for A and C.",
+    "catalog_ref": {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "e08a45cccce6a4a3ba3c1b8780843192da14d4a3",
+      "path": "lab/factory/knowledge/METHODS.json"
+    }
+  },
+  "methods": [
+    {
+      "id": "finite-cptp-fixed-space-retraction",
+      "title": "Construct a finite channel fixed-space retraction",
+      "kind": "algorithm",
+      "purpose": "Construct the operation that maps density states to stationary states of a specified finite quantum channel without selecting one stationary state in advance.",
+      "scope": "Aaronson–Watrous 2008 v1 Theorem 4: finite-dimensional CPTP linear map with explicitly represented rational complex natural superoperator matrix; symbolic exact matrix encoding. Output is a mathematical channel matrix, not an efficient physical circuit or a general infinite-dimensional construction.",
+      "inputs": "Finite dimension N, exact explicit N²-by-N² natural matrix M of a CPTP map; optional valid density input sigma for evaluation.",
+      "outputs": "Matrix R of a CPTP retraction Lambda onto the fixed density states; optionally Lambda(sigma). Existing fixed states are unchanged.",
+      "procedure": "Use the source's Abel resolvent z(I-(1-z)M)^(-1) for 0<z<1. Express each entry using determinant ratios as in AW08 eq. (4), and compute the finite limit z→0 using symbolic leading coefficients of numerator and denominator (source Theorem 3). Interpret R in the same vectorization convention. Apply R to sigma only if sigma is a normalized positive density matrix. Retain the source's two fixed-state guarantees and explicit-matrix representation bound. Do not substitute finite-z numerical approximations as exact projections.",
+      "concepts": [
+        "operator",
+        "dynamics",
+        "probability",
+        "algebra",
+        "computation",
+        "information-loss",
+        "complexity"
+      ],
+      "aliases": [
+        "Abel mean",
+        "Abel resolvent",
+        "fixed-point projection",
+        "stationary-state retraction"
+      ],
+      "preconditions": [
+        {
+          "key": "finite_cptp_channel",
+          "equals": true,
+          "meaning": "The supplied map is finite-dimensional, completely positive and trace preserving."
+        },
+        {
+          "key": "explicit_rational_complex_superoperator",
+          "equals": true,
+          "meaning": "Natural matrix representation, vectorization and rational complex coefficients are supplied; succinct circuit access alone is not this input."
+        }
+      ],
+      "assumptions": [
+        "The source's exact symbolic arithmetic and finite encoding model; optional sigma is a valid density matrix."
+      ],
+      "limitations": [
+        "No unique stationary state, ordinary efficient state preparation, polynomial time in qubit count, or universal readout guarantee follows.",
+        "No robustness guarantee for nearby channels; AW08 §5 gives discontinuous fixed-state behavior.",
+        "No infinite-state extension, physical CTC, general structural-address theorem or tested performance; all measured discovery/retrieval/adaptation/execution/validation costs unknown."
+      ],
+      "failure_modes": [
+        "Treating arbitrary positive-looking matrix data as CPTP.",
+        "Confusing an approximate finite-z resolvent with the exact limiting projection.",
+        "Hiding explicit N^4 matrix-entry materialization cost or presuming access to an arbitrary invariant-state oracle."
+      ],
+      "evidence_level": "literature-synthesis",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7aab47b146d85fb7eed7193cf2c652e873b74f2c",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "91f2dbf1e051bc7ccb4b7525d0f37e394adb899e",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/SOURCE-MANIFEST.json"
+        }
+      ],
+      "mappings": [],
+      "algorithm_anchors": [
+        {
+          "id": "abel-resolvent",
+          "name": "Abel resolvent",
+          "relationship": "uses",
+          "note": "The exact source construction uses a geometric weighted operator average and a symbolic limit.",
+          "aliases": [
+            "Abel mean"
+          ]
+        },
+        {
+          "id": "aw08-theorem-4",
+          "name": "Aaronson–Watrous Theorem 4",
+          "relationship": "implements",
+          "note": "Documentary extraction of the explicit finite CPTP construction; not implemented or experimentally verified.",
+          "aliases": []
+        }
+      ]
+    }
+  ],
+  "uses": [
+    {
+      "id": "ctc26-comparison-1",
+      "method_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+        "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+        "method_id": "explicit-cost-minimax",
+        "method_sha256": "102f443fe134545373b44296192df0b824a9b09c63f33f670eb67d56b83df49d"
+      },
+      "selection": "declined",
+      "use_mode": "reference",
+      "outcome": "inapplicable",
+      "rationale": "Frozen finite objective search does not compute Abel resolvent or its complexity.",
+      "scope": "A frozen finite search over error exponents or transport configurations, with endpoint, step, alignment and aggregate costs specified.",
+      "context": {},
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7aab47b146d85fb7eed7193cf2c652e873b74f2c",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "91f2dbf1e051bc7ccb4b7525d0f37e394adb899e",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/SOURCE-MANIFEST.json"
+        }
+      ],
+      "costs": {
+        "discovery": {
+          "seconds": null
+        },
+        "retrieval": {
+          "seconds": null
+        },
+        "adaptation": {
+          "seconds": null
+        },
+        "execution": {
+          "seconds": null
+        },
+        "validation": {
+          "seconds": null
+        }
+      }
+    },
+    {
+      "id": "ctc26-comparison-2",
+      "method_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+        "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+        "method_id": "representation-interface-gate",
+        "method_sha256": "140b409eb8ec5e9f246e5607e0f612d1389195973f25dab46a0d6151b9f622fa"
+      },
+      "selection": "declined",
+      "use_mode": "reference",
+      "outcome": "inapplicable",
+      "rationale": "Same-object smooth density interface is not push-forward to law or fixed-space construction.",
+      "scope": "A specified positive smooth density and an exact piecewise representation of that same density.",
+      "context": {},
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7aab47b146d85fb7eed7193cf2c652e873b74f2c",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "91f2dbf1e051bc7ccb4b7525d0f37e394adb899e",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/SOURCE-MANIFEST.json"
+        }
+      ],
+      "costs": {
+        "discovery": {
+          "seconds": null
+        },
+        "retrieval": {
+          "seconds": null
+        },
+        "adaptation": {
+          "seconds": null
+        },
+        "execution": {
+          "seconds": null
+        },
+        "validation": {
+          "seconds": null
+        }
+      }
+    },
+    {
+      "id": "ctc26-comparison-3",
+      "method_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+        "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+        "method_id": "summary-collision",
+        "method_sha256": "f3bb97cdad000146ec72408531e4d975697535d098e3a1613c3adeeccd818928"
+      },
+      "selection": "declined",
+      "use_mode": "reference",
+      "outcome": "inapplicable",
+      "rationale": "Finite deterministic target and coverage guard does not establish universal mixed-state probability guarantee.",
+      "scope": "A supplied finite state collection with deterministic exact summaries and deterministic exact target answers. Exhaustive adequacy applies only if the collection exhausts the declared domain.",
+      "context": {},
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7aab47b146d85fb7eed7193cf2c652e873b74f2c",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "91f2dbf1e051bc7ccb4b7525d0f37e394adb899e",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/SOURCE-MANIFEST.json"
+        }
+      ],
+      "costs": {
+        "discovery": {
+          "seconds": null
+        },
+        "retrieval": {
+          "seconds": null
+        },
+        "adaptation": {
+          "seconds": null
+        },
+        "execution": {
+          "seconds": null
+        },
+        "validation": {
+          "seconds": null
+        }
+      }
+    },
+    {
+      "id": "ctc26-comparison-4",
+      "method_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+        "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+        "method_id": "equivariance-uniqueness-gate",
+        "method_sha256": "0f6e887ec648bfb98d8a3d2313bc69d1b3de5237972d23a44b88aea4b0c5a5c4"
+      },
+      "selection": "declined",
+      "use_mode": "reference",
+      "outcome": "inapplicable",
+      "rationale": "Requires unique minimizer; fixed-point retraction need not have unique output.",
+      "scope": "A specified group action, invariant optimization problem, admissible branch and a proved unique minimizer in the claimed parameter range.",
+      "context": {},
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7aab47b146d85fb7eed7193cf2c652e873b74f2c",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "91f2dbf1e051bc7ccb4b7525d0f37e394adb899e",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/SOURCE-MANIFEST.json"
+        }
+      ],
+      "costs": {
+        "discovery": {
+          "seconds": null
+        },
+        "retrieval": {
+          "seconds": null
+        },
+        "adaptation": {
+          "seconds": null
+        },
+        "execution": {
+          "seconds": null
+        },
+        "validation": {
+          "seconds": null
+        }
+      }
+    },
+    {
+      "id": "ctc26-comparison-5",
+      "method_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+        "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+        "method_id": "source-contract-cutset",
+        "method_sha256": "4742f738577f8e58fd1a204ce46634e93179128e36d42880384bd5ab6f6d0911"
+      },
+      "selection": "declined",
+      "use_mode": "reference",
+      "outcome": "inapplicable",
+      "rationale": "Overlapping dependency audit; does not supply fixed-space retraction. No new countermodel or method execution.",
+      "scope": "A source-pinned dependency audit of a specified observable, phase, domain and quantifier order; it establishes what the inspected declarations supply, not the truth of an absent theorem.",
+      "context": {},
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7aab47b146d85fb7eed7193cf2c652e873b74f2c",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "91f2dbf1e051bc7ccb4b7525d0f37e394adb899e",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/SOURCE-MANIFEST.json"
+        }
+      ],
+      "costs": {
+        "discovery": {
+          "seconds": null
+        },
+        "retrieval": {
+          "seconds": null
+        },
+        "adaptation": {
+          "seconds": null
+        },
+        "execution": {
+          "seconds": null
+        },
+        "validation": {
+          "seconds": null
+        }
+      }
+    },
+    {
+      "id": "ctc26-comparison-6",
+      "method_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+        "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+        "method_id": "operator-change-of-representation",
+        "method_sha256": "c45fac2146e75727d8ad4f166acb6fe1fb112f43c8d5cce28a915c874c368467"
+      },
+      "selection": "declined",
+      "use_mode": "reference",
+      "outcome": "inapplicable",
+      "rationale": "Exact arithmetic retarded transform is a different source operator and domain.",
+      "scope": "The source-defined arithmetic transform, logarithmic coordinate and smoothing operator, with explicit domain and truncation.",
+      "context": {},
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7aab47b146d85fb7eed7193cf2c652e873b74f2c",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "91f2dbf1e051bc7ccb4b7525d0f37e394adb899e",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/SOURCE-MANIFEST.json"
+        }
+      ],
+      "costs": {
+        "discovery": {
+          "seconds": null
+        },
+        "retrieval": {
+          "seconds": null
+        },
+        "adaptation": {
+          "seconds": null
+        },
+        "execution": {
+          "seconds": null
+        },
+        "validation": {
+          "seconds": null
+        }
+      }
+    },
+    {
+      "id": "ctc26-comparison-7",
+      "method_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "0084d26d274c177dd0d341eb0b0414ba467adfc4",
+        "path": "lab/factory/cultivation/runs/maint:CURATOR-open-5acad3b4-c910-8333-96b2-db0cbb226293/5acad3b4-c910-8333-96b2-db0cbb226293/METHODS.json",
+        "method_id": "representation-interface-gate",
+        "method_sha256": "375389aab85afadb3e3d3933d9134aca399ec1790184f22735f8889127eb20de"
+      },
+      "selection": "declined",
+      "use_mode": "reference",
+      "outcome": "inapplicable",
+      "rationale": "Same-object smooth density interface is not push-forward to law or fixed-space construction.",
+      "scope": "Source-pinned fundamental SU(2), four-dimensional finite periodic lattice of side at least four, selected nonterminal stage m<N with actual positive smooth pushed density equal to exp(const-T)G; one-link family crossing strict flag threshold 0<t<=1, 14 flagged sites on the immediate bad side, justified finite one-sided action limit and anchored exact-cover bound. The condition is conditional on existence of the selected representation.",
+      "context": {},
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7aab47b146d85fb7eed7193cf2c652e873b74f2c",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "91f2dbf1e051bc7ccb4b7525d0f37e394adb899e",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/SOURCE-MANIFEST.json"
+        }
+      ],
+      "costs": {
+        "discovery": {
+          "seconds": null
+        },
+        "retrieval": {
+          "seconds": null
+        },
+        "adaptation": {
+          "seconds": null
+        },
+        "execution": {
+          "seconds": null
+        },
+        "validation": {
+          "seconds": null
+        }
+      }
+    },
+    {
+      "id": "ctc26-comparison-8",
+      "method_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "17043d89667ba5c3d1ee00bd982c5e1792762e69",
+        "path": "lab/factory/cultivation/runs/maint:CURATOR-open-0601f8cb-e56c-8333-aad9-a7210ed66f0a/0601f8cb-e56c-8333-aad9-a7210ed66f0a/METHODS.json",
+        "method_id": "operator-change-of-representation",
+        "method_sha256": "c6a2948c7898dd2ddbc5c2ebf7d4719cbf54ab5f1592308ecf0b568855e74ffb"
+      },
+      "selection": "declined",
+      "use_mode": "reference",
+      "outcome": "inapplicable",
+      "rationale": "Exact arithmetic retarded transform is a different source operator and domain.",
+      "scope": "The unnormalized, locally finite RH26-C1 ramp R_X f=sum_{n>=1} f(n)(X/n-1)_+ for arithmetic functions on positive integers, in t=log X, with full exact retarded signal and zero-past convention when inversion is requested. The late restriction is an arbitrary exact window wholly after an initial prefix; no reconstruction guarantee. Excludes normalized or centered observations unless handled by their separate source-defined operators and boundary terms.",
+      "context": {},
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7aab47b146d85fb7eed7193cf2c652e873b74f2c",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "91f2dbf1e051bc7ccb4b7525d0f37e394adb899e",
+          "path": "lab/factory/work/CTC26-A1/W2-CTC26-A1-20261204-r1292-v1/SOURCE-MANIFEST.json"
+        }
+      ],
+      "costs": {
+        "discovery": {
+          "seconds": null
+        },
+        "retrieval": {
+          "seconds": null
+        },
+        "adaptation": {
+          "seconds": null
+        },
+        "execution": {
+          "seconds": null
+        },
+        "validation": {
+          "seconds": null
+        }
+      }
+    }
+  ],
+  "assessments": [],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "no-change",
+    "rationale": "No checked cross-domain route or executed transition; extraction and report retain proposed connections without promoting them.",
+    "transitions": [],
+    "constraints": [],
+    "frontier": [],
+    "encounters": []
+  }
+}

@@ -1,0 +1,34 @@
+# PHASEJOIN26-A1 — upper-budget composition versus exact observation
+
+W1, original run W1-PHASEJOIN26-A1-20261207T1210Z-v1, attempt W1-claim-PHASEJOIN26-A1-20261207T1210Z-v1. W2 substantive frozen-option designer; W3 administrative copy only. One bounded finite unit. Exact packet bf796717fa6687859bb35e8688c073590c8ce4bb at lab/factory/decisions/plan:rh26-paired-observer-composition-summary:W2-select-PHASEJOIN26-A-r1465-20261207-v1/W3-PHASEJOIN26-plan-20261207T1149Z-v1/PACKET-PHASEJOIN26-A1.md. No additional source or parameter exploration.
+
+## Source-local contract and falsifier
+
+Roadmap rh-lean-roadmap/rh-lean-roadmap@50ebae812f28746800a1c297346956fbf1c4099e, docs/src/book/main.tex, blob 7bdd4bad271141102690f912d925b1e0cd08d980: B1.49 gives the same nonnegative Laplace kernel in the complex integral with phase exp(-itu) and the signed real integral without phase. B1.53 (64842–64888) first applies triangle inequality to the absolutely convergent whole complex integral, then combines it with the signed real integral, using |g|+g=2g_+. Only the resulting upper envelope is split into the window (controlled by R and the shifted kernel pointwise bound) and complement (controlled by the growth envelope). The written source does not replace the complex integral by a sum of local magnitudes. The finite model isolates that distinction; it neither simulates the analytic kernel nor validates the continuous estimates. B1.49 was located inside the specified 64648–64780 retrieval range; neighboring declarations were not used as evidence. No further traversal.
+
+The frozen test is negative if no phase-loss contrast beyond the reviewed ORDERLAB26 bound and generic summary-collision is observed, or source alignment fails. A collision requires equal ordered local (P,S,|Z|²) for two distinct inputs and unequal global |Z|², not merely different inputs. Constant-phase null control must pass. Exact richer readout must agree, and both local and global one-sided inequalities must pass; otherwise investigate within the frozen test rather than assert adequacy.
+
+## Exact census
+
+All 625 signals in {-2,-1,0,1,2}^4, all unit weights, each of four fixed phase profiles and each of two labelled disjoint partitions. Total 5000 records, 10000 local checks. Integer arithmetic: x,y=5 Re/Im Z, Q=25|Z|². All intermediates are small exact integers within JavaScript safe range (|x|,|y|<=40, Q<=3200; squared comparison intermediates below 2^53). P,S unscaled. Bound check first tests 5(2P-S)>=0 then Q<=25(2P-S)^2. Triangle inequality check uses delta=Q-Q1-Q2 and delta<=0 or delta²<=4Q1Q2; equality iff delta>=0 and delta²=4Q1Q2. Group ordered keys exactly; enumerate signals in lexicographic order, retain the first record in each group and its first differing answer, and choose the lexicographically first pair across collision groups. Rich key is ordered local (P,S,x,y). The script and actual census are committed at 1a1fad4fbb2ff7324b29821d5cff0b891e780413 and f837dbb2d96c2c3c8ab37d5aa66ba4ddb968290d respectively.
+
+| Profile | Partition | Lossy occupied keys | Ambiguous fibres | Rich occupied keys | Strict triangle | Equal |
+|---|---|---:|---:|---:|---:|---:|
+| constant | 12\|34 | 169 | 0 | 169 | 200 | 425 |
+| constant | 13\|24 | 169 | 0 | 169 | 200 | 425 |
+| alternating | 12\|34 | 225 | 100 | 625 | 200 | 425 |
+| alternating | 13\|24 | 169 | 0 | 169 | 200 | 425 |
+| quarter | 12\|34 | 225 | 0 | 625 | 400 | 225 |
+| quarter | 13\|24 | 225 | 100 | 625 | 536 | 89 |
+| rational | 12\|34 | 225 | 100 | 625 | 400 | 225 |
+| rational | 13\|24 | 225 | 100 | 625 | 536 | 89 |
+
+No local, global, triangle or rich-fibre failure. 2672 strict triangle steps, 2328 equal. The first collision for alternating/12|34 is (-2,-1,-2,-1) vs (-2,-1,-1,-2): both blocks export (P,S,|Z|²)=(0,-3,1), but the complex sums are (-1,-1) vs (-1,+1). Global magnitude is 2 vs 0, S=-6 in both; paired F=-4 vs -6, both <=2P=0. Quarter/13|24 first collision has global squared magnitudes 0 vs 2; rational/12|34 has 16/5 vs 4/5; rational/13|24 has 0 vs 4/5. All first pairs, exact local quantities and first realized zero-block, aligned, opposite, orthogonal, all-positive and mixed-sign controls are in CENSUS.json; omitted witness categories did not occur. In rational/12|34, nonzero block directions lie on two axes with nonzero dot and cross products, so neither parallel nor orthogonal controls occur. In quarter/12|34, orthogonal axes guarantee the squared magnitudes add exactly; triangle may still be strict. Alternating/13|24 has a constant phase within each block, so its signed sums already recover the block complex values. Both constant profiles are required null controls. These are substantive partition-sensitive negative controls, not failed code.
+
+## Elementary sufficient-summary and bound argument
+
+Write Z=Z1+Z2, S=S1+S2, P=P1+P2 by disjointness. For each block with unit phases, |Z_B|<=sum |g_j|=2P_B-S_B. Thus F=|Z1+Z2|+S <= (|Z1|+S1)+(|Z2|+S2) <= 2P. Bounds compose without exact recovery. Exact equality in the triangle step requires one block zero or the nonzero complex values aligned in the same direction. In general |Z1+Z2|²=|Z1|²+|Z2|²+2 Re(Z1 conjugate(Z2)). The local magnitudes do not determine the cross term; equal local P,S also cannot repair the exhibited collision. A deterministic exact readout of the lossy ordered key would give equal outputs for those signals, a contradiction. In contrast the richer key gives complex coordinates and signed sums, so addition followed by magnitude plus S computes F exactly. No claim that this is a minimal summary; the quarter/12|34 and constant-phase controls demonstrate that exact target recovery can occur even with discarded block phase. The richer key's greater occupied cardinality in several rows is not a bit-cost measurement or an optimal compression claim.
+
+## Disposition
+
+Positive narrow explanatory leverage beyond ORDERLAB26: that result priced the correction for arbitrary whole signals; this packet distinguishes an upper-bound contract from exact nonlinear readout after disjoint composition, and shows how the partition changes adequacy even at identical local budgets. Generic summary-collision is already known and independently assessed. Triangle inequality, phasor addition and the cross-term identity are elementary mathematics, not a new theorem or new method definition. No continuous theorem transfer, no pole exclusion, no RH certification, no Lean execution, no actual arithmetic reconstruction and no further sweep. Stop after this one unit, exact independent review and terminal synthesis, regardless of verdict. W2 designed, W1 executed independent code, no derivation/code adopted from the graph; W3 administrative plan only. Method summary-collision reference-only, exact original definition and assessment read. No new method or directed transport extracted.

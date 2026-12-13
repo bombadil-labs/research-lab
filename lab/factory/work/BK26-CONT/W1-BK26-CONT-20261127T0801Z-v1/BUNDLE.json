@@ -1,0 +1,244 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "bk26-collaborator-validation",
+  "claims": [
+    {
+      "id": "BK26-CONT:likelihood-recovery:v1",
+      "statement": "For the specified fixed-eta model the counts and signed sums factor the history likelihood and give the parameter-independent recovery kernel proportional to the axis-sequence Markov weights within each supported fiber. Equal summaries need not have equal history probabilities: 001 versus 010 all-positive at eta=1/2 has ratio 4.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "model": "fresh qubits with persistent classical axis; uniform initial axis; fixed known eta; conditional independent outcomes",
+        "N": [
+          1,
+          2,
+          3
+        ],
+        "eta": [
+          "0",
+          "1/2",
+          "1"
+        ],
+        "r": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1/2",
+            "1/3",
+            "1/4"
+          ]
+        ],
+        "target": "next-axis and next joint axis/outcome distribution at same fixed r",
+        "loss": "worst-history total variation"
+      },
+      "assumptions": [
+        "Axis process independent of source and outcomes; known eta fixed across source parameter family.",
+        "Strictly interior Bloch vector, positive supported summary; no intervention and same conditional emission law for compared histories."
+      ],
+      "limitations": [
+        "Only the fresh-qubit classical record law with known fixed eta and fixed interior r. Passive continuation at fixed r; no estimator, arbitrary interventions, or unknown-eta sufficiency.",
+        "Finite enumeration N=1,2,3, eta=0,1/2,1, two r vectors; written factorization and update argument distinguished from finite tests and not formally checked.",
+        "Original full historical files and historical agent mappings unavailable; correspondence beyond included excerpts unverified.",
+        "No novel general sufficiency theorem, quantum-code correspondence, compression-cost or method-efficacy claim."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
+          "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/FROZEN-CLAIM.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
+          "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/experiment.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
+          "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/checks.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
+          "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
+          "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/SOURCE_MANIFEST.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
+          "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/SOURCE_PINS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
+          "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/EXECUTION.json"
+        }
+      ]
+    },
+    {
+      "id": "BK26-CONT:passive-continuation-radius:v1",
+      "statement": "Across both tested r values at eta=1/2, the worst-fiber minimax TV radii for next axis and next joint axis/outcome are 1/4 at N=2 and 1/3 at N=3, zero at N=1 and at eta=0 or supported eta=1 fibers. Explicit two-law and three-law lower bounds and normalized averaged centers establish the radii; axis marginalization and shared conditional emission show the joint equality.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "model": "fresh qubits with persistent classical axis; uniform initial axis; fixed known eta; conditional independent outcomes",
+        "N": [
+          1,
+          2,
+          3
+        ],
+        "eta": [
+          "0",
+          "1/2",
+          "1"
+        ],
+        "r": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1/2",
+            "1/3",
+            "1/4"
+          ]
+        ],
+        "target": "next-axis and next joint axis/outcome distribution at same fixed r",
+        "loss": "worst-history total variation"
+      },
+      "assumptions": [
+        "Axis process independent of source and outcomes; known eta fixed across source parameter family.",
+        "Strictly interior Bloch vector, positive supported summary; no intervention and same conditional emission law for compared histories."
+      ],
+      "limitations": [
+        "Only the fresh-qubit classical record law with known fixed eta and fixed interior r. Passive continuation at fixed r; no estimator, arbitrary interventions, or unknown-eta sufficiency.",
+        "Finite enumeration N=1,2,3, eta=0,1/2,1, two r vectors; written factorization and update argument distinguished from finite tests and not formally checked.",
+        "Original full historical files and historical agent mappings unavailable; correspondence beyond included excerpts unverified.",
+        "No novel general sufficiency theorem, quantum-code correspondence, compression-cost or method-efficacy claim."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
+          "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/FROZEN-CLAIM.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
+          "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/experiment.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
+          "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/checks.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
+          "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
+          "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/SOURCE_MANIFEST.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
+          "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/SOURCE_PINS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
+          "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/EXECUTION.json"
+        }
+      ]
+    },
+    {
+      "id": "BK26-CONT:terminal-axis-repair:v1",
+      "statement": "Augmenting counts and signed sums with the terminal axis eliminates every passive-continuation collision on the frozen grid for the declared fixed-r law; the update law supplies the parameterwise passive repair, not arbitrary intervention closure.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "model": "fresh qubits with persistent classical axis; uniform initial axis; fixed known eta; conditional independent outcomes",
+        "N": [
+          1,
+          2,
+          3
+        ],
+        "eta": [
+          "0",
+          "1/2",
+          "1"
+        ],
+        "r": [
+          [
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1/2",
+            "1/3",
+            "1/4"
+          ]
+        ],
+        "target": "next-axis and next joint axis/outcome distribution at same fixed r",
+        "loss": "worst-history total variation"
+      },
+      "assumptions": [
+        "Axis process independent of source and outcomes; known eta fixed across source parameter family.",
+        "Strictly interior Bloch vector, positive supported summary; no intervention and same conditional emission law for compared histories."
+      ],
+      "limitations": [
+        "Only the fresh-qubit classical record law with known fixed eta and fixed interior r. Passive continuation at fixed r; no estimator, arbitrary interventions, or unknown-eta sufficiency.",
+        "Finite enumeration N=1,2,3, eta=0,1/2,1, two r vectors; written factorization and update argument distinguished from finite tests and not formally checked.",
+        "Original full historical files and historical agent mappings unavailable; correspondence beyond included excerpts unverified.",
+        "No novel general sufficiency theorem, quantum-code correspondence, compression-cost or method-efficacy claim."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
+          "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/FROZEN-CLAIM.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
+          "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/experiment.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
+          "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/checks.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
+          "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/ARGUMENT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
+          "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/SOURCE_MANIFEST.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
+          "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/SOURCE_PINS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "253bcf1806b8df0a69aef9a4bf63f9e6fea6cf41",
+          "path": "lab/factory/work/BK26-CONT/W1-BK26-CONT-20261127T0801Z-v1/EXECUTION.json"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "task_id": "GERM26-A1",
+  "question_id": "rh26-formal-germ-unit-factor",
+  "claims": [
+    {
+      "id": "GERM26-A1-integral-pair-factor",
+      "statement": "In the pinned written proof, pair_holds obtains the integral factor W^Y.k with valuation-zero constant coefficient from three substituted sy/ad/ph2 factors and pair_id; PairSt states an exact pulled-back series equality retaining the exponential row factor, not generic valuation invariance under an arbitrary series unit.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "source": "CocoSgt/riemann-hypothesis-lean@7cbf7a0c32fca1badf05931879a37c3f8a2b03b4",
+        "declarations": [
+          "pair_holds",
+          "VP.pair_id",
+          "IsIU",
+          "PairSt"
+        ]
+      },
+      "assumptions": [
+        "IsProj supplies integral zero-constant coordinates and pullback compatibility; Y supplies integrality and formal gauge/action laws."
+      ],
+      "limitations": [
+        "IntS defining body not located; no independent compilation or generic valuation theorem.",
+        "No claim exponential necessarily contributes nonzero valuation."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "af93d6d6b3146974b78cb69a9e876b3aad58e918",
+          "path": "lab/factory/work/GERM26-A1/W2-GERM26-A1-20261202-r971-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "af93d6d6b3146974b78cb69a9e876b3aad58e918",
+          "path": "lab/factory/work/GERM26-A1/W2-GERM26-A1-20261202-r971-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "GERM26-A1-evaluated-field-chain",
+      "statement": "The exact source chain from PairSt through unit_of and valuation_eq_pair_of_pairing, valuation_eq_pair_of_unit_germ, and valuation_eq_pair_of_cuts supplies ValEqPSt, whose conclusion is existence of an integral f with equality of evaluated field elements; val_prod then uses additive valuation of the product and the bounded-below infimum to derive an inequality.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "source": "pinned written Lean mirror",
+        "declarations": [
+          "unit_of",
+          "valuation_eq_pair_of_pairing",
+          "valuation_eq_pair_of_cuts",
+          "ValEqPSt",
+          "val_prod"
+        ]
+      },
+      "assumptions": [
+        "PairsSep, projections, BiaddSt, CrossSt, raw TCoordSt, polynomial image and RowsOK, IsT and IntGerm, bounded-below valSet for val_prod."
+      ],
+      "limitations": [
+        "Intermediate contract definitions and leaf proofs not all reconstructed; not a general theorem about discarding units.",
+        "No transport to LinkDIV, no mirror/release equivalence or independent verification."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "af93d6d6b3146974b78cb69a9e876b3aad58e918",
+          "path": "lab/factory/work/GERM26-A1/W2-GERM26-A1-20261202-r971-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "af93d6d6b3146974b78cb69a9e876b3aad58e918",
+          "path": "lab/factory/work/GERM26-A1/W2-GERM26-A1-20261202-r971-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    }
+  ],
+  "relations": [],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "no-change",
+    "rationale": "Source-local conditional chain retained as findings; no general method or graph transport extracted, and no unestablished global adapter.",
+    "transitions": [],
+    "constraints": [],
+    "frontier": [],
+    "encounters": []
+  }
+}

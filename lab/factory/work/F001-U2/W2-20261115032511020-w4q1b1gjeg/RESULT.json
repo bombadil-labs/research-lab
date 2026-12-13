@@ -1,0 +1,211 @@
+{
+  "schema": "research-factory-work-result-v2",
+  "assignment_id": "F001-U2",
+  "run_id": "W2-20261115032511020-w4q1b1gjeg",
+  "worker_id": "W2",
+  "question_id": "ym-replica-exchange",
+  "origin": "continuation",
+  "approval_required": false,
+  "parent_task_ids": [
+    "F001-U1",
+    "F001-R1",
+    "F001-S1"
+  ],
+  "parent_result_commits": [
+    "6dc8f358a967c38c72f9152e07b3a0ae94a35d09",
+    "59053b4f032b416dc1fd5808f0962ea77d126c8b",
+    "eaab4971b59888766ea99415000ccda227522b73"
+  ],
+  "original_words": "Follow the disagreement, not both entire worlds.",
+  "pump_ids": [
+    "IP-09",
+    "IP-04",
+    "IP-06"
+  ],
+  "task_kind": "research",
+  "round": 1,
+  "unit_number": 2,
+  "status": "complete_unreviewed",
+  "scientific_verdict": "negative_source_specific_flat_pair_uniform_acceptance",
+  "narrative_verdict": "faithful_with_interface_frame_translation_loss",
+  "frozen_obligation": "Construct exact reversible independent-gauge-equivariant-in-distribution Barker-balanced two-copy partial plaquette swap on bare 4D SU(2) Wilson law; measure flat/gauge-equivalent pair acceptance vs beta; one falsifier is collapse toward 0 at high beta.",
+  "frozen_setup": {
+    "model": "4D SU(2) finite Wilson, n=4",
+    "source_pin": "yang-mills-group/OpenAI-YM-20261028@3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+    "law": "positive full pair density exp(-beta*(energy(U)+energy(V))) against probability Haar",
+    "energy": "sum over all positive-axis plaquettes of price(faceValue)",
+    "price": "1 - Re trace(u)/2 = 1 - quaternion scalar",
+    "beta_domain": "beta>=0",
+    "B_face": {
+      "base": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "axes": [
+        0,
+        1
+      ]
+    },
+    "G_face": {
+      "base": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "axes": [
+        2,
+        3
+      ]
+    },
+    "full_read_sets_disjoint": true,
+    "links": 1024,
+    "positive_faces": 1536,
+    "crossing_faces": 20
+  },
+  "exact_written_algebra": [
+    "For fixed independent site gauges Gamma, T_Gamma=Gamma^{-1} T_B Gamma is product Haar reference-preserving involution.",
+    "p_Gamma(x)=rho(Tx)/(rho(x)+rho(Tx))=1/(1+exp(beta*deltaE)); rho(x)p(x)=rho(Tx)p(Tx).",
+    "Right Haar invariance and T_(Gamma H^{-1})(Hx)=H T_Gamma(x) yield quotient covariance in distribution.",
+    "For identical trivial flat pair, define k_x=g_x^{-1}h_x iid Haar SU2 on four corners. U'_e=k_x k_y^{-1}, V'_e=k_x^{-1} k_y on B; other links I.",
+    "Exact full positive-face pair energy deltaE=10 sum_{(x,y) in 4-cycle B}(1-q_x dot q_y), q_x in S3.",
+    "For beta>0, mean acceptance <= K(10 beta)^3, K(t)=2 exp(-t) I_1(t)/t, hence O(beta^{-9/2}); acceptance ->0.",
+    "Exact flat-pair E[deltaE]=40, Var(deltaE)=100."
+  ],
+  "main_finding": "The balanced independently gauge-randomized kernel is reversible and gauge-equivariant in distribution, but its acceptance on an identical trivial flat pair decays to zero as beta increases; a three-tree Haar integral bounds the average by O(beta^{-9/2}). Thus no uniform positive acceptance over all input pairs for this unaligned random-frame construction.",
+  "source_assumptions": [
+    "normalized SU2 Haar with quaternion S3 representation",
+    "bare Wilson energy from full positive plaquette sum",
+    "beta positive for high-beta bound",
+    "n=4 so all four B corners distinct and each B edge has five exterior positive faces"
+  ],
+  "exact_falsifier_outcome": "The high-beta flat-orbit uniform acceptance requirement fails by explicit analytic upper bound.",
+  "tests": {
+    "full_wilson_quaternion_controls": {
+      "script": "check_barker_su2.py",
+      "output": "checks.json",
+      "executed": true,
+      "control_count": 12,
+      "passed": 12,
+      "seed": 20261115,
+      "links": 1024,
+      "faces": 1536,
+      "crossed_faces": 20,
+      "center_deltaE": 40
+    },
+    "direct_haar": {
+      "output": "checks.json",
+      "executed": true,
+      "draws": 200000,
+      "seed": 20261115,
+      "delta_mean": 39.98546991158609,
+      "delta_sd": 9.991966482617173,
+      "note": "Simple Monte Carlo strongly under-resolves rare acceptance for beta>=2; not suitable as population tail estimator."
+    },
+    "rare_event_importance": {
+      "script": "importance_barker_su2.py",
+      "output": "importance_checks.json",
+      "executed": true,
+      "seed": 2026111502,
+      "draws_per_beta": 150000,
+      "estimates": [
+        {
+          "beta": 0.5,
+          "mean": 0.00004238192474876238,
+          "se": 2.4391417174386265e-7
+        },
+        {
+          "beta": 1,
+          "mean": 0.000001898582261628469,
+          "se": 1.2167155904229446e-8
+        },
+        {
+          "beta": 2,
+          "mean": 8.476640478312929e-8,
+          "se": 5.722119169620714e-10
+        },
+        {
+          "beta": 4,
+          "mean": 3.759150659354041e-9,
+          "se": 2.6367894630486706e-11
+        },
+        {
+          "beta": 8,
+          "mean": 1.6536948093341338e-10,
+          "se": 1.158565893455052e-12
+        },
+        {
+          "beta": 16,
+          "mean": 7.412714912417479e-12,
+          "se": 5.459389307375356e-14
+        }
+      ],
+      "algorithm": "Haar-exact importance weights in three SU2 exponential coordinates, truncated Gaussian proposal; one vertex fixed by global Haar invariance",
+      "note": "MC standard errors only, not a proof or physical-law uncertainty."
+    }
+  },
+  "translation": {
+    "preserved": [
+      "physically gauge invariant local and distant trace contrast",
+      "only local difference flips upon accepted proposal",
+      "correct positive full Wilson density and independent gauge quotient"
+    ],
+    "lost": [
+      "independently Haar randomized frames do not align the replica interface",
+      "artificial local gauge-coordinate mismatch causes Wilson energy even for identical flat orbit",
+      "bare Wilson is not the selected history with joint tags, signed gas or physical-scale response"
+    ],
+    "original_distinct_from_formalization": true
+  },
+  "novelty": {
+    "status": "overlap_uncertain",
+    "existing_methods": [
+      "Barker accept/reject",
+      "Peskun detailed balance",
+      "nonabelian lattice-gauge MCMC proposals"
+    ],
+    "literature": [
+      "https://doi.org/10.1093/biomet/60.3.607",
+      "https://arxiv.org/abs/2605.27064",
+      "https://arxiv.org/abs/2502.19942",
+      "https://arxiv.org/abs/2506.10765"
+    ],
+    "scope": "Targeted primary-source plausibility check, not exhaustive novelty proof"
+  },
+  "evidence_class": [
+    "existing pinned Lean declarations read but not replayed",
+    "source-aligned exact written deduction, NOT formalized or independently reviewed",
+    "executed n=4 full positive-face numerical controls",
+    "executed Haar Monte Carlo and rare-event importance sampling",
+    "limited literature comparison"
+  ],
+  "limitations": [
+    "No new Lean theorem/compilation",
+    "No selected RG history estimate, no signed gas bound or physical spatial rate",
+    "No uniform volume, cutoff or scale proof",
+    "No OS/spectral bridge or mass gap",
+    "Unreviewed; independent reviewer must reconstruct Haar Jacobian and bound",
+    "Flat configuration is a special orbit, so only rules out uniform over all pair inputs; not typical equilibrium acceptance",
+    "Assistant source novelty inspection does not certify paper originality"
+  ],
+  "implementation_stop": "Retire unaligned Haar-randomized Barker partial link swap if uniform positive switching acceptance required; no automatic F001-U3 before independent review and synthesis. Do not retire weighted identities or gauge-aligned couplings.",
+  "next_gate": "Independent W1/W3 scientific and narrative-fidelity review of exact flat energy, three-tree Bessel bound and importance sampler at exact immutable commit.",
+  "notification_policy": "Unreviewed negative result in durable Git; no duplicate user alert until independent review or blocker.",
+  "execution": {
+    "commands": [
+      "cd /mnt/data/f001u2 && python3 check_barker_su2.py",
+      "cd /mnt/data/f001u2 && python3 importance_barker_su2.py"
+    ],
+    "script_sha256": {
+      "check_barker_su2.py": "0b83d85c5e56a5d0b0edf5b14547f8b60e3e6ec866ec383ea965bb5237013697",
+      "importance_barker_su2.py": "6f4a325d47ff98f7fe1b34a9d75d5d0f5adc70b5f89ed13a9357409386f562f"
+    },
+    "output_sha256": {
+      "checks.json": "f170c2976899a3e036fb190ad7c6afdd5cffe8655730686a5e803db4c6be37c0",
+      "importance_checks.json": "f4fa3959c6f8454b32c58751c3525df5b333b63e0cd35341c95cf7008b0df993"
+    },
+    "last_local_run_utc": "2026-11-15T03:29:00Z"
+  }
+}

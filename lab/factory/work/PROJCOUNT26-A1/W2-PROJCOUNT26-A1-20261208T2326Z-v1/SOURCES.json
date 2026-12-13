@@ -1,0 +1,70 @@
+{
+  "schema": "lab-source-manifest-v1",
+  "task_id": "PROJCOUNT26-A1",
+  "run_id": "W2-PROJCOUNT26-A1-20261208T2326Z-v1",
+  "frozen_packet": {
+    "repository": "bombadil-labs/research-lab",
+    "commit": "974f89aa17b792842cac71d18e96a49dbdddf6fc",
+    "path": "lab/factory/decisions/plan:capacity-projected-spacetime-counting:W3-select-PROJCOUNT26-A-20261208T2245Z-v1/W1-PROJCOUNT26-plan-20261208T2306Z-v1/PACKET-PROJCOUNT26-A1.md"
+  },
+  "sources": [
+    {
+      "url": "https://arxiv.org/pdf/2305.19212v2",
+      "version": "v2, 2023-05-31",
+      "read": "abstract, introduction, §4.3 Thm 2, Cor 3, Thm 3, Cor 4; PDF text and page images 1,24",
+      "role": "general PMC baseline; lower bound not transferred"
+    },
+    {
+      "url": "https://www.cs.cmu.edu/afs/cs.cmu.edu/project/jair/pub/volume17/darwiche02a.pdf",
+      "version": "JAIR 17 (2002), pp229–264",
+      "read": "introduction, definitions 5.6–5.7 p241 and table 6 text, p241 PDF image",
+      "role": "forgetting vs counting distinction"
+    },
+    {
+      "url": "https://www.oldcitypublishing.com/journals/jca-home/jca-issue-contents/jca-volume-5-number-4-5-2010/jca-5-4-5-p-353-381/",
+      "version": "Powley and Stepney, 2010",
+      "read": "publisher abstract; author-paper section 4 eqs17–24 indexed text via https://www.academia.edu/61400131/Counting_Preimages_of_Homogeneous_Configurations_in_1-Dimensional_Cellular_Automata and CiteSeerX preview; full publisher PDF unavailable",
+      "role": "periodic trace count"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.dam.2025.10.014",
+      "version": "Manzoni, Mariot, Menara, 2026 published version",
+      "read": "indexed §3.2 text and permutivity definition, not complete PDF",
+      "role": "extreme-permutive preimage reconstruction, periodic boundary caveat"
+    },
+    {
+      "url": "https://arxiv.org/abs/2501.14725",
+      "version": "Drabik et al. 2025",
+      "read": "abstract; indexed definitions preview",
+      "role": "ambiguity known literature, not source of claimed CA theorem"
+    },
+    {
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol391-concur2026/html/LIPIcs.CONCUR.2026.3/LIPIcs.CONCUR.2026.3.html",
+      "read": "§3.1 indexed text",
+      "role": "bounded ambiguity known"
+    },
+    {
+      "url": "https://doi.org/10.1007/s11047-016-9586-x",
+      "read": "author abstract https://lucamariot.org/publication/mldf-naco-2017/ and indexed publication abstract",
+      "role": "linear/bipermutive recurrence and period prior art, not proof of masked rank formula; full source not obtained"
+    }
+  ],
+  "groovy": {
+    "repository": "bombadil-labs/groovy-commutator",
+    "commit": "b7dae73753ae4910f5373422d4dd76635c24e6bc",
+    "paths": [
+      "README.md",
+      "src/groovy/ca.py",
+      "docs/research/FINDINGS.md",
+      "docs/knowledge/completion-independent-fibers.md",
+      "docs/research/2026-09-17-fiber-census.md"
+    ]
+  },
+  "predecessor_scope": "All five frozen predecessor report paths read at the packet's exact pins; no prior method implementation adopted.",
+  "clarifications": [
+    "Guard A equivalence concerns all potential light-cone windows, not just actually observed ones; separation is sufficient, not necessary for a given O.",
+    "In the proposed overlap follow-up the explicit intended mask is O={i+T mod n : i∈H}, where H is the complement of alternating retained P; it is not P shifted by T. This corrects the shorthand P^shift(T) in REPORT.md; no change to proof or admitted scope.",
+    "For Guard B the total runtime includes light-cone table construction, and moment interpolation is a conditional algorithm requiring a certified integer upper bound K; the written argument is not a compiled proof. For an arbitrary rule supplied with a cap, the lexicographic tuple verifier is suggested, not implemented or measured.",
+    "Primary source audit was targeted. Full Powley/Stepney paper, complete CA survey, and a separate primary GF(2) elimination source were not available/read in full. The rank formula is a self-contained elementary rank-nullity deduction using the Groovy rule definition. No global novelty or empirical speedup claim."
+  ]
+}

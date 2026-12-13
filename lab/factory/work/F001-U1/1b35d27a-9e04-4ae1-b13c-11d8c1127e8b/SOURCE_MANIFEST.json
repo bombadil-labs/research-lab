@@ -1,0 +1,85 @@
+{
+  "schema": "research-factory-source-manifest-v1",
+  "assignment_id": "F001-U1",
+  "question_id": "ym-replica-exchange",
+  "source_pin": "yang-mills-group/OpenAI-YM-20261028@3456e5e75cf8d4cd558955a5c7638fba2d68f464",
+  "current_main_check": "2026-11-14: Wilson/Law.lean and RG/History.lean current main blob SHA matched pinned version; no complete repo HEAD comparison claimed",
+  "primary_source_blobs": [
+    {
+      "path": "YM/Wilson/Law.lean",
+      "blob_sha": "89ac2a90f9b29bb36145a84001277dd579af7993",
+      "url": "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/Wilson/Law.lean"
+    },
+    {
+      "path": "YM/Gauge/MatrixGroup.lean",
+      "blob_sha": "9db6c958d7502f354bb0562cec862ac6b7fd2364",
+      "url": "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/Gauge/MatrixGroup.lean"
+    },
+    {
+      "path": "YM/RG/History.lean",
+      "blob_sha": "33365810cb4e12dac569e2e3b8d5436268614c0f",
+      "url": "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/RG/History.lean"
+    },
+    {
+      "path": "YM/RG/Block.lean",
+      "blob_sha": "b5b53828c5fb3fe94e1a69a4b0a24625371290ad",
+      "url": "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/RG/Block.lean"
+    },
+    {
+      "path": "YM/RG/PathActions.lean",
+      "blob_sha": "da99ef6eb9a0467e319ea476f6893d64c7b140de",
+      "url": "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/RG/PathActions.lean"
+    },
+    {
+      "path": "YM/RG/Activities.lean",
+      "blob_sha": "68d9b34b5ad48022c1717158da1978f67fffb7c8",
+      "url": "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/RG/Activities.lean"
+    },
+    {
+      "path": "YM/RG/Masks.lean",
+      "blob_sha": "67be3989459e1cba1f9840ab4187c817b6738a4a",
+      "url": "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/RG/Masks.lean"
+    },
+    {
+      "path": "YM/Next/WARD_BIN/Gas.lean",
+      "blob_sha": "5664b687f1743ed11fd2ed51a21011aa4fa550b2",
+      "url": "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/Next/WARD_BIN/Gas.lean"
+    },
+    {
+      "path": "YM/Next/MULTISOURCE/GradeHelp.lean",
+      "blob_sha": "84bf5bdf8ff284d5149a89d45fea6e47d762359f",
+      "url": "https://github.com/yang-mills-group/OpenAI-YM-20261028/blob/3456e5e75cf8d4cd558955a5c7638fba2d68f464/YM/Next/MULTISOURCE/GradeHelp.lean"
+    }
+  ],
+  "internal_review": "https://github.com/bombadil-labs/ym-frontier-lab/blob/e40f897201ef21a6db3e47604957685e3a8391bc/lab/reviews/runs/2026-11-14T2113Z/REVIEW.md",
+  "literature_novelty_checks": [
+    {
+      "title": "Disagreement percolation in the study of Markov fields",
+      "authors": "van den Berg and Maes",
+      "year": 1994,
+      "url": "https://ir.cwi.nl/pub/1472",
+      "relevance": "Earlier coupling/disagreement architecture; this packet does not invent that idea."
+    },
+    {
+      "title": "A current expansion for Ising lattice gauge theory",
+      "authors": "Forsström and Viklund",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2502.19942",
+      "relevance": "Existing random-current switching lemma for Z2/Ising lattice gauge; not an SU2 switching lemma."
+    },
+    {
+      "title": "A General Coupling for Ising Models and Beyond",
+      "authors": "Hansen, Jiang and Klausen",
+      "year": 2025,
+      "url": "https://arxiv.org/abs/2506.10765",
+      "relevance": "Existing graphical couplings extending to Potts lattice gauge systems. Distinguish from continuous non-Abelian SU2 selected law."
+    }
+  ],
+  "exact_script": "check_replica_swap.py",
+  "exact_output": "checks.json",
+  "run_command": "python3 check_replica_swap.py > checks.json && python3 -m py_compile check_replica_swap.py",
+  "executed_in_local_container": true,
+  "local_script_sha256": "070447067475530c2ded0c655096da23084776e9e1ca8786674daa23763aa418",
+  "local_output_sha256": "dacb51d254f79fa7eaef5db87a399bf5f015f5cd0f3491c695b34292c54be3a0",
+  "limitations": "A primary-source and literature spot audit, not an exhaustive prior-art search or Lean compilation; local center-valued witnesses are measure-zero under continuous SU2 Haar."
+}

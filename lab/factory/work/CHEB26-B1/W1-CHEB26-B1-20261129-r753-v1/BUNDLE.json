@@ -1,0 +1,97 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "rh26-chebyshev-finite-certificate-interface",
+  "claims": [
+    {
+      "id": "CHEB26-B1-walk-coverage",
+      "statement": "In pinned Small.bound_of_walk, a successful walk beginning at exact lcmUpto a supplies the strict inequality for every real a≤x<final via exact lcm accumulator rewrites, the split x<b+1 versus x≥b+1, and final equality ruling out an uncovered terminal interval.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "domain": "pinned existing Lean source",
+        "target": "Small.bound_of_walk"
+      },
+      "assumptions": [
+        "walk true",
+        "exact initial lcm",
+        "actual source helper contracts"
+      ],
+      "limitations": [
+        "No checker rerun, no general transport theorem",
+        "No claim arbitrary certificate data passes"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "557bd5b78df1c1a6e47c807679ef9c64794b31d5",
+          "path": "lab/factory/work/CHEB26-B1/W1-CHEB26-B1-20261129-r753-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7e52420814fc87b0f9c9d7060d5ddb6b828ca094",
+          "path": "lab/factory/work/CHEB26-B1/W1-CHEB26-B1-20261129-r753-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "CHEB26-B1-directional-rounding",
+      "statement": "In pinned bound_of_checkIv, exact endpoint lcm inequalities and floor monotonicity bound ψ(x) directionally; conservative log2 and pi enclosures and two strict integer inequalities bound both signed errors by a rational lower envelope of the real target.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "domain": "pinned existing Lean source",
+        "target": "bound_of_checkIv",
+        "range": "a≤x<b+1"
+      },
+      "assumptions": [
+        "true checkIv with exact endpoint lcm",
+        "positive a from power guard",
+        "source Mathlib enclosures"
+      ],
+      "limitations": [
+        "No independent arithmetic recomputation",
+        "No new numerical optimization or derivation"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "557bd5b78df1c1a6e47c807679ef9c64794b31d5",
+          "path": "lab/factory/work/CHEB26-B1/W1-CHEB26-B1-20261129-r753-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7e52420814fc87b0f9c9d7060d5ddb6b828ca094",
+          "path": "lab/factory/work/CHEB26-B1/W1-CHEB26-B1-20261129-r753-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "CHEB26-B1-assembly",
+      "statement": "The finite source theorem is unconditional on 73.2≤x≤30000, using the internal half-open range starting at 73 and ending at 30001; Main splits at x≤30000 and uses the distinct RH-conditional large-range theorem on x>30000. This proves the forward implication only under RH and is assembled with the separate converse.",
+      "evidence_level": "literature-synthesis",
+      "scope": {
+        "domain": "pinned existing Lean source",
+        "target": "schoenfeld_small and Main"
+      },
+      "assumptions": [
+        "source-reported walk_data equality",
+        "source large theorem conditional on RH"
+      ],
+      "limitations": [
+        "No independent Lean build",
+        "No unconditional global bound or RH"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "557bd5b78df1c1a6e47c807679ef9c64794b31d5",
+          "path": "lab/factory/work/CHEB26-B1/W1-CHEB26-B1-20261129-r753-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "7e52420814fc87b0f9c9d7060d5ddb6b828ca094",
+          "path": "lab/factory/work/CHEB26-B1/W1-CHEB26-B1-20261129-r753-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

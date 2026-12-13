@@ -1,0 +1,97 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "task_id": "PROJCOUNT26-A2",
+  "question_id": "capacity-projected-spacetime-counting",
+  "claims": [
+    {
+      "id": "PROJCOUNT26-A2-total-reverse-map",
+      "statement": "For the corrected alternating-mask family, fixed retained a and observed y specify total reverse maps on T hidden seed bits; f(a) equals the number of fixed points of their indexed cyclic product. Low image rank K of any contiguous block implies f(a)<=K; rank one guarantees a unique lift.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Indexed periodic Rule30, even n=2m>2T, alternating retained mask P and observed outputs O=H+T mod n",
+        "parameter": "numerical T, not log T"
+      },
+      "assumptions": [
+        "Leftmost permutivity and all hidden pivots observed",
+        "Closure at fixed indexed cut; cyclic cut changes preserve fixed-point cardinality"
+      ],
+      "limitations": [
+        "Rank above one alone cannot decide diagonal closure",
+        "No bound on the number of reachable function tables"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1006fb1958cc5c5a67f3433f8f605aa2310de41f",
+          "path": "lab/factory/work/PROJCOUNT26-A2/W2-PROJCOUNT26-A2-20261209T1622Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1006fb1958cc5c5a67f3433f8f605aa2310de41f",
+          "path": "lab/factory/work/PROJCOUNT26-A2/W2-PROJCOUNT26-A2-20261209T1622Z-v1/SOURCES.json"
+        }
+      ]
+    },
+    {
+      "id": "PROJCOUNT26-A2-guarded-count",
+      "statement": "For fixed K, L=O(T), the population of retained words containing a cyclic length-L reverse block of image rank <=K admits exact distinct projected counting in 2^O(T) poly(n,T) time by compiled local rank predicates, cyclic history flags and guarded moments. The exceptional population size can also be counted within this bound, and if it is singly exponential in T times polynomial in n,T, exact enumeration and fixed-point testing completes M within that bound.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Indexed periodic Rule30, even n=2m>2T, alternating retained mask P and observed outputs O=H+T mod n",
+        "parameter": "numerical T, not log T"
+      },
+      "assumptions": [
+        "K constant independently of n,T",
+        "L<=m and L<=cT for fixed c",
+        "Exceptional count affordable for full M, or an independently proved fast exception counter"
+      ],
+      "limitations": [
+        "No general coverage or exception sparsity theorem",
+        "Standard synchronization and counting machinery, no novelty or performance claim"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1006fb1958cc5c5a67f3433f8f605aa2310de41f",
+          "path": "lab/factory/work/PROJCOUNT26-A2/W2-PROJCOUNT26-A2-20261209T1622Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1006fb1958cc5c5a67f3433f8f605aa2310de41f",
+          "path": "lab/factory/work/PROJCOUNT26-A2/W2-PROJCOUNT26-A2-20261209T1622Z-v1/SOURCES.json"
+        }
+      ]
+    },
+    {
+      "id": "PROJCOUNT26-A2-edge-rank-loss",
+      "statement": "At arbitrary T>=1 a rightmost retained bit equal to one suppresses the extreme right hidden input in the light cone, giving a reverse step image rank <=2^(T-1). At T=1 any nonzero retained word yields unique lift, and the all-zero word yields two or zero according to parity(y); at T=2 any nonzero retained word has a rank<=2 step, leaving only one exceptional word.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Indexed periodic Rule30, even n=2m>2T, alternating retained mask P and observed outputs O=H+T mod n",
+        "parameter": "numerical T, not log T"
+      },
+      "assumptions": [
+        "Rule30 g(l,c,r)=l XOR(c OR r)",
+        "Corrected alternating mask; all hidden pivots observed"
+      ],
+      "limitations": [
+        "Single-bit rank loss does not compose multiplicatively in general",
+        "No constant rank bound for variable T",
+        "Fixed-horizon checks are hand algebra, not experiments"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1006fb1958cc5c5a67f3433f8f605aa2310de41f",
+          "path": "lab/factory/work/PROJCOUNT26-A2/W2-PROJCOUNT26-A2-20261209T1622Z-v1/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1006fb1958cc5c5a67f3433f8f605aa2310de41f",
+          "path": "lab/factory/work/PROJCOUNT26-A2/W2-PROJCOUNT26-A2-20261209T1622Z-v1/SOURCES.json"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

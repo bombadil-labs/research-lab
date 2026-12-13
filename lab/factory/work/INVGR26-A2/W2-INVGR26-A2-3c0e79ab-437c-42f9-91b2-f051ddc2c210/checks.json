@@ -1,0 +1,116 @@
+{
+  "schema": "invgr26-a2-exact-controls-v1",
+  "positive": [
+    {
+      "name": "neighbor",
+      "observer": [
+        "0,1"
+      ],
+      "target": [
+        "-1,2",
+        "0,1"
+      ],
+      "lo": -1,
+      "hi": 2,
+      "assignments": 16,
+      "inverse_checked": true
+    },
+    {
+      "name": "collision",
+      "observer": [
+        "0,2"
+      ],
+      "target": [
+        "-1,3",
+        "1"
+      ],
+      "lo": -1,
+      "hi": 3,
+      "assignments": 32,
+      "inverse_checked": true
+    },
+    {
+      "name": "distance-three",
+      "observer": [
+        "0,3"
+      ],
+      "target": [
+        "-1,4",
+        "1,2"
+      ],
+      "lo": -1,
+      "hi": 4,
+      "assignments": 64,
+      "inverse_checked": true
+    },
+    {
+      "name": "additive-kernel",
+      "observer": [
+        "0",
+        "1"
+      ],
+      "target": [],
+      "lo": -1,
+      "hi": 2,
+      "assignments": 16,
+      "inverse_checked": true
+    },
+    {
+      "name": "shift-base",
+      "observer": [
+        "0,1"
+      ],
+      "target": [],
+      "lo": 1,
+      "hi": 2,
+      "assignments": 4,
+      "inverse_checked": false
+    },
+    {
+      "name": "cubic-degree",
+      "observer": [
+        "0,1,2"
+      ],
+      "target": [
+        "-1,0,3",
+        "-1,1,2",
+        "-1,2,3",
+        "0,1",
+        "0,1,3",
+        "1,2"
+      ],
+      "lo": -1,
+      "hi": 3,
+      "assignments": 32,
+      "inverse_checked": false
+    }
+  ],
+  "negative": [
+    {
+      "name": "identity",
+      "residual": [
+        "0"
+      ]
+    },
+    {
+      "name": "evolution",
+      "residual": [
+        "-1",
+        "1"
+      ]
+    },
+    {
+      "name": "neighbor target",
+      "residual": [
+        "0,1"
+      ]
+    },
+    {
+      "name": "missing collision",
+      "residual": [
+        "1"
+      ]
+    }
+  ],
+  "total_assignments": 164
+}

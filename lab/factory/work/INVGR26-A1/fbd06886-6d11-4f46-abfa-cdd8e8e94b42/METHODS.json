@@ -1,0 +1,101 @@
+{
+  "schema": "research-method-bundle-v1",
+  "task_id": "INVGR26-A1",
+  "question_id": "inverse-groovy-local-discrepancy",
+  "retrieval": {
+    "outcome": "no-applicable-method",
+    "queries": [
+      "local additive commutator inverse image",
+      "Laurent shift centralizer",
+      "complete read footprint"
+    ],
+    "catalog_ref": {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "39ee2c6b574909b1754f008ad7548d83629d62d5",
+      "path": "lab/factory/knowledge/METHODS.json"
+    },
+    "rationale": "Inspected exact complete-read-footprint seed and cataloged lift-class-quotient and split-Laurent reversal scope. The footprint diagnostic is relevant vocabulary but does not establish all-radius inverse image; the other methods require fixed lift families or native linear reversors. No adopted method; the direct Frobenius separation proof is independently written."
+  },
+  "methods": [
+    {
+      "id": "rule90-frobenius-separated-window-rigidity",
+      "title": "Force additivity by Frobenius-separated local windows",
+      "kind": "proof-technique",
+      "purpose": "Decide the additive sector of the inverse discrepancy for a rule-90 observer and certify its commuting kernel.",
+      "scope": "Full two-sided binary shift F2^Z, E=S^-1+S, scalar finite-radius zero-preserving translation-equivariant observer D, target F additive local. Exact equality on all configurations.",
+      "inputs": "Declared finite radius r, fixed E, target local Laurent polynomial F (or hypothesis G_E(D)=F).",
+      "outputs": "All-radius nonexistence if F is nonzero additive; if F=0, the solution set is precisely additive finite local observers.",
+      "procedure": "Use FE=EF and linearity of E to derive DE^2=E^2D without distributing D. Choose even power of two L>r; Frobenius gives E^L=S^-L+S^L. The two radius-r input windows are disjoint and independently arbitrary on the full shift. Commutation forces d(a+b)=d(a)+d(b). Therefore D is a Laurent polynomial, G_E(D)=0. Test zero, identity, E, shift-base and neighbor-product controls.",
+      "concepts": [
+        "algebra",
+        "composition",
+        "graph-support"
+      ],
+      "aliases": [
+        "Rule 90 inverse Groovy additive image",
+        "Frobenius-separated window"
+      ],
+      "preconditions": [
+        {
+          "key": "full_binary_shift",
+          "equals": true,
+          "meaning": "Full two-sided binary shift; all finite words can be independently placed."
+        },
+        {
+          "key": "finite_radius_scalar_observer",
+          "equals": true,
+          "meaning": "One fixed zero-preserving scalar shift-equivariant finite local rule, no hidden tracks."
+        },
+        {
+          "key": "rule90_additive_target",
+          "equals": true,
+          "meaning": "Base is rule 90 and required discrepancy is additive local."
+        }
+      ],
+      "assumptions": [
+        "Characteristic two and commuting translations",
+        "Exact rather than sampled equality"
+      ],
+      "limitations": [
+        "Not for arbitrary bases or nonlinear target classification",
+        "No independent review or novelty claim at extraction"
+      ],
+      "failure_modes": [
+        "Distributing nonlinear D over sums before additivity is established",
+        "Overlapping or aliased windows on rings",
+        "Using fixed finite radius enumeration as all-radius proof"
+      ],
+      "evidence_level": "written-argument",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "58c86599c516f3c6f4a640f49c2d1811eb2552a3",
+          "path": "lab/factory/work/INVGR26-A1/fbd06886-6d11-4f46-abfa-cdd8e8e94b42/PROOF.md"
+        }
+      ],
+      "mappings": [],
+      "algorithm_anchors": [
+        {
+          "id": "frobenius",
+          "name": "Characteristic-p Frobenius power identity",
+          "relationship": "uses",
+          "note": "For commuting shifts in characteristic two, dyadic powers separate the two summands.",
+          "aliases": [
+            "Freshman's dream"
+          ]
+        }
+      ]
+    }
+  ],
+  "uses": [],
+  "assessments": [],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "no-change",
+    "rationale": "The exact result and scoped candidate method capture the useful change; no separate graph transport route was executed or measured.",
+    "transitions": [],
+    "constraints": [],
+    "frontier": [],
+    "encounters": []
+  }
+}

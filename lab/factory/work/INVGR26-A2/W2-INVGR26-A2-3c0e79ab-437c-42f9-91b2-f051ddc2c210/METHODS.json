@@ -1,0 +1,94 @@
+{
+  "schema": "research-method-bundle-v1",
+  "task_id": "INVGR26-A2",
+  "question_id": "inverse-groovy-local-discrepancy",
+  "retrieval": {
+    "outcome": "no-applicable-method",
+    "queries": [
+      "Rule 90 inverse discrepancy",
+      "quadratic ANF coefficient support",
+      "complete-read-footprint"
+    ],
+    "catalog_ref": {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "f41def71b4b64492e101b90f9455528decccb41a",
+      "path": "lab/factory/knowledge/METHODS.json"
+    },
+    "rationale": "Read exact Frobenius-separated-window method (supported but additive-target guard fails for the nonlinear inverse) and complete-read-footprint definition (support vocabulary, not inverse criterion). A1 reviewed theorem is an explicit mathematical premise, not a rerun of its method. No catalog method adopted or executed."
+  },
+  "methods": [
+    {
+      "id": "rule90-quadratic-discrepancy-peeling",
+      "title": "Invert Rule 90 quadratic discrepancy by maximal pair-span peeling",
+      "kind": "algorithm",
+      "purpose": "Decide realizability and reconstruct a minimum-radius representative for a prescribed local quadratic discrepancy.",
+      "scope": "Full two-sided binary shift F2^Z; fixed E=S^-1+S; single scalar finite-local zero-preserving equivariant observer; target zero-preserving ANF of degree <=2; unrestricted observer degree by top-degree survival lemma.",
+      "inputs": "Finite squarefree target ANF, singleton and pair coefficients.",
+      "outputs": "Unique quadratic observer representative modulo additive kernel or nonzero terminal residual; minimum radius and essential index set for realizable targets.",
+      "procedure": "Peel all current pairs of greatest separation >=3, shifting both endpoints inward by one to reconstruct source coefficients. XOR each exact defect, including reversal at distance one and singleton collision at two. Repeat until maximum separation <=2; accept iff residual is zero. Verify returned representative by direct expansion. For nonzero success read minimum radius from reconstructed quadratic supports; use zero observer for zero target.",
+      "concepts": [
+        "algebra",
+        "composition",
+        "graph-support"
+      ],
+      "aliases": [
+        "quadratic inverse Groovy",
+        "pair-span elimination"
+      ],
+      "preconditions": [
+        {
+          "key": "full_binary_shift",
+          "equals": true,
+          "meaning": "Full two-sided binary shift, all finite words independent."
+        },
+        {
+          "key": "finite_radius_scalar_observer",
+          "equals": true,
+          "meaning": "One fixed finite-local scalar zero-preserving equivariant observer without hidden tracks."
+        },
+        {
+          "key": "rule90_quadratic_target",
+          "equals": true,
+          "meaning": "Rule 90 base, target finite ANF of degree at most two and zero constant."
+        }
+      ],
+      "assumptions": [
+        "Characteristic two; unique squarefree ANF; exact equality; degree survival lemma and additive kernel."
+      ],
+      "limitations": [
+        "No higher-degree target classification; no periodic or other base extension; no measured complexity advantage."
+      ],
+      "failure_modes": [
+        "Dropping singleton collision or adjacent reversal",
+        "Using a fixed radius matrix as all-radius proof",
+        "Ignoring degree collisions or aliasing on rings"
+      ],
+      "evidence_level": "written-argument",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/checks.json"
+        }
+      ],
+      "mappings": [],
+      "algorithm_anchors": []
+    }
+  ],
+  "uses": [],
+  "assessments": [],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "no-change",
+    "rationale": "The new scoped candidate and proof carry the result; no separate catalog route or attributed inquiry transition was executed.",
+    "transitions": [],
+    "constraints": [],
+    "frontier": [],
+    "encounters": []
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "task_id": "INVGR26-A2",
+  "question_id": "inverse-groovy-local-discrepancy",
+  "claims": [
+    {
+      "id": "INVGR26-A2-quadratic-image",
+      "statement": "Descending maximal pair separation, replacing each target pair (u,v) of span >=3 by observer pair (u+1,v-1) and subtracting its exact outward-plus-inward defect, decides image membership for every degree<=2 zero-preserving target. Accept iff the residual vanishes; any nonzero residual certifies impossibility in the quadratic observer class.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "full two-sided binary shift F2^Z",
+        "base": "E=S^-1+S",
+        "observer": "one scalar finite-local shift-equivariant zero-preserving block map",
+        "target": "degree <=2 (except degree-preservation lemma)"
+      },
+      "assumptions": [
+        "Unique finite squarefree ANF; XOR, Boolean idempotence; reviewed additive kernel."
+      ],
+      "limitations": [
+        "No classification for degree>=3 targets; no formal proof compilation or novelty claim."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "17e77105f5fbc109027b73763473efcb627830f4",
+          "path": "lab/factory/decisions/INVGR26-A1-R-737367d7-S/c9ac7a4f-b7b5-4d0c-9dfd-a3613ddb3555/PACKET-INVGR26-A2.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "58c86599c516f3c6f4a640f49c2d1811eb2552a3",
+          "path": "lab/factory/work/INVGR26-A1/fbd06886-6d11-4f46-abfa-cdd8e8e94b42/PROOF.md"
+        }
+      ]
+    },
+    {
+      "id": "INVGR26-A2-degree-survival",
+      "statement": "Every nonlinear observer of ANF degree n>=2 retains that degree in G_E(D); hence no higher-degree observer can realize a quadratic target rejected by the criterion.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "full two-sided binary shift F2^Z",
+        "base": "E=S^-1+S",
+        "observer": "one scalar finite-local shift-equivariant zero-preserving block map",
+        "target": "arbitrary finite-local target for degree-survival statement"
+      },
+      "assumptions": [
+        "Full shift, finite ANF, no periodic alias; extremal top-degree span and lexicographically least interior tuple."
+      ],
+      "limitations": [
+        "Not a classification of higher-degree image or a theorem for arbitrary base."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/PROOF.md"
+        }
+      ]
+    },
+    {
+      "id": "INVGR26-A2-minimum-radius",
+      "statement": "For nonzero realizable quadratic F, the unique quadratic representative Q determines the minimum essential read set, and support interval(F) is support interval(Q) expanded by one on both ends; minimum inverse radius equals radius(F)-1.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "full two-sided binary shift F2^Z",
+        "base": "E=S^-1+S",
+        "observer": "one scalar finite-local shift-equivariant zero-preserving block map",
+        "target": "degree <=2 (except degree-preservation lemma)"
+      },
+      "assumptions": [
+        "Unique squarefree ANF, additive kernel; essential variables determined by nonzero monomials."
+      ],
+      "limitations": [
+        "Zero target separately has zero-observer minimum; no timing or physical-cost interpretation."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/PROOF.md"
+        }
+      ]
+    },
+    {
+      "id": "INVGR26-A2-exact-controls",
+      "statement": "Six fixed controls agree with exact polynomial expansion and 164 direct full-neighborhood evaluations; four nonimage examples produce nonzero terminal residuals, including the missing collision singleton.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "full two-sided binary shift F2^Z",
+        "base": "E=S^-1+S",
+        "observer": "one scalar finite-local shift-equivariant zero-preserving block map",
+        "target": "specified small controls, cubic and shift controls only as declared"
+      },
+      "assumptions": [
+        "Finite union of neighborhoods, no periodic alias."
+      ],
+      "limitations": [
+        "Finite checks support controls only, not all-radius proof."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/checks.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/controls.js"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

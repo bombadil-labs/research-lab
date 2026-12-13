@@ -124,6 +124,11 @@ forcing, separating frequency-renormalization terms from genuine multi-mode
 resonances. A finite-temperature pole still needs a selected state and
 uniform nonlinear remainder control near the real axis.
 
+The [four-wave follow-up](FOUR-WAVE-RESONANCE.md) supplies one such actual
+resonant coefficient after the quadratic correction. Its nonzero value
+prevents extending this inverse to eliminate every cubic term; the thermal
+remainder and pole obligations remain open.
+
 The Hamiltonian and prepared Hessian come from R3 sections4.2-4.6, with exact
 file hash and historical attribution in the [README](README.md#provenance-and-requested-review).
 The bands reproduce that source; the current expansion, exclusion, small-k

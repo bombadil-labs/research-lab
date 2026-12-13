@@ -265,3 +265,8 @@ two-mode harmonic exclusion near the lower scalar frequency at the source
 parameter point, including small nonzero momenta. Its bounded quadratic
 inverse is a separate perturbative ingredient; it does not upgrade (4) to
 a full thermal propagation or no-damping theorem.
+
+The subsequent [four-wave calculation](FOUR-WAVE-RESONANCE.md) finds a
+nonzero resonant cubic force at arbitrarily small momentum, including the
+mediated quadratic interaction. This blocks an all-orders nonresonance
+strategy. It identifies coherent mode exchange, not a thermal damping rate.

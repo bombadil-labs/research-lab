@@ -259,3 +259,9 @@ Please check the full-measure virial, Schur inequalities, spectral domains,
 sum rule (12) and real-frequency limitation of (4). The requested assessment
 is this finite-volume theorem and its uniform constants, not the broader
 physical interpretation. No code or empirical outputs are needed for the claim.
+
+The follow-up [quadratic-current gap](TWO-MODE-GAP.md) establishes a uniform
+two-mode harmonic exclusion near the lower scalar frequency at the source
+parameter point, including small nonzero momenta. Its bounded quadratic
+inverse is a separate perturbative ingredient; it does not upgrade (4) to
+a full thermal propagation or no-damping theorem.

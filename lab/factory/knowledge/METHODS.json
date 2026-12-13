@@ -5001,7 +5001,7 @@
         ],
         "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
       },
-      "review_state": "supported-within-scope",
+      "review_state": "conflicting-assessments",
       "assessments": [
         {
           "id": "assessment:1d1b533a4e6c5d81a68ba448583672d22b1daf1c98c0cdd9f099cb8d130dccbe",
@@ -5043,6 +5043,51 @@
             "task_id": "maint:CURATOR-open-980cf1e2-8cd8-8323-898f-3f63ff7e3aae-r1910",
             "contributors": [
               "CURATOR"
+            ],
+            "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+          },
+          "independence_verified": true
+        },
+        {
+          "id": "assessment:c0adde12e15a4016d81a874119994d9350327f67769b39a8031bf6692b61f037",
+          "assessment": {
+            "method_ref": {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+              "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
+              "method_id": "fixed-readout-cell-first-realization",
+              "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8"
+            },
+            "verdict": "needs-revision",
+            "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+            "rationale": "The native iff test and its constructive branch are correct. The advertised dense repair directs the reader to use effective retention E directly after allowing any legal D\u2032. That only works when D\u2032 commutes with E. Require scalar D\u2032 on this branch or set G = D\u2032\u207b\u00b9 E D\u2032 and c\u2032 = G\u207b\u00b9 D\u2032\u207b\u00b9 [h_next \u2212 (I+D\u2032B\u2032)h]. Both retain the support obstruction. The coupled witness at D\u2032 = diag(1,1/2) fails unscaled and passes rescaled. This concerns the specified repair output, not the native iff test.",
+            "evidence": [
+              {
+                "repository": "bombadil-labs/research-lab",
+                "commit": "27f557b42971f63ca35dc90ff5ad25b86c37ee19",
+                "path": "lab/factory/reviews/CLOCKLSTM26-A1-R-c0b33778/visitor-clocklstm26-20261213-81b463/BACKWARD.md"
+              },
+              {
+                "repository": "bombadil-labs/research-lab",
+                "commit": "ab11da6ba58f1d9b5bf9285c9c9caf69be9868ab",
+                "path": "lab/factory/reviews/CLOCKLSTM26-A1-R-c0b33778/visitor-clocklstm26-20261213-81b463/check.js"
+              },
+              {
+                "repository": "bombadil-labs/research-lab",
+                "commit": "7da829aa938e9f7c3d6287026050fadd753fe405",
+                "path": "lab/factory/reviews/CLOCKLSTM26-A1-R-c0b33778/visitor-clocklstm26-20261213-81b463/checks.json"
+              }
+            ]
+          },
+          "origin": {
+            "artifact": {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "979689eb276fb37b93727ce8367002e1429f7636",
+              "path": "lab/factory/reviews/CLOCKLSTM26-A1-R-c0b33778/visitor-clocklstm26-20261213-81b463/METHODS.json"
+            },
+            "task_id": "CLOCKLSTM26-A1-R-c0b33778",
+            "contributors": [
+              "VISITOR-clocklstm26-20261213-81b463"
             ],
             "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
           },
@@ -12058,6 +12103,51 @@
       "independence_verified": true
     },
     {
+      "id": "assessment:c0adde12e15a4016d81a874119994d9350327f67769b39a8031bf6692b61f037",
+      "assessment": {
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
+          "method_id": "fixed-readout-cell-first-realization",
+          "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8"
+        },
+        "verdict": "needs-revision",
+        "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
+        "rationale": "The native iff test and its constructive branch are correct. The advertised dense repair directs the reader to use effective retention E directly after allowing any legal D\u2032. That only works when D\u2032 commutes with E. Require scalar D\u2032 on this branch or set G = D\u2032\u207b\u00b9 E D\u2032 and c\u2032 = G\u207b\u00b9 D\u2032\u207b\u00b9 [h_next \u2212 (I+D\u2032B\u2032)h]. Both retain the support obstruction. The coupled witness at D\u2032 = diag(1,1/2) fails unscaled and passes rescaled. This concerns the specified repair output, not the native iff test.",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "27f557b42971f63ca35dc90ff5ad25b86c37ee19",
+            "path": "lab/factory/reviews/CLOCKLSTM26-A1-R-c0b33778/visitor-clocklstm26-20261213-81b463/BACKWARD.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "ab11da6ba58f1d9b5bf9285c9c9caf69be9868ab",
+            "path": "lab/factory/reviews/CLOCKLSTM26-A1-R-c0b33778/visitor-clocklstm26-20261213-81b463/check.js"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "7da829aa938e9f7c3d6287026050fadd753fe405",
+            "path": "lab/factory/reviews/CLOCKLSTM26-A1-R-c0b33778/visitor-clocklstm26-20261213-81b463/checks.json"
+          }
+        ]
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "979689eb276fb37b93727ce8367002e1429f7636",
+          "path": "lab/factory/reviews/CLOCKLSTM26-A1-R-c0b33778/visitor-clocklstm26-20261213-81b463/METHODS.json"
+        },
+        "task_id": "CLOCKLSTM26-A1-R-c0b33778",
+        "contributors": [
+          "VISITOR-clocklstm26-20261213-81b463"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "independence_verified": true
+    },
+    {
       "id": "assessment:c0b56b969945e0b8bfea4a37ae8829a1c7f7fd96b4c37ebc755f7f5bb9d6d1bf",
       "assessment": {
         "method_ref": {
@@ -15555,7 +15645,7 @@
         "composition": null,
         "revision_of": null,
         "revision_relation": null,
-        "method_review_state": "supported-within-scope",
+        "method_review_state": "conflicting-assessments",
         "evidence_level": "written-argument",
         "evidence": [
           {
@@ -15577,7 +15667,8 @@
           "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
         },
         "assessment_ids": [
-          "assessment:1d1b533a4e6c5d81a68ba448583672d22b1daf1c98c0cdd9f099cb8d130dccbe"
+          "assessment:1d1b533a4e6c5d81a68ba448583672d22b1daf1c98c0cdd9f099cb8d130dccbe",
+          "assessment:c0adde12e15a4016d81a874119994d9350327f67769b39a8031bf6692b61f037"
         ],
         "use_ids": [],
         "projection": "exact-method-view",
@@ -17328,7 +17419,7 @@
         "authority": "advisory-only"
       }
     ],
-    "content_sha256": "0ec53d446f73e39e4e6f8b041ce725d7c42e17e36bf022fe96577386ae05bd17"
+    "content_sha256": "6f8b111795a9e67ecb95dd5853dac84570c9c5c284580511be69b31c5f5d583c"
   },
-  "content_sha256": "83854f9dda8c0de7daeeacf503a42e9239266b0a1a9a24a2e8b265afb18dc3ff"
+  "content_sha256": "7253ddc8e143774ec6c55467b6e020240cbe012423b149025dcc80ce4ef98ade"
 }

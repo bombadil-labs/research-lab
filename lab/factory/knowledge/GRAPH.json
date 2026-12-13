@@ -1728,6 +1728,15 @@
       }
     },
     {
+      "id": "artifact:691d04074a5702e2ee9987c5aeaad93f61e1e2317dc5c0c3f4f70427fbe4008e",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "239f3f028719918e3360589bb09ae992de970a06",
+        "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:69a9a90d8b6229ed9c80f0c4bb9a27c9107c4b251e25775714b025b65c18245c",
       "kind": "ArtifactRevision",
       "ref": {
@@ -10186,6 +10195,37 @@
       ]
     },
     {
+      "id": "claim:58740ac966f31a06e0f3a6d4335db7c41cf397617d5d383cd10aaa7edd9f812b",
+      "kind": "ClaimRevision",
+      "logical_id": "INVGR26-A2-exact-controls",
+      "statement": "Six fixed controls agree with exact polynomial expansion and 164 direct full-neighborhood evaluations; four nonimage examples produce nonzero terminal residuals, including the missing collision singleton.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "full two-sided binary shift F2^Z",
+        "base": "E=S^-1+S",
+        "observer": "one scalar finite-local shift-equivariant zero-preserving block map",
+        "target": "specified small controls, cubic and shift controls only as declared"
+      },
+      "assumptions": [
+        "Finite union of neighborhoods, no periodic alias."
+      ],
+      "limitations": [
+        "Finite checks support controls only, not all-radius proof."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/checks.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/controls.js"
+        }
+      ]
+    },
+    {
       "id": "claim:5940a2639b908627e83766c246c6c374d199c4f4d0c853fc77859fd4aedd2a63",
       "kind": "ClaimRevision",
       "logical_id": "IG26-A-U1:9state-tradeoff:v1",
@@ -10877,6 +10917,42 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "bcf775e839376de1cf45fbd0fef5fe482dce3c0b",
           "path": "lab/factory/work/OS26-AUDIT/W3-OS26-AUDIT-20261201-r835-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:678e1666604c67f903849f70c483582947040d16fcadd9956b40982f7c6d7704",
+      "kind": "ClaimRevision",
+      "logical_id": "INVGR26-A2-quadratic-image",
+      "statement": "Descending maximal pair separation, replacing each target pair (u,v) of span >=3 by observer pair (u+1,v-1) and subtracting its exact outward-plus-inward defect, decides image membership for every degree<=2 zero-preserving target. Accept iff the residual vanishes; any nonzero residual certifies impossibility in the quadratic observer class.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "full two-sided binary shift F2^Z",
+        "base": "E=S^-1+S",
+        "observer": "one scalar finite-local shift-equivariant zero-preserving block map",
+        "target": "degree <=2 (except degree-preservation lemma)"
+      },
+      "assumptions": [
+        "Unique finite squarefree ANF; XOR, Boolean idempotence; reviewed additive kernel."
+      ],
+      "limitations": [
+        "No classification for degree>=3 targets; no formal proof compilation or novelty claim."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "17e77105f5fbc109027b73763473efcb627830f4",
+          "path": "lab/factory/decisions/INVGR26-A1-R-737367d7-S/c9ac7a4f-b7b5-4d0c-9dfd-a3613ddb3555/PACKET-INVGR26-A2.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "58c86599c516f3c6f4a640f49c2d1811eb2552a3",
+          "path": "lab/factory/work/INVGR26-A1/fbd06886-6d11-4f46-abfa-cdd8e8e94b42/PROOF.md"
         }
       ]
     },
@@ -14587,6 +14663,32 @@
       ]
     },
     {
+      "id": "claim:b4983c81eb6c5bf65b0719dd1231eda70e166620c075ba5aa2432fee9db835fe",
+      "kind": "ClaimRevision",
+      "logical_id": "INVGR26-A2-degree-survival",
+      "statement": "Every nonlinear observer of ANF degree n>=2 retains that degree in G_E(D); hence no higher-degree observer can realize a quadratic target rejected by the criterion.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "full two-sided binary shift F2^Z",
+        "base": "E=S^-1+S",
+        "observer": "one scalar finite-local shift-equivariant zero-preserving block map",
+        "target": "arbitrary finite-local target for degree-survival statement"
+      },
+      "assumptions": [
+        "Full shift, finite ANF, no periodic alias; extremal top-degree span and lexicographically least interior tuple."
+      ],
+      "limitations": [
+        "Not a classification of higher-degree image or a theorem for arbitrary base."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/PROOF.md"
+        }
+      ]
+    },
+    {
       "id": "claim:b5ccd4079ed09b20299ce009999010baaa434d355b61d01b909f81c108aeec93",
       "kind": "ClaimRevision",
       "logical_id": "PASTEN26-A1-one-prime-fiber",
@@ -15884,6 +15986,32 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "b79ffaf95c27107fb7553736dfc74bdd2161b122",
           "path": "lab/factory/work/BRACKET26-A1/W1-BRACKET26-A1-20261129-r715-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:d3c8be4fa99d625e9d9f7131892c1200fc013b2577607b0fc4198baac8444d0e",
+      "kind": "ClaimRevision",
+      "logical_id": "INVGR26-A2-minimum-radius",
+      "statement": "For nonzero realizable quadratic F, the unique quadratic representative Q determines the minimum essential read set, and support interval(F) is support interval(Q) expanded by one on both ends; minimum inverse radius equals radius(F)-1.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "full two-sided binary shift F2^Z",
+        "base": "E=S^-1+S",
+        "observer": "one scalar finite-local shift-equivariant zero-preserving block map",
+        "target": "degree <=2 (except degree-preservation lemma)"
+      },
+      "assumptions": [
+        "Unique squarefree ANF, additive kernel; essential variables determined by nonzero monomials."
+      ],
+      "limitations": [
+        "Zero target separately has zero-observer minimum; no timing or physical-cost interpretation."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/PROOF.md"
         }
       ]
     },
@@ -24080,6 +24208,94 @@
       ]
     },
     {
+      "id": "method:bd68b8deb04b5b355c6ba5f7808a114fd72062a3b195cc31da8a642569c39c84",
+      "kind": "MethodRevision",
+      "revision_id": "method:bd68b8deb04b5b355c6ba5f7808a114fd72062a3b195cc31da8a642569c39c84",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "239f3f028719918e3360589bb09ae992de970a06",
+        "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/METHODS.json",
+        "method_id": "rule90-quadratic-discrepancy-peeling",
+        "method_sha256": "e79c2237b3078cf4e8f7709120b087b1d1725eef9a64ea20456e6dae2456bb05"
+      },
+      "method": {
+        "id": "rule90-quadratic-discrepancy-peeling",
+        "title": "Invert Rule 90 quadratic discrepancy by maximal pair-span peeling",
+        "kind": "algorithm",
+        "purpose": "Decide realizability and reconstruct a minimum-radius representative for a prescribed local quadratic discrepancy.",
+        "scope": "Full two-sided binary shift F2^Z; fixed E=S^-1+S; single scalar finite-local zero-preserving equivariant observer; target zero-preserving ANF of degree <=2; unrestricted observer degree by top-degree survival lemma.",
+        "inputs": "Finite squarefree target ANF, singleton and pair coefficients.",
+        "outputs": "Unique quadratic observer representative modulo additive kernel or nonzero terminal residual; minimum radius and essential index set for realizable targets.",
+        "procedure": "Peel all current pairs of greatest separation >=3, shifting both endpoints inward by one to reconstruct source coefficients. XOR each exact defect, including reversal at distance one and singleton collision at two. Repeat until maximum separation <=2; accept iff residual is zero. Verify returned representative by direct expansion. For nonzero success read minimum radius from reconstructed quadratic supports; use zero observer for zero target.",
+        "concepts": [
+          "algebra",
+          "composition",
+          "graph-support"
+        ],
+        "aliases": [
+          "quadratic inverse Groovy",
+          "pair-span elimination"
+        ],
+        "preconditions": [
+          {
+            "key": "full_binary_shift",
+            "equals": true,
+            "meaning": "Full two-sided binary shift, all finite words independent."
+          },
+          {
+            "key": "finite_radius_scalar_observer",
+            "equals": true,
+            "meaning": "One fixed finite-local scalar zero-preserving equivariant observer without hidden tracks."
+          },
+          {
+            "key": "rule90_quadratic_target",
+            "equals": true,
+            "meaning": "Rule 90 base, target finite ANF of degree at most two and zero constant."
+          }
+        ],
+        "assumptions": [
+          "Characteristic two; unique squarefree ANF; exact equality; degree survival lemma and additive kernel."
+        ],
+        "limitations": [
+          "No higher-degree target classification; no periodic or other base extension; no measured complexity advantage."
+        ],
+        "failure_modes": [
+          "Dropping singleton collision or adjacent reversal",
+          "Using a fixed radius matrix as all-radius proof",
+          "Ignoring degree collisions or aliasing on rings"
+        ],
+        "evidence_level": "written-argument",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
+            "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/PROOF.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
+            "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/checks.json"
+          }
+        ],
+        "mappings": [],
+        "algorithm_anchors": []
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "239f3f028719918e3360589bb09ae992de970a06",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/METHODS.json"
+        },
+        "task_id": "INVGR26-A2",
+        "contributors": [
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "id": "method:c117f42bdfe39c779cbdfa4969f7cbfbffc275a532a03caf8f9687c78265be45",
       "kind": "MethodRevision",
       "revision_id": "method:c117f42bdfe39c779cbdfa4969f7cbfbffc275a532a03caf8f9687c78265be45",
@@ -29429,6 +29645,93 @@
       "assessment_ids": [
         "assessment:1d09a28fbf1f7bfa74aca44797a1a5a64c3b6c9399c6db4fdb6df1e7975b5c8f"
       ],
+      "use_ids": [],
+      "projection": "exact-method-view",
+      "authority": "advisory-only"
+    },
+    {
+      "kind": "OperationCard",
+      "id": "operation-card:bd68b8deb04b5b355c6ba5f7808a114fd72062a3b195cc31da8a642569c39c84",
+      "method_revision_id": "method:bd68b8deb04b5b355c6ba5f7808a114fd72062a3b195cc31da8a642569c39c84",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "239f3f028719918e3360589bb09ae992de970a06",
+        "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/METHODS.json",
+        "method_id": "rule90-quadratic-discrepancy-peeling",
+        "method_sha256": "e79c2237b3078cf4e8f7709120b087b1d1725eef9a64ea20456e6dae2456bb05"
+      },
+      "title": "Invert Rule 90 quadratic discrepancy by maximal pair-span peeling",
+      "method_kind": "algorithm",
+      "purpose": "Decide realizability and reconstruct a minimum-radius representative for a prescribed local quadratic discrepancy.",
+      "scope": "Full two-sided binary shift F2^Z; fixed E=S^-1+S; single scalar finite-local zero-preserving equivariant observer; target zero-preserving ANF of degree <=2; unrestricted observer degree by top-degree survival lemma.",
+      "inputs": "Finite squarefree target ANF, singleton and pair coefficients.",
+      "outputs": "Unique quadratic observer representative modulo additive kernel or nonzero terminal residual; minimum radius and essential index set for realizable targets.",
+      "procedure": "Peel all current pairs of greatest separation >=3, shifting both endpoints inward by one to reconstruct source coefficients. XOR each exact defect, including reversal at distance one and singleton collision at two. Repeat until maximum separation <=2; accept iff residual is zero. Verify returned representative by direct expansion. For nonzero success read minimum radius from reconstructed quadratic supports; use zero observer for zero target.",
+      "preconditions": [
+        {
+          "key": "full_binary_shift",
+          "equals": true,
+          "meaning": "Full two-sided binary shift, all finite words independent."
+        },
+        {
+          "key": "finite_radius_scalar_observer",
+          "equals": true,
+          "meaning": "One fixed finite-local scalar zero-preserving equivariant observer without hidden tracks."
+        },
+        {
+          "key": "rule90_quadratic_target",
+          "equals": true,
+          "meaning": "Rule 90 base, target finite ANF of degree at most two and zero constant."
+        }
+      ],
+      "assumptions": [
+        "Characteristic two; unique squarefree ANF; exact equality; degree survival lemma and additive kernel."
+      ],
+      "limitations": [
+        "No higher-degree target classification; no periodic or other base extension; no measured complexity advantage."
+      ],
+      "failure_modes": [
+        "Dropping singleton collision or adjacent reversal",
+        "Using a fixed radius matrix as all-radius proof",
+        "Ignoring degree collisions or aliasing on rings"
+      ],
+      "context_concepts": [
+        "algebra",
+        "composition",
+        "graph-support"
+      ],
+      "mappings": [],
+      "transports": [],
+      "composition": null,
+      "revision_of": null,
+      "revision_relation": null,
+      "method_review_state": "unassessed-extraction",
+      "evidence_level": "written-argument",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/checks.json"
+        }
+      ],
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "239f3f028719918e3360589bb09ae992de970a06",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/METHODS.json"
+        },
+        "task_id": "INVGR26-A2",
+        "contributors": [
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "assessment_ids": [],
       "use_ids": [],
       "projection": "exact-method-view",
       "authority": "advisory-only"
@@ -37097,6 +37400,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:0c0e6ddb4852f271be8f141d10c51b074a9972db80c07590554046d9763a67a3",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:678e1666604c67f903849f70c483582947040d16fcadd9956b40982f7c6d7704"
+        ],
+        "artifact": [
+          "artifact:691d04074a5702e2ee9987c5aeaad93f61e1e2317dc5c0c3f4f70427fbe4008e"
+        ],
+        "question": [
+          "question:inverse-groovy-local-discrepancy"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "239f3f028719918e3360589bb09ae992de970a06",
+        "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-13T23:07:51.196325Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:0cccfaca8ac3d1302d3f320f3c7caaf59915bcf7fa72980a4fee3e010bb16c8f",
       "predicate": "operation_context",
       "roles": {
@@ -40510,6 +40837,30 @@
       ]
     },
     {
+      "id": "assertion:2ce5e864a4978c2fdb9f4839d54a013b99f0693981499b139eb61ff2eed075d5",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:bd68b8deb04b5b355c6ba5f7808a114fd72062a3b195cc31da8a642569c39c84"
+        ],
+        "concept": [
+          "concept:graph-support"
+        ]
+      },
+      "scope": "Full two-sided binary shift F2^Z; fixed E=S^-1+S; single scalar finite-local zero-preserving equivariant observer; target zero-preserving ANF of degree <=2; unrestricted observer degree by top-degree survival lemma.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "239f3f028719918e3360589bb09ae992de970a06",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/METHODS.json",
+          "method_id": "rule90-quadratic-discrepancy-peeling",
+          "method_sha256": "e79c2237b3078cf4e8f7709120b087b1d1725eef9a64ea20456e6dae2456bb05"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
       "id": "assertion:2cf34b9a1010a5efb2d39ccca08ecdc66db97d0ee0d1a786eb1ace6f6cc45fa2",
       "predicate": "reported_in",
       "roles": {
@@ -41650,6 +42001,28 @@
       ]
     },
     {
+      "id": "assertion:379c9b01ce670ace77d3ca8c6fa2d88e030f7f01fcb06adbd4b296e07e7a585e",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:bd68b8deb04b5b355c6ba5f7808a114fd72062a3b195cc31da8a642569c39c84"
+        ],
+        "concept": [
+          "concept:graph-support"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "239f3f028719918e3360589bb09ae992de970a06",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/METHODS.json",
+          "method_id": "rule90-quadratic-discrepancy-peeling",
+          "method_sha256": "e79c2237b3078cf4e8f7709120b087b1d1725eef9a64ea20456e6dae2456bb05"
+        }
+      ]
+    },
+    {
       "id": "assertion:380c01d7402320d17c4ade861527d11dadc0e461395f3b60999369dab2b75fb6",
       "predicate": "representation_mapping",
       "roles": {
@@ -42443,6 +42816,30 @@
           "path": "lab/factory/work/HP26-L1/W2-HP26-L1-20261126T0425Z-v1/DEPENDENCIES.json"
         }
       ]
+    },
+    {
+      "id": "assertion:3f1a5c3ec9a1ba828e82f6d5fe8a5f0fc410fe37aa913b01aa4e9a682b49b112",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:d3c8be4fa99d625e9d9f7131892c1200fc013b2577607b0fc4198baac8444d0e"
+        ],
+        "artifact": [
+          "artifact:691d04074a5702e2ee9987c5aeaad93f61e1e2317dc5c0c3f4f70427fbe4008e"
+        ],
+        "question": [
+          "question:inverse-groovy-local-discrepancy"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "239f3f028719918e3360589bb09ae992de970a06",
+        "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-13T23:07:51.196325Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:3f2b94b806f04ac30cc23e95a4d93e26d95b32a0aaf786cdba80067f45e24971",
@@ -47305,6 +47702,30 @@
       ]
     },
     {
+      "id": "assertion:6bae024d0ba180edac1e3d439e0c491c0960274a298afc5fe7f3d7056a652834",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:58740ac966f31a06e0f3a6d4335db7c41cf397617d5d383cd10aaa7edd9f812b"
+        ],
+        "artifact": [
+          "artifact:691d04074a5702e2ee9987c5aeaad93f61e1e2317dc5c0c3f4f70427fbe4008e"
+        ],
+        "question": [
+          "question:inverse-groovy-local-discrepancy"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "239f3f028719918e3360589bb09ae992de970a06",
+        "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-13T23:07:51.196325Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:6d1dabef73c5d84cfd45229ec778392e1c7146d853ac1667fee8a9eca8590ead",
       "predicate": "indexed_by",
       "roles": {
@@ -48668,6 +49089,30 @@
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
+      "id": "assertion:7703fd258168ae8d1c492aa62da41df09e4762b0f5ff302d485abe1a8bacd12d",
+      "predicate": "operation_view_of",
+      "roles": {
+        "card": [
+          "operation-card:bd68b8deb04b5b355c6ba5f7808a114fd72062a3b195cc31da8a642569c39c84"
+        ],
+        "method": [
+          "method:bd68b8deb04b5b355c6ba5f7808a114fd72062a3b195cc31da8a642569c39c84"
+        ]
+      },
+      "scope": "Full two-sided binary shift F2^Z; fixed E=S^-1+S; single scalar finite-local zero-preserving equivariant observer; target zero-preserving ANF of degree <=2; unrestricted observer degree by top-degree survival lemma.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "239f3f028719918e3360589bb09ae992de970a06",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/METHODS.json",
+          "method_id": "rule90-quadratic-discrepancy-peeling",
+          "method_sha256": "e79c2237b3078cf4e8f7709120b087b1d1725eef9a64ea20456e6dae2456bb05"
+        }
+      ],
+      "authority": "advisory-only",
+      "relationship": "source projection; no new generalization"
+    },
+    {
       "id": "assertion:775731b57aad8293ea955ba9b58bb43bde23827b087187306d40646202a7177e",
       "predicate": "transport_contract",
       "roles": {
@@ -49514,6 +49959,30 @@
           "method_sha256": "db950d4ef227bc885de248bd27f83ac27f47538feebc9b6999e7eba24d3181d1"
         }
       ]
+    },
+    {
+      "id": "assertion:7e0c07c90adc4b3a384627f4cd51bb817316e6d0f0412a031da48c2194560911",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:bd68b8deb04b5b355c6ba5f7808a114fd72062a3b195cc31da8a642569c39c84"
+        ],
+        "concept": [
+          "concept:algebra"
+        ]
+      },
+      "scope": "Full two-sided binary shift F2^Z; fixed E=S^-1+S; single scalar finite-local zero-preserving equivariant observer; target zero-preserving ANF of degree <=2; unrestricted observer degree by top-degree survival lemma.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "239f3f028719918e3360589bb09ae992de970a06",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/METHODS.json",
+          "method_id": "rule90-quadratic-discrepancy-peeling",
+          "method_sha256": "e79c2237b3078cf4e8f7709120b087b1d1725eef9a64ea20456e6dae2456bb05"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
       "id": "assertion:7e27b3d59fbb71c6d5818bf43545c9227040a486c29041403f605265cffca0b7",
@@ -54866,6 +55335,28 @@
       ]
     },
     {
+      "id": "assertion:b1964992d9e24533665ce37cea4cd1591518cf8690e30de8e21a8b0a6c640c4e",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:bd68b8deb04b5b355c6ba5f7808a114fd72062a3b195cc31da8a642569c39c84"
+        ],
+        "concept": [
+          "concept:composition"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "239f3f028719918e3360589bb09ae992de970a06",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/METHODS.json",
+          "method_id": "rule90-quadratic-discrepancy-peeling",
+          "method_sha256": "e79c2237b3078cf4e8f7709120b087b1d1725eef9a64ea20456e6dae2456bb05"
+        }
+      ]
+    },
+    {
       "id": "assertion:b1d272c0defa3c85da177a1560b3698a2051bedbd4bcafc4f7349f1333031a0e",
       "predicate": "algorithm_anchor",
       "roles": {
@@ -57255,6 +57746,30 @@
       "relationship": "recorded disposition; a declined candidate is not an application"
     },
     {
+      "id": "assertion:c99a69d3346565026c26ca208d6ed62f804792835ea154590028bf1d2cabac62",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:bd68b8deb04b5b355c6ba5f7808a114fd72062a3b195cc31da8a642569c39c84"
+        ],
+        "concept": [
+          "concept:composition"
+        ]
+      },
+      "scope": "Full two-sided binary shift F2^Z; fixed E=S^-1+S; single scalar finite-local zero-preserving equivariant observer; target zero-preserving ANF of degree <=2; unrestricted observer degree by top-degree survival lemma.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "239f3f028719918e3360589bb09ae992de970a06",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/METHODS.json",
+          "method_id": "rule90-quadratic-discrepancy-peeling",
+          "method_sha256": "e79c2237b3078cf4e8f7709120b087b1d1725eef9a64ea20456e6dae2456bb05"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
       "id": "assertion:c9f61867003d9f8b5a22c4941ca6492ea674f78a01c539ba8d96a1ef33026332",
       "predicate": "operation_context",
       "roles": {
@@ -58934,6 +59449,28 @@
       ]
     },
     {
+      "id": "assertion:da82d2bb456719ca2380ad885d5d6a0982875ff47de1ddae33fb771d4b97ca7f",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:bd68b8deb04b5b355c6ba5f7808a114fd72062a3b195cc31da8a642569c39c84"
+        ],
+        "concept": [
+          "concept:algebra"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "239f3f028719918e3360589bb09ae992de970a06",
+          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/METHODS.json",
+          "method_id": "rule90-quadratic-discrepancy-peeling",
+          "method_sha256": "e79c2237b3078cf4e8f7709120b087b1d1725eef9a64ea20456e6dae2456bb05"
+        }
+      ]
+    },
+    {
       "id": "assertion:daa0127bdc88556bee27b133e84ecea496d9c9c41044fee5262c8c81b7656896",
       "predicate": "reported_in",
       "roles": {
@@ -59241,6 +59778,30 @@
       },
       "asserted_by": "W2",
       "recorded_at": "2026-12-09T18:31:49.136176Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:dfe0eeb5070a1a60b08b2ba7c46d696b0f86f65649ba07c9c875236f512fd6d6",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:b4983c81eb6c5bf65b0719dd1231eda70e166620c075ba5aa2432fee9db835fe"
+        ],
+        "artifact": [
+          "artifact:691d04074a5702e2ee9987c5aeaad93f61e1e2317dc5c0c3f4f70427fbe4008e"
+        ],
+        "question": [
+          "question:inverse-groovy-local-discrepancy"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "239f3f028719918e3360589bb09ae992de970a06",
+        "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-13T23:07:51.196325Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -62419,6 +62980,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "a6fbad812600c6b78867079604e22d20f959d069382dc7c84e08c7a539e79311",
-  "content_sha256": "65a806e6b0717fac90abea9ea1cb6f48edddd12ebe443882dd9aabfc39c66f54"
+  "methods_digest": "8b050d840c66a95dbad3cb5df9137840344409e9271889c523e8dcff921684d6",
+  "content_sha256": "ff315727c4407dc300ccd77f050a25dfadd6e31b1cecfe9a8a62f647fa280bd3"
 }

@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "python": "3.14.2",
+  "mido": "1.3.3",
+  "source_sha256": "6bb0294de3e6d9e22ef7fb8c151928824a313a0eb23bc70309b64f12c6254521",
+  "protocol_sha256": "2d8dd5adfe67ab6f43ec17678353ef466899b141831eaf21169112d956bc26b5",
+  "runner_sha256": "8299e1dd0bf74aac7991cc584da4ddc267650e60a68a5dc6ab097d17c5677a8c",
+  "train_count": 426,
+  "test_count": 419,
+  "all_positive_note_count": 1397,
+  "ignored_later_count": 552,
+  "metrics": {
+    "count": 419,
+    "baseline": {
+      "mse_seconds_squared": "368719844201379983718104016904263/571269004479888062873600000000000000",
+      "mae_seconds": "59153226805855761/3094263808256000000",
+      "rmse_seconds_decimal_approx": "0.02540551045347275603474536441836190305838"
+    },
+    "template": {
+      "mse_seconds_squared": "547434545483692540452485283695154890859/977550387971022329194989440000000000000000",
+      "mae_seconds": "291484654548557229051/16190735376699520000000",
+      "rmse_seconds_decimal_approx": "0.02366445591068119133079497057701359514134"
+    },
+    "relative_mse_improvement": "1416850577590640195840717622773/10704139618950954152034747868725"
+  },
+  "train_supported_count": 395,
+  "test_supported_count": 277,
+  "test_fallback_count": 142,
+  "self_checks": {
+    "slot_controls": 10,
+    "synthetic_training_rows": 32,
+    "exact_affine_and_four_offsets": "PASS",
+    "fallback_controls": 2,
+    "no_test_or_later_target_leakage": "PASS",
+    "prediction_controls": 256
+  },
+  "actual_target_mutation_control": "PASS",
+  "information_cutoff_seconds": "163085139/4000000",
+  "predictions_not_after_cutoff": {
+    "baseline": [],
+    "template": []
+  },
+  "selection_history": "Same deterministic source selected for PR108. File metadata and first8s label experiment were previously examined; this analysis is fixed before its prediction scores, not untouched data or independent external validation.",
+  "limits": [
+    "Does not score missing/extra events or predict which pitch/slot will occur",
+    "Conditional on supplied clock and correspondence; not autonomous causal beat tracking",
+    "Performance timestamp is observed target, not optimal groove or clean intent",
+    "No waveform rendering, audio analysis, deep model training or human perception test",
+    "No OpenAI/Anthropic theorem transfer or claim of novel algorithm"
+  ],
+  "verifier_sha256": "5495bd8a2c7e66ca9445acd53386130bf6c88c43a784c0bffecee7eb3820f45b",
+  "packaged_result_sha256": "dd319cc3731081060ceeded99cb9f53e6d9346d67259b9db00618f57a83e3ef0",
+  "packaged_verification_sha256": "7da3da023e29ed75bb0c7f4828b645a72a65c0e4485ae6cf15a93c85c9f0ac0c",
+  "original_result_sha256": "785d63126689ceea7a91cb2a0123880134df5fbbf7b3783991334e334e0b7236",
+  "original_verification_sha256": "f3a216a57708f19a7e4b5aa58d25142192deee1f0e3f73ecf550c7fcd88d8fd1",
+  "verification": {
+    "status": "PASS",
+    "method": "Independent direct tick conversion and centered-covariance Fraction OLS; no run.py import",
+    "checked_training_events": 426,
+    "checked_test_events": 419,
+    "checked_bars": 16,
+    "checked_template_classes": 50,
+    "checked_supported_classes": 28,
+    "scored_predictions_at_or_before_cutoff": {
+      "baseline": 0,
+      "template": 0
+    },
+    "source_sha256": "6bb0294de3e6d9e22ef7fb8c151928824a313a0eb23bc70309b64f12c6254521",
+    "protocol_sha256": "2d8dd5adfe67ab6f43ec17678353ef466899b141831eaf21169112d956bc26b5"
+  },
+  "comparison": "Every original result field identical except runner_sha256; every original verification field identical except result_sha256,runner_sha256,verifier_sha256.",
+  "per_bar_mse_improvement": {
+    "16": "2597066266748836201179220996/11373946881401362851299795725",
+    "17": "753521843874538167402449859/18806543809320899423635971400",
+    "18": "1853894109986530309768433506/8117335171191149063049822975",
+    "19": "569493460980359982092656544134/1680982423185649329850049106525",
+    "20": "1443658091474733723162639221/11017833305642458548063860700",
+    "21": "3797545116157388161520968444/15529450946560546285586647575",
+    "22": "-565785698223462969475314479/9003400314038833231672365600",
+    "23": "95902303966699726241578916029/2398124215084140570380185573650",
+    "24": "46091504466570328009587344/1737514153172054182851177525",
+    "25": "137938346029275192448156447/2544330638269221041517257925",
+    "26": "217800255985680152496936338/5581523366876817504671055795",
+    "27": "2444914734329778735446856346/15235288425038681684068757625",
+    "28": "2227148604997246520066289466/17488355312493298567537558425",
+    "29": "811087908660666115563628463/1936357314386817500908068465",
+    "30": "297254265615988988836093816/1531591555604846343811477575",
+    "31": "-777456124030456097711121601/41150419405526277822701124945"
+  },
+  "verifier_optimization_guard": "python -O verify.py fails before verification as intended"
+}

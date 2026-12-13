@@ -2,6 +2,8 @@
 
 External contributor preparation, not an admitted lab experiment or independent lab assessment.
 
+Follow-up: [observed-timestamp prediction with supplied clock and phase](prediction/README.md) tests a training-only raw-pitch/phase template against a frozen affine-tempo baseline. It is separate from the exact shared-warp feasibility claim below.
+
 Brooklyn's original aim was a "structured timing denoiser": learned timing correction that preserves structured groove, layer offsets and rubato, using synthetic timing corruption for training. That aim is contributor-reported historical provenance; the original chat is not supplied here. **One shared scalar input-to-output time map** is our narrower modeling choice, not a requirement attributed to Brooklyn.
 
 The representative claim is exact: finite timestamp target intervals admit a continuous piecewise-linear shared warp with slopes in `[ell, u]`, `0 < ell <= u`, precisely when the interval recurrence in [MODEL.md](MODEL.md) remains nonempty. The supplied rational checker returns either a warp witness or an original-constraint contradiction. Independent event jitter can create labels outside this output class; training a stronger model within the same class cannot remove that representability failure. This is elementary interval feasibility, not a novelty claim.
@@ -18,6 +20,10 @@ One deterministically selected Groove MIDI Dataset performance supplies 79 posit
 | 10 ms | 16 | 16 |
 
 All 82 accepted cases have checked rational witnesses; all 46 rejected cases have directly checked pairs of original constraints. The common-map arm has a representable inverse by construction. At 10 ms the identity map is a predetermined control for both arms. Counts are a finite annotation audit, not population failure rates, a trained-model benchmark, an audio experiment, or perceptual evidence. No source stems or rendered audio are supplied; MIDI pitches denote articulations, not independent stems. This does not settle the original timing-correction research question.
+
+## Observed-timestamp prediction follow-up
+
+On the same reused recording, a frozen protocol fits the first 16 annotated bars (426 events) and evaluates the next 16 (419 events). Adding training-only mean residuals by raw pitch and supplied sixteenth-note phase reduces event-weighted held-out timing MSE by approximately 13.23647% against the same frozen affine baseline. This predicts timestamps conditional on observed events and supplied correspondence; it neither predicts which events occur nor infers their phase. It does not attribute offsets to phase rather than instrument delay, establish generalization or perceptual benefit, or introduce a new algorithm. The [prediction packet](prediction/README.md) preserves exact scores, controls and limitations.
 
 ## Reproduce
 

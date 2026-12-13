@@ -2,6 +2,8 @@
 
 External contributor preparation, not an admitted lab experiment or independent lab assessment.
 
+Latest control: [phase refinement versus pitch-only timing on eight other recordings](prediction/phase-control/README.md) gives five improvements and three deteriorations, with a descriptive 5.08294% mean relative MSE gain. Supplied clock/correspondence and within-record fitting remain explicit; no universal or perceptual benefit is claimed.
+
 Follow-up: [observed-timestamp prediction with supplied clock and phase](prediction/README.md) tests a training-only raw-pitch/phase template against a frozen affine-tempo baseline. It is separate from the exact shared-warp feasibility claim below.
 
 Brooklyn's original aim was a "structured timing denoiser": learned timing correction that preserves structured groove, layer offsets and rubato, using synthetic timing corruption for training. That aim is contributor-reported historical provenance; the original chat is not supplied here. **One shared scalar input-to-output time map** is our narrower modeling choice, not a requirement attributed to Brooklyn.

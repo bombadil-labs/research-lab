@@ -2824,6 +2824,15 @@
       }
     },
     {
+      "id": "artifact:cbcc3178d54e9d03e4020437a33675a4333ce2ebb151e00bd09604c73c8493e6",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "e20a52b305512fb3175976c97e664ec00a86d9d9",
+        "path": "lab/factory/work/CAUSAL26-A1/42daa11b-8bf1-4b45-8669-fefab73ca61f/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:cc2933581e4ffde909029d972682e3f4d2db43c72a7aeed46d5ee2b66fc09bca",
       "kind": "ArtifactRevision",
       "ref": {
@@ -11458,6 +11467,41 @@
       ]
     },
     {
+      "id": "claim:78199570cac134e23d123ff28938f361a1f4da1da20ab9fa3e17cfdf4c6d3ca2",
+      "kind": "ClaimRevision",
+      "logical_id": "CAUSAL26-A1-exact-frontier",
+      "statement": "For the specified explicit square-grid family C*(T)=infinity for T<4m+k-1, otherwise max(6mk,8mk-4m max(0,T-6m+1)); explicit split routing attains the lower bound against arbitrary deterministic causal coding.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "finite planar square-grid graph (not necessarily induced)",
+        "source": "one uniform k-bit word only at s",
+        "clock": "synchronous directed unit link arrival next tick; integer T",
+        "metric": "scheduled bit-hop count",
+        "family": "K4 minus uv subdivisions L=5m,a=m,d=4m; m even>=4; 1<=k<=2m"
+      },
+      "assumptions": [
+        "Fixed schedule independent of values; arbitrary deterministic causal local computation and storage; full duplex one bit each directed link per tick; no free broadcast or timing side channel."
+      ],
+      "limitations": [
+        "Unreviewed written argument; no formal proof compilation or experimental sweep.",
+        "Exact fixed input-independent schedule, deterministic zero-error full-duplex unit-link model; m even >=4, 1<=k<=2m; no theorem about arbitrary graphs, coding advantage elsewhere, recoding or physical c.",
+        "Static price bound via integrated cuts, not a proved general tensor restriction reduction or arithmetic approximation result.",
+        "Prior-art checks focused on formulations and primary abstracts/introduction/theorem statements, not exhaustive; specified CA v4 retrieval failed, unversioned abstract only. Novelty unestablished."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "db92ef3a13017dd124579db476e5309babb52d7b",
+          "path": "lab/factory/work/CAUSAL26-A1/42daa11b-8bf1-4b45-8669-fefab73ca61f/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f0a885961e97ef72628a5ed4b937314acff1930b",
+          "path": "lab/factory/decisions/plan:transfer-cost-and-causal-cones:W2-intake-causal-20261213-78ca83b2/9b97930c-334d-4ef9-af52-68c93aab2f99/PACKET-CAUSAL26-A1.md"
+        }
+      ]
+    },
+    {
       "id": "claim:78d150f1dd0a86e6a68d41322b3e7f57c7dbc9faefce67427513a64fefe5a9b0",
       "kind": "ClaimRevision",
       "logical_id": "F001-U1:finite-witness:v1",
@@ -13236,6 +13280,39 @@
       ]
     },
     {
+      "id": "claim:9fd1d5285d31174d7b398ae8a1b010794c32c8fb046b190d2b42c3fe3e65a69a",
+      "kind": "ClaimRevision",
+      "logical_id": "CAUSAL26-A1-geometry-price",
+      "statement": "For any finite planar straight-link network with the declared fixed-schedule deterministic model, total transmitted bit-distance is at least k times half the source-terminal convex-hull perimeter, by integration of entropy cut bounds. No tensor restriction reduction is necessary for this inequality.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "finite planar straight-link network",
+        "metric": "weighted transmitted bit-distance",
+        "observable": "zero-error shared source word"
+      },
+      "assumptions": [
+        "Fixed schedule independent of values; arbitrary deterministic causal local computation and storage; full duplex one bit each directed link per tick; no free broadcast or timing side channel."
+      ],
+      "limitations": [
+        "Unreviewed written argument; no formal proof compilation or experimental sweep.",
+        "Exact fixed input-independent schedule, deterministic zero-error full-duplex unit-link model; m even >=4, 1<=k<=2m; no theorem about arbitrary graphs, coding advantage elsewhere, recoding or physical c.",
+        "Static price bound via integrated cuts, not a proved general tensor restriction reduction or arithmetic approximation result.",
+        "Prior-art checks focused on formulations and primary abstracts/introduction/theorem statements, not exhaustive; specified CA v4 retrieval failed, unversioned abstract only. Novelty unestablished."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "db92ef3a13017dd124579db476e5309babb52d7b",
+          "path": "lab/factory/work/CAUSAL26-A1/42daa11b-8bf1-4b45-8669-fefab73ca61f/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f0a885961e97ef72628a5ed4b937314acff1930b",
+          "path": "lab/factory/decisions/plan:transfer-cost-and-causal-cones:W2-intake-causal-20261213-78ca83b2/9b97930c-334d-4ef9-af52-68c93aab2f99/PACKET-CAUSAL26-A1.md"
+        }
+      ]
+    },
+    {
       "id": "claim:a017ee78f6b80c7fe10857d5a3fd2edfdc88e960c370f7cee2fa2d602004010f",
       "kind": "ClaimRevision",
       "logical_id": "CLOCKLSTM26-A1-fiber-criterion",
@@ -14294,6 +14371,41 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "db302e0b1087cfec382bd19a83a77812e8ce7e90",
           "path": "lab/factory/work/RH26-C2/W2-RH26-C2-20261124T2025Z-v1/SOURCE_MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:b9593fea59212742e1f2dad66972282295aa181ad6088bccf9870e80fa091ae3",
+      "kind": "ClaimRevision",
+      "logical_id": "CAUSAL26-A1-detour-separation",
+      "statement": "At fixed source-terminal positions and static price km(1+sqrt(10)), lengthening both direct paths from 4m to 6m changes first-bit causal distance from 4m to 6m; at k=m/2 the original earliest full-word deadline is strictly below any feasible control deadline.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "finite planar square-grid graph (not necessarily induced)",
+        "source": "one uniform k-bit word only at s",
+        "clock": "synchronous directed unit link arrival next tick; integer T",
+        "metric": "scheduled bit-hop count",
+        "family": "K4 minus uv subdivisions L=5m,a=m,d=4m; m even>=4; 1<=k<=2m"
+      },
+      "assumptions": [
+        "Fixed schedule independent of values; arbitrary deterministic causal local computation and storage; full duplex one bit each directed link per tick; no free broadcast or timing side channel."
+      ],
+      "limitations": [
+        "Unreviewed written argument; no formal proof compilation or experimental sweep.",
+        "Exact fixed input-independent schedule, deterministic zero-error full-duplex unit-link model; m even >=4, 1<=k<=2m; no theorem about arbitrary graphs, coding advantage elsewhere, recoding or physical c.",
+        "Static price bound via integrated cuts, not a proved general tensor restriction reduction or arithmetic approximation result.",
+        "Prior-art checks focused on formulations and primary abstracts/introduction/theorem statements, not exhaustive; specified CA v4 retrieval failed, unversioned abstract only. Novelty unestablished."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "db92ef3a13017dd124579db476e5309babb52d7b",
+          "path": "lab/factory/work/CAUSAL26-A1/42daa11b-8bf1-4b45-8669-fefab73ca61f/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f0a885961e97ef72628a5ed4b937314acff1930b",
+          "path": "lab/factory/decisions/plan:transfer-cost-and-causal-cones:W2-intake-causal-20261213-78ca83b2/9b97930c-334d-4ef9-af52-68c93aab2f99/PACKET-CAUSAL26-A1.md"
         }
       ]
     },
@@ -29986,6 +30098,11 @@
       "question_id": "selected-law-gap-cutset"
     },
     {
+      "id": "question:transfer-cost-and-causal-cones",
+      "kind": "Question",
+      "question_id": "transfer-cost-and-causal-cones"
+    },
+    {
       "id": "question:ym-replica-exchange",
       "kind": "Question",
       "question_id": "ym-replica-exchange"
@@ -38978,6 +39095,30 @@
       ]
     },
     {
+      "id": "assertion:28a48afb2c66e3b4b8d6d50fa1042fc1e49242fc100398f2187fa4054f056457",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:9fd1d5285d31174d7b398ae8a1b010794c32c8fb046b190d2b42c3fe3e65a69a"
+        ],
+        "artifact": [
+          "artifact:cbcc3178d54e9d03e4020437a33675a4333ce2ebb151e00bd09604c73c8493e6"
+        ],
+        "question": [
+          "question:transfer-cost-and-causal-cones"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "e20a52b305512fb3175976c97e664ec00a86d9d9",
+        "path": "lab/factory/work/CAUSAL26-A1/42daa11b-8bf1-4b45-8669-fefab73ca61f/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-13T17:57:17.027363Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:28bea9d67b9d193c36d1bf6115a91be744e8c829b4e420bf637191d6d1e718a7",
       "predicate": "indexed_by",
       "roles": {
@@ -44572,6 +44713,30 @@
       },
       "asserted_by": "W2",
       "recorded_at": "2026-11-24T19:28:23.799618Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:5c21e1173412b142323b43b1ebfe4c8f681a60a1435b333df63da24ad9a8ec69",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:78199570cac134e23d123ff28938f361a1f4da1da20ab9fa3e17cfdf4c6d3ca2"
+        ],
+        "artifact": [
+          "artifact:cbcc3178d54e9d03e4020437a33675a4333ce2ebb151e00bd09604c73c8493e6"
+        ],
+        "question": [
+          "question:transfer-cost-and-causal-cones"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "e20a52b305512fb3175976c97e664ec00a86d9d9",
+        "path": "lab/factory/work/CAUSAL26-A1/42daa11b-8bf1-4b45-8669-fefab73ca61f/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-13T17:57:17.027363Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -55262,6 +55427,30 @@
       "scope": "Retrieval vocabulary hierarchy"
     },
     {
+      "id": "assertion:c73be812849c19bb133a9c6cce2a54636a28541a5794c3aef888bdf3b90bbcb7",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:b9593fea59212742e1f2dad66972282295aa181ad6088bccf9870e80fa091ae3"
+        ],
+        "artifact": [
+          "artifact:cbcc3178d54e9d03e4020437a33675a4333ce2ebb151e00bd09604c73c8493e6"
+        ],
+        "question": [
+          "question:transfer-cost-and-causal-cones"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "e20a52b305512fb3175976c97e664ec00a86d9d9",
+        "path": "lab/factory/work/CAUSAL26-A1/42daa11b-8bf1-4b45-8669-fefab73ca61f/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-13T17:57:17.027363Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:c758d72d3c5fa1615d3565579a02a154d3a73f90a7c2c92dd612d67705797c40",
       "predicate": "operation_context",
       "roles": {
@@ -60693,5 +60882,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "7253ddc8e143774ec6c55467b6e020240cbe012423b149025dcc80ce4ef98ade",
-  "content_sha256": "185a2de19e1f3e197143996f95277ab5f4700c49ebcd03242b41b0cc59eda36e"
+  "content_sha256": "f01fd5bf72e5e68becaf128a699525a102617755d55bcec4649b47690cc3d92a"
 }

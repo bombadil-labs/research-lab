@@ -4,6 +4,8 @@ The frozen inferred-clock correction produced a **48.418% mean relative increase
 
 Brooklyn's larger question is structured timing denoising while preserving intended timing. This experiment asks whether one fixed periodic shrinkage estimator corrects observed, synthetically jittered MIDI timestamps when it estimates its clock from those timestamps. It supplies a negative result for this candidate, not a refutation of timing inference.
 
+The [saved-output failure analysis](FAILURE-ANALYSIS.md) decomposes the excess error and specifies what clipping and a stronger interval-based abstention rule would actually guarantee. It fits no new model and leaves all original outcomes unchanged.
+
 Ten Groove MIDI recordings were selected by metadata before scores, excluding previously selected recordings. Each received two fixed pseudorandom jitter sequences, uniformly drawn in integer microseconds from -10,000 through +10,000. Training uses corrupted timestamps in `[0,16)` seconds; scoring uses those in `[16,32)`. The ordinary model receives only timestamp/pitch pairs. Its fixed period search, one slot reassignment and training-only residual groups are specified in [protocol.md](protocol.md). A separate reference receives pristine MIDI slots; its advantage includes correspondence as well as clock information. Known corruption variance and a 16-slot template remain explicit side information.
 
 The primary statistic averages two relative MSE improvements within each recording, then weights recordings equally. Negative values mean worse than leaving timestamps unchanged. All 20 recording/seed cases completed; `PASS` means protocol/eligibility completion, not improvement.

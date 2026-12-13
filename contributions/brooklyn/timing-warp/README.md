@@ -2,6 +2,11 @@
 
 External contributor preparation, not an admitted lab experiment or independent lab assessment.
 
+Analytic follow-up: [rational rhythm resolution and confidence sets](prediction/RATIONAL-RESOLUTION.md)
+states when a fourth-root denominator law is valid and gives a sequential rule
+that retains unresolved alternatives. Its known-clock, independent-noise and
+bounded-denominator assumptions are explicit; it is not a new data experiment.
+
 Latest experiment: [causal recent-history adaptation](prediction/recent-adaptation/README.md)
 improves over its matched STATIC model on five of nine further recordings and
 worsens four. The prespecified complete-cohort aggregate is withheld because

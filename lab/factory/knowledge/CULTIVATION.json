@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 2046,
+  "revision": 2047,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -320,47 +320,25 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-12-14T07:34:34.828368Z",
+    "enabled": true,
+    "epoch": "0b998745bc6a4d94bda60cfca94a113617e69b43cde2d612f33a9a35129213a8",
+    "generation": 127,
+    "hours": 1,
+    "reason": "waiting-for-research",
+    "recovery_action": "restore",
+    "recovery_task_id": "maint:CURATOR-open-d4e69ef1-0ed4-8327-a393-7f1869431c2f-r2035",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "inventory_policy_version": 2,
     "epoch": "0b998745bc6a4d94bda60cfca94a113617e69b43cde2d612f33a9a35129213a8",
     "evidence_epoch": "89be0f2a1e3b4ba7c83bbde8b3a140d4a6c70942ffcf312fbe9ea4e8f3b99c08",
     "catalog_digest": "a67f8cc041cebe4389718daa45f61e75847a81c79051ac607cb6ea6e5f5d21b1",
     "items": [
-      {
-        "id": "prospect:method:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4",
-        "mode": "prospect",
-        "method_ref": {
-          "repository": "bombadil-labs/ym-frontier-lab",
-          "commit": "2a83086438a69221f400fed9ebe138238f973688",
-          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json",
-          "method_id": "shifted-spectral-guard-oriented-chart",
-          "method_sha256": "759e547dc6e66f01061d6ba65d0d79a69e64b2663b58f841a0139627c5cbff08"
-        },
-        "scope": "Separable monic degree-six polynomials over exact fields, source M=LD and Pfaffian coordinate of arXiv:2612.15264v1, supplied compatible discriminant or Artin\u2013Schreier orientation data; return exact chart failure when the shifted resultant vanishes, not a universal representation impossibility.",
-        "review_state": "supported-within-scope",
-        "contributors": [
-          "W3"
-        ],
-        "evidence": [
-          {
-            "repository": "bombadil-labs/research-lab",
-            "commit": "9c6dd045463854d88caacf69cf136aacf728afd1",
-            "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/PROOF.md"
-          },
-          {
-            "repository": "bombadil-labs/research-lab",
-            "commit": "978627cb13d717fbda12cb7a97a9560d160e5753",
-            "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/CONTROL-RESULTS.json"
-          }
-        ],
-        "priority": 10,
-        "inspection_fingerprint": "89fde47250799c48e65651b77f8c3679f634d8e71cee6a855a9de645f35e887e",
-        "previously_inspected": false,
-        "status": "eligible",
-        "falsifier": "Contrary existing evidence or an unstated guard invalidates the stated scope.",
-        "stop": "No trials. New evidence needed -> bounded Graph Validation request."
-      },
       {
         "id": "audit:method:1eb34b482eb8df6fa3272513df95531e74ad367ca9dc6b9ae0b9791600d93969",
         "mode": "audit",
@@ -542,37 +520,42 @@
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
-        "id": "audit:method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52",
-        "mode": "audit",
+        "id": "prospect:method:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4",
+        "mode": "prospect",
         "method_ref": {
           "repository": "bombadil-labs/ym-frontier-lab",
-          "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
-          "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
-          "method_id": "fixed-readout-cell-first-realization",
-          "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8"
+          "commit": "2a83086438a69221f400fed9ebe138238f973688",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json",
+          "method_id": "shifted-spectral-guard-oriented-chart",
+          "method_sha256": "759e547dc6e66f01061d6ba65d0d79a69e64b2663b58f841a0139627c5cbff08"
         },
-        "scope": "Invertible real 2m-by-2m linear target, full fixed m-dimensional h readout, target cell-first Jacobian with legal positive diagonal output step D and diagonal retention F in (0,1).",
-        "review_state": "conflicting-assessments",
+        "scope": "Separable monic degree-six polynomials over exact fields, source M=LD and Pfaffian coordinate of arXiv:2612.15264v1, supplied compatible discriminant or Artin\u2013Schreier orientation data; return exact chart failure when the shifted resultant vanishes, not a universal representation impossibility.",
+        "review_state": "supported-within-scope",
         "contributors": [
-          "W1"
+          "W3"
         ],
         "evidence": [
           {
             "repository": "bombadil-labs/research-lab",
-            "commit": "7fc056f69568bff9a42f2cc824f6186c34a2d3d9",
-            "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/ARGUMENT.md"
+            "commit": "9c6dd045463854d88caacf69cf136aacf728afd1",
+            "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/PROOF.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "978627cb13d717fbda12cb7a97a9560d160e5753",
+            "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/CONTROL-RESULTS.json"
           }
         ],
-        "priority": 0,
-        "inspection_fingerprint": "7fc8411538917d5dd236e9f8d1faf984fe674eab0f3e88db854a1a24b6cf097e",
+        "priority": 10,
+        "inspection_fingerprint": "89fde47250799c48e65651b77f8c3679f634d8e71cee6a855a9de645f35e887e",
         "previously_inspected": true,
         "status": "eligible",
         "falsifier": "Contrary existing evidence or an unstated guard invalidates the stated scope.",
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
-        "id": "prospect:method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52",
-        "mode": "prospect",
+        "id": "audit:method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52",
+        "mode": "audit",
         "method_ref": {
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
@@ -607,26 +590,6 @@
     "unresolved_references": 0
   },
   "recent_passes": [
-    {
-      "artifact": {
-        "branch": "research/project-coordination",
-        "commit": "46e9402aaefcc2c9a34d37f63ecedd4dad9ba619",
-        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-df268501-b294-8333-8df0-7906fc1ad035-r1734/df268501-b294-8333-8df0-7906fc1ad035/CULTIVATION.json",
-        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-df268501-b294-8333-8df0-7906fc1ad035-r1734/df268501-b294-8333-8df0-7906fc1ad035/METHODS.json",
-        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-df268501-b294-8333-8df0-7906fc1ad035-r1734/df268501-b294-8333-8df0-7906fc1ad035/REPORT.md",
-        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-df268501-b294-8333-8df0-7906fc1ad035-r1734/df268501-b294-8333-8df0-7906fc1ad035/RESULT.json"
-      },
-      "coverage_complete": true,
-      "epoch": "bfd1d21c29c90570085cc1ebff4efe80739d7df9369b1a016485017596adfe9c",
-      "experiment_tasks": [],
-      "hours": 12,
-      "mode": "prospect",
-      "outcome": "waiting-for-research",
-      "remaining_eligible": 0,
-      "review_tasks": [],
-      "task_id": "maint:CURATOR-open-df268501-b294-8333-8df0-7906fc1ad035-r1734",
-      "useful": false
-    },
     {
       "artifact": {
         "branch": "research/project-coordination",
@@ -848,23 +811,32 @@
       "review_tasks": [],
       "task_id": "maint:CURATOR-open-b44551a9-13b8-8327-b438-888448a322ed-r2009",
       "useful": true
+    },
+    {
+      "artifact": {
+        "branch": "research/project-coordination",
+        "commit": "cf1e534293df0b1fcfa9b2a2bef1f26143f9034a",
+        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-d4e69ef1-0ed4-8327-a393-7f1869431c2f-r2035/6778f5f4-b25e-45be-90ca-bdf8c9c64e5a/CULTIVATION.json",
+        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-d4e69ef1-0ed4-8327-a393-7f1869431c2f-r2035/6778f5f4-b25e-45be-90ca-bdf8c9c64e5a/METHODS.json",
+        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-d4e69ef1-0ed4-8327-a393-7f1869431c2f-r2035/6778f5f4-b25e-45be-90ca-bdf8c9c64e5a/REPORT.md",
+        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-d4e69ef1-0ed4-8327-a393-7f1869431c2f-r2035/6778f5f4-b25e-45be-90ca-bdf8c9c64e5a/RESULT.json"
+      },
+      "coverage_complete": true,
+      "epoch": "0b998745bc6a4d94bda60cfca94a113617e69b43cde2d612f33a9a35129213a8",
+      "experiment_tasks": [],
+      "hours": 1,
+      "mode": "prospect",
+      "outcome": "waiting-for-research",
+      "remaining_eligible": 4,
+      "review_tasks": [],
+      "task_id": "maint:CURATOR-open-d4e69ef1-0ed4-8327-a393-7f1869431c2f-r2035",
+      "useful": false
     }
   ],
   "request_lineage": {},
   "noops": [],
-  "admissions": [
-    {
-      "task_id": "maint:CURATOR-open-d4e69ef1-0ed4-8327-a393-7f1869431c2f-r2035",
-      "worker_id": "CURATOR",
-      "pool": "maintenance",
-      "kind": "maintenance",
-      "admission_status": "held",
-      "accepted_checkpoints": 0,
-      "progress_status": "no-checkpoint-recorded",
-      "runtime_status": "not-established-by-admission"
-    }
-  ],
+  "admissions": [],
   "inventory_status": "current",
-  "inventory_source_revision": 2046,
+  "inventory_source_revision": 2047,
   "inventory_catalog_sha256": "a67f8cc041cebe4389718daa45f61e75847a81c79051ac607cb6ea6e5f5d21b1"
 }

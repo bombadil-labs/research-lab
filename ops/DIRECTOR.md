@@ -1,14 +1,14 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-14T13:31:10.758949+00:00; trusted main: 42cb5687080e848e111a2c4dde0e2d9e50c8d27c; canonical revision: 2089
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/97f9301921f2f9c1dc7eb6cb11b548e059060a92/lab/factory/POOL.json) · state updated 2026-12-14T13:30:17.807309Z
+Observed UTC: 2026-12-14T13:48:54.816248+00:00; trusted main: 42cb5687080e848e111a2c4dde0e2d9e50c8d27c; canonical revision: 2090
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/b5f9673c6b0b7a7e93ec2258c79148140bf0ccd9/lab/factory/POOL.json) · state updated 2026-12-14T13:47:53.671832Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
 | maint:CURATOR-open-f6fba904-b6a8-8327-b386-34f8ce4eb596-r2056 / graph-validation | maintenance / ready | Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation. | — |
-| RELSTAR26-A2-R-96498688 / relative-star-refinement-interface | review / ready | Toric combinatorics / constructive refinement / certified representation change | 0h |
+| RELSTAR26-A2-R-96498688 / relative-star-refinement-interface | review / running | Toric combinatorics / constructive refinement / certified representation change | 0h |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - RELSTAR26-A2: proved-with-scope; review pending; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/964986889a663526264d7dea40990886b2526caa/lab/factory/work/RELSTAR26-A2/e882d1ac-923d-4f37-a2e8-523ff4e63b71/REPORT.md)
@@ -28,7 +28,7 @@ Gate: approved
 
 ## Operational health and decisions
 Active review debt: 1; unresolved effects: 1.
-Task status counts: {'completed': 622, 'cancelled': 4, 'ready': 2}.
+Task status counts: {'completed': 622, 'cancelled': 4, 'ready': 1, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

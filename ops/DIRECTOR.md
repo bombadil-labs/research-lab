@@ -1,16 +1,17 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-14T13:05:07.479085+00:00; trusted main: 42cb5687080e848e111a2c4dde0e2d9e50c8d27c; canonical revision: 2085
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/2d9a36c023235b07aff68b092ba6ca72bd2601be/lab/factory/POOL.json) · state updated 2026-12-14T13:03:47.955750Z
+Observed UTC: 2026-12-14T13:12:04.436755+00:00; trusted main: 42cb5687080e848e111a2c4dde0e2d9e50c8d27c; canonical revision: 2086
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/45b77e8371ec91e88670870733cdbd903bd17b79/lab/factory/POOL.json) · state updated 2026-12-14T13:09:09.168342Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
 | maint:CURATOR-open-f6fba904-b6a8-8327-b386-34f8ce4eb596-r2056 / graph-validation | maintenance / ready | Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation. | — |
-| RELSTAR26-A1-R-34426895-S / relative-star-refinement-interface | synthesis / running | Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop. | — |
+| RELSTAR26-A2 / relative-star-refinement-interface | research / ready | Investigate block-local ordinary smooth star adaptation for prealigned cap-one staircase fans with common protected interior diagonals, using exact frozen packet and its source/stop/cost gates. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
+- RELSTAR26-A1-R-34426895-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/f258d94cce43405a225f671ba2b5871b23b3729d/lab/factory/decisions/RELSTAR26-A1-R-34426895-S/23246987-d541-43d9-b0b8-d4fed7e4bf45/REPORT.md)
 - RELSTAR26-A1-R-34426895: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/a003ef2decf964036382cac81bf8b97b1c098be7/lab/factory/reviews/RELSTAR26-A1-R-34426895/V2-RELSTAR26-A1-review-20261214T1234Z/REPORT.md)
 - RELSTAR26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/3442689554fecbe444a9057586a3eb2602ca32f9/lab/factory/work/RELSTAR26-A1/4769f0b4-1bbe-4ba3-87e5-81bd4c4947a3/REPORT.md)
 - EXUNIT26-A1-R-74d59a93-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/d7f379f6ca31ac940c71217f04a22a7d04030d44/lab/factory/decisions/EXUNIT26-A1-R-74d59a93-S/d2e3ef5f-4f9e-47df-a91c-a803f84e65e3/REPORT.md)
@@ -20,7 +21,6 @@ Mode: running; approval gate: approved
 - ORIENT26-A2-R-90d9f2d3-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/3889854b24a1af38f66f2c70c501e9b97ff201a4/lab/factory/decisions/ORIENT26-A2-R-90d9f2d3-S/cd49409a-5f87-4b21-9633-172e065741cf/REPORT.md)
 - ORIENT26-A2-R-90d9f2d3: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/947e94f75ffdd1a25a637f04811fea69959e6785/lab/factory/reviews/ORIENT26-A2-R-90d9f2d3/W2-ORIENT26-A2-review-b720f8da-0f77-49b3-95e5-d0b74803ac19/REPORT.md)
 - ORIENT26-A2: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/90d9f2d3772ce5042765a1f6200306cbe5bd2638/lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/REPORT.md)
-- ORIENT26-A1-R-2a830864-S: supported-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/41add4f5efd83849e695fc972294a40b2c83634a/lab/factory/decisions/ORIENT26-A1-R-2a830864-S/03cb31be-dd70-4cb3-8638-1aa18811eb47/REPORT.md)
 
 ## Pending proposals / opportunity
 Gate: approved
@@ -28,7 +28,7 @@ Gate: approved
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 620, 'cancelled': 4, 'ready': 1, 'running': 1}.
+Task status counts: {'completed': 621, 'cancelled': 4, 'ready': 2}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

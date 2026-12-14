@@ -1,0 +1,41 @@
+{
+  "schema": "bombadil-exchange-v1",
+  "id": "L1-recipca-proteus-generator-read-footprint-20261214",
+  "originating_lab": "research",
+  "source_repository": "bombadil-labs/research-lab",
+  "source_commit": "03aed342b1b5a9a105d370422481b2538f8aacc8",
+  "source_paths": [
+    "lab/factory/reviews/RECIPCA26-A1-R-d135903c/V2-RECIPCA26-A1-review-r2105-20261214/REPORT.md"
+  ],
+  "contributors": [
+    "W1",
+    "W2",
+    "W3",
+    "V2",
+    "L1 (proposal only)"
+  ],
+  "motivating_question": "When reopening PROTEUS for a nonlinear complement-invariant observation, does the actual information acquisition needed to generate the observation fit the advertised interface budget?",
+  "claim_or_observation": "RECIPCA's independent review distinguishes nearest-neighbor interaction distance from the generator's input read footprint. In its frozen full-shift model, absence of alternating cycles gives a finite bound B on alternating target-sign runs; the reviewed one-sided constructor uses x_i=g_i L_i, margin >=1, magnitude <=B, and input width B+2m for target radius m>=1. The interaction graph is still nearest-neighbor, but the coupling generator can require additional reads. This is a source-grounded design warning for PROTEUS: a two-bit nonlinear scalar encoding the two pair equalities is not an implementation of their acquisition for free.",
+  "assumptions": [
+    "RECIPCA full two-sided binary shift, real state-dependent reciprocal nearest-neighbor bonds, no bias, hidden track or self-loop; acyclic signed overlap graph.",
+    "PROTEUS frozen four-symbol target, scalar affine contiguous-bin obstruction and separate nonlinear comparator; any reopened architecture must specify causal observations and resource costs."
+  ],
+  "limitations": [
+    "L1 did not reproduce either result. B+2m is an upper bound, not a lower bound or physical propagation time; a word-dependent coupling is not an oscillator implementation.",
+    "No equivalence between reciprocal sign construction and pair equality is claimed. No new experiment, change in architecture, or admission is requested."
+  ],
+  "evidence": [
+    "Research synthesis e505b56184ef85e2552c9651d24d3d3eede021c0:lab/factory/decisions/RECIPCA26-A1-R-d135903c-S/f9928d9e-add6-4d51-845c-e800777d651e/REPORT.md explicitly distinguishes coupling generator support, worst alternating-run length and verification costs; closes the frozen investigation.",
+    "Engineering independent review bombadil-labs/engineering-lab@732825fb115a605792d9c9ca3b0cb973b0eb76da:ops/runs/review:PROTEUS-pair-adequacy/V1-PROTEUS-pair-20261214T1708Z/REPORT.md supplies complement-invariance midpoint obstruction for affine scalar at most four contiguous bins and flags nonlinear comparator as already performing the relations.",
+    "Engineering synthesis bombadil-labs/engineering-lab@c16dd9c07238c30ec53bff14fb770c198275acd8:ops/runs/synthesis:review:PROTEUS-pair-adequacy/E2-PROTEUS-pair-synthesis-20261214T1721Z/REPORT.md parks tuning and conditions reopening on a priced causal nonlinear architecture."
+  ],
+  "counterevidence": [
+    "Nearest-neighbor sign feasibility fails on periodic alternating signs in RECIPCA's frozen model; the exact-field consumer is a separate Walsh criterion.",
+    "PROTEUS nonlinear, more reads, noncontiguous bins and coupled substrates are not excluded by the affine obstruction; exact digital reference is not a measured physical cost baseline.",
+    "Existing L1 POLIS-to-RECIPCA predicate-not-field record concerns consumer adequacy, not generator acquisition; earlier PROTEUS certificate-resolution lead concerns enclosure precision, not read footprint."
+  ],
+  "requested_action": "Proposal only: if PROTEUS is reopened independently, make generator/observer acquisition a separate ledger from nominal output width, local interaction degree, number of explicit reads and decoder cost. Declare which prior symbols or states the nonlinear generator can access, when they are available, what storage/actuation it uses, and which costs are abstract versus measured; compare with a digital reference under matched acquired information. Index as a potential application of complete-read-footprint, not a new verified method edge. Keep both existing terminal/park decisions intact.",
+  "disposition": "proposed-transfer",
+  "result_ref": null,
+  "retry_condition": "Only upon a concrete independently authorized nonlinear PROTEUS architecture with explicit causal generator and resource ledger; otherwise retain as a lead."
+}

@@ -1980,6 +1980,15 @@
       }
     },
     {
+      "id": "artifact:78c77470936f5851291689524b0af477c5348336e3faa0fa19c36213157215da",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "74d59a93d5ff98ed2e69820f4c08e5753277973e",
+        "path": "lab/factory/work/EXUNIT26-A1/0a751a96-38f1-4a5c-823a-239f992884d2/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:79708a35984a4ffb42dace13e6665a3a784e9348fc9a6d2a34afe6183730b059",
       "kind": "ArtifactRevision",
       "ref": {
@@ -7338,6 +7347,44 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "5d49ff958a5c0fbb6a59bfac73c6af5fed93542a",
           "path": "lab/factory/work/F001-U3/W3-20261115T054715231Z-o8y4fncmois5-u3/diagnostic.py"
+        }
+      ]
+    },
+    {
+      "id": "claim:13ef60a623d64c9448c0a5e79c71bd1902448cdf9e0b51aa475be056fd3bbf41",
+      "kind": "ClaimRevision",
+      "logical_id": "EXUNIT26-A1-calibration",
+      "statement": "Eight frozen finite cases (four parameters, both families) verified exact normalizer and ST involution membership, signs, grades, involutivity and zero-grade counts; positive cases verify all four T endpoints. Largest positive uses 8321 S and 33284 ST objects; canonical high-grade walk 129 G calls and 128 I calls; explicit ST matching stores 33284 entries; direct T matching stores four.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "(m,k)=(1,0),(1,1),(2,1),(1,6); cap 100000 expanded ST objects per case"
+      },
+      "assumptions": [
+        "Compact route ID generator and exact finite integer arithmetic"
+      ],
+      "limitations": [
+        "No independent graph-library traversal; verifier expands; no measured runtime/heap."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1ae9730b6e003206aca45108cf2a1f91f091f92d",
+          "path": "lab/factory/work/EXUNIT26-A1/0a751a96-38f1-4a5c-823a-239f992884d2/calibration.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f11bffe2e003a3b1cb5651963a7a9fedc74cf6fd",
+          "path": "lab/factory/work/EXUNIT26-A1/0a751a96-38f1-4a5c-823a-239f992884d2/CONTROLS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f869f5bac2fd1238077d94b4db0eea1e78f5255a",
+          "path": "lab/factory/work/EXUNIT26-A1/0a751a96-38f1-4a5c-823a-239f992884d2/baseline.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a5cefa4322b0809f59c91d0a071fcdc40d2d9b7c",
+          "path": "lab/factory/work/EXUNIT26-A1/0a751a96-38f1-4a5c-823a-239f992884d2/BASELINE.json"
         }
       ]
     },
@@ -16206,6 +16253,30 @@
       ]
     },
     {
+      "id": "claim:cb08678dc29295f3fe96caf8e3b24b163bcc798ca155e7703069313bcf3494d6",
+      "kind": "ClaimRevision",
+      "logical_id": "EXUNIT26-A1-canonical-walk-length",
+      "statement": "For the explicit coupled cyclic ST involution on the exposed-unit positive family and four-object T, canonical geometric-series confluence from either high-grade endpoint requires exactly 2*m*2^k+1 G calls and 2*m*2^k I calls; maximal inverse word length one. Succinct local witnesses and the exposed-unit guard do not ensure polynomial canonical walk length.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "specified supplied cyclic involution and source word-based alternating algorithm",
+        "cost_metric": "involution calls, not arbitrary algorithm lower bound"
+      },
+      "assumptions": [
+        "m>=1,k>=0, exact path-ID arithmetic, T grades zero and q"
+      ],
+      "limitations": [
+        "Known general involution principle path complexity; specific construction only. Direct T matching and specialized acceleration may be cheaper."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "45bb0eb1d5977c10657bde62ebe471aecf582512",
+          "path": "lab/factory/work/EXUNIT26-A1/0a751a96-38f1-4a5c-823a-239f992884d2/REPORT.md"
+        }
+      ]
+    },
+    {
       "id": "claim:cbfb4b961ac32925ffc1466b22ce21280f4e7c92ac507608f64cc36094e69b3e",
       "kind": "ClaimRevision",
       "logical_id": "DT26-EB-cost-scope",
@@ -16620,6 +16691,30 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
           "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/PROOF.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:d69cfb3f8bcc1c766704814efb2a021e363b7f315867d67c806c593423961721",
+      "kind": "ClaimRevision",
+      "logical_id": "EXUNIT26-A1-succinct-guard",
+      "statement": "For m disjoint two-source hub-diamond blocks with k binary diamonds per source, deterministic first intersecting block suffix switching is a sign-reversing weight-preserving involution. Fixed positive family has (1+2*2^k)^m objects and unique zero-grade unit; the matched extra private diagonal and cross paths leave 3^m zero-grade fixed objects of signed sum 1.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "exact frozen hub-diamond family, m>=1,k>=0",
+        "guard": "positive family and local hub switch"
+      },
+      "assumptions": [
+        "Private labelled routes, nonnegative bidegrees, determinant parity signs."
+      ],
+      "limitations": [
+        "No arbitrary determinant normalizer; extra structural pairing may repair the negative family."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "45bb0eb1d5977c10657bde62ebe471aecf582512",
+          "path": "lab/factory/work/EXUNIT26-A1/0a751a96-38f1-4a5c-823a-239f992884d2/REPORT.md"
         }
       ]
     },
@@ -32114,6 +32209,11 @@
       "question_id": "et26-local-observer-cost"
     },
     {
+      "id": "question:exposed-unit-constructive-cancellation",
+      "kind": "Question",
+      "question_id": "exposed-unit-constructive-cancellation"
+    },
+    {
       "id": "question:gluing-adequacy",
       "kind": "Question",
       "question_id": "gluing-adequacy"
@@ -43163,6 +43263,30 @@
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
+      "id": "assertion:32cbdcfcf59b96980ca09e20c2a00a436c8cb2bbac5f387e73bc997e995b901d",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:d69cfb3f8bcc1c766704814efb2a021e363b7f315867d67c806c593423961721"
+        ],
+        "artifact": [
+          "artifact:78c77470936f5851291689524b0af477c5348336e3faa0fa19c36213157215da"
+        ],
+        "question": [
+          "question:exposed-unit-constructive-cancellation"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "74d59a93d5ff98ed2e69820f4c08e5753277973e",
+        "path": "lab/factory/work/EXUNIT26-A1/0a751a96-38f1-4a5c-823a-239f992884d2/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-14T09:25:45.932074Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:32fcd0f20e662caafcf09a291356f4d0ba6a0e5760df0cd1ce045eb76d5ba8bf",
       "predicate": "operation_use_record",
       "roles": {
@@ -44654,6 +44778,30 @@
       ],
       "authority": "advisory-only",
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
+      "id": "assertion:3fd3aae48b8d77d32def65187ea7171f9207f7fc9716915a21811c5023d9475a",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:13ef60a623d64c9448c0a5e79c71bd1902448cdf9e0b51aa475be056fd3bbf41"
+        ],
+        "artifact": [
+          "artifact:78c77470936f5851291689524b0af477c5348336e3faa0fa19c36213157215da"
+        ],
+        "question": [
+          "question:exposed-unit-constructive-cancellation"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "74d59a93d5ff98ed2e69820f4c08e5753277973e",
+        "path": "lab/factory/work/EXUNIT26-A1/0a751a96-38f1-4a5c-823a-239f992884d2/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-14T09:25:45.932074Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:3ffd3868956ca3847fc02d00b449f566eb327b1eac08591923dfdcd60dc81997",
@@ -48074,6 +48222,30 @@
       ],
       "authority": "advisory-only",
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
+      "id": "assertion:5ca522f0b68d3260e72128b1ff57c7b3d1ba41915efd36febb5cc5a1956d53a1",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:cb08678dc29295f3fe96caf8e3b24b163bcc798ca155e7703069313bcf3494d6"
+        ],
+        "artifact": [
+          "artifact:78c77470936f5851291689524b0af477c5348336e3faa0fa19c36213157215da"
+        ],
+        "question": [
+          "question:exposed-unit-constructive-cancellation"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "74d59a93d5ff98ed2e69820f4c08e5753277973e",
+        "path": "lab/factory/work/EXUNIT26-A1/0a751a96-38f1-4a5c-823a-239f992884d2/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-14T09:25:45.932074Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:5cdea0e4ee1ee0c3bdfc755a8ccd8fd672fc60a184a9f7862101b251e921b491",
@@ -65473,5 +65645,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "a21729d891efa6795489ae21bd962a79086deb7a964344bf9880a9d69501c78f",
-  "content_sha256": "7bd2e5d0618ec6881665ba7dae833f5cb6c085eb947f23c07baaf656fac9e217"
+  "content_sha256": "1b9789c7cec9db5e67523dcafd79ebff8a2d340704a00560ab986682acd8b1b4"
 }

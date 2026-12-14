@@ -1,13 +1,14 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-14T11:07:44.951387+00:00; trusted main: 6aa8eb20ff5c5efaaa18e1bb322bd976b28e7cb5; canonical revision: 2073
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/973923bb5adb93ec477066d43293e9e57ae9293e/lab/factory/POOL.json) · state updated 2026-12-14T11:06:52.639931Z
-Mode: running; approval gate: awaiting_selection
+Observed UTC: 2026-12-14T11:10:57.592606+00:00; trusted main: 6aa8eb20ff5c5efaaa18e1bb322bd976b28e7cb5; canonical revision: 2075
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/8822f50d8c62de93f2da6fc27c95ba8ba5f2687c/lab/factory/POOL.json) · state updated 2026-12-14T11:10:09.090319Z
+Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
 | maint:CURATOR-open-f6fba904-b6a8-8327-b386-34f8ce4eb596-r2056 / graph-validation | maintenance / ready | Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation. | — |
+| plan:relative-star-refinement-interface:W1-select-RELSTAR26-A-r2073-5ad57205 / relative-star-refinement-interface | plan / ready | For pairs of smooth rank-three fans with the same support and a designated common subfan P, when can a common smooth refinement be obtained by ordinary star subdivisions while leaving P itself unchanged, rather than mere | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - EXUNIT26-A1-R-74d59a93-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/d7f379f6ca31ac940c71217f04a22a7d04030d44/lab/factory/decisions/EXUNIT26-A1-R-74d59a93-S/d2e3ef5f-4f9e-47df-a91c-a803f84e65e3/REPORT.md)
@@ -22,12 +23,12 @@ Mode: running; approval gate: awaiting_selection
 - ORIENT26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/2a83086438a69221f400fed9ebe138238f973688/lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: awaiting_selection
+Gate: approved
 - RELSTAR26-A: For pairs of smooth rank-three fans with the same support and a designated common subfan P, when can a common smooth refinement be obtained by ordinary star subdivisions while leaving P itself unchanged, rather than merely inducing identical subdivisions of P? Seek an explicit relative construction 
 
 ## Operational health and decisions
-Active review debt: 0; unresolved effects: 2.
-Task status counts: {'completed': 617, 'cancelled': 4, 'ready': 1}.
+Active review debt: 0; unresolved effects: 1.
+Task status counts: {'completed': 617, 'cancelled': 4, 'ready': 2}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

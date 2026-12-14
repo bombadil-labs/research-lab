@@ -1,0 +1,102 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "task_id": "RELSTAR26-A1",
+  "question_id": "relative-star-refinement-interface",
+  "claims": [
+    {
+      "id": "RELSTAR26-A1-sign-guard",
+      "statement": "For a face-closed protected common subfan P, a sequence of smooth edge stars at strictly mixed edges for specified linear forms preserves P if every protected cone is sign-compatible for every form. A mixed protected edge makes a globally adapted endpoint retaining P impossible.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "smooth fans, prescribed mixed-edge adaptation route"
+      },
+      "assumptions": [
+        "P is a common face-closed subfan; stars at edges with strictly opposite signs"
+      ],
+      "limitations": [
+        "Does not obstruct all relative refinements; cannot assume preliminary alignment moves preserve P"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "8e51ad841011e60e430ac8354ed7c8cb7a59958a",
+          "path": "lab/factory/work/RELSTAR26-A1/4769f0b4-1bbe-4ba3-87e5-81bd4c4947a3/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "RELSTAR26-A1-cap-one",
+      "statement": "For prealigned cap-one anchored overlap chains, the source grid forms z-i x-j y are nonpositive on the common base face (and the optional common negative cone), so the source mixed-edge completion preserves this protected subfan.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "prealigned cap-one anchored overlap chains"
+      },
+      "assumptions": [
+        "Source cap-one strip completion hypotheses; missing side-chain stars independently avoid P"
+      ],
+      "limitations": [
+        "Not a general relative factorization theorem; family is known in prior art"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "8e51ad841011e60e430ac8354ed7c8cb7a59958a",
+          "path": "lab/factory/work/RELSTAR26-A1/4769f0b4-1bbe-4ba3-87e5-81bd4c4947a3/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "22158025bbc1ff9d4b16a638840edbdb2b654eaa",
+          "path": "lab/factory/work/RELSTAR26-A1/4769f0b4-1bbe-4ba3-87e5-81bd4c4947a3/SOURCES.json"
+        }
+      ]
+    },
+    {
+      "id": "RELSTAR26-A1-replay",
+      "statement": "All seven frozen positive controls have exact common smooth endpoints with protected subfan unchanged. The negative control has a mixed protected edge despite identical input fans, so the full grid route is unnecessarily restrictive.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "frozen finite control instances"
+      },
+      "assumptions": [
+        "Common base fans; exact integer ordinary-star replay"
+      ],
+      "limitations": [
+        "Not an exhaustive search or general arbitrary-input verifier"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ff9f594256b6b163dc412a5334a7381b81f7e260",
+          "path": "lab/factory/work/RELSTAR26-A1/4769f0b4-1bbe-4ba3-87e5-81bd4c4947a3/replay.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "5549420681bcc492e39775e7655df3548e3d6037",
+          "path": "lab/factory/work/RELSTAR26-A1/4769f0b4-1bbe-4ba3-87e5-81bd4c4947a3/CONTROL-RESULTS.json"
+        }
+      ]
+    },
+    {
+      "id": "RELSTAR26-A1-cost-bound",
+      "statement": "Anchored overlap chains of lengths n,m force nm distinct intersection rays plus missing side rays in any common refinement, yielding ordinary-star lower bounds m+nm and n+nm from the two inputs. The (1,1) control attains both.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "anchored overlap chain family"
+      },
+      "assumptions": [
+        "Both input fans must be refined; ordinary stars add one ray and retain previous rays"
+      ],
+      "limitations": [
+        "Larger bounds need not be sharp; smoothness may force extra rays"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "9c91a672e17de7820e54b9431ea1bc57050868cb",
+          "path": "lab/factory/work/RELSTAR26-A1/4769f0b4-1bbe-4ba3-87e5-81bd4c4947a3/COST-BOUND.md"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

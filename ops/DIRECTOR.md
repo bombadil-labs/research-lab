@@ -1,7 +1,7 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-14T19:01:35.639563+00:00; trusted main: 9a9b384e871d35945596f1cc7886ddeb638dfcf6; canonical revision: 2114
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/e1d5820e6222b21b59706b7514ab9f689ef9f64c/lab/factory/POOL.json) · state updated 2026-12-14T19:00:27.881448Z
+Observed UTC: 2026-12-14T19:04:07.066487+00:00; trusted main: 9a9b384e871d35945596f1cc7886ddeb638dfcf6; canonical revision: 2114
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/e50738ac833b688cb79660f14e829dca5e1d1dad/lab/factory/POOL.json) · state updated 2026-12-14T19:00:27.881448Z
 Mode: running; approval gate: preparing_proposal
 
 ## Active portfolio and review debt

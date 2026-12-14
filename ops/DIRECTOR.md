@@ -1,13 +1,14 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-14T10:48:14.356433+00:00; trusted main: 6aa8eb20ff5c5efaaa18e1bb322bd976b28e7cb5; canonical revision: 2071
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/68de7ad47055b613521cae466842c5008a430068/lab/factory/POOL.json) · state updated 2026-12-14T10:44:02.961512Z
-Mode: running; approval gate: approved
+Observed UTC: 2026-12-14T11:02:18.713385+00:00; trusted main: 6aa8eb20ff5c5efaaa18e1bb322bd976b28e7cb5; canonical revision: 2072
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/9e5cd2e7725774b906ecc18a1474a3073b50d85c/lab/factory/POOL.json) · state updated 2026-12-14T11:01:07.302852Z
+Mode: running; approval gate: preparing_proposal
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
 | maint:CURATOR-open-f6fba904-b6a8-8327-b386-34f8ce4eb596-r2056 / graph-validation | maintenance / ready | Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation. | — |
+| ideate:W1-ideate-20261214-5ad57205 /  | ideate / running | Exact scoped review | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - EXUNIT26-A1-R-74d59a93-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/d7f379f6ca31ac940c71217f04a22a7d04030d44/lab/factory/decisions/EXUNIT26-A1-R-74d59a93-S/d2e3ef5f-4f9e-47df-a91c-a803f84e65e3/REPORT.md)
@@ -22,13 +23,11 @@ Mode: running; approval gate: approved
 - ORIENT26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/2a83086438a69221f400fed9ebe138238f973688/lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: approved
-- EXUNIT26-A: When a signed combinatorial scalar is represented by a structured product, sum or determinant rather than an expanded list, can we construct an explicit, verifiable cancellation witness exposing a unit and use it to divide a supplied signed-object cancellation, with meaningful bounds on work and int
-- DECMEM26-A: Can a finite reversible Markov chain have an exactly closed coarse observable and a provably slow hidden mode that is either indispensable or useless depending on the future operation, and can a consumer-relative minimal summary be constructed with a quantitative horizon-dependent decision certifica
+Gate: preparing_proposal
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 616, 'cancelled': 4, 'ready': 1}.
+Task status counts: {'completed': 616, 'cancelled': 4, 'ready': 1, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

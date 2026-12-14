@@ -1,14 +1,14 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-14T13:12:04.436755+00:00; trusted main: 42cb5687080e848e111a2c4dde0e2d9e50c8d27c; canonical revision: 2086
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/45b77e8371ec91e88670870733cdbd903bd17b79/lab/factory/POOL.json) · state updated 2026-12-14T13:09:09.168342Z
+Observed UTC: 2026-12-14T13:20:06.632627+00:00; trusted main: 42cb5687080e848e111a2c4dde0e2d9e50c8d27c; canonical revision: 2087
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/4f4300a1f6754612d31fe926daa4248b535f5a0f/lab/factory/POOL.json) · state updated 2026-12-14T13:19:02.336832Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
 | maint:CURATOR-open-f6fba904-b6a8-8327-b386-34f8ce4eb596-r2056 / graph-validation | maintenance / ready | Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation. | — |
-| RELSTAR26-A2 / relative-star-refinement-interface | research / ready | Investigate block-local ordinary smooth star adaptation for prealigned cap-one staircase fans with common protected interior diagonals, using exact frozen packet and its source/stop/cost gates. | — |
+| RELSTAR26-A2 / relative-star-refinement-interface | research / running | Investigate block-local ordinary smooth star adaptation for prealigned cap-one staircase fans with common protected interior diagonals, using exact frozen packet and its source/stop/cost gates. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - RELSTAR26-A1-R-34426895-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/f258d94cce43405a225f671ba2b5871b23b3729d/lab/factory/decisions/RELSTAR26-A1-R-34426895-S/23246987-d541-43d9-b0b8-d4fed7e4bf45/REPORT.md)
@@ -28,7 +28,7 @@ Gate: approved
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 621, 'cancelled': 4, 'ready': 2}.
+Task status counts: {'completed': 621, 'cancelled': 4, 'ready': 1, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

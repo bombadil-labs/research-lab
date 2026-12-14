@@ -641,8 +641,12 @@ def host_facts(api,command,state,control,source,coordination_commit=None):
     if (control.get('admission_provenance_policy')==provenance_policy
             and command.get('type') in ADMISSIONS):
         source={**source,'admission_provenance_policy':provenance_policy}
+    # New public-lab admissions use a public, noncredential fencing identity.
+    # The historical field name is retained for existing receipt/replay adapters.
+    public_fence = control.get('workforce',{}).get('public_fence_ids') is True
+    fence = ('fence-'+digest({'source':source,'command_id':command['id']})) if public_fence else secrets.token_hex(20)
     f=Facts(now=now(),control=control,intake=tuple((seeds or {}).get('seeds',[])),
-            lease_token=secrets.token_hex(20),command_ref=source)
+            lease_token=fence,command_ref=source)
     kind=command.get('type');data=command.get('data',{})
     if kind in {'claim','speculate'}:
         from visitors import command_lanes,assignments

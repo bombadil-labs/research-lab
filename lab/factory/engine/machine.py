@@ -246,12 +246,14 @@ def capacity(s, t, control, worker=None):
         visitor_limit = budget['max_running_visitor_tasks']
         require(type(visitor_limit) is int and 1 <= visitor_limit <= 3,
                 'Only one to three separate visitor review slots are supported')
+        from standing_reviewers import is_member as standing_member
         def visitor_review(candidate, identity):
             record = s['workers'].get(identity, {})
-            return (record.get('role') == 'visitor' and
-                    bound_target(candidate, record.get('grant') or {}))
+            return ((record.get('role') == 'visitor' and
+                    bound_target(candidate, record.get('grant') or {})) or
+                    (candidate.get('kind') == 'review' and standing_member(s,control,identity)))
         identity = worker if worker is not None else (t.get('owner') or {}).get('worker_id')
-        if s['workers'].get(identity, {}).get('role') == 'visitor':
+        if s['workers'].get(identity, {}).get('role') in {'visitor','standing-reviewer'}:
             require(visitor_review(t, identity), 'Visitor capacity is review-only and task-bound')
             used = sum(visitor_review(x, a.get('worker_id')) for x, a in occupants)
             return used, visitor_limit, 'visitor'
@@ -683,6 +685,9 @@ def apply(old,c,p,f):
     visitor_registration=visitor_gate(old,c,p,f)
     s=deepcopy(old); m=s['_engine']; typ=c.get('type'); now=dt(f.now)
     if visitor_registration: s['workers'][p.worker]=visitor_registration
+    from standing_reviewers import gate as standing_gate
+    standing_registration=standing_gate(old,c,p,f)
+    if standing_registration: s['workers'][p.worker]=standing_registration
     before=m['mode']; data=c.get('data',{})
     require(isinstance(data,dict),'Data must be object')
     effects=[]; response={}

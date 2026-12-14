@@ -61,6 +61,8 @@ def attach(old, state, command, principal, facts, response):
         if key in previous or owner.get('worker_id') != principal.worker:
             continue
         automation = facts.control.get('workers', {}).get(principal.worker)
+        if facts.control.get('standing_reviewers',{}).get('enabled') is True:
+            automation = facts.control['standing_reviewers'].get('reviewers',{}).get(principal.worker,{}).get('automation_id',automation)
         if principal.worker == 'CURATOR':
             automation = facts.control.get('cultivation', {}).get('automation_id')
         elif principal.worker == 'HEALTH':

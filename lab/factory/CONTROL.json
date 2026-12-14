@@ -24,7 +24,8 @@
     "allowed_kinds": [
       "reconcile"
     ],
-    "daily_approximate_time": "08:00 America/New_York"
+    "daily_approximate_time": "08:00 America/New_York",
+    "schedule_retired": true
   },
   "budgets": {
     "worker_slots": 3,
@@ -83,7 +84,7 @@
     "completion_state": "awaiting_selection (parallel proposal policy); legacy global gates retain awaiting_approval",
     "notify": "Report the accepted bounded slate and delegated selection with rationale; request a decision only when outside standing authority. Dedupe by proposal ID; tool acknowledgement is not proof of user delivery.",
     "suspend_after_verified_gate": "Legacy global approval gates only. Parallel preparing_proposal/awaiting_selection preserves worker, curator and visitor execution; do not suspend jobs for a new-research selection slate.",
-    "daily_health_remains_enabled": true,
+    "daily_health_remains_enabled": false,
     "notification_recovery_attempts": 1,
     "resume_authority": "Named resident workers may select one frozen option from a running parallel awaiting_selection gate under proposal_selection version 1. Other approval holds and new scope retain the applicable user/front-desk authority.",
     "no_automatic_reideation_while_waiting": true,
@@ -93,7 +94,7 @@
   },
   "notifications": {
     "workers": "Meaningful reviewed findings, urgent blockers and recorded delegated proposal choices at exhaustion; routine claims/idle wakes stay in Git/dashboard. On a concrete operational stall, perform authorized immediate recovery and then report the observed result and any permanent adjustment needed; do not repeat idle blocker notices without attempting a permitted repair.",
-    "daily_reconciler": "Daily compact health/research digest; recognize legacy or manual approval pauses, verify residents apply the enabled delegated-selection policy to eligible bounded slates, recover missing notification once, and preserve actual role and scheduling authority.",
+    "daily_reconciler": "Legacy daily schedule retired; L1 performs bounded observational health checks. Existing privileged recovery remains through the trusted gateway.",
     "weekly": "Portfolio review included in daily pass once per week"
   },
   "scientific_status": "No selected-law physical exponential clustering or mass-gap proof established.",
@@ -103,7 +104,7 @@
     "p2_generic_symmetry_formalization": "retired upstream duplicate",
     "prediction_watch": "untouched"
   },
-  "enforcement_note": "Cooperative optimistic Git concurrency and recorded budgets; not a hard scheduler/token/spend quota or guaranteed fresh conversation per wake. Front desk controls this file, with the narrow standing visitor-provisioning exception in RECOVERY_POLICY.md. Final ideation exception permits only suspension of registered worker jobs after verified awaiting_approval, never autonomous restart. The explicit November 25 cultivation authorization adds one separately registered maintenance automation with only the narrow scheduling authority in engine/CULTIVATION.md. The later explicit November 25 separate-pool authorization gives maintenance one independent admission slot; max_running_tasks=3 applies to ordinary work, including Graph Validation experiments/reviews, and the two-science cap remains. No worker schedule or model changes. The explicit November 26 swarm authorization adds at most three separately admitted, task-bound independent visitor method reviews; ordinary and maintenance limits remain unchanged. The historical swarm was front-desk provisioned; the November 27 standing authorization adds named delegated provisioners. Myk's November 27 standing operational recovery authorization permits bounded immediate repairs and fresh visitor provisioning for blocked exact reviews, followed by a report of changes and permanent adjustments. The later November 27 proposal-selection delegation permits named ordinary workers to choose one bounded accepted standing-question option through select_proposal and report it; it does not grant legacy hold resumption or scheduler changes. Myk's December 3 visitor-first authorization routes ready exact reviews to fresh visitors, with eligible resident fallback for actual visitor unavailability. Existing visitor/ordinary/maintenance capacities and all schedules, models and scientific budgets remain.",
+  "enforcement_note": "Cooperative optimistic Git concurrency and recorded budgets; not a hard scheduler/token/spend quota or guaranteed fresh conversation per wake. Front desk controls this file, with the narrow standing visitor-provisioning exception in RECOVERY_POLICY.md. Final ideation exception permits only suspension of registered worker jobs after verified awaiting_approval, never autonomous restart. The explicit November 25 cultivation authorization adds one separately registered maintenance automation with only the narrow scheduling authority in engine/CULTIVATION.md. The later explicit November 25 separate-pool authorization gives maintenance one independent admission slot; max_running_tasks=3 applies to ordinary work, including Graph Validation experiments/reviews, and the two-science cap remains. No worker schedule or model changes. The explicit November 26 swarm authorization adds at most three separately admitted, task-bound independent visitor method reviews; ordinary and maintenance limits remain unchanged. The historical swarm was front-desk provisioned; the November 27 standing authorization adds named delegated provisioners. Myk's November 27 standing operational recovery authorization permits bounded immediate repairs and fresh visitor provisioning for blocked exact reviews, followed by a report of changes and permanent adjustments. The later November 27 proposal-selection delegation permits named ordinary workers to choose one bounded accepted standing-question option through select_proposal and report it; it does not grant legacy hold resumption or scheduler changes. Myk's December 3 visitor-first authorization routes ready exact reviews to fresh visitors, with eligible resident fallback for actual visitor unavailability. Existing visitor/ordinary/maintenance capacities and all schedules, models and scientific budgets remain.\n2026-12-14: R1–R3 retain W1–W3 canonical identities and command lanes, not fresh contributor identities. Standing reviewers V1–V3 have independent local review capacity shared with the existing maximum of three optional visitor admissions. No dynamic spawning on the ordinary path. See ops/WORKFORCE.md. Legacy public token fields carry only noncredential public fences for new host admissions.",
   "cultivation": {
     "worker_id": "CURATOR",
     "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
@@ -517,7 +518,7 @@
       "date": "2026-11-27",
       "decision_ref": "current-chat:2026-11-27:Myk:standing-immediate-recovery-and-visitors",
       "user_words": "Let’s always spin up visitors when reviews are blocked, and then yeah, as you advise. Any time you notice that we are stuck, please take the initiative to make any immediate changes to get us unstuck and then ping me about making permanent adjustments, yeah?",
-      "enabled": true,
+      "enabled": false,
       "scope": "Fresh one-shot visitors for blocked existing exact review obligations; record actual independent execution, exact target, contributor exclusions and accepted gateway admission. Existing visitor capacity and research authorizations remain.",
       "delegated_provisioners": [
         "FRONT_DESK",
@@ -552,7 +553,7 @@
     },
     "review_dispatch": {
       "version": 1,
-      "enabled": true,
+      "enabled": false,
       "mode": "visitor-first",
       "authorization_date": "2026-12-03",
       "decision_ref": "current-chat:2026-12-03:Myk:visitor-first-review-backlog",
@@ -575,7 +576,8 @@
     "proposal_only": true,
     "experiments_allowed": false,
     "capacity": "Separate nonexperimental literature-intake feed; no POOL research or maintenance slot, no research activation or review debt.",
-    "pause": "Global/manual pause and disabled CONTROL/ADMISSION stop scanning and ingestion. Approval holds permit proposal-only scans. Front desk alone changes this schedule."
+    "pause": "Global/manual pause and disabled CONTROL/ADMISSION stop scanning and ingestion. Approval holds permit proposal-only scans. Front desk alone changes this schedule.",
+    "schedule_retired": true
   },
   "operational_recovery": {
     "enabled": true,
@@ -630,5 +632,67 @@
     "user_words": "Same for graph cultivation tbh, it seems stalled too and that’s a thing where it could be zipping",
     "policy": "main:lab/factory/engine/CULTIVATION_DISPATCH.md",
     "scope": "Hourly passes while genuine eligible cultivation inventory remains; bypass only matching normal completion gates for fresh backlog, align normal cadence to acknowledged actual scheduler phase, and project current inventory. Preserve one CURATOR, one unit per actual run, recovery backoff, independent reviews, existing scope and effort limits."
+  },
+  "workforce": {
+    "schema": "bombadil-workforce-v1",
+    "version": 1,
+    "policy": "ops/WORKFORCE.md",
+    "public_fence_ids": true,
+    "review_dispatch": "standing-reviewers",
+    "research_display_ids": {
+      "W1": "R1",
+      "W2": "R2",
+      "W3": "R3"
+    },
+    "librarian_display_id": "L1",
+    "rolling_portfolio_targets": {
+      "continuation": 50,
+      "exploration": 30,
+      "obstacle": 20
+    },
+    "retired_schedules": [
+      "HEALTH",
+      "SCOUT",
+      "legacy-state-audit"
+    ],
+    "authority": "2026-12-14 dual-lab operating mandate; existing science and holds preserved"
+  },
+  "standing_reviewers": {
+    "version": 1,
+    "enabled": true,
+    "max_concurrent": 3,
+    "allow_resident_fallback": false,
+    "reviewers": {
+      "V1": {
+        "automation_id": "6af814b171a88191a4ec6f892ae43e41",
+        "legacy_aliases": [
+          "D",
+          "YM-D",
+          "YM Lab D",
+          "Referee"
+        ],
+        "context_policy": "reused-distinct-scheduler-conversation",
+        "legacy_role": "YM Lab D — Referee"
+      },
+      "V2": {
+        "automation_id": "6af815c183508191b0f8206297b4c41c",
+        "legacy_aliases": [
+          "D",
+          "YM-D",
+          "YM D",
+          "Adversarial Review"
+        ],
+        "context_policy": "reused-distinct-scheduler-conversation",
+        "legacy_role": "YM D · Adversarial Review"
+      },
+      "V3": {
+        "automation_id": "Automation_1bb71294072081918f3d7aad85b9b60d",
+        "legacy_aliases": [
+          "VISITOR-pilot-01"
+        ],
+        "context_policy": "reused-distinct-scheduler-conversation",
+        "legacy_role": "VISITOR-pilot-01"
+      }
+    }
   }
 }

@@ -1,16 +1,16 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-14T10:40:56.444213+00:00; trusted main: 6aa8eb20ff5c5efaaa18e1bb322bd976b28e7cb5; canonical revision: 2070
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/4c4c0c1af5b50f0898067e43ab3d88af9f151ed8/lab/factory/POOL.json) · state updated 2026-12-14T10:40:04.846775Z
+Observed UTC: 2026-12-14T10:48:14.356433+00:00; trusted main: 6aa8eb20ff5c5efaaa18e1bb322bd976b28e7cb5; canonical revision: 2071
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/68de7ad47055b613521cae466842c5008a430068/lab/factory/POOL.json) · state updated 2026-12-14T10:44:02.961512Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
 | maint:CURATOR-open-f6fba904-b6a8-8327-b386-34f8ce4eb596-r2056 / graph-validation | maintenance / ready | Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation. | — |
-| EXUNIT26-A1-R-74d59a93-S / exposed-unit-constructive-cancellation | synthesis / running | Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
+- EXUNIT26-A1-R-74d59a93-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/d7f379f6ca31ac940c71217f04a22a7d04030d44/lab/factory/decisions/EXUNIT26-A1-R-74d59a93-S/d2e3ef5f-4f9e-47df-a91c-a803f84e65e3/REPORT.md)
 - EXUNIT26-A1-R-74d59a93: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/f2f92481bde8a488c62d1a458df8c2ad51dfe63a/lab/factory/reviews/EXUNIT26-A1-R-74d59a93/abe58e59-fc7b-4a78-ac42-a8237be4c1e5/REPORT.md)
 - EXUNIT26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/74d59a93d5ff98ed2e69820f4c08e5753277973e/lab/factory/work/EXUNIT26-A1/0a751a96-38f1-4a5c-823a-239f992884d2/REPORT.md)
 - method-review:1eb34b482eb8df6fa3272513: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/56441f8bd1bbda0f1e1bdaecc7fa8ed76ffdac72/lab/factory/reviews/method-review:1eb34b482eb8df6fa3272513/8369ff48-36d0-4196-bc8e-996e80d5099a/REPORT.md)
@@ -20,7 +20,6 @@ Mode: running; approval gate: approved
 - ORIENT26-A1-R-2a830864-S: supported-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/41add4f5efd83849e695fc972294a40b2c83634a/lab/factory/decisions/ORIENT26-A1-R-2a830864-S/03cb31be-dd70-4cb3-8638-1aa18811eb47/REPORT.md)
 - ORIENT26-A1-R-2a830864: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/f723f2f3b122ee99f763a59b748561f0075470f1/lab/factory/reviews/ORIENT26-A1-R-2a830864/W2-ORIENT26-A1-review-68a3798d-c612-4ed0-9ae5-a9be6016df57/REPORT-v2.md)
 - ORIENT26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/2a83086438a69221f400fed9ebe138238f973688/lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/REPORT.md)
-- STEPND26-A1-R-4f0fc7d0-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/577c99fe7a9da7e1f87a1df13aca3156f436c39d/lab/factory/decisions/STEPND26-A1-R-4f0fc7d0-S/13490a1b-6ed1-4b36-8ac3-7032cc989f6e/REPORT.md)
 
 ## Pending proposals / opportunity
 Gate: approved
@@ -29,7 +28,7 @@ Gate: approved
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 615, 'cancelled': 4, 'ready': 1, 'running': 1}.
+Task status counts: {'completed': 616, 'cancelled': 4, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

@@ -1,0 +1,88 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "task_id": "EXUNIT26-A1",
+  "question_id": "exposed-unit-constructive-cancellation",
+  "claims": [
+    {
+      "id": "EXUNIT26-A1-succinct-guard",
+      "statement": "For m disjoint two-source hub-diamond blocks with k binary diamonds per source, deterministic first intersecting block suffix switching is a sign-reversing weight-preserving involution. Fixed positive family has (1+2*2^k)^m objects and unique zero-grade unit; the matched extra private diagonal and cross paths leave 3^m zero-grade fixed objects of signed sum 1.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "exact frozen hub-diamond family, m>=1,k>=0",
+        "guard": "positive family and local hub switch"
+      },
+      "assumptions": [
+        "Private labelled routes, nonnegative bidegrees, determinant parity signs."
+      ],
+      "limitations": [
+        "No arbitrary determinant normalizer; extra structural pairing may repair the negative family."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "45bb0eb1d5977c10657bde62ebe471aecf582512",
+          "path": "lab/factory/work/EXUNIT26-A1/0a751a96-38f1-4a5c-823a-239f992884d2/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "EXUNIT26-A1-canonical-walk-length",
+      "statement": "For the explicit coupled cyclic ST involution on the exposed-unit positive family and four-object T, canonical geometric-series confluence from either high-grade endpoint requires exactly 2*m*2^k+1 G calls and 2*m*2^k I calls; maximal inverse word length one. Succinct local witnesses and the exposed-unit guard do not ensure polynomial canonical walk length.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "specified supplied cyclic involution and source word-based alternating algorithm",
+        "cost_metric": "involution calls, not arbitrary algorithm lower bound"
+      },
+      "assumptions": [
+        "m>=1,k>=0, exact path-ID arithmetic, T grades zero and q"
+      ],
+      "limitations": [
+        "Known general involution principle path complexity; specific construction only. Direct T matching and specialized acceleration may be cheaper."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "45bb0eb1d5977c10657bde62ebe471aecf582512",
+          "path": "lab/factory/work/EXUNIT26-A1/0a751a96-38f1-4a5c-823a-239f992884d2/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "EXUNIT26-A1-calibration",
+      "statement": "Eight frozen finite cases (four parameters, both families) verified exact normalizer and ST involution membership, signs, grades, involutivity and zero-grade counts; positive cases verify all four T endpoints. Largest positive uses 8321 S and 33284 ST objects; canonical high-grade walk 129 G calls and 128 I calls; explicit ST matching stores 33284 entries; direct T matching stores four.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "(m,k)=(1,0),(1,1),(2,1),(1,6); cap 100000 expanded ST objects per case"
+      },
+      "assumptions": [
+        "Compact route ID generator and exact finite integer arithmetic"
+      ],
+      "limitations": [
+        "No independent graph-library traversal; verifier expands; no measured runtime/heap."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1ae9730b6e003206aca45108cf2a1f91f091f92d",
+          "path": "lab/factory/work/EXUNIT26-A1/0a751a96-38f1-4a5c-823a-239f992884d2/calibration.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f11bffe2e003a3b1cb5651963a7a9fedc74cf6fd",
+          "path": "lab/factory/work/EXUNIT26-A1/0a751a96-38f1-4a5c-823a-239f992884d2/CONTROLS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f869f5bac2fd1238077d94b4db0eea1e78f5255a",
+          "path": "lab/factory/work/EXUNIT26-A1/0a751a96-38f1-4a5c-823a-239f992884d2/baseline.js"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a5cefa4322b0809f59c91d0a071fcdc40d2d9b7c",
+          "path": "lab/factory/work/EXUNIT26-A1/0a751a96-38f1-4a5c-823a-239f992884d2/BASELINE.json"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

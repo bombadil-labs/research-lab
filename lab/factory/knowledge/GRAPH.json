@@ -1458,6 +1458,15 @@
       }
     },
     {
+      "id": "artifact:51371b72e7fac214e8750f125d2ee696c8dfdeb2224692b72afbf698258ee92c",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "4f0fc7d0ef57e00aae2420ff71f6fe4924946722",
+        "path": "lab/factory/work/STEPND26-A1/W3-STEPND26-A1-recovery-348422d1-f7b2-4fc0-8c68-ec8a1ccdaacd/BUNDLE-LOCAL.json"
+      }
+    },
+    {
       "id": "artifact:517b292fdd35aaf37e2fa6eef0d05be50528814d115e6a517034ea1ee0dd5be3",
       "kind": "ArtifactRevision",
       "ref": {
@@ -11312,6 +11321,32 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "d716658a8f43def90270a93befe2bc09904d39d2",
           "path": "lab/factory/work/AN26-AUDIT/W3-AN26-AUDIT-20261202-r892-v1/SOURCE-AUDIT.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:6acea87dcb08aa0c2c0d9b03a46840b7abde50394f81af9dd6fda2aaa9be310f",
+      "kind": "ClaimRevision",
+      "logical_id": "STEPND26-A1-placement-qualified-reveal",
+      "statement": "For the centered December tensor setting, fixed output point vD, and exact output alphabets of sizes d_l already held at S_l containing O, the normalized excess satisfies e <= (sum_l [W(S_l union {vD})-W(S_l)] log d_l - r - b)/n <= v/n sum_l log d_l, with reduction loss r and unused low-copy allowance b nonnegative. In the one-q-ary-coordinate-per-lane interface, the upper bound v log q cannot supply the required growing v Delta log q A-o(A).",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "December manuscript geometric tensor functionals over Q",
+        "interface": "centered labels; fixed q, H, J and v=1/100; one q-ary symbol per output for negative case",
+        "normalization": "per output lane, exact alphabet not residue cardinality"
+      },
+      "assumptions": [
+        "Manuscript t:reveal, width normalization and r:normalized identity; exact output copies can be added successively.",
+        "All other receiver requirements and nonnegative losses retained."
+      ],
+      "limitations": [
+        "No claim about general encodings or arbitrary source theta maps; conditional on source lemmas; no formal compilation or priority claim."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "b54cff34ac012fd8d234d3138794a548fddfaf5b",
+          "path": "lab/factory/work/STEPND26-A1/W3-STEPND26-A1-recovery-348422d1-f7b2-4fc0-8c68-ec8a1ccdaacd/REPORT.md"
         }
       ]
     },
@@ -31515,6 +31550,11 @@
       "id": "question:selected-law-gap-cutset",
       "kind": "Question",
       "question_id": "selected-law-gap-cutset"
+    },
+    {
+      "id": "question:stepanov-nondegeneracy-transfer",
+      "kind": "Question",
+      "question_id": "stepanov-nondegeneracy-transfer"
     },
     {
       "id": "question:transfer-cost-and-causal-cones",
@@ -56540,6 +56580,30 @@
       ]
     },
     {
+      "id": "assertion:baa161127b900e60134c744706d2fd5573f1320f70d185d3df5a2029c433c702",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:6acea87dcb08aa0c2c0d9b03a46840b7abde50394f81af9dd6fda2aaa9be310f"
+        ],
+        "artifact": [
+          "artifact:51371b72e7fac214e8750f125d2ee696c8dfdeb2224692b72afbf698258ee92c"
+        ],
+        "question": [
+          "question:stepanov-nondegeneracy-transfer"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "4f0fc7d0ef57e00aae2420ff71f6fe4924946722",
+        "path": "lab/factory/work/STEPND26-A1/W3-STEPND26-A1-recovery-348422d1-f7b2-4fc0-8c68-ec8a1ccdaacd/BUNDLE-LOCAL.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-14T04:07:46.851595Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:bae34375664d895b2a9da621b8516b6e215ee7461daa4960eb3e9e9ebde4a899",
       "predicate": "reported_in",
       "roles": {
@@ -63447,5 +63511,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "107de40eb81f8bfb0d529a2b03d6caaa355eacee67fae082999c99f7972e7de6",
-  "content_sha256": "cb44c916171879ef6dc338ab1caabf090434e39d5443c842ece7f448dd6f6236"
+  "content_sha256": "d6833277e799141515f8f2092fb4b8ec62976256513e5c5a0636538d5cba7c06"
 }

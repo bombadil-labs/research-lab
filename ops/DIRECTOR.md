@@ -1,14 +1,14 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-14T09:30:20.560853+00:00; trusted main: 6aa8eb20ff5c5efaaa18e1bb322bd976b28e7cb5; canonical revision: 2066
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/2a2bd83e4419a50a7269bdb68dcc3c8d111ae0ea/lab/factory/POOL.json) · state updated 2026-12-14T09:29:25.850180Z
+Observed UTC: 2026-12-14T10:19:05.497389+00:00; trusted main: 6aa8eb20ff5c5efaaa18e1bb322bd976b28e7cb5; canonical revision: 2067
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/35efc50fd6ab3472579f0c8928b8398b6b44af50/lab/factory/POOL.json) · state updated 2026-12-14T10:18:01.491519Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
 | maint:CURATOR-open-f6fba904-b6a8-8327-b386-34f8ce4eb596-r2056 / graph-validation | maintenance / ready | Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation. | — |
-| EXUNIT26-A1-R-74d59a93 / exposed-unit-constructive-cancellation | review / ready | Algebraic combinatorics / certified constructive algorithms | 0h |
+| EXUNIT26-A1-R-74d59a93 / exposed-unit-constructive-cancellation | review / running | Algebraic combinatorics / certified constructive algorithms | 0h |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - EXUNIT26-A1: proved-with-scope; review pending; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/74d59a93d5ff98ed2e69820f4c08e5753277973e/lab/factory/work/EXUNIT26-A1/0a751a96-38f1-4a5c-823a-239f992884d2/REPORT.md)
@@ -29,7 +29,7 @@ Gate: approved
 
 ## Operational health and decisions
 Active review debt: 1; unresolved effects: 1.
-Task status counts: {'completed': 614, 'cancelled': 4, 'ready': 2}.
+Task status counts: {'completed': 614, 'cancelled': 4, 'ready': 1, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

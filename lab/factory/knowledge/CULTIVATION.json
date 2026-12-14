@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 2110,
+  "revision": 2112,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -49,7 +49,19 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-12-14T17:57:07.331458Z",
+    "enabled": true,
+    "epoch": "7bc780ba2e521a8e5930f3ca6113450486d197658a85883653560c73737dc548",
+    "generation": 130,
+    "hours": 1,
+    "reason": "unfinished-pass-recovery",
+    "recovery_action": "arm",
+    "recovery_task_id": "maint:CURATOR-open-f6fba904-b6a8-8327-b386-34f8ce4eb596-r2056",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "inventory_policy_version": 2,
     "epoch": "5df976de9a0872cdd2a4227fa6ef4394a4514feb283de5f982b333f3a7f34895",
@@ -283,7 +295,9 @@
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       }
     ],
-    "research_obligations": [],
+    "research_obligations": [
+      "ideate:W1-ideate-20261214-c360beee"
+    ],
     "unresolved_references": 0
   },
   "recent_passes": [
@@ -534,6 +548,6 @@
   "noops": [],
   "admissions": [],
   "inventory_status": "current",
-  "inventory_source_revision": 2110,
+  "inventory_source_revision": 2112,
   "inventory_catalog_sha256": "2d841835ecd41be2f92c5cefa48c34d66ef851a5033347d98e1799787a1f4443"
 }

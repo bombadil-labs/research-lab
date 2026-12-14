@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 2072,
-  "updated_at": "2026-12-14T11:01:07.302852Z",
+  "revision": 2073,
+  "updated_at": "2026-12-14T11:06:52.639931Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Preparing one proposal slate for new research; authorized work, cultivation and independent visitors continue.",
+  "summary": "New research awaits explicit selection of proposal options: RELSTAR26-A. Authorized work, cultivation and independent visitors continue; no new agenda is activated.",
   "active_assignment": null,
   "questions": [
     {
@@ -2725,33 +2725,43 @@
   "latest_synthesis_url": "https://github.com/bombadil-labs/research-lab/blob/d7f379f6ca31ac940c71217f04a22a7d04030d44/lab/factory/decisions/EXUNIT26-A1-R-74d59a93-S/d2e3ef5f-4f9e-47df-a91c-a803f84e65e3/REPORT.md",
   "outbox_status_counts": {
     "not-required": 68,
-    "pending": 1,
+    "pending": 2,
     "superseded": 137,
     "verified": 302
   },
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
-    "ordinary": 1,
+    "ordinary": 0,
     "maintenance": 0,
     "visitor": 0,
     "with_accepted_checkpoints": 0,
     "ready_tasks": 1,
-    "admissions": [
-      {
-        "task_id": "ideate:W1-ideate-20261214-5ad57205",
-        "worker_id": "W1",
-        "pool": "ordinary",
-        "kind": "ideate",
-        "admission_status": "held",
-        "accepted_checkpoints": 0,
-        "progress_status": "no-checkpoint-recorded",
-        "runtime_status": "not-established-by-admission"
-      }
-    ]
+    "admissions": []
   },
   "proposal_gate": {
-    "status": "preparing_proposal",
+    "status": "awaiting_selection",
     "scope": "new-research",
-    "task_id": "ideate:W1-ideate-20261214-5ad57205"
+    "proposal_commit": "418b387796e3fce2f885a5e4275a1e68337c1416",
+    "proposed_ids": [
+      "RELSTAR26-A"
+    ],
+    "background_obligations": [
+      {
+        "kind": "maintenance",
+        "question_id": "graph-validation",
+        "status": "ready",
+        "target_commit": null,
+        "target_methods": [
+          {
+            "commit": "c0b337789a9c8230d47d7cbf751ce28cd86cdd11",
+            "method_id": "fixed-readout-cell-first-realization",
+            "method_sha256": "b46ee4c42f6f23de63a24fecf54c9b36c540a2de84d5225c7d0a5024003dbcf8",
+            "path": "lab/factory/work/CLOCKLSTM26-A1/W1-CLOCKLSTM26-A1-8ef4c3d1-9bc1-4f42-a62b-12a374e98c25/METHODS.json",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ],
+        "task_id": "maint:CURATOR-open-f6fba904-b6a8-8327-b386-34f8ce4eb596-r2056"
+      }
+    ]
   }
 }

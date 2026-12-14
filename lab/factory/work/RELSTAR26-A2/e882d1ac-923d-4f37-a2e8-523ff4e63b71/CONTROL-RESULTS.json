@@ -1,0 +1,807 @@
+{
+  "cases": [
+    {
+      "name": "two-discrepant-blocks",
+      "paths": [
+        "RTRT",
+        "TRTR"
+      ],
+      "protected": [
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      ],
+      "initial": [
+        {
+          "rays": 7,
+          "cones": 5,
+          "bitlength": 2
+        },
+        {
+          "rays": 7,
+          "cones": 5,
+          "bitlength": 2
+        }
+      ],
+      "steps": [
+        [
+          {
+            "center": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "newRay": [
+              1,
+              1,
+              1
+            ],
+            "incidentCones": 2
+          },
+          {
+            "center": [
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "newRay": [
+              1,
+              1,
+              3
+            ],
+            "incidentCones": 2
+          }
+        ],
+        [
+          {
+            "center": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "newRay": [
+              1,
+              1,
+              1
+            ],
+            "incidentCones": 2
+          },
+          {
+            "center": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "newRay": [
+              1,
+              1,
+              3
+            ],
+            "incidentCones": 2
+          }
+        ]
+      ],
+      "final": {
+        "rays": 9,
+        "cones": 9,
+        "bitlength": 2
+      },
+      "protectedChanges": 0,
+      "cofaceChanges": [
+        [
+          {
+            "protected": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "removedCofaces": 1,
+            "addedCofaces": 1
+          },
+          {
+            "protected": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "removedCofaces": 2,
+            "addedCofaces": 2
+          }
+        ],
+        [
+          {
+            "protected": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "removedCofaces": 1,
+            "addedCofaces": 1
+          },
+          {
+            "protected": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "removedCofaces": 2,
+            "addedCofaces": 2
+          }
+        ]
+      ],
+      "finalMaximalCones": [
+        "0,0,1;0,1,2;1,0,2",
+        "0,1,0;0,1,1;1,1,1",
+        "0,1,0;1,0,0;1,1,1",
+        "0,1,1;0,1,2;1,1,3",
+        "0,1,1;1,0,1;1,1,1",
+        "0,1,1;1,0,1;1,1,3",
+        "0,1,2;1,0,2;1,1,3",
+        "1,0,0;1,0,1;1,1,1",
+        "1,0,1;1,0,2;1,1,3"
+      ],
+      "testedCenters": [
+        2,
+        2
+      ],
+      "note": "No search; explicit diamond centers, all maximal triples scanned for each edge star. Endpoint peak for monotone rays/cones."
+    },
+    {
+      "name": "common-middle-triangles",
+      "paths": [
+        "RTRTRT",
+        "TRRTTR"
+      ],
+      "protected": [
+        [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ]
+      ],
+      "initial": [
+        {
+          "rays": 9,
+          "cones": 7,
+          "bitlength": 2
+        },
+        {
+          "rays": 9,
+          "cones": 7,
+          "bitlength": 2
+        }
+      ],
+      "steps": [
+        [
+          {
+            "center": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "newRay": [
+              1,
+              1,
+              1
+            ],
+            "incidentCones": 2
+          },
+          {
+            "center": [
+              [
+                1,
+                0,
+                3
+              ],
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "newRay": [
+              1,
+              1,
+              5
+            ],
+            "incidentCones": 2
+          }
+        ],
+        [
+          {
+            "center": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "newRay": [
+              1,
+              1,
+              1
+            ],
+            "incidentCones": 2
+          },
+          {
+            "center": [
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                3
+              ]
+            ],
+            "newRay": [
+              1,
+              1,
+              5
+            ],
+            "incidentCones": 2
+          }
+        ]
+      ],
+      "final": {
+        "rays": 11,
+        "cones": 11,
+        "bitlength": 3
+      },
+      "protectedChanges": 0,
+      "cofaceChanges": [
+        [
+          {
+            "protected": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "removedCofaces": 1,
+            "addedCofaces": 1
+          },
+          {
+            "protected": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "removedCofaces": 1,
+            "addedCofaces": 1
+          },
+          {
+            "protected": [
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "removedCofaces": 1,
+            "addedCofaces": 1
+          },
+          {
+            "protected": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "removedCofaces": 0,
+            "addedCofaces": 0
+          },
+          {
+            "protected": [
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "removedCofaces": 0,
+            "addedCofaces": 0
+          }
+        ],
+        [
+          {
+            "protected": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "removedCofaces": 1,
+            "addedCofaces": 1
+          },
+          {
+            "protected": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "removedCofaces": 1,
+            "addedCofaces": 1
+          },
+          {
+            "protected": [
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "removedCofaces": 1,
+            "addedCofaces": 1
+          },
+          {
+            "protected": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "removedCofaces": 0,
+            "addedCofaces": 0
+          },
+          {
+            "protected": [
+              [
+                1,
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                2
+              ]
+            ],
+            "removedCofaces": 0,
+            "addedCofaces": 0
+          }
+        ]
+      ],
+      "finalMaximalCones": [
+        "0,0,1;0,1,3;1,0,3",
+        "0,1,0;0,1,1;1,1,1",
+        "0,1,0;1,0,0;1,1,1",
+        "0,1,1;0,1,2;1,0,2",
+        "0,1,1;1,0,1;1,0,2",
+        "0,1,1;1,0,1;1,1,1",
+        "0,1,2;0,1,3;1,1,5",
+        "0,1,2;1,0,2;1,1,5",
+        "0,1,3;1,0,3;1,1,5",
+        "1,0,0;1,0,1;1,1,1",
+        "1,0,2;1,0,3;1,1,5"
+      ],
+      "testedCenters": [
+        2,
+        2
+      ],
+      "note": "No search; explicit diamond centers, all maximal triples scanned for each edge star. Endpoint peak for monotone rays/cones."
+    },
+    {
+      "name": "A1-identical-negative",
+      "paths": [
+        "RRTT",
+        "RRTT"
+      ],
+      "protected": [
+        [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      ],
+      "initial": [
+        {
+          "rays": 7,
+          "cones": 5,
+          "bitlength": 2
+        },
+        {
+          "rays": 7,
+          "cones": 5,
+          "bitlength": 2
+        }
+      ],
+      "steps": [
+        [],
+        []
+      ],
+      "final": {
+        "rays": 7,
+        "cones": 5,
+        "bitlength": 2
+      },
+      "protectedChanges": 0,
+      "cofaceChanges": [
+        [
+          {
+            "protected": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "removedCofaces": 0,
+            "addedCofaces": 0
+          }
+        ],
+        [
+          {
+            "protected": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "removedCofaces": 0,
+            "addedCofaces": 0
+          }
+        ]
+      ],
+      "finalMaximalCones": [
+        "0,0,1;0,1,2;1,0,2",
+        "0,1,0;0,1,1;1,0,2",
+        "0,1,0;1,0,0;1,0,1",
+        "0,1,0;1,0,1;1,0,2",
+        "0,1,1;0,1,2;1,0,2"
+      ],
+      "testedCenters": [
+        0,
+        0
+      ],
+      "note": "No search; explicit diamond centers, all maximal triples scanned for each edge star. Endpoint peak for monotone rays/cones."
+    },
+    {
+      "name": "A1-aligned-overlap-extension",
+      "paths": [
+        "RT",
+        "TR"
+      ],
+      "protected": [],
+      "initial": [
+        {
+          "rays": 5,
+          "cones": 3,
+          "bitlength": 1
+        },
+        {
+          "rays": 5,
+          "cones": 3,
+          "bitlength": 1
+        }
+      ],
+      "steps": [
+        [
+          {
+            "center": [
+              [
+                1,
+                0,
+                1
+              ],
+              [
+                0,
+                1,
+                0
+              ]
+            ],
+            "newRay": [
+              1,
+              1,
+              1
+            ],
+            "incidentCones": 2
+          }
+        ],
+        [
+          {
+            "center": [
+              [
+                1,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "newRay": [
+              1,
+              1,
+              1
+            ],
+            "incidentCones": 2
+          }
+        ]
+      ],
+      "final": {
+        "rays": 6,
+        "cones": 5,
+        "bitlength": 1
+      },
+      "protectedChanges": 0,
+      "cofaceChanges": [
+        [],
+        []
+      ],
+      "finalMaximalCones": [
+        "0,0,1;0,1,1;1,0,1",
+        "0,1,0;0,1,1;1,1,1",
+        "0,1,0;1,0,0;1,1,1",
+        "0,1,1;1,0,1;1,1,1",
+        "1,0,0;1,0,1;1,1,1"
+      ],
+      "testedCenters": [
+        1,
+        1
+      ],
+      "note": "No search; explicit diamond centers, all maximal triples scanned for each edge star. Endpoint peak for monotone rays/cones."
+    }
+  ],
+  "globalFormNegative": {
+    "h02": "z-2y",
+    "valuesOnNewBarrier": [
+      1,
+      -1
+    ],
+    "valuesOnA1Barrier": [
+      1,
+      -2
+    ]
+  },
+  "runtime": "JS exact small integers, all integers far below safe-integer bound; no timing or heap measured"
+}

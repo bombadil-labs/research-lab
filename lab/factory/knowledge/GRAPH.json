@@ -1755,6 +1755,15 @@
       }
     },
     {
+      "id": "artifact:651be97cc605d6864602d9868cf023ee6ad86c164ca41444e233710928d07a17",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ad1b2cebdc8adb185d55b5ec0474a610d8c18f91",
+        "path": "lab/factory/work/ZIGCERT26-A1/ef361b1e-9d4f-474b-93fe-543f65f3c3e7/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:655522f5c6e24b098b0797bd5b7e084c36aef1993b5f88fef81ccc38afa3c4da",
       "kind": "ArtifactRevision",
       "ref": {
@@ -10679,6 +10688,37 @@
       ]
     },
     {
+      "id": "claim:4ddcb25c6ae31f831b6fd7d4c69f87304b872b41e4e222fdb4c258933ad7d333",
+      "kind": "ClaimRevision",
+      "logical_id": "ZIGCERT26-A1-fan-protected",
+      "statement": "In the specified n-face fan disk with attached circle and one end-face deletion, the supplied lift [C+boundary(t1)] with zero internal-edge changes requires exactly n+2 surviving-coordinate changes; without protection min 3, alternate lift [C] min 0.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "F2 simplicial H1, fan disk, prescribed lift and one-step readout comparison"
+      },
+      "assumptions": [
+        "All edges retained",
+        "Old readout C",
+        "All internal edges protected"
+      ],
+      "limitations": [
+        "Not arbitrary lift or retroactive history repair",
+        "No compressed update cost bound"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "6ffcb40c10772e36efb03fcd6bbb3191894d57a1",
+          "path": "lab/factory/work/ZIGCERT26-A1/ef361b1e-9d4f-474b-93fe-543f65f3c3e7/CHECKPOINT-1.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2f85c5addfcd9ccb65b893c3292f096631e6edf4",
+          "path": "lab/factory/work/ZIGCERT26-A1/ef361b1e-9d4f-474b-93fe-543f65f3c3e7/replay.js"
+        }
+      ]
+    },
+    {
       "id": "claim:4df6b2ba79684d2f23e3fc2040a3bad4344f5bc54cec0a98810f185d48bd2986",
       "kind": "ClaimRevision",
       "logical_id": "CAUSAL26-A2-exact-swap",
@@ -12135,6 +12175,37 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "f837dbb2d96c2c3c8ab37d5aa66ba4ddb968290d",
           "path": "lab/factory/work/PHASEJOIN26-A1/W1-PHASEJOIN26-A1-20261207T1210Z-v1/CENSUS.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:6db384f5bd896fab44d2cdf00fc7493ddb4159bf4c7401e6c73668d00cecfa3f",
+      "kind": "ClaimRevision",
+      "logical_id": "ZIGCERT26-A1-cut-reduction",
+      "statement": "For a maximal face deletion retaining edges in a finite simplicial 2-complex with edge incidence at most two, old cycle c, supplied post class [c+boundary(t)], and protected zero-change edges, min Hamming repair is the minimum s-t cut of the labeled face dual graph with protected edges contracted; contraction of t to exterior certifies infeasibility.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Single face deletion, fixed prescribed boundary offset, binary coefficients"
+      },
+      "assumptions": [
+        "All edges survive",
+        "At most two incident faces per edge",
+        "Protected changes zero",
+        "Nonnegative costs"
+      ],
+      "limitations": [
+        "Not a general minimum-support homology algorithm; no novelty, multi-time or source implementation claim"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "6ffcb40c10772e36efb03fcd6bbb3191894d57a1",
+          "path": "lab/factory/work/ZIGCERT26-A1/ef361b1e-9d4f-474b-93fe-543f65f3c3e7/CHECKPOINT-1.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2f85c5addfcd9ccb65b893c3292f096631e6edf4",
+          "path": "lab/factory/work/ZIGCERT26-A1/ef361b1e-9d4f-474b-93fe-543f65f3c3e7/replay.js"
         }
       ]
     },
@@ -33239,6 +33310,11 @@
       "question_id": "ym-replica-exchange"
     },
     {
+      "id": "question:zigzag-certified-witness-recourse",
+      "kind": "Question",
+      "question_id": "zigzag-certified-witness-recourse"
+    },
+    {
       "id": "review:0324e97fbb300764a08214cd9ee2473d3f87f951cc4ff45a0874c1c77185dc7b",
       "kind": "Review",
       "target": {
@@ -48555,6 +48631,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:58d50496ac1a53aaf65afd1729db3c424ce6f7c00c4571e805a1dcb32af87313",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:6db384f5bd896fab44d2cdf00fc7493ddb4159bf4c7401e6c73668d00cecfa3f"
+        ],
+        "artifact": [
+          "artifact:651be97cc605d6864602d9868cf023ee6ad86c164ca41444e233710928d07a17"
+        ],
+        "question": [
+          "question:zigzag-certified-witness-recourse"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ad1b2cebdc8adb185d55b5ec0474a610d8c18f91",
+        "path": "lab/factory/work/ZIGCERT26-A1/ef361b1e-9d4f-474b-93fe-543f65f3c3e7/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-14T20:48:40.141850Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:592043f4a9e005ec939b285a4790cd6c016eec3a894f6d9e5c3fdd1200af36d3",
       "predicate": "reported_in",
       "roles": {
@@ -52366,6 +52466,30 @@
           "method_sha256": "1a8545bc91d1b891ff052f567cc4e3f06c92ba331c73b342ec00a031eed51c6f"
         }
       ]
+    },
+    {
+      "id": "assertion:7778944608b5f11db1c217eb46c4d3b42d197c43e6ee01c2920861f0915d4dbd",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:4ddcb25c6ae31f831b6fd7d4c69f87304b872b41e4e222fdb4c258933ad7d333"
+        ],
+        "artifact": [
+          "artifact:651be97cc605d6864602d9868cf023ee6ad86c164ca41444e233710928d07a17"
+        ],
+        "question": [
+          "question:zigzag-certified-witness-recourse"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "ad1b2cebdc8adb185d55b5ec0474a610d8c18f91",
+        "path": "lab/factory/work/ZIGCERT26-A1/ef361b1e-9d4f-474b-93fe-543f65f3c3e7/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-14T20:48:40.141850Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:77818516cabf914dda956f64f05a56660a4362b833dac413624c1ae4ae49aa75",
@@ -66936,5 +67060,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "2d841835ecd41be2f92c5cefa48c34d66ef851a5033347d98e1799787a1f4443",
-  "content_sha256": "b4cdc7e2a6ea5aad2048411a157c4de011e76ae5f030f79cd459ff02a86d92e8"
+  "content_sha256": "ec39430a4883db89f99a87cbf8e5e72c8b178fd405227e07c328f1696f606e86"
 }

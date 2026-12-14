@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-14T09:08:35.002255+00:00; trusted main: 6aa8eb20ff5c5efaaa18e1bb322bd976b28e7cb5; canonical revision: 2061
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/aa1f73053cb54ab6f34cf78bb0873330473576a0/lab/factory/POOL.json) · state updated 2026-12-14T09:07:27.680424Z
+Observed UTC: 2026-12-14T09:15:42.019763+00:00; trusted main: 6aa8eb20ff5c5efaaa18e1bb322bd976b28e7cb5; canonical revision: 2062
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/6534a16480f8abde9f85373bdf03c81568715aab/lab/factory/POOL.json) · state updated 2026-12-14T09:14:42.276202Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| method-review:1eb34b482eb8df6fa3272513 / graph-validation | review / ready | Independently assess this exact method revision against original evidence. No experimental reproduction; unknown boundaries need a Graph Validation request. | 12h |
+| method-review:1eb34b482eb8df6fa3272513 / graph-validation | review / running | Independently assess this exact method revision against original evidence. No experimental reproduction; unknown boundaries need a Graph Validation request. | 12h |
 | maint:CURATOR-open-f6fba904-b6a8-8327-b386-34f8ce4eb596-r2056 / graph-validation | maintenance / ready | Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation. | — |
 | EXUNIT26-A1 / exposed-unit-constructive-cancellation | research / ready | When a signed combinatorial scalar is represented by a structured product, sum or determinant rather than an expanded list, can we construct an explicit, verifiable cancellation witness exposing a unit and use it to divi | — |
 
@@ -30,7 +30,7 @@ Gate: approved
 
 ## Operational health and decisions
 Active review debt: 1; unresolved effects: 1.
-Task status counts: {'completed': 612, 'cancelled': 4, 'ready': 3}.
+Task status counts: {'completed': 612, 'cancelled': 4, 'running': 1, 'ready': 2}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

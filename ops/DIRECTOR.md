@@ -1,13 +1,14 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-14T17:49:44.230556+00:00; trusted main: 8880941ce18aab6e7638cf07e11e04b7f30616e2; canonical revision: 2110
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/9df08e61decd04e4d127dd2c4d52f1e72c477d49/lab/factory/POOL.json) · state updated 2026-12-14T17:44:57.782334Z
-Mode: running; approval gate: approved
+Observed UTC: 2026-12-14T18:21:46.386384+00:00; trusted main: 9a9b384e871d35945596f1cc7886ddeb638dfcf6; canonical revision: 2112
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/336ed778c645ce396a870d9cd1586b7c1f091799/lab/factory/POOL.json) · state updated 2026-12-14T18:18:06.519422Z
+Mode: running; approval gate: preparing_proposal
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
 | maint:CURATOR-open-f6fba904-b6a8-8327-b386-34f8ce4eb596-r2056 / graph-validation | maintenance / ready | Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation. | — |
+| ideate:W1-ideate-20261214-c360beee /  | ideate / running | Exact scoped review | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - RECIPCA26-A1-R-d135903c-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/e505b56184ef85e2552c9651d24d3d3eede021c0/lab/factory/decisions/RECIPCA26-A1-R-d135903c-S/f9928d9e-add6-4d51-845c-e800777d651e/REPORT.md)
@@ -22,12 +23,17 @@ Mode: running; approval gate: approved
 - EXUNIT26-A1-R-74d59a93-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/d7f379f6ca31ac940c71217f04a22a7d04030d44/lab/factory/decisions/EXUNIT26-A1-R-74d59a93-S/d2e3ef5f-4f9e-47df-a91c-a803f84e65e3/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: approved
-- RECIPCA26-A: For a binary shift-equivariant synchronous CA on the full two-sided shift, which rules admit a strictly sign-correct, uniformly finite-local, translation-equivariant symmetric interaction realization on nearest-neighbor bonds with zero bias and no self-loop, phase register, external data, or hidden 
+Gate: preparing_proposal
+
+## Review economics
+Review requests represented in canonical manifest: 138; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 121, 'approve-with-scope': 13}.
+Ready to last recorded admission: 31.6 min median (n=137); last recorded admission to accepted verdict: 5.0 min median (n=137).
+Compact archived records may omit attempt timestamps. These are available-record summaries only, not scheduler work time.
+Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 629, 'cancelled': 4, 'ready': 1}.
+Task status counts: {'completed': 629, 'cancelled': 4, 'ready': 1, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

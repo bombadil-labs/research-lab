@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-14T19:30:09.970593+00:00; trusted main: 9a9b384e871d35945596f1cc7886ddeb638dfcf6; canonical revision: 2121
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/c61799e4277bb89ce3664f3c2c48a3abb6e7662a/lab/factory/POOL.json) · state updated 2026-12-14T19:26:54.995419Z
+Observed UTC: 2026-12-14T19:34:07.050443+00:00; trusted main: 9a9b384e871d35945596f1cc7886ddeb638dfcf6; canonical revision: 2122
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/741a71d67b4cb2c35eeb75e52ac7030043f2fbfe/lab/factory/POOL.json) · state updated 2026-12-14T19:33:14.483213Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| ZIGCERT26-A1 / zigzag-certified-witness-recourse | research / ready | Determine when an explicitly supplied compatible H1 interval class sequence over F2 admits maintenance of chain representatives after one legal simplex edit or extension while preserving previously committed labeled coef | — |
+| ZIGCERT26-A1 / zigzag-certified-witness-recourse | research / running | Determine when an explicitly supplied compatible H1 interval class sequence over F2 admits maintenance of chain representatives after one legal simplex edit or extension while preserving previously committed labeled coef | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - RECIPCA26-A1-R-d135903c-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/e505b56184ef85e2552c9651d24d3d3eede021c0/lab/factory/decisions/RECIPCA26-A1-R-d135903c-S/f9928d9e-add6-4d51-845c-e800777d651e/REPORT.md)
@@ -33,7 +33,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 632, 'cancelled': 4, 'ready': 1}.
+Task status counts: {'completed': 632, 'cancelled': 4, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

@@ -1,0 +1,84 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "task_id": "ORIENT26-A1",
+  "question_id": "oriented-invariant-chart-specialization",
+  "claims": [
+    {
+      "id": "ORIENT26-A1-resultant-guard",
+      "statement": "For the source M=LD associated with distinct roots, Res(g(z),g(z-1)) != 0 implies e cyclic; also in odd characteristic implies the two source p-values are distinct. The shifted Sylvester solve is uniquely invertible exactly on this guard. For even degree, a finite étale tensor diagonal idempotent and Pfaffian covariance (odd) or integral Artin–Schreier formula (two) give a root-free chart conversion with supplied compatible orientation and exact roundtrip checks.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Separable polynomial over a field; orientation decoder described for even degree, degree-six controls",
+        "chart": "Scavia–Tschinkel–Zhang v1, eqs 2.1–2.7; exact pointwise guard"
+      },
+      "assumptions": [
+        "Distinct roots, exact field operations, supplied identified standard orientation algebra, and shifted resultant nonzero for inverse.",
+        "Root-free algorithm proved on valid inputs; arbitrary chart data need verification."
+      ],
+      "limitations": [
+        "No universal reconstruction impossibility at singular guard; no root-free implementation or cost advantage demonstrated."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "9c6dd045463854d88caacf69cf136aacf728afd1",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "978627cb13d717fbda12cb7a97a9560d160e5753",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/CONTROL-RESULTS.json"
+        }
+      ]
+    },
+    {
+      "id": "ORIENT26-A1-mobius-stable-obstruction",
+      "statement": "Over any characteristic-five field, the separable monic sextic f=t^6+A t^5+B t+C (C!=AB) gives g(z)=z^6-z^2 for the source matrix. The shifted Sylvester operator is singular and p=-1/2 on both orientation sheets. Every projective root-coordinate change preserving finite roots stays in this family, so no such change repairs the source chart.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Characteristic five; specified monic sextic family",
+        "change": "Projective linear change on root coordinate with no root mapped to infinity"
+      },
+      "assumptions": [
+        "Source matrix and generator; ordinary interpolation differentiation; f separable."
+      ],
+      "limitations": [
+        "Not a no-go for different matrices, different invariant coordinates or non-Möbius transformations; not a refutation of generic rationality."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "9c6dd045463854d88caacf69cf136aacf728afd1",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/PROOF.md"
+        }
+      ]
+    },
+    {
+      "id": "ORIENT26-A1-finite-control",
+      "statement": "In the four fixed n=6 controls, both F11 examples have full cyclic and Sylvester ranks and exact roundtrip; both F8 examples have cyclic rank 3 and Sylvester rank 32 while retaining distinct orientation. Both nonsplit cases have odd Frobenius permutation.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Four explicitly listed split and nonsplit controls over F11 and F8 and their supplied quadratic extensions"
+      },
+      "assumptions": [
+        "Exact arithmetic in the specified finite fields; supplied root sets."
+      ],
+      "limitations": [
+        "Not a field-wide census, not an implementation of the root-free algorithm or measured cost comparison."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "978627cb13d717fbda12cb7a97a9560d160e5753",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/CONTROL-RESULTS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "978627cb13d717fbda12cb7a97a9560d160e5753",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/controls.js"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

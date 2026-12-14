@@ -5344,6 +5344,95 @@
       ]
     },
     {
+      "revision_id": "method:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "2a83086438a69221f400fed9ebe138238f973688",
+        "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json",
+        "method_id": "shifted-spectral-guard-oriented-chart",
+        "method_sha256": "759e547dc6e66f01061d6ba65d0d79a69e64b2663b58f841a0139627c5cbff08"
+      },
+      "method": {
+        "id": "shifted-spectral-guard-oriented-chart",
+        "title": "Certify and invert the source oriented invariant chart with one spectral guard",
+        "kind": "algorithm",
+        "purpose": "Make the Scavia\u2013Tschinkel\u2013Zhang source chart a guarded pointwise conversion without a root-order or factoring oracle.",
+        "scope": "Separable monic degree-six polynomials over exact fields, source M=LD and Pfaffian coordinate of arXiv:2612.15264v1, supplied compatible discriminant or Artin\u2013Schreier orientation data; return exact chart failure when the shifted resultant vanishes, not a universal representation impossibility.",
+        "inputs": "Coefficients of separable monic degree-six f and compatible identified standard orientation point/algebra, or candidate chart coordinates with symmetric descent and same orientation convention.",
+        "outputs": "Verified pointwise forward/inverse chart or explicit guard/roundtrip failure; orientation retained in the correct degree-two etale algebra.",
+        "procedure": "Use A=k[X]/f, delta=((f(X)-f(Y))/(X-Y))/f'(Y) in A tensor A and K=(1-delta)/(X-Y+delta). Form L(h)=Tr_Y(Kh), D=mult X, M=LD, g and even traces b. Reject nonseparable f. Compute R=Res(g(z),g(z-1)); a zero is exact failure of unique source Sylvester solve, not universal impossibility. For R nonzero the quotient argument proves e cyclic and odd orientation separation. In odd characteristic compute alternating trace form Q and p=(Pf(Q)/d-1)/2 using supplied compatible discriminant d; in characteristic two use the identified standard AS coordinate. Inverse: eliminate c1 from p^2+p, check descent, construct companion T and even-moment functional phi, solve BT-(T-I)B=1 tensor phi, recover f=det(tI-B), verify separability and forward g,b, decode d=Pf(Q)/(1+2p) or AS orientation, and verify branch equation. Price actual tensor inversion and linear solve. Do not assume arbitrary affine tuples lie in image.",
+        "concepts": [
+          "algebra",
+          "operator",
+          "exact-arithmetic",
+          "verification",
+          "reversibility",
+          "information-loss"
+        ],
+        "aliases": [
+          "pointwise alternating invariant chart",
+          "shifted Sylvester resultant",
+          "finite etale trace kernel",
+          "Pfaffian orientation decoder"
+        ],
+        "preconditions": [
+          {
+            "key": "separable_monic_sextic",
+            "equals": true,
+            "meaning": "Input polynomial is monic of degree six and separable, or reconstructed f is checked to be so."
+          },
+          {
+            "key": "source_chart_fixed",
+            "equals": true,
+            "meaning": "Use exact M=LD and source orientation convention from arXiv:2612.15264v1."
+          },
+          {
+            "key": "compatible_orientation_identified",
+            "equals": true,
+            "meaning": "A supplied compatible orientation point or identified quadratic etale algebra, not an unordered abstract extension or root-order oracle."
+          }
+        ],
+        "assumptions": [
+          "Exact arithmetic, tensor algebra trace and inversion, separability, source identities."
+        ],
+        "limitations": [
+          "Written construction only; split-field finite controls did not execute root-free tensor algorithm. No cost improvement measured. No atlas or claim that singular R excludes other charts."
+        ],
+        "failure_modes": [
+          "Repeated roots; missing or misidentified orientation; vanishing shifted resultant; candidate chart that fails descent, separability or roundtrip; orientation collapse in odd characteristic."
+        ],
+        "evidence_level": "written-argument",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "9c6dd045463854d88caacf69cf136aacf728afd1",
+            "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/PROOF.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "978627cb13d717fbda12cb7a97a9560d160e5753",
+            "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/CONTROL-RESULTS.json"
+          }
+        ],
+        "mappings": [],
+        "algorithm_anchors": []
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "2a83086438a69221f400fed9ebe138238f973688",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json"
+        },
+        "task_id": "ORIENT26-A1",
+        "contributors": [
+          "W3"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "revision_id": "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703",
       "definition_ref": {
         "repository": "bombadil-labs/ym-frontier-lab",
@@ -16484,6 +16573,93 @@
         "authority": "advisory-only"
       },
       {
+        "id": "operation-card:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4",
+        "method_revision_id": "method:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4",
+        "definition_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "2a83086438a69221f400fed9ebe138238f973688",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json",
+          "method_id": "shifted-spectral-guard-oriented-chart",
+          "method_sha256": "759e547dc6e66f01061d6ba65d0d79a69e64b2663b58f841a0139627c5cbff08"
+        },
+        "title": "Certify and invert the source oriented invariant chart with one spectral guard",
+        "method_kind": "algorithm",
+        "purpose": "Make the Scavia\u2013Tschinkel\u2013Zhang source chart a guarded pointwise conversion without a root-order or factoring oracle.",
+        "scope": "Separable monic degree-six polynomials over exact fields, source M=LD and Pfaffian coordinate of arXiv:2612.15264v1, supplied compatible discriminant or Artin\u2013Schreier orientation data; return exact chart failure when the shifted resultant vanishes, not a universal representation impossibility.",
+        "inputs": "Coefficients of separable monic degree-six f and compatible identified standard orientation point/algebra, or candidate chart coordinates with symmetric descent and same orientation convention.",
+        "outputs": "Verified pointwise forward/inverse chart or explicit guard/roundtrip failure; orientation retained in the correct degree-two etale algebra.",
+        "procedure": "Use A=k[X]/f, delta=((f(X)-f(Y))/(X-Y))/f'(Y) in A tensor A and K=(1-delta)/(X-Y+delta). Form L(h)=Tr_Y(Kh), D=mult X, M=LD, g and even traces b. Reject nonseparable f. Compute R=Res(g(z),g(z-1)); a zero is exact failure of unique source Sylvester solve, not universal impossibility. For R nonzero the quotient argument proves e cyclic and odd orientation separation. In odd characteristic compute alternating trace form Q and p=(Pf(Q)/d-1)/2 using supplied compatible discriminant d; in characteristic two use the identified standard AS coordinate. Inverse: eliminate c1 from p^2+p, check descent, construct companion T and even-moment functional phi, solve BT-(T-I)B=1 tensor phi, recover f=det(tI-B), verify separability and forward g,b, decode d=Pf(Q)/(1+2p) or AS orientation, and verify branch equation. Price actual tensor inversion and linear solve. Do not assume arbitrary affine tuples lie in image.",
+        "preconditions": [
+          {
+            "key": "separable_monic_sextic",
+            "equals": true,
+            "meaning": "Input polynomial is monic of degree six and separable, or reconstructed f is checked to be so."
+          },
+          {
+            "key": "source_chart_fixed",
+            "equals": true,
+            "meaning": "Use exact M=LD and source orientation convention from arXiv:2612.15264v1."
+          },
+          {
+            "key": "compatible_orientation_identified",
+            "equals": true,
+            "meaning": "A supplied compatible orientation point or identified quadratic etale algebra, not an unordered abstract extension or root-order oracle."
+          }
+        ],
+        "assumptions": [
+          "Exact arithmetic, tensor algebra trace and inversion, separability, source identities."
+        ],
+        "limitations": [
+          "Written construction only; split-field finite controls did not execute root-free tensor algorithm. No cost improvement measured. No atlas or claim that singular R excludes other charts."
+        ],
+        "failure_modes": [
+          "Repeated roots; missing or misidentified orientation; vanishing shifted resultant; candidate chart that fails descent, separability or roundtrip; orientation collapse in odd characteristic."
+        ],
+        "context_concepts": [
+          "algebra",
+          "exact-arithmetic",
+          "information-loss",
+          "operator",
+          "reversibility",
+          "verification"
+        ],
+        "mappings": [],
+        "transports": [],
+        "composition": null,
+        "revision_of": null,
+        "revision_relation": null,
+        "method_review_state": "unassessed-extraction",
+        "evidence_level": "written-argument",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "9c6dd045463854d88caacf69cf136aacf728afd1",
+            "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/PROOF.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "978627cb13d717fbda12cb7a97a9560d160e5753",
+            "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/CONTROL-RESULTS.json"
+          }
+        ],
+        "origin": {
+          "artifact": {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "2a83086438a69221f400fed9ebe138238f973688",
+            "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json"
+          },
+          "task_id": "ORIENT26-A1",
+          "contributors": [
+            "W3"
+          ],
+          "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+        },
+        "assessment_ids": [],
+        "use_ids": [],
+        "projection": "exact-method-view",
+        "authority": "advisory-only"
+      },
+      {
         "id": "operation-card:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703",
         "method_revision_id": "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703",
         "definition_ref": {
@@ -18401,7 +18577,7 @@
         "authority": "advisory-only"
       }
     ],
-    "content_sha256": "7c88c85ceeb3d5015d90568e3a7f25d14b59c0dd205910f90d2e3f7dd355c0d8"
+    "content_sha256": "aca430ec868a8d082c4dfde61e494c8b2e6b04557388f881be2177cc075bd828"
   },
-  "content_sha256": "107de40eb81f8bfb0d529a2b03d6caaa355eacee67fae082999c99f7972e7de6"
+  "content_sha256": "be657241602274cad28cf5296c8a57e74d33fc2042cf9955e4878700c611d901"
 }

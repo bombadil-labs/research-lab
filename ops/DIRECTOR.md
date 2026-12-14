@@ -1,17 +1,18 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-14T17:30:17.632437+00:00; trusted main: 42cb5687080e848e111a2c4dde0e2d9e50c8d27c; canonical revision: 2106
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/0fb51c7e1ef4ed5d291af52fc0e61ffa39b36b54/lab/factory/POOL.json) · state updated 2026-12-14T17:29:12.123387Z
+Observed UTC: 2026-12-14T17:39:08.408665+00:00; trusted main: 8880941ce18aab6e7638cf07e11e04b7f30616e2; canonical revision: 2108
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/a251dccdb59f48b49e05c42ccee4b992637acff5/lab/factory/POOL.json) · state updated 2026-12-14T17:38:12.705660Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
 | maint:CURATOR-open-f6fba904-b6a8-8327-b386-34f8ce4eb596-r2056 / graph-validation | maintenance / ready | Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation. | — |
-| RECIPCA26-A1-R-d135903c / reciprocal-local-ca-realization | review / running | Cellular automata / graph incidence / finite-local functional equations / exact certificates | 0h |
+| RECIPCA26-A1-R-d135903c-S / reciprocal-local-ca-realization | synthesis / ready | Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
-- RECIPCA26-A1: proved-with-scope; review pending; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/d135903c864659e5b5fdf23fbf5fdeee288cf8ca/lab/factory/work/RECIPCA26-A1/W1-RECIPCA26-A1-20261214T1559Z/REPORT.md)
+- RECIPCA26-A1-R-d135903c: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/03aed342b1b5a9a105d370422481b2538f8aacc8/lab/factory/reviews/RECIPCA26-A1-R-d135903c/V2-RECIPCA26-A1-review-r2105-20261214/REPORT.md)
+- RECIPCA26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/d135903c864659e5b5fdf23fbf5fdeee288cf8ca/lab/factory/work/RECIPCA26-A1/W1-RECIPCA26-A1-20261214T1559Z/REPORT.md)
 - RELSTAR26-A2-R-96498688-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/ef7b873e3ef87bce3739e2fe21b7c2a70a0c8ce5/lab/factory/decisions/RELSTAR26-A2-R-96498688-S/6f250fb0-c564-4db3-9077-f01662ea70d1/REPORT.md)
 - RELSTAR26-A2-R-96498688: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/0f3d607d61249d98e62fa7df8a2ebe9ae6521658/lab/factory/reviews/RELSTAR26-A2-R-96498688/V3-RELSTAR-A2-r2089-20261214/REPORT.md)
 - RELSTAR26-A2: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/964986889a663526264d7dea40990886b2526caa/lab/factory/work/RELSTAR26-A2/e882d1ac-923d-4f37-a2e8-523ff4e63b71/REPORT.md)
@@ -20,15 +21,14 @@ Mode: running; approval gate: approved
 - RELSTAR26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/3442689554fecbe444a9057586a3eb2602ca32f9/lab/factory/work/RELSTAR26-A1/4769f0b4-1bbe-4ba3-87e5-81bd4c4947a3/REPORT.md)
 - EXUNIT26-A1-R-74d59a93-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/d7f379f6ca31ac940c71217f04a22a7d04030d44/lab/factory/decisions/EXUNIT26-A1-R-74d59a93-S/d2e3ef5f-4f9e-47df-a91c-a803f84e65e3/REPORT.md)
 - EXUNIT26-A1-R-74d59a93: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/f2f92481bde8a488c62d1a458df8c2ad51dfe63a/lab/factory/reviews/EXUNIT26-A1-R-74d59a93/abe58e59-fc7b-4a78-ac42-a8237be4c1e5/REPORT.md)
-- EXUNIT26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/74d59a93d5ff98ed2e69820f4c08e5753277973e/lab/factory/work/EXUNIT26-A1/0a751a96-38f1-4a5c-823a-239f992884d2/REPORT.md)
 
 ## Pending proposals / opportunity
 Gate: approved
 - RECIPCA26-A: For a binary shift-equivariant synchronous CA on the full two-sided shift, which rules admit a strictly sign-correct, uniformly finite-local, translation-equivariant symmetric interaction realization on nearest-neighbor bonds with zero bias and no self-loop, phase register, external data, or hidden 
 
 ## Operational health and decisions
-Active review debt: 1; unresolved effects: 1.
-Task status counts: {'completed': 627, 'cancelled': 4, 'ready': 1, 'running': 1}.
+Active review debt: 0; unresolved effects: 1.
+Task status counts: {'completed': 628, 'cancelled': 4, 'ready': 2}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

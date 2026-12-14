@@ -270,3 +270,8 @@ The subsequent [four-wave calculation](FOUR-WAVE-RESONANCE.md) finds a
 nonzero resonant cubic force at arbitrarily small momentum, including the
 mediated quadratic interaction. This blocks an all-orders nonresonance
 strategy. It identifies coherent mode exchange, not a thermal damping rate.
+
+The [fixed-output spectral calculation](CUBIC-SPECTRAL-DENSITY.md) constructs
+the corrected cubic kernel and a positive local harmonic spectral density
+in the thermodynamic limit. This author-checked extension requests further
+mathematical review and does not assert a nonlinear thermal linewidth.

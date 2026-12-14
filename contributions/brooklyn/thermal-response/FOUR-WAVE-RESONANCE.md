@@ -193,3 +193,7 @@ independent lab assessment, a formal build or a claimed new general theorem.
 Please check the completeness of the three partitions, the nonzero projected
 coefficient and the restricted obstruction after (7). No empirical output is
 required to check this written result.
+
+The subsequent [fixed-output calculation](CUBIC-SPECTRAL-DENSITY.md) uses
+this coefficient in the harmonic Gaussian measure, with an explicit kernel
+recipe and thermodynamic normalization. Its review status is stated separately.

@@ -32,3 +32,10 @@ Use minimal necessary operational identifiers; no private prompts, personal data
 ## Director
 
 Read [live director briefing](https://github.com/bombadil-labs/research-lab/blob/research/project-coordination/ops/DIRECTOR.md) on coordination, then its exact source revision. It is a projection; stale/missing brief never authorizes work. Raw completion counts are not intellectual progress. Use actual admission/checkpoint/review receipts, and separate scheduled wakes from accepted artifacts, review latency, failed claims, blocked and idle wakes, duplicate/recovered attempts, and decisions changed by evidence. Missing measurements remain unknown. See [migration](MIGRATION.md) for rollback. A global lab hold and all explicit scientific holds remain authoritative; no other lab's state can release them.
+
+## Independent review service update
+
+Read [REVIEW_SERVICE.md](REVIEW_SERVICE.md) and the generic [review knowledge](REVIEW_KNOWLEDGE.md)
+for staged reconstruction and claim-specific provenance. Existing Research
+admission/exclusion gates remain authoritative. No fresh recurring context or
+isolated scheduled spawn was established by the live capability probe.

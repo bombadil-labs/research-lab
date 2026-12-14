@@ -40,6 +40,25 @@ def render(state,coord,main,observed):
     for o in gate.get('options',[])[:4]:
         lines.append('- '+clean(o.get('id'))+': '+clean(o.get('question'),300))
     effects=[x for x in state.get('_engine',{}).get('outbox',[]) if not x.get('resolution_ref') and x.get('status') not in {'verified','superseded','not-required'}]
+    completed_reviews=[t for t in tasks if t.get('kind')=='review' and t.get('status')=='completed' and t.get('result')]
+    from statistics import median
+    delays=[]; durations=[]
+    def minutes(a,b):
+        try:return max(0,(dt(b)-dt(a)).total_seconds()/60)
+        except (ValueError,TypeError,AttributeError):return None
+    for t in completed_reviews:
+        a=next((a for a in t.get('attempt_history',[])[::-1] if a.get('worker_id')), {})
+        start=a.get('started_at') or a.get('claimed_at')
+        ready=t.get('created_at') or byid.get(t.get('target_task'),{}).get('completed_at')
+        delay=minutes(ready,start); duration=minutes(start,t.get('completed_at'))
+        if delay is not None:delays.append(delay)
+        if duration is not None:durations.append(duration)
+    def summary(xs):return ('%.1f min median (n=%s)'%(median(xs),len(xs))) if xs else 'unknown from this manifest'
+    lines+=['','## Review economics',
+        'Review requests represented in canonical manifest: '+str(sum(t.get('kind')=='review' for t in tasks))+'; completed verdicts with result metadata: '+str(dict(Counter(t['result'].get('scientific_verdict') for t in completed_reviews)))+'.',
+        'Ready to last recorded admission: '+summary(delays)+'; last recorded admission to accepted verdict: '+summary(durations)+'.',
+        'Compact archived records may omit attempt timestamps. These are available-record summaries only, not scheduler work time.',
+        'Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).']
     lines+=['','## Operational health and decisions', 'Active review debt: '+str(len(reviews))+'; unresolved effects: '+str(len(effects))+'.',
         'Task status counts: '+str(dict(Counter(t.get('status') for t in tasks)))+'.',
         'Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.',

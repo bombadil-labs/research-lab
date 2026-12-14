@@ -1,12 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-14T19:13:46.306408+00:00; trusted main: 9a9b384e871d35945596f1cc7886ddeb638dfcf6; canonical revision: 2116
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/cab5470029828f8ee20854e7e13582433091a088/lab/factory/POOL.json) · state updated 2026-12-14T19:06:33.135245Z
-Mode: running; approval gate: awaiting_selection
+Observed UTC: 2026-12-14T19:19:18.075238+00:00; trusted main: 9a9b384e871d35945596f1cc7886ddeb638dfcf6; canonical revision: 2119
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/fe44a7b269b21850742373b4f5f5e8346ca169b9/lab/factory/POOL.json) · state updated 2026-12-14T19:18:17.461079Z
+Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
+| plan:zigzag-certified-witness-recourse:W1-select-ZIGCERT26-A-20261214-c360beee-v2 / zigzag-certified-witness-recourse | plan / ready | For simplex-wise zigzag filtrations of finite 2-dimensional complexes, when can a compatible chain representative of a designated, supplied persistent H1 interval summand be maintained under one further insertion/deletio | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - RECIPCA26-A1-R-d135903c-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/e505b56184ef85e2552c9651d24d3d3eede021c0/lab/factory/decisions/RECIPCA26-A1-R-d135903c-S/f9928d9e-add6-4d51-845c-e800777d651e/REPORT.md)
@@ -21,7 +22,7 @@ Mode: running; approval gate: awaiting_selection
 - EXUNIT26-A1-R-74d59a93-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/d7f379f6ca31ac940c71217f04a22a7d04030d44/lab/factory/decisions/EXUNIT26-A1-R-74d59a93-S/d2e3ef5f-4f9e-47df-a91c-a803f84e65e3/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: awaiting_selection
+Gate: approved
 - ZIGCERT26-A: For simplex-wise zigzag filtrations of finite 2-dimensional complexes, when can a compatible chain representative of a designated, supplied persistent H1 interval summand be maintained under one further insertion/deletion or an admissible local edit of the filtration, while freezing already-issued r
 
 ## Review economics
@@ -31,8 +32,8 @@ Compact archived records may omit attempt timestamps. These are available-record
 Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).
 
 ## Operational health and decisions
-Active review debt: 0; unresolved effects: 2.
-Task status counts: {'completed': 631, 'cancelled': 4}.
+Active review debt: 0; unresolved effects: 1.
+Task status counts: {'completed': 631, 'cancelled': 4, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

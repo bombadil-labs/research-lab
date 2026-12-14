@@ -2911,6 +2911,93 @@
       ]
     },
     {
+      "revision_id": "method:415338c28c744e680be887a3dc6c5f3a0a7b4dc0e3b7bdefe4e78d472b7adf4b",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "d135903c864659e5b5fdf23fbf5fdeee288cf8ca",
+        "path": "lab/factory/work/RECIPCA26-A1/W1-RECIPCA26-A1-20261214T1559Z/METHODS.json",
+        "method_id": "alternating-overlap-reciprocal-sign",
+        "method_sha256": "0581d6e329d8abf2738724428c77491731925552f46adf2adc62df69606bebf1"
+      },
+      "method": {
+        "id": "alternating-overlap-reciprocal-sign",
+        "title": "Decide finite-local reciprocal sign feasibility by alternating overlap cycles",
+        "kind": "algorithm",
+        "purpose": "Turn a strict local sign feasibility question on a nearest-neighbor chain into a finite obstruction or a bounded constructive reciprocal bond.",
+        "scope": "Full two-sided binary shift with a supplied \u00b11 target g on [\u2212m,m], m\u22651, real state-dependent symmetric nearest-neighbor couplings, no bias/self/phase/hidden state; strict signs.",
+        "inputs": "Finite truth table g, radius m, defined bond variables x_i=J_i s_i s_(i+1).",
+        "outputs": "Either a periodic alternating g witness proving all-radius impossibility or a local reciprocal bond formula with read bound 2B+2m and uniform margin\u22652.",
+        "procedure": "Form signed word-overlap graph with vertices (length-2m word, expected sign) and each word edge from prefix/g to suffix/\u2212g. A directed cycle gives an alternating periodic input. Otherwise compute longest path length B. Evaluate alternating-run lengths L_i ending at i and R_i starting at i+1 using at most B labels each. Return x_i=g_i L_i+g_(i+1) R_i and J_i=x_i s_i s_(i+1); check the two boundary bracket identities and complete input support.",
+        "concepts": [
+          "graph-support",
+          "operator",
+          "counterexample"
+        ],
+        "aliases": [
+          "signed overlap DAG",
+          "alternating run obstruction",
+          "reciprocal local CA sign"
+        ],
+        "preconditions": [
+          {
+            "key": "full_binary_shift",
+            "equals": true,
+            "meaning": "Every local binary word is admitted and overlapping words generate full-shift periodic inputs."
+          },
+          {
+            "key": "finite_local_binary_sign_target",
+            "equals": true,
+            "meaning": "The target g takes only \u00b11 and is supplied on a finite centered input window."
+          },
+          {
+            "key": "reciprocal_nearest_neighbor_zero_bias",
+            "equals": true,
+            "meaning": "The consumer is exactly x_(i\u22121)+x_i with symmetric bonds and no bias, self-loop or hidden track."
+          }
+        ],
+        "assumptions": [
+          "Uniform translation equivariance on the full shift; real bonds and strict inequalities."
+        ],
+        "limitations": [
+          "Does not solve exact equality, minimum read radius or optimized cost; no physical energy or general non-full-shift guarantee."
+        ],
+        "failure_modes": [
+          "Using a fixed-ring pass as proof of global feasibility.",
+          "Adding absolute parity to the returned bond, or failing to charge target label acquisition and endpoint reads.",
+          "Treating arbitrary nonperiodic assignments as periodic equivariant outputs."
+        ],
+        "evidence_level": "written-argument",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "ab6fda7c1f4f36584ea328e9bc02c47cfdb7b4d1",
+            "path": "lab/factory/work/RECIPCA26-A1/W1-RECIPCA26-A1-20261214T1559Z/PROOF.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "d7a21f80f092aae59d9d68b675d65377572563d6",
+            "path": "lab/factory/work/RECIPCA26-A1/W1-RECIPCA26-A1-20261214T1559Z/CONTROL-RESULTS.json"
+          }
+        ],
+        "mappings": [],
+        "algorithm_anchors": []
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "d135903c864659e5b5fdf23fbf5fdeee288cf8ca",
+          "path": "lab/factory/work/RECIPCA26-A1/W1-RECIPCA26-A1-20261214T1559Z/METHODS.json"
+        },
+        "task_id": "RECIPCA26-A1",
+        "contributors": [
+          "W1"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "revision_id": "method:5292637438b2e3c5e9c65bf71e516304cd8f79bd00e0c771c9c2ef3ed913147e",
       "definition_ref": {
         "repository": "bombadil-labs/ym-frontier-lab",
@@ -9394,6 +9481,71 @@
       }
     },
     {
+      "id": "use:39841ef6ca9f3b62a911b20985a47572ac997917a548786e7b1e4549c511d785",
+      "use": {
+        "id": "RECIPCA26-A1-footprint",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "complete-read-footprint",
+          "method_sha256": "fc228e6366a9c20f0f20336f02369c98cfd6256bb612b10284f045dddd9de02d"
+        },
+        "selection": "selected",
+        "use_mode": "reference",
+        "outcome": "useful-positive",
+        "rationale": "Explicitly expanded the alternating-run branch predicates into 2B local target calls, composed their read support and added both bond endpoints. This supplies a sound read upper bound, not a measured speedup.",
+        "scope": "Finite-local branch-dependent bond constructor in PROOF.md",
+        "context": {
+          "read_sets_complete": true
+        },
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "ab6fda7c1f4f36584ea328e9bc02c47cfdb7b4d1",
+            "path": "lab/factory/work/RECIPCA26-A1/W1-RECIPCA26-A1-20261214T1559Z/PROOF.md"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": null
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "d135903c864659e5b5fdf23fbf5fdeee288cf8ca",
+          "path": "lab/factory/work/RECIPCA26-A1/W1-RECIPCA26-A1-20261214T1559Z/METHODS.json"
+        },
+        "task_id": "RECIPCA26-A1",
+        "contributors": [
+          "W1"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "conditions-satisfied",
+        "mismatched": [],
+        "unknown": []
+      }
+    },
+    {
       "id": "use:3f5fd47570b95248109767a858924597c38a5acbf9cf0895241810033369d6c8",
       "use": {
         "id": "ORIENT26-A2-adopt-A1-source-guard",
@@ -14969,7 +15121,9 @@
         "assessment_ids": [
           "assessment:0e5a16163b31d869ff8e4b2248d0cd13e0d38eacfcde8cb312b6d4adada110e8"
         ],
-        "use_ids": [],
+        "use_ids": [
+          "use:39841ef6ca9f3b62a911b20985a47572ac997917a548786e7b1e4549c511d785"
+        ],
         "projection": "exact-method-view",
         "authority": "advisory-only"
       },
@@ -15543,6 +15697,92 @@
         "use_ids": [
           "use:65ab8deddf66b3509c715c9dcc65464edd5ef6316bd04c782d8b62b592b0c8e7"
         ],
+        "projection": "exact-method-view",
+        "authority": "advisory-only"
+      },
+      {
+        "id": "operation-card:415338c28c744e680be887a3dc6c5f3a0a7b4dc0e3b7bdefe4e78d472b7adf4b",
+        "method_revision_id": "method:415338c28c744e680be887a3dc6c5f3a0a7b4dc0e3b7bdefe4e78d472b7adf4b",
+        "definition_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "d135903c864659e5b5fdf23fbf5fdeee288cf8ca",
+          "path": "lab/factory/work/RECIPCA26-A1/W1-RECIPCA26-A1-20261214T1559Z/METHODS.json",
+          "method_id": "alternating-overlap-reciprocal-sign",
+          "method_sha256": "0581d6e329d8abf2738724428c77491731925552f46adf2adc62df69606bebf1"
+        },
+        "title": "Decide finite-local reciprocal sign feasibility by alternating overlap cycles",
+        "method_kind": "algorithm",
+        "purpose": "Turn a strict local sign feasibility question on a nearest-neighbor chain into a finite obstruction or a bounded constructive reciprocal bond.",
+        "scope": "Full two-sided binary shift with a supplied \u00b11 target g on [\u2212m,m], m\u22651, real state-dependent symmetric nearest-neighbor couplings, no bias/self/phase/hidden state; strict signs.",
+        "inputs": "Finite truth table g, radius m, defined bond variables x_i=J_i s_i s_(i+1).",
+        "outputs": "Either a periodic alternating g witness proving all-radius impossibility or a local reciprocal bond formula with read bound 2B+2m and uniform margin\u22652.",
+        "procedure": "Form signed word-overlap graph with vertices (length-2m word, expected sign) and each word edge from prefix/g to suffix/\u2212g. A directed cycle gives an alternating periodic input. Otherwise compute longest path length B. Evaluate alternating-run lengths L_i ending at i and R_i starting at i+1 using at most B labels each. Return x_i=g_i L_i+g_(i+1) R_i and J_i=x_i s_i s_(i+1); check the two boundary bracket identities and complete input support.",
+        "preconditions": [
+          {
+            "key": "full_binary_shift",
+            "equals": true,
+            "meaning": "Every local binary word is admitted and overlapping words generate full-shift periodic inputs."
+          },
+          {
+            "key": "finite_local_binary_sign_target",
+            "equals": true,
+            "meaning": "The target g takes only \u00b11 and is supplied on a finite centered input window."
+          },
+          {
+            "key": "reciprocal_nearest_neighbor_zero_bias",
+            "equals": true,
+            "meaning": "The consumer is exactly x_(i\u22121)+x_i with symmetric bonds and no bias, self-loop or hidden track."
+          }
+        ],
+        "assumptions": [
+          "Uniform translation equivariance on the full shift; real bonds and strict inequalities."
+        ],
+        "limitations": [
+          "Does not solve exact equality, minimum read radius or optimized cost; no physical energy or general non-full-shift guarantee."
+        ],
+        "failure_modes": [
+          "Using a fixed-ring pass as proof of global feasibility.",
+          "Adding absolute parity to the returned bond, or failing to charge target label acquisition and endpoint reads.",
+          "Treating arbitrary nonperiodic assignments as periodic equivariant outputs."
+        ],
+        "context_concepts": [
+          "counterexample",
+          "graph-support",
+          "operator"
+        ],
+        "mappings": [],
+        "transports": [],
+        "composition": null,
+        "revision_of": null,
+        "revision_relation": null,
+        "method_review_state": "unassessed-extraction",
+        "evidence_level": "written-argument",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "ab6fda7c1f4f36584ea328e9bc02c47cfdb7b4d1",
+            "path": "lab/factory/work/RECIPCA26-A1/W1-RECIPCA26-A1-20261214T1559Z/PROOF.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "d7a21f80f092aae59d9d68b675d65377572563d6",
+            "path": "lab/factory/work/RECIPCA26-A1/W1-RECIPCA26-A1-20261214T1559Z/CONTROL-RESULTS.json"
+          }
+        ],
+        "origin": {
+          "artifact": {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "d135903c864659e5b5fdf23fbf5fdeee288cf8ca",
+            "path": "lab/factory/work/RECIPCA26-A1/W1-RECIPCA26-A1-20261214T1559Z/METHODS.json"
+          },
+          "task_id": "RECIPCA26-A1",
+          "contributors": [
+            "W1"
+          ],
+          "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+        },
+        "assessment_ids": [],
+        "use_ids": [],
         "projection": "exact-method-view",
         "authority": "advisory-only"
       },
@@ -19141,7 +19381,7 @@
         "authority": "advisory-only"
       }
     ],
-    "content_sha256": "8018d87075114a58a5e2929ea188b5052db41abb6f2c140ae487244309124a48"
+    "content_sha256": "8904789f08ba44c32a72229003bbe965f8af3f7341186f55de461d573325665f"
   },
-  "content_sha256": "a21729d891efa6795489ae21bd962a79086deb7a964344bf9880a9d69501c78f"
+  "content_sha256": "b69cd3e8bbf65ee1eccb415a2657f40775fe0b794d5d16236600fe8d20cf4d67"
 }

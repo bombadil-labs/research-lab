@@ -7,27 +7,36 @@
   "workers": [
     {
       "worker_id": "W1",
-      "title": "Research Pool · Worker 1",
+      "title": "Bombadil · R1 Research Worker",
       "automation_id": "Automation_594defb8a7dc81919677dc3ca4429a1b",
       "recurrence": "FREQ=HOURLY",
       "first_slot": "2026-11-14T22:05:00-05:00",
-      "replaces": "Research Workshop · Curator"
+      "replaces": "Research Workshop · Curator",
+      "display_id": "R1",
+      "target_minute": 0,
+      "prior_registration_retained": true
     },
     {
       "worker_id": "W2",
-      "title": "Research Pool · Worker 2",
+      "title": "Bombadil · R2 Research Worker",
       "automation_id": "Automation_4ff2a1d5a758819192619cf9e9ec9585",
       "recurrence": "FREQ=HOURLY",
       "first_slot": "2026-11-14T22:25:00-05:00",
-      "replaces": "Research Workshop · Investigator"
+      "replaces": "Research Workshop · Investigator",
+      "display_id": "R2",
+      "target_minute": 18,
+      "prior_registration_retained": true
     },
     {
       "worker_id": "W3",
-      "title": "Research Pool · Worker 3",
+      "title": "Bombadil · R3 Research Worker",
       "automation_id": "Automation_5013205b8ee48191a48e3f4b9f44220c",
       "recurrence": "FREQ=HOURLY",
       "first_slot": "2026-11-14T22:45:00-05:00",
-      "replaces": "Research Workshop · Reviewer"
+      "replaces": "Research Workshop · Reviewer",
+      "display_id": "R3",
+      "target_minute": 36,
+      "prior_registration_retained": true
     }
   ],
   "daily_reconciler": {
@@ -36,7 +45,8 @@
     "automation_id": "Automation_6671aff3269081919b1815c32a757238",
     "recurrence": "FREQ=DAILY;BYHOUR=8;BYMINUTE=0;BYSECOND=0",
     "timing_mode": "flexible_schedule",
-    "first_slot": "2026-11-15T08:00:00-05:00"
+    "first_slot": "2026-11-15T08:00:00-05:00",
+    "retired": true
   },
   "model_effort_fields_changed": false,
   "scope": "Existing W1–W3, HEALTH, graph cultivation and the separate prediction watch retain their schedules and models. November 26 explicitly authorizes one daily nonexperimental literature discovery scout.",
@@ -61,7 +71,9 @@
     "protocol": "main:lab/factory/engine/CULTIVATION.md",
     "dispatch_policy": "main:lab/factory/engine/CULTIVATION_DISPATCH.md",
     "prompt_overlay": "main:lab/factory/engine/CULTIVATION_DISPATCH_PROMPT.md",
-    "dispatch_note": "Versioned backlog-first policy selects the existing hourly interval for genuine eligible work and aligns normal gates to actual acknowledged scheduler phase. Current queue comes from the verified projection. Actual saved prompt and scheduler readback, plus accepted registration, prove installation."
+    "dispatch_note": "Versioned backlog-first policy selects the existing hourly interval for genuine eligible work and aligns normal gates to actual acknowledged scheduler phase. Current queue comes from the verified projection. Actual saved prompt and scheduler readback, plus accepted registration, prove installation.",
+    "display_id": "L1",
+    "migration_note": "Retain original CURATOR admission and exact scheduler registration until a verified replacement observation is accepted."
   },
   "discovery": {
     "worker_id": "SCOUT",
@@ -72,19 +84,24 @@
     "first_slot": "2026-11-27T08:40:00-05:00",
     "proposal_only": true,
     "experiments_allowed": false,
-    "protocol": "main:lab/factory/engine/DISCOVERY.md"
+    "protocol": "main:lab/factory/engine/DISCOVERY.md",
+    "retired": true
   },
   "review_dispatch": {
-    "policy": "main:lab/factory/engine/REVIEW_DISPATCH.md",
-    "prompt_overlay": "main:lab/factory/engine/REVIEW_DISPATCH_PROMPT.md",
-    "applies_to": [
-      "W1",
-      "W2",
-      "W3",
-      "HEALTH",
-      "CURATOR"
+    "policy": "ops/WORKFORCE.md",
+    "mode": "standing-reviewers",
+    "reviewers": [
+      "V1",
+      "V2",
+      "V3"
     ],
-    "new_schedule": false,
-    "note": "Versioned visitor-first routing is checked at existing wakes and accepted review-producing handoffs. This policy mirror is not proof that a saved automation prompt was installed; inspect actual Automations readback."
+    "maximum_shared_with_visitors": 3,
+    "installation": "actual scheduler readback and accepted claims required"
+  },
+  "workforce": {
+    "schema": "bombadil-workforce-v1",
+    "registry": "ops/ROSTER.json",
+    "status": "staged; verify live scheduler readback separately",
+    "timezone": "America/New_York"
   }
 }

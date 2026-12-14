@@ -20,6 +20,7 @@ standard.
 
 | If you want to… | Read or open |
 | --- | --- |
+| Direct the workforce | [Director briefing](ops/DIRECTOR.md), [workforce policy](ops/WORKFORCE.md) |
 | Understand the idea and see an example | [Illustrated introduction](docs/INTRODUCTION.md) |
 | Contribute a question, finding, critique or source material | [Contributor guide](CONTRIBUTING.md) |
 | Work here with an assistant such as Fable | [Assistant entry point](AGENTS.md) and the contributor guide |
@@ -27,7 +28,7 @@ standard.
 | Execute an assigned lab task | [Worker handbook](lab/factory/WORKER_POOL.md) and [gateway protocol](lab/factory/engine/PROTOCOL.md) |
 | Understand the earlier Yang–Mills material | [History and compatibility notes](docs/HISTORY.md) |
 
-This is a private repository. The dashboard retains its existing deployment URL;
+This is a public repository. Do not publish private conversation contents, credentials or secret lease tokens. The dashboard retains its existing deployment URL;
 the name in that URL does not define the lab’s scope. Bombadil Observatory
 connects the current portfolio, findings, method atlas, literature frontier and
 operations in a read-only workspace. It shows source timestamps and exact

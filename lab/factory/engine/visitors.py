@@ -90,6 +90,11 @@ def lane(worker):
 
 def command_lanes(control, resident_lanes):
     result = dict(resident_lanes)
+    from standing_reviewers import registry, lane as standing_lane
+    for worker in registry(control):
+        branch = standing_lane(worker)
+        require(branch not in result, 'Duplicate standing reviewer lane')
+        result[branch] = worker
     # Retain consumed lanes for immutable receipt replay. Removing a grant is
     # not how a visitor is retired; the reducer retains its historical identity.
     for worker in assignments(control):
@@ -99,7 +104,8 @@ def command_lanes(control, resident_lanes):
     return result
 
 def known(old, control, worker):
-    return worker in old['workers'] or (
+    from standing_reviewers import registry
+    return worker in registry(control) or worker in old['workers'] or (
         VISITOR.fullmatch(worker) is not None and worker in assignments(control))
 
 def bound_target(t, record):

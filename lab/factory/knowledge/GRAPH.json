@@ -3204,6 +3204,15 @@
       }
     },
     {
+      "id": "artifact:dc270b9d2675c2fab37be76051d7d9c48279919c010a82b29052e4cbd2c7e815",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "2a83086438a69221f400fed9ebe138238f973688",
+        "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:dcb00eab62b64bcd6a27744deea9a5d77948bef67b7ddd72a000aa5b5be831ae",
       "kind": "ArtifactRevision",
       "ref": {
@@ -11925,6 +11934,30 @@
       ]
     },
     {
+      "id": "claim:738eeaae7c76f044f428d9353d8fb082a528f5b0006a54d04dd8a70e2bfdb3ae",
+      "kind": "ClaimRevision",
+      "logical_id": "ORIENT26-A1-mobius-stable-obstruction",
+      "statement": "Over any characteristic-five field, the separable monic sextic f=t^6+A t^5+B t+C (C!=AB) gives g(z)=z^6-z^2 for the source matrix. The shifted Sylvester operator is singular and p=-1/2 on both orientation sheets. Every projective root-coordinate change preserving finite roots stays in this family, so no such change repairs the source chart.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Characteristic five; specified monic sextic family",
+        "change": "Projective linear change on root coordinate with no root mapped to infinity"
+      },
+      "assumptions": [
+        "Source matrix and generator; ordinary interpolation differentiation; f separable."
+      ],
+      "limitations": [
+        "Not a no-go for different matrices, different invariant coordinates or non-M\u00f6bius transformations; not a refutation of generic rationality."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "9c6dd045463854d88caacf69cf136aacf728afd1",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/PROOF.md"
+        }
+      ]
+    },
+    {
       "id": "claim:74372dadb6249015682499689fcc11ab4b149753ceb9e71210de951c22d24d69",
       "kind": "ClaimRevision",
       "logical_id": "ALPHALAB26-A1-symmetry-selection",
@@ -11961,6 +11994,34 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "f7fbda8e390aef745caa240ddc4c7724fa04c525",
           "path": "lab/factory/work/ALPHALAB26-A1/W2-ALPHALAB26-A1-20261203-r1083-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:75d1452032580af3e4d9ec4e59f385a8f811c73c5e79941ac29aba958935b1c4",
+      "kind": "ClaimRevision",
+      "logical_id": "ORIENT26-A1-finite-control",
+      "statement": "In the four fixed n=6 controls, both F11 examples have full cyclic and Sylvester ranks and exact roundtrip; both F8 examples have cyclic rank 3 and Sylvester rank 32 while retaining distinct orientation. Both nonsplit cases have odd Frobenius permutation.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Four explicitly listed split and nonsplit controls over F11 and F8 and their supplied quadratic extensions"
+      },
+      "assumptions": [
+        "Exact arithmetic in the specified finite fields; supplied root sets."
+      ],
+      "limitations": [
+        "Not a field-wide census, not an implementation of the root-free algorithm or measured cost comparison."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "978627cb13d717fbda12cb7a97a9560d160e5753",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/CONTROL-RESULTS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "978627cb13d717fbda12cb7a97a9560d160e5753",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/controls.js"
         }
       ]
     },
@@ -12886,6 +12947,36 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "1041059773cd968af41c0bb77a6ca34a339b21ed",
           "path": "lab/factory/work/RH26-A2/W3-RH26-A2-20261124T1245Z-v1/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:87774eda0192f01f1fc25e68f0df322700a73369ad68c782883f7aef845d2eca",
+      "kind": "ClaimRevision",
+      "logical_id": "ORIENT26-A1-resultant-guard",
+      "statement": "For the source M=LD associated with distinct roots, Res(g(z),g(z-1)) != 0 implies e cyclic; also in odd characteristic implies the two source p-values are distinct. The shifted Sylvester solve is uniquely invertible exactly on this guard. For even degree, a finite \u00e9tale tensor diagonal idempotent and Pfaffian covariance (odd) or integral Artin\u2013Schreier formula (two) give a root-free chart conversion with supplied compatible orientation and exact roundtrip checks.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Separable polynomial over a field; orientation decoder described for even degree, degree-six controls",
+        "chart": "Scavia\u2013Tschinkel\u2013Zhang v1, eqs 2.1\u20132.7; exact pointwise guard"
+      },
+      "assumptions": [
+        "Distinct roots, exact field operations, supplied identified standard orientation algebra, and shifted resultant nonzero for inverse.",
+        "Root-free algorithm proved on valid inputs; arbitrary chart data need verification."
+      ],
+      "limitations": [
+        "No universal reconstruction impossibility at singular guard; no root-free implementation or cost advantage demonstrated."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "9c6dd045463854d88caacf69cf136aacf728afd1",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "978627cb13d717fbda12cb7a97a9560d160e5753",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/CONTROL-RESULTS.json"
         }
       ]
     },
@@ -23226,6 +23317,97 @@
       ]
     },
     {
+      "id": "method:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4",
+      "kind": "MethodRevision",
+      "revision_id": "method:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "2a83086438a69221f400fed9ebe138238f973688",
+        "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json",
+        "method_id": "shifted-spectral-guard-oriented-chart",
+        "method_sha256": "759e547dc6e66f01061d6ba65d0d79a69e64b2663b58f841a0139627c5cbff08"
+      },
+      "method": {
+        "id": "shifted-spectral-guard-oriented-chart",
+        "title": "Certify and invert the source oriented invariant chart with one spectral guard",
+        "kind": "algorithm",
+        "purpose": "Make the Scavia\u2013Tschinkel\u2013Zhang source chart a guarded pointwise conversion without a root-order or factoring oracle.",
+        "scope": "Separable monic degree-six polynomials over exact fields, source M=LD and Pfaffian coordinate of arXiv:2612.15264v1, supplied compatible discriminant or Artin\u2013Schreier orientation data; return exact chart failure when the shifted resultant vanishes, not a universal representation impossibility.",
+        "inputs": "Coefficients of separable monic degree-six f and compatible identified standard orientation point/algebra, or candidate chart coordinates with symmetric descent and same orientation convention.",
+        "outputs": "Verified pointwise forward/inverse chart or explicit guard/roundtrip failure; orientation retained in the correct degree-two etale algebra.",
+        "procedure": "Use A=k[X]/f, delta=((f(X)-f(Y))/(X-Y))/f'(Y) in A tensor A and K=(1-delta)/(X-Y+delta). Form L(h)=Tr_Y(Kh), D=mult X, M=LD, g and even traces b. Reject nonseparable f. Compute R=Res(g(z),g(z-1)); a zero is exact failure of unique source Sylvester solve, not universal impossibility. For R nonzero the quotient argument proves e cyclic and odd orientation separation. In odd characteristic compute alternating trace form Q and p=(Pf(Q)/d-1)/2 using supplied compatible discriminant d; in characteristic two use the identified standard AS coordinate. Inverse: eliminate c1 from p^2+p, check descent, construct companion T and even-moment functional phi, solve BT-(T-I)B=1 tensor phi, recover f=det(tI-B), verify separability and forward g,b, decode d=Pf(Q)/(1+2p) or AS orientation, and verify branch equation. Price actual tensor inversion and linear solve. Do not assume arbitrary affine tuples lie in image.",
+        "concepts": [
+          "algebra",
+          "operator",
+          "exact-arithmetic",
+          "verification",
+          "reversibility",
+          "information-loss"
+        ],
+        "aliases": [
+          "pointwise alternating invariant chart",
+          "shifted Sylvester resultant",
+          "finite etale trace kernel",
+          "Pfaffian orientation decoder"
+        ],
+        "preconditions": [
+          {
+            "key": "separable_monic_sextic",
+            "equals": true,
+            "meaning": "Input polynomial is monic of degree six and separable, or reconstructed f is checked to be so."
+          },
+          {
+            "key": "source_chart_fixed",
+            "equals": true,
+            "meaning": "Use exact M=LD and source orientation convention from arXiv:2612.15264v1."
+          },
+          {
+            "key": "compatible_orientation_identified",
+            "equals": true,
+            "meaning": "A supplied compatible orientation point or identified quadratic etale algebra, not an unordered abstract extension or root-order oracle."
+          }
+        ],
+        "assumptions": [
+          "Exact arithmetic, tensor algebra trace and inversion, separability, source identities."
+        ],
+        "limitations": [
+          "Written construction only; split-field finite controls did not execute root-free tensor algorithm. No cost improvement measured. No atlas or claim that singular R excludes other charts."
+        ],
+        "failure_modes": [
+          "Repeated roots; missing or misidentified orientation; vanishing shifted resultant; candidate chart that fails descent, separability or roundtrip; orientation collapse in odd characteristic."
+        ],
+        "evidence_level": "written-argument",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "9c6dd045463854d88caacf69cf136aacf728afd1",
+            "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/PROOF.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "978627cb13d717fbda12cb7a97a9560d160e5753",
+            "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/CONTROL-RESULTS.json"
+          }
+        ],
+        "mappings": [],
+        "algorithm_anchors": []
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "2a83086438a69221f400fed9ebe138238f973688",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json"
+        },
+        "task_id": "ORIENT26-A1",
+        "contributors": [
+          "W3"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "id": "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703",
       "kind": "MethodRevision",
       "revision_id": "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703",
@@ -29211,6 +29393,94 @@
     },
     {
       "kind": "OperationCard",
+      "id": "operation-card:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4",
+      "method_revision_id": "method:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "2a83086438a69221f400fed9ebe138238f973688",
+        "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json",
+        "method_id": "shifted-spectral-guard-oriented-chart",
+        "method_sha256": "759e547dc6e66f01061d6ba65d0d79a69e64b2663b58f841a0139627c5cbff08"
+      },
+      "title": "Certify and invert the source oriented invariant chart with one spectral guard",
+      "method_kind": "algorithm",
+      "purpose": "Make the Scavia\u2013Tschinkel\u2013Zhang source chart a guarded pointwise conversion without a root-order or factoring oracle.",
+      "scope": "Separable monic degree-six polynomials over exact fields, source M=LD and Pfaffian coordinate of arXiv:2612.15264v1, supplied compatible discriminant or Artin\u2013Schreier orientation data; return exact chart failure when the shifted resultant vanishes, not a universal representation impossibility.",
+      "inputs": "Coefficients of separable monic degree-six f and compatible identified standard orientation point/algebra, or candidate chart coordinates with symmetric descent and same orientation convention.",
+      "outputs": "Verified pointwise forward/inverse chart or explicit guard/roundtrip failure; orientation retained in the correct degree-two etale algebra.",
+      "procedure": "Use A=k[X]/f, delta=((f(X)-f(Y))/(X-Y))/f'(Y) in A tensor A and K=(1-delta)/(X-Y+delta). Form L(h)=Tr_Y(Kh), D=mult X, M=LD, g and even traces b. Reject nonseparable f. Compute R=Res(g(z),g(z-1)); a zero is exact failure of unique source Sylvester solve, not universal impossibility. For R nonzero the quotient argument proves e cyclic and odd orientation separation. In odd characteristic compute alternating trace form Q and p=(Pf(Q)/d-1)/2 using supplied compatible discriminant d; in characteristic two use the identified standard AS coordinate. Inverse: eliminate c1 from p^2+p, check descent, construct companion T and even-moment functional phi, solve BT-(T-I)B=1 tensor phi, recover f=det(tI-B), verify separability and forward g,b, decode d=Pf(Q)/(1+2p) or AS orientation, and verify branch equation. Price actual tensor inversion and linear solve. Do not assume arbitrary affine tuples lie in image.",
+      "preconditions": [
+        {
+          "key": "separable_monic_sextic",
+          "equals": true,
+          "meaning": "Input polynomial is monic of degree six and separable, or reconstructed f is checked to be so."
+        },
+        {
+          "key": "source_chart_fixed",
+          "equals": true,
+          "meaning": "Use exact M=LD and source orientation convention from arXiv:2612.15264v1."
+        },
+        {
+          "key": "compatible_orientation_identified",
+          "equals": true,
+          "meaning": "A supplied compatible orientation point or identified quadratic etale algebra, not an unordered abstract extension or root-order oracle."
+        }
+      ],
+      "assumptions": [
+        "Exact arithmetic, tensor algebra trace and inversion, separability, source identities."
+      ],
+      "limitations": [
+        "Written construction only; split-field finite controls did not execute root-free tensor algorithm. No cost improvement measured. No atlas or claim that singular R excludes other charts."
+      ],
+      "failure_modes": [
+        "Repeated roots; missing or misidentified orientation; vanishing shifted resultant; candidate chart that fails descent, separability or roundtrip; orientation collapse in odd characteristic."
+      ],
+      "context_concepts": [
+        "algebra",
+        "exact-arithmetic",
+        "information-loss",
+        "operator",
+        "reversibility",
+        "verification"
+      ],
+      "mappings": [],
+      "transports": [],
+      "composition": null,
+      "revision_of": null,
+      "revision_relation": null,
+      "method_review_state": "unassessed-extraction",
+      "evidence_level": "written-argument",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "9c6dd045463854d88caacf69cf136aacf728afd1",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "978627cb13d717fbda12cb7a97a9560d160e5753",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/CONTROL-RESULTS.json"
+        }
+      ],
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "2a83086438a69221f400fed9ebe138238f973688",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json"
+        },
+        "task_id": "ORIENT26-A1",
+        "contributors": [
+          "W3"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "assessment_ids": [],
+      "use_ids": [],
+      "projection": "exact-method-view",
+      "authority": "advisory-only"
+    },
+    {
+      "kind": "OperationCard",
       "id": "operation-card:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703",
       "method_revision_id": "method:94f03864000bfafa09048cb4616430494b126af3af7db9936a189ca299664703",
       "definition_ref": {
@@ -31263,6 +31533,11 @@
       "id": "question:multiplication-constrained-braid-lifting",
       "kind": "Question",
       "question_id": "multiplication-constrained-braid-lifting"
+    },
+    {
+      "id": "question:oriented-invariant-chart-specialization",
+      "kind": "Question",
+      "question_id": "oriented-invariant-chart-specialization"
     },
     {
       "id": "question:os26-capacity-under-observation",
@@ -39402,6 +39677,30 @@
       ]
     },
     {
+      "id": "assertion:19473ed62b12cccba0874330b4bfd68f1c4df34bf5af91663060d928eb8ea890",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4"
+        ],
+        "concept": [
+          "concept:algebra"
+        ]
+      },
+      "scope": "Separable monic degree-six polynomials over exact fields, source M=LD and Pfaffian coordinate of arXiv:2612.15264v1, supplied compatible discriminant or Artin\u2013Schreier orientation data; return exact chart failure when the shifted resultant vanishes, not a universal representation impossibility.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "2a83086438a69221f400fed9ebe138238f973688",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json",
+          "method_id": "shifted-spectral-guard-oriented-chart",
+          "method_sha256": "759e547dc6e66f01061d6ba65d0d79a69e64b2663b58f841a0139627c5cbff08"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
       "id": "assertion:1983b221359ea37a38c8f45f0e46395d4ef6a2c3bfec46072d7f6a65850bb44b",
       "predicate": "indexed_by",
       "roles": {
@@ -41787,6 +42086,28 @@
       ]
     },
     {
+      "id": "assertion:3131539911efafd1028355f2d4d8b5b77becd2b9d8407186178cb8858abe1bed",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4"
+        ],
+        "concept": [
+          "concept:operator"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "2a83086438a69221f400fed9ebe138238f973688",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json",
+          "method_id": "shifted-spectral-guard-oriented-chart",
+          "method_sha256": "759e547dc6e66f01061d6ba65d0d79a69e64b2663b58f841a0139627c5cbff08"
+        }
+      ]
+    },
+    {
       "id": "assertion:31f92712bd15cc627f36a887ff2e911d7a47bd2e6d3cf5cde85c0072f38fc15f",
       "predicate": "algorithm_anchor",
       "roles": {
@@ -43250,6 +43571,30 @@
           "path": "lab/factory/work/HP26-L1/W2-HP26-L1-20261126T0425Z-v1/DEPENDENCIES.json"
         }
       ]
+    },
+    {
+      "id": "assertion:3ee76060751cce6847e6c6ebff114202663e911226f25abf3fd573843bcf968c",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4"
+        ],
+        "concept": [
+          "concept:information-loss"
+        ]
+      },
+      "scope": "Separable monic degree-six polynomials over exact fields, source M=LD and Pfaffian coordinate of arXiv:2612.15264v1, supplied compatible discriminant or Artin\u2013Schreier orientation data; return exact chart failure when the shifted resultant vanishes, not a universal representation impossibility.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "2a83086438a69221f400fed9ebe138238f973688",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json",
+          "method_id": "shifted-spectral-guard-oriented-chart",
+          "method_sha256": "759e547dc6e66f01061d6ba65d0d79a69e64b2663b58f841a0139627c5cbff08"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
       "id": "assertion:3f1a5c3ec9a1ba828e82f6d5fe8a5f0fc410fe37aa913b01aa4e9a682b49b112",
@@ -47006,6 +47351,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:5fa3dd81053046510346f6bbfc4b1fd48b87e92c420de4f502edd0607f448369",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:738eeaae7c76f044f428d9353d8fb082a528f5b0006a54d04dd8a70e2bfdb3ae"
+        ],
+        "artifact": [
+          "artifact:dc270b9d2675c2fab37be76051d7d9c48279919c010a82b29052e4cbd2c7e815"
+        ],
+        "question": [
+          "question:oriented-invariant-chart-specialization"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "2a83086438a69221f400fed9ebe138238f973688",
+        "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-14T05:59:39.835725Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:5fb9456125cb31b65ad7a20e60b5eda8e44594c3a2bedefcc0dfbd9fc8bbe182",
       "predicate": "operation_context",
       "roles": {
@@ -47072,6 +47441,28 @@
           "path": "lab/factory/cultivation/runs/maint:CURATOR-open-6519589e-6098-8333-950c-e4c82f8b8a95-r647/6519589e-6098-8333-950c-e4c82f8b8a95/METHODS.json",
           "method_id": "weighted-cover-accounting",
           "method_sha256": "ee65c4e4c6a767f382f8f4c2df09987164654681aa1fb39997e3013570311a26"
+        }
+      ]
+    },
+    {
+      "id": "assertion:60776e78c89184c5fe01467e9fd36c5b6f36873c7ba6c472de070921f618fb15",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4"
+        ],
+        "concept": [
+          "concept:information-loss"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "2a83086438a69221f400fed9ebe138238f973688",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json",
+          "method_id": "shifted-spectral-guard-oriented-chart",
+          "method_sha256": "759e547dc6e66f01061d6ba65d0d79a69e64b2663b58f841a0139627c5cbff08"
         }
       ]
     },
@@ -47777,6 +48168,28 @@
       "asserted_by": "W3",
       "recorded_at": "2026-12-12T00:01:53.150501Z",
       "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:67c99649bab01c5fad8b3297d18ba87d8805adaf36dff53372562c2e38894457",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4"
+        ],
+        "concept": [
+          "concept:algebra"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "2a83086438a69221f400fed9ebe138238f973688",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json",
+          "method_id": "shifted-spectral-guard-oriented-chart",
+          "method_sha256": "759e547dc6e66f01061d6ba65d0d79a69e64b2663b58f841a0139627c5cbff08"
+        }
+      ]
     },
     {
       "id": "assertion:685d03212a163bc8b4a8d40c045cbfdc483d1651bc3dc99e9c4cffb2b1ce4089",
@@ -53305,6 +53718,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:99f6f28efc0fdf9561c395471432c00703813ca79181ef0f693c87409f65ba62",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4"
+        ],
+        "concept": [
+          "concept:exact-arithmetic"
+        ]
+      },
+      "scope": "Separable monic degree-six polynomials over exact fields, source M=LD and Pfaffian coordinate of arXiv:2612.15264v1, supplied compatible discriminant or Artin\u2013Schreier orientation data; return exact chart failure when the shifted resultant vanishes, not a universal representation impossibility.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "2a83086438a69221f400fed9ebe138238f973688",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json",
+          "method_id": "shifted-spectral-guard-oriented-chart",
+          "method_sha256": "759e547dc6e66f01061d6ba65d0d79a69e64b2663b58f841a0139627c5cbff08"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
       "id": "assertion:99fd2f0122683529ba8fa54b530bb23194aaa2f337680fccab2f3f38e06f3cd1",
       "predicate": "representation_mapping",
       "roles": {
@@ -54205,6 +54642,30 @@
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
+      "id": "assertion:a3b097f7203c7e33c35d9d1e20d9b0dcbf028778409e842d27c23355af21b3b7",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:87774eda0192f01f1fc25e68f0df322700a73369ad68c782883f7aef845d2eca"
+        ],
+        "artifact": [
+          "artifact:dc270b9d2675c2fab37be76051d7d9c48279919c010a82b29052e4cbd2c7e815"
+        ],
+        "question": [
+          "question:oriented-invariant-chart-specialization"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "2a83086438a69221f400fed9ebe138238f973688",
+        "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-14T05:59:39.835725Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:a3d7686a19ba37bf6fa08272845bbb91e6ac3a3569c88fc064ccc1b0895877e5",
       "predicate": "operation_context",
       "roles": {
@@ -54944,6 +55405,30 @@
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
+      "id": "assertion:aa0f699a29e7a4cd38152c6c2b684fa4be0fa0bad3307ebb4e44187e209f9d8d",
+      "predicate": "operation_view_of",
+      "roles": {
+        "card": [
+          "operation-card:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4"
+        ],
+        "method": [
+          "method:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4"
+        ]
+      },
+      "scope": "Separable monic degree-six polynomials over exact fields, source M=LD and Pfaffian coordinate of arXiv:2612.15264v1, supplied compatible discriminant or Artin\u2013Schreier orientation data; return exact chart failure when the shifted resultant vanishes, not a universal representation impossibility.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "2a83086438a69221f400fed9ebe138238f973688",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json",
+          "method_id": "shifted-spectral-guard-oriented-chart",
+          "method_sha256": "759e547dc6e66f01061d6ba65d0d79a69e64b2663b58f841a0139627c5cbff08"
+        }
+      ],
+      "authority": "advisory-only",
+      "relationship": "source projection; no new generalization"
+    },
+    {
       "id": "assertion:aa77acc1776571390718e50ba9536b67a0523c1130a72fdc6d0f63f4c206d29e",
       "predicate": "indexed_by",
       "roles": {
@@ -55199,6 +55684,30 @@
       ],
       "authority": "advisory-only",
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
+      "id": "assertion:ac863dc18e2a620ba21d85bf14a8710db6cfb800a5e28354e0d79258409d40a3",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:75d1452032580af3e4d9ec4e59f385a8f811c73c5e79941ac29aba958935b1c4"
+        ],
+        "artifact": [
+          "artifact:dc270b9d2675c2fab37be76051d7d9c48279919c010a82b29052e4cbd2c7e815"
+        ],
+        "question": [
+          "question:oriented-invariant-chart-specialization"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "2a83086438a69221f400fed9ebe138238f973688",
+        "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-14T05:59:39.835725Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:ac8d704ef74c1f2f88c8aa65821086a114a3f56411f0975fa2d47e78368146b6",
@@ -57772,6 +58281,30 @@
       "authority": "attributed revision relation; no automatic replacement or support"
     },
     {
+      "id": "assertion:c63eb7a4bb90bdecd7e406eea61b6da4ebbadeca4a0abead8b03b59cab5281f1",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4"
+        ],
+        "concept": [
+          "concept:operator"
+        ]
+      },
+      "scope": "Separable monic degree-six polynomials over exact fields, source M=LD and Pfaffian coordinate of arXiv:2612.15264v1, supplied compatible discriminant or Artin\u2013Schreier orientation data; return exact chart failure when the shifted resultant vanishes, not a universal representation impossibility.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "2a83086438a69221f400fed9ebe138238f973688",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json",
+          "method_id": "shifted-spectral-guard-oriented-chart",
+          "method_sha256": "759e547dc6e66f01061d6ba65d0d79a69e64b2663b58f841a0139627c5cbff08"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
       "id": "assertion:c6443850f34e3b47b7280f66dc0f66fa63c046e980a223cf46310a3e0ca38a8c",
       "predicate": "reported_in",
       "roles": {
@@ -59783,6 +60316,28 @@
       ]
     },
     {
+      "id": "assertion:d82849838b2bbd71bb6396593f6c28cf6f873c285e072a1e56d608d6b3e0271b",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4"
+        ],
+        "concept": [
+          "concept:verification"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "2a83086438a69221f400fed9ebe138238f973688",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json",
+          "method_id": "shifted-spectral-guard-oriented-chart",
+          "method_sha256": "759e547dc6e66f01061d6ba65d0d79a69e64b2663b58f841a0139627c5cbff08"
+        }
+      ]
+    },
+    {
       "id": "assertion:d880e429f94000b398d18f653acaf1bcdc5f725bdc1264c9bd0095a336fbf907",
       "predicate": "operation_context",
       "roles": {
@@ -60421,6 +60976,28 @@
       "relationship": "source projection; no new generalization"
     },
     {
+      "id": "assertion:e0ab38ab0b07ad80e91a148ba8baea5f91833084ef4e8641b6206506d67208da",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4"
+        ],
+        "concept": [
+          "concept:reversibility"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "2a83086438a69221f400fed9ebe138238f973688",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json",
+          "method_id": "shifted-spectral-guard-oriented-chart",
+          "method_sha256": "759e547dc6e66f01061d6ba65d0d79a69e64b2663b58f841a0139627c5cbff08"
+        }
+      ]
+    },
+    {
       "id": "assertion:e0c966db823c1f935d924da57fcb9beb5d82f8d8fc226f1b66b3de3de034eb26",
       "predicate": "method_revision_relation",
       "roles": {
@@ -60649,6 +61226,30 @@
       "asserted_by": "W2",
       "recorded_at": "2026-12-03T00:38:33.347222Z",
       "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:e4495ce35b35ade574714e83cdf2496effebd652735025ce7568ecd07b56f93a",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4"
+        ],
+        "concept": [
+          "concept:verification"
+        ]
+      },
+      "scope": "Separable monic degree-six polynomials over exact fields, source M=LD and Pfaffian coordinate of arXiv:2612.15264v1, supplied compatible discriminant or Artin\u2013Schreier orientation data; return exact chart failure when the shifted resultant vanishes, not a universal representation impossibility.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "2a83086438a69221f400fed9ebe138238f973688",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json",
+          "method_id": "shifted-spectral-guard-oriented-chart",
+          "method_sha256": "759e547dc6e66f01061d6ba65d0d79a69e64b2663b58f841a0139627c5cbff08"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
       "id": "assertion:e46a6ce62fce360eb17d55cc113429bbf42c35bcdde7c08dad3c3f9289bf191f",
@@ -62378,6 +62979,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:f73048f284cc011323753ddf9f2da838481b7ecd43086054229ea0f08455a62c",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4"
+        ],
+        "concept": [
+          "concept:reversibility"
+        ]
+      },
+      "scope": "Separable monic degree-six polynomials over exact fields, source M=LD and Pfaffian coordinate of arXiv:2612.15264v1, supplied compatible discriminant or Artin\u2013Schreier orientation data; return exact chart failure when the shifted resultant vanishes, not a universal representation impossibility.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "2a83086438a69221f400fed9ebe138238f973688",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json",
+          "method_id": "shifted-spectral-guard-oriented-chart",
+          "method_sha256": "759e547dc6e66f01061d6ba65d0d79a69e64b2663b58f841a0139627c5cbff08"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
       "id": "assertion:f747db1ca7f4238c9572284ed338cfe67d080bc8608fab498150de83313c370c",
       "predicate": "indexed_by",
       "roles": {
@@ -63543,11 +64168,33 @@
         ]
       },
       "scope": "Retrieval vocabulary hierarchy"
+    },
+    {
+      "id": "assertion:ffbc9cccda651c423a8b644582100613653dfae4d92e059d871f69caa663446e",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4"
+        ],
+        "concept": [
+          "concept:exact-arithmetic"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "2a83086438a69221f400fed9ebe138238f973688",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json",
+          "method_id": "shifted-spectral-guard-oriented-chart",
+          "method_sha256": "759e547dc6e66f01061d6ba65d0d79a69e64b2663b58f841a0139627c5cbff08"
+        }
+      ]
     }
   ],
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "107de40eb81f8bfb0d529a2b03d6caaa355eacee67fae082999c99f7972e7de6",
-  "content_sha256": "80d80a8d6511a7e20e117c91c5b9d0d2604550cd8d103650b7bf463cac4c8e34"
+  "methods_digest": "be657241602274cad28cf5296c8a57e74d33fc2042cf9955e4878700c611d901",
+  "content_sha256": "1a50a1c60ad6c9c8b5fa069ad6b7a906dc7b74b8ecb7285a69661adbbe02bb9a"
 }

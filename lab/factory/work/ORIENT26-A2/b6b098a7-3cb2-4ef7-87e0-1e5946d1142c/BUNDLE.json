@@ -1,0 +1,102 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "task_id": "ORIENT26-A2",
+  "question_id": "oriented-invariant-chart-specialization",
+  "claims": [
+    {
+      "id": "ORIENT26-A2-guarded-domain",
+      "statement": "For the shifted-square transform of the exceptional characteristic-five sextics, H=y^6-alpha^2 y^5+2delta y^3-beta^2 y+gamma^2. The noncollision guard S!=0 and spectral guard R(H)!=0 define a decidable partial chart. The subfamily alpha=0,gamma=1,beta=b!=0 has g=z^6+4z^2+4/b^6 and R=4/b^30 by exact symbolic calculation.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Exact characteristic-five fields; original family and fixed h_a; supplied parameter",
+        "guard": "S!=0,R(H)!=0"
+      },
+      "assumptions": [
+        "Separable original f and source pointwise guard from A1."
+      ],
+      "limitations": [
+        "No general simplified guard formula or full-family coverage; symbolic computation not compiled formal proof."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a3c6bf8418dce647f458c1e83c71083d795311ae",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c02b060c00753dfbbbf41fb6dc227f086ede6356",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/symbolic.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c02b060c00753dfbbbf41fb6dc227f086ede6356",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/SYMBOLIC-OUTPUT.txt"
+        }
+      ]
+    },
+    {
+      "id": "ORIENT26-A2-bounded-oriented-inverse",
+      "statement": "Given guarded source chart of H, parameter a, and at most two selected roots of X^2=-[y^5]H and X^2=-[y]H, recover original f via gamma=delta+alpha beta; d_F=d_H/S with S computed by exterior-square determinant. No full polynomial sidecar is necessary; branch root choices and orientation acquisition must be charged.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Characteristic five guarded exceptional sextics; identified compatible orientation cover"
+      },
+      "assumptions": [
+        "A1 source inverse; exact arithmetic; selected roots descend to K; all roundtrip checks"
+      ],
+      "limitations": [
+        "Not a free bit encoding or minimum information bound, and no speedup claim."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a3c6bf8418dce647f458c1e83c71083d795311ae",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2a83086438a69221f400fed9ebe138238f973688",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f723f2f3b122ee99f763a59b748561f0075470f1",
+          "path": "lab/factory/reviews/ORIENT26-A1-R-2a830864/W2-ORIENT26-A1-review-68a3798d-c612-4ed0-9ae5-a9be6016df57/REPORT-v2.md"
+        }
+      ]
+    },
+    {
+      "id": "ORIENT26-A2-frozen-root-free-controls",
+      "statement": "The frozen F5 positive/reflection pair recovers the two distinct original oriented polynomials using chart-only inverse and branch selections. R=4, transformed orientation d_H=2. Collision control is rejected before chart. Modular solve costs are partial, not total.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Three frozen inputs over F5, a=0"
+      },
+      "assumptions": [
+        "Exact modular coefficient arithmetic and supplied d"
+      ],
+      "limitations": [
+        "No nonsplit control, no field sweep, no fully priced baseline."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c02b060c00753dfbbbf41fb6dc227f086ede6356",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/CONTROL-RESULTS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c02b060c00753dfbbbf41fb6dc227f086ede6356",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/controls.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1fd390b26ca41f7b7d1d6223fadddb0e43b50380",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/CONTROL-PLAN.md"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

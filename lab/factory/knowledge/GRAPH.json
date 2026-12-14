@@ -648,6 +648,15 @@
       }
     },
     {
+      "id": "artifact:0ebadc8360a3aba1fed178f548b4b82160ed4ddf13e3539a49e8c662108aa447",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "90d9f2d3772ce5042765a1f6200306cbe5bd2638",
+        "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:104df2c07bd59d8d73754ef7f76b9cc1e39463eab7faa65b7c98b9179587e790",
       "kind": "ArtifactRevision",
       "ref": {
@@ -10435,6 +10444,72 @@
       ]
     },
     {
+      "id": "claim:56b1035b302aa04541a4047edbe1c9eb41fd494577b3f1bc72ecf32ac84ca1d4",
+      "kind": "ClaimRevision",
+      "logical_id": "ORIENT26-A2-bounded-oriented-inverse",
+      "statement": "Given guarded source chart of H, parameter a, and at most two selected roots of X^2=-[y^5]H and X^2=-[y]H, recover original f via gamma=delta+alpha beta; d_F=d_H/S with S computed by exterior-square determinant. No full polynomial sidecar is necessary; branch root choices and orientation acquisition must be charged.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Characteristic five guarded exceptional sextics; identified compatible orientation cover"
+      },
+      "assumptions": [
+        "A1 source inverse; exact arithmetic; selected roots descend to K; all roundtrip checks"
+      ],
+      "limitations": [
+        "Not a free bit encoding or minimum information bound, and no speedup claim."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a3c6bf8418dce647f458c1e83c71083d795311ae",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2a83086438a69221f400fed9ebe138238f973688",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f723f2f3b122ee99f763a59b748561f0075470f1",
+          "path": "lab/factory/reviews/ORIENT26-A1-R-2a830864/W2-ORIENT26-A1-review-68a3798d-c612-4ed0-9ae5-a9be6016df57/REPORT-v2.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:571b602779a454f41ddd81b58d22d9e05f7d609adc011c4756673924e3aca0bb",
+      "kind": "ClaimRevision",
+      "logical_id": "ORIENT26-A2-frozen-root-free-controls",
+      "statement": "The frozen F5 positive/reflection pair recovers the two distinct original oriented polynomials using chart-only inverse and branch selections. R=4, transformed orientation d_H=2. Collision control is rejected before chart. Modular solve costs are partial, not total.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Three frozen inputs over F5, a=0"
+      },
+      "assumptions": [
+        "Exact modular coefficient arithmetic and supplied d"
+      ],
+      "limitations": [
+        "No nonsplit control, no field sweep, no fully priced baseline."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c02b060c00753dfbbbf41fb6dc227f086ede6356",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/CONTROL-RESULTS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c02b060c00753dfbbbf41fb6dc227f086ede6356",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/controls.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "1fd390b26ca41f7b7d1d6223fadddb0e43b50380",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/CONTROL-PLAN.md"
+        }
+      ]
+    },
+    {
       "id": "claim:57662100f8e3bed84c1daef7694bf091a3b058f510141c8ba8c9b925adb38b28",
       "kind": "ClaimRevision",
       "logical_id": "rh26-a3:wider-lift-falsifier",
@@ -12013,6 +12088,40 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "9c6dd045463854d88caacf69cf136aacf728afd1",
           "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/PROOF.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:740c23d1e57cf9b603f88c65ac8c78d2c42086839800856a2f859aec6fc79872",
+      "kind": "ClaimRevision",
+      "logical_id": "ORIENT26-A2-guarded-domain",
+      "statement": "For the shifted-square transform of the exceptional characteristic-five sextics, H=y^6-alpha^2 y^5+2delta y^3-beta^2 y+gamma^2. The noncollision guard S!=0 and spectral guard R(H)!=0 define a decidable partial chart. The subfamily alpha=0,gamma=1,beta=b!=0 has g=z^6+4z^2+4/b^6 and R=4/b^30 by exact symbolic calculation.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Exact characteristic-five fields; original family and fixed h_a; supplied parameter",
+        "guard": "S!=0,R(H)!=0"
+      },
+      "assumptions": [
+        "Separable original f and source pointwise guard from A1."
+      ],
+      "limitations": [
+        "No general simplified guard formula or full-family coverage; symbolic computation not compiled formal proof."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a3c6bf8418dce647f458c1e83c71083d795311ae",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c02b060c00753dfbbbf41fb6dc227f086ede6356",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/symbolic.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c02b060c00753dfbbbf41fb6dc227f086ede6356",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/SYMBOLIC-OUTPUT.txt"
         }
       ]
     },
@@ -22471,6 +22580,102 @@
       ]
     },
     {
+      "id": "method:706a2749a96261a909228d85913d2692fa26c6bcd83d3619e07209bea33774c0",
+      "kind": "MethodRevision",
+      "revision_id": "method:706a2749a96261a909228d85913d2692fa26c6bcd83d3619e07209bea33774c0",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "90d9f2d3772ce5042765a1f6200306cbe5bd2638",
+        "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/METHODS.json",
+        "method_id": "shifted-square-two-branch-oriented-sextic",
+        "method_sha256": "c3d38dafb6fae11a36e04a0ec1fa90151d83a25965bc019ca84857fdb7652365"
+      },
+      "method": {
+        "id": "shifted-square-two-branch-oriented-sextic",
+        "title": "Guarded shifted-square orientation chart with two quadratic branch choices",
+        "kind": "algorithm",
+        "purpose": "Recover original exceptional sextic after a nonprojective representation change without original-polynomial sidecar.",
+        "scope": "Exact characteristic-five fields, f=t^6+A t^5+B t+C with C!=AB, supplied a and compatible orientation, h_a=(t-a)^2, transformed roots distinct and exact shifted Sylvester resultant nonzero; all-field written decoder and F5 split-orientation controls only.",
+        "inputs": "Original exceptional sextic and compatible orientation with supplied a, or source oriented chart of H, a, selected roots of the two explicit quadratics computed from H.",
+        "outputs": "Guarded exact reconstructed original sextic and compatible orientation or explicit collision/guard/branch/roundtrip failure.",
+        "procedure": "Shift to F=u^6+alpha u^5+beta u+gamma, delta=gamma-alpha beta; form H=y^6-alpha^2 y^5+2delta y^3-beta^2 y+gamma^2. Reject repeated-root H and vanishing source shifted resultant. Compute symmetric S by determinant on additive exterior square of multiplication by u; transport d_H=S d_F. Apply reviewed A1 guarded chart construction/inverse, recovering H and d_H. Choose roots alpha^2=-[y^5]H,beta^2=-[y]H; zero coefficients force root zero; require descent, gamma=delta+alpha beta, gamma^2=H(0), nonzero delta, exact norm and chart roundtrip. Recover original f and d_F=d_H/S. Charge parameter, branch acquisition and validation; reject incompatible inputs.",
+        "concepts": [
+          "algebra",
+          "operator",
+          "exact-arithmetic",
+          "verification",
+          "reversibility",
+          "information-loss"
+        ],
+        "aliases": [
+          "shifted square chart repair",
+          "quadratic branch data",
+          "exterior-square pair-sum orientation"
+        ],
+        "preconditions": [
+          {
+            "key": "characteristic_five_exceptional_sextic",
+            "equals": true,
+            "meaning": "Original f has specified form and nonzero C-AB."
+          },
+          {
+            "key": "source_chart_fixed",
+            "equals": true,
+            "meaning": "Use exact A1 source matrix and chart."
+          },
+          {
+            "key": "transformed_separable_and_shifted_guard",
+            "equals": true,
+            "meaning": "H distinct-root and R(H)!=0."
+          },
+          {
+            "key": "compatible_orientation_identified",
+            "equals": true,
+            "meaning": "Supplied compatible orientation point/algebra."
+          }
+        ],
+        "assumptions": [
+          "Exact arithmetic, compatible quadratic cover, explicit selected roots descending to base field."
+        ],
+        "limitations": [
+          "Partial chart not atlas; branch root acquisition not free; split F5 controls only; no measured end-to-end gain or novelty."
+        ],
+        "failure_modes": [
+          "Collision; singular source guard; branch descent or gamma check failure; inconsistent orientation or forward revalidation."
+        ],
+        "evidence_level": "written-argument",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "a3c6bf8418dce647f458c1e83c71083d795311ae",
+            "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/PROOF.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "c02b060c00753dfbbbf41fb6dc227f086ede6356",
+            "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/CONTROL-RESULTS.json"
+          }
+        ],
+        "mappings": [],
+        "algorithm_anchors": []
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "90d9f2d3772ce5042765a1f6200306cbe5bd2638",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/METHODS.json"
+        },
+        "task_id": "ORIENT26-A2",
+        "contributors": [
+          "W1",
+          "W3"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "id": "method:71f32b7275c6ab47ebfe464d4aa302f939ced9e91363761b7c1c7f7ec3601c76",
       "kind": "MethodRevision",
       "revision_id": "method:71f32b7275c6ab47ebfe464d4aa302f939ced9e91363761b7c1c7f7ec3601c76",
@@ -29008,6 +29213,100 @@
     },
     {
       "kind": "OperationCard",
+      "id": "operation-card:706a2749a96261a909228d85913d2692fa26c6bcd83d3619e07209bea33774c0",
+      "method_revision_id": "method:706a2749a96261a909228d85913d2692fa26c6bcd83d3619e07209bea33774c0",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "90d9f2d3772ce5042765a1f6200306cbe5bd2638",
+        "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/METHODS.json",
+        "method_id": "shifted-square-two-branch-oriented-sextic",
+        "method_sha256": "c3d38dafb6fae11a36e04a0ec1fa90151d83a25965bc019ca84857fdb7652365"
+      },
+      "title": "Guarded shifted-square orientation chart with two quadratic branch choices",
+      "method_kind": "algorithm",
+      "purpose": "Recover original exceptional sextic after a nonprojective representation change without original-polynomial sidecar.",
+      "scope": "Exact characteristic-five fields, f=t^6+A t^5+B t+C with C!=AB, supplied a and compatible orientation, h_a=(t-a)^2, transformed roots distinct and exact shifted Sylvester resultant nonzero; all-field written decoder and F5 split-orientation controls only.",
+      "inputs": "Original exceptional sextic and compatible orientation with supplied a, or source oriented chart of H, a, selected roots of the two explicit quadratics computed from H.",
+      "outputs": "Guarded exact reconstructed original sextic and compatible orientation or explicit collision/guard/branch/roundtrip failure.",
+      "procedure": "Shift to F=u^6+alpha u^5+beta u+gamma, delta=gamma-alpha beta; form H=y^6-alpha^2 y^5+2delta y^3-beta^2 y+gamma^2. Reject repeated-root H and vanishing source shifted resultant. Compute symmetric S by determinant on additive exterior square of multiplication by u; transport d_H=S d_F. Apply reviewed A1 guarded chart construction/inverse, recovering H and d_H. Choose roots alpha^2=-[y^5]H,beta^2=-[y]H; zero coefficients force root zero; require descent, gamma=delta+alpha beta, gamma^2=H(0), nonzero delta, exact norm and chart roundtrip. Recover original f and d_F=d_H/S. Charge parameter, branch acquisition and validation; reject incompatible inputs.",
+      "preconditions": [
+        {
+          "key": "characteristic_five_exceptional_sextic",
+          "equals": true,
+          "meaning": "Original f has specified form and nonzero C-AB."
+        },
+        {
+          "key": "source_chart_fixed",
+          "equals": true,
+          "meaning": "Use exact A1 source matrix and chart."
+        },
+        {
+          "key": "transformed_separable_and_shifted_guard",
+          "equals": true,
+          "meaning": "H distinct-root and R(H)!=0."
+        },
+        {
+          "key": "compatible_orientation_identified",
+          "equals": true,
+          "meaning": "Supplied compatible orientation point/algebra."
+        }
+      ],
+      "assumptions": [
+        "Exact arithmetic, compatible quadratic cover, explicit selected roots descending to base field."
+      ],
+      "limitations": [
+        "Partial chart not atlas; branch root acquisition not free; split F5 controls only; no measured end-to-end gain or novelty."
+      ],
+      "failure_modes": [
+        "Collision; singular source guard; branch descent or gamma check failure; inconsistent orientation or forward revalidation."
+      ],
+      "context_concepts": [
+        "algebra",
+        "exact-arithmetic",
+        "information-loss",
+        "operator",
+        "reversibility",
+        "verification"
+      ],
+      "mappings": [],
+      "transports": [],
+      "composition": null,
+      "revision_of": null,
+      "revision_relation": null,
+      "method_review_state": "unassessed-extraction",
+      "evidence_level": "written-argument",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a3c6bf8418dce647f458c1e83c71083d795311ae",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c02b060c00753dfbbbf41fb6dc227f086ede6356",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/CONTROL-RESULTS.json"
+        }
+      ],
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "90d9f2d3772ce5042765a1f6200306cbe5bd2638",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/METHODS.json"
+        },
+        "task_id": "ORIENT26-A2",
+        "contributors": [
+          "W1",
+          "W3"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "assessment_ids": [],
+      "use_ids": [],
+      "projection": "exact-method-view",
+      "authority": "advisory-only"
+    },
+    {
+      "kind": "OperationCard",
       "id": "operation-card:71f32b7275c6ab47ebfe464d4aa302f939ced9e91363761b7c1c7f7ec3601c76",
       "method_revision_id": "method:71f32b7275c6ab47ebfe464d4aa302f939ced9e91363761b7c1c7f7ec3601c76",
       "definition_ref": {
@@ -29577,7 +29876,9 @@
       "assessment_ids": [
         "assessment:9ef0cfad9cec779bae9ad8118e79aa1ff10eeb5c0dcd71c4f86c845cad927866"
       ],
-      "use_ids": [],
+      "use_ids": [
+        "use:3f5fd47570b95248109767a858924597c38a5acbf9cf0895241810033369d6c8"
+      ],
       "projection": "exact-method-view",
       "authority": "advisory-only"
     },
@@ -35045,6 +35346,93 @@
     },
     {
       "kind": "MethodUse",
+      "id": "use:3f5fd47570b95248109767a858924597c38a5acbf9cf0895241810033369d6c8",
+      "use": {
+        "id": "ORIENT26-A2-adopt-A1-source-guard",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "2a83086438a69221f400fed9ebe138238f973688",
+          "path": "lab/factory/work/ORIENT26-A1/30f00c6b-70cc-486a-9cd6-41197e9c259b/METHODS.json",
+          "method_id": "shifted-spectral-guard-oriented-chart",
+          "method_sha256": "759e547dc6e66f01061d6ba65d0d79a69e64b2663b58f841a0139627c5cbff08"
+        },
+        "selection": "selected",
+        "use_mode": "adopted",
+        "outcome": "useful-positive",
+        "rationale": "Use the independently reviewed pointwise guard, Sylvester source inverse and orientation decoder for reconstructed transformed H; actual F5 implementation uses equivalent interpolation derivative matrix rather than tensor inversion.",
+        "scope": "Separable transformed sextics on nonzero shifted guard with supplied compatible orientation; exact F5 controls and written extension.",
+        "context": {
+          "separable_monic_sextic": true,
+          "source_chart_fixed": true,
+          "compatible_orientation_identified": true
+        },
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "a3c6bf8418dce647f458c1e83c71083d795311ae",
+            "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/PROOF.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "c02b060c00753dfbbbf41fb6dc227f086ede6356",
+            "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/CONTROL-RESULTS.json"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "modular_multiplications": 15281,
+            "modular_subtractions": 13949,
+            "modular_inversions": 36
+          },
+          "validation": {
+            "seconds": null
+          }
+        },
+        "baseline": {
+          "artifact": {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "a3c6bf8418dce647f458c1e83c71083d795311ae",
+            "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/PROOF.md"
+          },
+          "comparison_scope": "Same original f and compatible discriminant orientation; conventional direct coefficients plus d requires no chart inverse; not a measured end-to-end comparison."
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "90d9f2d3772ce5042765a1f6200306cbe5bd2638",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/METHODS.json"
+        },
+        "task_id": "ORIENT26-A2",
+        "contributors": [
+          "W1",
+          "W3"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "modular_inversions": null,
+        "modular_multiplications": null,
+        "modular_subtractions": null,
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "conditions-satisfied",
+        "mismatched": [],
+        "unknown": []
+      }
+    },
+    {
+      "kind": "MethodUse",
       "id": "use:428343aa21d77a846647e1bdfae707c95d05504a98c49fe77c515df1dcca717c",
       "use": {
         "id": "DT26-E-G-summary-collision-reference",
@@ -37762,6 +38150,30 @@
       ]
     },
     {
+      "id": "assertion:0847978151b4166153b9d3d6571abded37bf85b91ed3fd05243712f6ffb58c76",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:706a2749a96261a909228d85913d2692fa26c6bcd83d3619e07209bea33774c0"
+        ],
+        "concept": [
+          "concept:reversibility"
+        ]
+      },
+      "scope": "Exact characteristic-five fields, f=t^6+A t^5+B t+C with C!=AB, supplied a and compatible orientation, h_a=(t-a)^2, transformed roots distinct and exact shifted Sylvester resultant nonzero; all-field written decoder and F5 split-orientation controls only.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "90d9f2d3772ce5042765a1f6200306cbe5bd2638",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/METHODS.json",
+          "method_id": "shifted-square-two-branch-oriented-sextic",
+          "method_sha256": "c3d38dafb6fae11a36e04a0ec1fa90151d83a25965bc019ca84857fdb7652365"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
       "id": "assertion:086f8e8a2271339306a21a845e277616eeae762a97a2af119454081722a86712",
       "predicate": "broader_concept",
       "roles": {
@@ -37933,6 +38345,28 @@
           "path": "lab/factory/work/REVLIN26-A2/W2-REVLIN26-A2-e18975c8-3c69-430f-927b-39760796abe5/METHODS.json",
           "method_id": "split-laurent-native-reversal-glue",
           "method_sha256": "26b6ace5962d41d731a3e80bf90fc349870e7b223b3a822044ed8492e2ef6d2f"
+        }
+      ]
+    },
+    {
+      "id": "assertion:097d81c9451cdf7c37a696b1b3758735bb2a57bf7ef1ec1a3a24d5e19aeb82ce",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:706a2749a96261a909228d85913d2692fa26c6bcd83d3619e07209bea33774c0"
+        ],
+        "concept": [
+          "concept:exact-arithmetic"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "90d9f2d3772ce5042765a1f6200306cbe5bd2638",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/METHODS.json",
+          "method_id": "shifted-square-two-branch-oriented-sextic",
+          "method_sha256": "c3d38dafb6fae11a36e04a0ec1fa90151d83a25965bc019ca84857fdb7652365"
         }
       ]
     },
@@ -38253,6 +38687,28 @@
       "asserted_by": "W2",
       "recorded_at": "2026-12-13T23:07:51.196325Z",
       "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:0c324d2d67891935674911e0bce78f5ab91ec86b7357cbb0c913df805cbc7e78",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:706a2749a96261a909228d85913d2692fa26c6bcd83d3619e07209bea33774c0"
+        ],
+        "concept": [
+          "concept:verification"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "90d9f2d3772ce5042765a1f6200306cbe5bd2638",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/METHODS.json",
+          "method_id": "shifted-square-two-branch-oriented-sextic",
+          "method_sha256": "c3d38dafb6fae11a36e04a0ec1fa90151d83a25965bc019ca84857fdb7652365"
+        }
+      ]
     },
     {
       "id": "assertion:0cccfaca8ac3d1302d3f320f3c7caaf59915bcf7fa72980a4fee3e010bb16c8f",
@@ -40027,6 +40483,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:1ca6ca612d76054b344d236ebc7f7bc661827fb78833262006a1d581c0c9172c",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:706a2749a96261a909228d85913d2692fa26c6bcd83d3619e07209bea33774c0"
+        ],
+        "concept": [
+          "concept:verification"
+        ]
+      },
+      "scope": "Exact characteristic-five fields, f=t^6+A t^5+B t+C with C!=AB, supplied a and compatible orientation, h_a=(t-a)^2, transformed roots distinct and exact shifted Sylvester resultant nonzero; all-field written decoder and F5 split-orientation controls only.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "90d9f2d3772ce5042765a1f6200306cbe5bd2638",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/METHODS.json",
+          "method_id": "shifted-square-two-branch-oriented-sextic",
+          "method_sha256": "c3d38dafb6fae11a36e04a0ec1fa90151d83a25965bc019ca84857fdb7652365"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
       "id": "assertion:1cac9cc09010531529089ee4ae59b1c4f46b61e8fe9581653b11a55e7ce8e56b",
       "predicate": "algorithm_anchor",
       "roles": {
@@ -40568,6 +41048,30 @@
       "authority": "advisory-only"
     },
     {
+      "id": "assertion:201a09e41a2581fea36d4ea2f984c91c849e1ccec3f14afb7c21aa329d2c1eae",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:56b1035b302aa04541a4047edbe1c9eb41fd494577b3f1bc72ecf32ac84ca1d4"
+        ],
+        "artifact": [
+          "artifact:0ebadc8360a3aba1fed178f548b4b82160ed4ddf13e3539a49e8c662108aa447"
+        ],
+        "question": [
+          "question:oriented-invariant-chart-specialization"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "90d9f2d3772ce5042765a1f6200306cbe5bd2638",
+        "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-12-14T07:18:07.759843Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:201c89a0256c42ee191ed30619cb17fce7be6a276c529af81c710d28fe72f91a",
       "predicate": "indexed_by",
       "roles": {
@@ -40890,6 +41394,28 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "fc37eaccc70a5ba0ec5c115223370b4877132a35",
           "path": "lab/factory/work/DT26-E-G/W1-DT26-E-G-20261126T1909Z-v1/PLAN.md"
+        }
+      ]
+    },
+    {
+      "id": "assertion:24353b746b7eadca1375ee350b5c96c215948d7913479e4d677d84de1895f254",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:706a2749a96261a909228d85913d2692fa26c6bcd83d3619e07209bea33774c0"
+        ],
+        "concept": [
+          "concept:operator"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "90d9f2d3772ce5042765a1f6200306cbe5bd2638",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/METHODS.json",
+          "method_id": "shifted-square-two-branch-oriented-sextic",
+          "method_sha256": "c3d38dafb6fae11a36e04a0ec1fa90151d83a25965bc019ca84857fdb7652365"
         }
       ]
     },
@@ -41758,6 +42284,31 @@
           "path": "lab/factory/knowledge/methods/seeds/20261125.json",
           "method_id": "fixed-lattice-prime-filtration",
           "method_sha256": "ccd9de18b7059719c336997e500591b0ece9ffff197f1a86a80d18e2e88dffb6"
+        }
+      ]
+    },
+    {
+      "id": "assertion:2de9c91a696d05b24e8b9f1e3d53ed0d6d74c5a3474eb35cf7e51c51c664c0b4",
+      "predicate": "used_method",
+      "roles": {
+        "record": [
+          "use:3f5fd47570b95248109767a858924597c38a5acbf9cf0895241810033369d6c8"
+        ],
+        "method": [
+          "method:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4"
+        ]
+      },
+      "scope": "Separable transformed sextics on nonzero shifted guard with supplied compatible orientation; exact F5 controls and written extension.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a3c6bf8418dce647f458c1e83c71083d795311ae",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c02b060c00753dfbbbf41fb6dc227f086ede6356",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/CONTROL-RESULTS.json"
         }
       ]
     },
@@ -44332,6 +44883,30 @@
       ]
     },
     {
+      "id": "assertion:4472cfa7c455f60817a620a7b43a76aeca41a2f99f6a0cdfa34c250e55bd2972",
+      "predicate": "operation_view_of",
+      "roles": {
+        "card": [
+          "operation-card:706a2749a96261a909228d85913d2692fa26c6bcd83d3619e07209bea33774c0"
+        ],
+        "method": [
+          "method:706a2749a96261a909228d85913d2692fa26c6bcd83d3619e07209bea33774c0"
+        ]
+      },
+      "scope": "Exact characteristic-five fields, f=t^6+A t^5+B t+C with C!=AB, supplied a and compatible orientation, h_a=(t-a)^2, transformed roots distinct and exact shifted Sylvester resultant nonzero; all-field written decoder and F5 split-orientation controls only.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "90d9f2d3772ce5042765a1f6200306cbe5bd2638",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/METHODS.json",
+          "method_id": "shifted-square-two-branch-oriented-sextic",
+          "method_sha256": "c3d38dafb6fae11a36e04a0ec1fa90151d83a25965bc019ca84857fdb7652365"
+        }
+      ],
+      "authority": "advisory-only",
+      "relationship": "source projection; no new generalization"
+    },
+    {
       "id": "assertion:44a81aa174aed4afba07e36165721d192510fff50c6f1c43b4802074940e5f0d",
       "predicate": "reported_in",
       "roles": {
@@ -46361,6 +46936,30 @@
       ]
     },
     {
+      "id": "assertion:575910e5ab6835d68a29f14829c521d2644a8b80b331498d91858d2e941f6c5d",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:706a2749a96261a909228d85913d2692fa26c6bcd83d3619e07209bea33774c0"
+        ],
+        "concept": [
+          "concept:operator"
+        ]
+      },
+      "scope": "Exact characteristic-five fields, f=t^6+A t^5+B t+C with C!=AB, supplied a and compatible orientation, h_a=(t-a)^2, transformed roots distinct and exact shifted Sylvester resultant nonzero; all-field written decoder and F5 split-orientation controls only.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "90d9f2d3772ce5042765a1f6200306cbe5bd2638",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/METHODS.json",
+          "method_id": "shifted-square-two-branch-oriented-sextic",
+          "method_sha256": "c3d38dafb6fae11a36e04a0ec1fa90151d83a25965bc019ca84857fdb7652365"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
       "id": "assertion:576a0cfd08d180988aa6efe9d950994efd778808459f526660dd486941177096",
       "predicate": "reported_in",
       "roles": {
@@ -47889,6 +48488,30 @@
       ]
     },
     {
+      "id": "assertion:6396a549b2a3c4b7a4498d4ee8f3322a3561550e49ce698e969f29dccf95238d",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:571b602779a454f41ddd81b58d22d9e05f7d609adc011c4756673924e3aca0bb"
+        ],
+        "artifact": [
+          "artifact:0ebadc8360a3aba1fed178f548b4b82160ed4ddf13e3539a49e8c662108aa447"
+        ],
+        "question": [
+          "question:oriented-invariant-chart-specialization"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "90d9f2d3772ce5042765a1f6200306cbe5bd2638",
+        "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-12-14T07:18:07.759843Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:63c88dfa6d505f095fd1fd5167293ea287bb5897d7e5ac6670ba8ebeaf1d654c",
       "predicate": "reported_in",
       "roles": {
@@ -48312,6 +48935,35 @@
           "method_sha256": "759e547dc6e66f01061d6ba65d0d79a69e64b2663b58f841a0139627c5cbff08"
         }
       ]
+    },
+    {
+      "id": "assertion:67e065001beee21fb16664c9aef8e6281fd07c7b5a1e9686d2cd7fd97d0e58f8",
+      "predicate": "operation_use_record",
+      "roles": {
+        "card": [
+          "operation-card:8edac089b24574c812b9d4a97dbbc30c3e744e12f8f920396ef6a7fcd5eb89f4"
+        ],
+        "record": [
+          "use:3f5fd47570b95248109767a858924597c38a5acbf9cf0895241810033369d6c8"
+        ]
+      },
+      "scope": "Separable transformed sextics on nonzero shifted guard with supplied compatible orientation; exact F5 controls and written extension.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a3c6bf8418dce647f458c1e83c71083d795311ae",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c02b060c00753dfbbbf41fb6dc227f086ede6356",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/CONTROL-RESULTS.json"
+        }
+      ],
+      "authority": "advisory-only",
+      "selection": "selected",
+      "outcome": "useful-positive",
+      "relationship": "recorded disposition; a declined candidate is not an application"
     },
     {
       "id": "assertion:685d03212a163bc8b4a8d40c045cbfdc483d1651bc3dc99e9c4cffb2b1ce4089",
@@ -50469,6 +51121,30 @@
       "scope": "Retrieval vocabulary hierarchy"
     },
     {
+      "id": "assertion:791666a6ef33d11a21f054dd358b0fb97c40dfed35a54865c55999f0f2966c0d",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:706a2749a96261a909228d85913d2692fa26c6bcd83d3619e07209bea33774c0"
+        ],
+        "concept": [
+          "concept:exact-arithmetic"
+        ]
+      },
+      "scope": "Exact characteristic-five fields, f=t^6+A t^5+B t+C with C!=AB, supplied a and compatible orientation, h_a=(t-a)^2, transformed roots distinct and exact shifted Sylvester resultant nonzero; all-field written decoder and F5 split-orientation controls only.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "90d9f2d3772ce5042765a1f6200306cbe5bd2638",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/METHODS.json",
+          "method_id": "shifted-square-two-branch-oriented-sextic",
+          "method_sha256": "c3d38dafb6fae11a36e04a0ec1fa90151d83a25965bc019ca84857fdb7652365"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
       "id": "assertion:797e22e4a9569005e99b8d814ee736705db1b80f0f0372599cfc0bea3e419e16",
       "predicate": "indexed_by",
       "roles": {
@@ -52289,6 +52965,28 @@
           "path": "lab/factory/knowledge/methods/seeds/20261125.json",
           "method_id": "operator-change-of-representation",
           "method_sha256": "c45fac2146e75727d8ad4f166acb6fe1fb112f43c8d5cce28a915c874c368467"
+        }
+      ]
+    },
+    {
+      "id": "assertion:8b982a28e8770ab58d3b758f11e5a8ae4db89cfcf052506c773be6266e0d38be",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:706a2749a96261a909228d85913d2692fa26c6bcd83d3619e07209bea33774c0"
+        ],
+        "concept": [
+          "concept:reversibility"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "90d9f2d3772ce5042765a1f6200306cbe5bd2638",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/METHODS.json",
+          "method_id": "shifted-square-two-branch-oriented-sextic",
+          "method_sha256": "c3d38dafb6fae11a36e04a0ec1fa90151d83a25965bc019ca84857fdb7652365"
         }
       ]
     },
@@ -56001,6 +56699,28 @@
       "asserted_by": "W2",
       "recorded_at": "2026-11-24T23:28:15.210735Z",
       "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:ae123457a6c4f6bca29bb828867be9ae129d34654d924c8aa3b959149028b494",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:706a2749a96261a909228d85913d2692fa26c6bcd83d3619e07209bea33774c0"
+        ],
+        "concept": [
+          "concept:algebra"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "90d9f2d3772ce5042765a1f6200306cbe5bd2638",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/METHODS.json",
+          "method_id": "shifted-square-two-branch-oriented-sextic",
+          "method_sha256": "c3d38dafb6fae11a36e04a0ec1fa90151d83a25965bc019ca84857fdb7652365"
+        }
+      ]
     },
     {
       "id": "assertion:ae1e0fdffbf7d36561cb637d9d8f23dd369a341f410798c4ef27352e08e421db",
@@ -60460,6 +61180,30 @@
       ]
     },
     {
+      "id": "assertion:d84f4c2681ee1156c3240b171089a4c0fae661f479163867b233a41adb269ca5",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:706a2749a96261a909228d85913d2692fa26c6bcd83d3619e07209bea33774c0"
+        ],
+        "concept": [
+          "concept:information-loss"
+        ]
+      },
+      "scope": "Exact characteristic-five fields, f=t^6+A t^5+B t+C with C!=AB, supplied a and compatible orientation, h_a=(t-a)^2, transformed roots distinct and exact shifted Sylvester resultant nonzero; all-field written decoder and F5 split-orientation controls only.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "90d9f2d3772ce5042765a1f6200306cbe5bd2638",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/METHODS.json",
+          "method_id": "shifted-square-two-branch-oriented-sextic",
+          "method_sha256": "c3d38dafb6fae11a36e04a0ec1fa90151d83a25965bc019ca84857fdb7652365"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
       "id": "assertion:d880e429f94000b398d18f653acaf1bcdc5f725bdc1264c9bd0095a336fbf907",
       "predicate": "operation_context",
       "roles": {
@@ -62515,6 +63259,28 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:f1dba552815ccf588459cf6fe9313b2306be5299c87c277c6893340cc8530bd6",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:706a2749a96261a909228d85913d2692fa26c6bcd83d3619e07209bea33774c0"
+        ],
+        "concept": [
+          "concept:information-loss"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "90d9f2d3772ce5042765a1f6200306cbe5bd2638",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/METHODS.json",
+          "method_id": "shifted-square-two-branch-oriented-sextic",
+          "method_sha256": "c3d38dafb6fae11a36e04a0ec1fa90151d83a25965bc019ca84857fdb7652365"
+        }
+      ]
+    },
+    {
       "id": "assertion:f20cf010253f06e18e088500bfaacb204e7c46c4501c9d6d93162a6c309ebfdb",
       "predicate": "operation_view_of",
       "roles": {
@@ -63031,6 +63797,30 @@
       ]
     },
     {
+      "id": "assertion:f5e162d71087de71a0abf5043fe233194382b3364394f9035580dfcdb84dfbb3",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:740c23d1e57cf9b603f88c65ac8c78d2c42086839800856a2f859aec6fc79872"
+        ],
+        "artifact": [
+          "artifact:0ebadc8360a3aba1fed178f548b4b82160ed4ddf13e3539a49e8c662108aa447"
+        ],
+        "question": [
+          "question:oriented-invariant-chart-specialization"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "90d9f2d3772ce5042765a1f6200306cbe5bd2638",
+        "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/BUNDLE.json"
+      },
+      "asserted_by": "W1",
+      "recorded_at": "2026-12-14T07:18:07.759843Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:f5ffa797104f5e0ddc4d8685d6a8ab081953348d7ea780564bf65489cdf7e7ab",
       "predicate": "operation_view_of",
       "roles": {
@@ -63252,6 +64042,30 @@
       ],
       "authority": "advisory-only",
       "relationship": "candidate-transfer"
+    },
+    {
+      "id": "assertion:f81420599ba707d67d766e819814c156af3e62ad912ea1c6b849640aeba187ff",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:706a2749a96261a909228d85913d2692fa26c6bcd83d3619e07209bea33774c0"
+        ],
+        "concept": [
+          "concept:algebra"
+        ]
+      },
+      "scope": "Exact characteristic-five fields, f=t^6+A t^5+B t+C with C!=AB, supplied a and compatible orientation, h_a=(t-a)^2, transformed roots distinct and exact shifted Sylvester resultant nonzero; all-field written decoder and F5 split-orientation controls only.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "90d9f2d3772ce5042765a1f6200306cbe5bd2638",
+          "path": "lab/factory/work/ORIENT26-A2/b6b098a7-3cb2-4ef7-87e0-1e5946d1142c/METHODS.json",
+          "method_id": "shifted-square-two-branch-oriented-sextic",
+          "method_sha256": "c3d38dafb6fae11a36e04a0ec1fa90151d83a25965bc019ca84857fdb7652365"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
       "id": "assertion:f84a0686a2e6aead55c45b3e100dcb8cd4198bc12aa1d4e87892a135ead5bf05",
@@ -64342,6 +65156,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "dba4ee50f7527a1a849447cc41c3e0e2754d55bc0f614054a2889616dc4220a0",
-  "content_sha256": "bc0d6223e1337abb6df1602c86f2898b2f43c865297d6277e3bc325306f48001"
+  "methods_digest": "a67f8cc041cebe4389718daa45f61e75847a81c79051ac607cb6ea6e5f5d21b1",
+  "content_sha256": "de022b34e7e28262dc857b4ea5d8335538560d5a77564272a67f23c8758065d3"
 }

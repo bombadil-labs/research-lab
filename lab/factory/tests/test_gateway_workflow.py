@@ -129,7 +129,8 @@ class GatewayWorkflowDeployment(unittest.TestCase):
 
     def test_gateway_events_and_lane_namespaces_stay_bounded(self):
         fixed = {lane for lane in LANES if not lane.startswith('research/commands-visitor-')}
-        self.assertEqual(set(push_list(self.caller, 'branches')), fixed | {'research/commands-visitor-*'})
+        standing = {'research/commands-v1', 'research/commands-v2', 'research/commands-v3'}
+        self.assertEqual(set(push_list(self.caller, 'branches')), fixed | standing | {'research/commands-visitor-*'})
         self.assertEqual(push_list(self.caller, 'paths'), [
             'lab/factory/commands/**/*.json', 'lab/factory/discovery/scans/*.json',
         ])
@@ -142,13 +143,13 @@ class GatewayWorkflowDeployment(unittest.TestCase):
             '.github/workflows/lab-admission-control.yml',
             '.github/workflows/lab-admission-runner.yml',
         ])
-        for branch in LANES | {'main'}:
+        for branch in LANES | standing | {'main'}:
             self.assertTrue(gate_allows(self.runner, ref='refs/heads/' + branch), branch)
         # New provisioned visitor lanes use the existing namespace; the gateway
         # still authenticates their exact trusted-main registration and principal.
         self.assertTrue(gate_allows(self.runner, ref='refs/heads/research/commands-visitor-new-grant'))
         for branch in ('research/commands-visitorfoo', 'research/commands-visitors-other',
-                       'research/factory-work', 'feature/test'):
+                       'research/factory-work', 'research/commands-v4', 'feature/test'):
             self.assertFalse(gate_allows(self.runner, ref='refs/heads/' + branch), branch)
         for event in ('schedule', 'workflow_dispatch'):
             self.assertTrue(gate_allows(self.runner, event_name=event))

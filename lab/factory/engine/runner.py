@@ -1065,6 +1065,15 @@ def post_admission_maintenance(api, diagnostics):
     except Exception as error:
         diagnostics.fail(error)
 
+    # Optional director projection never changes admission or research state.
+    if control.get('workforce',{}).get('version') == 1:
+        try:
+            diagnostics.stage('director-brief', api)
+            from director_brief import refresh
+            print('Director briefing:', json.dumps(refresh(api)))
+        except Exception as error:
+            diagnostics.fail(error)
+
 
 def main(api,diagnostics,invocation=None):
     diagnostics.stage('configuration')

@@ -49,13 +49,25 @@ def render(state,coord,main,observed):
     return '\n'.join(lines)+'\n'
 
 def refresh(api):
+    """Publish only the derived Markdown, via a non-force child of its source."""
     from datetime import datetime,timezone
-    coord=api.head('research/project-coordination')
+    branch='research/project-coordination'
+    coord=api.head(branch)
     main=api.head('main')
     state,_=api.json(coord,'lab/factory/POOL.json')
-    if not state:return
+    if not state:
+        raise ValueError('Director source unavailable')
     text=render(state,coord,main,datetime.now(timezone.utc).isoformat())
-    # runner API.put expects JSON, so publish Markdown through the same trusted
-    # per-repository API using its atomic text-tree helper when available.
-    # Keep the projection independent of canonical state transitions.
-    return text
+    parent=api.request('GET','git/commits/'+coord)
+    tree=api.request('POST','git/trees',{'base_tree':parent['tree']['sha'],'tree':[
+        {'path':'ops/DIRECTOR.md','mode':'100644','type':'blob','content':text}]})
+    commit=api.request('POST','git/commits',{'message':'lab: refresh derived director briefing','tree':tree['sha'],'parents':[coord]})
+    if api.head('main') != main or api.head(branch) != coord:
+        raise RuntimeError('Director source moved before publication')
+    result=api.request('PATCH','git/refs/heads/'+branch,{'sha':commit['sha'],'force':False})
+    if result.get('object',{}).get('sha') != commit['sha']:
+        raise RuntimeError('Director projection publication unconfirmed')
+    observed,_=api.read(commit['sha'],'ops/DIRECTOR.md')
+    if observed != text:
+        raise RuntimeError('Director projection readback differs')
+    return {'source':coord,'commit':commit['sha'],'revision':state.get('revision')}

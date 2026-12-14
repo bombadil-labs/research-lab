@@ -1,5 +1,7 @@
 # Assistant entry point
 
+For the dual-lab workforce, first read [ops/WORKFORCE.md](ops/WORKFORCE.md) and the [director briefing](ops/DIRECTOR.md). Its registered roles and dispatch rules supersede earlier visitor-first scheduling guidance; existing admission, contributor, scientific scope and recovery constraints remain authoritative.
+
 This is `bombadil-labs/research-lab`, a collaborative, multi-program research
 workshop. Read [README.md](README.md), [CONTRIBUTING.md](CONTRIBUTING.md) and the
 exact claim or source material relevant to the user’s request. Yang–Mills was the first

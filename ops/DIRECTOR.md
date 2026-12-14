@@ -1,14 +1,14 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-14T15:43:14.905226+00:00; trusted main: 42cb5687080e848e111a2c4dde0e2d9e50c8d27c; canonical revision: 2100
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/9dbbe623dfb581bcddfd61280516e40988f486da/lab/factory/POOL.json) · state updated 2026-12-14T15:42:26.534081Z
+Observed UTC: 2026-12-14T15:51:22.415646+00:00; trusted main: 42cb5687080e848e111a2c4dde0e2d9e50c8d27c; canonical revision: 2101
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/a577c4025680590c462abe2868032a36197f1509/lab/factory/POOL.json) · state updated 2026-12-14T15:48:02.752932Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
 | maint:CURATOR-open-f6fba904-b6a8-8327-b386-34f8ce4eb596-r2056 / graph-validation | maintenance / ready | Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation. | — |
-| plan:reciprocal-local-ca-realization:W3-select-RECIPCA26-A-r2096-20261214T1432Z / reciprocal-local-ca-realization | plan / running | For a binary shift-equivariant synchronous CA on the full two-sided shift, which rules admit a strictly sign-correct, uniformly finite-local, translation-equivariant symmetric interaction realization on nearest-neighbor  | — |
+| RECIPCA26-A1 / reciprocal-local-ca-realization | research / ready | Execute the exact frozen RECIPCA26-A1 source/proof checkpoint on finite-local reciprocal nearest-neighbor CA realization; distinguish exact fields, strict-sign slack and pointwise incidence feasibility. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - RELSTAR26-A2-R-96498688-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/ef7b873e3ef87bce3739e2fe21b7c2a70a0c8ce5/lab/factory/decisions/RELSTAR26-A2-R-96498688-S/6f250fb0-c564-4db3-9077-f01662ea70d1/REPORT.md)
@@ -28,7 +28,7 @@ Gate: approved
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 625, 'cancelled': 4, 'ready': 1, 'running': 1}.
+Task status counts: {'completed': 626, 'cancelled': 4, 'ready': 2}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

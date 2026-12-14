@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-14T20:53:57.320753+00:00; trusted main: 9a9b384e871d35945596f1cc7886ddeb638dfcf6; canonical revision: 2126
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/6e810a8e96ecde2fad40e9b32e2b5d8ee429a670/lab/factory/POOL.json) · state updated 2026-12-14T20:52:58.893722Z
+Observed UTC: 2026-12-14T21:12:16.275760+00:00; trusted main: 9a9b384e871d35945596f1cc7886ddeb638dfcf6; canonical revision: 2127
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/ec5dfec9180524a2568c0f9629bcb25a6f352068/lab/factory/POOL.json) · state updated 2026-12-14T21:11:00.927725Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| ZIGCERT26-A1-R-ad1b2ceb / zigzag-certified-witness-recourse | review / ready | Computational topology / exact F2 chain algebra / online certificate maintenance | 0h |
+| ZIGCERT26-A1-R-ad1b2ceb / zigzag-certified-witness-recourse | review / running | Computational topology / exact F2 chain algebra / online certificate maintenance | 0h |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ZIGCERT26-A1: proved-with-scope; review pending; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/ad1b2cebdc8adb185d55b5ec0474a610d8c18f91/lab/factory/work/ZIGCERT26-A1/ef361b1e-9d4f-474b-93fe-543f65f3c3e7/REPORT.md)
@@ -33,7 +33,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 1; unresolved effects: 1.
-Task status counts: {'completed': 633, 'cancelled': 4, 'ready': 1}.
+Task status counts: {'completed': 633, 'cancelled': 4, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

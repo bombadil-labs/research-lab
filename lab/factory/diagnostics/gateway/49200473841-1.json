@@ -1,0 +1,189 @@
+{
+  "schema": "lab-gateway-diagnostics-v1",
+  "started_at": "2026-12-14T02:44:47.397008Z",
+  "run_id": "49200473841",
+  "run_attempt": "1",
+  "event": "push",
+  "status": "success",
+  "stage": "finished",
+  "failures": [],
+  "commands_processed": 1,
+  "updated_at": "2026-12-14T02:49:13.173803Z",
+  "request_phases": {
+    "configuration": 4,
+    "storage-and-frontdesk": 97,
+    "durable-inbox": 529,
+    "state-audit": 8,
+    "projections": 357,
+    "outbox-reconciliation": 6,
+    "display-projections": 104,
+    "discovery": 8
+  },
+  "state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 2013,
+    "observed_at": "2026-12-14T02:49:10.654882Z",
+    "mode": "running",
+    "running_admissions": 1,
+    "running_tasks": 1,
+    "attempt_diagnostics": [
+      {
+        "task_id": "STEPND26-A1",
+        "nonterminal_attempts": 0,
+        "needs_decomposition": false,
+        "checkpoint_count": 0,
+        "running_attempts": 1,
+        "attempts": [
+          {
+            "attempt_id": "W3-claim-STEPND26-A1-f7f075ea",
+            "worker_id": "W3",
+            "heartbeat_at": "2026-12-14T00:50:04.315111Z",
+            "progress_at": "2026-12-14T00:50:04.315111Z",
+            "heartbeat_age_seconds": 7146,
+            "progress_age_seconds": 7146
+          }
+        ],
+        "speculation_eligible": false,
+        "process_liveness": "unverified"
+      }
+    ],
+    "ready_tasks": 1,
+    "waiting_for_evidence": 0,
+    "ideation_recovery": [],
+    "canonical_issue_count": 1,
+    "external_effects": {
+      "schema": "lab-effect-audit-v1",
+      "observed_at": "2026-12-14T02:49:10.654882Z",
+      "pending_effect_counts": {
+        "NotifyDelegatedSelection": 1
+      },
+      "issue_count": 2,
+      "truncated": false,
+      "observation_only": true
+    },
+    "issue_count": 3,
+    "issues": [
+      {
+        "code": "attempt-progress-suspect",
+        "task_id": "STEPND26-A1",
+        "worker_id": "W3",
+        "attempt_id": "W3-claim-STEPND26-A1-f7f075ea",
+        "progress_age_seconds": 7146,
+        "heartbeat_age_seconds": 7146,
+        "recovery_candidate": false,
+        "next_check": "inspect-original-attempt-checkpoints-and-speculation-gates"
+      },
+      {
+        "code": "cultivation-scheduler-effect-pending",
+        "generation": 125,
+        "effect_status": "intent",
+        "age_seconds": 232,
+        "next_check": "read-exact-scheduler-before-replaying-prepared-effect",
+        "delivery_verification": "unknown"
+      },
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W2-select-CLOCKLSTM26-A-r1896-0722-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "effect_status": "pending",
+        "age_seconds": 156255,
+        "next_check": "inspect-original-notice-and-obsolescence-without-claiming-delivery",
+        "delivery_verification": "unknown"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true,
+    "verification": "verified",
+    "canonical_head": "1449894879cfa28175d3f0b49bfd7602cc13afed",
+    "control_blob_sha": "f0cc53202befaab4daaec86e0a88f3b3e14d1cc9",
+    "observation_started_at": "2026-12-14T02:49:07.977419Z",
+    "state_updated_at": "2026-12-14T02:45:18.579609Z"
+  },
+  "graph_projection": {
+    "mode": "full-verified"
+  },
+  "previous_state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 2013,
+    "observed_at": "2026-12-14T02:47:19.363497Z",
+    "mode": "running",
+    "running_admissions": 1,
+    "running_tasks": 1,
+    "attempt_diagnostics": [
+      {
+        "task_id": "STEPND26-A1",
+        "nonterminal_attempts": 0,
+        "needs_decomposition": false,
+        "checkpoint_count": 0,
+        "running_attempts": 1,
+        "attempts": [
+          {
+            "attempt_id": "W3-claim-STEPND26-A1-f7f075ea",
+            "worker_id": "W3",
+            "heartbeat_at": "2026-12-14T00:50:04.315111Z",
+            "progress_at": "2026-12-14T00:50:04.315111Z",
+            "heartbeat_age_seconds": 7035,
+            "progress_age_seconds": 7035
+          }
+        ],
+        "speculation_eligible": false,
+        "process_liveness": "unverified"
+      }
+    ],
+    "ready_tasks": 1,
+    "waiting_for_evidence": 0,
+    "ideation_recovery": [],
+    "canonical_issue_count": 1,
+    "external_effects": {
+      "schema": "lab-effect-audit-v1",
+      "observed_at": "2026-12-14T02:47:19.363497Z",
+      "pending_effect_counts": {
+        "NotifyDelegatedSelection": 1
+      },
+      "issue_count": 2,
+      "truncated": false,
+      "observation_only": true
+    },
+    "issue_count": 3,
+    "issues": [
+      {
+        "code": "attempt-progress-suspect",
+        "task_id": "STEPND26-A1",
+        "worker_id": "W3",
+        "attempt_id": "W3-claim-STEPND26-A1-f7f075ea",
+        "progress_age_seconds": 7035,
+        "heartbeat_age_seconds": 7035,
+        "recovery_candidate": false,
+        "next_check": "inspect-original-attempt-checkpoints-and-speculation-gates"
+      },
+      {
+        "code": "cultivation-scheduler-effect-pending",
+        "generation": 125,
+        "effect_status": "intent",
+        "age_seconds": 120,
+        "next_check": "read-exact-scheduler-before-replaying-prepared-effect",
+        "delivery_verification": "unknown"
+      },
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W2-select-CLOCKLSTM26-A-r1896-0722-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "effect_status": "pending",
+        "age_seconds": 156144,
+        "next_check": "inspect-original-notice-and-obsolescence-without-claiming-delivery",
+        "delivery_verification": "unknown"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true,
+    "verification": "historical",
+    "canonical_head": "96796c653b6b45c448b4d592c0c1a19207ee1599",
+    "control_blob_sha": "f0cc53202befaab4daaec86e0a88f3b3e14d1cc9",
+    "observation_started_at": "2026-12-14T02:47:16.688129Z",
+    "state_updated_at": "2026-12-14T02:45:18.579609Z"
+  },
+  "completed_at": "2026-12-14T02:49:13.173770Z",
+  "requests": 1113,
+  "read_retries": 0,
+  "archive_cache_hits": 234
+}

@@ -1,14 +1,14 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-14T17:15:21.020467+00:00; trusted main: 42cb5687080e848e111a2c4dde0e2d9e50c8d27c; canonical revision: 2105
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/10d01d89042671d8e659da0d1db7a165eba242e2/lab/factory/POOL.json) · state updated 2026-12-14T17:14:28.290292Z
+Observed UTC: 2026-12-14T17:30:17.632437+00:00; trusted main: 42cb5687080e848e111a2c4dde0e2d9e50c8d27c; canonical revision: 2106
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/0fb51c7e1ef4ed5d291af52fc0e61ffa39b36b54/lab/factory/POOL.json) · state updated 2026-12-14T17:29:12.123387Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
 | maint:CURATOR-open-f6fba904-b6a8-8327-b386-34f8ce4eb596-r2056 / graph-validation | maintenance / ready | Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation. | — |
-| RECIPCA26-A1-R-d135903c / reciprocal-local-ca-realization | review / ready | Cellular automata / graph incidence / finite-local functional equations / exact certificates | 0h |
+| RECIPCA26-A1-R-d135903c / reciprocal-local-ca-realization | review / running | Cellular automata / graph incidence / finite-local functional equations / exact certificates | 0h |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - RECIPCA26-A1: proved-with-scope; review pending; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/d135903c864659e5b5fdf23fbf5fdeee288cf8ca/lab/factory/work/RECIPCA26-A1/W1-RECIPCA26-A1-20261214T1559Z/REPORT.md)
@@ -28,7 +28,7 @@ Gate: approved
 
 ## Operational health and decisions
 Active review debt: 1; unresolved effects: 1.
-Task status counts: {'completed': 627, 'cancelled': 4, 'ready': 2}.
+Task status counts: {'completed': 627, 'cancelled': 4, 'ready': 1, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

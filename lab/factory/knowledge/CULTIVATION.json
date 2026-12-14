@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 2007,
+  "revision": 2008,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -122,7 +122,19 @@
     "reconciliation_required": false,
     "state": "enabled"
   },
-  "pending_effect": null,
+  "pending_effect": {
+    "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
+    "created_at": "2026-12-14T01:32:25.444976Z",
+    "enabled": true,
+    "epoch": "92d8b1b342124c28f6fc8cf8735382c25934027aa791a4df6464ad35c5d003da",
+    "generation": 123,
+    "hours": 1,
+    "reason": "waiting-for-research",
+    "recovery_action": "restore",
+    "recovery_task_id": "maint:CURATOR-open-22f0226e-8c14-8327-a4af-021964a26d17-r2001",
+    "status": "intent",
+    "trust": "intent-only-not-scheduler-delivery"
+  },
   "inventory": {
     "inventory_policy_version": 2,
     "epoch": "92d8b1b342124c28f6fc8cf8735382c25934027aa791a4df6464ad35c5d003da",
@@ -240,69 +252,6 @@
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
-        "id": "prospect:method:bd68b8deb04b5b355c6ba5f7808a114fd72062a3b195cc31da8a642569c39c84",
-        "mode": "prospect",
-        "method_ref": {
-          "repository": "bombadil-labs/ym-frontier-lab",
-          "commit": "239f3f028719918e3360589bb09ae992de970a06",
-          "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/METHODS.json",
-          "method_id": "rule90-quadratic-discrepancy-peeling",
-          "method_sha256": "e79c2237b3078cf4e8f7709120b087b1d1725eef9a64ea20456e6dae2456bb05"
-        },
-        "scope": "Full two-sided binary shift F2^Z; fixed E=S^-1+S; single scalar finite-local zero-preserving equivariant observer; target zero-preserving ANF of degree <=2; unrestricted observer degree by top-degree survival lemma.",
-        "review_state": "supported-within-scope",
-        "contributors": [
-          "W2"
-        ],
-        "evidence": [
-          {
-            "repository": "bombadil-labs/research-lab",
-            "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
-            "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/PROOF.md"
-          },
-          {
-            "repository": "bombadil-labs/research-lab",
-            "commit": "34631ce4004c59a61822bb4f20dc0f1e4a35dd24",
-            "path": "lab/factory/work/INVGR26-A2/W2-INVGR26-A2-3c0e79ab-437c-42f9-91b2-f051ddc2c210/checks.json"
-          }
-        ],
-        "priority": 0,
-        "inspection_fingerprint": "786865836994c8e305dd6281fad670e5b1504f937f0d53535fb97ef43d9bfc9c",
-        "previously_inspected": false,
-        "status": "eligible",
-        "falsifier": "Contrary existing evidence or an unstated guard invalidates the stated scope.",
-        "stop": "No trials. New evidence needed -> bounded Graph Validation request."
-      },
-      {
-        "id": "prospect:method:e02b76765313d2e1abb7ea775b6064edc3b676d194d99e6ab246a940d2f5ce58",
-        "mode": "prospect",
-        "method_ref": {
-          "repository": "bombadil-labs/ym-frontier-lab",
-          "commit": "737367d74b8e63202543e612ed271387809086c7",
-          "path": "lab/factory/work/INVGR26-A1/fbd06886-6d11-4f46-abfa-cdd8e8e94b42/METHODS.json",
-          "method_id": "rule90-frobenius-separated-window-rigidity",
-          "method_sha256": "8d2ac21382753615289e8a06ea0a994af87643f2d3387c47b538774ea8b544a1"
-        },
-        "scope": "Full two-sided binary shift F2^Z, E=S^-1+S, scalar finite-radius zero-preserving translation-equivariant observer D, target F additive local. Exact equality on all configurations.",
-        "review_state": "supported-within-scope",
-        "contributors": [
-          "W2"
-        ],
-        "evidence": [
-          {
-            "repository": "bombadil-labs/research-lab",
-            "commit": "58c86599c516f3c6f4a640f49c2d1811eb2552a3",
-            "path": "lab/factory/work/INVGR26-A1/fbd06886-6d11-4f46-abfa-cdd8e8e94b42/PROOF.md"
-          }
-        ],
-        "priority": 0,
-        "inspection_fingerprint": "9e243be2dc4164b566948327b254d1f81c35e9acd52fc86b3d790f47bd216aee",
-        "previously_inspected": false,
-        "status": "eligible",
-        "falsifier": "Contrary existing evidence or an unstated guard invalidates the stated scope.",
-        "stop": "No trials. New evidence needed -> bounded Graph Validation request."
-      },
-      {
         "id": "audit:method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52",
         "mode": "audit",
         "method_ref": {
@@ -368,26 +317,6 @@
     "unresolved_references": 0
   },
   "recent_passes": [
-    {
-      "artifact": {
-        "branch": "research/project-coordination",
-        "commit": "1ce0b3e9c140d0cddc8f7522b11e088a463ec2cb",
-        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-0d270b3f-eac8-8321-ad41-0240defb12ae-r1681/ad619024-46d9-4aa2-b4ba-f6c6654a7b63/CULTIVATION.json",
-        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-0d270b3f-eac8-8321-ad41-0240defb12ae-r1681/ad619024-46d9-4aa2-b4ba-f6c6654a7b63/METHODS.json",
-        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-0d270b3f-eac8-8321-ad41-0240defb12ae-r1681/ad619024-46d9-4aa2-b4ba-f6c6654a7b63/REPORT.md",
-        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-0d270b3f-eac8-8321-ad41-0240defb12ae-r1681/ad619024-46d9-4aa2-b4ba-f6c6654a7b63/RESULT.json"
-      },
-      "coverage_complete": true,
-      "epoch": "f29728cec11d109f3c2df3f749b7abe43fdca2d6321b93329852f647d8e11cbf",
-      "experiment_tasks": [],
-      "hours": 12,
-      "mode": "prospect",
-      "outcome": "waiting-for-research",
-      "remaining_eligible": 0,
-      "review_tasks": [],
-      "task_id": "maint:CURATOR-open-0d270b3f-eac8-8321-ad41-0240defb12ae-r1681",
-      "useful": false
-    },
     {
       "artifact": {
         "branch": "research/project-coordination",
@@ -609,23 +538,32 @@
       "review_tasks": [],
       "task_id": "maint:CURATOR-open-c0481916-5e9c-8327-a568-e171f807eba3-r1983",
       "useful": true
+    },
+    {
+      "artifact": {
+        "branch": "research/project-coordination",
+        "commit": "87415776a87030e163fcb8fe46aa2fd6b26402e8",
+        "cultivation_path": "lab/factory/cultivation/runs/maint:CURATOR-open-22f0226e-8c14-8327-a4af-021964a26d17-r2001/57cc465c-d10a-4aa8-8257-994df2545469/CULTIVATION.json",
+        "methods_path": "lab/factory/cultivation/runs/maint:CURATOR-open-22f0226e-8c14-8327-a4af-021964a26d17-r2001/57cc465c-d10a-4aa8-8257-994df2545469/METHODS.json",
+        "report_path": "lab/factory/cultivation/runs/maint:CURATOR-open-22f0226e-8c14-8327-a4af-021964a26d17-r2001/57cc465c-d10a-4aa8-8257-994df2545469/REPORT.md",
+        "result_path": "lab/factory/cultivation/runs/maint:CURATOR-open-22f0226e-8c14-8327-a4af-021964a26d17-r2001/57cc465c-d10a-4aa8-8257-994df2545469/RESULT.json"
+      },
+      "coverage_complete": true,
+      "epoch": "92d8b1b342124c28f6fc8cf8735382c25934027aa791a4df6464ad35c5d003da",
+      "experiment_tasks": [],
+      "hours": 1,
+      "mode": "prospect",
+      "outcome": "waiting-for-research",
+      "remaining_eligible": 2,
+      "review_tasks": [],
+      "task_id": "maint:CURATOR-open-22f0226e-8c14-8327-a4af-021964a26d17-r2001",
+      "useful": false
     }
   ],
   "request_lineage": {},
   "noops": [],
-  "admissions": [
-    {
-      "task_id": "maint:CURATOR-open-22f0226e-8c14-8327-a4af-021964a26d17-r2001",
-      "worker_id": "CURATOR",
-      "pool": "maintenance",
-      "kind": "maintenance",
-      "admission_status": "held",
-      "accepted_checkpoints": 0,
-      "progress_status": "no-checkpoint-recorded",
-      "runtime_status": "not-established-by-admission"
-    }
-  ],
+  "admissions": [],
   "inventory_status": "current",
-  "inventory_source_revision": 2007,
+  "inventory_source_revision": 2008,
   "inventory_catalog_sha256": "abc483e3b812f42210515a9e3310b8dfd46d8e0e9038ffbefe08cc96306d6de2"
 }

@@ -1,13 +1,14 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-14T14:26:32.353818+00:00; trusted main: 42cb5687080e848e111a2c4dde0e2d9e50c8d27c; canonical revision: 2096
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/06b1ca387d37a3014d47bcad85a1b49da47b8fd9/lab/factory/POOL.json) · state updated 2026-12-14T14:25:05.353844Z
-Mode: running; approval gate: awaiting_selection
+Observed UTC: 2026-12-14T14:35:55.908391+00:00; trusted main: 42cb5687080e848e111a2c4dde0e2d9e50c8d27c; canonical revision: 2098
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/26afce2e5f49256fd8b56bc6e0fe5e80ce96f196/lab/factory/POOL.json) · state updated 2026-12-14T14:35:12.794560Z
+Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
 | maint:CURATOR-open-f6fba904-b6a8-8327-b386-34f8ce4eb596-r2056 / graph-validation | maintenance / ready | Inspect the exact bounded inventory using existing evidence only. No experimental or new-derivation validation. | — |
+| plan:reciprocal-local-ca-realization:W3-select-RECIPCA26-A-r2096-20261214T1432Z / reciprocal-local-ca-realization | plan / ready | For a binary shift-equivariant synchronous CA on the full two-sided shift, which rules admit a strictly sign-correct, uniformly finite-local, translation-equivariant symmetric interaction realization on nearest-neighbor  | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - RELSTAR26-A2-R-96498688-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/ef7b873e3ef87bce3739e2fe21b7c2a70a0c8ce5/lab/factory/decisions/RELSTAR26-A2-R-96498688-S/6f250fb0-c564-4db3-9077-f01662ea70d1/REPORT.md)
@@ -22,12 +23,12 @@ Mode: running; approval gate: awaiting_selection
 - method-review:1eb34b482eb8df6fa3272513: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/56441f8bd1bbda0f1e1bdaecc7fa8ed76ffdac72/lab/factory/reviews/method-review:1eb34b482eb8df6fa3272513/8369ff48-36d0-4196-bc8e-996e80d5099a/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: awaiting_selection
+Gate: approved
 - RECIPCA26-A: For a binary shift-equivariant synchronous CA on the full two-sided shift, which rules admit a strictly sign-correct, uniformly finite-local, translation-equivariant symmetric interaction realization on nearest-neighbor bonds with zero bias and no self-loop, phase register, external data, or hidden 
 
 ## Operational health and decisions
-Active review debt: 0; unresolved effects: 2.
-Task status counts: {'completed': 625, 'cancelled': 4, 'ready': 1}.
+Active review debt: 0; unresolved effects: 1.
+Task status counts: {'completed': 625, 'cancelled': 4, 'ready': 2}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

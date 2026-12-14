@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 2053,
-  "updated_at": "2026-12-14T08:09:10.320922Z",
+  "revision": 2054,
+  "updated_at": "2026-12-14T08:14:09.656334Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Preparing one proposal slate for new research; authorized work, cultivation and independent visitors continue.",
+  "summary": "New research awaits explicit selection of proposal options: EXUNIT26-A, DECMEM26-A. Authorized work, cultivation and independent visitors continue; no new agenda is activated.",
   "active_assignment": null,
   "questions": [
     {
@@ -2692,33 +2692,44 @@
   "latest_synthesis_url": "https://github.com/bombadil-labs/research-lab/blob/3889854b24a1af38f66f2c70c501e9b97ff201a4/lab/factory/decisions/ORIENT26-A2-R-90d9f2d3-S/cd49409a-5f87-4b21-9633-172e065741cf/REPORT.md",
   "outbox_status_counts": {
     "not-required": 67,
-    "pending": 1,
+    "pending": 2,
     "superseded": 135,
     "verified": 299
   },
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
-    "ordinary": 1,
+    "ordinary": 0,
     "maintenance": 0,
     "visitor": 0,
     "with_accepted_checkpoints": 0,
     "ready_tasks": 1,
-    "admissions": [
-      {
-        "task_id": "ideate:W1-ideate-20261214-e7f25b36",
-        "worker_id": "W1",
-        "pool": "ordinary",
-        "kind": "ideate",
-        "admission_status": "held",
-        "accepted_checkpoints": 0,
-        "progress_status": "no-checkpoint-recorded",
-        "runtime_status": "not-established-by-admission"
-      }
-    ]
+    "admissions": []
   },
   "proposal_gate": {
-    "status": "preparing_proposal",
+    "status": "awaiting_selection",
     "scope": "new-research",
-    "task_id": "ideate:W1-ideate-20261214-e7f25b36"
+    "proposal_commit": "5783520d9808e56a1b90113ef52195088431611d",
+    "proposed_ids": [
+      "EXUNIT26-A",
+      "DECMEM26-A"
+    ],
+    "background_obligations": [
+      {
+        "kind": "review",
+        "question_id": "graph-validation",
+        "status": "ready",
+        "target_commit": "b50ccff952b8e854c670a2a951e7d3225da4a151",
+        "target_methods": [
+          {
+            "commit": "b50ccff952b8e854c670a2a951e7d3225da4a151",
+            "method_id": "fixed-readout-cell-first-realization",
+            "method_sha256": "8cdcf67887203e07572f218636b16e2f05bdc565738d25701aafb58639eec164",
+            "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f5bfcaeb-b39c-8327-b074-93be4f35ff9a-r1964/b1cce58a-3f3e-408c-8b15-a316cb377a0d/METHODS.json",
+            "repository": "bombadil-labs/ym-frontier-lab"
+          }
+        ],
+        "task_id": "method-review:1eb34b482eb8df6fa3272513"
+      }
+    ]
   }
 }

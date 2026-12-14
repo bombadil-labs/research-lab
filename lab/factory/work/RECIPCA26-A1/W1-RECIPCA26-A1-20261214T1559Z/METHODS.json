@@ -1,0 +1,139 @@
+{
+  "schema": "research-method-bundle-v1",
+  "task_id": "RECIPCA26-A1",
+  "question_id": "reciprocal-local-ca-realization",
+  "retrieval": {
+    "outcome": "candidates-found",
+    "queries": [
+      "finite-local CA reciprocal signed incidence",
+      "Walsh shift orbit operator inversion",
+      "alternating recurrence bound",
+      "complete read footprint"
+    ],
+    "catalog_ref": {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "1c868268d569737f231903a11e94de4368bed666",
+      "path": "lab/factory/knowledge/METHODS.json"
+    },
+    "rationale": "Inspected complete-read-footprint, operator-change-of-representation and recurrence-window-control exact definitions; used the first as a reference for branch and endpoint read accounting. The arithmetic smoothing and fixed torus-signal scopes do not solve signed finite-local CA feasibility. No code or derivation adopted."
+  },
+  "methods": [
+    {
+      "id": "alternating-overlap-reciprocal-sign",
+      "title": "Decide finite-local reciprocal sign feasibility by alternating overlap cycles",
+      "kind": "algorithm",
+      "purpose": "Turn a strict local sign feasibility question on a nearest-neighbor chain into a finite obstruction or a bounded constructive reciprocal bond.",
+      "scope": "Full two-sided binary shift with a supplied ±1 target g on [−m,m], m≥1, real state-dependent symmetric nearest-neighbor couplings, no bias/self/phase/hidden state; strict signs.",
+      "inputs": "Finite truth table g, radius m, defined bond variables x_i=J_i s_i s_(i+1).",
+      "outputs": "Either a periodic alternating g witness proving all-radius impossibility or a local reciprocal bond formula with read bound 2B+2m and uniform margin≥2.",
+      "procedure": "Form signed word-overlap graph with vertices (length-2m word, expected sign) and each word edge from prefix/g to suffix/−g. A directed cycle gives an alternating periodic input. Otherwise compute longest path length B. Evaluate alternating-run lengths L_i ending at i and R_i starting at i+1 using at most B labels each. Return x_i=g_i L_i+g_(i+1) R_i and J_i=x_i s_i s_(i+1); check the two boundary bracket identities and complete input support.",
+      "concepts": [
+        "graph-support",
+        "operator",
+        "counterexample"
+      ],
+      "aliases": [
+        "signed overlap DAG",
+        "alternating run obstruction",
+        "reciprocal local CA sign"
+      ],
+      "preconditions": [
+        {
+          "key": "full_binary_shift",
+          "equals": true,
+          "meaning": "Every local binary word is admitted and overlapping words generate full-shift periodic inputs."
+        },
+        {
+          "key": "finite_local_binary_sign_target",
+          "equals": true,
+          "meaning": "The target g takes only ±1 and is supplied on a finite centered input window."
+        },
+        {
+          "key": "reciprocal_nearest_neighbor_zero_bias",
+          "equals": true,
+          "meaning": "The consumer is exactly x_(i−1)+x_i with symmetric bonds and no bias, self-loop or hidden track."
+        }
+      ],
+      "assumptions": [
+        "Uniform translation equivariance on the full shift; real bonds and strict inequalities."
+      ],
+      "limitations": [
+        "Does not solve exact equality, minimum read radius or optimized cost; no physical energy or general non-full-shift guarantee."
+      ],
+      "failure_modes": [
+        "Using a fixed-ring pass as proof of global feasibility.",
+        "Adding absolute parity to the returned bond, or failing to charge target label acquisition and endpoint reads.",
+        "Treating arbitrary nonperiodic assignments as periodic equivariant outputs."
+      ],
+      "evidence_level": "written-argument",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ab6fda7c1f4f36584ea328e9bc02c47cfdb7b4d1",
+          "path": "lab/factory/work/RECIPCA26-A1/W1-RECIPCA26-A1-20261214T1559Z/PROOF.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d7a21f80f092aae59d9d68b675d65377572563d6",
+          "path": "lab/factory/work/RECIPCA26-A1/W1-RECIPCA26-A1-20261214T1559Z/CONTROL-RESULTS.json"
+        }
+      ],
+      "mappings": [],
+      "algorithm_anchors": []
+    }
+  ],
+  "uses": [
+    {
+      "id": "RECIPCA26-A1-footprint",
+      "method_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+        "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+        "method_id": "complete-read-footprint",
+        "method_sha256": "fc228e6366a9c20f0f20336f02369c98cfd6256bb612b10284f045dddd9de02d"
+      },
+      "selection": "selected",
+      "use_mode": "reference",
+      "outcome": "useful-positive",
+      "rationale": "Explicitly expanded the alternating-run branch predicates into 2B local target calls, composed their read support and added both bond endpoints. This supplies a sound read upper bound, not a measured speedup.",
+      "scope": "Finite-local branch-dependent bond constructor in PROOF.md",
+      "context": {
+        "read_sets_complete": true
+      },
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ab6fda7c1f4f36584ea328e9bc02c47cfdb7b4d1",
+          "path": "lab/factory/work/RECIPCA26-A1/W1-RECIPCA26-A1-20261214T1559Z/PROOF.md"
+        }
+      ],
+      "costs": {
+        "discovery": {
+          "seconds": null
+        },
+        "retrieval": {
+          "seconds": null
+        },
+        "adaptation": {
+          "seconds": null
+        },
+        "execution": {
+          "seconds": null
+        },
+        "validation": {
+          "seconds": null
+        }
+      }
+    }
+  ],
+  "assessments": [],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "no-change",
+    "rationale": "The new exact method candidate and typed claims already preserve the meaningful change; no extra explicit transport route or cartographic claim is warranted without independent assessment.",
+    "transitions": [],
+    "constraints": [],
+    "frontier": [],
+    "encounters": []
+  }
+}

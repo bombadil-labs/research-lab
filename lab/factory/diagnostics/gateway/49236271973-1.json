@@ -1,0 +1,169 @@
+{
+  "schema": "lab-gateway-diagnostics-v1",
+  "started_at": "2026-12-14T07:34:03.920443Z",
+  "run_id": "49236271973",
+  "run_attempt": "1",
+  "event": "push",
+  "status": "success",
+  "stage": "finished",
+  "failures": [],
+  "commands_processed": 1,
+  "updated_at": "2026-12-14T07:38:37.942261Z",
+  "request_phases": {
+    "configuration": 4,
+    "storage-and-frontdesk": 97,
+    "durable-inbox": 533,
+    "state-audit": 8,
+    "projections": 364,
+    "outbox-reconciliation": 6,
+    "display-projections": 106,
+    "discovery": 8
+  },
+  "state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 2047,
+    "observed_at": "2026-12-14T07:38:35.372821Z",
+    "mode": "running",
+    "running_admissions": 1,
+    "running_tasks": 1,
+    "attempt_diagnostics": [
+      {
+        "task_id": "ORIENT26-A2-R-90d9f2d3",
+        "nonterminal_attempts": 0,
+        "needs_decomposition": false,
+        "checkpoint_count": 0,
+        "running_attempts": 1,
+        "attempts": [
+          {
+            "attempt_id": "W2-claim-ORIENT26-A2-review-b720f8da",
+            "worker_id": "W2",
+            "heartbeat_at": "2026-12-14T07:30:28.048799Z",
+            "progress_at": "2026-12-14T07:30:28.048799Z",
+            "heartbeat_age_seconds": 487,
+            "progress_age_seconds": 487
+          }
+        ],
+        "speculation_eligible": false,
+        "process_liveness": "unverified"
+      }
+    ],
+    "ready_tasks": 1,
+    "waiting_for_evidence": 0,
+    "ideation_recovery": [],
+    "canonical_issue_count": 0,
+    "external_effects": {
+      "schema": "lab-effect-audit-v1",
+      "observed_at": "2026-12-14T07:38:35.372821Z",
+      "pending_effect_counts": {
+        "NotifyDelegatedSelection": 1
+      },
+      "issue_count": 2,
+      "truncated": false,
+      "observation_only": true
+    },
+    "issue_count": 2,
+    "issues": [
+      {
+        "code": "cultivation-scheduler-effect-pending",
+        "generation": 127,
+        "effect_status": "intent",
+        "age_seconds": 240,
+        "next_check": "read-exact-scheduler-before-replaying-prepared-effect",
+        "delivery_verification": "unknown"
+      },
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W1-select-ORIENT26-A-r2026-20261214-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "effect_status": "pending",
+        "age_seconds": 9156,
+        "next_check": "inspect-original-notice-and-obsolescence-without-claiming-delivery",
+        "delivery_verification": "unknown"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true,
+    "verification": "verified",
+    "canonical_head": "91da641d5781409cbfec3089b0bd70b8ceb31303",
+    "control_blob_sha": "f0cc53202befaab4daaec86e0a88f3b3e14d1cc9",
+    "observation_started_at": "2026-12-14T07:38:33.033518Z",
+    "state_updated_at": "2026-12-14T07:34:34.828368Z"
+  },
+  "graph_projection": {
+    "mode": "full-verified"
+  },
+  "previous_state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 2047,
+    "observed_at": "2026-12-14T07:36:43.492454Z",
+    "mode": "running",
+    "running_admissions": 1,
+    "running_tasks": 1,
+    "attempt_diagnostics": [
+      {
+        "task_id": "ORIENT26-A2-R-90d9f2d3",
+        "nonterminal_attempts": 0,
+        "needs_decomposition": false,
+        "checkpoint_count": 0,
+        "running_attempts": 1,
+        "attempts": [
+          {
+            "attempt_id": "W2-claim-ORIENT26-A2-review-b720f8da",
+            "worker_id": "W2",
+            "heartbeat_at": "2026-12-14T07:30:28.048799Z",
+            "progress_at": "2026-12-14T07:30:28.048799Z",
+            "heartbeat_age_seconds": 375,
+            "progress_age_seconds": 375
+          }
+        ],
+        "speculation_eligible": false,
+        "process_liveness": "unverified"
+      }
+    ],
+    "ready_tasks": 1,
+    "waiting_for_evidence": 0,
+    "ideation_recovery": [],
+    "canonical_issue_count": 0,
+    "external_effects": {
+      "schema": "lab-effect-audit-v1",
+      "observed_at": "2026-12-14T07:36:43.492454Z",
+      "pending_effect_counts": {
+        "NotifyDelegatedSelection": 1
+      },
+      "issue_count": 2,
+      "truncated": false,
+      "observation_only": true
+    },
+    "issue_count": 2,
+    "issues": [
+      {
+        "code": "cultivation-scheduler-effect-pending",
+        "generation": 127,
+        "effect_status": "intent",
+        "age_seconds": 128,
+        "next_check": "read-exact-scheduler-before-replaying-prepared-effect",
+        "delivery_verification": "unknown"
+      },
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W1-select-ORIENT26-A-r2026-20261214-v1:2",
+        "kind": "NotifyDelegatedSelection",
+        "effect_status": "pending",
+        "age_seconds": 9044,
+        "next_check": "inspect-original-notice-and-obsolescence-without-claiming-delivery",
+        "delivery_verification": "unknown"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true,
+    "verification": "historical",
+    "canonical_head": "4933f7bc3cc8809478205c15830bfca2b61ad377",
+    "control_blob_sha": "f0cc53202befaab4daaec86e0a88f3b3e14d1cc9",
+    "observation_started_at": "2026-12-14T07:36:41.110432Z",
+    "state_updated_at": "2026-12-14T07:34:34.828368Z"
+  },
+  "completed_at": "2026-12-14T07:38:37.942232Z",
+  "requests": 1126,
+  "read_retries": 0,
+  "archive_cache_hits": 238
+}

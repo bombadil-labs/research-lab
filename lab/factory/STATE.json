@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 2054,
-  "updated_at": "2026-12-14T08:14:09.656334Z",
+  "revision": 2056,
+  "updated_at": "2026-12-14T08:17:22.146838Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "New research awaits explicit selection of proposal options: EXUNIT26-A, DECMEM26-A. Authorized work, cultivation and independent visitors continue; no new agenda is activated.",
+  "summary": "Admissions: 0 ordinary, 0 maintenance, 0 visitors; 2 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
   "active_assignment": null,
   "questions": [
     {
@@ -2652,6 +2652,25 @@
         "repository": "bombadil-labs/research-lab"
       },
       "status": "stopped"
+    },
+    {
+      "approved_option_id": "EXUNIT26-A",
+      "domain": "Algebraic combinatorics / certified constructive algorithms",
+      "id": "exposed-unit-constructive-cancellation",
+      "origin": "delegated-proposal-selection",
+      "research_units_consumed": 0,
+      "round": 1,
+      "standing_question_ids": [
+        "SQ-CAPACITY-REPRESENTATION",
+        "SQ-CONSTRUCTIVE-TRANSFER",
+        "SQ-DISCOVERY-UTILITY"
+      ],
+      "standing_questions_ref": {
+        "commit": "7cfab649c5c2403cb04352bcfab1ec43c13e07ff",
+        "path": "lab/factory/STANDING_QUESTIONS.json",
+        "repository": "bombadil-labs/research-lab"
+      },
+      "status": "ready"
     }
   ],
   "dashboard_projects": [
@@ -2691,10 +2710,10 @@
   "last_daily_scan": "2026-12-13T13:13:03.920161Z",
   "latest_synthesis_url": "https://github.com/bombadil-labs/research-lab/blob/3889854b24a1af38f66f2c70c501e9b97ff201a4/lab/factory/decisions/ORIENT26-A2-R-90d9f2d3-S/cd49409a-5f87-4b21-9633-172e065741cf/REPORT.md",
   "outbox_status_counts": {
-    "not-required": 67,
-    "pending": 2,
-    "superseded": 135,
-    "verified": 299
+    "not-required": 68,
+    "pending": 1,
+    "superseded": 137,
+    "verified": 300
   },
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
@@ -2702,11 +2721,11 @@
     "maintenance": 0,
     "visitor": 0,
     "with_accepted_checkpoints": 0,
-    "ready_tasks": 1,
+    "ready_tasks": 2,
     "admissions": []
   },
   "proposal_gate": {
-    "status": "awaiting_selection",
+    "status": "approved",
     "scope": "new-research",
     "proposal_commit": "5783520d9808e56a1b90113ef52195088431611d",
     "proposed_ids": [

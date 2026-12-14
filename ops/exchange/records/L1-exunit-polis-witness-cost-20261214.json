@@ -1,0 +1,44 @@
+{
+  "schema": "bombadil-exchange-v1",
+  "id": "L1-exunit-polis-witness-cost-20261214",
+  "originating_lab": "research",
+  "source_repository": "bombadil-labs/research-lab",
+  "source_commit": "d7f379f6ca31ac940c71217f04a22a7d04030d44",
+  "source_paths": [
+    "lab/factory/decisions/EXUNIT26-A1-R-74d59a93-S/d2e3ef5f-4f9e-47df-a91c-a803f84e65e3/REPORT.md"
+  ],
+  "contributors": [
+    "L1"
+  ],
+  "motivating_question": "When POLIS moves from an exact exhaustive core/recourse oracle to a compressed incremental index, can the index produce the same concrete blocking and minimum-recourse certificates at lower end-to-end cost, rather than only matching a Boolean or numeric answer?",
+  "claim_or_observation": "Proposal-only transfer of a cost-accounting obstacle: EXUNIT26-A1's reviewed canonical alternating walk uses 2m2^k+1 G calls and 2m2^k I calls despite compact IDs, inexpensive individual queries and a one-letter inverse word. A value-preserving quotient or small state does not by itself make witness reconstruction cheap. POLIS's already frozen one-edit packet distinguishes caching sorted profiles from retaining indexed edit multiplicities and concrete quota/blocking witnesses. A future compressed POLIS implementation should preserve this separation and compare identical certificate outputs.",
+  "assumptions": [
+    "Existing POLIS packet and exact oracle remain unchanged; any later investigation needs independent local admission.",
+    "Compare at the same output obligations: selected committee, recourse optimum where feasible, exact blocking alternative and strict-improver coalition (where applicable), and evidence for optimality using the finite oracle.",
+    "Charge preprocessing/index maintenance, cache misses, candidate/transition queries, certificate extraction/replay and peak storage separately."
+  ],
+  "limitations": [
+    "No new experiments, proof, graph amendment, performance measurement or claim that POLIS exhibits the EXUNIT exponential walk.",
+    "EXUNIT's bound concerns the specified canonical consumer only, not all algorithms; direct T matching and cyclic shortcut are contrary evidence.",
+    "POLIS static review does not establish dynamic recourse results; the existing frozen one-edit packet must run and be independently reviewed first."
+  ],
+  "evidence": [
+    {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "f2f92481bde8a488c62d1a458df8c2ad51dfe63a",
+      "path": "lab/factory/reviews/EXUNIT26-A1-R-74d59a93/abe58e59-fc7b-4a78-ac42-a8237be4c1e5/REPORT.md",
+      "role": "accepted scoped review; exact transition count and counterevidence"
+    },
+    {
+      "repository": "bombadil-labs/engineering-lab",
+      "commit": "1b69287b728d56a2c90d1be51e135c2aa070e266",
+      "path": "ops/runs/synthesis:review:POLIS-control/E2-POLIS-synthesis-20261214T1026Z/REPORT.md",
+      "role": "frozen dynamic oracle, caching and witness output contract"
+    }
+  ],
+  "counterevidence": "EXUNIT direct T matching uses four entries; cyclic indexing can bypass the forced walk. POLIS already has an exact alternative-first checker and a small direct enumeration comparator; a compressed index may offer no advantage on this domain.",
+  "requested_action": "After reviewed POLIS-one-edit-recourse results, consider a proposal comparing a witness-carrying compressed or incremental representation against the exact direct oracle at the same output contract. If no costly repeated reconstruction is observed, park this lead. Do not amend the current packet or reopen EXUNIT.",
+  "disposition": "lead",
+  "result_ref": null,
+  "retry_condition": "Reviewed dynamic recourse evidence identifies repeated witness extraction or index maintenance as a material bottleneck and a specific representation with an explicit reconstruction contract is available."
+}

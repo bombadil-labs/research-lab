@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T15:59:10.886824+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2180
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/091a38b516ba4f2102f381ed1d2191f1dace3896/lab/factory/POOL.json) · state updated 2026-12-15T15:58:25.404382Z
+Observed UTC: 2026-12-15T16:01:12.164220+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2181
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/2d811c1f88754cec57dd9f0e68ca19a3540eb3fa/lab/factory/POOL.json) · state updated 2026-12-15T16:00:01.776600Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| QUANDFIB26-A1-R-2fa52043-S / nonunit-quandle-multiplication-visibility | synthesis / ready | Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop. | — |
+| QUANDFIB26-A1-R-2fa52043-S / nonunit-quandle-multiplication-visibility | synthesis / running | Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - QUANDFIB26-A1-R-2fa52043: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/cbf584ae662b667ee7d5bf1c4bce1ffe809ad79e/lab/factory/reviews/QUANDFIB26-A1-R-2fa52043/4c60748d-28c8-4f11-9bec-8785e32d403a/REPORT.md)
@@ -34,7 +34,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 649, 'cancelled': 4, 'ready': 1}.
+Task status counts: {'completed': 649, 'cancelled': 4, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

@@ -1,15 +1,16 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T05:22:36.943136+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2157
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/cefa3941cc053ca1b346bd33ec2f11c86a916fd0/lab/factory/POOL.json) · state updated 2026-12-15T05:21:43.858404Z
+Observed UTC: 2026-12-15T05:29:48.801124+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2159
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/a9524c53f03bdbb94406581989da7cb6beebe6f0/lab/factory/POOL.json) · state updated 2026-12-15T05:29:08.677544Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| ODDNOISE26-A1 / odd-ring-consensus-renewal-uniformity | research / running | Execute frozen packet: source audit and rigorous joint-size/noise relative first-passage regime or localized obstruction, using exact renewal, coupling and duration bounds. | — |
+| ODDNOISE26-A1-R-a989d315 / odd-ring-consensus-renewal-uniformity | review / ready | Finite stochastic dynamics, metastability, renewal and absorbing-chain perturbation | 0h |
 
 ## Recent accepted evidence (not novelty or human peer review)
+- ODDNOISE26-A1: proved-with-scope; review pending; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/a989d315479a123cdf81318312cabb64b8518617/lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/REPORT.md)
 - ODDRUIN26-A1-R-a35fc12f-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/b2b39bb896b64e70615d18dd972e453405c2e659/lab/factory/decisions/ODDRUIN26-A1-R-a35fc12f-S/W1-ODDRUIN26-synthesis-20261215T0402Z-r2148/REPORT.md)
 - ODDRUIN26-A1-R-a35fc12f: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/1d73feb31b96faa361cb35f4297de2482c4b1dd2/lab/factory/reviews/ODDRUIN26-A1-R-a35fc12f/V3-ODDRUIN-A1-758ded16/REPORT.md)
 - ODDRUIN26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/a35fc12f47db75ee5d713ed2a722f41997b6bee1/lab/factory/work/ODDRUIN26-A1/W3-ODDRUIN26-A1-20261215T0234Z-91c2e0f4/REPORT.md)
@@ -19,7 +20,6 @@ Mode: running; approval gate: approved
 - RECIPCA26-A1-R-d135903c-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/e505b56184ef85e2552c9651d24d3d3eede021c0/lab/factory/decisions/RECIPCA26-A1-R-d135903c-S/f9928d9e-add6-4d51-845c-e800777d651e/REPORT.md)
 - RECIPCA26-A1-R-d135903c: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/03aed342b1b5a9a105d370422481b2538f8aacc8/lab/factory/reviews/RECIPCA26-A1-R-d135903c/V2-RECIPCA26-A1-review-r2105-20261214/REPORT.md)
 - RECIPCA26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/d135903c864659e5b5fdf23fbf5fdeee288cf8ca/lab/factory/work/RECIPCA26-A1/W1-RECIPCA26-A1-20261214T1559Z/REPORT.md)
-- RELSTAR26-A2-R-96498688-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/ef7b873e3ef87bce3739e2fe21b7c2a70a0c8ce5/lab/factory/decisions/RELSTAR26-A2-R-96498688-S/6f250fb0-c564-4db3-9077-f01662ea70d1/REPORT.md)
 
 ## Pending proposals / opportunity
 Gate: approved
@@ -27,14 +27,14 @@ Gate: approved
 - QUANDFIB26-A: For n=2^k, k&gt;=3, fixed nonzero nonunit z=2^s (1&lt;=s&lt;k) and nontrivial unit m, characterize which multiplicative group isomorphism types occur among exact labeled Q(n,m) realizations at that same z. In particular, can the same nontrivial quandle hide multiplicative commutativity, and what 2-a
 
 ## Review economics
-Review requests represented in canonical manifest: 140; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 123, 'approve-with-scope': 13}.
+Review requests represented in canonical manifest: 141; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 123, 'approve-with-scope': 13}.
 Ready to last recorded admission: 31.6 min median (n=139); last recorded admission to accepted verdict: 5.1 min median (n=139).
 Compact archived records may omit attempt timestamps. These are available-record summaries only, not scheduler work time.
 Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).
 
 ## Operational health and decisions
-Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 642, 'cancelled': 4, 'running': 1}.
+Active review debt: 1; unresolved effects: 1.
+Task status counts: {'completed': 643, 'cancelled': 4, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

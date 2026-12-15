@@ -1,12 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T04:07:54.713879+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2150
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/cd4cd9ad635dc40af2771e955497e31726ee2f06/lab/factory/POOL.json) · state updated 2026-12-15T04:06:30.273180Z
-Mode: running; approval gate: approved
+Observed UTC: 2026-12-15T04:28:26.822438+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2151
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/89cc420d915ac8661f3a97da14a68ed75909585f/lab/factory/POOL.json) · state updated 2026-12-15T04:25:23.553952Z
+Mode: running; approval gate: preparing_proposal
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
+| ideate:W2-ideate-post-ODDRUIN26-r2150-a93d71ee /  | ideate / running | Exact scoped review | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ODDRUIN26-A1-R-a35fc12f-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/b2b39bb896b64e70615d18dd972e453405c2e659/lab/factory/decisions/ODDRUIN26-A1-R-a35fc12f-S/W1-ODDRUIN26-synthesis-20261215T0402Z-r2148/REPORT.md)
@@ -21,8 +22,7 @@ Mode: running; approval gate: approved
 - RELSTAR26-A2-R-96498688-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/ef7b873e3ef87bce3739e2fe21b7c2a70a0c8ce5/lab/factory/decisions/RELSTAR26-A2-R-96498688-S/6f250fb0-c564-4db3-9077-f01662ea70d1/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: approved
-- ODDRUIN26-A: Can one prove or disprove the odd-ring first-order metastable coefficient conjecture (equation 11, §9(i) of Muñoz–Nuño arXiv:2611.39857v1) for the paper's exact synchronous binary PCA and singular edge/parameter regime, using a finite defect representation that handles the self-interaction of a stri
+Gate: preparing_proposal
 
 ## Review economics
 Review requests represented in canonical manifest: 140; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 123, 'approve-with-scope': 13}.
@@ -32,7 +32,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 640, 'cancelled': 4}.
+Task status counts: {'completed': 640, 'cancelled': 4, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

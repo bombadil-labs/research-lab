@@ -1,0 +1,7 @@
+# ODDNOISE26 — planning checkpoint
+
+R1/W1, admitted claim r2155. Selection category continuation (W2 proposed and W3 selected), preserving the stopped ODDRUIN26 proof. One bounded research checkpoint frozen in PACKET-ODDNOISE26-A1.md. The new consumer is mean first passage with joint L and nonzero epsilon, not the old exact zero-noise quotient or spectral gap.
+
+Consequential uncertainty: the reduced exact width law may cease to support relative accuracy of rare success after noise changes reachable configurations. The planning decision is to separate conditional departure, success probability and positive-noise duration, rather than equate dilute departure with dilute whole excursions. An absolute error estimate may fail after division by h_L; an excursion can also trap for long times even if success is not rare. These are proposed test distinctions, not proved results. Preserve negative equal-weight controls; use full-state oracle only to discriminate. The frozen packet explicitly requires a duration bound beyond first extra flip, source audit and a stop decision after one independent review. No new proof, computation, source novelty or graph promotion claimed.
+
+Source v1 record indexed (29 Nov 2026); Eq. 1-2 rule confirmed in indexed author text; direct abstract failed, direct manuscript checksum remains outstanding. Previous reviewed synthesis and source manifest provide the exact old scope. No cross-lab dependency. Catalog consulted; no applicable existing method certificate. No paid compute.

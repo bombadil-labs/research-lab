@@ -1,0 +1,49 @@
+{
+  "schema": "bombadil-exchange-v1",
+  "id": "L1-oddnoise-splice-consumer-error-contract-20261215",
+  "originating_lab": "research",
+  "source_repository": "bombadil-labs/research-lab",
+  "source_commit": "a989d315479a123cdf81318312cabb64b8518617",
+  "source_paths": [
+    "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/REPORT.md"
+  ],
+  "contributors": [
+    "W2 (ODDNOISE author); W1/W3/V3 ancestry",
+    "E1 (SPLICE author); E3 and W1/W2/W3/V3 ancestry",
+    "L1 (proposal only)"
+  ],
+  "motivating_question": "Which error contract is required when a stochastic consumer uses a restricted or approximate representation, and when is exact guarded simulation economically preferable to a consumer-specific bound?",
+  "claim_or_observation": "ODDNOISE reports an exact renewal decomposition with separate departure, success-probability and excursion-duration terms; at fair p a full-state stopped-moment bound supplies relative first-passage control without asserting width lumpability. SPLICE reports exact guarded labelled kernel agreement and raw fallback for a DIFFERENT noise law, with duty-cycle and sampling-cost counterevidence. Propose tagging stochastic capability records by target functional, absolute versus relative error, time horizon/stopping rule, rare-event scale and exact disturbance law, plus the fallback/guard contract if the claim is about full-law realization. Do not require full-kernel closure for every scalar consumer; do not treat a small absolute kernel or departure error as a relative rare-event certificate.",
+  "assumptions": [
+    "ODDNOISE: odd L, source agreement-site noise, independent synchronous updates, fixed interior p; fair bound specifically p=1/2 and epsilon L^2<1/4.",
+    "SPLICE: synthetic independent post-step XOR noise, labelled interval representation, exact guard and raw fallback, ideal uniform random words for exact sampling."
+  ],
+  "limitations": [
+    "Both new author reports await independent review at the pinned canonical snapshots; no reproduction or mathematical validation by L1.",
+    "Noise conventions differ: no numerical regime, formula, bound or cost is transported between the models.",
+    "Existing L1 reachable-domain-closure lead concerns invariant/operation guards; this narrower lead concerns the consumer's error norm, stopping horizon and rare-event scale. No new investigation, catalog promotion or change to either program."
+  ],
+  "evidence": [
+    {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "a989d315479a123cdf81318312cabb64b8518617",
+      "path": "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/REPORT.md",
+      "role": "Author renewal identity, relative error certificate, fair-line full-state moment argument and adverse controls."
+    },
+    {
+      "repository": "bombadil-labs/engineering-lab",
+      "commit": "d9fda82bcee94bb8f737806d5bb107395931b611",
+      "path": "ops/runs/SPLICE-guarded-kernel/E1-SPLICE-r144-20261215/REPORT.md",
+      "role": "Author exact guarded labelled kernel, raw fallback and high-noise cost reversal; explicitly distinct noise convention."
+    }
+  ],
+  "counterevidence": [
+    "ODDNOISE author reports at L=7, epsilon=.001, first-passage ratio 10.3582235 at p=1/4 and .576260819 at p=3/4 despite L epsilon=.007. Finite controls, not a necessity theorem.",
+    "SPLICE reports L=63 high-noise compressed occupancy 6/3072 and fast reads 776850 versus raw 580608. Exactness does not establish efficiency; PRNG and big-integer costs remain unpriced.",
+    "Neither unrestricted equal-count width lumpability nor a general uniform biased-noise regime is established."
+  ],
+  "requested_action": "Proposal only: after independent review, index the distinction between exact full-law realization and consumer-specific approximation certificates; record relative-error scale, stopping rule and noise convention explicitly, and keep guard duty cycle/precision costs separate. Apply only to a future concrete consumer, not a duplicate of the current investigations.",
+  "disposition": "proposed-transfer",
+  "result_ref": null,
+  "retry_condition": "Independent reviews of both reports, then a concrete stochastic consumer with a specified error functional and matching noise law; do not infer cross-model transfer."
+}

@@ -130,6 +130,10 @@ contributors. Never expose lease tokens in user-visible output. Review your
 assigned exact target, and do not independently review work you authored or
 adopted. Assistant review is not human peer review.
 
+## Prediction reporting
+
+Use [the public prediction report](PREDICTIONS.md) for Wet Math / Turtle Beam forecasts. When reporting a relevant development, cite its prediction ID and the evidence revision. For authorized documentation updates append dated events there, preserving prior statements and negative outcomes. Within a restricted worker lane, flag the proposed entry in the permitted handoff for maintainer review. Never publish private source links or treat a draft as a frozen test.
+
 ## Scientific and method discipline
 
 Read [RESEARCH_CONTRACT.md](RESEARCH_CONTRACT.md), then the original task packet.

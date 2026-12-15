@@ -2610,6 +2610,15 @@
       }
     },
     {
+      "id": "artifact:ac97b770727d83edba0497410e27916f4cec25c7c3b7a136fd1677ca8522d996",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "a35fc12f47db75ee5d713ed2a722f41997b6bee1",
+        "path": "lab/factory/work/ODDRUIN26-A1/W3-ODDRUIN26-A1-20261215T0234Z-91c2e0f4/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:ad0f5a9b773aa0a155cb144d4789888d99e816cb167e77096e57f4bbe7be775d",
       "kind": "ArtifactRevision",
       "ref": {
@@ -7658,6 +7667,36 @@
       ]
     },
     {
+      "id": "claim:1723fa09b1826f075be37aa066f3fbf3f95db66e444ed04e8e5ecbb5e6eb0006",
+      "kind": "ClaimRevision",
+      "logical_id": "ODDRUIN26-A1-odd-hitting",
+      "statement": "For the above exact chain the probability h of reaching all-one consensus from one 1 is q^(2m)/(2 sum_{j=0}^m q^(2(m-j))p^(2j)-p^(2m)); this matches Eq.(11) for every odd L and gives mu=2Lh under the paper's fixed-L convention.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Single-defect absorption at r=1, finite odd L and interior p"
+      },
+      "assumptions": [
+        "Same model and family as width quotient",
+        "Fixed-L source first-order relation for mu"
+      ],
+      "limitations": [
+        "No independent review or formal compilation",
+        "No priority or uniform perturbation claim"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2db7f4f1bd44ce922e987dcfa93f070a1c36f297",
+          "path": "lab/factory/work/ODDRUIN26-A1/W3-ODDRUIN26-A1-20261215T0234Z-91c2e0f4/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f4d79d7776288b2187f484b3a7628079127644dd",
+          "path": "lab/factory/work/ODDRUIN26-A1/W3-ODDRUIN26-A1-20261215T0234Z-91c2e0f4/replay.py"
+        }
+      ]
+    },
+    {
       "id": "claim:175d1afc7ab22851dc86b7353bc068aff793941a61986a1a477701ddaf114255",
       "kind": "ClaimRevision",
       "logical_id": "IG26-B-U1:finite-census:v1",
@@ -8194,6 +8233,38 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "5bf52380b1a6df7f4ae1a4c44d92c4b1149af9c0",
           "path": "lab/factory/work/CHEB26-A1/W1-CHEB26-A1-20261128-r661-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:20e5418cd24743ad193f2e4530137e8c00d3406eeec160febfad2da7874e3c0c",
+      "kind": "ClaimRevision",
+      "logical_id": "ODDRUIN26-A1-width-quotient",
+      "statement": "For odd L=2m+1 at r=1, the single-defect reachable stride-two circular interval family is invariant and width k evolves by k-1+Binomial(2,q) when 1<=k<=m, k-1+Binomial(2,p) when m+1<=k<L; boundaries absorb.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Odd finite synchronous Mu\u00f1oz\u2013Nu\u00f1o binary PCA; invariant stride-two interval family"
+      },
+      "assumptions": [
+        "r=1",
+        "0<p<1, q=1-p",
+        "L=2m+1>=3",
+        "Independent site updates conditional on old configuration"
+      ],
+      "limitations": [
+        "Not full configuration strong lumpability",
+        "No joint L/noise claim"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2db7f4f1bd44ce922e987dcfa93f070a1c36f297",
+          "path": "lab/factory/work/ODDRUIN26-A1/W3-ODDRUIN26-A1-20261215T0234Z-91c2e0f4/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f4d79d7776288b2187f484b3a7628079127644dd",
+          "path": "lab/factory/work/ODDRUIN26-A1/W3-ODDRUIN26-A1-20261215T0234Z-91c2e0f4/replay.py"
         }
       ]
     },
@@ -14671,6 +14742,34 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "59fb6d6c335dc83cb4438af852efb534b6863d14",
           "path": "lab/factory/work/ET26-PILOT/W3-ET26-PILOT-20261202-r862-v1/PREFLIGHT.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:9f4b87145c9432f2af52dcfafce6ec6a7684e941dd880a11804c45887f34b75f",
+      "kind": "ClaimRevision",
+      "logical_id": "ODDRUIN26-A1-weight-obstruction",
+      "statement": "The full configuration weight quotient fails: for L=7,p=1/4, original configurations 0b11 and 0b101 have weight 2 and distinct next-weight laws; only the second is a stride-two interval.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Original-coordinate L=7,r=1,p=1/4"
+      },
+      "assumptions": [
+        "Exact rational product transition"
+      ],
+      "limitations": [
+        "Does not refute restricted interval quotient"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2db7f4f1bd44ce922e987dcfa93f070a1c36f297",
+          "path": "lab/factory/work/ODDRUIN26-A1/W3-ODDRUIN26-A1-20261215T0234Z-91c2e0f4/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f4d79d7776288b2187f484b3a7628079127644dd",
+          "path": "lab/factory/work/ODDRUIN26-A1/W3-ODDRUIN26-A1-20261215T0234Z-91c2e0f4/replay.py"
         }
       ]
     },
@@ -32991,6 +33090,11 @@
       "id": "question:multiplication-constrained-braid-lifting",
       "kind": "Question",
       "question_id": "multiplication-constrained-braid-lifting"
+    },
+    {
+      "id": "question:odd-ring-metastable-renewal",
+      "kind": "Question",
+      "question_id": "odd-ring-metastable-renewal"
     },
     {
       "id": "question:oriented-invariant-chart-specialization",
@@ -52897,6 +53001,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:79edd6bc3b70b6a8a79f8d5c109f1ec67e2f4c0eb6b89d591444c337ebab7d83",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:1723fa09b1826f075be37aa066f3fbf3f95db66e444ed04e8e5ecbb5e6eb0006"
+        ],
+        "artifact": [
+          "artifact:ac97b770727d83edba0497410e27916f4cec25c7c3b7a136fd1677ca8522d996"
+        ],
+        "question": [
+          "question:odd-ring-metastable-renewal"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "a35fc12f47db75ee5d713ed2a722f41997b6bee1",
+        "path": "lab/factory/work/ODDRUIN26-A1/W3-ODDRUIN26-A1-20261215T0234Z-91c2e0f4/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-15T02:39:43.901445Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:7a14b3517c0cc1a6812ca271c6dc80f60e4d152e045172f0092987f76ee7a320",
       "predicate": "operation_context",
       "roles": {
@@ -57023,6 +57151,30 @@
       },
       "asserted_by": "W3",
       "recorded_at": "2026-11-15T05:57:06.464920Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:a0dfb8661673cdbda3231ef760122a2077d242c06ade4b768ab8c8a0195cf296",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:9f4b87145c9432f2af52dcfafce6ec6a7684e941dd880a11804c45887f34b75f"
+        ],
+        "artifact": [
+          "artifact:ac97b770727d83edba0497410e27916f4cec25c7c3b7a136fd1677ca8522d996"
+        ],
+        "question": [
+          "question:odd-ring-metastable-renewal"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "a35fc12f47db75ee5d713ed2a722f41997b6bee1",
+        "path": "lab/factory/work/ODDRUIN26-A1/W3-ODDRUIN26-A1-20261215T0234Z-91c2e0f4/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-15T02:39:43.901445Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -63029,6 +63181,30 @@
       ]
     },
     {
+      "id": "assertion:d7fd25d736f3994fed3bac33ee5074b0e823f745352b15e718bb7d59e8978738",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:20e5418cd24743ad193f2e4530137e8c00d3406eeec160febfad2da7874e3c0c"
+        ],
+        "artifact": [
+          "artifact:ac97b770727d83edba0497410e27916f4cec25c7c3b7a136fd1677ca8522d996"
+        ],
+        "question": [
+          "question:odd-ring-metastable-renewal"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "a35fc12f47db75ee5d713ed2a722f41997b6bee1",
+        "path": "lab/factory/work/ODDRUIN26-A1/W3-ODDRUIN26-A1-20261215T0234Z-91c2e0f4/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-15T02:39:43.901445Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:d82849838b2bbd71bb6396593f6c28cf6f873c285e072a1e56d608d6b3e0271b",
       "predicate": "indexed_by",
       "roles": {
@@ -67098,5 +67274,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "2d841835ecd41be2f92c5cefa48c34d66ef851a5033347d98e1799787a1f4443",
-  "content_sha256": "50c91d94117c48ef29812bd98ab54bf4741212367d7302c23413537104727edd"
+  "content_sha256": "e8ead7a94748c81e5b87ba3ed25f026766752e77dbde22518c076cd4acc531e8"
 }

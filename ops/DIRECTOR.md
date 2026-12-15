@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T21:35:14.840889+00:00; trusted main: 49921ca8e257a49736661c58307d6d78ee083b72; canonical revision: 2202
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/8adc7dd538589bf0afdb03843e1bfb126b96cf39/lab/factory/POOL.json) · state updated 2026-12-15T21:34:23.426446Z
+Observed UTC: 2026-12-15T22:04:39.256813+00:00; trusted main: 49921ca8e257a49736661c58307d6d78ee083b72; canonical revision: 2203
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/8ac5d0bdbcdeb55fb0cc5c37eeafec0528461780/lab/factory/POOL.json) · state updated 2026-12-15T22:03:29.093315Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| plan:constructive-exposed-unit-transfer:W3-select-BIJDIV26-A-r2200-20261215 / constructive-exposed-unit-transfer | plan / ready | Can exposed-unit bijective division be transported to signed path/determinant identities with cyclic directed graphs and locally finite positive degree, in a way that constructs an explicit object-level cancellation map  | — |
+| plan:constructive-exposed-unit-transfer:W3-select-BIJDIV26-A-r2200-20261215 / constructive-exposed-unit-transfer | plan / running | Can exposed-unit bijective division be transported to signed path/determinant identities with cyclic directed graphs and locally finite positive degree, in a way that constructs an explicit object-level cancellation map  | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ZIGPAR26-A1-R-c5d6e437-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/135a6fc6069d4ae53c308c8d7b8560e3f2d853f8/lab/factory/decisions/ZIGPAR26-A1-R-c5d6e437-S/ebea550a-dd2e-49d9-98fb-c8f0ead850f0/REPORT.md)
@@ -34,7 +34,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 656, 'cancelled': 4, 'ready': 1}.
+Task status counts: {'completed': 656, 'cancelled': 4, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

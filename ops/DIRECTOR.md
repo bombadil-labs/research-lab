@@ -1,12 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T12:25:07.526201+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2169
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/ac431daa1ad56d57e14869b4f01e2086a08e268a/lab/factory/POOL.json) · state updated 2026-12-15T12:24:15.288495Z
-Mode: running; approval gate: awaiting_selection
+Observed UTC: 2026-12-15T12:41:56.999916+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2171
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/5ba121b27d386fd3f5c9f1ef7677c129f671e69c/lab/factory/POOL.json) · state updated 2026-12-15T12:41:11.434024Z
+Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
+| plan:nonunit-quandle-multiplication-visibility:W3-select-QUANDFIB26-A-r2169-20261215 / nonunit-quandle-multiplication-visibility | plan / ready | For n=2^k, k&gt;=3, fixed nonzero nonunit z=2^s (1&lt;=s&lt;k) and nontrivial unit m, characterize which multiplicative group isomorphism types occur among exact labeled Q(n,m) realizations at that same z. In particular, | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ODDNOISE26-A1-R-a989d315-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/49c328c170dd5469ee773abe8c505f24c03fc522/lab/factory/decisions/ODDNOISE26-A1-R-a989d315-S/90679bb6-6f89-4241-803b-b8e4948c6735/REPORT.md)
@@ -21,7 +22,7 @@ Mode: running; approval gate: awaiting_selection
 - RECIPCA26-A1-R-d135903c-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/e505b56184ef85e2552c9651d24d3d3eede021c0/lab/factory/decisions/RECIPCA26-A1-R-d135903c-S/f9928d9e-add6-4d51-845c-e800777d651e/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: awaiting_selection
+Gate: approved
 - QUANDFIB26-A: For n=2^k, k&gt;=3, fixed nonzero nonunit z=2^s (1&lt;=s&lt;k) and nontrivial unit m, characterize which multiplicative group isomorphism types occur among exact labeled Q(n,m) realizations at that same z. In particular, can the same nontrivial quandle hide multiplicative commutativity, and what 2-a
 - ZIGPAR26-A: For an actual finite abstract simplicial 2-complex, one specified maximal triangle deletion, retained edges, F2 coefficients, a supplied old compatible lift, protected zero-change edges and nonnegative integral surviving-edge weights, what is the complexity of optimal explicit recourse when each old
 
@@ -32,8 +33,8 @@ Compact archived records may omit attempt timestamps. These are available-record
 Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).
 
 ## Operational health and decisions
-Active review debt: 0; unresolved effects: 2.
-Task status counts: {'completed': 646, 'cancelled': 4}.
+Active review debt: 0; unresolved effects: 1.
+Task status counts: {'completed': 646, 'cancelled': 4, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

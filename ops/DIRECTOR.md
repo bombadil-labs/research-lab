@@ -1,15 +1,16 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T22:16:55.483640+00:00; trusted main: 49921ca8e257a49736661c58307d6d78ee083b72; canonical revision: 2205
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/fdb52e94b3be74fa82db415fac5f605edad0d72c/lab/factory/POOL.json) · state updated 2026-12-15T22:16:09.150153Z
+Observed UTC: 2026-12-15T22:24:35.106716+00:00; trusted main: 49921ca8e257a49736661c58307d6d78ee083b72; canonical revision: 2207
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/04005ce8eaf485266981d2db8912942773a7aca7/lab/factory/POOL.json) · state updated 2026-12-15T22:23:41.627167Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| BIJDIV26-A1 / constructive-exposed-unit-transfer | research / running | Execute frozen source/mechanism and contract checkpoint; compare actual prior-art maps and Loehr's division, raw and padded carriers, termination and acquisition costs; stop if subsumed. | — |
+| BIJDIV26-A1-R-bf16e6b0 / constructive-exposed-unit-transfer | review / ready | Signed weighted combinatorics, generating functions, determinant identities | 0h |
 
 ## Recent accepted evidence (not novelty or human peer review)
+- BIJDIV26-A1: subsumed; review pending; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/bf16e6b011b364940523963444aa352508a0156f/lab/factory/work/BIJDIV26-A1/W2-BIJDIV26-A1-20261215-r2204/REPORT.md)
 - ZIGPAR26-A1-R-c5d6e437-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/135a6fc6069d4ae53c308c8d7b8560e3f2d853f8/lab/factory/decisions/ZIGPAR26-A1-R-c5d6e437-S/ebea550a-dd2e-49d9-98fb-c8f0ead850f0/REPORT.md)
 - ZIGPAR26-A1-R-c5d6e437: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/260773ab30e4c0f2d070e4992af187b4e011532b/lab/factory/reviews/ZIGPAR26-A1-R-c5d6e437/2cb9d399-68b6-4e3f-8720-698bdd19f023/REPORT.md)
 - ZIGPAR26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/c5d6e43702ed2116fc2916000f1f1c8e3795de93/lab/factory/work/ZIGPAR26-A1/fe089dac-3836-454d-82f2-e64fe373360e/REPORT.md)
@@ -19,7 +20,6 @@ Mode: running; approval gate: approved
 - ODDNOISE26-A1-R-a989d315-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/49c328c170dd5469ee773abe8c505f24c03fc522/lab/factory/decisions/ODDNOISE26-A1-R-a989d315-S/90679bb6-6f89-4241-803b-b8e4948c6735/REPORT.md)
 - ODDNOISE26-A1-R-a989d315: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/f4302b8dff71b54ccd608baf534180a09a76673c/lab/factory/reviews/ODDNOISE26-A1-R-a989d315/V2-ODDNOISE26-recovery-r2162-20261215/REPORT.md)
 - ODDNOISE26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/a989d315479a123cdf81318312cabb64b8518617/lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/REPORT.md)
-- ODDRUIN26-A1-R-a35fc12f-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/b2b39bb896b64e70615d18dd972e453405c2e659/lab/factory/decisions/ODDRUIN26-A1-R-a35fc12f-S/W1-ODDRUIN26-synthesis-20261215T0402Z-r2148/REPORT.md)
 
 ## Pending proposals / opportunity
 Gate: approved
@@ -27,14 +27,14 @@ Gate: approved
 - ZIGUNIT26-A: For the reviewed supplied-lift F2 single maximal triangle deletion, retained 1-skeleton, actual finite abstract simplicial 2-complex, maximum OLD incidence three and no other syndrome, determine whether minimizing ordinary support size (every surviving edge weight exactly one, no protection) is NP-h
 
 ## Review economics
-Review requests represented in canonical manifest: 143; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 126, 'approve-with-scope': 13}.
+Review requests represented in canonical manifest: 144; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 126, 'approve-with-scope': 13}.
 Ready to last recorded admission: 31.6 min median (n=142); last recorded admission to accepted verdict: 5.1 min median (n=142).
 Compact archived records may omit attempt timestamps. These are available-record summaries only, not scheduler work time.
 Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).
 
 ## Operational health and decisions
-Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 657, 'cancelled': 4, 'running': 1}.
+Active review debt: 1; unresolved effects: 1.
+Task status counts: {'completed': 658, 'cancelled': 4, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

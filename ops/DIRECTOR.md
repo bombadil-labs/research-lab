@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T11:40:16.157968+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2164
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/272c49106b95b0766aa57eedd2fb3dacf4872e91/lab/factory/POOL.json) · state updated 2026-12-15T11:37:29.726841Z
+Observed UTC: 2026-12-15T12:09:08.819201+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2166
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/55b42625de3ec19b05456356ee2df3faf49ef9e4/lab/factory/POOL.json) · state updated 2026-12-15T12:08:13.497320Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| ODDNOISE26-A1-R-a989d315-S / odd-ring-consensus-renewal-uniformity | synthesis / ready | Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop. | — |
+| ODDNOISE26-A1-R-a989d315-S / odd-ring-consensus-renewal-uniformity | synthesis / running | Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ODDNOISE26-A1-R-a989d315: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/f4302b8dff71b54ccd608baf534180a09a76673c/lab/factory/reviews/ODDNOISE26-A1-R-a989d315/V2-ODDNOISE26-recovery-r2162-20261215/REPORT.md)
@@ -33,8 +33,8 @@ Compact archived records may omit attempt timestamps. These are available-record
 Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).
 
 ## Operational health and decisions
-Active review debt: 0; unresolved effects: 2.
-Task status counts: {'completed': 644, 'cancelled': 4, 'ready': 1}.
+Active review debt: 0; unresolved effects: 1.
+Task status counts: {'completed': 644, 'cancelled': 4, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

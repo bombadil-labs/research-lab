@@ -2,6 +2,14 @@
 
 External contributor preparation, not an admitted lab experiment or independent lab assessment.
 
+Analytic construction: [certified recurrence-lag evaluation](prediction/RECURRENCE-LAG-CERTIFICATE.md)
+bounds a finite causal recurrence field between evaluated lags, including its
+lag-dependent weights and centered normalization. The resulting adaptive
+search preserves narrow returns within a declared error and can fall back to
+exhaustive evaluation. This is author-checked mathematics for an explicit
+operator, not a reproduction of the historical hierarchy or a measured speedup;
+independent review is requested.
+
 Analytic construction: [certified retuning of harmonic memory](prediction/HARMONIC-MEMORY.md)
 uses event-age moments to reevaluate past harmonic evidence at changed candidate
 frequencies, with exact causal updates and deterministic approximation bounds.

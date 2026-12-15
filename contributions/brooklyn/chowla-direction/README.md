@@ -8,10 +8,12 @@ goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists
 **New source and next priority (December 15):**
 [A pinned all-orders source assessment](DECEMBER-14-SOURCE-ASSESSMENT.md)
 records Vojdanovski's December 14 claim and its explicit Dirichlet-GRH Lean
-premise. Verifying that bridge now takes priority over extending our older
-route. Statements and scope were inspected; the external proof has not been
-compiled or independently validated here. Our moving, masked ten-cycle
-estimate remains unproved.
+premise. An inspected author-hosted mechanical report at the pinned revision
+records acceptance by Lean, con-ron and nanoda for the conditional package.
+The next priority is verifying and compiling the composition with the proposed
+external GRH input; the two packages use different Lean/Mathlib versions.
+No combined proof, local reproduction or independent lab validation is claimed.
+Our moving, masked ten-cycle estimate remains unproved.
 
 **Latest cycle-weighted measure (December 12):**
 [Two incident divisor choices](CYCLE-WEIGHTED-MEASURE.md) give an exact

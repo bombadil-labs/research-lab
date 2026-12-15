@@ -5,8 +5,9 @@ December 15, 2026. External source assessment, awaiting lab review.
 The original question remains whether methods from the recent RH work can
 establish ordinary Chowla correlations. A newly located source addresses that
 question directly. Its verification now has priority over extending our older
-conditional reductions. This note records a lead and a statement-level check;
-it neither proves Chowla nor adopts the external proof as verified.
+conditional reductions. This note records a statement-level check and, in the
+December 15 update below, an inspected external mechanical verification report.
+It does not establish an unconditional Chowla proof or independent lab review.
 
 ## Source and credit
 
@@ -84,16 +85,53 @@ then derives local uniformity from the shift theorem. Thus citing the two
 displayed endpoints as independent evidence for each other would not verify
 the underlying argument.
 
+## Mechanical evidence update: December 15
+
+The author's [mechanical preflight run 49289192381](https://github.com/Vlado-V/ordinary-chowla/actions/runs/49289192381)
+completed successfully on December 14 at 14:41:32 UTC, at the exact source
+commit `eb022d3b81880c295389e55757edebb56e03eb8d` used above. We downloaded
+and inspected its `mechanical-report-chowla000001` artifact (ID
+`16764007102`). The extracted `mechanical-report.json` has SHA-256
+`f75c2d6636fc18f273e64dfdde1e11639d70646d6dafefc9ffb661b381344238`.
+
+The report records `pass`, stage `complete`, at 14:41:24 UTC. Its comparator
+targets `OrdinaryChowla.shifts`, `patterns`, `affine`, `localCriterion` and
+`localUniformity`, permitting only `propext`, `Classical.choice` and
+`Quot.sound`. The default Lean kernel accepted the solution; the additional
+`con-ron --verified` check accepted 118,996 declarations and `nanoda` also
+accepted, both with exit code zero. The report lists no errors or warnings.
+The toolchain is Lean 4.35.0. The run invokes the Palomar reusable pipeline at
+`e54accd4d2753bddebc7a485cad6f6ca73ec6df5`.
+
+This is evidence of an **author-hosted mechanical check of the conditional
+package**, stronger than a README assertion. It is not a local rerun,
+independent human review, or acceptance into the Palomar registry. The
+comparator lists no separate `definition_names` targets; matching the formal
+statements and imported definitions to the intended mathematics remains a
+distinct assessment. Its theorem arguments still include Dirichlet GRH where
+specified above. Checking axioms does not discharge an explicit hypothesis.
+
+The remaining direct route is to verify the proposed GRH input and compose it
+with these declarations in one checked dependency graph. Our earlier source
+comparison found compatible primitive-character statements, but the inspected
+[OpenAI package at `d8a83e95`](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676/lean)
+uses Lean 4.34.1 and Mathlib
+`d13f23b723b8a846827a245b89c10fc7d3f11612`, while this candidate uses Lean
+4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+No common build or compiled adapter has been established here. Separate
+successful checks would not themselves certify that composition.
+
 ## Bounded verification request
 
-First check the pinned solution/definition comparison and transitive axioms,
-with the GRH argument still explicit. The repository supplies
-`comparator.json` and `scripts/check-axioms.py`; reading their policy is not
-equivalent to running them. Then verify a concrete dependency path through
-the cost-preserving approximation and terminal estimate, including how the
-original test family survives iteration. Independently check the compatibility
-and proof status of the proposed external GRH input before removing that
-assumption from any claim.
+First reproduce the pinned conditional check and assess statement fidelity,
+using the run and report above as the reference. Then check the proposed GRH
+input's proof status, exact interface and dependency compatibility. Attempt a
+common build with an explicit adapter and inspect the final theorem's axioms
+and remaining arguments before removing GRH from any claim. The repository's
+`scripts/check-axioms.py` was read but was not separately executed here.
+Review of the cost-preserving approximation and terminal estimate should
+target concrete discrepancies or hypothesis questions, rather than repeatedly
+enumerating the same source files.
 
 Stop this first assessment with either a reproduced, correctly scoped
 conditional statement or an exact build, definition, hypothesis or proof gap.
@@ -108,5 +146,7 @@ axiom-check script. Inspected the manuscript's opening statements and outline,
 Appendix A.4 conditioning proof and the beginning of A.5. The 98-page proof
 and transitive Lean dependency graph were not fully read. No Lean build,
 Comparator run, axiom-report reproduction, numerical experiment or independent
-review was performed. The deliberate Challenge placeholders are comparison
+review was performed locally. The later update inspected the external run and
+its downloaded report; it did not reproduce that execution. The deliberate
+Challenge placeholders are comparison
 targets; this note does not misidentify them as proof-library failures.

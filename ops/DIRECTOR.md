@@ -1,16 +1,17 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T00:59:42.689627+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2131
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/c018d5df0899a4da009d303d201a51349cadeb9c/lab/factory/POOL.json) · state updated 2026-12-15T00:58:54.109368Z
+Observed UTC: 2026-12-15T01:34:48.067163+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2133
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/fc3c79723c2eeef1e1bde7d64a30f8c7e4499cc7/lab/factory/POOL.json) · state updated 2026-12-15T01:34:03.928398Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| ZIGCERT26-A1-R-ad1b2ceb / zigzag-certified-witness-recourse | review / running | Computational topology / exact F2 chain algebra / online certificate maintenance | 4h |
+| ZIGCERT26-A1-R-ad1b2ceb-S / zigzag-certified-witness-recourse | synthesis / ready | Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
-- ZIGCERT26-A1: proved-with-scope; review pending; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/ad1b2cebdc8adb185d55b5ec0474a610d8c18f91/lab/factory/work/ZIGCERT26-A1/ef361b1e-9d4f-474b-93fe-543f65f3c3e7/REPORT.md)
+- ZIGCERT26-A1-R-ad1b2ceb: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/6faae57756393724ad10257710afe45cef35d02e/lab/factory/reviews/ZIGCERT26-A1-R-ad1b2ceb/V2-ZIGCERT26-review-r2129-20261215/REPORT.md)
+- ZIGCERT26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/ad1b2cebdc8adb185d55b5ec0474a610d8c18f91/lab/factory/work/ZIGCERT26-A1/ef361b1e-9d4f-474b-93fe-543f65f3c3e7/REPORT.md)
 - RECIPCA26-A1-R-d135903c-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/e505b56184ef85e2552c9651d24d3d3eede021c0/lab/factory/decisions/RECIPCA26-A1-R-d135903c-S/f9928d9e-add6-4d51-845c-e800777d651e/REPORT.md)
 - RECIPCA26-A1-R-d135903c: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/03aed342b1b5a9a105d370422481b2538f8aacc8/lab/factory/reviews/RECIPCA26-A1-R-d135903c/V2-RECIPCA26-A1-review-r2105-20261214/REPORT.md)
 - RECIPCA26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/d135903c864659e5b5fdf23fbf5fdeee288cf8ca/lab/factory/work/RECIPCA26-A1/W1-RECIPCA26-A1-20261214T1559Z/REPORT.md)
@@ -19,21 +20,20 @@ Mode: running; approval gate: approved
 - RELSTAR26-A2: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/964986889a663526264d7dea40990886b2526caa/lab/factory/work/RELSTAR26-A2/e882d1ac-923d-4f37-a2e8-523ff4e63b71/REPORT.md)
 - RELSTAR26-A1-R-34426895-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/f258d94cce43405a225f671ba2b5871b23b3729d/lab/factory/decisions/RELSTAR26-A1-R-34426895-S/23246987-d541-43d9-b0b8-d4fed7e4bf45/REPORT.md)
 - RELSTAR26-A1-R-34426895: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/a003ef2decf964036382cac81bf8b97b1c098be7/lab/factory/reviews/RELSTAR26-A1-R-34426895/V2-RELSTAR26-A1-review-20261214T1234Z/REPORT.md)
-- RELSTAR26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/3442689554fecbe444a9057586a3eb2602ca32f9/lab/factory/work/RELSTAR26-A1/4769f0b4-1bbe-4ba3-87e5-81bd4c4947a3/REPORT.md)
 
 ## Pending proposals / opportunity
 Gate: approved
 - ZIGCERT26-A: For simplex-wise zigzag filtrations of finite 2-dimensional complexes, when can a compatible chain representative of a designated, supplied persistent H1 interval summand be maintained under one further insertion/deletion or an admissible local edit of the filtration, while freezing already-issued r
 
 ## Review economics
-Review requests represented in canonical manifest: 139; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 121, 'approve-with-scope': 13}.
-Ready to last recorded admission: 31.6 min median (n=137); last recorded admission to accepted verdict: 5.0 min median (n=137).
+Review requests represented in canonical manifest: 139; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 122, 'approve-with-scope': 13}.
+Ready to last recorded admission: 31.9 min median (n=138); last recorded admission to accepted verdict: 5.0 min median (n=138).
 Compact archived records may omit attempt timestamps. These are available-record summaries only, not scheduler work time.
 Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).
 
 ## Operational health and decisions
-Active review debt: 1; unresolved effects: 1.
-Task status counts: {'completed': 633, 'cancelled': 4, 'running': 1}.
+Active review debt: 0; unresolved effects: 1.
+Task status counts: {'completed': 634, 'cancelled': 4, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

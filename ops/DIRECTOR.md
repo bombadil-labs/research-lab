@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T22:12:17.969139+00:00; trusted main: 49921ca8e257a49736661c58307d6d78ee083b72; canonical revision: 2204
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/0512ee586dd1ae953ddb350baa356dd1908193ab/lab/factory/POOL.json) · state updated 2026-12-15T22:06:22.331858Z
+Observed UTC: 2026-12-15T22:16:55.483640+00:00; trusted main: 49921ca8e257a49736661c58307d6d78ee083b72; canonical revision: 2205
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/fdb52e94b3be74fa82db415fac5f605edad0d72c/lab/factory/POOL.json) · state updated 2026-12-15T22:16:09.150153Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| BIJDIV26-A1 / constructive-exposed-unit-transfer | research / ready | Execute frozen source/mechanism and contract checkpoint; compare actual prior-art maps and Loehr's division, raw and padded carriers, termination and acquisition costs; stop if subsumed. | — |
+| BIJDIV26-A1 / constructive-exposed-unit-transfer | research / running | Execute frozen source/mechanism and contract checkpoint; compare actual prior-art maps and Loehr's division, raw and padded carriers, termination and acquisition costs; stop if subsumed. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ZIGPAR26-A1-R-c5d6e437-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/135a6fc6069d4ae53c308c8d7b8560e3f2d853f8/lab/factory/decisions/ZIGPAR26-A1-R-c5d6e437-S/ebea550a-dd2e-49d9-98fb-c8f0ead850f0/REPORT.md)
@@ -34,7 +34,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 657, 'cancelled': 4, 'ready': 1}.
+Task status counts: {'completed': 657, 'cancelled': 4, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

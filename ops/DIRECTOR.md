@@ -1,12 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T02:03:57.487470+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2137
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/f28b8fca2fcb807438eca1e20f3401c8f3dbfee3/lab/factory/POOL.json) · state updated 2026-12-15T02:03:00.087854Z
-Mode: running; approval gate: awaiting_selection
+Observed UTC: 2026-12-15T02:08:57.708702+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2139
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/ca95d3c64124b9708afff5155d508063cb87143f/lab/factory/POOL.json) · state updated 2026-12-15T02:08:17.084519Z
+Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
+| plan:odd-ring-metastable-renewal:W1-select-ODDRUIN26-A-r2137-20261215T0207Z / odd-ring-metastable-renewal | plan / ready | Can one prove or disprove the odd-ring first-order metastable coefficient conjecture (equation 11, §9(i) of Muñoz–Nuño arXiv:2611.39857v1) for the paper's exact synchronous binary PCA and singular edge/parameter regime,  | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ZIGCERT26-A1-R-ad1b2ceb-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/01d06d774f23b089c525cc3b45b16a115bbf4c28/lab/factory/decisions/ZIGCERT26-A1-R-ad1b2ceb-S/W3-ZIGCERT26-synthesis-20261215T0134Z/REPORT.md)
@@ -21,7 +22,7 @@ Mode: running; approval gate: awaiting_selection
 - RELSTAR26-A1-R-34426895-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/f258d94cce43405a225f671ba2b5871b23b3729d/lab/factory/decisions/RELSTAR26-A1-R-34426895-S/23246987-d541-43d9-b0b8-d4fed7e4bf45/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: awaiting_selection
+Gate: approved
 - ODDRUIN26-A: Can one prove or disprove the odd-ring first-order metastable coefficient conjecture (equation 11, §9(i) of Muñoz–Nuño arXiv:2611.39857v1) for the paper's exact synchronous binary PCA and singular edge/parameter regime, using a finite defect representation that handles the self-interaction of a stri
 
 ## Review economics
@@ -31,8 +32,8 @@ Compact archived records may omit attempt timestamps. These are available-record
 Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).
 
 ## Operational health and decisions
-Active review debt: 0; unresolved effects: 2.
-Task status counts: {'completed': 636, 'cancelled': 4}.
+Active review debt: 0; unresolved effects: 1.
+Task status counts: {'completed': 636, 'cancelled': 4, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

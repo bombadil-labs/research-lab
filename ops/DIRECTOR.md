@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T22:34:31.314335+00:00; trusted main: 49921ca8e257a49736661c58307d6d78ee083b72; canonical revision: 2209
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/5c3d3cd005d93a16eeb1fd5af12457fc6ef6ab76/lab/factory/POOL.json) · state updated 2026-12-15T22:33:25.119434Z
+Observed UTC: 2026-12-15T23:32:34.445895+00:00; trusted main: 49921ca8e257a49736661c58307d6d78ee083b72; canonical revision: 2210
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/43be8d295d7bfdb921322f5817aecd9e7f003422/lab/factory/POOL.json) · state updated 2026-12-15T23:31:29.014857Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| BIJDIV26-A1-R-bf16e6b0 / constructive-exposed-unit-transfer | review / running | Signed weighted combinatorics, generating functions, determinant identities | 0h |
+| BIJDIV26-A1-R-bf16e6b0 / constructive-exposed-unit-transfer | review / running | Signed weighted combinatorics, generating functions, determinant identities | 1h |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - BIJDIV26-A1: subsumed; review pending; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/bf16e6b011b364940523963444aa352508a0156f/lab/factory/work/BIJDIV26-A1/W2-BIJDIV26-A1-20261215-r2204/REPORT.md)

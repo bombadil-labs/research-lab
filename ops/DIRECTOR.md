@@ -1,13 +1,12 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T20:18:30.082546+00:00; trusted main: 49921ca8e257a49736661c58307d6d78ee083b72; canonical revision: 2199
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/79aee7f7463020f69b1cad313ea38ac447aa8c1c/lab/factory/POOL.json) · state updated 2026-12-15T20:17:16.491983Z
-Mode: running; approval gate: preparing_proposal
+Observed UTC: 2026-12-15T21:24:39.686608+00:00; trusted main: 49921ca8e257a49736661c58307d6d78ee083b72; canonical revision: 2200
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/5ac7a98dc4f7fafee31f71a5838946dd791fae83/lab/factory/POOL.json) · state updated 2026-12-15T21:23:27.054324Z
+Mode: running; approval gate: awaiting_selection
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| ideate:W2-ideate-post-ZIGPAR26-r2198-0e8d53fb /  | ideate / running | Exact scoped review | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ZIGPAR26-A1-R-c5d6e437-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/135a6fc6069d4ae53c308c8d7b8560e3f2d853f8/lab/factory/decisions/ZIGPAR26-A1-R-c5d6e437-S/ebea550a-dd2e-49d9-98fb-c8f0ead850f0/REPORT.md)
@@ -22,7 +21,9 @@ Mode: running; approval gate: preparing_proposal
 - ODDRUIN26-A1-R-a35fc12f-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/b2b39bb896b64e70615d18dd972e453405c2e659/lab/factory/decisions/ODDRUIN26-A1-R-a35fc12f-S/W1-ODDRUIN26-synthesis-20261215T0402Z-r2148/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: preparing_proposal
+Gate: awaiting_selection
+- BIJDIV26-A: Can exposed-unit bijective division be transported to signed path/determinant identities with cyclic directed graphs and locally finite positive degree, in a way that constructs an explicit object-level cancellation map rather than importing an equality of coefficients? Identify the precise certific
+- ZIGUNIT26-A: For the reviewed supplied-lift F2 single maximal triangle deletion, retained 1-skeleton, actual finite abstract simplicial 2-complex, maximum OLD incidence three and no other syndrome, determine whether minimizing ordinary support size (every surviving edge weight exactly one, no protection) is NP-h
 
 ## Review economics
 Review requests represented in canonical manifest: 143; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 126, 'approve-with-scope': 13}.
@@ -31,8 +32,8 @@ Compact archived records may omit attempt timestamps. These are available-record
 Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).
 
 ## Operational health and decisions
-Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 655, 'cancelled': 4, 'running': 1}.
+Active review debt: 0; unresolved effects: 2.
+Task status counts: {'completed': 656, 'cancelled': 4}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

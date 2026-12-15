@@ -2,6 +2,13 @@
 
 External contributor preparation, not an admitted lab experiment or independent lab assessment.
 
+Analytic construction: [certified retuning of harmonic memory](prediction/HARMONIC-MEMORY.md)
+uses event-age moments to reevaluate past harmonic evidence at changed candidate
+frequencies, with exact causal updates and deterministic approximation bounds.
+A finite comparison rule retains every exact score maximizer. This is a
+computational component for the adaptive-rhythm question, not a proven clock
+tracker, denoiser, speedup or new empirical result; independent review is requested.
+
 Analytic follow-up: [rational rhythm resolution and confidence sets](prediction/RATIONAL-RESOLUTION.md)
 states when a fourth-root denominator law is valid and gives a sequential rule
 that retains unresolved alternatives. Its known-clock, independent-noise and

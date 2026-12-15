@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T22:24:35.106716+00:00; trusted main: 49921ca8e257a49736661c58307d6d78ee083b72; canonical revision: 2207
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/04005ce8eaf485266981d2db8912942773a7aca7/lab/factory/POOL.json) · state updated 2026-12-15T22:23:41.627167Z
+Observed UTC: 2026-12-15T22:32:01.906689+00:00; trusted main: 49921ca8e257a49736661c58307d6d78ee083b72; canonical revision: 2208
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/4dcd22e04665aad034060d02eb59f08f54595679/lab/factory/POOL.json) · state updated 2026-12-15T22:31:00.198279Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| BIJDIV26-A1-R-bf16e6b0 / constructive-exposed-unit-transfer | review / ready | Signed weighted combinatorics, generating functions, determinant identities | 0h |
+| BIJDIV26-A1-R-bf16e6b0 / constructive-exposed-unit-transfer | review / running | Signed weighted combinatorics, generating functions, determinant identities | 0h |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - BIJDIV26-A1: subsumed; review pending; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/bf16e6b011b364940523963444aa352508a0156f/lab/factory/work/BIJDIV26-A1/W2-BIJDIV26-A1-20261215-r2204/REPORT.md)
@@ -34,7 +34,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 1; unresolved effects: 1.
-Task status counts: {'completed': 658, 'cancelled': 4, 'ready': 1}.
+Task status counts: {'completed': 658, 'cancelled': 4, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

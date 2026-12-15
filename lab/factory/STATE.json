@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 2167,
-  "updated_at": "2026-12-15T12:09:55.703512Z",
+  "revision": 2168,
+  "updated_at": "2026-12-15T12:19:01.905002Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "Admissions: 0 ordinary, 0 maintenance, 0 visitors; 0 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
+  "summary": "Preparing one proposal slate for new research; authorized work, cultivation and independent visitors continue.",
   "active_assignment": null,
   "questions": [
     {
@@ -2896,21 +2896,27 @@
   },
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
-    "ordinary": 0,
+    "ordinary": 1,
     "maintenance": 0,
     "visitor": 0,
     "with_accepted_checkpoints": 0,
     "ready_tasks": 0,
-    "admissions": []
+    "admissions": [
+      {
+        "task_id": "ideate:W2-ideate-post-ODDNOISE26-r2167-45fd2b39",
+        "worker_id": "W2",
+        "pool": "ordinary",
+        "kind": "ideate",
+        "admission_status": "held",
+        "accepted_checkpoints": 0,
+        "progress_status": "no-checkpoint-recorded",
+        "runtime_status": "not-established-by-admission"
+      }
+    ]
   },
   "proposal_gate": {
-    "status": "approved",
+    "status": "preparing_proposal",
     "scope": "new-research",
-    "proposal_commit": "c34da77bb1f73c2f673789556596ba92e4303a8e",
-    "proposed_ids": [
-      "ODDNOISE26-A",
-      "QUANDFIB26-A"
-    ],
-    "background_obligations": []
+    "task_id": "ideate:W2-ideate-post-ODDNOISE26-r2167-45fd2b39"
   }
 }

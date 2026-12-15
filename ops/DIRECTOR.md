@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T02:24:51.000648+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2140
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/ff21b0c724d249ff54f4544a0ed8713ce5dbad79/lab/factory/POOL.json) · state updated 2026-12-15T02:23:46.005584Z
+Observed UTC: 2026-12-15T02:32:46.986974+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2141
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/c1690e8f519bcb0d02f06bc929dc3856c50b7f1b/lab/factory/POOL.json) · state updated 2026-12-15T02:27:56.383763Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| plan:odd-ring-metastable-renewal:W1-select-ODDRUIN26-A-r2137-20261215T0207Z / odd-ring-metastable-renewal | plan / running | Can one prove or disprove the odd-ring first-order metastable coefficient conjecture (equation 11, §9(i) of Muñoz–Nuño arXiv:2611.39857v1) for the paper's exact synchronous binary PCA and singular edge/parameter regime,  | — |
+| ODDRUIN26-A1 / odd-ring-metastable-renewal | research / ready | Prove or disprove the odd-ring single-defect absorption formula Eq.(11) of Muñoz–Nuño arXiv:2611.39857v1. Verify whether co-moving stride-two interval width is an exact restricted Markov quotient with piecewise reversed  | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ZIGCERT26-A1-R-ad1b2ceb-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/01d06d774f23b089c525cc3b45b16a115bbf4c28/lab/factory/decisions/ZIGCERT26-A1-R-ad1b2ceb-S/W3-ZIGCERT26-synthesis-20261215T0134Z/REPORT.md)
@@ -33,7 +33,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 636, 'cancelled': 4, 'running': 1}.
+Task status counts: {'completed': 637, 'cancelled': 4, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

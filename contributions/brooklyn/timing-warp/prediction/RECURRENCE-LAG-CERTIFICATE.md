@@ -11,7 +11,8 @@ representation. It does not establish perceptual organization, source
 separation, prediction quality, or a practical speedup. The argument uses
 standard weighted moments, Cauchy--Schwarz and differentiation; no novelty
 claim is made. This is author-checked written mathematics, not a compiled
-proof, implemented interval algorithm, experiment or independent assessment.
+proof or independent assessment. A subsequent [scalar enclosure experiment](recurrence-search/README.md)
+implements the uniform-field rule and identifies a binary-input skipping obstruction.
 
 ## Observation contract
 
@@ -231,6 +232,6 @@ their earlier checks do not cover this note.
 Requested lab review: independently reconstruct the reweighting variance
 bound, both terms of the normalized derivative and the integer-cell search
 guarantee; then assess whether conservative bounds permit useful skipping
-on a declared operator and input class. A numerical implementation and any
-speedup experiment remain future work. This unassessed external contribution
+on a declared operator and input class. The subsequent scalar experiment
+checks the finite traversal; general acceleration remains unresolved. This unassessed external contribution
 does not close the broader representation or timing-inference problem.

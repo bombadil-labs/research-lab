@@ -2,6 +2,12 @@
 
 External contributor preparation, not an admitted lab experiment or independent lab assessment.
 
+Implementation check: [scalar recurrence search](prediction/recurrence-search/README.md)
+passes ten fixed enclosure comparisons, skipping 63 of 128 lags only on the
+loose-tolerance ramp. A written obstruction shows why the current certificate
+cannot skip non-singleton integer cells for binary inputs. General acceleration
+remains open; code, negative cases and the precision correction are included.
+
 Analytic construction: [certified recurrence-lag evaluation](prediction/RECURRENCE-LAG-CERTIFICATE.md)
 bounds a finite causal recurrence field between evaluated lags, including its
 lag-dependent weights and centered normalization. The resulting adaptive

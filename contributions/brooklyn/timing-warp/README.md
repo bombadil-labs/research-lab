@@ -2,12 +2,18 @@
 
 External contributor preparation, not an admitted lab experiment or independent lab assessment.
 
+Numerical follow-up: [certified recurrence convolutions](prediction/recurrence-convolution/README.md)
+passes all ten frozen synthetic cases at total score error 0.01, with exact
+constant-window and conservative tie handling. The integer-packing batch
+takes about 1.47--1.94 times as long as direct evaluation on the fully nonconstant cases;
+certification succeeded, practical acceleration remains unestablished.
+
 Construction follow-up: [batching recurrence moments](prediction/RECURRENCE-BATCHING.md)
 uses positive separable weight approximations and ordinary convolutions.
 A multiplicative-weight bound controls centered correlation error even for
 spiky inputs and small nonzero variances in exact arithmetic. The recent
-convolution result gives a conditional circuit-count consequence; numerical
-precision, a fast implementation and practical speed remain open.
+convolution result gives a conditional circuit-count consequence. The numerical
+follow-up above realizes the error accounting; practical speed remains open.
 
 Implementation check: [scalar recurrence search](prediction/recurrence-search/README.md)
 passes ten fixed enclosure comparisons, skipping 63 of 128 lags only on the

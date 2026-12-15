@@ -245,14 +245,16 @@ All 5040 moment equalities passed. The rational base tests the algebraic
 layout, not the exponential approximation, source theorem or all real inputs.
 The recent circuit-count substitution
 is explicitly conditional on the pinned source. There is no fast numerical
-implementation or measured advantage yet, and no novelty claim.
+implementation in this derivation itself, and no novelty claim. The later
+[integer-convolution implementation](recurrence-convolution/README.md)
+certifies ten fixed numerical cases but is slower than its direct comparator
+on every case with defined scores. It does not implement the source circuits.
 
-The next deciding step is a numerically enclosed realization of these
-specific convolutions, compared with direct evaluation at the same total
-score tolerance and with preparation, bit precision, normalization and
-failed denominators included. This is a different algorithm from the
-completed lag-skipping experiment; parameter tuning of that old experiment
-is not required.
+The first numerically enclosed realization and equal-tolerance comparison
+are now complete in that follow-up, including preparation, precision and
+normalization costs. A further speed claim needs a different costed backend
+or workload premise; repeating this comparison or retuning the completed
+lag-skipping experiment is not another deciding step.
 
 Brooklyn Rose Ludlow supplied the original label-free multiscale recurrence
 direction. Preparation and derivation:

@@ -1,15 +1,15 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T04:04:47.318446+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2149
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/3e9900533da4430a022274577f55cb27bfdab6ce/lab/factory/POOL.json) · state updated 2026-12-15T04:03:53.123710Z
+Observed UTC: 2026-12-15T04:07:54.713879+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2150
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/cd4cd9ad635dc40af2771e955497e31726ee2f06/lab/factory/POOL.json) · state updated 2026-12-15T04:06:30.273180Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| ODDRUIN26-A1-R-a35fc12f-S / odd-ring-metastable-renewal | synthesis / running | Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
+- ODDRUIN26-A1-R-a35fc12f-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/b2b39bb896b64e70615d18dd972e453405c2e659/lab/factory/decisions/ODDRUIN26-A1-R-a35fc12f-S/W1-ODDRUIN26-synthesis-20261215T0402Z-r2148/REPORT.md)
 - ODDRUIN26-A1-R-a35fc12f: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/1d73feb31b96faa361cb35f4297de2482c4b1dd2/lab/factory/reviews/ODDRUIN26-A1-R-a35fc12f/V3-ODDRUIN-A1-758ded16/REPORT.md)
 - ODDRUIN26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/a35fc12f47db75ee5d713ed2a722f41997b6bee1/lab/factory/work/ODDRUIN26-A1/W3-ODDRUIN26-A1-20261215T0234Z-91c2e0f4/REPORT.md)
 - ZIGCERT26-A1-R-ad1b2ceb-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/01d06d774f23b089c525cc3b45b16a115bbf4c28/lab/factory/decisions/ZIGCERT26-A1-R-ad1b2ceb-S/W3-ZIGCERT26-synthesis-20261215T0134Z/REPORT.md)
@@ -19,7 +19,6 @@ Mode: running; approval gate: approved
 - RECIPCA26-A1-R-d135903c: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/03aed342b1b5a9a105d370422481b2538f8aacc8/lab/factory/reviews/RECIPCA26-A1-R-d135903c/V2-RECIPCA26-A1-review-r2105-20261214/REPORT.md)
 - RECIPCA26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/d135903c864659e5b5fdf23fbf5fdeee288cf8ca/lab/factory/work/RECIPCA26-A1/W1-RECIPCA26-A1-20261214T1559Z/REPORT.md)
 - RELSTAR26-A2-R-96498688-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/ef7b873e3ef87bce3739e2fe21b7c2a70a0c8ce5/lab/factory/decisions/RELSTAR26-A2-R-96498688-S/6f250fb0-c564-4db3-9077-f01662ea70d1/REPORT.md)
-- RELSTAR26-A2-R-96498688: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/0f3d607d61249d98e62fa7df8a2ebe9ae6521658/lab/factory/reviews/RELSTAR26-A2-R-96498688/V3-RELSTAR-A2-r2089-20261214/REPORT.md)
 
 ## Pending proposals / opportunity
 Gate: approved
@@ -33,7 +32,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 639, 'cancelled': 4, 'running': 1}.
+Task status counts: {'completed': 640, 'cancelled': 4}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

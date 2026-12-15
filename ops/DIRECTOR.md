@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T12:41:56.999916+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2171
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/5ba121b27d386fd3f5c9f1ef7677c129f671e69c/lab/factory/POOL.json) · state updated 2026-12-15T12:41:11.434024Z
+Observed UTC: 2026-12-15T13:05:42.032558+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2172
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/c04efb6d86e5e0fd0edff40da4c7a2ea5efe3c00/lab/factory/POOL.json) · state updated 2026-12-15T13:04:52.817100Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| plan:nonunit-quandle-multiplication-visibility:W3-select-QUANDFIB26-A-r2169-20261215 / nonunit-quandle-multiplication-visibility | plan / ready | For n=2^k, k&gt;=3, fixed nonzero nonunit z=2^s (1&lt;=s&lt;k) and nontrivial unit m, characterize which multiplicative group isomorphism types occur among exact labeled Q(n,m) realizations at that same z. In particular, | — |
+| plan:nonunit-quandle-multiplication-visibility:W3-select-QUANDFIB26-A-r2169-20261215 / nonunit-quandle-multiplication-visibility | plan / running | For n=2^k, k&gt;=3, fixed nonzero nonunit z=2^s (1&lt;=s&lt;k) and nontrivial unit m, characterize which multiplicative group isomorphism types occur among exact labeled Q(n,m) realizations at that same z. In particular, | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ODDNOISE26-A1-R-a989d315-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/49c328c170dd5469ee773abe8c505f24c03fc522/lab/factory/decisions/ODDNOISE26-A1-R-a989d315-S/90679bb6-6f89-4241-803b-b8e4948c6735/REPORT.md)
@@ -34,7 +34,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 646, 'cancelled': 4, 'ready': 1}.
+Task status counts: {'completed': 646, 'cancelled': 4, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

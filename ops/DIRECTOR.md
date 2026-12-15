@@ -1,15 +1,16 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T14:22:55.877204+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2174
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/80bee15de301078185e49535b7ffb4e606acdacd/lab/factory/POOL.json) · state updated 2026-12-15T14:22:01.566639Z
+Observed UTC: 2026-12-15T14:32:09.953177+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2176
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/f86da694673da198b42d446ce64c529279ca3571/lab/factory/POOL.json) · state updated 2026-12-15T14:31:04.135238Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| QUANDFIB26-A1 / nonunit-quandle-multiplication-visibility | research / running | Execute frozen packet: audit Itabashi and Spaggiari; filter certified regular subgroup families by fixed nonunit observer congruence and establish mixed-fiber threshold, exclusion, or localized obstruction. | — |
+| QUANDFIB26-A1-R-2fa52043 / nonunit-quandle-multiplication-visibility | review / ready | Cyclic additive braces, finite groups, Alexander quandles, inverse realization | 0h |
 
 ## Recent accepted evidence (not novelty or human peer review)
+- QUANDFIB26-A1: proved-with-scope; review pending; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/2fa52043143ef52472ff9755d91aeb6a7ef485a0/lab/factory/work/QUANDFIB26-A1/d190f2ff-e8ed-4649-a748-34b413603590/REPORT.md)
 - ODDNOISE26-A1-R-a989d315-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/49c328c170dd5469ee773abe8c505f24c03fc522/lab/factory/decisions/ODDNOISE26-A1-R-a989d315-S/90679bb6-6f89-4241-803b-b8e4948c6735/REPORT.md)
 - ODDNOISE26-A1-R-a989d315: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/f4302b8dff71b54ccd608baf534180a09a76673c/lab/factory/reviews/ODDNOISE26-A1-R-a989d315/V2-ODDNOISE26-recovery-r2162-20261215/REPORT.md)
 - ODDNOISE26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/a989d315479a123cdf81318312cabb64b8518617/lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/REPORT.md)
@@ -19,7 +20,6 @@ Mode: running; approval gate: approved
 - ZIGCERT26-A1-R-ad1b2ceb-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/01d06d774f23b089c525cc3b45b16a115bbf4c28/lab/factory/decisions/ZIGCERT26-A1-R-ad1b2ceb-S/W3-ZIGCERT26-synthesis-20261215T0134Z/REPORT.md)
 - ZIGCERT26-A1-R-ad1b2ceb: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/6faae57756393724ad10257710afe45cef35d02e/lab/factory/reviews/ZIGCERT26-A1-R-ad1b2ceb/V2-ZIGCERT26-review-r2129-20261215/REPORT.md)
 - ZIGCERT26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/ad1b2cebdc8adb185d55b5ec0474a610d8c18f91/lab/factory/work/ZIGCERT26-A1/ef361b1e-9d4f-474b-93fe-543f65f3c3e7/REPORT.md)
-- RECIPCA26-A1-R-d135903c-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/e505b56184ef85e2552c9651d24d3d3eede021c0/lab/factory/decisions/RECIPCA26-A1-R-d135903c-S/f9928d9e-add6-4d51-845c-e800777d651e/REPORT.md)
 
 ## Pending proposals / opportunity
 Gate: approved
@@ -27,14 +27,14 @@ Gate: approved
 - ZIGPAR26-A: For an actual finite abstract simplicial 2-complex, one specified maximal triangle deletion, retained edges, F2 coefficients, a supplied old compatible lift, protected zero-change edges and nonnegative integral surviving-edge weights, what is the complexity of optimal explicit recourse when each old
 
 ## Review economics
-Review requests represented in canonical manifest: 141; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 124, 'approve-with-scope': 13}.
+Review requests represented in canonical manifest: 142; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 124, 'approve-with-scope': 13}.
 Ready to last recorded admission: 31.9 min median (n=140); last recorded admission to accepted verdict: 5.0 min median (n=140).
 Compact archived records may omit attempt timestamps. These are available-record summaries only, not scheduler work time.
 Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).
 
 ## Operational health and decisions
-Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 647, 'cancelled': 4, 'running': 1}.
+Active review debt: 1; unresolved effects: 1.
+Task status counts: {'completed': 648, 'cancelled': 4, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

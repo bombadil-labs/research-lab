@@ -176,11 +176,13 @@ Its feasible set is empty for a>=2, so K=1 is properly excluded.
 
 ## Scope and validation
 
-Order K is fixed before c→∞. Coefficients may vary arbitrarily with c;
+In this note, order K is fixed before c→∞. Coefficients may vary arbitrarily with c;
 no expansion of an optimizing polynomial is assumed. Integrated mass
 handles weak vacuum equality and multiple roots. No estimate uniform
 in K is supplied: m(d,J) can deteriorate with degree. We prove neither
-the growing-order optimum nor an O(1) remainder for D_K(c). No CFT
+the growing-order optimum nor an O(1) remainder for D_K(c). The separate
+[sublinear extension](SUBLINEAR-ORDER.md) replaces compactness with an explicit
+degree bound and covers K(c)=o(c). No CFT
 saturating the bound is constructed; spin, integral degeneracies,
 charged-hole physics and Chowla correlations are separate questions.
 

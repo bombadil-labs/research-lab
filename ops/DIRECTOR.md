@@ -1,12 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T12:13:09.168857+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2167
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/0b78a9140cd943db796026bc308f68897c81237d/lab/factory/POOL.json) · state updated 2026-12-15T12:09:55.703512Z
-Mode: running; approval gate: approved
+Observed UTC: 2026-12-15T12:19:57.148191+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2168
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/e33e9c59cfcae5ae21f0cfcb3074d7d93c6fdf21/lab/factory/POOL.json) · state updated 2026-12-15T12:19:01.905002Z
+Mode: running; approval gate: preparing_proposal
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
+| ideate:W2-ideate-post-ODDNOISE26-r2167-45fd2b39 /  | ideate / running | Exact scoped review | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ODDNOISE26-A1-R-a989d315-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/49c328c170dd5469ee773abe8c505f24c03fc522/lab/factory/decisions/ODDNOISE26-A1-R-a989d315-S/90679bb6-6f89-4241-803b-b8e4948c6735/REPORT.md)
@@ -21,9 +22,7 @@ Mode: running; approval gate: approved
 - RECIPCA26-A1-R-d135903c-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/e505b56184ef85e2552c9651d24d3d3eede021c0/lab/factory/decisions/RECIPCA26-A1-R-d135903c-S/f9928d9e-add6-4d51-845c-e800777d651e/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: approved
-- ODDNOISE26-A: For the exact Muñoz–Nuño synchronous PCA on odd L, fixed tie parameter p strictly between 0 and 1, and noise epsilon=1-r tending to zero as L grows, can one certify a nontrivial uniform regime for the mean first passage from all-zero to all-one, relative to the isolated-defect prediction 1/(L epsilo
-- QUANDFIB26-A: For n=2^k, k&gt;=3, fixed nonzero nonunit z=2^s (1&lt;=s&lt;k) and nontrivial unit m, characterize which multiplicative group isomorphism types occur among exact labeled Q(n,m) realizations at that same z. In particular, can the same nontrivial quandle hide multiplicative commutativity, and what 2-a
+Gate: preparing_proposal
 
 ## Review economics
 Review requests represented in canonical manifest: 141; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 124, 'approve-with-scope': 13}.
@@ -33,7 +32,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 645, 'cancelled': 4}.
+Task status counts: {'completed': 645, 'cancelled': 4, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

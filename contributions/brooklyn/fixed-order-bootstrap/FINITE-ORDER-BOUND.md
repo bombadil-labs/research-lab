@@ -168,6 +168,11 @@ P. These are genuine potential losses. Sharpening the actual smallest-node
 asymptotics, and constructing admissible odd-Laguerre certificates, remain
 separate obligations for an optimal order-versus-slope law.
 
+The subsequent [elliptic lower bound](ELLIPTIC-ORDER-BOUND.md) proves an
+asymptotic lower bound on the actual smallest node which remains positive
+after scaling for every finite K/a limit. It does not supply matching node
+convergence or the admissible certificate construction.
+
 ## Sources, attribution and validation
 
 The source interface and previous arguments are attributed in README.md.

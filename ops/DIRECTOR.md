@@ -1,12 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T16:31:21.488792+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2184
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/e9c14707d22b24b6a7caf95ec12ceabfa782002e/lab/factory/POOL.json) · state updated 2026-12-15T16:29:58.542636Z
-Mode: running; approval gate: awaiting_selection
+Observed UTC: 2026-12-15T16:38:58.281882+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2186
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/90eec97d944bd52743a9f179c19213c8c6f9d489/lab/factory/POOL.json) · state updated 2026-12-15T16:38:05.946349Z
+Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
+| plan:anchored-simplicial-recourse-incidence-three:W3-select-ZIGPAR26-A-r2184-20261215 / anchored-simplicial-recourse-incidence-three | plan / ready | For an actual finite abstract simplicial 2-complex, one specified maximal triangle deletion, retained edges, F2 coefficients, a supplied old compatible lift, protected zero-change edges and nonnegative integral surviving | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - QUANDFIB26-A1-R-2fa52043-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/cdbe099e96cfe463430e371d98288261ab6218f5/lab/factory/decisions/QUANDFIB26-A1-R-2fa52043-S/1ff4ba51-96cc-4b03-8bae-45495f450bd6/REPORT.md)
@@ -21,7 +22,7 @@ Mode: running; approval gate: awaiting_selection
 - ZIGCERT26-A1-R-ad1b2ceb-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/01d06d774f23b089c525cc3b45b16a115bbf4c28/lab/factory/decisions/ZIGCERT26-A1-R-ad1b2ceb-S/W3-ZIGCERT26-synthesis-20261215T0134Z/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: awaiting_selection
+Gate: approved
 - ZIGPAR26-A: For an actual finite abstract simplicial 2-complex, one specified maximal triangle deletion, retained edges, F2 coefficients, a supplied old compatible lift, protected zero-change edges and nonnegative integral surviving-edge weights, what is the complexity of optimal explicit recourse when each old
 - BIJDIV26-A: Can exposed-unit bijective division be transported to signed path/determinant identities with cyclic directed graphs and locally finite positive degree, in a way that constructs an explicit object-level cancellation map rather than importing an equality of coefficients? Identify the precise certific
 
@@ -32,8 +33,8 @@ Compact archived records may omit attempt timestamps. These are available-record
 Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).
 
 ## Operational health and decisions
-Active review debt: 0; unresolved effects: 2.
-Task status counts: {'completed': 651, 'cancelled': 4}.
+Active review debt: 0; unresolved effects: 1.
+Task status counts: {'completed': 651, 'cancelled': 4, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

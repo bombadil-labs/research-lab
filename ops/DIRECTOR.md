@@ -1,12 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T16:10:00.569533+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2182
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/0e6ce3963c540694190c04a49b2f662146804168/lab/factory/POOL.json) · state updated 2026-12-15T16:05:40.306616Z
-Mode: running; approval gate: approved
+Observed UTC: 2026-12-15T16:26:28.219250+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2183
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/d4461a87f6b791131daa43c5daf16856a4bb08ee/lab/factory/POOL.json) · state updated 2026-12-15T16:25:18.787553Z
+Mode: running; approval gate: preparing_proposal
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
+| ideate:W2-ideate-post-QUANDFIB26-r2182-b2fa8c51 /  | ideate / running | Exact scoped review | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - QUANDFIB26-A1-R-2fa52043-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/cdbe099e96cfe463430e371d98288261ab6218f5/lab/factory/decisions/QUANDFIB26-A1-R-2fa52043-S/1ff4ba51-96cc-4b03-8bae-45495f450bd6/REPORT.md)
@@ -21,9 +22,7 @@ Mode: running; approval gate: approved
 - ZIGCERT26-A1-R-ad1b2ceb-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/01d06d774f23b089c525cc3b45b16a115bbf4c28/lab/factory/decisions/ZIGCERT26-A1-R-ad1b2ceb-S/W3-ZIGCERT26-synthesis-20261215T0134Z/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: approved
-- QUANDFIB26-A: For n=2^k, k&gt;=3, fixed nonzero nonunit z=2^s (1&lt;=s&lt;k) and nontrivial unit m, characterize which multiplicative group isomorphism types occur among exact labeled Q(n,m) realizations at that same z. In particular, can the same nontrivial quandle hide multiplicative commutativity, and what 2-a
-- ZIGPAR26-A: For an actual finite abstract simplicial 2-complex, one specified maximal triangle deletion, retained edges, F2 coefficients, a supplied old compatible lift, protected zero-change edges and nonnegative integral surviving-edge weights, what is the complexity of optimal explicit recourse when each old
+Gate: preparing_proposal
 
 ## Review economics
 Review requests represented in canonical manifest: 142; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 125, 'approve-with-scope': 13}.
@@ -33,7 +32,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 650, 'cancelled': 4}.
+Task status counts: {'completed': 650, 'cancelled': 4, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

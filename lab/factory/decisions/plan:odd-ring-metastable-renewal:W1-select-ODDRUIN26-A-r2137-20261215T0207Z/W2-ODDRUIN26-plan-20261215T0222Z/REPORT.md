@@ -1,0 +1,5 @@
+# ODDRUIN26 planning checkpoint
+
+Exploration within selected source-defined question. W1's frozen option accepted; W2 planning admitted at r2140. Full-text access gap narrowed: mirrored v1 manuscript exposes exact local rule, Eq.(11), even-ring argument and order-of-limits warning. Direct arXiv failed; no external byte checksum. Adjacent reported p=1 classification is not this question.
+
+Changed design belief (prospective): odd-ring self-contact may require a *switch of the width transition law*, not extra memory. Co-moving stride-two coordinate turns copied neighbors adjacent but displaces tie-breaking center by m+1. First certify boundary reads and interval invariance before building augmented representation. If width hypothesis survives, inhomogeneous gambler's ruin may explain denominator; otherwise reachable unequal-law collision is useful negative result. Frozen direct finite-chain baseline, odd/even and p=1/2 controls and source/review gates in packet. No experiments or verified derivations; no novelty or proof claim. W1/W2 design contributors. Method catalog provides scoped diagnostics but no validated transferred constructor. No cross-lab dependency.

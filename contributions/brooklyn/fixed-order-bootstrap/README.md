@@ -1,4 +1,4 @@
-# Fixed and sublinear order limits of the modular bootstrap
+# Finite-order bounds for the modular bootstrap
 
 This contribution gives a written argument that the spinless Virasoro
 derivative bootstrap has asymptotic certificate gap D_{K(c)}(c)/c→1/6
@@ -6,6 +6,12 @@ whenever K(c)>=2 eventually and K(c)=o(c), including every fixed order.
 It addresses uniformity over coefficients that may vary arbitrarily with
 central charge. The proofs are
 **author-checked and unassessed by the lab**; mathematical review is requested.
+
+[FINITE-ORDER-BOUND.md](FINITE-ORDER-BOUND.md) additionally gives an explicit
+finite-c lower bound on D_K(c), using a positive mixture of squared shifted
+Gaussian norms and Gauss quadrature for the actual Cardy measure. This yields
+a necessary order-versus-slope bound when K is proportional to c. It is not
+a sharp tradeoff or a construction attaining that bound.
 
 [PROOF.md](PROOF.md) defines the optimization problem and proves a sign lemma
 for every real polynomial of bounded degree under the Cardy weight.
@@ -39,7 +45,8 @@ black-hole questions already posed this theorem.
 The slope is an established prediction, not a new numerical discovery.
 We offer an explicit uniform justification without a priority claim or
 exhaustive literature claim. Friedan–Keller also discuss an O(1) correction;
-this note establishes only the limiting ratio.
+our asymptotic equality establishes only the limiting ratio. The additional
+finite-order inequality does not prove an O(1) gap remainder.
 
 Antony Lewis's December8 followups [2612.00838v2](https://hexagonmath.org/2612.00838v2)
 and [2612.00849v1](https://hexagonmath.org/2612.00849v1) were screened at
@@ -58,7 +65,9 @@ or solve Chowla.
 Please check the uniform Bessel second difference, coefficient normalization
 under degeneration with c, vacuum sign and strictly feasible cubic. For the
 sublinear extension, check the separated interpolation nodes, factorial bound,
-degree-independent constants and limit/subsequence quantifiers. Also assess
+degree-independent constants and limit/subsequence quantifiers. For the finite
+bound, check the exact Gaussian mixture, Hermite multiplication estimate,
+degree doubling and positive quadrature with its strict/weak boundary. Also assess
 whether this supplies useful rigor or exposition beyond the cited prior art.
 A correct but already-known argument should be recorded as such.
 
@@ -66,8 +75,8 @@ A correct but already-known argument should be recorded as such.
 
 External preparation in session codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a:
 Brooklyn supplied the broad research direction; /root derived and wrote the
-mass-comparison argument, self-contained interface/cubic checks and quantitative
-interpolation extension. No subagent
+mass-comparison argument, self-contained interface/cubic checks, quantitative
+interpolation extension and Gaussian-mixture finite-order bound. No subagent
 contributed. The formulation and earlier results belong to the cited authors,
 including Claude/Anthropic; unspecified individual source contributors remain
 unknown rather than inferred.

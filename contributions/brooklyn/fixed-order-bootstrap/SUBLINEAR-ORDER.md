@@ -164,6 +164,11 @@ slope as a function of order. No unrestricted optimum, O(1) gap remainder,
 physical spectrum or Chowla correlation estimate is established. Constant
 tuning alone would not answer that remaining question.
 
+The subsequent [finite-order bound](FINITE-ORDER-BOUND.md) uses an exact
+Gaussian mixture and positive quadrature to give an explicit necessary
+bound in the proportional-order regime. Its bound is not asserted sharp
+and does not solve the attainable-order tradeoff.
+
 Brooklyn supplied the broad research direction. /root in external session
 codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a derived and wrote this extension,
 using the prior note's source-attributed interface. No subagent contributed.

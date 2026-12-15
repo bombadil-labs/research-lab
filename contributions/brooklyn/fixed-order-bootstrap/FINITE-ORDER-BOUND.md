@@ -165,13 +165,15 @@ baseline a/c→1/12 when κ>=π/2 and does not prove that baseline attainable.
 The Gaussian norm relaxation allows many polynomials outside the radial
 composition q(T_u), and quadrature ignores the odd-Laguerre restriction on
 P. These are genuine potential losses. Sharpening the actual smallest-node
-asymptotics, and constructing admissible odd-Laguerre certificates, remain
+asymptotics and constructing admissible odd-Laguerre certificates are
 separate obligations for an optimal order-versus-slope law.
 
 The subsequent [elliptic lower bound](ELLIPTIC-ORDER-BOUND.md) proves an
 asymptotic lower bound on the actual smallest node which remains positive
-after scaling for every finite K/a limit. It does not supply matching node
-convergence or the admissible certificate construction.
+after scaling for every finite K/a limit. The
+[quadrature endpoint note](QUADRATURE-ENDPOINT.md) then proves matching node
+convergence and the exact relaxed polynomial threshold. The admissible
+odd-Laguerre certificate construction remains unresolved.
 
 ## Sources, attribution and validation
 

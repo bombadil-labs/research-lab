@@ -19,8 +19,14 @@ where a=(c-1)/12 and A is specified by complete elliptic integrals.
 It excludes smallest quadrature nodes below A(κ)a in the limit using a
 positive comparison measure and a uniform weighted polynomial estimate.
 A(κ)>0 for every finite κ, so this bound stays above 1/12 even where the
-finite-order estimate reaches that baseline. Matching node convergence and
-admissible certificates attaining the bound remain open here.
+finite-order estimate reaches that baseline.
+
+[QUADRATURE-ENDPOINT.md](QUADRATURE-ENDPOINT.md) supplies the matching upper
+Rayleigh bound: the actual smallest node satisfies x_{1,K}(a)/a→A(κ).
+Quantile polynomials, a small degree reserve and explicit tail control prove
+this directly. It also identifies the exact relaxed threshold as x_{1,K}(a)
+when all polynomials of degree at most 2K-1 are allowed. Whether the original
+odd-Laguerre certificates attain that relaxation remains open here.
 
 [PROOF.md](PROOF.md) defines the optimization problem and proves a sign lemma
 for every real polynomial of bounded degree under the Cardy weight.
@@ -68,8 +74,8 @@ prior-art review; these are not official OpenAI/Anthropic releases.
 This is a written proof with author source and quantifier checks. No separate
 preparation reviewer, formal build, numerical experiment or independent lab
 assessment was performed. It does not bound every physical theory's actual
-minimum gap from below, determine the optimum at orders proportional to c
-or larger, or solve Chowla.
+minimum gap from below, determine the original odd-Laguerre optimum at orders
+proportional to c or larger, or solve Chowla.
 
 Please check the uniform Bessel second difference, coefficient normalization
 under degeneration with c, vacuum sign and strictly feasible cubic. For the
@@ -79,7 +85,8 @@ bound, check the exact Gaussian mixture, Hermite multiplication estimate,
 degree doubling and positive quadrature with its strict/weak boundary. For the
 elliptic extension, check the Cauchy-transform signs and mass, variational
 inequalities, strict degree margin, and coefficient-uniform norm lower bound.
-Also assess
+For the matching node limit, check quantile discretization near zeros, the
+degree reserve, lower interval and unbounded first-moment tail. Also assess
 whether this supplies useful rigor or exposition beyond the cited prior art.
 A correct but already-known argument should be recorded as such.
 
@@ -88,9 +95,9 @@ A correct but already-known argument should be recorded as such.
 External preparation in session codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a:
 Brooklyn supplied the broad research direction; /root derived and wrote the
 mass-comparison argument, self-contained interface/cubic checks, quantitative
-interpolation extension, Gaussian-mixture finite-order bound and elliptic
-lower-node estimate. No subagent
-contributed. The formulation and earlier results belong to the cited authors,
+interpolation extension, Gaussian-mixture finite-order bound, elliptic
+lower-node estimate and matching quadrature endpoint. No subagent contributed.
+The formulation and earlier results belong to the cited authors,
 including Claude/Anthropic; unspecified individual source contributors remain
 unknown rather than inferred.
 

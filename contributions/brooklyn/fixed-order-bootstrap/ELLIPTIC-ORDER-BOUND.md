@@ -207,11 +207,13 @@ node bound. This remains a necessary order cost, not sufficient order.
 
 ## Scope, sources and requested review
 
-This argument proves liminf x_{1,K}(a)/a>=A(κ), not convergence to A(κ).
-It constructs no odd-Laguerre certificates attaining the bound. Equality in
-the relaxed quadrature problem, equality in the original derivative class,
-and the unrestricted optimum are separate questions. No CFT spectrum or
-Chowla correlation estimate follows.
+This argument proves the lower limit. The subsequent
+[quadrature endpoint note](QUADRATURE-ENDPOINT.md) supplies a matching upper
+Rayleigh bound and proves x_{1,K}(a)/a→A(κ), with equality for the relaxed
+polynomial threshold. Neither argument constructs odd-Laguerre certificates
+attaining that bound. Equality in the original derivative class and the
+unrestricted optimum remain separate questions. No CFT spectrum or Chowla
+correlation estimate follows.
 
 The endpoint normalization was compared with equation (4) in
 [Deift et al., Uniform Asymptotics for Orthogonal Polynomials, ICM1998](https://ems.press/content/book-chapter-files/27262?nt=1).

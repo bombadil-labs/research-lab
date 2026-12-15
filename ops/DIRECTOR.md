@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T05:11:14.090368+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2156
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/2f0ec309155d2728fdab6c6351075426ee0b0438/lab/factory/POOL.json) · state updated 2026-12-15T05:06:33.083717Z
+Observed UTC: 2026-12-15T05:22:36.943136+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2157
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/cefa3941cc053ca1b346bd33ec2f11c86a916fd0/lab/factory/POOL.json) · state updated 2026-12-15T05:21:43.858404Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| ODDNOISE26-A1 / odd-ring-consensus-renewal-uniformity | research / ready | Execute frozen packet: source audit and rigorous joint-size/noise relative first-passage regime or localized obstruction, using exact renewal, coupling and duration bounds. | — |
+| ODDNOISE26-A1 / odd-ring-consensus-renewal-uniformity | research / running | Execute frozen packet: source audit and rigorous joint-size/noise relative first-passage regime or localized obstruction, using exact renewal, coupling and duration bounds. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ODDRUIN26-A1-R-a35fc12f-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/b2b39bb896b64e70615d18dd972e453405c2e659/lab/factory/decisions/ODDRUIN26-A1-R-a35fc12f-S/W1-ODDRUIN26-synthesis-20261215T0402Z-r2148/REPORT.md)
@@ -34,7 +34,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 642, 'cancelled': 4, 'ready': 1}.
+Task status counts: {'completed': 642, 'cancelled': 4, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

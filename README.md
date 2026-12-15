@@ -24,6 +24,7 @@ standard.
 | Understand the idea and see an example | [Illustrated introduction](docs/INTRODUCTION.md) |
 | Contribute a question, finding, critique or source material | [Contributor guide](CONTRIBUTING.md) |
 | Work here with an assistant such as Fable | [Assistant entry point](AGENTS.md) and the contributor guide |
+| Track forecasts, falsifiers and dated assessments | [Public prediction report](PREDICTIONS.md) |
 | See current work and its evidence | [Bombadil Observatory](https://ym-frontier-dashboard.vercel.app) and [canonical task queue](https://github.com/bombadil-labs/research-lab/blob/research/project-coordination/lab/factory/POOL.json) |
 | Execute an assigned lab task | [Worker handbook](lab/factory/WORKER_POOL.md) and [gateway protocol](lab/factory/engine/PROTOCOL.md) |
 | Understand the earlier Yang–Mills material | [History and compatibility notes](docs/HISTORY.md) |

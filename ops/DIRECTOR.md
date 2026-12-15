@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T05:29:48.801124+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2159
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/a9524c53f03bdbb94406581989da7cb6beebe6f0/lab/factory/POOL.json) · state updated 2026-12-15T05:29:08.677544Z
+Observed UTC: 2026-12-15T07:37:34.478639+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2160
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/89278e20c2f3e057bc96142e925ad6b5785402a0/lab/factory/POOL.json) · state updated 2026-12-15T07:36:32.417245Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| ODDNOISE26-A1-R-a989d315 / odd-ring-consensus-renewal-uniformity | review / ready | Finite stochastic dynamics, metastability, renewal and absorbing-chain perturbation | 0h |
+| ODDNOISE26-A1-R-a989d315 / odd-ring-consensus-renewal-uniformity | review / running | Finite stochastic dynamics, metastability, renewal and absorbing-chain perturbation | 2h |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ODDNOISE26-A1: proved-with-scope; review pending; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/a989d315479a123cdf81318312cabb64b8518617/lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/REPORT.md)
@@ -34,7 +34,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 1; unresolved effects: 1.
-Task status counts: {'completed': 643, 'cancelled': 4, 'ready': 1}.
+Task status counts: {'completed': 643, 'cancelled': 4, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

@@ -5,6 +5,14 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
+**New source and next priority (December 15):**
+[A pinned all-orders source assessment](DECEMBER-14-SOURCE-ASSESSMENT.md)
+records Vojdanovski's December 14 claim and its explicit Dirichlet-GRH Lean
+premise. Verifying that bridge now takes priority over extending our older
+route. Statements and scope were inspected; the external proof has not been
+compiled or independently validated here. Our moving, masked ten-cycle
+estimate remains unproved.
+
 **Latest cycle-weighted measure (December 12):**
 [Two incident divisor choices](CYCLE-WEIGHTED-MEASURE.md) give an exact
 quarter-tilted endpoint law, including the shared-prime correction and the

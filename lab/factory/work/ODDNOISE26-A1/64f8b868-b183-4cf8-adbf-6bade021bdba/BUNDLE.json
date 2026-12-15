@@ -1,0 +1,121 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "task_id": "ODDNOISE26-A1",
+  "question_id": "odd-ring-consensus-renewal-uniformity",
+  "claims": [
+    {
+      "id": "ODDNOISE26-A1-renewal",
+      "statement": "E_a T_b=(1/alpha+d)/s exactly, where alpha=1-(1-epsilon)^L, d is mean post-departure time to either consensus, s probability of all-one at that hit.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Odd L>=3, synchronous Muñoz–Nuño PCA, fixed interior p, first passage all-zero to all-one"
+      },
+      "assumptions": [
+        "Conditional site independence",
+        "epsilon=1-r>0",
+        "Reviewed zero-noise width chain"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d54a4f2faef61acbd7947b8807dce8294a153a41",
+          "path": "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "276d16577d788a542c1fd71227e2e5288b371a51",
+          "path": "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/replay.py"
+        }
+      ],
+      "limitations": [
+        "Distinct from inverse spectral gap."
+      ]
+    },
+    {
+      "id": "ODDNOISE26-A1-general-regime",
+      "statement": "With lambda=L epsilon, delta=min(p,1-p), h the reviewed single-defect zero-noise success, d0=p^(-2) sum_{j=0}^{m-1} ((1-p)/p)^(2j), a sufficient fixed-p joint regime for E_a T_b*lambda*h -> 1 is lambda=o(min(1/L,h/(1+d0),delta^(L-1)/sqrt(L*(1+d0)))). Finite bound in REPORT.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Odd L>=3, synchronous Muñoz–Nuño PCA, fixed interior p, first passage all-zero to all-one"
+      },
+      "assumptions": [
+        "Conditional site independence",
+        "epsilon=1-r>0",
+        "Reviewed zero-noise width chain"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d54a4f2faef61acbd7947b8807dce8294a153a41",
+          "path": "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "276d16577d788a542c1fd71227e2e5288b371a51",
+          "path": "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/replay.py"
+        }
+      ],
+      "limitations": [
+        "Conservative, no necessary condition.",
+        "Block bound requires epsilon<=1-delta."
+      ]
+    },
+    {
+      "id": "ODDNOISE26-A1-fair-regime",
+      "statement": "At p=1/2 and epsilon L^2<1/4, 1 <= epsilon E_a T_b <= (1+4 epsilon L^2)/(1-4 epsilon L^2); in particular epsilon L^2->0 suffices.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Same first passage, p=1/2, epsilon L^2<1/4"
+      },
+      "assumptions": [
+        "Conditional site independence",
+        "epsilon=1-r>0",
+        "Reviewed zero-noise width chain"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d54a4f2faef61acbd7947b8807dce8294a153a41",
+          "path": "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "276d16577d788a542c1fd71227e2e5288b371a51",
+          "path": "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/replay.py"
+        }
+      ],
+      "limitations": [
+        "No necessity, no spectral claim, no arbitrary count Markov quotient."
+      ]
+    },
+    {
+      "id": "ODDNOISE26-A1-exact-controls",
+      "statement": "At L=3,5,7, p=1/4,1/2,3/4 and epsilon=1/1000, exact rational rotation-orbit Dirichlet solves match direct first-passage renewal and test the stated inequalities; L=7 biased mean ratios approximately 10.358 and 0.576, contrary to dilute-seed-only accuracy intuition.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Odd L>=3, synchronous Muñoz–Nuño PCA, fixed interior p, first passage all-zero to all-one"
+      },
+      "assumptions": [
+        "Conditional site independence",
+        "epsilon=1-r>0",
+        "Reviewed zero-noise width chain"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d54a4f2faef61acbd7947b8807dce8294a153a41",
+          "path": "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "276d16577d788a542c1fd71227e2e5288b371a51",
+          "path": "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/replay.py"
+        }
+      ],
+      "limitations": [
+        "Finite control, not an asymptotic obstruction."
+      ]
+    }
+  ],
+  "relations": []
+}

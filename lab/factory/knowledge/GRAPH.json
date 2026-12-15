@@ -1935,6 +1935,15 @@
       }
     },
     {
+      "id": "artifact:731bb5d350c3e03bb79a999bb7492e2464f10ddae17ed6220c47514dc2f3903f",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "a989d315479a123cdf81318312cabb64b8518617",
+        "path": "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:7320d654ad71b6a211a3491e856849a2485602b1bac5b3cf88aa43c87e20791a",
       "kind": "ArtifactRevision",
       "ref": {
@@ -7411,6 +7420,36 @@
       ]
     },
     {
+      "id": "claim:110c15b6efac89c67276494f693de7abfd4e789b93fe9c73531513c2c10ea4dc",
+      "kind": "ClaimRevision",
+      "logical_id": "ODDNOISE26-A1-renewal",
+      "statement": "E_a T_b=(1/alpha+d)/s exactly, where alpha=1-(1-epsilon)^L, d is mean post-departure time to either consensus, s probability of all-one at that hit.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Odd L>=3, synchronous Mu\u00f1oz\u2013Nu\u00f1o PCA, fixed interior p, first passage all-zero to all-one"
+      },
+      "assumptions": [
+        "Conditional site independence",
+        "epsilon=1-r>0",
+        "Reviewed zero-noise width chain"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d54a4f2faef61acbd7947b8807dce8294a153a41",
+          "path": "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "276d16577d788a542c1fd71227e2e5288b371a51",
+          "path": "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/replay.py"
+        }
+      ],
+      "limitations": [
+        "Distinct from inverse spectral gap."
+      ]
+    },
+    {
       "id": "claim:11af5766d349b7814b7d36bb234223f1c5217e15d864f3fd345114e2e4d0a59b",
       "kind": "ClaimRevision",
       "logical_id": "RH26-B3-source-separation",
@@ -12880,6 +12919,36 @@
       ]
     },
     {
+      "id": "claim:774b4d559480bfc1b6023962d90f338ad4e815ceced86b28ab627423a7c2610e",
+      "kind": "ClaimRevision",
+      "logical_id": "ODDNOISE26-A1-exact-controls",
+      "statement": "At L=3,5,7, p=1/4,1/2,3/4 and epsilon=1/1000, exact rational rotation-orbit Dirichlet solves match direct first-passage renewal and test the stated inequalities; L=7 biased mean ratios approximately 10.358 and 0.576, contrary to dilute-seed-only accuracy intuition.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Odd L>=3, synchronous Mu\u00f1oz\u2013Nu\u00f1o PCA, fixed interior p, first passage all-zero to all-one"
+      },
+      "assumptions": [
+        "Conditional site independence",
+        "epsilon=1-r>0",
+        "Reviewed zero-noise width chain"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d54a4f2faef61acbd7947b8807dce8294a153a41",
+          "path": "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "276d16577d788a542c1fd71227e2e5288b371a51",
+          "path": "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/replay.py"
+        }
+      ],
+      "limitations": [
+        "Finite control, not an asymptotic obstruction."
+      ]
+    },
+    {
       "id": "claim:78199570cac134e23d123ff28938f361a1f4da1da20ab9fa3e17cfdf4c6d3ca2",
       "kind": "ClaimRevision",
       "logical_id": "CAUSAL26-A1-exact-frontier",
@@ -13370,6 +13439,37 @@
           "commit": "4cde2a6c61a214081005000108ddeaf941c73eb3",
           "path": "lab/factory/decisions/LOCK26-A1-R-0c4d9d04-S/W3-LOCK26-A1-synthesis-7a2ef6c5-9548-4e3f-a1cd-b172d023c96f/PACKET-LOCK26-A2.md"
         }
+      ]
+    },
+    {
+      "id": "claim:8245d9ece9afd28332f78c644931cf0a3161902e3d58799fa333fb9c7df827ba",
+      "kind": "ClaimRevision",
+      "logical_id": "ODDNOISE26-A1-general-regime",
+      "statement": "With lambda=L epsilon, delta=min(p,1-p), h the reviewed single-defect zero-noise success, d0=p^(-2) sum_{j=0}^{m-1} ((1-p)/p)^(2j), a sufficient fixed-p joint regime for E_a T_b*lambda*h -> 1 is lambda=o(min(1/L,h/(1+d0),delta^(L-1)/sqrt(L*(1+d0)))). Finite bound in REPORT.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Odd L>=3, synchronous Mu\u00f1oz\u2013Nu\u00f1o PCA, fixed interior p, first passage all-zero to all-one"
+      },
+      "assumptions": [
+        "Conditional site independence",
+        "epsilon=1-r>0",
+        "Reviewed zero-noise width chain"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d54a4f2faef61acbd7947b8807dce8294a153a41",
+          "path": "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "276d16577d788a542c1fd71227e2e5288b371a51",
+          "path": "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/replay.py"
+        }
+      ],
+      "limitations": [
+        "Conservative, no necessary condition.",
+        "Block bound requires epsilon<=1-delta."
       ]
     },
     {
@@ -16530,6 +16630,36 @@
           "commit": "23428f9335e8f3d56690a559dfcd0ba0e4c7cca8",
           "path": "lab/factory/work/REVLIN26-A1/W1-REVLIN26-A1-8e20e1c8-0370-4d9a-931d-cc16047c487c/REPORT.md"
         }
+      ]
+    },
+    {
+      "id": "claim:c1b4844223122dbf8f479c49fd2e88e74ba4558a0d1ddbcf3755138f7dbf01b7",
+      "kind": "ClaimRevision",
+      "logical_id": "ODDNOISE26-A1-fair-regime",
+      "statement": "At p=1/2 and epsilon L^2<1/4, 1 <= epsilon E_a T_b <= (1+4 epsilon L^2)/(1-4 epsilon L^2); in particular epsilon L^2->0 suffices.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Same first passage, p=1/2, epsilon L^2<1/4"
+      },
+      "assumptions": [
+        "Conditional site independence",
+        "epsilon=1-r>0",
+        "Reviewed zero-noise width chain"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "d54a4f2faef61acbd7947b8807dce8294a153a41",
+          "path": "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "276d16577d788a542c1fd71227e2e5288b371a51",
+          "path": "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/replay.py"
+        }
+      ],
+      "limitations": [
+        "No necessity, no spectral claim, no arbitrary count Markov quotient."
       ]
     },
     {
@@ -33110,6 +33240,11 @@
       "question_id": "multiplication-constrained-braid-lifting"
     },
     {
+      "id": "question:odd-ring-consensus-renewal-uniformity",
+      "kind": "Question",
+      "question_id": "odd-ring-consensus-renewal-uniformity"
+    },
+    {
       "id": "question:odd-ring-metastable-renewal",
       "kind": "Question",
       "question_id": "odd-ring-metastable-renewal"
@@ -43488,6 +43623,30 @@
           "method_sha256": "23dda11e46a50c49adc0456c1b778e9cdd3b5ec1d0c65f0d35763afaf2a7af46"
         }
       ]
+    },
+    {
+      "id": "assertion:2a5aebff23792e468cbba9acecf4acd17a8ebc97694e8f37759a7c0189a4d343",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:8245d9ece9afd28332f78c644931cf0a3161902e3d58799fa333fb9c7df827ba"
+        ],
+        "artifact": [
+          "artifact:731bb5d350c3e03bb79a999bb7492e2464f10ddae17ed6220c47514dc2f3903f"
+        ],
+        "question": [
+          "question:odd-ring-consensus-renewal-uniformity"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "a989d315479a123cdf81318312cabb64b8518617",
+        "path": "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-15T05:26:39.066173Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:2a795bfa0c9637e114b6273e1b1c072a6202e594ba0d43da18855219845ae020",
@@ -57670,6 +57829,30 @@
       ]
     },
     {
+      "id": "assertion:a5995fde135f856cf55d70f4c27d9429dbabaf8f613fe48fff13f4b7071905d7",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:c1b4844223122dbf8f479c49fd2e88e74ba4558a0d1ddbcf3755138f7dbf01b7"
+        ],
+        "artifact": [
+          "artifact:731bb5d350c3e03bb79a999bb7492e2464f10ddae17ed6220c47514dc2f3903f"
+        ],
+        "question": [
+          "question:odd-ring-consensus-renewal-uniformity"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "a989d315479a123cdf81318312cabb64b8518617",
+        "path": "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-15T05:26:39.066173Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:a5b4f6beaa882ca33b28224fb762533c30d90b1561bbd33ba81ba0720164789b",
       "predicate": "indexed_by",
       "roles": {
@@ -58711,6 +58894,30 @@
           "method_sha256": "96395721bf22905f57b977d3354171e400733bcc4bebdf5b21908d133da8aab4"
         }
       ]
+    },
+    {
+      "id": "assertion:ae4fb9f0355d7d96b81d8048da87037b8e820be48b5cd8087a7f13ffbc11df42",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:110c15b6efac89c67276494f693de7abfd4e789b93fe9c73531513c2c10ea4dc"
+        ],
+        "artifact": [
+          "artifact:731bb5d350c3e03bb79a999bb7492e2464f10ddae17ed6220c47514dc2f3903f"
+        ],
+        "question": [
+          "question:odd-ring-consensus-renewal-uniformity"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "a989d315479a123cdf81318312cabb64b8518617",
+        "path": "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-15T05:26:39.066173Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:ae88554e74637e50b1d86abcf3754e00c7edd07bf06942355b39e4ce2153589f",
@@ -64707,6 +64914,30 @@
       ]
     },
     {
+      "id": "assertion:e91d7b8e3ea567023d439269ee91a2e738ef638d7463f2f65f971d615a9764a7",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:774b4d559480bfc1b6023962d90f338ad4e815ceced86b28ab627423a7c2610e"
+        ],
+        "artifact": [
+          "artifact:731bb5d350c3e03bb79a999bb7492e2464f10ddae17ed6220c47514dc2f3903f"
+        ],
+        "question": [
+          "question:odd-ring-consensus-renewal-uniformity"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "a989d315479a123cdf81318312cabb64b8518617",
+        "path": "lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-15T05:26:39.066173Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:e96b1bcc5be2b23e41f67feb8b3baca9291ee8da8026d0aa03b48b9bfe8c19cd",
       "predicate": "operation_context",
       "roles": {
@@ -67312,5 +67543,5 @@
   "authority": "none",
   "inference": "none",
   "methods_digest": "2d841835ecd41be2f92c5cefa48c34d66ef851a5033347d98e1799787a1f4443",
-  "content_sha256": "eec52067c7ae2dd733b75754aa3d56d40ba2f7a4c2a1263282e2ddee0b7274df"
+  "content_sha256": "49eed9b1f251f556a374782e21a35d3fe204cebedd003a12fa14759103f826df"
 }

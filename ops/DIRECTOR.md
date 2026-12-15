@@ -1,16 +1,17 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T14:59:11.979972+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2178
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/09db8830c5b7fda7f021c22c1228e3f598d9c165/lab/factory/POOL.json) · state updated 2026-12-15T14:58:06.956734Z
+Observed UTC: 2026-12-15T15:59:10.886824+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2180
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/091a38b516ba4f2102f381ed1d2191f1dace3896/lab/factory/POOL.json) · state updated 2026-12-15T15:58:25.404382Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| QUANDFIB26-A1-R-2fa52043 / nonunit-quandle-multiplication-visibility | review / running | Cyclic additive braces, finite groups, Alexander quandles, inverse realization | 0h |
+| QUANDFIB26-A1-R-2fa52043-S / nonunit-quandle-multiplication-visibility | synthesis / ready | Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
-- QUANDFIB26-A1: proved-with-scope; review pending; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/2fa52043143ef52472ff9755d91aeb6a7ef485a0/lab/factory/work/QUANDFIB26-A1/d190f2ff-e8ed-4649-a748-34b413603590/REPORT.md)
+- QUANDFIB26-A1-R-2fa52043: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/cbf584ae662b667ee7d5bf1c4bce1ffe809ad79e/lab/factory/reviews/QUANDFIB26-A1-R-2fa52043/4c60748d-28c8-4f11-9bec-8785e32d403a/REPORT.md)
+- QUANDFIB26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/2fa52043143ef52472ff9755d91aeb6a7ef485a0/lab/factory/work/QUANDFIB26-A1/d190f2ff-e8ed-4649-a748-34b413603590/REPORT.md)
 - ODDNOISE26-A1-R-a989d315-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/49c328c170dd5469ee773abe8c505f24c03fc522/lab/factory/decisions/ODDNOISE26-A1-R-a989d315-S/90679bb6-6f89-4241-803b-b8e4948c6735/REPORT.md)
 - ODDNOISE26-A1-R-a989d315: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/f4302b8dff71b54ccd608baf534180a09a76673c/lab/factory/reviews/ODDNOISE26-A1-R-a989d315/V2-ODDNOISE26-recovery-r2162-20261215/REPORT.md)
 - ODDNOISE26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/a989d315479a123cdf81318312cabb64b8518617/lab/factory/work/ODDNOISE26-A1/64f8b868-b183-4cf8-adbf-6bade021bdba/REPORT.md)
@@ -19,7 +20,6 @@ Mode: running; approval gate: approved
 - ODDRUIN26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/a35fc12f47db75ee5d713ed2a722f41997b6bee1/lab/factory/work/ODDRUIN26-A1/W3-ODDRUIN26-A1-20261215T0234Z-91c2e0f4/REPORT.md)
 - ZIGCERT26-A1-R-ad1b2ceb-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/01d06d774f23b089c525cc3b45b16a115bbf4c28/lab/factory/decisions/ZIGCERT26-A1-R-ad1b2ceb-S/W3-ZIGCERT26-synthesis-20261215T0134Z/REPORT.md)
 - ZIGCERT26-A1-R-ad1b2ceb: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/6faae57756393724ad10257710afe45cef35d02e/lab/factory/reviews/ZIGCERT26-A1-R-ad1b2ceb/V2-ZIGCERT26-review-r2129-20261215/REPORT.md)
-- ZIGCERT26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/ad1b2cebdc8adb185d55b5ec0474a610d8c18f91/lab/factory/work/ZIGCERT26-A1/ef361b1e-9d4f-474b-93fe-543f65f3c3e7/REPORT.md)
 
 ## Pending proposals / opportunity
 Gate: approved
@@ -27,14 +27,14 @@ Gate: approved
 - ZIGPAR26-A: For an actual finite abstract simplicial 2-complex, one specified maximal triangle deletion, retained edges, F2 coefficients, a supplied old compatible lift, protected zero-change edges and nonnegative integral surviving-edge weights, what is the complexity of optimal explicit recourse when each old
 
 ## Review economics
-Review requests represented in canonical manifest: 142; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 124, 'approve-with-scope': 13}.
-Ready to last recorded admission: 31.9 min median (n=140); last recorded admission to accepted verdict: 5.0 min median (n=140).
+Review requests represented in canonical manifest: 142; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 125, 'approve-with-scope': 13}.
+Ready to last recorded admission: 31.6 min median (n=141); last recorded admission to accepted verdict: 5.1 min median (n=141).
 Compact archived records may omit attempt timestamps. These are available-record summaries only, not scheduler work time.
 Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).
 
 ## Operational health and decisions
-Active review debt: 1; unresolved effects: 1.
-Task status counts: {'completed': 648, 'cancelled': 4, 'running': 1}.
+Active review debt: 0; unresolved effects: 1.
+Task status counts: {'completed': 649, 'cancelled': 4, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

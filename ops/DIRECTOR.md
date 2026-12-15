@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T03:58:28.590077+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2148
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/9faafd5d95164a5d69d54302106f3c211e62d3da/lab/factory/POOL.json) · state updated 2026-12-15T03:57:46.005976Z
+Observed UTC: 2026-12-15T04:04:47.318446+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2149
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/3e9900533da4430a022274577f55cb27bfdab6ce/lab/factory/POOL.json) · state updated 2026-12-15T04:03:53.123710Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| ODDRUIN26-A1-R-a35fc12f-S / odd-ring-metastable-renewal | synthesis / ready | Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop. | — |
+| ODDRUIN26-A1-R-a35fc12f-S / odd-ring-metastable-renewal | synthesis / running | Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ODDRUIN26-A1-R-a35fc12f: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/1d73feb31b96faa361cb35f4297de2482c4b1dd2/lab/factory/reviews/ODDRUIN26-A1-R-a35fc12f/V3-ODDRUIN-A1-758ded16/REPORT.md)
@@ -33,7 +33,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 639, 'cancelled': 4, 'ready': 1}.
+Task status counts: {'completed': 639, 'cancelled': 4, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

@@ -150,7 +150,10 @@ and small variance. Lag-dependent exponential weights are not one fixed
 convolution; a proposed expansion must pay its rank, precision and moment
 errors. Recent exact Fourier circuit bounds supply none of those premises
 automatically. No batching reduction, improved algorithm or speedup has
-yet been established here.
+yet been established here. The subsequent [batching construction](../RECURRENCE-BATCHING.md)
+supplies a positive-weight approximation and exact convolution layout with
+a correlation-error bound. Its numerical realization and practical cost
+remain untested; it does not change the negative skipping result above.
 
 Brooklyn Rose Ludlow supplied the original research direction. The finite
 operator/certificate, this scalar implementation, experiment and obstruction

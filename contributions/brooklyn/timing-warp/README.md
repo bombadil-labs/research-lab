@@ -2,6 +2,13 @@
 
 External contributor preparation, not an admitted lab experiment or independent lab assessment.
 
+Construction follow-up: [batching recurrence moments](prediction/RECURRENCE-BATCHING.md)
+uses positive separable weight approximations and ordinary convolutions.
+A multiplicative-weight bound controls centered correlation error even for
+spiky inputs and small nonzero variances in exact arithmetic. The recent
+convolution result gives a conditional circuit-count consequence; numerical
+precision, a fast implementation and practical speed remain open.
+
 Implementation check: [scalar recurrence search](prediction/recurrence-search/README.md)
 passes ten fixed enclosure comparisons, skipping 63 of 128 lags only on the
 loose-tolerance ramp. A written obstruction shows why the current certificate

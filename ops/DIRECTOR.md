@@ -1,15 +1,15 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T16:01:12.164220+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2181
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/2d811c1f88754cec57dd9f0e68ca19a3540eb3fa/lab/factory/POOL.json) · state updated 2026-12-15T16:00:01.776600Z
+Observed UTC: 2026-12-15T16:10:00.569533+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2182
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/0e6ce3963c540694190c04a49b2f662146804168/lab/factory/POOL.json) · state updated 2026-12-15T16:05:40.306616Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| QUANDFIB26-A1-R-2fa52043-S / nonunit-quandle-multiplication-visibility | synthesis / running | Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
+- QUANDFIB26-A1-R-2fa52043-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/cdbe099e96cfe463430e371d98288261ab6218f5/lab/factory/decisions/QUANDFIB26-A1-R-2fa52043-S/1ff4ba51-96cc-4b03-8bae-45495f450bd6/REPORT.md)
 - QUANDFIB26-A1-R-2fa52043: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/cbf584ae662b667ee7d5bf1c4bce1ffe809ad79e/lab/factory/reviews/QUANDFIB26-A1-R-2fa52043/4c60748d-28c8-4f11-9bec-8785e32d403a/REPORT.md)
 - QUANDFIB26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/2fa52043143ef52472ff9755d91aeb6a7ef485a0/lab/factory/work/QUANDFIB26-A1/d190f2ff-e8ed-4649-a748-34b413603590/REPORT.md)
 - ODDNOISE26-A1-R-a989d315-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/49c328c170dd5469ee773abe8c505f24c03fc522/lab/factory/decisions/ODDNOISE26-A1-R-a989d315-S/90679bb6-6f89-4241-803b-b8e4948c6735/REPORT.md)
@@ -19,7 +19,6 @@ Mode: running; approval gate: approved
 - ODDRUIN26-A1-R-a35fc12f: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/1d73feb31b96faa361cb35f4297de2482c4b1dd2/lab/factory/reviews/ODDRUIN26-A1-R-a35fc12f/V3-ODDRUIN-A1-758ded16/REPORT.md)
 - ODDRUIN26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/a35fc12f47db75ee5d713ed2a722f41997b6bee1/lab/factory/work/ODDRUIN26-A1/W3-ODDRUIN26-A1-20261215T0234Z-91c2e0f4/REPORT.md)
 - ZIGCERT26-A1-R-ad1b2ceb-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/01d06d774f23b089c525cc3b45b16a115bbf4c28/lab/factory/decisions/ZIGCERT26-A1-R-ad1b2ceb-S/W3-ZIGCERT26-synthesis-20261215T0134Z/REPORT.md)
-- ZIGCERT26-A1-R-ad1b2ceb: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/6faae57756393724ad10257710afe45cef35d02e/lab/factory/reviews/ZIGCERT26-A1-R-ad1b2ceb/V2-ZIGCERT26-review-r2129-20261215/REPORT.md)
 
 ## Pending proposals / opportunity
 Gate: approved
@@ -34,7 +33,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 649, 'cancelled': 4, 'running': 1}.
+Task status counts: {'completed': 650, 'cancelled': 4}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

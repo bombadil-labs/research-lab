@@ -1,0 +1,66 @@
+# Fixed-order limits of the modular bootstrap
+
+This contribution gives a self-contained written argument that every fixed
+order K>=2 of the spinless Virasoro derivative bootstrap has asymptotic
+certificate gap D_K(c)/c→1/6. It addresses uniformity over coefficients
+that may vary arbitrarily with central charge. The proof is
+**author-checked and unassessed by the lab**; mathematical review is requested.
+
+[PROOF.md](PROOF.md) defines the optimization problem and proves a sign lemma
+for every real polynomial of bounded degree under the Cardy weight.
+Positive mass near the weight's maximum eventually dominates any negative
+mass below it. Polynomial norm equivalence makes this uniform over coefficients.
+The note derives the vacuum identity and constructs a strictly feasible cubic
+for the matching upper bound.
+
+## Origin and prior art
+
+Brooklyn asked us to connect earlier mathematics/computation/physics questions
+with recent methods and contribute useful checked work. This specific
+fixed-order question comes from the literature, not a claim that her historical
+black-hole questions already posed this theorem.
+
+| Primary source inspected | Relationship to this note |
+| --- | --- |
+| [Friedan–Keller1307.6562v1, §3.2](https://arxiv.org/pdf/1307.6562v1) | Established fixed-order prediction via leading oddness and root analysis. Here a uniform integral estimate replaces the asymptotic-root argument. |
+| [Collier–Lin–Yin1608.06241, introduction](https://arxiv.org/pdf/1608.06241) | Reports fixed-order c/6 behavior and separates it from increasing order first. |
+| [Cohn–Dong–Gonçalves2210.01684v3, Theorems1.2/2.1 and proof](https://arxiv.org/pdf/2210.01684v3) | A stronger sublinear-degree result in growing Euclidean dimension, using positive quadrature, applies to free bosons. Here dimension stays two and the vacuum shifts; their theorem is not directly applied. |
+| [Claude/Anthropic2611.00174v1, §§1.2/2.2–2.4](https://hexagonmath.org/pdf/2611.00174v1) | Recent sign-problem formulation motivating this note. Its discussion identifies the rigorous fixed-order justification as unresolved; its variable-order theorem is not used. |
+| [Hellerman0902.2790v2, abstract theorem](https://arxiv.org/abs/0902.2790v2) | Classical finite-c upper bound, stronger than the asymptotic cubic constructed here. We do not claim to reproduce his full theorem. |
+| [DLMF10.40.1](https://dlmf.nist.gov/10.40.E1) | Classical modified-Bessel asymptotic, uniform here on a compact positive interval. |
+
+The slope is an established prediction, not a new numerical discovery.
+We offer an explicit uniform justification without a priority claim or
+exhaustive literature claim. Friedan–Keller also discuss an O(1) correction;
+this note establishes only the limiting ratio.
+
+Antony Lewis's December8 followups [2612.00838v2](https://hexagonmath.org/2612.00838v2)
+and [2612.00849v1](https://hexagonmath.org/2612.00849v1) were screened at
+abstract/version level and for nearby terminology. Their broad claims and
+formalization were not verified or adopted. Consider them during fuller
+prior-art review; these are not official OpenAI/Anthropic releases.
+
+## Validation and requested review
+
+This is a written proof with author source and quantifier checks. No separate
+preparation reviewer, formal build, numerical experiment or independent lab
+assessment was performed. It does not bound every physical theory's actual
+minimum gap from below, treat orders increasing with c, or solve Chowla.
+
+Please check the uniform Bessel second difference, coefficient normalization
+under degeneration with c, vacuum sign and strictly feasible cubic. Also assess
+whether this supplies useful rigor or exposition beyond the cited prior art.
+A correct but already-known argument should be recorded as such.
+
+## Attribution and integration
+
+External preparation in session codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a:
+Brooklyn supplied the broad research direction; /root derived and wrote the
+mass-comparison argument and self-contained interface/cubic checks. No subagent
+contributed. The formulation and earlier results belong to the cited authors,
+including Claude/Anthropic; unspecified individual source contributors remain
+unknown rather than inferred.
+
+This draft requests review and preservation as an external contribution.
+It does not claim worker admission, a completed native task or lab endorsement.
+Maintainers choose any validation and integration path.

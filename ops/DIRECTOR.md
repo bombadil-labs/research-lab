@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T14:11:43.659170+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2173
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/82c2b1f56306826d8c48630e017683c0a11e4d2d/lab/factory/POOL.json) · state updated 2026-12-15T14:05:19.565953Z
+Observed UTC: 2026-12-15T14:22:55.877204+00:00; trusted main: 63f65873bbce0971f3fabeabe1aede6965e8d285; canonical revision: 2174
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/80bee15de301078185e49535b7ffb4e606acdacd/lab/factory/POOL.json) · state updated 2026-12-15T14:22:01.566639Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| QUANDFIB26-A1 / nonunit-quandle-multiplication-visibility | research / ready | Execute frozen packet: audit Itabashi and Spaggiari; filter certified regular subgroup families by fixed nonunit observer congruence and establish mixed-fiber threshold, exclusion, or localized obstruction. | — |
+| QUANDFIB26-A1 / nonunit-quandle-multiplication-visibility | research / running | Execute frozen packet: audit Itabashi and Spaggiari; filter certified regular subgroup families by fixed nonunit observer congruence and establish mixed-fiber threshold, exclusion, or localized obstruction. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ODDNOISE26-A1-R-a989d315-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/49c328c170dd5469ee773abe8c505f24c03fc522/lab/factory/decisions/ODDNOISE26-A1-R-a989d315-S/90679bb6-6f89-4241-803b-b8e4948c6735/REPORT.md)
@@ -34,7 +34,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 647, 'cancelled': 4, 'ready': 1}.
+Task status counts: {'completed': 647, 'cancelled': 4, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

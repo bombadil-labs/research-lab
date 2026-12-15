@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-15T17:35:47.965455+00:00; trusted main: d23ad84e10a1af83ec38eda48991ee539d54029e; canonical revision: 2193
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/b6d384bafad672eb9c5ba11cf76cae17fa52a624/lab/factory/POOL.json) · state updated 2026-12-15T17:34:52.793604Z
+Observed UTC: 2026-12-15T18:36:33.155650+00:00; trusted main: d23ad84e10a1af83ec38eda48991ee539d54029e; canonical revision: 2194
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/a35c6df5c887027932bb495d0eb310fe2b8ee9ae/lab/factory/POOL.json) · state updated 2026-12-15T18:35:12.091514Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| ZIGPAR26-A1-R-c5d6e437 / anchored-simplicial-recourse-incidence-three | review / running | Computational topology, binary optimization, constrained homological witness repair | 0h |
+| ZIGPAR26-A1-R-c5d6e437 / anchored-simplicial-recourse-incidence-three | review / running | Computational topology, binary optimization, constrained homological witness repair | 1h |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ZIGPAR26-A1: proved-with-scope; review pending; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/c5d6e43702ed2116fc2916000f1f1c8e3795de93/lab/factory/work/ZIGPAR26-A1/fe089dac-3836-454d-82f2-e64fe373360e/REPORT.md)

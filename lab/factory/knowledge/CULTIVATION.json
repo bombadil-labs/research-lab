@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 2248,
+  "revision": 2250,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -85,10 +85,49 @@
   "pending_effect": null,
   "inventory": {
     "inventory_policy_version": 2,
-    "epoch": "0b7dda445a1c40669d5bde27c0ce2bfe9dc4228796e4d5ae613d865914a72e82",
-    "evidence_epoch": "b9246433652d4ae5078dbfaa872f4b236846edeb73e30f8192e6114f2601d697",
-    "catalog_digest": "b0902865263f2172e3d1037540e56397c38b6eea7cd8a99a5401420a499e9fe9",
+    "epoch": "039d146ae04024841ed1c6df4b86c42e3da8fc7f1567a606ba6912a0a350ef85",
+    "evidence_epoch": "13f8c892b805b05cc4b5554594e8ebe6db45bd427b7d1f9adde872cb5de0abca",
+    "catalog_digest": "543201bad89349fbb773fad99fbdd32c35bf090c40732142fbc1385bece1d56f",
     "items": [
+      {
+        "id": "prospect:method:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b",
+        "mode": "prospect",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json",
+          "method_id": "periodic-scalar-commutator-primary-orbit-membership",
+          "method_sha256": "3b7a423c2dfcb9d11323ee71383ab6087ebd7215c86a010089a4f3430787369d"
+        },
+        "scope": "Binary finite cyclic module F2[z]/(z^N-1), N>=2, scalar additive E=p(S), H=q(S), arbitrary whole-ring zero-preserving S-equivariant D, exact arithmetic.",
+        "review_state": "supported-within-scope",
+        "contributors": [
+          "W3"
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
+            "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
+            "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/orbit.py"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "6b1d9514735fe41886977c57f73708fe14d1fbbe",
+            "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/WIDTH-CHECKPOINT.md"
+          }
+        ],
+        "priority": 10,
+        "inspection_fingerprint": "89ce37056d64eb62fc9e9e7c481cf8263e6a06049debab4c6aef5d7a6ba46502",
+        "previously_inspected": false,
+        "status": "eligible",
+        "falsifier": "Contrary existing evidence or an unstated guard invalidates the stated scope.",
+        "stop": "No trials. New evidence needed -> bounded Graph Validation request."
+      },
       {
         "id": "prospect:method:1eb34b482eb8df6fa3272513df95531e74ad367ca9dc6b9ae0b9791600d93969",
         "mode": "prospect",
@@ -253,45 +292,6 @@
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
-        "id": "prospect:method:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b",
-        "mode": "prospect",
-        "method_ref": {
-          "repository": "bombadil-labs/ym-frontier-lab",
-          "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
-          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json",
-          "method_id": "periodic-scalar-commutator-primary-orbit-membership",
-          "method_sha256": "3b7a423c2dfcb9d11323ee71383ab6087ebd7215c86a010089a4f3430787369d"
-        },
-        "scope": "Binary finite cyclic module F2[z]/(z^N-1), N>=2, scalar additive E=p(S), H=q(S), arbitrary whole-ring zero-preserving S-equivariant D, exact arithmetic.",
-        "review_state": "supported-within-scope",
-        "contributors": [
-          "W3"
-        ],
-        "evidence": [
-          {
-            "repository": "bombadil-labs/research-lab",
-            "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
-            "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/REPORT.md"
-          },
-          {
-            "repository": "bombadil-labs/research-lab",
-            "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
-            "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/orbit.py"
-          },
-          {
-            "repository": "bombadil-labs/research-lab",
-            "commit": "6b1d9514735fe41886977c57f73708fe14d1fbbe",
-            "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/WIDTH-CHECKPOINT.md"
-          }
-        ],
-        "priority": 0,
-        "inspection_fingerprint": "f8e4d26abb5f4a1eabae129f00d8d717ac7f8069090558e2e67ad74d1e1a47ce",
-        "previously_inspected": false,
-        "status": "eligible",
-        "falsifier": "Contrary existing evidence or an unstated guard invalidates the stated scope.",
-        "stop": "No trials. New evidence needed -> bounded Graph Validation request."
-      },
-      {
         "id": "prospect:method:284257c011f008f43e967e01608d44a383292ef443f06fdb9b78e9e612621a5f",
         "mode": "prospect",
         "method_ref": {
@@ -395,7 +395,7 @@
       }
     ],
     "research_obligations": [
-      "RINGADDR26-A2"
+      "RINGADDR26-A2-R-6fb00e9e"
     ],
     "unresolved_references": 0
   },
@@ -647,6 +647,6 @@
   "noops": [],
   "admissions": [],
   "inventory_status": "current",
-  "inventory_source_revision": 2248,
-  "inventory_catalog_sha256": "b0902865263f2172e3d1037540e56397c38b6eea7cd8a99a5401420a499e9fe9"
+  "inventory_source_revision": 2250,
+  "inventory_catalog_sha256": "543201bad89349fbb773fad99fbdd32c35bf090c40732142fbc1385bece1d56f"
 }

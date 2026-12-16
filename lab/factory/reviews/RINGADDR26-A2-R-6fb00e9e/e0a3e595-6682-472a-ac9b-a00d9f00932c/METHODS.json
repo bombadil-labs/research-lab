@@ -1,0 +1,80 @@
+{
+  "schema": "research-method-bundle-v1",
+  "task_id": "RINGADDR26-A2-R-6fb00e9e",
+  "question_id": "periodic-commutator-address-versus-local-lift",
+  "retrieval": {
+    "outcome": "candidates-found",
+    "queries": [
+      "periodic-scalar-commutator-primary-orbit-membership",
+      "twisted orbit primary threshold"
+    ],
+    "catalog_ref": {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "20b3a517d7b3fa22547bd4e11ba06a120068fda5",
+      "path": "lab/factory/knowledge/METHODS.json"
+    },
+    "rationale": "The exact A1 periodic primary-orbit method is already supported within scope. A2 records its reference use and no new method definitions. V3's new finite-set implementation uses the parent orbit equations as the comparison baseline."
+  },
+  "methods": [],
+  "uses": [
+    {
+      "id": "V3-RINGADDR-A2-orbit-control",
+      "method_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+        "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json",
+        "method_id": "periodic-scalar-commutator-primary-orbit-membership",
+        "method_sha256": "3b7a423c2dfcb9d11323ee71383ab6087ebd7215c86a010089a4f3430787369d"
+      },
+      "selection": "selected",
+      "use_mode": "reference",
+      "outcome": "useful-positive",
+      "rationale": "Independent implementation of the A1 orbit/tree membership criterion with finite output sets checks the target arithmetic thresholds and generator sets.",
+      "scope": "Seven finite primary rings in the target control grid.",
+      "context": {
+        "finite_binary_cyclic_module": true,
+        "scalar_additive_base_and_target": true,
+        "whole_ring_equivariant_observer": true
+      },
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3002a8d7bda941d33d2b93e8bcb23e703f68dd3b",
+          "path": "lab/factory/reviews/RINGADDR26-A2-R-6fb00e9e/e0a3e595-6682-472a-ac9b-a00d9f00932c/review_check.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c91cc8b24be9a2f1b803d560ee86697d823725ab",
+          "path": "lab/factory/reviews/RINGADDR26-A2-R-6fb00e9e/e0a3e595-6682-472a-ac9b-a00d9f00932c/REPORT.md"
+        }
+      ],
+      "costs": {
+        "discovery": {
+          "seconds": null
+        },
+        "retrieval": {
+          "seconds": null
+        },
+        "adaptation": {
+          "seconds": null
+        },
+        "execution": {
+          "seconds": null
+        },
+        "validation": {
+          "seconds": null
+        }
+      }
+    }
+  ],
+  "assessments": [],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "no-change",
+    "rationale": "The target records a reference use and no new definition. This scientific review checks the arithmetic refinement and leaves the existing A1 method assessment at its original pin.",
+    "transitions": [],
+    "constraints": [],
+    "frontier": [],
+    "encounters": []
+  }
+}

@@ -2844,6 +2844,15 @@
       }
     },
     {
+      "id": "artifact:b5e710b43915bceba59e5acda71dd5e89ed9eec2103841f131c334911b783fd2",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "6a56e1336e1b52b08d7c133cf8451a6a3bf91e6f",
+        "path": "lab/factory/work/RINGADDR26-A3/W2-RINGADDR26-A3-20261216-r2256/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:b715b900721a2a5de542de87ce5b896c4bb3ca5255f666c4baca8dd10f28697a",
       "kind": "ArtifactRevision",
       "ref": {
@@ -7135,6 +7144,36 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "05908cf69880392a9b3455f29deadfb1b9e95538",
           "path": "lab/factory/work/PROJCOUNT26-A1/W2-PROJCOUNT26-A1-20261208T2326Z-v1/SOURCES.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:03174e4a179e1d29e51a5e61b3cbbfbf93f9996e3a87ca6aeac18cc1619c7063",
+      "kind": "ClaimRevision",
+      "logical_id": "RINGADDR26-A3-square-zero-threshold",
+      "statement": "For nonzero singular p with e/2<=a=v_f(p)<e, the maximum reviewed single-input stabilizer bound is sufficient as well as necessary for equivariant zero-preserving commutator realizability. All incoming cosets agree since q ker(p) is contained in pR; e=8,a=5 has threshold 4, not 5.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Binary scalar primary cyclic component, e power of two, nonzero square-zero p, arbitrary whole-component equivariant observer"
+      },
+      "assumptions": [
+        "f irreducible divides z^m-1 for odd m; exact arithmetic; zero preservation"
+      ],
+      "limitations": [
+        "Square-zero nonzero singular components only; higher nilpotence unresolved.",
+        "Written proof and author finite controls, independent review pending.",
+        "No locality, polynomial complexity or priority claim."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a4cddac9c4f379eb5c3acd0bc41cf70ce27d92f1",
+          "path": "lab/factory/work/RINGADDR26-A3/W2-RINGADDR26-A3-20261216-r2256/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a2a9a00c818c1df4067981fc3f5f0019b5cf2d31",
+          "path": "lab/factory/work/RINGADDR26-A3/W2-RINGADDR26-A3-20261216-r2256/controls.py"
         }
       ]
     },
@@ -14263,6 +14302,34 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "25954e4a574eb51af427773d6a5c881c1c9df516",
           "path": "lab/factory/decisions/plan:contraction-tree-reconfiguration-barrier:W1-select-LOCK26-A-r1870-0109-v1/W1-LOCK26-plan-5454c1a0-eccd-42a4-a484-79062ccc4af1/PACKET-LOCK26-A1.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:84568913bd313bada4aa7495ca04e1f8a7e598d8be75a6ff34673a11b2bd793e",
+      "kind": "ClaimRevision",
+      "logical_id": "RINGADDR26-A3-gap-control",
+      "statement": "For F2[f]/f^8, z=1+f, p=f^5, q=f^j, direct GF2 truth-map feasibility rejects j=3 and accepts j=4,5; independently constructed orbit tables satisfy original equations on all 256 states for j=4,5.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "One eight-cell primary carrier, three target generators"
+      },
+      "assumptions": [
+        "Exact binary arithmetic"
+      ],
+      "limitations": [
+        "Author controls share arithmetic; no independent review or complexity benchmark."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a4cddac9c4f379eb5c3acd0bc41cf70ce27d92f1",
+          "path": "lab/factory/work/RINGADDR26-A3/W2-RINGADDR26-A3-20261216-r2256/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a2a9a00c818c1df4067981fc3f5f0019b5cf2d31",
+          "path": "lab/factory/work/RINGADDR26-A3/W2-RINGADDR26-A3-20261216-r2256/controls.py"
         }
       ]
     },
@@ -32300,7 +32367,8 @@
       ],
       "use_ids": [
         "use:35d9864dd2581c25609462e5a4c6d8113a604936bf99b33e8f1c1f6154efc9fe",
-        "use:7337f9c82f8fac7fd0f02e14ba696cd6b206a4317cf1563f7090cbe8763f6b6f"
+        "use:7337f9c82f8fac7fd0f02e14ba696cd6b206a4317cf1563f7090cbe8763f6b6f",
+        "use:ca2d47aec752096265de8705ecc5bce93f1596053bd00d953e695ce5e51d7061"
       ],
       "projection": "exact-method-view",
       "authority": "advisory-only"
@@ -39862,6 +39930,79 @@
     },
     {
       "kind": "MethodUse",
+      "id": "use:ca2d47aec752096265de8705ecc5bce93f1596053bd00d953e695ce5e51d7061",
+      "use": {
+        "id": "RINGADDR26-A3-parent-orbit-reference",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json",
+          "method_id": "periodic-scalar-commutator-primary-orbit-membership",
+          "method_sha256": "3b7a423c2dfcb9d11323ee71383ab6087ebd7215c86a010089a4f3430787369d"
+        },
+        "selection": "selected",
+        "use_mode": "reference",
+        "outcome": "useful-positive",
+        "rationale": "Parent affine incoming-child intersection and stabilizer framework supplies comparator; square-zero argument removes enumeration for membership.",
+        "scope": "A3 square-zero primary components",
+        "context": {
+          "finite_binary_cyclic_module": true,
+          "scalar_additive_base_and_target": true,
+          "whole_ring_equivariant_observer": true
+        },
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "a4cddac9c4f379eb5c3acd0bc41cf70ce27d92f1",
+            "path": "lab/factory/work/RINGADDR26-A3/W2-RINGADDR26-A3-20261216-r2256/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "a2a9a00c818c1df4067981fc3f5f0019b5cf2d31",
+            "path": "lab/factory/work/RINGADDR26-A3/W2-RINGADDR26-A3-20261216-r2256/controls.py"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": null
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "6a56e1336e1b52b08d7c133cf8451a6a3bf91e6f",
+          "path": "lab/factory/work/RINGADDR26-A3/W2-RINGADDR26-A3-20261216-r2256/METHODS.json"
+        },
+        "task_id": "RINGADDR26-A3",
+        "contributors": [
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "conditions-satisfied",
+        "mismatched": [],
+        "unknown": []
+      }
+    },
+    {
+      "kind": "MethodUse",
       "id": "use:d0dd73cc01a32858f7108a132f8215ab173b982f12429516d59d4d2ad5f18dc8",
       "use": {
         "id": "DT26-T2-summary-collision-reference",
@@ -46316,6 +46457,35 @@
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
+      "id": "assertion:30ed719a502440fa031def7d6550aa0f32d0a33c4943fb64a55d70c98776e349",
+      "predicate": "operation_use_record",
+      "roles": {
+        "card": [
+          "operation-card:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b"
+        ],
+        "record": [
+          "use:ca2d47aec752096265de8705ecc5bce93f1596053bd00d953e695ce5e51d7061"
+        ]
+      },
+      "scope": "A3 square-zero primary components",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a4cddac9c4f379eb5c3acd0bc41cf70ce27d92f1",
+          "path": "lab/factory/work/RINGADDR26-A3/W2-RINGADDR26-A3-20261216-r2256/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a2a9a00c818c1df4067981fc3f5f0019b5cf2d31",
+          "path": "lab/factory/work/RINGADDR26-A3/W2-RINGADDR26-A3-20261216-r2256/controls.py"
+        }
+      ],
+      "authority": "advisory-only",
+      "selection": "selected",
+      "outcome": "useful-positive",
+      "relationship": "recorded disposition; a declined candidate is not an application"
+    },
+    {
       "id": "assertion:3113ef0c87ed20d41e0bf6e925738f42429df24ba26420d501a3e98705d64099",
       "predicate": "indexed_by",
       "roles": {
@@ -48419,6 +48589,30 @@
         ]
       },
       "scope": "Retrieval vocabulary hierarchy"
+    },
+    {
+      "id": "assertion:4333e0f97699f70962a8a68c4e1d33da61b0c8891b5be85c93315a8e33a022db",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:03174e4a179e1d29e51a5e61b3cbbfbf93f9996e3a87ca6aeac18cc1619c7063"
+        ],
+        "artifact": [
+          "artifact:b5e710b43915bceba59e5acda71dd5e89ed9eec2103841f131c334911b783fd2"
+        ],
+        "question": [
+          "question:periodic-commutator-address-versus-local-lift"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "6a56e1336e1b52b08d7c133cf8451a6a3bf91e6f",
+        "path": "lab/factory/work/RINGADDR26-A3/W2-RINGADDR26-A3-20261216-r2256/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-16T12:20:21.754126Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:436e118edc3f3d5acb674978ddd4437d8d9d0c5c603bf2f5fc0eed6aac0196a6",
@@ -56843,6 +57037,31 @@
       ]
     },
     {
+      "id": "assertion:87f5b4bb563b2bc7bf7aa8c9afcafc7cd023715d66232593071cd567f5a22185",
+      "predicate": "used_method",
+      "roles": {
+        "record": [
+          "use:ca2d47aec752096265de8705ecc5bce93f1596053bd00d953e695ce5e51d7061"
+        ],
+        "method": [
+          "method:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b"
+        ]
+      },
+      "scope": "A3 square-zero primary components",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a4cddac9c4f379eb5c3acd0bc41cf70ce27d92f1",
+          "path": "lab/factory/work/RINGADDR26-A3/W2-RINGADDR26-A3-20261216-r2256/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a2a9a00c818c1df4067981fc3f5f0019b5cf2d31",
+          "path": "lab/factory/work/RINGADDR26-A3/W2-RINGADDR26-A3-20261216-r2256/controls.py"
+        }
+      ]
+    },
+    {
       "id": "assertion:8855b471e793c491b890458b5b21211e3fb1ff0b6d911002ea95d77930cbd449",
       "predicate": "used_method",
       "roles": {
@@ -59507,6 +59726,30 @@
           "method_sha256": "3b7a423c2dfcb9d11323ee71383ab6087ebd7215c86a010089a4f3430787369d"
         }
       ]
+    },
+    {
+      "id": "assertion:9fadc3e154a763b13f79f8360db9003fe4078df56daf4cb5eccd10c7b03ed154",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:84568913bd313bada4aa7495ca04e1f8a7e598d8be75a6ff34673a11b2bd793e"
+        ],
+        "artifact": [
+          "artifact:b5e710b43915bceba59e5acda71dd5e89ed9eec2103841f131c334911b783fd2"
+        ],
+        "question": [
+          "question:periodic-commutator-address-versus-local-lift"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "6a56e1336e1b52b08d7c133cf8451a6a3bf91e6f",
+        "path": "lab/factory/work/RINGADDR26-A3/W2-RINGADDR26-A3-20261216-r2256/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-16T12:20:21.754126Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:a0376ad1ca13acdbe4d12a042eb145974f87970a189808732c7ebb1fb6da27cc",
@@ -70062,6 +70305,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "3ed23916488eaee2f5cb34ae028ae908b150c99c4e8c640da63085488aa2c026",
-  "content_sha256": "343d6f7f00842e60b812b91efa5f5afedfc1ffac45aaec1c4423ec7d1ab96a55"
+  "methods_digest": "b94273d1e59ea9a4753e9e650f78cdbc7fff155af6d1e8ba906877c75b239d15",
+  "content_sha256": "70f78223997845b8be650c94e8f4d32af80156a092028523c969c25cd74f18bf"
 }

@@ -1953,6 +1953,15 @@
       }
     },
     {
+      "id": "artifact:6f39cdf6399bd9fba0a2a57ab8041469c5232396d5626a4d918f94467a74ad06",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "6fb00e9e03c470d02f28ac27f7ae038176957cc8",
+        "path": "lab/factory/work/RINGADDR26-A2/W2-RINGADDR26-A2-20261216-r2247/RESULT.json"
+      }
+    },
+    {
       "id": "artifact:7019428b8ba95b7976a4eee07c66c7ba841a6610412e627e97a2e00dccfb6a8a",
       "kind": "ArtifactRevision",
       "ref": {
@@ -2211,6 +2220,15 @@
         "repository": "bombadil-labs/ym-frontier-lab",
         "commit": "456163ebe7719e26300feeca6850b336ff1346a5",
         "path": "lab/factory/work/CERTLAB26-A1/W2-CERTLAB26-A1-20261203-r1139-v1/BUNDLE.json"
+      }
+    },
+    {
+      "id": "artifact:80977165678d57f369c89a8acd1677b6335a32eca412ef23348eb59168a63483",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "4ed4dd68b4c3511f74783fc3133a0971c42d80e2",
+        "path": "lab/factory/reviews/RINGADDR26-A2-R-6fb00e9e/e0a3e595-6682-472a-ac9b-a00d9f00932c/RESULT.json"
       }
     },
     {
@@ -32281,6 +32299,7 @@
         "assessment:cf3ead3b985d39d706a2940ff7026345c5a7b0c555bf77f8962b4f06adf23251"
       ],
       "use_ids": [
+        "use:35d9864dd2581c25609462e5a4c6d8113a604936bf99b33e8f1c1f6154efc9fe",
         "use:7337f9c82f8fac7fd0f02e14ba696cd6b206a4317cf1563f7090cbe8763f6b6f"
       ],
       "projection": "exact-method-view",
@@ -35665,6 +35684,26 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "review:51874464f184c9f31965830049140383bc4dbb51f06154f76802e54876eb256a",
+      "kind": "Review",
+      "target": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "6fb00e9e03c470d02f28ac27f7ae038176957cc8",
+        "path": "lab/factory/work/RINGADDR26-A2/W2-RINGADDR26-A2-20261216-r2247/RESULT.json"
+      },
+      "scientific_verdict": "correct-with-scope",
+      "narrative_verdict": "faithful",
+      "novelty": "uncertain",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "4ed4dd68b4c3511f74783fc3133a0971c42d80e2",
+        "path": "lab/factory/reviews/RINGADDR26-A2-R-6fb00e9e/e0a3e595-6682-472a-ac9b-a00d9f00932c/RESULT.json"
+      },
+      "asserted_by": "V3",
+      "recorded_at": "2026-12-16T11:49:03.826981Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "review:569baf17e5f15b8919b7574b265c78aa7390098d2287f378a7df4ad66ae2a04a",
       "kind": "Review",
       "target": {
@@ -38244,6 +38283,79 @@
         "unknown": [
           "operator_domain_fixed"
         ]
+      }
+    },
+    {
+      "kind": "MethodUse",
+      "id": "use:35d9864dd2581c25609462e5a4c6d8113a604936bf99b33e8f1c1f6154efc9fe",
+      "use": {
+        "id": "V3-RINGADDR-A2-orbit-control",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json",
+          "method_id": "periodic-scalar-commutator-primary-orbit-membership",
+          "method_sha256": "3b7a423c2dfcb9d11323ee71383ab6087ebd7215c86a010089a4f3430787369d"
+        },
+        "selection": "selected",
+        "use_mode": "reference",
+        "outcome": "useful-positive",
+        "rationale": "Independent implementation of the A1 orbit/tree membership criterion with finite output sets checks the target arithmetic thresholds and generator sets.",
+        "scope": "Seven finite primary rings in the target control grid.",
+        "context": {
+          "finite_binary_cyclic_module": true,
+          "scalar_additive_base_and_target": true,
+          "whole_ring_equivariant_observer": true
+        },
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "3002a8d7bda941d33d2b93e8bcb23e703f68dd3b",
+            "path": "lab/factory/reviews/RINGADDR26-A2-R-6fb00e9e/e0a3e595-6682-472a-ac9b-a00d9f00932c/review_check.py"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "c91cc8b24be9a2f1b803d560ee86697d823725ab",
+            "path": "lab/factory/reviews/RINGADDR26-A2-R-6fb00e9e/e0a3e595-6682-472a-ac9b-a00d9f00932c/REPORT.md"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": null
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "4ed4dd68b4c3511f74783fc3133a0971c42d80e2",
+          "path": "lab/factory/reviews/RINGADDR26-A2-R-6fb00e9e/e0a3e595-6682-472a-ac9b-a00d9f00932c/METHODS.json"
+        },
+        "task_id": "RINGADDR26-A2-R-6fb00e9e",
+        "contributors": [
+          "V3"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "conditions-satisfied",
+        "mismatched": [],
+        "unknown": []
       }
     },
     {
@@ -53571,6 +53683,35 @@
       ]
     },
     {
+      "id": "assertion:6ec23e5dd1184804fc82f8611c44a271092467b85be741b84cd923174d447878",
+      "predicate": "operation_use_record",
+      "roles": {
+        "card": [
+          "operation-card:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b"
+        ],
+        "record": [
+          "use:35d9864dd2581c25609462e5a4c6d8113a604936bf99b33e8f1c1f6154efc9fe"
+        ]
+      },
+      "scope": "Seven finite primary rings in the target control grid.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3002a8d7bda941d33d2b93e8bcb23e703f68dd3b",
+          "path": "lab/factory/reviews/RINGADDR26-A2-R-6fb00e9e/e0a3e595-6682-472a-ac9b-a00d9f00932c/review_check.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c91cc8b24be9a2f1b803d560ee86697d823725ab",
+          "path": "lab/factory/reviews/RINGADDR26-A2-R-6fb00e9e/e0a3e595-6682-472a-ac9b-a00d9f00932c/REPORT.md"
+        }
+      ],
+      "authority": "advisory-only",
+      "selection": "selected",
+      "outcome": "useful-positive",
+      "relationship": "recorded disposition; a declined candidate is not an application"
+    },
+    {
       "id": "assertion:6f107d0a0d13532ce05d3611363bfa23fd10ecf75fc1af57ee14e3827bfc660e",
       "predicate": "operation_context",
       "roles": {
@@ -55803,6 +55944,31 @@
           "path": "lab/factory/cultivation/runs/maint:CURATOR-open-3c13b29c-7dc4-832f-a56c-115a42de9b63-r674/3c13b29c-7dc4-832f-a56c-115a42de9b63/METHODS.json",
           "method_id": "observable-law-quotient",
           "method_sha256": "b931723ebb1b02700f91b92991c3538d23bf55a2bee2078fb4d7effd83ff5db4"
+        }
+      ]
+    },
+    {
+      "id": "assertion:7f0a5fa798cd6ae39ca6c5e5966543280418ee98dce08a3ab0a14c1d0fa45cca",
+      "predicate": "used_method",
+      "roles": {
+        "record": [
+          "use:35d9864dd2581c25609462e5a4c6d8113a604936bf99b33e8f1c1f6154efc9fe"
+        ],
+        "method": [
+          "method:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b"
+        ]
+      },
+      "scope": "Seven finite primary rings in the target control grid.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3002a8d7bda941d33d2b93e8bcb23e703f68dd3b",
+          "path": "lab/factory/reviews/RINGADDR26-A2-R-6fb00e9e/e0a3e595-6682-472a-ac9b-a00d9f00932c/review_check.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c91cc8b24be9a2f1b803d560ee86697d823725ab",
+          "path": "lab/factory/reviews/RINGADDR26-A2-R-6fb00e9e/e0a3e595-6682-472a-ac9b-a00d9f00932c/REPORT.md"
         }
       ]
     },
@@ -69896,6 +70062,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "543201bad89349fbb773fad99fbdd32c35bf090c40732142fbc1385bece1d56f",
-  "content_sha256": "06c138d58fa824418e10f87bce47f73d759d312e1c6acfa0293f7d3d9a33eca3"
+  "methods_digest": "3ed23916488eaee2f5cb34ae028ae908b150c99c4e8c640da63085488aa2c026",
+  "content_sha256": "343d6f7f00842e60b812b91efa5f5afedfc1ffac45aaec1c4423ec7d1ab96a55"
 }

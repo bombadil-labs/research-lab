@@ -2400,6 +2400,102 @@
       ]
     },
     {
+      "revision_id": "method:3785d3a0fae26fdf1def4ba59341847960ad12981e92c8fd7b818de2fad25782",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "0bd4b9246d717501dab07d0e1a72240ac1023933",
+        "path": "lab/factory/work/POLYINV26-A1/1309bd90-3446-41e1-a1bf-96e4db8afb5f/METHODS.json",
+        "method_id": "scalar-additive-commutator-bounded-anf-inverse",
+        "method_sha256": "0e7f986a86c80111b89d7a4b7c4865b37a8bf5f7dd4cf797bef7c121b7a81285"
+      },
+      "method": {
+        "id": "scalar-additive-commutator-bounded-anf-inverse",
+        "title": "All-radius scalar additive commutator inverse by degree-layer Laurent factorization",
+        "kind": "algorithm",
+        "purpose": "Decide finite-local realizability of an exact Boolean discrepancy and construct its minimum-support nonlinear representative.",
+        "scope": "Full binary shift on Z^m, m finite >=1; fixed scalar additive finite E, at least two distinct shifts; one finite-local zero-preserving scalar translation-equivariant observer; finite zero-preserving target.",
+        "inputs": "Finite shift support P and target ANF H (or exact finite truth table).",
+        "outputs": "Unique nonlinear representative modulo additive maps, or finite inconsistent full-ANF system; zero target yields zero; pure shift handled separately.",
+        "procedure": "Use directional extrema of the mixed-shift Laurent kernel to bound every nonlinear source site in the eroded target box. Build all degree 2 through deg(H) squarefree monomial columns from this box and XOR their exact Boolean defects, retaining singleton and lower-degree collisions. Solve GF2 coefficients including all output rows; reject inconsistent; verify returned rule by exact expansion. Equivalently solve top orbit layer then descend by subtracting the entire exact defect.",
+        "concepts": [
+          "algebra",
+          "composition",
+          "graph-support"
+        ],
+        "aliases": [
+          "all-degree inverse Groovy",
+          "slot Laurent kernel",
+          "directional ANF support erosion"
+        ],
+        "preconditions": [
+          {
+            "key": "full_binary_shift",
+            "equals": true,
+            "meaning": "Independent Boolean sites on full Z^m shift."
+          },
+          {
+            "key": "finite_radius_scalar_observer",
+            "equals": true,
+            "meaning": "One finite-local zero-preserving scalar translation-equivariant observer."
+          },
+          {
+            "key": "nonmonomial_scalar_additive_base",
+            "equals": true,
+            "meaning": "Fixed scalar additive E with at least two distinct input shifts."
+          }
+        ],
+        "assumptions": [
+          "F2 squarefree ANF with independent sites, no finite-ring aliasing; finite lattice Laurent polynomial ring is a domain; exact coefficient parity."
+        ],
+        "limitations": [
+          "Written argument and bounded exact checks only, awaiting independent review; no formal proof verification or mathematical priority claim.",
+          "Scalar full binary shift only; no subshift, finite periodic lattice, hidden tracks, nonzero constants, state/time-dependent observer.",
+          "No polynomial complexity guarantee in sparse or compact input encoding; no measured performance or physical cost.",
+          "Partial primary-source audit; Rhodes principal part and other potential precedents need source comparison."
+        ],
+        "failure_modes": [
+          "Treating top-layer divisibility as full image membership",
+          "Dropping Boolean collision residues",
+          "Using quotient-site aliasing or non-scalar coefficients without proof",
+          "Confusing directional convex hull with exact support"
+        ],
+        "evidence_level": "written-argument",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "4142045b335b097bd9d2847d7b6d92ef87259d15",
+            "path": "lab/factory/work/POLYINV26-A1/1309bd90-3446-41e1-a1bf-96e4db8afb5f/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "b7dc1df7b0673958791836b5dd42aec7047d768d",
+            "path": "lab/factory/work/POLYINV26-A1/1309bd90-3446-41e1-a1bf-96e4db8afb5f/checks.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "6aa61d6bae39b96360b923c4db289fcfaa3c79d6",
+            "path": "lab/factory/work/POLYINV26-A1/1309bd90-3446-41e1-a1bf-96e4db8afb5f/replay.js"
+          }
+        ],
+        "mappings": [],
+        "algorithm_anchors": []
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "0bd4b9246d717501dab07d0e1a72240ac1023933",
+          "path": "lab/factory/work/POLYINV26-A1/1309bd90-3446-41e1-a1bf-96e4db8afb5f/METHODS.json"
+        },
+        "task_id": "POLYINV26-A1",
+        "contributors": [
+          "W3"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "revision_id": "method:38dd5510d183f19ece315824e1daf0ed89137ed1fb1af026084d326da2a3a20d",
       "definition_ref": {
         "repository": "bombadil-labs/ym-frontier-lab",
@@ -15448,6 +15544,101 @@
         "authority": "advisory-only"
       },
       {
+        "id": "operation-card:3785d3a0fae26fdf1def4ba59341847960ad12981e92c8fd7b818de2fad25782",
+        "method_revision_id": "method:3785d3a0fae26fdf1def4ba59341847960ad12981e92c8fd7b818de2fad25782",
+        "definition_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "0bd4b9246d717501dab07d0e1a72240ac1023933",
+          "path": "lab/factory/work/POLYINV26-A1/1309bd90-3446-41e1-a1bf-96e4db8afb5f/METHODS.json",
+          "method_id": "scalar-additive-commutator-bounded-anf-inverse",
+          "method_sha256": "0e7f986a86c80111b89d7a4b7c4865b37a8bf5f7dd4cf797bef7c121b7a81285"
+        },
+        "title": "All-radius scalar additive commutator inverse by degree-layer Laurent factorization",
+        "method_kind": "algorithm",
+        "purpose": "Decide finite-local realizability of an exact Boolean discrepancy and construct its minimum-support nonlinear representative.",
+        "scope": "Full binary shift on Z^m, m finite >=1; fixed scalar additive finite E, at least two distinct shifts; one finite-local zero-preserving scalar translation-equivariant observer; finite zero-preserving target.",
+        "inputs": "Finite shift support P and target ANF H (or exact finite truth table).",
+        "outputs": "Unique nonlinear representative modulo additive maps, or finite inconsistent full-ANF system; zero target yields zero; pure shift handled separately.",
+        "procedure": "Use directional extrema of the mixed-shift Laurent kernel to bound every nonlinear source site in the eroded target box. Build all degree 2 through deg(H) squarefree monomial columns from this box and XOR their exact Boolean defects, retaining singleton and lower-degree collisions. Solve GF2 coefficients including all output rows; reject inconsistent; verify returned rule by exact expansion. Equivalently solve top orbit layer then descend by subtracting the entire exact defect.",
+        "preconditions": [
+          {
+            "key": "full_binary_shift",
+            "equals": true,
+            "meaning": "Independent Boolean sites on full Z^m shift."
+          },
+          {
+            "key": "finite_radius_scalar_observer",
+            "equals": true,
+            "meaning": "One finite-local zero-preserving scalar translation-equivariant observer."
+          },
+          {
+            "key": "nonmonomial_scalar_additive_base",
+            "equals": true,
+            "meaning": "Fixed scalar additive E with at least two distinct input shifts."
+          }
+        ],
+        "assumptions": [
+          "F2 squarefree ANF with independent sites, no finite-ring aliasing; finite lattice Laurent polynomial ring is a domain; exact coefficient parity."
+        ],
+        "limitations": [
+          "Written argument and bounded exact checks only, awaiting independent review; no formal proof verification or mathematical priority claim.",
+          "Scalar full binary shift only; no subshift, finite periodic lattice, hidden tracks, nonzero constants, state/time-dependent observer.",
+          "No polynomial complexity guarantee in sparse or compact input encoding; no measured performance or physical cost.",
+          "Partial primary-source audit; Rhodes principal part and other potential precedents need source comparison."
+        ],
+        "failure_modes": [
+          "Treating top-layer divisibility as full image membership",
+          "Dropping Boolean collision residues",
+          "Using quotient-site aliasing or non-scalar coefficients without proof",
+          "Confusing directional convex hull with exact support"
+        ],
+        "context_concepts": [
+          "algebra",
+          "composition",
+          "graph-support"
+        ],
+        "mappings": [],
+        "transports": [],
+        "composition": null,
+        "revision_of": null,
+        "revision_relation": null,
+        "method_review_state": "unassessed-extraction",
+        "evidence_level": "written-argument",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "4142045b335b097bd9d2847d7b6d92ef87259d15",
+            "path": "lab/factory/work/POLYINV26-A1/1309bd90-3446-41e1-a1bf-96e4db8afb5f/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "b7dc1df7b0673958791836b5dd42aec7047d768d",
+            "path": "lab/factory/work/POLYINV26-A1/1309bd90-3446-41e1-a1bf-96e4db8afb5f/checks.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "6aa61d6bae39b96360b923c4db289fcfaa3c79d6",
+            "path": "lab/factory/work/POLYINV26-A1/1309bd90-3446-41e1-a1bf-96e4db8afb5f/replay.js"
+          }
+        ],
+        "origin": {
+          "artifact": {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "0bd4b9246d717501dab07d0e1a72240ac1023933",
+            "path": "lab/factory/work/POLYINV26-A1/1309bd90-3446-41e1-a1bf-96e4db8afb5f/METHODS.json"
+          },
+          "task_id": "POLYINV26-A1",
+          "contributors": [
+            "W3"
+          ],
+          "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+        },
+        "assessment_ids": [],
+        "use_ids": [],
+        "projection": "exact-method-view",
+        "authority": "advisory-only"
+      },
+      {
         "id": "operation-card:38dd5510d183f19ece315824e1daf0ed89137ed1fb1af026084d326da2a3a20d",
         "method_revision_id": "method:38dd5510d183f19ece315824e1daf0ed89137ed1fb1af026084d326da2a3a20d",
         "definition_ref": {
@@ -19464,7 +19655,7 @@
         "authority": "advisory-only"
       }
     ],
-    "content_sha256": "1ceaac7c7ec27a8de72343c37ef53e678b58bc24f18cbf5ea2aad911cd280d66"
+    "content_sha256": "44f793826a795d1906f8a6765ffd19e773955596dead14183f18ec13ad571fb8"
   },
-  "content_sha256": "2d841835ecd41be2f92c5cefa48c34d66ef851a5033347d98e1799787a1f4443"
+  "content_sha256": "05a36a741a5e36478d1b888fa4add39c9ccf72821504c69ff4dfe046b14d64d6"
 }

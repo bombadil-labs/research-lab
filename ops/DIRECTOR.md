@@ -1,12 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-16T03:27:02.992178+00:00; trusted main: 49921ca8e257a49736661c58307d6d78ee083b72; canonical revision: 2229
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/1af14ad72a6b7ebfddd03474a837c16cbd0edac1/lab/factory/POOL.json) · state updated 2026-12-16T03:22:40.589726Z
-Mode: running; approval gate: approved
+Observed UTC: 2026-12-16T03:42:26.155804+00:00; trusted main: 49921ca8e257a49736661c58307d6d78ee083b72; canonical revision: 2230
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/c9be754a02d330aa17fce7d3a826aaa9c3f407bc/lab/factory/POOL.json) · state updated 2026-12-16T03:41:08.237387Z
+Mode: running; approval gate: preparing_proposal
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
+| ideate:W3-ideate-post-POLYINV26-r2229-20261216 /  | ideate / running | Exact scoped review | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - POLYINV26-A1-R-0bd4b924-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/630f0264bca2f8fe4dc1003b382c11157bb5b6bc/lab/factory/decisions/POLYINV26-A1-R-0bd4b924-S/7f29a430-3e61-4efb-97d5-dc80ae9b6b9b/REPORT.md)
@@ -21,9 +22,7 @@ Mode: running; approval gate: approved
 - QUANDFIB26-A1-R-2fa52043-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/cdbe099e96cfe463430e371d98288261ab6218f5/lab/factory/decisions/QUANDFIB26-A1-R-2fa52043-S/1ff4ba51-96cc-4b03-8bae-45495f450bd6/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: approved
-- POLYINV26-A: On the full two-sided binary shift, or finite-dimensional integer lattice with finite neighborhoods, fix a scalar additive CA E with a nonzero finite Laurent polynomial containing at least two distinct shifts. For zero-preserving scalar shift-equivariant finite-local D, can the image of G_E(D)=DE+ED
-- MULTIANC26-A: For a finite abstract simplicial 2-complex with old edge incidence at most three and retained 1-skeleton, delete a specified set of k maximal triangles, preserve the supplied compatible H1 lift contract over F2, and minimize ordinary surviving-edge support change without protection or nonuniform cos
+Gate: preparing_proposal
 
 ## Review economics
 Review requests represented in canonical manifest: 145; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 128, 'approve-with-scope': 13}.
@@ -33,7 +32,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 665, 'cancelled': 4}.
+Task status counts: {'completed': 665, 'cancelled': 4, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

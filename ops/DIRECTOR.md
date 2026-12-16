@@ -1,15 +1,16 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-16T13:40:22.703081+00:00; trusted main: 77a56ed6fe0c357e8678e14078b336ea39a00a1e; canonical revision: 2264
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/a691eea4dc2d06a6c27573848fbf6f131140c9fc/lab/factory/POOL.json) · state updated 2026-12-16T13:39:26.054658Z
+Observed UTC: 2026-12-16T13:48:24.624077+00:00; trusted main: 77a56ed6fe0c357e8678e14078b336ea39a00a1e; canonical revision: 2265
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/c4708874654707139cacfa1fc7bbf36ca2a5f1af/lab/factory/POOL.json) · state updated 2026-12-16T13:43:59.785718Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| RINGADDR26-A3-R-6a56e133-S / periodic-commutator-address-versus-local-lift | synthesis / running | Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop. | — |
+| RINGADDR26-A4 / periodic-commutator-address-versus-local-lift | research / ready | Derive or refute arithmetic compression of deeper nilpotent recursive affine merge domains, per frozen A4 packet. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
+- RINGADDR26-A3-R-6a56e133-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/161f3212473c878a22bdb75b429bd87706aa20b9/lab/factory/decisions/RINGADDR26-A3-R-6a56e133-S/W3-RINGADDR26-A3S-20261216-r2262/REPORT.md)
 - RINGADDR26-A3-R-6a56e133: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/07e742db7e4433c4a481f306cf78c724b706256e/lab/factory/reviews/RINGADDR26-A3-R-6a56e133/1a15e8da-ecdd-4f69-9fc4-84800bfc70fb/REPORT.md)
 - RINGADDR26-A3: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/6a56e1336e1b52b08d7c133cf8451a6a3bf91e6f/lab/factory/work/RINGADDR26-A3/W2-RINGADDR26-A3-20261216-r2256/REPORT.md)
 - RINGADDR26-A2-R-6fb00e9e-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/46fd20cbe23e74ba3575fe3f76f8f4140863f230/lab/factory/decisions/RINGADDR26-A2-R-6fb00e9e-S/020e463b-7ed9-45df-bbef-b49f5a8e4ee8/REPORT.md)
@@ -19,7 +20,6 @@ Mode: running; approval gate: approved
 - RINGADDR26-A1-R-728cd319: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/f475d0fab7fc1557ff3de0386cb8571dad58ff81/lab/factory/reviews/RINGADDR26-A1-R-728cd319/1f699539-edfa-4fb5-a2e7-c3359771d74d/REPORT.md)
 - RINGADDR26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/728cd31948eb0c6edeb292b46472c0407de694eb/lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/REPORT.md)
 - POLYINV26-A1-R-0bd4b924-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/630f0264bca2f8fe4dc1003b382c11157bb5b6bc/lab/factory/decisions/POLYINV26-A1-R-0bd4b924-S/7f29a430-3e61-4efb-97d5-dc80ae9b6b9b/REPORT.md)
-- POLYINV26-A1-R-0bd4b924: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/16bf7869e8ad6477a4cb0e3eb3b95b22ad9e0692/lab/factory/reviews/POLYINV26-A1-R-0bd4b924/71cf9166-64ee-4f3a-938e-7e68a6c30826/REPORT.md)
 
 ## Pending proposals / opportunity
 Gate: approved
@@ -34,7 +34,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 675, 'cancelled': 4, 'running': 1}.
+Task status counts: {'completed': 676, 'cancelled': 4, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

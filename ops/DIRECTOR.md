@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-16T20:02:25.582425+00:00; trusted main: 6201c816a848404744d12536bdba0eff50bea6e3; canonical revision: 2279
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/e82d1f741c62948050878ca0e5636423fe516bbf/lab/factory/POOL.json) · state updated 2026-12-16T20:01:29.695924Z
+Observed UTC: 2026-12-16T21:06:54.768138+00:00; trusted main: 6201c816a848404744d12536bdba0eff50bea6e3; canonical revision: 2280
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/b4ecb80e022a78cea2a1d513fda30c0c70a36e12/lab/factory/POOL.json) · state updated 2026-12-16T21:02:17.159210Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| plan:online-zigzag-lift-survival-lookahead:W3-select-ZIGFUT26-A-r2276-20261216 / online-zigzag-lift-survival-lookahead | plan / running | Can an online algorithm irrevocably maintain one labeled nonzero H1 interval representative across single maximal-face insertions/deletions on a fixed finite simplicial 1-skeleton over F2, knowing the interval survives t | — |
+| ZIGFUT26-A1 / online-zigzag-lift-survival-lookahead | research / ready | Audit the exact source representative and update contract, then test the fixed-skeleton causal feasibility question in the frozen packet: direct summand retraction and constant-cycle candidate, with actual interval-decom | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - RINGADDR26-A4-R-ed6fe5af-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/bf342ae23b793b696ffe92f6fb12537a910b00ed/lab/factory/decisions/RINGADDR26-A4-R-ed6fe5af-S/8ba5ebd9-9a4c-449c-89c9-639f7c19f78a/REPORT.md)
@@ -34,7 +34,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 680, 'cancelled': 4, 'running': 1}.
+Task status counts: {'completed': 681, 'cancelled': 4, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

@@ -1,0 +1,60 @@
+{
+  "schema": "research-method-bundle-v1",
+  "task_id": "RINGADDR26-A1-R-728cd319",
+  "question_id": "periodic-commutator-address-versus-local-lift",
+  "retrieval": {
+    "outcome": "candidates-found",
+    "queries": [
+      "periodic-scalar-commutator-primary-orbit-membership",
+      "scalar-additive-commutator-bounded-anf-inverse"
+    ],
+    "catalog_ref": {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "cce4e3cc0b0bff2e697c9ef1b1a210438174e468",
+      "path": "lab/factory/knowledge/METHODS.json"
+    },
+    "rationale": "Found the exact target definition and its full-shift comparator. The latter requires an injective lift to apply. The reviewer independently checked the width obstruction on odd-period rings and assessed the target in its own finite domain."
+  },
+  "methods": [],
+  "uses": [],
+  "assessments": [
+    {
+      "method_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+        "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json",
+        "method_id": "periodic-scalar-commutator-primary-orbit-membership",
+        "method_sha256": "3b7a423c2dfcb9d11323ee71383ab6087ebd7215c86a010089a4f3430787369d"
+      },
+      "verdict": "supported-within-scope",
+      "scope": "Binary finite cyclic module F2[z]/(z^N-1), N>=2, scalar additive E=p(S), H=q(S), arbitrary whole-ring zero-preserving S-equivariant D, exact arithmetic.",
+      "rationale": "In the declared domain, restriction/projection and componentwise assembly give equivalence of existence. The radical rejection uses shift fixation of the primary socle. Orbit representatives give a witness by equivariant extension, with every incoming child's affine image intersected before back-substitution at merges. Cycles close under the accumulated shift. Linear closure of realizable targets gives the ideal and generator tests. A zero-cycle-only check fails at N=2,p=1+z,q=1. Independently verified every frozen finite membership bit, including exhaustive enumeration of whole observers through N=4. Written proof covers the optimized primary/tree procedure. General thresholds and runtime gains remain open.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "6786973185b869e94137273462c9692a3a03d8ed",
+          "path": "lab/factory/reviews/RINGADDR26-A1-R-728cd319/1f699539-edfa-4fb5-a2e7-c3359771d74d/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "762e98b0f0273cc11a39b556de0846d030768afa",
+          "path": "lab/factory/reviews/RINGADDR26-A1-R-728cd319/1f699539-edfa-4fb5-a2e7-c3359771d74d/review_check.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/orbit.py"
+        }
+      ]
+    }
+  ],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "no-change",
+    "rationale": "Assessed the target's sole exact periodic membership definition in full scope. The guarded full-shift comparator is already recorded. No additional transport or cost result was established.",
+    "transitions": [],
+    "constraints": [],
+    "frontier": [],
+    "encounters": []
+  }
+}

@@ -1,15 +1,16 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-16T12:00:58.628544+00:00; trusted main: 77a56ed6fe0c357e8678e14078b336ea39a00a1e; canonical revision: 2255
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/95fbfc98e68f9e6f04fa008048ac368aeb7e3546/lab/factory/POOL.json) · state updated 2026-12-16T11:59:25.876783Z
+Observed UTC: 2026-12-16T12:11:23.593131+00:00; trusted main: 77a56ed6fe0c357e8678e14078b336ea39a00a1e; canonical revision: 2256
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/0117b0d2e6eb1ddf6f6e3eebd04e62e4e7666d6f/lab/factory/POOL.json) · state updated 2026-12-16T12:03:15.745596Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| RINGADDR26-A2-R-6fb00e9e-S / periodic-commutator-address-versus-local-lift | synthesis / running | Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop. | — |
+| RINGADDR26-A3 / periodic-commutator-address-versus-local-lift | research / ready | Derive or refute structural sufficiency of singular-component single-input bounds via merged transient compatibility; follow frozen A3 packet. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
+- RINGADDR26-A2-R-6fb00e9e-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/46fd20cbe23e74ba3575fe3f76f8f4140863f230/lab/factory/decisions/RINGADDR26-A2-R-6fb00e9e-S/020e463b-7ed9-45df-bbef-b49f5a8e4ee8/REPORT.md)
 - RINGADDR26-A2-R-6fb00e9e: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/4ed4dd68b4c3511f74783fc3133a0971c42d80e2/lab/factory/reviews/RINGADDR26-A2-R-6fb00e9e/e0a3e595-6682-472a-ac9b-a00d9f00932c/REPORT.md)
 - RINGADDR26-A2: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/6fb00e9e03c470d02f28ac27f7ae038176957cc8/lab/factory/work/RINGADDR26-A2/W2-RINGADDR26-A2-20261216-r2247/REPORT.md)
 - RINGADDR26-A1-R-728cd319-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/1d8a68f108ce5ac3128a4088b50f9c8ba980b4a0/lab/factory/decisions/RINGADDR26-A1-R-728cd319-S/W1-RINGADDR26-synthesis-20261216-r2244/REPORT.md)
@@ -19,7 +20,6 @@ Mode: running; approval gate: approved
 - POLYINV26-A1-R-0bd4b924: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/16bf7869e8ad6477a4cb0e3eb3b95b22ad9e0692/lab/factory/reviews/POLYINV26-A1-R-0bd4b924/71cf9166-64ee-4f3a-938e-7e68a6c30826/REPORT.md)
 - POLYINV26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/0bd4b9246d717501dab07d0e1a72240ac1023933/lab/factory/work/POLYINV26-A1/1309bd90-3446-41e1-a1bf-96e4db8afb5f/REPORT.md)
 - BIJDIV26-A1-R-bf16e6b0-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/88a8a87b33acfe585c28d61235484564e755f4ca/lab/factory/decisions/BIJDIV26-A1-R-bf16e6b0-S/4697f0b6-e7b2-474b-8cba-f12450328be5/REPORT.md)
-- BIJDIV26-A1-R-bf16e6b0: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/cf1a8c4003a66993980c4453878691aeee7f8478/lab/factory/reviews/BIJDIV26-A1-R-bf16e6b0/6825c77e-b8d0-456b-8b9c-3cd99d57019a/REPORT.md)
 
 ## Pending proposals / opportunity
 Gate: approved
@@ -34,7 +34,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 672, 'cancelled': 4, 'running': 1}.
+Task status counts: {'completed': 673, 'cancelled': 4, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

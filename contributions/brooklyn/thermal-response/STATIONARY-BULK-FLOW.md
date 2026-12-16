@@ -56,6 +56,9 @@ Every sum in (3) is finite. The frame moment bound gives
 
 These are bulk statements for finitely supported probes. They do not yet
 define a fixed-momentum spectral fiber or justify a real-frequency limit.
+The subsequent [bulk spectral-response note](BULK-SPECTRAL-RESPONSE.md)
+constructs a.e. scalar momentum fibers and their upper-half-plane response;
+it preserves the real-frequency and individual-momentum limitations.
 No ordered or pure phase, Gibbs-state uniqueness, pole, linewidth, kinetic
 limit or equality of information and propagation tensors follows here.
 
@@ -211,11 +214,11 @@ for all cylinder functions or all force components has been asserted.
 
 This completes the stationary bulk-flow and finite-probe scalar-domain
 construction. It creates a legitimate setting for bulk time correlations.
-To carry the earlier wavevector response estimate to this setting one
-must still construct the spatial spectral disintegration and justify its
-moment identities and response representation. A plane wave is not a
-finitely supported L^2(nu) observable. None of these steps alone resolves
-the near-real-frequency or selected-phase problem.
+The subsequent [bulk spectral-response note](BULK-SPECTRAL-RESPONSE.md)
+constructs the spatial spectral disintegration, moment identities and
+response representation. A plane wave is still not a finitely supported
+L^2(nu) observable, and the fibers have an a.e. momentum interpretation.
+The near-real-frequency and selected-phase problems remain open.
 
 Classical inputs are Prokhorov, Arzela-Ascoli, Lusin-Souslin and Stone.
 For the measurable-image/inverse step see Anush Tserunyan's

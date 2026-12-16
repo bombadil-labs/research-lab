@@ -25,8 +25,11 @@ Lanford-Lebowitz-Lieb existence theorem and verifies uniqueness in a
 linear spatial growth class, for almost every bulk equilibrium initial
 point. [STATIONARY-BULK-FLOW.md](STATIONARY-BULK-FLOW.md) constructs a
 measurable invariant bulk flow and proves the scalar generator-domain and
-force identities for finitely supported probes. Spatial spectral fibers,
-bulk wavevector response and the near-real-frequency problem remain open.
+force identities for finitely supported probes.
+[BULK-SPECTRAL-RESPONSE.md](BULK-SPECTRAL-RESPONSE.md) constructs scalar
+spatial/temporal spectral measures and bulk response densities at almost
+every momentum, carrying the bound to the stationary bulk state. The
+near-real-frequency and selected-phase problems remain open.
 
 ## Model and theorem
 

@@ -1,4 +1,4 @@
-# Every compatible phase of a regular rhythmic grid
+# Compatible rhythmic grids with supplied or inferred clocks
 
 Brooklyn Rose Ludlow proposed retaining all sufficiently explanatory rhythmic
 refittings, including finer subdivisions, rather than selecting one preferred
@@ -16,6 +16,21 @@ behavior. The implementation chooses the former as an explicit proposal;
 it is not the full original model. Timing widths, tolerance and minimum
 spacing are supplied model choices, not recovered perceptual constants or
 a reconstruction of an unseen source image.
+
+## Unknown clock, occupancy and correspondence
+
+[LATENT-CLOCK-COMPATIBILITY.md](LATENT-CLOCK-COMPATIBILITY.md) specifies a
+separate bounded-jitter model that infers all compatible constant clocks,
+phases, binary periodic patterns and event matchings from timestamp prefixes.
+`latent_clock.py` returns exact rational regions, including strict censoring
+boundaries and degenerate points, without a tempo mesh. A search budget stop
+returns `INCOMPLETE`, never an infeasibility claim.
+
+The new suite adds eleven tests, including 254 comparisons with a separately
+written generative oracle. All 28 current test methods pass. This extension
+is author-checked only; it has no independent review, real-recording result,
+calibrated noise model or implemented future-prediction/tracking algorithm.
+The note preserves the original question and gives a prefix ambiguity example.
 
 ## Gaussian affinity and certified phase covers
 
@@ -82,7 +97,8 @@ Run the Gaussian and original unit tests from the repository root:
 python -B -m unittest discover -s contributions/brooklyn/metric-refitting -p "test_*.py" -v
 ```
 
-Seventeen test methods pass, including eight Gaussian tests covering an
+The original and Gaussian suites have seventeen passing methods, including
+eight Gaussian tests covering an
 independent reciprocal-Taylor exponential bound, complete cover, cusp/seam
 extrema, retained equality, very large exponents, transformations and input
 validation. These finite controls supplement the enclosure proof; they do

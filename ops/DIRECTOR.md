@@ -1,12 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-16T19:45:04.240623+00:00; trusted main: 6201c816a848404744d12536bdba0eff50bea6e3; canonical revision: 2276
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/2f492e8ff832c9919e162d800f19ad8e1c9ffa12/lab/factory/POOL.json) · state updated 2026-12-16T19:43:56.138417Z
-Mode: running; approval gate: awaiting_selection
+Observed UTC: 2026-12-16T19:48:27.666224+00:00; trusted main: 6201c816a848404744d12536bdba0eff50bea6e3; canonical revision: 2278
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/7171600d4d05c45eaebc8556b036fb59b9e60607/lab/factory/POOL.json) · state updated 2026-12-16T19:47:33.972171Z
+Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
+| plan:online-zigzag-lift-survival-lookahead:W3-select-ZIGFUT26-A-r2276-20261216 / online-zigzag-lift-survival-lookahead | plan / ready | Can an online algorithm irrevocably maintain one labeled nonzero H1 interval representative across single maximal-face insertions/deletions on a fixed finite simplicial 1-skeleton over F2, knowing the interval survives t | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - RINGADDR26-A4-R-ed6fe5af-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/bf342ae23b793b696ffe92f6fb12537a910b00ed/lab/factory/decisions/RINGADDR26-A4-R-ed6fe5af-S/8ba5ebd9-9a4c-449c-89c9-639f7c19f78a/REPORT.md)
@@ -21,7 +22,7 @@ Mode: running; approval gate: awaiting_selection
 - RINGADDR26-A1-R-728cd319-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/1d8a68f108ce5ac3128a4088b50f9c8ba980b4a0/lab/factory/decisions/RINGADDR26-A1-R-728cd319-S/W1-RINGADDR26-synthesis-20261216-r2244/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: awaiting_selection
+Gate: approved
 - ZIGFUT26-A: Can an online algorithm irrevocably maintain one labeled nonzero H1 interval representative across single maximal-face insertions/deletions on a fixed finite simplicial 1-skeleton over F2, knowing the interval survives to a declared horizon but not the future edit sequence? Determine the lookahead o
 - RECIPFIELD26-A: On the full one-dimensional binary spin shift, which finite-neighborhood CA rules admit synchronous sign realization using only nearest-neighbor undirected reciprocal couplings, no bias or self-edge, with a translation-equivariant finite-window state-dependent edge function? For admissible rules, ca
 
@@ -32,8 +33,8 @@ Compact archived records may omit attempt timestamps. These are available-record
 Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).
 
 ## Operational health and decisions
-Active review debt: 0; unresolved effects: 2.
-Task status counts: {'completed': 680, 'cancelled': 4}.
+Active review debt: 0; unresolved effects: 1.
+Task status counts: {'completed': 680, 'cancelled': 4, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

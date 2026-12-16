@@ -173,8 +173,10 @@ theorem is a dependency of this elementary feasibility algorithm.
 
 Requested lab check: same-history completeness, finite bounds, strict face
 projection, omission/censoring semantics and sound partial-result handling.
-No formal build, independent lab assessment, novel general theorem, recording,
-listening or physical timing result is claimed. Previously examined recordings
-cannot serve as untouched confirmation. Next freeze a held-out prediction
-score and data protocol; varying tempo, future extras, audio event extraction,
-perceptual complexity and the full rhythmic grammar remain separate questions.
+No formal build, independent lab assessment, novel general theorem, listening
+or physical timing result is claimed. The subsequent
+[frozen annotation experiment](FORECAST-EVALUATION.md) supplies a scoped
+real-recording check with poor event coverage; it does not validate the model.
+Previously examined recordings cannot serve as untouched confirmation.
+Varying tempo, future extras, audio event extraction, perceptual complexity
+and the full rhythmic grammar remain separate questions.

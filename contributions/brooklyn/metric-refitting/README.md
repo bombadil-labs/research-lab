@@ -45,8 +45,15 @@ it cannot certify an outer forecast or minimax bound.
 All 38 current test methods pass, including ten forecast methods, 525 exact
 fixed-clock comparisons with a separate emission/deletion oracle, branch
 witness checks and strict-face controls. This is same-author preparation,
-not independent review or evidence of real musical prediction. Held-out
-prediction scoring and incremental tracking remain future work.
+not independent review or evidence of real musical prediction.
+
+The subsequent [frozen annotation experiment](FORECAST-EVALUATION.md) tests
+30 cases from ten newly inspected Groove MIDI recordings. It finds only two
+covered targets among twelve observed next events; eighteen other cases are
+right-censored. The favorable aggregate point loss is dominated by abstention
+penalties on empty prefixes, not successful event prediction. All outcomes,
+source selection and the unchanged protocol are supplied. The next modeling
+question is inactivity and articulation; incremental tracking remains separate.
 
 ## Gaussian affinity and certified phase covers
 

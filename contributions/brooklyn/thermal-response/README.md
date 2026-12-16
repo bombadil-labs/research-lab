@@ -16,6 +16,12 @@ exact uniform-mode oscillator by `O(|k|^2)`. This pays a finite-resolution respo
 estimate, **not** a real pole, selected bulk phase, propagation tensor or its
 equality with the independent information tensor.
 
+[BULK-GIBBS-LIMIT.md](BULK-GIBBS-LIMIT.md) constructs translation-invariant
+infinite-volume Gibbs states as periodic subsequential limits and carries
+the static scalar bounds to a bounded spatial spectral density. This
+author-checked extension does not select a pure phase or construct bulk
+dynamics; the near-real-frequency response problem remains open.
+
 ## Model and theorem
 
 Set lattice spacing and Boltzmann's constant to one. On
@@ -207,7 +213,7 @@ without freezing the frame or taking T to zero.
 - Static `S/T` is not automatically the zero-frequency retarded limit: a
   zero-frequency invariant component of rho_k contributes to S but is removed
   by the factor u^2 in (14).
-- No selected bulk Gibbs state, real nonzero-momentum pole, damping rate,
+- No selected pure bulk Gibbs phase, real nonzero-momentum pole, damping rate,
   twice-differentiable dispersion or interchange of limits is proved.
   Spectral concentration can coexist with a continuous distribution.
 - The unselected periodic state can have `<E>=0`, hence a zero mean calibrated

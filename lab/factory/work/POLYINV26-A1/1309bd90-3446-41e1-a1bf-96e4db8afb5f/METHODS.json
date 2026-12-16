@@ -1,0 +1,104 @@
+{
+  "schema": "research-method-bundle-v1",
+  "task_id": "POLYINV26-A1",
+  "question_id": "finite-local-additive-ca-discrepancy-image",
+  "retrieval": {
+    "outcome": "no-applicable-method",
+    "queries": [
+      "Rule 90 quadratic discrepancy peeling",
+      "finite local ANF inverse",
+      "degree-layer Laurent factorization and support"
+    ],
+    "catalog_ref": {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "5f6c53c0ab5feca77e2cf74ebaa7747cbf0aff31",
+      "path": "lab/factory/knowledge/METHODS.json"
+    },
+    "rationale": "Exact supported rule90-quadratic-discrepancy-peeling was retrieved and read, but its Rule90 quadratic guard does not hold for arbitrary scalar additive neighborhoods or all degrees. Used as restricted baseline/sanity check, not adopted general certificate."
+  },
+  "methods": [
+    {
+      "id": "scalar-additive-commutator-bounded-anf-inverse",
+      "title": "All-radius scalar additive commutator inverse by degree-layer Laurent factorization",
+      "kind": "algorithm",
+      "purpose": "Decide finite-local realizability of an exact Boolean discrepancy and construct its minimum-support nonlinear representative.",
+      "scope": "Full binary shift on Z^m, m finite >=1; fixed scalar additive finite E, at least two distinct shifts; one finite-local zero-preserving scalar translation-equivariant observer; finite zero-preserving target.",
+      "inputs": "Finite shift support P and target ANF H (or exact finite truth table).",
+      "outputs": "Unique nonlinear representative modulo additive maps, or finite inconsistent full-ANF system; zero target yields zero; pure shift handled separately.",
+      "procedure": "Use directional extrema of the mixed-shift Laurent kernel to bound every nonlinear source site in the eroded target box. Build all degree 2 through deg(H) squarefree monomial columns from this box and XOR their exact Boolean defects, retaining singleton and lower-degree collisions. Solve GF2 coefficients including all output rows; reject inconsistent; verify returned rule by exact expansion. Equivalently solve top orbit layer then descend by subtracting the entire exact defect.",
+      "concepts": [
+        "algebra",
+        "composition",
+        "graph-support"
+      ],
+      "aliases": [
+        "all-degree inverse Groovy",
+        "slot Laurent kernel",
+        "directional ANF support erosion"
+      ],
+      "preconditions": [
+        {
+          "key": "full_binary_shift",
+          "equals": true,
+          "meaning": "Independent Boolean sites on full Z^m shift."
+        },
+        {
+          "key": "finite_radius_scalar_observer",
+          "equals": true,
+          "meaning": "One finite-local zero-preserving scalar translation-equivariant observer."
+        },
+        {
+          "key": "nonmonomial_scalar_additive_base",
+          "equals": true,
+          "meaning": "Fixed scalar additive E with at least two distinct input shifts."
+        }
+      ],
+      "assumptions": [
+        "F2 squarefree ANF with independent sites, no finite-ring aliasing; finite lattice Laurent polynomial ring is a domain; exact coefficient parity."
+      ],
+      "limitations": [
+        "Written argument and bounded exact checks only, awaiting independent review; no formal proof verification or mathematical priority claim.",
+        "Scalar full binary shift only; no subshift, finite periodic lattice, hidden tracks, nonzero constants, state/time-dependent observer.",
+        "No polynomial complexity guarantee in sparse or compact input encoding; no measured performance or physical cost.",
+        "Partial primary-source audit; Rhodes principal part and other potential precedents need source comparison."
+      ],
+      "failure_modes": [
+        "Treating top-layer divisibility as full image membership",
+        "Dropping Boolean collision residues",
+        "Using quotient-site aliasing or non-scalar coefficients without proof",
+        "Confusing directional convex hull with exact support"
+      ],
+      "evidence_level": "written-argument",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "4142045b335b097bd9d2847d7b6d92ef87259d15",
+          "path": "lab/factory/work/POLYINV26-A1/1309bd90-3446-41e1-a1bf-96e4db8afb5f/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "b7dc1df7b0673958791836b5dd42aec7047d768d",
+          "path": "lab/factory/work/POLYINV26-A1/1309bd90-3446-41e1-a1bf-96e4db8afb5f/checks.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "6aa61d6bae39b96360b923c4db289fcfaa3c79d6",
+          "path": "lab/factory/work/POLYINV26-A1/1309bd90-3446-41e1-a1bf-96e4db8afb5f/replay.js"
+        }
+      ],
+      "mappings": [],
+      "algorithm_anchors": []
+    }
+  ],
+  "uses": [],
+  "assessments": [],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "no-change",
+    "rationale": "One new candidate operation and exact contrary cases are in the method and finding records; no separately validated transport contract or composition.",
+    "transitions": [],
+    "constraints": [],
+    "frontier": [],
+    "encounters": []
+  }
+}

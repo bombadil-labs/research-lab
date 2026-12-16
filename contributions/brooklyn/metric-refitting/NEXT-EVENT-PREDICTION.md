@@ -98,9 +98,11 @@ polygons, as proved in the prefix note. On a nonempty branch let
 
     a=inf(phi+jp), b=sup(phi+jp).
 
-They equal the minimum and maximum over the closed hull's vertices: a
-nonempty intersection of strict affine inequalities with a polytope is dense
-in that polytope, by mixing any closure point with a feasible point. The
+They equal the minimum and maximum over the closed hull's vertices. This
+retained polytope already satisfies every closed relaxation of a strict
+constraint. Mixing any point in it with a feasible point therefore satisfies
+all strict constraints and approaches that point. The feasible set is dense
+in this retained polytope. The
 projected time interval has endpoints max(C,a-eps) and b+eps. The lower
 endpoint is excluded when it equals C. Otherwise it is included exactly
 when the minimizing face has a feasible point; similarly the upper endpoint

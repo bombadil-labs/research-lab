@@ -5506,6 +5506,102 @@
       ]
     },
     {
+      "revision_id": "method:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+        "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json",
+        "method_id": "periodic-scalar-commutator-primary-orbit-membership",
+        "method_sha256": "3b7a423c2dfcb9d11323ee71383ab6087ebd7215c86a010089a4f3430787369d"
+      },
+      "method": {
+        "id": "periodic-scalar-commutator-primary-orbit-membership",
+        "title": "Scalar periodic commutator membership by primary splitting and twisted orbit constraints",
+        "purpose": "Decide existence of a zero-preserving equivariant whole-ring observer for an exact scalar additive target and construct one if feasible.",
+        "kind": "algorithm",
+        "scope": "Binary finite cyclic module F2[z]/(z^N-1), N>=2, scalar additive E=p(S), H=q(S), arbitrary whole-ring zero-preserving S-equivariant D, exact arithmetic.",
+        "inputs": "N and scalar polynomials p,q modulo z^N-1, exact finite field arithmetic.",
+        "outputs": "Existence verdict; representative output assignment extended to equivariant witness or inconsistent linear constraints; optional primary target ideal thresholds.",
+        "procedure": "Factor z^N-1 and restrict to primary components by CRT. Reject if q fails radical divisibility. In each component enumerate spatial orbit representatives x_r, periods l_r, E successor t(r) and twist a_r. Solve y_r in Fix(S^l_r), y_0=0, S^a_r y_t+E y_r=Hx_r simultaneously. On invertible components use cycle closure and propagate; on nilpotent components intersect affine incoming-child image sets and back-substitute. Sum component witnesses under CRT. For target ideal threshold tests use divisibility generators f^j rather than unrelated target enumeration.",
+        "concepts": [
+          "algebra",
+          "composition",
+          "graph-support"
+        ],
+        "aliases": [
+          "periodic Groovy inverse",
+          "twisted orbit membership",
+          "primary factor target ideal"
+        ],
+        "preconditions": [
+          {
+            "key": "finite_binary_cyclic_module",
+            "equals": true,
+            "meaning": "Finite scalar binary ring with cyclic shift."
+          },
+          {
+            "key": "scalar_additive_base_and_target",
+            "equals": true,
+            "meaning": "E and H polynomials in the cyclic shift."
+          },
+          {
+            "key": "whole_ring_equivariant_observer",
+            "equals": true,
+            "meaning": "No extra locality restriction, zero preserving and S-equivariant."
+          }
+        ],
+        "assumptions": [
+          "Translation-equivariance and zero preservation; scalar cyclic module; additive E and H commute with S; all spatial stabilizers enforced."
+        ],
+        "limitations": [
+          "Written argument and bounded exact tests awaiting independent review; partial source audit, no priority claim.",
+          "Sharp width N applies to E=I+S and realizable nonzero additive targets; existence H=E iff nilpotent in the cyclic scalar setting only.",
+          "Exact orbit equations can require exponentially many states; no polynomial complexity or uniform local observer claim.",
+          "General primary valuation thresholds beyond the radical lower bound and nilpotent multiple-of-p upper bound remain unclassified."
+        ],
+        "failure_modes": [
+          "Dropping stabilizer constraints or conflating chosen orbit twist with a unique shift.",
+          "Checking only temporal cycle equations when transient branches remain.",
+          "Assuming arbitrary nonlinear D decomposes or CRT preserves local observation width.",
+          "Equating finite exact solve or representative compression with polynomial complexity."
+        ],
+        "evidence_level": "written-argument",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
+            "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
+            "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/orbit.py"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "6b1d9514735fe41886977c57f73708fe14d1fbbe",
+            "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/WIDTH-CHECKPOINT.md"
+          }
+        ],
+        "mappings": [],
+        "algorithm_anchors": []
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json"
+        },
+        "task_id": "RINGADDR26-A1",
+        "contributors": [
+          "W3"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "revision_id": "method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52",
       "definition_ref": {
         "repository": "bombadil-labs/ym-frontier-lab",
@@ -17650,6 +17746,101 @@
         "authority": "advisory-only"
       },
       {
+        "id": "operation-card:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b",
+        "method_revision_id": "method:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b",
+        "definition_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json",
+          "method_id": "periodic-scalar-commutator-primary-orbit-membership",
+          "method_sha256": "3b7a423c2dfcb9d11323ee71383ab6087ebd7215c86a010089a4f3430787369d"
+        },
+        "title": "Scalar periodic commutator membership by primary splitting and twisted orbit constraints",
+        "method_kind": "algorithm",
+        "purpose": "Decide existence of a zero-preserving equivariant whole-ring observer for an exact scalar additive target and construct one if feasible.",
+        "scope": "Binary finite cyclic module F2[z]/(z^N-1), N>=2, scalar additive E=p(S), H=q(S), arbitrary whole-ring zero-preserving S-equivariant D, exact arithmetic.",
+        "inputs": "N and scalar polynomials p,q modulo z^N-1, exact finite field arithmetic.",
+        "outputs": "Existence verdict; representative output assignment extended to equivariant witness or inconsistent linear constraints; optional primary target ideal thresholds.",
+        "procedure": "Factor z^N-1 and restrict to primary components by CRT. Reject if q fails radical divisibility. In each component enumerate spatial orbit representatives x_r, periods l_r, E successor t(r) and twist a_r. Solve y_r in Fix(S^l_r), y_0=0, S^a_r y_t+E y_r=Hx_r simultaneously. On invertible components use cycle closure and propagate; on nilpotent components intersect affine incoming-child image sets and back-substitute. Sum component witnesses under CRT. For target ideal threshold tests use divisibility generators f^j rather than unrelated target enumeration.",
+        "preconditions": [
+          {
+            "key": "finite_binary_cyclic_module",
+            "equals": true,
+            "meaning": "Finite scalar binary ring with cyclic shift."
+          },
+          {
+            "key": "scalar_additive_base_and_target",
+            "equals": true,
+            "meaning": "E and H polynomials in the cyclic shift."
+          },
+          {
+            "key": "whole_ring_equivariant_observer",
+            "equals": true,
+            "meaning": "No extra locality restriction, zero preserving and S-equivariant."
+          }
+        ],
+        "assumptions": [
+          "Translation-equivariance and zero preservation; scalar cyclic module; additive E and H commute with S; all spatial stabilizers enforced."
+        ],
+        "limitations": [
+          "Written argument and bounded exact tests awaiting independent review; partial source audit, no priority claim.",
+          "Sharp width N applies to E=I+S and realizable nonzero additive targets; existence H=E iff nilpotent in the cyclic scalar setting only.",
+          "Exact orbit equations can require exponentially many states; no polynomial complexity or uniform local observer claim.",
+          "General primary valuation thresholds beyond the radical lower bound and nilpotent multiple-of-p upper bound remain unclassified."
+        ],
+        "failure_modes": [
+          "Dropping stabilizer constraints or conflating chosen orbit twist with a unique shift.",
+          "Checking only temporal cycle equations when transient branches remain.",
+          "Assuming arbitrary nonlinear D decomposes or CRT preserves local observation width.",
+          "Equating finite exact solve or representative compression with polynomial complexity."
+        ],
+        "context_concepts": [
+          "algebra",
+          "composition",
+          "graph-support"
+        ],
+        "mappings": [],
+        "transports": [],
+        "composition": null,
+        "revision_of": null,
+        "revision_relation": null,
+        "method_review_state": "unassessed-extraction",
+        "evidence_level": "written-argument",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
+            "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
+            "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/orbit.py"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "6b1d9514735fe41886977c57f73708fe14d1fbbe",
+            "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/WIDTH-CHECKPOINT.md"
+          }
+        ],
+        "origin": {
+          "artifact": {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+            "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json"
+          },
+          "task_id": "RINGADDR26-A1",
+          "contributors": [
+            "W3"
+          ],
+          "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+        },
+        "assessment_ids": [],
+        "use_ids": [],
+        "projection": "exact-method-view",
+        "authority": "advisory-only"
+      },
+      {
         "id": "operation-card:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52",
         "method_revision_id": "method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52",
         "definition_ref": {
@@ -19748,7 +19939,7 @@
         "authority": "advisory-only"
       }
     ],
-    "content_sha256": "e6b4da218097f89a5a5a81654001dc862485f7603675b64b581d5a0f24d90b11"
+    "content_sha256": "932d24ae3c593b130591f21ce41c6159726fd0317d60cb7b625a799b66b73eba"
   },
-  "content_sha256": "8964eae7ef37f824f35f5b379f3f585a9c51bfc601833a01c84f5c6b4c55c732"
+  "content_sha256": "5595235c69ad990dc29faaa722f29c0691ce8112aa3fce2f353fa91cd94ce347"
 }

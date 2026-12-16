@@ -33,8 +33,18 @@ def next_phase(phase, bit, top):
     return 4+bit
 
 
-def graph(phase, bit):
+def image_core(s):
+    return not ((s >> 1) & 1) or (s & 1) == 1-((s >> 3) & 1)
+
+
+def image_pair(s,u):
+    return not ((u >> 3) & 1) or ((u >> 2) & 1) != ((s >> 1) & 1)
+
+
+def graph(phase, bit, one_step_image=False):
     cores = (3,7) if phase == 0 else tuple(range(16))
+    if one_step_image:
+        cores = tuple(s for s in cores if image_core(s))
     starts = {(s,transition(s,bit)) for s in cores
               if next_phase(phase,bit,s) is not None}
     need(bool(starts), 'empty start set')
@@ -46,7 +56,12 @@ def graph(phase, bit):
         for u in cores:
             if phase == 0 and s == u == 3:
                 continue
+            if one_step_image and not image_pair(s,u):
+                continue
             nxt = (u,transition(u,s & 1))
+            if one_step_image:
+                need(image_core(t) and image_core(nxt[1]) and image_pair(t,nxt[1]),
+                     'image restriction not preserved')
             edges.add((pair,nxt))
             if nxt not in reachable:
                 reachable.add(nxt)
@@ -54,7 +69,7 @@ def graph(phase, bit):
     return destination, edges
 
 
-def verify(certificate):
+def verify(certificate, one_step_image=False):
     total = defaultdict(int)
     initial_balance = defaultdict(int)
     initial_mass = 0
@@ -72,7 +87,7 @@ def verify(certificate):
         need(type(phase) is int and 0 <= phase <= 5 and bit in (0,1), 'invalid monitor')
         need((phase,bit) not in groups, 'duplicate flow group')
         groups.add((phase,bit))
-        destination, edges = graph(phase,bit)
+        destination, edges = graph(phase,bit,one_step_image)
         balance = defaultdict(int)
         for s,t,u,z,m in flow['edges']:
             need(type(m) is int and m > 0, 'nonpositive or noninteger weight')
@@ -89,26 +104,30 @@ def verify(certificate):
     need(count == 42 and len(groups) == 8, 'unexpected certificate size')
     return {'passed':True, 'transition_edges':count, 'transition_flows':len(groups),
             'initial_mass':initial_mass, 'identity':'sum(flow changes) = I - 4*B_done1(0,0)',
-            'conclusion':'The declared all-state potential cannot have any positive initial slope.'}
+            'class':'one-step-image restricted' if one_step_image else 'all-state',
+            'conclusion':'The declared potential class cannot have any positive initial slope.'}
 
 
 def main():
     certificate = json.loads(Path(__file__).with_name('certificate.json').read_text(encoding='utf-8'))
     result = verify(certificate)
-    for fault in ('weight','wiring'):
-        broken = deepcopy(certificate)
-        edge = broken['transition_flows'][0]['edges'][0]
-        if fault == 'weight':
-            edge[-1] += 1
-        else:
-            edge[3] ^= 1
-        try:
-            verify(broken)
-        except ValueError:
-            pass
-        else:
-            raise RuntimeError('corrupted '+fault+' certificate accepted')
-    result['corruption_controls'] = ['changed weight rejected','changed wiring rejected']
+    result['one_step_image'] = verify(certificate,one_step_image=True)
+    for restricted in (False,True):
+        for fault in ('weight','wiring'):
+            broken = deepcopy(certificate)
+            edge = broken['transition_flows'][0]['edges'][0]
+            if fault == 'weight':
+                edge[-1] += 1
+            else:
+                edge[3] ^= 1
+            try:
+                verify(broken,restricted)
+            except ValueError:
+                pass
+            else:
+                raise RuntimeError('corrupted '+fault+' certificate accepted')
+    result['corruption_controls'] = ['changed weight rejected in both classes',
+                                     'changed wiring rejected in both classes']
     print(json.dumps(result,indent=2))
 
 

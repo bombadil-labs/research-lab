@@ -6,6 +6,8 @@ The unrestricted intermediate-state version of that proposal fails: **no
 nearest-neighbor additive potential in the class below can have a positive
 initial charge per ancestry layer.** An exact integer circulation certificate
 proves this for real coefficients, not just rational search candidates.
+The same certificate also survives restricting intermediate stacks to the
+exact one-step image under arbitrary top input, as proved below.
 
 The obstruction concerns the specified proof method. It does not disprove the
 ancestry inequality, exclude potentials on a restricted reachable-state space,
@@ -125,6 +127,50 @@ No A or C table, finite per-step bound, numerical tolerance or unbounded
 computation occurs in the final certificate. In particular, reducing the
 desired positive slope below 3 does not repair this all-state ansatz.
 
+## The exact one-step image does not remove the obstruction
+
+One natural repair is to remove states that cannot occur after even one
+spatial column update. This restriction can be characterized exactly for
+every stack height, with the top input allowed to be either bit.
+
+Write a target core as (A,B,C,D). A word of target cores is in that image
+if and only if
+
+    C=1 implies D=1-A                    [each core],
+    A_j=1 implies B_j=1-C_(j-1)         [each adjacent pair, j>=2].
+
+Necessity follows directly from the update: the old second/fourth bits become
+A,C, and the lower layer's input is the old upper fourth bit, hence the new
+upper C. For sufficiency choose q_top=0 if A_1=0, otherwise q_top=1-B_1.
+For layer j let q_j=q_top at the top and q_j=C_(j-1) below. A preimage core is
+
+    (a,A,c,C),
+    a = B XOR q_j if A=0, otherwise 0,
+    c = D XOR A   if C=0, otherwise 0.
+
+Substitution gives the desired target. This is a construction for arbitrary
+height, not a claim inferred from finite enumeration. The language contains
+12 cores (excluding 2,6,11,15) and 108 allowed adjacent pairs. It contains all
+legal initial stacks and the zero stack, and every column update maps into
+it. It is therefore a sound invariant of the actual computation. It is NOT
+the exact set reachable from initial stacks, a phase-sensitive image, or an
+intersection over arbitrarily many past columns.
+
+Now require the potential inequalities only on this language, with the same
+monitor and initial/terminal conditions. Build the vertical transition graphs
+using only its allowed cores and adjacent pairs, retaining reachability from
+the permitted top vertices. All 42 certificate edges still occur in those
+restricted graphs and still form the same eight circulations. Their repeated
+cycles give allowed image-language stack transitions of unbounded height.
+The same integer identity therefore rules out a positive slope for this
+restricted potential class too. No new LP is needed.
+
+The extended public checker verifies both classes. A separate same-author
+diagnostic checked all 512 literal pair/input updates, exact image equality
+at heights one through three (12,108,972 words), and the constructive preimage
+for all 1,092 such words. Those checks support the implementation; the displayed
+preimage formula and circulation argument supply the all-height proof.
+
 ## Check the certificate
 
 Run from this directory:
@@ -140,7 +186,8 @@ core using literal Rule 30 truth-table lookup, checks every edge and top-start
 reachability, checks circulation balance, and cancels every B coefficient
 using integers. It imports neither a solver nor the LP generator. It also
 rejects deliberately changed weights and wiring. Expected: 8 transition flows,
-42 edges, initial mass 4, and both corruption controls rejected.
+42 edges and initial mass 4 in both classes, with changed-weight and
+changed-wiring controls rejected in each class.
 
 Discovery used a frozen 3,976-variable, 8,988-inequality rational LP encoding
 all-height path constraints with auxiliary graph potentials. Installed SciPy
@@ -161,8 +208,9 @@ was performed. The public certificate checker was run on the final files.
 
 ## What to do with the obstruction
 
-Do not repeat the same unrestricted LP with a smaller positive charge or a
-larger finite-height census. A continuation needs justified restrictions on
+Do not repeat the same unrestricted LP, the arbitrary-input one-step image
+restriction, a smaller positive charge or a larger finite-height census.
+A continuation needs further justified restrictions on
 reachable intermediate stacks, a richer potential/monitor, or another proof
 mechanism. The flows are vertical cycle combinations in an all-state model;
 they are not a physical Rule 30 orbit or an AW counterexample. Whether a
@@ -190,7 +238,9 @@ remain unknown. The self-contained definitions above suffice for this claim.
 In session codex:01a21a8d-14b0-72a2-be27-b5ea53bd5d7a, /root derived the stack
 alignment and explicit monitor, implemented the recognizer and forward checks,
 froze/generated the LP, extracted the dual/circulation certificate, and wrote
-this proof and verifier. The verifier is separately implemented by the same
+this proof and verifier. The same author subsequently derived the exact
+one-step image and checked that the circulation obstruction survives it.
+The verifier is separately implemented by the same
 author, not an independent assessment. Classical shortest-path potentials,
 Farkas certificates and cycle decomposition are the mathematical tools; no
 novelty claim for those tools or recent-AI-theorem dependence is made.

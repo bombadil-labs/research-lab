@@ -1,12 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-16T00:08:23.041764+00:00; trusted main: 49921ca8e257a49736661c58307d6d78ee083b72; canonical revision: 2216
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/2a23925a81a16bac978896e45d66c6b45bdf0ac5/lab/factory/POOL.json) · state updated 2026-12-16T00:07:27.007248Z
-Mode: running; approval gate: awaiting_selection
+Observed UTC: 2026-12-16T00:22:47.270987+00:00; trusted main: 49921ca8e257a49736661c58307d6d78ee083b72; canonical revision: 2218
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/2fbd1bd9cb0614ec4ede6a8c412ef4a4932d4659/lab/factory/POOL.json) · state updated 2026-12-16T00:21:47.923839Z
+Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
+| plan:finite-local-additive-ca-discrepancy-image:W2-select-POLYINV26-A-r2216-20261216 / finite-local-additive-ca-discrepancy-image | plan / ready | On the full two-sided binary shift, or finite-dimensional integer lattice with finite neighborhoods, fix a scalar additive CA E with a nonzero finite Laurent polynomial containing at least two distinct shifts. For zero-p | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - BIJDIV26-A1-R-bf16e6b0-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/88a8a87b33acfe585c28d61235484564e755f4ca/lab/factory/decisions/BIJDIV26-A1-R-bf16e6b0-S/4697f0b6-e7b2-474b-8cba-f12450328be5/REPORT.md)
@@ -21,7 +22,7 @@ Mode: running; approval gate: awaiting_selection
 - ODDNOISE26-A1-R-a989d315-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/49c328c170dd5469ee773abe8c505f24c03fc522/lab/factory/decisions/ODDNOISE26-A1-R-a989d315-S/90679bb6-6f89-4241-803b-b8e4948c6735/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: awaiting_selection
+Gate: approved
 - POLYINV26-A: On the full two-sided binary shift, or finite-dimensional integer lattice with finite neighborhoods, fix a scalar additive CA E with a nonzero finite Laurent polynomial containing at least two distinct shifts. For zero-preserving scalar shift-equivariant finite-local D, can the image of G_E(D)=DE+ED
 - MULTIANC26-A: For a finite abstract simplicial 2-complex with old edge incidence at most three and retained 1-skeleton, delete a specified set of k maximal triangles, preserve the supplied compatible H1 lift contract over F2, and minimize ordinary surviving-edge support change without protection or nonuniform cos
 
@@ -32,8 +33,8 @@ Compact archived records may omit attempt timestamps. These are available-record
 Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).
 
 ## Operational health and decisions
-Active review debt: 0; unresolved effects: 2.
-Task status counts: {'completed': 661, 'cancelled': 4}.
+Active review debt: 0; unresolved effects: 1.
+Task status counts: {'completed': 661, 'cancelled': 4, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

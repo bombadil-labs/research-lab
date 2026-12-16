@@ -1,0 +1,104 @@
+{
+  "schema": "research-method-bundle-v1",
+  "task_id": "RINGADDR26-A1",
+  "question_id": "periodic-commutator-address-versus-local-lift",
+  "retrieval": {
+    "outcome": "candidates-found",
+    "queries": [
+      "finite local additive CA commutator inverse",
+      "periodic quotient versus full shift",
+      "stabilizer orbit and exact membership"
+    ],
+    "catalog_ref": {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "793edac7d9d3338512021b9627557f124970057b",
+      "path": "lab/factory/knowledge/METHODS.json"
+    },
+    "rationale": "Retrieved full-shift scalar-additive-commutator-bounded-anf-inverse; its guard fails on the quotient directly, but its no-additive-target corollary applies after injective unwrapping of a sub-whole-ring composed interval. Cited the exact original proof for that contradiction. New orbit/primary criterion is independently derived author work, not a review."
+  },
+  "methods": [
+    {
+      "id": "periodic-scalar-commutator-primary-orbit-membership",
+      "title": "Scalar periodic commutator membership by primary splitting and twisted orbit constraints",
+      "purpose": "Decide existence of a zero-preserving equivariant whole-ring observer for an exact scalar additive target and construct one if feasible.",
+      "kind": "algorithm",
+      "scope": "Binary finite cyclic module F2[z]/(z^N-1), N>=2, scalar additive E=p(S), H=q(S), arbitrary whole-ring zero-preserving S-equivariant D, exact arithmetic.",
+      "inputs": "N and scalar polynomials p,q modulo z^N-1, exact finite field arithmetic.",
+      "outputs": "Existence verdict; representative output assignment extended to equivariant witness or inconsistent linear constraints; optional primary target ideal thresholds.",
+      "procedure": "Factor z^N-1 and restrict to primary components by CRT. Reject if q fails radical divisibility. In each component enumerate spatial orbit representatives x_r, periods l_r, E successor t(r) and twist a_r. Solve y_r in Fix(S^l_r), y_0=0, S^a_r y_t+E y_r=Hx_r simultaneously. On invertible components use cycle closure and propagate; on nilpotent components intersect affine incoming-child image sets and back-substitute. Sum component witnesses under CRT. For target ideal threshold tests use divisibility generators f^j rather than unrelated target enumeration.",
+      "concepts": [
+        "algebra",
+        "composition",
+        "graph-support"
+      ],
+      "aliases": [
+        "periodic Groovy inverse",
+        "twisted orbit membership",
+        "primary factor target ideal"
+      ],
+      "preconditions": [
+        {
+          "key": "finite_binary_cyclic_module",
+          "equals": true,
+          "meaning": "Finite scalar binary ring with cyclic shift."
+        },
+        {
+          "key": "scalar_additive_base_and_target",
+          "equals": true,
+          "meaning": "E and H polynomials in the cyclic shift."
+        },
+        {
+          "key": "whole_ring_equivariant_observer",
+          "equals": true,
+          "meaning": "No extra locality restriction, zero preserving and S-equivariant."
+        }
+      ],
+      "assumptions": [
+        "Translation-equivariance and zero preservation; scalar cyclic module; additive E and H commute with S; all spatial stabilizers enforced."
+      ],
+      "limitations": [
+        "Written argument and bounded exact tests awaiting independent review; partial source audit, no priority claim.",
+        "Sharp width N applies to E=I+S and realizable nonzero additive targets; existence H=E iff nilpotent in the cyclic scalar setting only.",
+        "Exact orbit equations can require exponentially many states; no polynomial complexity or uniform local observer claim.",
+        "General primary valuation thresholds beyond the radical lower bound and nilpotent multiple-of-p upper bound remain unclassified."
+      ],
+      "failure_modes": [
+        "Dropping stabilizer constraints or conflating chosen orbit twist with a unique shift.",
+        "Checking only temporal cycle equations when transient branches remain.",
+        "Assuming arbitrary nonlinear D decomposes or CRT preserves local observation width.",
+        "Equating finite exact solve or representative compression with polynomial complexity."
+      ],
+      "evidence_level": "written-argument",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/orbit.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "6b1d9514735fe41886977c57f73708fe14d1fbbe",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/WIDTH-CHECKPOINT.md"
+        }
+      ],
+      "mappings": [],
+      "algorithm_anchors": []
+    }
+  ],
+  "uses": [],
+  "assessments": [],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "no-change",
+    "rationale": "New scoped candidate definition and contrary evidence recorded; no assessed cross-domain transport, composition or performance claim. Full-shift method is cited only under the injective lift guard, not adopted as quotient solver.",
+    "transitions": [],
+    "constraints": [],
+    "frontier": [],
+    "encounters": []
+  }
+}

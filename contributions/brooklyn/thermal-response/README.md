@@ -19,8 +19,12 @@ equality with the independent information tensor.
 [BULK-GIBBS-LIMIT.md](BULK-GIBBS-LIMIT.md) constructs translation-invariant
 infinite-volume Gibbs states as periodic subsequential limits and carries
 the static scalar bounds to a bounded spatial spectral density. This
-author-checked extension does not select a pure phase or construct bulk
-dynamics; the near-real-frequency response problem remains open.
+author-checked extension does not select a pure phase.
+[BULK-TRAJECTORIES.md](BULK-TRAJECTORIES.md) then applies the classical
+Lanford-Lebowitz-Lieb existence theorem and verifies uniqueness in a
+linear spatial growth class, for almost every bulk equilibrium initial
+point. Measurable stationary flow, bulk response and the near-real-frequency
+problem remain separate construction and analysis obligations.
 
 ## Model and theorem
 

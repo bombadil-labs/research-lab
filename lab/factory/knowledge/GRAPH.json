@@ -3789,6 +3789,15 @@
       }
     },
     {
+      "id": "artifact:ec8566dd3b932a36fb82c795d4bfe85e612c0bce7a6f32e90b8de2cdc7e5e2cc",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "6fb00e9e03c470d02f28ac27f7ae038176957cc8",
+        "path": "lab/factory/work/RINGADDR26-A2/W2-RINGADDR26-A2-20261216-r2247/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:ecb148034c6d1dfea324e606af8bf7c63cd1d4c93fcd6e7b6f522b5fa68e596c",
       "kind": "ArtifactRevision",
       "ref": {
@@ -10589,6 +10598,36 @@
       ]
     },
     {
+      "id": "claim:44b27309a8e23fbefb973a121e76a7cc2ef7ed51a49ca83b51bf2395cd8c3b88",
+      "kind": "ClaimRevision",
+      "logical_id": "RINGADDR26-A2-unit-threshold",
+      "statement": "For a unit p in F2[z]/f^e, e a power of two, j_f=max({0} union {min(l,c_l+l-r_l): L_l odd}), where r_l is the least power of two >=l, L_l the order of p modulo <z> in the unit group mod f^l, and c_l the lifted valuation of p^L_l+z^A_l in the full primary ring.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Binary scalar primary cyclic component, arbitrary zero-preserving shift-equivariant whole-component observer, unit p"
+      },
+      "assumptions": [
+        "f irreducible divides z^m-1 for odd m; e is a power of two; exact arithmetic"
+      ],
+      "limitations": [
+        "Written proof and author controls, independent review pending.",
+        "General nilpotent thresholds outside proved families remain open; no assertion of sufficient transient bounds.",
+        "No polynomial complexity, locality, or priority claim; subgroup enumeration may be exponential in factor degree."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "19e4ecf7b69058ed3b3d3a14876bc1c71f363f3e",
+          "path": "lab/factory/work/RINGADDR26-A2/W2-RINGADDR26-A2-20261216-r2247/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "8ccf30f9f3dc159c37083b3a3af25700a2bfad36",
+          "path": "lab/factory/work/RINGADDR26-A2/W2-RINGADDR26-A2-20261216-r2247/controls.js"
+        }
+      ]
+    },
+    {
       "id": "claim:45c45d41f1c2c6346dc76a6d67810b24b4067cf08ef78ed3e7e460ba265c69b2",
       "kind": "ClaimRevision",
       "logical_id": "AR26-closed-seed-refinement-failure",
@@ -12461,6 +12500,36 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "49bb528419635b08f5713a3978bfc35e19c87e44",
           "path": "lab/factory/work/GAUSSBUDGET26-A1/W1-GAUSSBUDGET26-A1-20261207T2207Z-v1/SOURCE_MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:697202cd34b24768a4b05b3ac3b68519d211045d7c6b9496fe7605a791d5bbe0",
+      "kind": "ClaimRevision",
+      "logical_id": "RINGADDR26-A2-nilpotent-bounds",
+      "statement": "For a=v_f(p)>0, highest power of two <=a is a lower bound on j_f and a is an upper bound; equality for a a power of two or a=e-1. General nilpotent sufficiency remains open.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Same primary component, nilpotent p"
+      },
+      "assumptions": [
+        "Zero-preserving equivariant observers"
+      ],
+      "limitations": [
+        "Written proof and author controls, independent review pending.",
+        "General nilpotent thresholds outside proved families remain open; no assertion of sufficient transient bounds.",
+        "No polynomial complexity, locality, or priority claim; subgroup enumeration may be exponential in factor degree."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "19e4ecf7b69058ed3b3d3a14876bc1c71f363f3e",
+          "path": "lab/factory/work/RINGADDR26-A2/W2-RINGADDR26-A2-20261216-r2247/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "8ccf30f9f3dc159c37083b3a3af25700a2bfad36",
+          "path": "lab/factory/work/RINGADDR26-A2/W2-RINGADDR26-A2-20261216-r2247/controls.js"
         }
       ]
     },
@@ -17149,6 +17218,36 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "99ed321077b93110fd7b886df7b7e148749267ba",
           "path": "lab/factory/work/JOINLAB26-A1/W1-JOINLAB26-A1-20261204-r1277-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:bf97b949e132542f1f0621e091ee0d1cd0915bfaee7aacf8afaa93422d7c4007",
+      "kind": "ClaimRevision",
+      "logical_id": "RINGADDR26-A2-unit-valuation-counterexample",
+      "statement": "On f=z+1,e=4, units p=1 and p=1+f^3 have thresholds 4 and 2 respectively; 113 predicted primary thresholds agree with direct vector truth-map elimination across seven small carriers.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Exact small primary ring controls listed in controls.js"
+      },
+      "assumptions": [
+        "Parent ideal closure"
+      ],
+      "limitations": [
+        "Written proof and author controls, independent review pending.",
+        "General nilpotent thresholds outside proved families remain open; no assertion of sufficient transient bounds.",
+        "No polynomial complexity, locality, or priority claim; subgroup enumeration may be exponential in factor degree."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "19e4ecf7b69058ed3b3d3a14876bc1c71f363f3e",
+          "path": "lab/factory/work/RINGADDR26-A2/W2-RINGADDR26-A2-20261216-r2247/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "8ccf30f9f3dc159c37083b3a3af25700a2bfad36",
+          "path": "lab/factory/work/RINGADDR26-A2/W2-RINGADDR26-A2-20261216-r2247/controls.js"
         }
       ]
     },
@@ -32181,7 +32280,9 @@
       "assessment_ids": [
         "assessment:cf3ead3b985d39d706a2940ff7026345c5a7b0c555bf77f8962b4f06adf23251"
       ],
-      "use_ids": [],
+      "use_ids": [
+        "use:7337f9c82f8fac7fd0f02e14ba696cd6b206a4317cf1563f7090cbe8763f6b6f"
+      ],
       "projection": "exact-method-view",
       "authority": "advisory-only"
     },
@@ -38819,6 +38920,79 @@
     },
     {
       "kind": "MethodUse",
+      "id": "use:7337f9c82f8fac7fd0f02e14ba696cd6b206a4317cf1563f7090cbe8763f6b6f",
+      "use": {
+        "id": "RINGADDR26-A2-parent-orbit-reference",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json",
+          "method_id": "periodic-scalar-commutator-primary-orbit-membership",
+          "method_sha256": "3b7a423c2dfcb9d11323ee71383ab6087ebd7215c86a010089a4f3430787369d"
+        },
+        "selection": "selected",
+        "use_mode": "reference",
+        "outcome": "useful-positive",
+        "rationale": "Parent cycle and primary ideal criterion supplies exact baseline; new annihilator-stratum reduction and direct vector controls derived here, not independent review.",
+        "scope": "A2 primary unit threshold and nilpotent bounds",
+        "context": {
+          "finite_binary_cyclic_module": true,
+          "scalar_additive_base_and_target": true,
+          "whole_ring_equivariant_observer": true
+        },
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "19e4ecf7b69058ed3b3d3a14876bc1c71f363f3e",
+            "path": "lab/factory/work/RINGADDR26-A2/W2-RINGADDR26-A2-20261216-r2247/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "8ccf30f9f3dc159c37083b3a3af25700a2bfad36",
+            "path": "lab/factory/work/RINGADDR26-A2/W2-RINGADDR26-A2-20261216-r2247/controls.js"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": null
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "6fb00e9e03c470d02f28ac27f7ae038176957cc8",
+          "path": "lab/factory/work/RINGADDR26-A2/W2-RINGADDR26-A2-20261216-r2247/METHODS.json"
+        },
+        "task_id": "RINGADDR26-A2",
+        "contributors": [
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "conditions-satisfied",
+        "mismatched": [],
+        "unknown": []
+      }
+    },
+    {
+      "kind": "MethodUse",
       "id": "use:73d0d53ea7af81afe1126009afbde1d52433cac315f55d0b43121fe8f1497f6a",
       "use": {
         "id": "ctc26-comparison-7",
@@ -44472,6 +44646,30 @@
           "path": "lab/factory/health/reconcile-weekly-20261121/HEALTH-weekly-20261124T0441Z/REPORT.md"
         }
       ]
+    },
+    {
+      "id": "assertion:232dc798d10ac5d7d3fc54ef43cb6441287eb363fce89449ba4fad1f054355ba",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:44b27309a8e23fbefb973a121e76a7cc2ef7ed51a49ca83b51bf2395cd8c3b88"
+        ],
+        "artifact": [
+          "artifact:ec8566dd3b932a36fb82c795d4bfe85e612c0bce7a6f32e90b8de2cdc7e5e2cc"
+        ],
+        "question": [
+          "question:periodic-commutator-address-versus-local-lift"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "6fb00e9e03c470d02f28ac27f7ae038176957cc8",
+        "path": "lab/factory/work/RINGADDR26-A2/W2-RINGADDR26-A2-20261216-r2247/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-16T10:27:18.501475Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:233293661a82241e61f26a14a8a9b3e71d423b870f72507197a9530d3c5e9926",
@@ -60146,6 +60344,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:a8c79663416e4b67303e19c4548df5791ff5003ad8830e337f2cba4eae86f3a5",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:697202cd34b24768a4b05b3ac3b68519d211045d7c6b9496fe7605a791d5bbe0"
+        ],
+        "artifact": [
+          "artifact:ec8566dd3b932a36fb82c795d4bfe85e612c0bce7a6f32e90b8de2cdc7e5e2cc"
+        ],
+        "question": [
+          "question:periodic-commutator-address-versus-local-lift"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "6fb00e9e03c470d02f28ac27f7ae038176957cc8",
+        "path": "lab/factory/work/RINGADDR26-A2/W2-RINGADDR26-A2-20261216-r2247/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-16T10:27:18.501475Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:a8de8e02c1cce428e23a31f9717304b4b4cf9fd221adf3ba03ce8962d12dd876",
       "predicate": "operation_context",
       "roles": {
@@ -62174,6 +62396,30 @@
       ],
       "authority": "advisory-only",
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
+      "id": "assertion:bb253f4fa9344375e7ec7e362b2539ae73f257f3ef10e3a0e35f390a505114a2",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:bf97b949e132542f1f0621e091ee0d1cd0915bfaee7aacf8afaa93422d7c4007"
+        ],
+        "artifact": [
+          "artifact:ec8566dd3b932a36fb82c795d4bfe85e612c0bce7a6f32e90b8de2cdc7e5e2cc"
+        ],
+        "question": [
+          "question:periodic-commutator-address-versus-local-lift"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "6fb00e9e03c470d02f28ac27f7ae038176957cc8",
+        "path": "lab/factory/work/RINGADDR26-A2/W2-RINGADDR26-A2-20261216-r2247/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-16T10:27:18.501475Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:bb819f46e1df9dd643431475e3df11e5b678bba0e2fd698ef0945102627b7116",
@@ -66212,6 +66458,35 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:e213b84b1389604429664d808aeaa8772155c9729e289cd77fc3f19e0bf2bd82",
+      "predicate": "operation_use_record",
+      "roles": {
+        "card": [
+          "operation-card:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b"
+        ],
+        "record": [
+          "use:7337f9c82f8fac7fd0f02e14ba696cd6b206a4317cf1563f7090cbe8763f6b6f"
+        ]
+      },
+      "scope": "A2 primary unit threshold and nilpotent bounds",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "19e4ecf7b69058ed3b3d3a14876bc1c71f363f3e",
+          "path": "lab/factory/work/RINGADDR26-A2/W2-RINGADDR26-A2-20261216-r2247/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "8ccf30f9f3dc159c37083b3a3af25700a2bfad36",
+          "path": "lab/factory/work/RINGADDR26-A2/W2-RINGADDR26-A2-20261216-r2247/controls.js"
+        }
+      ],
+      "authority": "advisory-only",
+      "selection": "selected",
+      "outcome": "useful-positive",
+      "relationship": "recorded disposition; a declined candidate is not an application"
+    },
+    {
       "id": "assertion:e26063bfdf9c8b6eea6c5bd856bc7105f770a145f5c900e880abb6e3a7133d3e",
       "predicate": "broader_concept",
       "roles": {
@@ -66964,6 +67239,31 @@
           "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f3db2bd6-4d60-832b-81c8-c45585854e0b/f3db2bd6-4d60-832b-81c8-c45585854e0b/METHODS.json",
           "method_id": "memory-capacity-control",
           "method_sha256": "d759c5fd88b40294a64f617008065dbb0e058c4968e92794078fc01b182cef2e"
+        }
+      ]
+    },
+    {
+      "id": "assertion:e9e90c3eda5ef70327cdc8ef65f9a6c46c4ab4e809f714fd3c0b8a62218db127",
+      "predicate": "used_method",
+      "roles": {
+        "record": [
+          "use:7337f9c82f8fac7fd0f02e14ba696cd6b206a4317cf1563f7090cbe8763f6b6f"
+        ],
+        "method": [
+          "method:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b"
+        ]
+      },
+      "scope": "A2 primary unit threshold and nilpotent bounds",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "19e4ecf7b69058ed3b3d3a14876bc1c71f363f3e",
+          "path": "lab/factory/work/RINGADDR26-A2/W2-RINGADDR26-A2-20261216-r2247/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "8ccf30f9f3dc159c37083b3a3af25700a2bfad36",
+          "path": "lab/factory/work/RINGADDR26-A2/W2-RINGADDR26-A2-20261216-r2247/controls.js"
         }
       ]
     },
@@ -69596,6 +69896,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "b0902865263f2172e3d1037540e56397c38b6eea7cd8a99a5401420a499e9fe9",
-  "content_sha256": "766390df2b5b66ef7d07dfbf2bb508ead05d35971bbba48318d00b5098797ede"
+  "methods_digest": "543201bad89349fbb773fad99fbdd32c35bf090c40732142fbc1385bece1d56f",
+  "content_sha256": "06c138d58fa824418e10f87bce47f73d759d312e1c6acfa0293f7d3d9a33eca3"
 }

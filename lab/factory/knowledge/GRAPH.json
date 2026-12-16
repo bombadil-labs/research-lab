@@ -594,6 +594,15 @@
       }
     },
     {
+      "id": "artifact:0bc900c8d59312e27430197cc57ed8a631227f1ad5eb85272641675a3f64345d",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+        "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/RESULT.json"
+      }
+    },
+    {
       "id": "artifact:0c0fcab40900c2694bbbdee3cba930202ad3e0d76e69d7b699e8b8c62731a214",
       "kind": "ArtifactRevision",
       "ref": {
@@ -834,6 +843,15 @@
         "repository": "bombadil-labs/ym-frontier-lab",
         "commit": "a9994ab944b10f0d03b86f5a069e546912421945",
         "path": "lab/factory/work/RH26-C3/W2-RH26-C3-20261125T0025Z-v1/RESULT.json"
+      }
+    },
+    {
+      "id": "artifact:19e96206ab40bfedeb0e4343d3030602bb3db96d37658f78354aa9d6a17e783f",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "f475d0fab7fc1557ff3de0386cb8571dad58ff81",
+        "path": "lab/factory/reviews/RINGADDR26-A1-R-728cd319/1f699539-edfa-4fb5-a2e7-c3359771d74d/RESULT.json"
       }
     },
     {
@@ -6266,6 +6284,52 @@
         "task_id": "maint:CURATOR-open-74d559bd-8d24-8333-818f-03fad5cc192a",
         "contributors": [
           "CURATOR"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "independence_verified": true
+    },
+    {
+      "kind": "MethodAssessment",
+      "id": "assessment:cf3ead3b985d39d706a2940ff7026345c5a7b0c555bf77f8962b4f06adf23251",
+      "assessment": {
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json",
+          "method_id": "periodic-scalar-commutator-primary-orbit-membership",
+          "method_sha256": "3b7a423c2dfcb9d11323ee71383ab6087ebd7215c86a010089a4f3430787369d"
+        },
+        "verdict": "supported-within-scope",
+        "scope": "Binary finite cyclic module F2[z]/(z^N-1), N>=2, scalar additive E=p(S), H=q(S), arbitrary whole-ring zero-preserving S-equivariant D, exact arithmetic.",
+        "rationale": "In the declared domain, restriction/projection and componentwise assembly give equivalence of existence. The radical rejection uses shift fixation of the primary socle. Orbit representatives give a witness by equivariant extension, with every incoming child's affine image intersected before back-substitution at merges. Cycles close under the accumulated shift. Linear closure of realizable targets gives the ideal and generator tests. A zero-cycle-only check fails at N=2,p=1+z,q=1. Independently verified every frozen finite membership bit, including exhaustive enumeration of whole observers through N=4. Written proof covers the optimized primary/tree procedure. General thresholds and runtime gains remain open.",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "6786973185b869e94137273462c9692a3a03d8ed",
+            "path": "lab/factory/reviews/RINGADDR26-A1-R-728cd319/1f699539-edfa-4fb5-a2e7-c3359771d74d/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "762e98b0f0273cc11a39b556de0846d030768afa",
+            "path": "lab/factory/reviews/RINGADDR26-A1-R-728cd319/1f699539-edfa-4fb5-a2e7-c3359771d74d/review_check.py"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+            "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/orbit.py"
+          }
+        ]
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "f475d0fab7fc1557ff3de0386cb8571dad58ff81",
+          "path": "lab/factory/reviews/RINGADDR26-A1-R-728cd319/1f699539-edfa-4fb5-a2e7-c3359771d74d/METHODS.json"
+        },
+        "task_id": "RINGADDR26-A1-R-728cd319",
+        "contributors": [
+          "V3"
         ],
         "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
       },
@@ -25356,8 +25420,54 @@
         ],
         "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
       },
-      "review_state": "unassessed-extraction",
-      "assessments": []
+      "review_state": "supported-within-scope",
+      "assessments": [
+        {
+          "id": "assessment:cf3ead3b985d39d706a2940ff7026345c5a7b0c555bf77f8962b4f06adf23251",
+          "assessment": {
+            "method_ref": {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+              "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json",
+              "method_id": "periodic-scalar-commutator-primary-orbit-membership",
+              "method_sha256": "3b7a423c2dfcb9d11323ee71383ab6087ebd7215c86a010089a4f3430787369d"
+            },
+            "verdict": "supported-within-scope",
+            "scope": "Binary finite cyclic module F2[z]/(z^N-1), N>=2, scalar additive E=p(S), H=q(S), arbitrary whole-ring zero-preserving S-equivariant D, exact arithmetic.",
+            "rationale": "In the declared domain, restriction/projection and componentwise assembly give equivalence of existence. The radical rejection uses shift fixation of the primary socle. Orbit representatives give a witness by equivariant extension, with every incoming child's affine image intersected before back-substitution at merges. Cycles close under the accumulated shift. Linear closure of realizable targets gives the ideal and generator tests. A zero-cycle-only check fails at N=2,p=1+z,q=1. Independently verified every frozen finite membership bit, including exhaustive enumeration of whole observers through N=4. Written proof covers the optimized primary/tree procedure. General thresholds and runtime gains remain open.",
+            "evidence": [
+              {
+                "repository": "bombadil-labs/research-lab",
+                "commit": "6786973185b869e94137273462c9692a3a03d8ed",
+                "path": "lab/factory/reviews/RINGADDR26-A1-R-728cd319/1f699539-edfa-4fb5-a2e7-c3359771d74d/REPORT.md"
+              },
+              {
+                "repository": "bombadil-labs/research-lab",
+                "commit": "762e98b0f0273cc11a39b556de0846d030768afa",
+                "path": "lab/factory/reviews/RINGADDR26-A1-R-728cd319/1f699539-edfa-4fb5-a2e7-c3359771d74d/review_check.py"
+              },
+              {
+                "repository": "bombadil-labs/research-lab",
+                "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+                "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/orbit.py"
+              }
+            ]
+          },
+          "origin": {
+            "artifact": {
+              "repository": "bombadil-labs/ym-frontier-lab",
+              "commit": "f475d0fab7fc1557ff3de0386cb8571dad58ff81",
+              "path": "lab/factory/reviews/RINGADDR26-A1-R-728cd319/1f699539-edfa-4fb5-a2e7-c3359771d74d/METHODS.json"
+            },
+            "task_id": "RINGADDR26-A1-R-728cd319",
+            "contributors": [
+              "V3"
+            ],
+            "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+          },
+          "independence_verified": true
+        }
+      ]
     },
     {
       "id": "method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52",
@@ -32037,7 +32147,7 @@
       "composition": null,
       "revision_of": null,
       "revision_relation": null,
-      "method_review_state": "unassessed-extraction",
+      "method_review_state": "supported-within-scope",
       "evidence_level": "written-argument",
       "evidence": [
         {
@@ -32068,7 +32178,9 @@
         ],
         "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
       },
-      "assessment_ids": [],
+      "assessment_ids": [
+        "assessment:cf3ead3b985d39d706a2940ff7026345c5a7b0c555bf77f8962b4f06adf23251"
+      ],
       "use_ids": [],
       "projection": "exact-method-view",
       "authority": "advisory-only"
@@ -37169,6 +37281,26 @@
       },
       "asserted_by": "W3",
       "recorded_at": "2026-11-27T08:52:06.383218Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "review:f2b9f17fac787f81ad9ae9b692058e9909f5a20c06ccc992a32ef5226fe6728a",
+      "kind": "Review",
+      "target": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+        "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/RESULT.json"
+      },
+      "scientific_verdict": "correct-with-scope",
+      "narrative_verdict": "faithful",
+      "novelty": "uncertain",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "f475d0fab7fc1557ff3de0386cb8571dad58ff81",
+        "path": "lab/factory/reviews/RINGADDR26-A1-R-728cd319/1f699539-edfa-4fb5-a2e7-c3359771d74d/RESULT.json"
+      },
+      "asserted_by": "V3",
+      "recorded_at": "2026-12-16T09:53:43.871775Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -57075,6 +57207,36 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:8ec73a5de7ad940fcf92ef5a1dfca47b535a2790d0104cc5786f3cc7295f5861",
+      "predicate": "assessed_method",
+      "roles": {
+        "record": [
+          "assessment:cf3ead3b985d39d706a2940ff7026345c5a7b0c555bf77f8962b4f06adf23251"
+        ],
+        "method": [
+          "method:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b"
+        ]
+      },
+      "scope": "Binary finite cyclic module F2[z]/(z^N-1), N>=2, scalar additive E=p(S), H=q(S), arbitrary whole-ring zero-preserving S-equivariant D, exact arithmetic.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "6786973185b869e94137273462c9692a3a03d8ed",
+          "path": "lab/factory/reviews/RINGADDR26-A1-R-728cd319/1f699539-edfa-4fb5-a2e7-c3359771d74d/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "762e98b0f0273cc11a39b556de0846d030768afa",
+          "path": "lab/factory/reviews/RINGADDR26-A1-R-728cd319/1f699539-edfa-4fb5-a2e7-c3359771d74d/review_check.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/orbit.py"
+        }
+      ]
+    },
+    {
       "id": "assertion:8ef6d967c6e41bc4148e3731835e0965d726091bdcca7bd60896802a0ff98007",
       "predicate": "indexed_by",
       "roles": {
@@ -69434,6 +69596,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "5595235c69ad990dc29faaa722f29c0691ce8112aa3fce2f353fa91cd94ce347",
-  "content_sha256": "f423a73e43360b03502e525e4736cb3ccf2a875fdaa69fd2c5fb7a9d5547c4e8"
+  "methods_digest": "b0902865263f2172e3d1037540e56397c38b6eea7cd8a99a5401420a499e9fe9",
+  "content_sha256": "766390df2b5b66ef7d07dfbf2bb508ead05d35971bbba48318d00b5098797ede"
 }

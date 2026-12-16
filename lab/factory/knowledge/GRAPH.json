@@ -2925,6 +2925,15 @@
       }
     },
     {
+      "id": "artifact:bc4efc66393b451dc1996e1ade0ab8759b10c1f2918b958f2b8812da874e49fd",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+        "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:bd2816ddd6e8492c4ddcb6f8e6a99a026258928076a46b69a09ff88a93a5ff17",
       "kind": "ArtifactRevision",
       "ref": {
@@ -7069,6 +7078,40 @@
       ]
     },
     {
+      "id": "claim:041d31bd154585d5a6d5b433d062e0f6188c16fdc37f46b6bac6363892013884",
+      "kind": "ClaimRevision",
+      "logical_id": "RINGADDR26-A1-controls",
+      "statement": "Two equation assemblies agree on all 4240 (p,q) membership outcomes for 78 p cases at N=2,3,4,5,6,8.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Binary finite cyclic module F2[z]/(z^N-1), N>=2, scalar additive E=p(S), H=q(S), arbitrary whole-ring zero-preserving S-equivariant D, exact arithmetic."
+      },
+      "assumptions": [
+        "Translation-equivariance and zero preservation; scalar cyclic module; additive E and H commute with S; all spatial stabilizers enforced."
+      ],
+      "limitations": [
+        "Both assemblies share GF2 elimination and bit-vector multiplication; not independent scientific review.",
+        "All p for N<=5; nine selected p at N=6,8; no exhaustive claim at larger sizes."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/orbit.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "6b1d9514735fe41886977c57f73708fe14d1fbbe",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/WIDTH-CHECKPOINT.md"
+        }
+      ]
+    },
+    {
       "id": "claim:04252964620c50bc7a5fd9b50514ad1ce3a70ade8e8d399b42e7751a68e94fd2",
       "kind": "ClaimRevision",
       "logical_id": "TRUST26-A1-reported-checker-contract",
@@ -7316,6 +7359,42 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "1e280306ad62269aef95ed6f200794e00e972067",
           "path": "lab/factory/work/DT26-T2/W1-DT26-T2-20261126T2306Z-v1/TABLES.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:0af996a57b1aa3c5c586d39d1a419dc7986bc6cab9a979a1d012695c6df343bd",
+      "kind": "ClaimRevision",
+      "logical_id": "RINGADDR26-A1-orbit-criterion",
+      "statement": "Spatial orbit representative outputs in stabilizer fixed spaces with twisted edge equations give exact membership. Twisted cycle closure suffices on invertible components; affine incoming-tree intersections are necessary on singular components. Cycle-only rejection example N=2,p=1+z,q=1.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Binary finite cyclic module F2[z]/(z^N-1), N>=2, scalar additive E=p(S), H=q(S), arbitrary whole-ring zero-preserving S-equivariant D, exact arithmetic."
+      },
+      "assumptions": [
+        "Translation-equivariance and zero preservation; scalar cyclic module; additive E and H commute with S; all spatial stabilizers enforced."
+      ],
+      "limitations": [
+        "Written argument and bounded exact tests awaiting independent review; partial source audit, no priority claim.",
+        "Sharp width N applies to E=I+S and realizable nonzero additive targets; existence H=E iff nilpotent in the cyclic scalar setting only.",
+        "Exact orbit equations can require exponentially many states; no polynomial complexity or uniform local observer claim.",
+        "General primary valuation thresholds beyond the radical lower bound and nilpotent multiple-of-p upper bound remain unclassified."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/orbit.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "6b1d9514735fe41886977c57f73708fe14d1fbbe",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/WIDTH-CHECKPOINT.md"
         }
       ]
     },
@@ -11215,6 +11294,42 @@
       ]
     },
     {
+      "id": "claim:539122a1b1e7f9044034cbb494cdcf6e7cb3013e3d99fcbdcec70df560800646",
+      "kind": "ClaimRevision",
+      "logical_id": "RINGADDR26-A1-radical",
+      "statement": "All realizable additive targets q lie in the radical ideal (z^m-1), m odd part of N; restriction to the primary socle forces this. Thus H=E is realizable iff E nilpotent; for E=I+S exactly power-of-two N; on odd N only H=0 is realizable.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Binary finite cyclic module F2[z]/(z^N-1), N>=2, scalar additive E=p(S), H=q(S), arbitrary whole-ring zero-preserving S-equivariant D, exact arithmetic."
+      },
+      "assumptions": [
+        "Translation-equivariance and zero preservation; scalar cyclic module; additive E and H commute with S; all spatial stabilizers enforced."
+      ],
+      "limitations": [
+        "Written argument and bounded exact tests awaiting independent review; partial source audit, no priority claim.",
+        "Sharp width N applies to E=I+S and realizable nonzero additive targets; existence H=E iff nilpotent in the cyclic scalar setting only.",
+        "Exact orbit equations can require exponentially many states; no polynomial complexity or uniform local observer claim.",
+        "General primary valuation thresholds beyond the radical lower bound and nilpotent multiple-of-p upper bound remain unclassified."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/orbit.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "6b1d9514735fe41886977c57f73708fe14d1fbbe",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/WIDTH-CHECKPOINT.md"
+        }
+      ]
+    },
+    {
       "id": "claim:53c3e83cfaba592439e796e7b0c090b3cdb7718f1d61f031e87477085d943ce1",
       "kind": "ClaimRevision",
       "logical_id": "QUANDFIB26-A1-generator-cut",
@@ -11711,6 +11826,42 @@
           "repository": "bombadil-labs/ym-frontier-lab",
           "commit": "a896f19d7153d9bfa095f1be1015f3178c00e109",
           "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/s3_exact.js"
+        }
+      ]
+    },
+    {
+      "id": "claim:5c3f46dcfef28d8cdbf23cce4a0f7069b0a45b5b043f5d4a1d9073092af4cca7",
+      "kind": "ClaimRevision",
+      "logical_id": "RINGADDR26-A1-primary-ideal",
+      "statement": "CRT projection/restriction and direct-sum construction separate existence across primary components. Realizable scalar target polynomials form an ideal, so one valuation threshold per component suffices; no claim of closed formula for every threshold.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Binary finite cyclic module F2[z]/(z^N-1), N>=2, scalar additive E=p(S), H=q(S), arbitrary whole-ring zero-preserving S-equivariant D, exact arithmetic."
+      },
+      "assumptions": [
+        "Translation-equivariance and zero preservation; scalar cyclic module; additive E and H commute with S; all spatial stabilizers enforced."
+      ],
+      "limitations": [
+        "Written argument and bounded exact tests awaiting independent review; partial source audit, no priority claim.",
+        "Sharp width N applies to E=I+S and realizable nonzero additive targets; existence H=E iff nilpotent in the cyclic scalar setting only.",
+        "Exact orbit equations can require exponentially many states; no polynomial complexity or uniform local observer claim.",
+        "General primary valuation thresholds beyond the radical lower bound and nilpotent multiple-of-p upper bound remain unclassified."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/orbit.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "6b1d9514735fe41886977c57f73708fe14d1fbbe",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/WIDTH-CHECKPOINT.md"
         }
       ]
     },
@@ -13755,6 +13906,42 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "4cde2a6c61a214081005000108ddeaf941c73eb3",
           "path": "lab/factory/decisions/LOCK26-A1-R-0c4d9d04-S/W3-LOCK26-A1-synthesis-7a2ef6c5-9548-4e3f-a1cd-b172d023c96f/PACKET-LOCK26-A2.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:8142d40a2d3007f7764821caafba61fd3e57dab5c9833b9f977d035c78d00abc",
+      "kind": "ClaimRevision",
+      "logical_id": "RINGADDR26-A1-sharp-width",
+      "statement": "For E=I+S and N=2^k>=2, height parity realizes H=E; every nonzero realizable additive target for E=I+S requires the full contiguous width N by seam-safe injective lift and reviewed full-shift obstruction.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Binary finite cyclic module F2[z]/(z^N-1), N>=2, scalar additive E=p(S), H=q(S), arbitrary whole-ring zero-preserving S-equivariant D, exact arithmetic."
+      },
+      "assumptions": [
+        "Translation-equivariance and zero preservation; scalar cyclic module; additive E and H commute with S; all spatial stabilizers enforced."
+      ],
+      "limitations": [
+        "Written argument and bounded exact tests awaiting independent review; partial source audit, no priority claim.",
+        "Sharp width N applies to E=I+S and realizable nonzero additive targets; existence H=E iff nilpotent in the cyclic scalar setting only.",
+        "Exact orbit equations can require exponentially many states; no polynomial complexity or uniform local observer claim.",
+        "General primary valuation thresholds beyond the radical lower bound and nilpotent multiple-of-p upper bound remain unclassified."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/orbit.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "6b1d9514735fe41886977c57f73708fe14d1fbbe",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/WIDTH-CHECKPOINT.md"
         }
       ]
     },
@@ -25075,6 +25262,104 @@
       ]
     },
     {
+      "id": "method:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b",
+      "kind": "MethodRevision",
+      "revision_id": "method:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+        "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json",
+        "method_id": "periodic-scalar-commutator-primary-orbit-membership",
+        "method_sha256": "3b7a423c2dfcb9d11323ee71383ab6087ebd7215c86a010089a4f3430787369d"
+      },
+      "method": {
+        "id": "periodic-scalar-commutator-primary-orbit-membership",
+        "title": "Scalar periodic commutator membership by primary splitting and twisted orbit constraints",
+        "purpose": "Decide existence of a zero-preserving equivariant whole-ring observer for an exact scalar additive target and construct one if feasible.",
+        "kind": "algorithm",
+        "scope": "Binary finite cyclic module F2[z]/(z^N-1), N>=2, scalar additive E=p(S), H=q(S), arbitrary whole-ring zero-preserving S-equivariant D, exact arithmetic.",
+        "inputs": "N and scalar polynomials p,q modulo z^N-1, exact finite field arithmetic.",
+        "outputs": "Existence verdict; representative output assignment extended to equivariant witness or inconsistent linear constraints; optional primary target ideal thresholds.",
+        "procedure": "Factor z^N-1 and restrict to primary components by CRT. Reject if q fails radical divisibility. In each component enumerate spatial orbit representatives x_r, periods l_r, E successor t(r) and twist a_r. Solve y_r in Fix(S^l_r), y_0=0, S^a_r y_t+E y_r=Hx_r simultaneously. On invertible components use cycle closure and propagate; on nilpotent components intersect affine incoming-child image sets and back-substitute. Sum component witnesses under CRT. For target ideal threshold tests use divisibility generators f^j rather than unrelated target enumeration.",
+        "concepts": [
+          "algebra",
+          "composition",
+          "graph-support"
+        ],
+        "aliases": [
+          "periodic Groovy inverse",
+          "twisted orbit membership",
+          "primary factor target ideal"
+        ],
+        "preconditions": [
+          {
+            "key": "finite_binary_cyclic_module",
+            "equals": true,
+            "meaning": "Finite scalar binary ring with cyclic shift."
+          },
+          {
+            "key": "scalar_additive_base_and_target",
+            "equals": true,
+            "meaning": "E and H polynomials in the cyclic shift."
+          },
+          {
+            "key": "whole_ring_equivariant_observer",
+            "equals": true,
+            "meaning": "No extra locality restriction, zero preserving and S-equivariant."
+          }
+        ],
+        "assumptions": [
+          "Translation-equivariance and zero preservation; scalar cyclic module; additive E and H commute with S; all spatial stabilizers enforced."
+        ],
+        "limitations": [
+          "Written argument and bounded exact tests awaiting independent review; partial source audit, no priority claim.",
+          "Sharp width N applies to E=I+S and realizable nonzero additive targets; existence H=E iff nilpotent in the cyclic scalar setting only.",
+          "Exact orbit equations can require exponentially many states; no polynomial complexity or uniform local observer claim.",
+          "General primary valuation thresholds beyond the radical lower bound and nilpotent multiple-of-p upper bound remain unclassified."
+        ],
+        "failure_modes": [
+          "Dropping stabilizer constraints or conflating chosen orbit twist with a unique shift.",
+          "Checking only temporal cycle equations when transient branches remain.",
+          "Assuming arbitrary nonlinear D decomposes or CRT preserves local observation width.",
+          "Equating finite exact solve or representative compression with polynomial complexity."
+        ],
+        "evidence_level": "written-argument",
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
+            "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
+            "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/orbit.py"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "6b1d9514735fe41886977c57f73708fe14d1fbbe",
+            "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/WIDTH-CHECKPOINT.md"
+          }
+        ],
+        "mappings": [],
+        "algorithm_anchors": []
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json"
+        },
+        "task_id": "RINGADDR26-A1",
+        "contributors": [
+          "W3"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "review_state": "unassessed-extraction",
+      "assessments": []
+    },
+    {
       "id": "method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52",
       "kind": "MethodRevision",
       "revision_id": "method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52",
@@ -31694,6 +31979,102 @@
     },
     {
       "kind": "OperationCard",
+      "id": "operation-card:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b",
+      "method_revision_id": "method:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b",
+      "definition_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+        "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json",
+        "method_id": "periodic-scalar-commutator-primary-orbit-membership",
+        "method_sha256": "3b7a423c2dfcb9d11323ee71383ab6087ebd7215c86a010089a4f3430787369d"
+      },
+      "title": "Scalar periodic commutator membership by primary splitting and twisted orbit constraints",
+      "method_kind": "algorithm",
+      "purpose": "Decide existence of a zero-preserving equivariant whole-ring observer for an exact scalar additive target and construct one if feasible.",
+      "scope": "Binary finite cyclic module F2[z]/(z^N-1), N>=2, scalar additive E=p(S), H=q(S), arbitrary whole-ring zero-preserving S-equivariant D, exact arithmetic.",
+      "inputs": "N and scalar polynomials p,q modulo z^N-1, exact finite field arithmetic.",
+      "outputs": "Existence verdict; representative output assignment extended to equivariant witness or inconsistent linear constraints; optional primary target ideal thresholds.",
+      "procedure": "Factor z^N-1 and restrict to primary components by CRT. Reject if q fails radical divisibility. In each component enumerate spatial orbit representatives x_r, periods l_r, E successor t(r) and twist a_r. Solve y_r in Fix(S^l_r), y_0=0, S^a_r y_t+E y_r=Hx_r simultaneously. On invertible components use cycle closure and propagate; on nilpotent components intersect affine incoming-child image sets and back-substitute. Sum component witnesses under CRT. For target ideal threshold tests use divisibility generators f^j rather than unrelated target enumeration.",
+      "preconditions": [
+        {
+          "key": "finite_binary_cyclic_module",
+          "equals": true,
+          "meaning": "Finite scalar binary ring with cyclic shift."
+        },
+        {
+          "key": "scalar_additive_base_and_target",
+          "equals": true,
+          "meaning": "E and H polynomials in the cyclic shift."
+        },
+        {
+          "key": "whole_ring_equivariant_observer",
+          "equals": true,
+          "meaning": "No extra locality restriction, zero preserving and S-equivariant."
+        }
+      ],
+      "assumptions": [
+        "Translation-equivariance and zero preservation; scalar cyclic module; additive E and H commute with S; all spatial stabilizers enforced."
+      ],
+      "limitations": [
+        "Written argument and bounded exact tests awaiting independent review; partial source audit, no priority claim.",
+        "Sharp width N applies to E=I+S and realizable nonzero additive targets; existence H=E iff nilpotent in the cyclic scalar setting only.",
+        "Exact orbit equations can require exponentially many states; no polynomial complexity or uniform local observer claim.",
+        "General primary valuation thresholds beyond the radical lower bound and nilpotent multiple-of-p upper bound remain unclassified."
+      ],
+      "failure_modes": [
+        "Dropping stabilizer constraints or conflating chosen orbit twist with a unique shift.",
+        "Checking only temporal cycle equations when transient branches remain.",
+        "Assuming arbitrary nonlinear D decomposes or CRT preserves local observation width.",
+        "Equating finite exact solve or representative compression with polynomial complexity."
+      ],
+      "context_concepts": [
+        "algebra",
+        "composition",
+        "graph-support"
+      ],
+      "mappings": [],
+      "transports": [],
+      "composition": null,
+      "revision_of": null,
+      "revision_relation": null,
+      "method_review_state": "unassessed-extraction",
+      "evidence_level": "written-argument",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c1b8457fb74efb3cdbc9c59b922a545ddc5517da",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/orbit.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "6b1d9514735fe41886977c57f73708fe14d1fbbe",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/WIDTH-CHECKPOINT.md"
+        }
+      ],
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json"
+        },
+        "task_id": "RINGADDR26-A1",
+        "contributors": [
+          "W3"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "assessment_ids": [],
+      "use_ids": [],
+      "projection": "exact-method-view",
+      "authority": "advisory-only"
+    },
+    {
+      "kind": "OperationCard",
       "id": "operation-card:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52",
       "method_revision_id": "method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52",
       "definition_ref": {
@@ -33979,6 +34360,11 @@
       "id": "question:pasten-shared-arithmetic-derivatives",
       "kind": "Question",
       "question_id": "pasten-shared-arithmetic-derivatives"
+    },
+    {
+      "id": "question:periodic-commutator-address-versus-local-lift",
+      "kind": "Question",
+      "question_id": "periodic-commutator-address-versus-local-lift"
     },
     {
       "id": "question:reciprocal-local-ca-realization",
@@ -43495,6 +43881,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:1f391ad9f9738e549b5cbb84363ee3c591b43088b651be52cccc741e15848df0",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:539122a1b1e7f9044034cbb494cdcf6e7cb3013e3d99fcbdcec70df560800646"
+        ],
+        "artifact": [
+          "artifact:bc4efc66393b451dc1996e1ade0ab8759b10c1f2918b958f2b8812da874e49fd"
+        ],
+        "question": [
+          "question:periodic-commutator-address-versus-local-lift"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+        "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-16T08:43:22.089430Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:1f8f0ed6757fb3075c89a4879e18bdc1e6e0a1fd923c27d9d65d10266b43fb6d",
       "predicate": "cartographic_basis",
       "roles": {
@@ -44851,6 +45261,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:2c00a792bf26bebca4238bb572afd0b3e131621d9186faf450fe2f6ccea77524",
+      "predicate": "operation_view_of",
+      "roles": {
+        "card": [
+          "operation-card:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b"
+        ],
+        "method": [
+          "method:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b"
+        ]
+      },
+      "scope": "Binary finite cyclic module F2[z]/(z^N-1), N>=2, scalar additive E=p(S), H=q(S), arbitrary whole-ring zero-preserving S-equivariant D, exact arithmetic.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json",
+          "method_id": "periodic-scalar-commutator-primary-orbit-membership",
+          "method_sha256": "3b7a423c2dfcb9d11323ee71383ab6087ebd7215c86a010089a4f3430787369d"
+        }
+      ],
+      "authority": "advisory-only",
+      "relationship": "source projection; no new generalization"
+    },
+    {
       "id": "assertion:2c5303ff78093e631c4a5b404a2aa554386f6ce384bdd17a440ff56974a94d62",
       "predicate": "reported_in",
       "roles": {
@@ -45778,6 +46212,30 @@
         }
       ],
       "authority": "attributed revision relation; no automatic replacement or support"
+    },
+    {
+      "id": "assertion:3459a3cdc9243d9479427ee0cf4cb837b185fac1d5b157a853f722a22672a4ff",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:5c3f46dcfef28d8cdbf23cce4a0f7069b0a45b5b043f5d4a1d9073092af4cca7"
+        ],
+        "artifact": [
+          "artifact:bc4efc66393b451dc1996e1ade0ab8759b10c1f2918b958f2b8812da874e49fd"
+        ],
+        "question": [
+          "question:periodic-commutator-address-versus-local-lift"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+        "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-16T08:43:22.089430Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:3479c490f85e589eea593a7e2872764f3a66e246480ddbf30377d5de46926b6d",
@@ -47915,6 +48373,30 @@
       ]
     },
     {
+      "id": "assertion:45bb93ff1e3a99382afe369c4f546d956777382c44968bbab68f4e73bafc390d",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b"
+        ],
+        "concept": [
+          "concept:graph-support"
+        ]
+      },
+      "scope": "Binary finite cyclic module F2[z]/(z^N-1), N>=2, scalar additive E=p(S), H=q(S), arbitrary whole-ring zero-preserving S-equivariant D, exact arithmetic.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json",
+          "method_id": "periodic-scalar-commutator-primary-orbit-membership",
+          "method_sha256": "3b7a423c2dfcb9d11323ee71383ab6087ebd7215c86a010089a4f3430787369d"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
       "id": "assertion:45e7d949ef4fd45a7b32be60d08f595873bfb79a20b430c14f7f12fe540fad00",
       "predicate": "reported_in",
       "roles": {
@@ -48999,6 +49481,28 @@
       ]
     },
     {
+      "id": "assertion:4fe780d8f9784949d387496612d9d0a8ab25f0acc5ad34e988c39c786b0f23ad",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b"
+        ],
+        "concept": [
+          "concept:composition"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json",
+          "method_id": "periodic-scalar-commutator-primary-orbit-membership",
+          "method_sha256": "3b7a423c2dfcb9d11323ee71383ab6087ebd7215c86a010089a4f3430787369d"
+        }
+      ]
+    },
+    {
       "id": "assertion:501f6795696c44c0c0234cdd85325693aa86b34930799e7861819bb146448620",
       "predicate": "reported_in",
       "roles": {
@@ -49530,6 +50034,30 @@
           "method_sha256": "d759c5fd88b40294a64f617008065dbb0e058c4968e92794078fc01b182cef2e"
         }
       ]
+    },
+    {
+      "id": "assertion:544928b92ffde771c35a6a855a1f45b6d876b81a969e54f63129726360703612",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:041d31bd154585d5a6d5b433d062e0f6188c16fdc37f46b6bac6363892013884"
+        ],
+        "artifact": [
+          "artifact:bc4efc66393b451dc1996e1ade0ab8759b10c1f2918b958f2b8812da874e49fd"
+        ],
+        "question": [
+          "question:periodic-commutator-address-versus-local-lift"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+        "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-16T08:43:22.089430Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:5450e0082f9d1d05730c044b1d64db11217612b4150ee1de76ec1dcadcd27958",
@@ -52091,6 +52619,30 @@
       "scope": "Retrieval vocabulary hierarchy"
     },
     {
+      "id": "assertion:6989395629680a6a627ed0be8c894e5ee1821e1c4f8fd983f0b6cb094d9211dc",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:0af996a57b1aa3c5c586d39d1a419dc7986bc6cab9a979a1d012695c6df343bd"
+        ],
+        "artifact": [
+          "artifact:bc4efc66393b451dc1996e1ade0ab8759b10c1f2918b958f2b8812da874e49fd"
+        ],
+        "question": [
+          "question:periodic-commutator-address-versus-local-lift"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+        "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-16T08:43:22.089430Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:69acd599cca6016a79c1f43bb1404bf950389b7ac9e8d0bc3d890e07fc082c9a",
       "predicate": "broader_concept",
       "roles": {
@@ -54018,6 +54570,30 @@
           "method_sha256": "271864429dcd284cf1ea454468d48d63b25ed66fc2a55ee3d41e30a75336ec77"
         }
       ]
+    },
+    {
+      "id": "assertion:7865d330d5633584c4257f9eaa70f6fac913c324bc734afcafc4877f57e378b2",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b"
+        ],
+        "concept": [
+          "concept:algebra"
+        ]
+      },
+      "scope": "Binary finite cyclic module F2[z]/(z^N-1), N>=2, scalar additive E=p(S), H=q(S), arbitrary whole-ring zero-preserving S-equivariant D, exact arithmetic.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json",
+          "method_id": "periodic-scalar-commutator-primary-orbit-membership",
+          "method_sha256": "3b7a423c2dfcb9d11323ee71383ab6087ebd7215c86a010089a4f3430787369d"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
       "id": "assertion:787a75ab9ad01202ae73683f3dda7f740a68771642139e8dd465fbba5d940de7",
@@ -58385,6 +58961,28 @@
       ]
     },
     {
+      "id": "assertion:9f2b511a80febd0c08de1098bd446cd7b8c55436e8f167ebd3db277c1822604c",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b"
+        ],
+        "concept": [
+          "concept:algebra"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json",
+          "method_id": "periodic-scalar-commutator-primary-orbit-membership",
+          "method_sha256": "3b7a423c2dfcb9d11323ee71383ab6087ebd7215c86a010089a4f3430787369d"
+        }
+      ]
+    },
+    {
       "id": "assertion:a0376ad1ca13acdbe4d12a042eb145974f87970a189808732c7ebb1fb6da27cc",
       "predicate": "operation_context",
       "roles": {
@@ -60455,6 +61053,30 @@
       },
       "asserted_by": "W2",
       "recorded_at": "2026-12-03T21:35:28.356545Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:b1258cc3aea6b3f56f6548bd6e27011e631fb474f87a1ee8bc96bd64754fce78",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:8142d40a2d3007f7764821caafba61fd3e57dab5c9833b9f977d035c78d00abc"
+        ],
+        "artifact": [
+          "artifact:bc4efc66393b451dc1996e1ade0ab8759b10c1f2918b958f2b8812da874e49fd"
+        ],
+        "question": [
+          "question:periodic-commutator-address-versus-local-lift"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+        "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/BUNDLE.json"
+      },
+      "asserted_by": "W3",
+      "recorded_at": "2026-12-16T08:43:22.089430Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -64582,6 +65204,28 @@
       ]
     },
     {
+      "id": "assertion:d7bb89c71371dc3b3ed2e38670fea252533d0932d05c9286bc0ba55fe8532ac6",
+      "predicate": "indexed_by",
+      "roles": {
+        "method": [
+          "method:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b"
+        ],
+        "concept": [
+          "concept:graph-support"
+        ]
+      },
+      "scope": "Retrieval index, not mathematical equivalence",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json",
+          "method_id": "periodic-scalar-commutator-primary-orbit-membership",
+          "method_sha256": "3b7a423c2dfcb9d11323ee71383ab6087ebd7215c86a010089a4f3430787369d"
+        }
+      ]
+    },
+    {
       "id": "assertion:d7d4b397a31246c4b6946898417d1b269ac044fb02e2d20faa096ab71f9046b3",
       "predicate": "indexed_by",
       "roles": {
@@ -68528,6 +69172,30 @@
       ]
     },
     {
+      "id": "assertion:fcfd7ea707c5b09da7e7d0f334c1ef793b2c6d766ce5b00acd70ab3a076ad882",
+      "predicate": "operation_context",
+      "roles": {
+        "card": [
+          "operation-card:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b"
+        ],
+        "concept": [
+          "concept:composition"
+        ]
+      },
+      "scope": "Binary finite cyclic module F2[z]/(z^N-1), N>=2, scalar additive E=p(S), H=q(S), arbitrary whole-ring zero-preserving S-equivariant D, exact arithmetic.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json",
+          "method_id": "periodic-scalar-commutator-primary-orbit-membership",
+          "method_sha256": "3b7a423c2dfcb9d11323ee71383ab6087ebd7215c86a010089a4f3430787369d"
+        }
+      ],
+      "authority": "advisory-only",
+      "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
       "id": "assertion:fd43111836aaf7d7fa96ccad9fd75926dc1eec8757134339117e20ecbf11da3f",
       "predicate": "assessed_method",
       "roles": {
@@ -68766,6 +69434,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "8964eae7ef37f824f35f5b379f3f585a9c51bfc601833a01c84f5c6b4c55c732",
-  "content_sha256": "8db507f584a24765c979640ce31250a69aa8a3f1ba4acd779fe9405ddf0f7796"
+  "methods_digest": "5595235c69ad990dc29faaa722f29c0691ce8112aa3fce2f353fa91cd94ce347",
+  "content_sha256": "f423a73e43360b03502e525e4736cb3ccf2a875fdaa69fd2c5fb7a9d5547c4e8"
 }

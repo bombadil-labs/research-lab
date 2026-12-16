@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-16T11:53:33.960361+00:00; trusted main: 77a56ed6fe0c357e8678e14078b336ea39a00a1e; canonical revision: 2254
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/d90accdbf2ef6d8a675dc01d4dda1c7da0916ff0/lab/factory/POOL.json) · state updated 2026-12-16T11:52:43.085169Z
+Observed UTC: 2026-12-16T12:00:58.628544+00:00; trusted main: 77a56ed6fe0c357e8678e14078b336ea39a00a1e; canonical revision: 2255
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/95fbfc98e68f9e6f04fa008048ac368aeb7e3546/lab/factory/POOL.json) · state updated 2026-12-16T11:59:25.876783Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| RINGADDR26-A2-R-6fb00e9e-S / periodic-commutator-address-versus-local-lift | synthesis / ready | Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop. | — |
+| RINGADDR26-A2-R-6fb00e9e-S / periodic-commutator-address-versus-local-lift | synthesis / running | Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - RINGADDR26-A2-R-6fb00e9e: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/4ed4dd68b4c3511f74783fc3133a0971c42d80e2/lab/factory/reviews/RINGADDR26-A2-R-6fb00e9e/e0a3e595-6682-472a-ac9b-a00d9f00932c/REPORT.md)
@@ -34,7 +34,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 672, 'cancelled': 4, 'ready': 1}.
+Task status counts: {'completed': 672, 'cancelled': 4, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

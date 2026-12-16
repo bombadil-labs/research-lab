@@ -1035,6 +1035,15 @@
       }
     },
     {
+      "id": "artifact:27608f5d832c00f0510d50594b301761e888cfb4f61301946c81f905d23a7ccf",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "07e742db7e4433c4a481f306cf78c724b706256e",
+        "path": "lab/factory/reviews/RINGADDR26-A3-R-6a56e133/1a15e8da-ecdd-4f69-9fc4-84800bfc70fb/RESULT.json"
+      }
+    },
+    {
       "id": "artifact:2a2e5ad2824c53b888d852509045a2ed57279aff780fcb02702c1cf21af21d2f",
       "kind": "ArtifactRevision",
       "ref": {
@@ -2301,6 +2310,15 @@
         "repository": "bombadil-labs/ym-frontier-lab",
         "commit": "33cff1151829161ffab37207fd2635141cad1390",
         "path": "lab/factory/work/REVLIN26-A2/W2-REVLIN26-A2-e18975c8-3c69-430f-927b-39760796abe5/RESULT.json"
+      }
+    },
+    {
+      "id": "artifact:83e6a16a50529690fbd768636c82c71a3811c960bbb74525bebba0fc1768e950",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "6a56e1336e1b52b08d7c133cf8451a6a3bf91e6f",
+        "path": "lab/factory/work/RINGADDR26-A3/W2-RINGADDR26-A3-20261216-r2256/RESULT.json"
       }
     },
     {
@@ -32368,6 +32386,7 @@
       "use_ids": [
         "use:35d9864dd2581c25609462e5a4c6d8113a604936bf99b33e8f1c1f6154efc9fe",
         "use:7337f9c82f8fac7fd0f02e14ba696cd6b206a4317cf1563f7090cbe8763f6b6f",
+        "use:81ca107ba5236cbe5101573da155f8c6c4e8209bbd8811f9290932730964cc35",
         "use:ca2d47aec752096265de8705ecc5bce93f1596053bd00d953e695ce5e51d7061"
       ],
       "projection": "exact-method-view",
@@ -35249,6 +35268,26 @@
       },
       "asserted_by": "W2",
       "recorded_at": "2026-12-08T19:32:23.557887Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "review:1a4cf4f9a6175363a874ab8c2c60a78684ad7798e1e9aab2730695743630fb0d",
+      "kind": "Review",
+      "target": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "6a56e1336e1b52b08d7c133cf8451a6a3bf91e6f",
+        "path": "lab/factory/work/RINGADDR26-A3/W2-RINGADDR26-A3-20261216-r2256/RESULT.json"
+      },
+      "scientific_verdict": "correct-with-scope",
+      "narrative_verdict": "faithful",
+      "novelty": "uncertain",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "07e742db7e4433c4a481f306cf78c724b706256e",
+        "path": "lab/factory/reviews/RINGADDR26-A3-R-6a56e133/1a15e8da-ecdd-4f69-9fc4-84800bfc70fb/RESULT.json"
+      },
+      "asserted_by": "V2",
+      "recorded_at": "2026-12-16T13:32:04.381826Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -39321,6 +39360,79 @@
     },
     {
       "kind": "MethodUse",
+      "id": "use:81ca107ba5236cbe5101573da155f8c6c4e8209bbd8811f9290932730964cc35",
+      "use": {
+        "id": "V2-RINGADDR-A3-primary-reference",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "728cd31948eb0c6edeb292b46472c0407de694eb",
+          "path": "lab/factory/work/RINGADDR26-A1/W3-RINGADDR26-recovery-20261216-r2237/METHODS.json",
+          "method_id": "periodic-scalar-commutator-primary-orbit-membership",
+          "method_sha256": "3b7a423c2dfcb9d11323ee71383ab6087ebd7215c86a010089a4f3430787369d"
+        },
+        "selection": "selected",
+        "use_mode": "reference",
+        "outcome": "useful-positive",
+        "rationale": "Compared the target's refinement of the reviewed orbit/tree baseline to independent square-zero stabilizer and common coset argument.",
+        "scope": "Nonzero square-zero singular binary primary components only.",
+        "context": {
+          "finite_binary_cyclic_module": true,
+          "scalar_additive_base_and_target": true,
+          "whole_ring_equivariant_observer": true
+        },
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "005c73a8b21ab2928e39b55d10f5441f0a82c13f",
+            "path": "lab/factory/reviews/RINGADDR26-A3-R-6a56e133/1a15e8da-ecdd-4f69-9fc4-84800bfc70fb/RECONSTRUCTION.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "e4ce2b54b9ffc9cb1c925c19686fe99e6f2ed1cb",
+            "path": "lab/factory/reviews/RINGADDR26-A3-R-6a56e133/1a15e8da-ecdd-4f69-9fc4-84800bfc70fb/REPORT.md"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": null
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "07e742db7e4433c4a481f306cf78c724b706256e",
+          "path": "lab/factory/reviews/RINGADDR26-A3-R-6a56e133/1a15e8da-ecdd-4f69-9fc4-84800bfc70fb/METHODS.json"
+        },
+        "task_id": "RINGADDR26-A3-R-6a56e133",
+        "contributors": [
+          "V2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "conditions-satisfied",
+        "mismatched": [],
+        "unknown": []
+      }
+    },
+    {
+      "kind": "MethodUse",
       "id": "use:8daf22ba911e68b7a749e3584c3e50c14efb9cc0f331bfe854580af1276d4cdf",
       "use": {
         "id": "T1-tagged-summary-collision",
@@ -43213,6 +43325,35 @@
       ]
     },
     {
+      "id": "assertion:15fbacb37109c23ebdf8baaff17cfe1d7f763cfd800b3c1cc0e8bc68859846e5",
+      "predicate": "operation_use_record",
+      "roles": {
+        "card": [
+          "operation-card:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b"
+        ],
+        "record": [
+          "use:81ca107ba5236cbe5101573da155f8c6c4e8209bbd8811f9290932730964cc35"
+        ]
+      },
+      "scope": "Nonzero square-zero singular binary primary components only.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "005c73a8b21ab2928e39b55d10f5441f0a82c13f",
+          "path": "lab/factory/reviews/RINGADDR26-A3-R-6a56e133/1a15e8da-ecdd-4f69-9fc4-84800bfc70fb/RECONSTRUCTION.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e4ce2b54b9ffc9cb1c925c19686fe99e6f2ed1cb",
+          "path": "lab/factory/reviews/RINGADDR26-A3-R-6a56e133/1a15e8da-ecdd-4f69-9fc4-84800bfc70fb/REPORT.md"
+        }
+      ],
+      "authority": "advisory-only",
+      "selection": "selected",
+      "outcome": "useful-positive",
+      "relationship": "recorded disposition; a declined candidate is not an application"
+    },
+    {
       "id": "assertion:1618262160e5b908f8969c561d7451e0d82fbbee9f18ad25f7ea1205be88653e",
       "predicate": "indexed_by",
       "roles": {
@@ -44414,6 +44555,31 @@
       "asserted_by": "W2",
       "recorded_at": "2026-11-19T11:35:38.885293Z",
       "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:1f29aa5243afa4707f1136ed018eab2f24238f5b35aaa33fd3c7596d91810b5b",
+      "predicate": "used_method",
+      "roles": {
+        "record": [
+          "use:81ca107ba5236cbe5101573da155f8c6c4e8209bbd8811f9290932730964cc35"
+        ],
+        "method": [
+          "method:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b"
+        ]
+      },
+      "scope": "Nonzero square-zero singular binary primary components only.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "005c73a8b21ab2928e39b55d10f5441f0a82c13f",
+          "path": "lab/factory/reviews/RINGADDR26-A3-R-6a56e133/1a15e8da-ecdd-4f69-9fc4-84800bfc70fb/RECONSTRUCTION.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "e4ce2b54b9ffc9cb1c925c19686fe99e6f2ed1cb",
+          "path": "lab/factory/reviews/RINGADDR26-A3-R-6a56e133/1a15e8da-ecdd-4f69-9fc4-84800bfc70fb/REPORT.md"
+        }
+      ]
     },
     {
       "id": "assertion:1f34a00325650d852b5949e54f6ddca98542b244795f674f135e67dccddc3cbc",
@@ -70305,6 +70471,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "b94273d1e59ea9a4753e9e650f78cdbc7fff155af6d1e8ba906877c75b239d15",
-  "content_sha256": "70f78223997845b8be650c94e8f4d32af80156a092028523c969c25cd74f18bf"
+  "methods_digest": "991181ea268534126fa143d34e4efb3b1d34bcd54a0bf4d425c08fc861d1d308",
+  "content_sha256": "12484af895b5e10f8b1a9e1fef239a887b5d1e01c06f18cce797c54c2ec09654"
 }

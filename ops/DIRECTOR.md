@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-16T01:13:26.803309+00:00; trusted main: 49921ca8e257a49736661c58307d6d78ee083b72; canonical revision: 2223
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/c6c555050c79dba9cfd7e46af1d54a0b72fa25c3/lab/factory/POOL.json) · state updated 2026-12-16T00:46:53.333647Z
+Observed UTC: 2026-12-16T02:19:38.843277+00:00; trusted main: 49921ca8e257a49736661c58307d6d78ee083b72; canonical revision: 2224
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/e89bf27f1b915a52c4922ace8eb0996aa6988348/lab/factory/POOL.json) · state updated 2026-12-16T02:18:27.880914Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| POLYINV26-A1-R-0bd4b924 / finite-local-additive-ca-discrepancy-image | review / ready | Symbolic dynamics, finite-field Boolean algebra, local operator inversion | 0h |
+| POLYINV26-A1-R-0bd4b924 / finite-local-additive-ca-discrepancy-image | review / running | Symbolic dynamics, finite-field Boolean algebra, local operator inversion | 1h |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - POLYINV26-A1: proved-with-scope; review pending; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/0bd4b9246d717501dab07d0e1a72240ac1023933/lab/factory/work/POLYINV26-A1/1309bd90-3446-41e1-a1bf-96e4db8afb5f/REPORT.md)
@@ -34,7 +34,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 1; unresolved effects: 1.
-Task status counts: {'completed': 663, 'cancelled': 4, 'ready': 1}.
+Task status counts: {'completed': 663, 'cancelled': 4, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

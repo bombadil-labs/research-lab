@@ -1,13 +1,12 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-16T03:42:26.155804+00:00; trusted main: 49921ca8e257a49736661c58307d6d78ee083b72; canonical revision: 2230
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/c9be754a02d330aa17fce7d3a826aaa9c3f407bc/lab/factory/POOL.json) · state updated 2026-12-16T03:41:08.237387Z
-Mode: running; approval gate: preparing_proposal
+Observed UTC: 2026-12-16T03:48:00.742118+00:00; trusted main: 49921ca8e257a49736661c58307d6d78ee083b72; canonical revision: 2231
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/66d53c76e49529a02b62da4b7b4bb68ac57c14ef/lab/factory/POOL.json) · state updated 2026-12-16T03:47:01.801394Z
+Mode: running; approval gate: awaiting_selection
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| ideate:W3-ideate-post-POLYINV26-r2229-20261216 /  | ideate / running | Exact scoped review | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - POLYINV26-A1-R-0bd4b924-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/630f0264bca2f8fe4dc1003b382c11157bb5b6bc/lab/factory/decisions/POLYINV26-A1-R-0bd4b924-S/7f29a430-3e61-4efb-97d5-dc80ae9b6b9b/REPORT.md)
@@ -22,7 +21,9 @@ Mode: running; approval gate: preparing_proposal
 - QUANDFIB26-A1-R-2fa52043-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/cdbe099e96cfe463430e371d98288261ab6218f5/lab/factory/decisions/QUANDFIB26-A1-R-2fa52043-S/1ff4ba51-96cc-4b03-8bae-45495f450bd6/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: preparing_proposal
+Gate: awaiting_selection
+- RINGADDR26-A: For fixed scalar additive E=p(S) and nonzero additive H=q(S) on binary rings Z/N, characterize when some zero-preserving translation-equivariant (possibly nonlinear and whole-ring) D_N satisfies D_NE+ED_N=H. Determine whether the period arithmetic and nilpotent/regular components of E predict exact 
+- ZIGFUT26-A: Can an online algorithm irrevocably maintain one labeled nonzero H1 interval representative across single maximal-face insertions/deletions on a fixed finite simplicial 1-skeleton over F2, knowing the interval survives to a declared horizon but not the future edit sequence? Determine the lookahead o
 
 ## Review economics
 Review requests represented in canonical manifest: 145; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 128, 'approve-with-scope': 13}.
@@ -31,8 +32,8 @@ Compact archived records may omit attempt timestamps. These are available-record
 Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).
 
 ## Operational health and decisions
-Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 665, 'cancelled': 4, 'running': 1}.
+Active review debt: 0; unresolved effects: 2.
+Task status counts: {'completed': 666, 'cancelled': 4}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

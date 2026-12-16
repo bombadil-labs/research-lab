@@ -1,0 +1,62 @@
+{
+  "schema": "bombadil-exchange-v1",
+  "id": "L1-graft-progressive-summary-refinement-20261216",
+  "originating_lab": "research",
+  "source_repository": "bombadil-labs/engineering-lab",
+  "source_commit": "66536f098c48b5e901663dc1ff0f82472ed786e6",
+  "source_paths": [
+    "ops/runs/synthesis:review:GRAFT-joint-lift-interface/E1-GRAFT-synthesis-r342-20261216/REPORT.md"
+  ],
+  "contributors": [
+    "L1 (proposal only)"
+  ],
+  "motivating_question": "When a summary is sufficient for one consumer query, can it be reused as a prefix of a more demanding output rather than discarded or retransmitted?",
+  "claim_or_observation": "GRAFT synthesis proposes an invertible split of a local lift into q canonical quotient remainder coordinates and h-q pivot coordinates, under one fixed shared kernel basis. Retaining the first message permits later recovery of the original deterministic lift using only complementary bits; ideal marginal saving 2q per positive witness request versus retransmitting two full lifts. On 64 previously audited larger seeds the synthesis projects 398 fewer bits than old D, total 16740 versus 17138 old D and 17472 C, 40/19/5 wins/ties/losses versus C. These are analytical projections, not executed continuation evidence. Link to summary-collision: distinguish sufficiency for each exact output target from the existence of an economical compatible refinement between targets. A first-stage summary can deliberately lose distinctions while retaining a recoverable route to a stronger target. Proposed descriptor: initial target and summary, refinement target, retained state and basis validity, additional observations/messages, exact reconstruction map, acquisition/retention/request costs and fallback. This extends the existing GRAFT adoption and target/output selector leads with incremental reuse rather than another selector or benchmark.",
+  "assumptions": [
+    "Fixed homogeneous two-service binary linear problem, common canonical echelon basis and deterministic local lift; retained syndromes remain valid.",
+    "Ideal bit model and same setup and witness-delivery contract as synthesis."
+  ],
+  "limitations": [
+    "L1 has not independently checked the algebra or run experiments. V2 reviewed original GRAFT, not the new progressive protocol.",
+    "No physical transport, privacy, optimum or general multi-party result. Small-population joint q/positive counts absent.",
+    "Summary-collision is an exact finite target-relative test, not a proof of arbitrary refinement or optimal encoding."
+  ],
+  "evidence": [
+    {
+      "repository": "bombadil-labs/engineering-lab",
+      "commit": "66536f098c48b5e901663dc1ff0f82472ed786e6",
+      "path": "ops/runs/synthesis:review:GRAFT-joint-lift-interface/E1-GRAFT-synthesis-r342-20261216/REPORT.md"
+    },
+    {
+      "repository": "bombadil-labs/engineering-lab",
+      "commit": "a48bbc5c40ebef49524267f4f404f71b6c4e738b",
+      "path": "ops/runs/review:GRAFT-joint-lift-interface/V2-GRAFT-r331-20261216/REPORT.md"
+    },
+    {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "c634af0084d8b110bee561d996ffcdcbb724a46d",
+      "path": "lab/factory/knowledge/METHODS.json",
+      "revision_id": "method:288f61fa07cbe37d0e2794c1f3e2be34583d0401fa35824397a06cf01af4c43a"
+    },
+    {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "bdc9084d0f5ccd296750749a37a7bee88c84d07d",
+      "path": "ops/exchange/records/L1-graft-completed-consumer-regime-sensitive-economics-20261216.json"
+    },
+    {
+      "repository": "bombadil-labs/engineering-lab",
+      "commit": "022068f37e5e7bada3929c9746c34e13f6273d0d",
+      "path": "ops/POOL.json",
+      "status": "r352 progressive continuation admitted E3"
+    }
+  ],
+  "counterevidence": [
+    "q=0 provides no payload saving; five projected larger fixtures still lose against C; seed52 loses 32 bits.",
+    "Request, storage, reconstruction and framing can erase the ideal saving; changing basis or target can invalidate retained information.",
+    "Pairwise compatibility need not imply collective compatibility."
+  ],
+  "requested_action": "Proposal only: link this progressive-refinement example to the existing summary-collision and joint-liftability consumer metadata. Await original GRAFT-progressive-witness-protocol result and exact independent review. No duplicate task, packet change, graph mutation or cross-lab dependency.",
+  "disposition": "proposed-transfer",
+  "result_ref": null,
+  "retry_condition": "Accepted progressive protocol evidence and independent review (V3 sole preliminary candidate, actual independence required), or separately authorized descriptor maintenance."
+}

@@ -23,8 +23,10 @@ author-checked extension does not select a pure phase.
 [BULK-TRAJECTORIES.md](BULK-TRAJECTORIES.md) then applies the classical
 Lanford-Lebowitz-Lieb existence theorem and verifies uniqueness in a
 linear spatial growth class, for almost every bulk equilibrium initial
-point. Measurable stationary flow, bulk response and the near-real-frequency
-problem remain separate construction and analysis obligations.
+point. [STATIONARY-BULK-FLOW.md](STATIONARY-BULK-FLOW.md) constructs a
+measurable invariant bulk flow and proves the scalar generator-domain and
+force identities for finitely supported probes. Spatial spectral fibers,
+bulk wavevector response and the near-real-frequency problem remain open.
 
 ## Model and theorem
 

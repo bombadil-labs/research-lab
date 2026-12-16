@@ -40,6 +40,9 @@ point. This note does not establish a measurable, measure-preserving bulk
 flow or its Koopman generator, convergence of periodic dynamics, a bulk
 retarded-response formula, a pure ordered phase, a real pole or linewidth.
 Those conclusions are not inferred from trajectory existence alone.
+The subsequent [stationary-flow construction](STATIONARY-BULK-FLOW.md)
+pays measurability, invariance and finite-probe scalar generator domains
+with an additional path-law argument; it retains the response/phase limits.
 
 ## Classical input and applicability
 

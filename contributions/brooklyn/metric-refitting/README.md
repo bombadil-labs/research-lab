@@ -26,11 +26,27 @@ phases, binary periodic patterns and event matchings from timestamp prefixes.
 boundaries and degenerate points, without a tempo mesh. A search budget stop
 returns `INCOMPLETE`, never an infeasibility claim.
 
-The new suite adds eleven tests, including 254 comparisons with a separately
-written generative oracle. All 28 current test methods pass. This extension
-is author-checked only; it has no independent review, real-recording result,
-calibrated noise model or implemented future-prediction/tracking algorithm.
-The note preserves the original question and gives a prefix ambiguity example.
+The prefix suite adds eleven tests, including 254 comparisons with a separately
+written generative oracle. The note preserves the original question and gives
+a prefix ambiguity example. This extension is author-checked only; it has no
+independent review, real-recording result or calibrated noise model.
+
+## Next events without selecting one clock
+
+[NEXT-EVENT-PREDICTION.md](NEXT-EVENT-PREDICTION.md) and `future_events.py` extend
+the bounded-jitter model to exact next-event interval unions, keeping the same
+prefix matching and separate past/future omission budgets. Future extras are
+excluded. Strict endpoints, pending boundary slots and multiple interpretations
+are preserved. The example prefix (0,1,2) gives the disconnected future set
+{3,4}. A complete nonempty result also provides a minimax point and worst-case
+absolute error. An incomplete result supplies only witnessed possibilities;
+it cannot certify an outer forecast or minimax bound.
+
+All 38 current test methods pass, including ten forecast methods, 525 exact
+fixed-clock comparisons with a separate emission/deletion oracle, branch
+witness checks and strict-face controls. This is same-author preparation,
+not independent review or evidence of real musical prediction. Held-out
+prediction scoring and incremental tracking remain future work.
 
 ## Gaussian affinity and certified phase covers
 

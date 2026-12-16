@@ -89,13 +89,8 @@ class Result:
     reason: str = ""
 
 
-def compatible_regions(times, cutoff, patterns, *, period_min, period_max,
-                       epsilon=0, missed=0, extras=0, max_nodes=10000):
-    """Return every feasible region if COMPLETE; sound inner regions otherwise.
-
-    No probability, preferred interpretation, tempo mesh or forecast is returned.
-    The budget bounds attempted search nodes, not wall time or rational bit size.
-    """
+def _inputs(times, cutoff, patterns, period_min, period_max, epsilon,
+            missed, extras, max_nodes):
     times = tuple(_rational(t) for t in times)
     cutoff, pmin, pmax, eps = map(
         _rational, (cutoff, period_min, period_max, epsilon))
@@ -109,6 +104,19 @@ def compatible_regions(times, cutoff, patterns, *, period_min, period_max,
     if not patterns or any(not w or not any(w) or any(
             type(b) is not int or b not in (0, 1) for b in w) for w in patterns):
         raise ValueError("Supply nonempty nonzero binary words with integer bits")
+    return times, cutoff, patterns, pmin, pmax, eps, missed, extras, max_nodes
+
+
+def compatible_regions(times, cutoff, patterns, *, period_min, period_max,
+                       epsilon=0, missed=0, extras=0, max_nodes=10000):
+    """Return every feasible region if COMPLETE; sound inner regions otherwise.
+
+    No probability, preferred interpretation, tempo mesh or forecast is returned.
+    The budget bounds attempted search nodes, not wall time or rational bit size.
+    """
+    times, cutoff, patterns, pmin, pmax, eps, missed, extras, max_nodes = _inputs(
+        times, cutoff, patterns, period_min, period_max, epsilon,
+        missed, extras, max_nodes)
     found, visited = [], 0
     for pattern_index, word in enumerate(patterns):
         length = len(word)

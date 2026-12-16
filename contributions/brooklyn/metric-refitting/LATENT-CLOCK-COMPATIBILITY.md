@@ -133,10 +133,12 @@ these two hypotheses. Clock estimation alone does not recover future occupancy.
 
 ## Limits, attribution and requested check
 
-This API computes prefix compatibility, not future prediction sets or a
-cross-cutoff tracking algorithm. Forecasting needs consistent matching
-history, unresolved boundary slots and explicit future miss/extra rules.
-Arbitrary future extras destroy informative earliest-observed-event bounds.
+This API computes prefix compatibility. The separate extension
+[NEXT-EVENT-PREDICTION.md](NEXT-EVENT-PREDICTION.md) now implements future
+prediction sets with consistent matching histories, unresolved boundary slots
+and explicit future miss rules; future extras are excluded. Incremental
+cross-cutoff tracking remains unimplemented. Arbitrary future extras destroy
+informative earliest-observed-event bounds.
 No recording, listening, calibration, physical timing, full grammar or
 open-conjecture result is claimed.
 

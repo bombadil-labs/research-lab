@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-16T00:35:50.774173+00:00; trusted main: 49921ca8e257a49736661c58307d6d78ee083b72; canonical revision: 2220
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/2853bf58284079371fc4241835b4f1d668bf048d/lab/factory/POOL.json) · state updated 2026-12-16T00:31:53.492724Z
+Observed UTC: 2026-12-16T00:39:19.826702+00:00; trusted main: 49921ca8e257a49736661c58307d6d78ee083b72; canonical revision: 2221
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/ad28d1c613ef981b82f318e11fccd91ef64b21f4/lab/factory/POOL.json) · state updated 2026-12-16T00:38:15.451811Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| POLYINV26-A1 / finite-local-additive-ca-discrepancy-image | research / ready | Prove or falsify finite-local commutator image characterization for arbitrary scalar additive E in the full binary shift using the exact frozen POLYINV26-A1 packet. | — |
+| POLYINV26-A1 / finite-local-additive-ca-discrepancy-image | research / running | Prove or falsify finite-local commutator image characterization for arbitrary scalar additive E in the full binary shift using the exact frozen POLYINV26-A1 packet. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - BIJDIV26-A1-R-bf16e6b0-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/88a8a87b33acfe585c28d61235484564e755f4ca/lab/factory/decisions/BIJDIV26-A1-R-bf16e6b0-S/4697f0b6-e7b2-474b-8cba-f12450328be5/REPORT.md)
@@ -34,7 +34,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 662, 'cancelled': 4, 'ready': 1}.
+Task status counts: {'completed': 662, 'cancelled': 4, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

@@ -258,6 +258,12 @@ part argument, or construct original admissible odd-Laguerre polynomials.
 Neither route is supplied here. No growing-r assertion, sharp rate,
 physical CFT spectrum, full bootstrap optimum or Chowla result follows.
 
+The subsequent [SUBLINEAR-RANK.md](SUBLINEAR-RANK.md) supplies a distinct
+growing-index extension with explicit degree costs: r=o(a) still has the
+same normalized endpoint, so every sublinear-positive-rank perturbation
+has the same ceiling. It does not settle proportional positive rank or
+the original admissible optimum.
+
 The half-line SOS input is classical, with its degree bound cited above.
 The Jacobi recurrence and zero relation are classical; see
 [DLMF18.2(iv),(vi)](https://dlmf.nist.gov/18.2). The needed min-max estimate

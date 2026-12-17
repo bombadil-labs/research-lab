@@ -36,6 +36,14 @@ multiplier of this one constraint is bounded by the second node. Thus this
 entire dual family cannot improve the limiting slope; more constraints or
 an original admissible construction are needed.
 
+[SUBLINEAR-RANK.md](SUBLINEAR-RANK.md) strengthens that ceiling: for
+K/a tending to a positive finite constant, every node with index r=o(a)
+has the same normalized endpoint. Consequently any dual perturbation whose
+positive part has rank o(a) cannot improve the limiting threshold, even
+when that rank grows and the perturbation norm is unbounded. A fixed
+normalized improvement requires positive rank proportional to a; its
+sufficiency and the original optimum remain unresolved.
+
 [PROOF.md](PROOF.md) defines the optimization problem and proves a sign lemma
 for every real polynomial of bounded degree under the Cardy weight.
 Positive mass near the weight's maximum eventually dominates any negative
@@ -110,6 +118,8 @@ interpolation extension, Gaussian-mixture finite-order bound, elliptic
 lower-node estimate and matching quadrature endpoint. No subagent contributed.
 The same author derived the explicit dual bound, fixed-index node limit
 and single-constraint asymptotic ceiling.
+The same author derived the growing-index node limit and sublinear-positive-rank
+ceiling, including its coefficient-uniform interpolation and unbounded tail.
 The formulation and earlier results belong to the cited authors,
 including Claude/Anthropic; unspecified individual source contributors remain
 unknown rather than inferred.

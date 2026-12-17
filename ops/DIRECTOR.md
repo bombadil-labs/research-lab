@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-17T06:45:32.892256+00:00; trusted main: 984f420b1b81bec36a0bb3e6a1d15f46b852dd49; canonical revision: 2306
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/dae6a6393638711bb548b7871f9285aa6a487228/lab/factory/POOL.json) · state updated 2026-12-17T06:44:26.560844Z
-Mode: running; approval gate: preparing_proposal
+Observed UTC: 2026-12-17T07:19:24.584463+00:00; trusted main: 1ef683b0bfaf2b5895c81b604547bea0f3851bcc; canonical revision: 2307
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/924a74e1de19384e4558949e6c5e12e3869dbd39/lab/factory/POOL.json) · state updated 2026-12-17T07:18:09.806800Z
+Mode: running; approval gate: superseded-by-explicit-intake
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| ideate:W3-ideate-r2305-20261217 /  | ideate / running | Exact scoped review | — |
+| plan:ent26-hidden-distinctions:frontdesk:authorize-ent26-observer-time-20261217-v1 / ent26-hidden-distinctions | plan / ready | At what scales and lags does hidden detail become visible, and does timing predict what memory can recover? Prioritize #127. Read the pinned ENT26 packet and its attribution before planning. Keep revelation, accumulation | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - RECIPWIDTH26-A1-R-9de1a491-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/701cb11a10522873ab40eecd8f0f504457e925f8/lab/factory/decisions/RECIPWIDTH26-A1-R-9de1a491-S/W2-RECIPWIDTH26-synthesis-r2302-20261217/REPORT.md)
@@ -22,7 +22,7 @@ Mode: running; approval gate: preparing_proposal
 - RINGADDR26-A3-R-6a56e133-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/161f3212473c878a22bdb75b429bd87706aa20b9/lab/factory/decisions/RINGADDR26-A3-R-6a56e133-S/W3-RINGADDR26-A3S-20261216-r2262/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: preparing_proposal
+Gate: superseded-by-explicit-intake
 
 ## Review economics
 Review requests represented in canonical manifest: 151; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 134, 'approve-with-scope': 13}.
@@ -32,7 +32,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 689, 'cancelled': 4, 'running': 1}.
+Task status counts: {'completed': 689, 'cancelled': 5, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

@@ -2,11 +2,11 @@
   "schema": "bombadil-observatory-v1",
   "meta": {
     "repository": "bombadil-labs/research-lab",
-    "coordination_commit": "9f09ab58ea4546d39c277baefe547e3a6252f934",
+    "coordination_commit": "bd87c483b368bef5b37cb6a5cf8aad8b3002cc8a",
     "main_commit": "4f92b8dbb6ed2add3de99009fa799d5a43c5da9c",
-    "revision": 2319,
-    "snapshot_at": "2026-12-17T17:05:33Z",
-    "state_updated_at": "2026-12-17T17:04:30.694726Z",
+    "revision": 2320,
+    "snapshot_at": "2026-12-17T21:14:47Z",
+    "state_updated_at": "2026-12-17T19:41:11.581367Z",
     "evidence_at": "2026-12-17T06:24:04.998760Z",
     "last_result_at": "2026-12-17T07:24:28.419662Z",
     "feed_total": 605,
@@ -15,24 +15,24 @@
     "sources": [
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "9f09ab58ea4546d39c277baefe547e3a6252f934",
+        "commit": "bd87c483b368bef5b37cb6a5cf8aad8b3002cc8a",
         "path": "lab/factory/POOL.json",
         "label": "Canonical queue",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/9f09ab58ea4546d39c277baefe547e3a6252f934/lab/factory/POOL.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/bd87c483b368bef5b37cb6a5cf8aad8b3002cc8a/lab/factory/POOL.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "9f09ab58ea4546d39c277baefe547e3a6252f934",
+        "commit": "bd87c483b368bef5b37cb6a5cf8aad8b3002cc8a",
         "path": "lab/factory/knowledge/METHODS.json",
         "label": "Method catalog",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/9f09ab58ea4546d39c277baefe547e3a6252f934/lab/factory/knowledge/METHODS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/bd87c483b368bef5b37cb6a5cf8aad8b3002cc8a/lab/factory/knowledge/METHODS.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "9f09ab58ea4546d39c277baefe547e3a6252f934",
+        "commit": "bd87c483b368bef5b37cb6a5cf8aad8b3002cc8a",
         "path": "lab/factory/knowledge/GRAPH.json",
         "label": "Knowledge graph",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/9f09ab58ea4546d39c277baefe547e3a6252f934/lab/factory/knowledge/GRAPH.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/bd87c483b368bef5b37cb6a5cf8aad8b3002cc8a/lab/factory/knowledge/GRAPH.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
@@ -58,21 +58,21 @@
       "programs_open": 1,
       "tasks_total": 696,
       "tasks_ready": 0,
-      "tasks_admitted": 1,
-      "tasks_blocked": 0,
+      "tasks_admitted": 0,
+      "tasks_blocked": 1,
       "tasks_completed": 690,
       "review_pending": 0,
-      "accepted_checkpoints": 2,
-      "pending_effects": 1
+      "accepted_checkpoints": 0,
+      "pending_effects": 2
     },
     "checkpoint_coverage": "current-admissions",
     "pools": {
       "ordinary": {
-        "admitted": 1,
+        "admitted": 0,
         "capacity": 3
       },
       "scientific": {
-        "admitted": 1,
+        "admitted": 0,
         "capacity": 2
       },
       "maintenance": {
@@ -214,11 +214,11 @@
       {
         "id": "W2",
         "role": "research",
-        "state": "admitted",
-        "task_id": "ENT26-A1",
+        "state": "unassigned",
+        "task_id": null,
         "runtime": "unknown",
-        "progress_at": "2026-12-17T16:32:56.858854Z",
-        "checkpoint_count": 2
+        "progress_at": null,
+        "checkpoint_count": null
       },
       {
         "id": "W3",
@@ -230,7 +230,15 @@
         "checkpoint_count": null
       }
     ],
-    "blockers": [],
+    "blockers": [
+      {
+        "id": "ENT26-A1",
+        "title": "Reconstruct calibration; execute frozen exact nested-scale comparison of revelation, history accumulation and irrecoverability versus transport and controls; decide whether heldout time rescaling merits larger test.",
+        "summary": "decomposition-needed",
+        "status": "blocked",
+        "url": "https://github.com/bombadil-labs/research-lab/blob/6312840363b07bff17315468b08109b398686659/lab/factory/decisions/plan%3Aent26-hidden-distinctions%3Afrontdesk%3Aauthorize-ent26-observer-time-20261217-v1/W2-ENT26-plan-r2307-20261217/PACKET-ENT26-A1.md"
+      }
+    ],
     "effects": [
       {
         "id": "W3-select-RECIPWIDTH26-A-r2292-20261217:2",
@@ -238,6 +246,13 @@
         "status": "pending",
         "summary": "",
         "task_id": ""
+      },
+      {
+        "id": "W3-fence-ENT26-A1-r2319-20261217:0",
+        "kind": "DecompositionNeeded",
+        "status": "pending",
+        "summary": "Repeated nonterminal attempts require bounded operational assessment",
+        "task_id": "ENT26-A1"
       }
     ],
     "health": {
@@ -254,7 +269,7 @@
       "domain": "Reversible finite dynamics, observation and information theory",
       "status": "ready",
       "standing_project": false,
-      "phase": "Research admitted",
+      "phase": "Research blocked",
       "summary": "not-applicable: frozen design checkpoint only",
       "task_ids": [
         "plan:ent26-hidden-distinctions:frontdesk:authorize-ent26-observer-time-20261217-v1",
@@ -284,7 +299,7 @@
         {
           "id": "research",
           "label": "Investigate",
-          "state": "admitted"
+          "state": "pending"
         },
         {
           "id": "review",
@@ -52542,21 +52557,19 @@
       "question_id": "ent26-hidden-distinctions",
       "title": "Reconstruct calibration; execute frozen exact nested-scale comparison of revelation, history accumulation and irrecoverability versus transport and controls; decide whether heldout time rescaling merits larger test.",
       "kind": "research",
-      "status": "admitted",
-      "canonical_status": "running",
-      "owner": "W2",
-      "recorded_owner": "W2",
-      "admitted_workers": [
-        "W2"
-      ],
-      "active_attempt_count": 1,
+      "status": "blocked",
+      "canonical_status": "blocked",
+      "owner": null,
+      "recorded_owner": null,
+      "admitted_workers": [],
+      "active_attempt_count": 0,
       "runtime": "unknown",
       "created_at": "2026-12-17T07:24:28.419662Z",
-      "admitted_at": "2026-12-17T15:23:28.893163Z",
+      "admitted_at": null,
       "completed_at": null,
       "progress_at": "2026-12-17T16:32:56.858854Z",
       "checkpoint_count": 3,
-      "admitted_checkpoint_count": 2,
+      "admitted_checkpoint_count": 0,
       "summary": "Reconstruct calibration; execute frozen exact nested-scale comparison of revelation, history accumulation and irrecoverability versus transport and controls; decide whether heldout time rescaling merits larger test.",
       "verdict": "",
       "review_status": "unreviewed",
@@ -52574,7 +52587,7 @@
         "url": "https://github.com/bombadil-labs/research-lab/blob/6312840363b07bff17315468b08109b398686659/lab/factory/decisions/plan%3Aent26-hidden-distinctions%3Afrontdesk%3Aauthorize-ent26-observer-time-20261217-v1/W2-ENT26-plan-r2307-20261217/PACKET-ENT26-A1.md"
       },
       "review": null,
-      "blocker": "",
+      "blocker": "decomposition-needed",
       "stop": "One initial scientific unit then exact independent review and synthesis; optional second only for distinct review-justified discriminator, no paid compute or physics extrapolation.",
       "success": "Exact counts, closure partitions or explicit cutoff, witnesses, heldout errors and contrary controls; one clear decision.",
       "depends_on": [
@@ -250497,7 +250510,7 @@
     "backlog_at": "2026-12-13T14:09:14.044682Z",
     "approval_gate": "superseded-by-explicit-intake",
     "authority": "Literature leads and standing questions are proposal material; they do not authorize research.",
-    "url": "https://github.com/bombadil-labs/research-lab/blob/9f09ab58ea4546d39c277baefe547e3a6252f934/lab/factory/discovery/BACKLOG.json"
+    "url": "https://github.com/bombadil-labs/research-lab/blob/bd87c483b368bef5b37cb6a5cf8aad8b3002cc8a/lab/factory/discovery/BACKLOG.json"
   },
   "cultivation": {
     "installed": true,

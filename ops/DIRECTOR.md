@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-17T17:05:29.744313+00:00; trusted main: 45e1960f2f89bdd48ad5c1b8ac7c2547f067f6f0; canonical revision: 2319
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/8b951f6886c7db92b0cc16e17457858c481527fc/lab/factory/POOL.json) · state updated 2026-12-17T17:04:30.694726Z
+Observed UTC: 2026-12-17T19:42:06.335343+00:00; trusted main: 389a8020c6e98e1218356e1593333ddfc1a12631; canonical revision: 2320
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/0e1801b6c7f5625c592ca80e94de067867e68ce8/lab/factory/POOL.json) · state updated 2026-12-17T19:41:11.581367Z
 Mode: running; approval gate: superseded-by-explicit-intake
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| ENT26-A1 / ent26-hidden-distinctions | research / running | Reconstruct calibration; execute frozen exact nested-scale comparison of revelation, history accumulation and irrecoverability versus transport and controls; decide whether heldout time rescaling merits larger test. | — |
+| ENT26-A1 / ent26-hidden-distinctions | research / blocked | Reconstruct calibration; execute frozen exact nested-scale comparison of revelation, history accumulation and irrecoverability versus transport and controls; decide whether heldout time rescaling merits larger test. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - RECIPWIDTH26-A1-R-9de1a491-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/701cb11a10522873ab40eecd8f0f504457e925f8/lab/factory/decisions/RECIPWIDTH26-A1-R-9de1a491-S/W2-RECIPWIDTH26-synthesis-r2302-20261217/REPORT.md)
@@ -31,8 +31,8 @@ Compact archived records may omit attempt timestamps. These are available-record
 Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).
 
 ## Operational health and decisions
-Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 690, 'cancelled': 5, 'running': 1}.
+Active review debt: 0; unresolved effects: 2.
+Task status counts: {'completed': 690, 'cancelled': 5, 'blocked': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-17T07:27:50.651121+00:00; trusted main: 3ca35397a7d82ba11e96aaea16742140bfd0055c; canonical revision: 2309
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/ef30b076157231d6638aefb60f987f919e684ef1/lab/factory/POOL.json) · state updated 2026-12-17T07:24:28.419662Z
+Observed UTC: 2026-12-17T07:36:19.230309+00:00; trusted main: 3ca35397a7d82ba11e96aaea16742140bfd0055c; canonical revision: 2310
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/1b67dda128d44c89ee7a2e0e8e42824db266cc72/lab/factory/POOL.json) · state updated 2026-12-17T07:35:09.883864Z
 Mode: running; approval gate: superseded-by-explicit-intake
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| ENT26-A1 / ent26-hidden-distinctions | research / ready | Reconstruct calibration; execute frozen exact nested-scale comparison of revelation, history accumulation and irrecoverability versus transport and controls; decide whether heldout time rescaling merits larger test. | — |
+| ENT26-A1 / ent26-hidden-distinctions | research / running | Reconstruct calibration; execute frozen exact nested-scale comparison of revelation, history accumulation and irrecoverability versus transport and controls; decide whether heldout time rescaling merits larger test. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - RECIPWIDTH26-A1-R-9de1a491-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/701cb11a10522873ab40eecd8f0f504457e925f8/lab/factory/decisions/RECIPWIDTH26-A1-R-9de1a491-S/W2-RECIPWIDTH26-synthesis-r2302-20261217/REPORT.md)
@@ -32,7 +32,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 690, 'cancelled': 5, 'ready': 1}.
+Task status counts: {'completed': 690, 'cancelled': 5, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

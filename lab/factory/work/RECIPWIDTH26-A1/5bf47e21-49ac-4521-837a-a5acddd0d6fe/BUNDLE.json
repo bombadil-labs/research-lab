@@ -1,0 +1,89 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "reciprocal-sign-minimum-read-support",
+  "claims": [
+    {
+      "id": "RECIPWIDTH26-A1-signed-value-obstruction",
+      "statement": "An alternating run of B labels forces B+1 distinct signed values including the initial sentinel; any width-k binary bond table has k>=ceil(log2(B+1))-1, and margin >=1 forces max |x|>=B/2.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Strict real reciprocal nearest-neighbor signs on full binary shift, uniform finite bond table"
+      },
+      "assumptions": [
+        "No phase, bias, or auxiliary state; finite fixed contiguous input support."
+      ],
+      "limitations": [
+        "Full two-sided binary shift, strict reciprocal nearest-neighbor sign consumer, real translation-equivariant bond table, endpoint-containing contiguous window, no bias or hidden state.",
+        "Exact family width and order-of-growth magnitude lower bound only; no general minimum-width classifier, exact normalized coefficient optimum, compressed storage or priority claim.",
+        "Written argument and exact author controls, independent review pending. Exact B=N+1 measured only at w=2..5."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "746c196e9a581b4f60325839a1fc6b82ff1a43bc",
+          "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "215264d04c4bb436f8e1992c3564f34390089089",
+          "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/controls.py"
+        }
+      ]
+    },
+    {
+      "id": "RECIPWIDTH26-A1-native-width-separation",
+      "statement": "For every w>=2, a rotated cyclic de Bruijn table gives a globally feasible native target whose minimum bond width is exactly w and B lies in [2^w+1,2^(w+1)-1]; normalized magnitude lies between (2^w+1)/2 and 2^w for the optimum. The target itself has essential extreme coordinates -1,w-1.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Specific family X(u_j)=(-1)^j(j+1), u_0=0^w"
+      },
+      "assumptions": [
+        "Full shift and static table; charge endpoint and target acquisition."
+      ],
+      "limitations": [
+        "Full two-sided binary shift, strict reciprocal nearest-neighbor sign consumer, real translation-equivariant bond table, endpoint-containing contiguous window, no bias or hidden state.",
+        "Exact family width and order-of-growth magnitude lower bound only; no general minimum-width classifier, exact normalized coefficient optimum, compressed storage or priority claim.",
+        "Written argument and exact author controls, independent review pending. Exact B=N+1 measured only at w=2..5."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "746c196e9a581b4f60325839a1fc6b82ff1a43bc",
+          "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "215264d04c4bb436f8e1992c3564f34390089089",
+          "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/controls.py"
+        }
+      ]
+    },
+    {
+      "id": "RECIPWIDTH26-A1-exact-controls",
+      "statement": "For lexicographic cyclic de Bruijn orders 2..5, exhaustive local words and exact signed graph tests find B=5,9,17,33, width minima 2,3,4,5, and only the proposed offset feasible among 20 tested endpoint-containing intervals. Constant and local 111-event controls are feasible; pure alternating input control is impossible.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Four lexicographic de Bruijn orders, three controls"
+      },
+      "assumptions": [
+        "Integer strict-order graph with both mirrored edges; cycle dual or verified rank witness."
+      ],
+      "limitations": [
+        "Author tests; no extrapolation of exact B to all orders."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "746c196e9a581b4f60325839a1fc6b82ff1a43bc",
+          "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "215264d04c4bb436f8e1992c3564f34390089089",
+          "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/controls.py"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

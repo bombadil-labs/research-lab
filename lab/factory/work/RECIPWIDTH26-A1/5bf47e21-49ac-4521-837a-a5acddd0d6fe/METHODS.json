@@ -1,0 +1,81 @@
+{
+  "schema": "research-method-bundle-v1",
+  "task_id": "RECIPWIDTH26-A1",
+  "question_id": "reciprocal-sign-minimum-read-support",
+  "retrieval": {
+    "outcome": "candidates-found",
+    "queries": [
+      "alternating-overlap-reciprocal-sign",
+      "signed overlap DAG",
+      "minimum read support"
+    ],
+    "catalog_ref": {
+      "repository": "bombadil-labs/research-lab",
+      "commit": "8b7ecf9215abba92270aa1ebda5dec7bf9f751ef",
+      "path": "lab/factory/knowledge/METHODS.json"
+    },
+    "rationale": "Supported prior method decides sign feasibility and supplies B baseline, explicitly excludes minimum radius. Reference for B, not a claimed optimized-width method."
+  },
+  "methods": [],
+  "uses": [
+    {
+      "id": "RECIPWIDTH26-A1-overlap-reference",
+      "method_ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "d135903c864659e5b5fdf23fbf5fdeee288cf8ca",
+        "path": "lab/factory/work/RECIPCA26-A1/W1-RECIPCA26-A1-20261214T1559Z/METHODS.json",
+        "method_id": "alternating-overlap-reciprocal-sign",
+        "method_sha256": "0581d6e329d8abf2738724428c77491731925552f46adf2adc62df69606bebf1"
+      },
+      "selection": "selected",
+      "use_mode": "reference",
+      "outcome": "useful-positive",
+      "rationale": "Reference signed overlap DAG for exact B measurement, independently implemented; no claim of minimum-read method or performance gain.",
+      "scope": "Centered padded finite binary target, full shift, strict reciprocal signs.",
+      "context": {
+        "full_binary_shift": true,
+        "finite_local_binary_sign_target": true,
+        "reciprocal_nearest_neighbor_zero_bias": true
+      },
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "746c196e9a581b4f60325839a1fc6b82ff1a43bc",
+          "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "215264d04c4bb436f8e1992c3564f34390089089",
+          "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/controls.py"
+        }
+      ],
+      "costs": {
+        "discovery": {
+          "seconds": null
+        },
+        "retrieval": {
+          "seconds": null
+        },
+        "adaptation": {
+          "seconds": null
+        },
+        "execution": {
+          "seconds": null
+        },
+        "validation": {
+          "seconds": null
+        }
+      }
+    }
+  ],
+  "assessments": [],
+  "cartography": {
+    "schema": "research-cartography-v1",
+    "disposition": "no-change",
+    "rationale": "Native separation and bound recorded as findings; no promotion or assessment before independent review.",
+    "transitions": [],
+    "constraints": [],
+    "frontier": [],
+    "encounters": []
+  }
+}

@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-17T00:17:49.369988+00:00; trusted main: 6201c816a848404744d12536bdba0eff50bea6e3; canonical revision: 2285
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/57d9607fe8afbed381cadfe813ff5db1d9d688e0/lab/factory/POOL.json) · state updated 2026-12-17T00:16:48.360296Z
+Observed UTC: 2026-12-17T01:21:45.713022+00:00; trusted main: 984f420b1b81bec36a0bb3e6a1d15f46b852dd49; canonical revision: 2286
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/8de8fc8e307a7ad9502d6d0a47561fbd1c09518f/lab/factory/POOL.json) · state updated 2026-12-17T01:20:20.868455Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| ZIGFUT26-A1-R-9ccda55d / online-zigzag-lift-survival-lookahead | review / running | Online algorithms, zigzag persistence, simplicial homology and information constraints | 2h |
+| ZIGFUT26-A1-R-9ccda55d / online-zigzag-lift-survival-lookahead | review / running | Online algorithms, zigzag persistence, simplicial homology and information constraints | 3h |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ZIGFUT26-A1: proved-with-scope; review pending; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/9ccda55dae7a283c2a403d7e8992f4d36f630ca3/lab/factory/work/ZIGFUT26-A1/W2-ZIGFUT26-A1-20261216-r2280/REPORT.md)

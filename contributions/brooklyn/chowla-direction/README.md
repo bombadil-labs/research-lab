@@ -5,13 +5,23 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**New source and next priority (December 15):**
+**Latest representation step (December 17 UTC):**
+[An exact multiplicative mask representation](MULTIPLICATIVE-MASK-REPRESENTATION.md)
+expresses the actual regularity weights as integrals of unit-valued
+multiplicative functions, at polynomial-in-B total variation cost. It
+includes quotient multiplicities, literal endpoint prime-set complements
+and shared prime factors. These atoms fit the smooth-part observation
+definition in a recent inverse-theorem manuscript at y>=exp(4B). The
+original joint reader, growing forms/moduli and quantitative cancellation
+remain unpaid; no application of that theorem or Chowla proof is asserted.
+
+**External proof verification (December 15):**
 [A pinned all-orders source assessment](DECEMBER-14-SOURCE-ASSESSMENT.md)
 records Vojdanovski's December 14 claim and its explicit Dirichlet-GRH Lean
 premise. An inspected author-hosted mechanical report at the pinned revision
 records acceptance by Lean, con-ron and nanoda for the conditional package.
-The next priority is verifying and compiling the composition with the proposed
-external GRH input; the two packages use different Lean/Mathlib versions.
+This separate verification track requires compiling the composition with the
+proposed external GRH input; the two packages use different Lean/Mathlib versions.
 No combined proof, local reproduction or independent lab validation is claimed.
 Our moving, masked ten-cycle estimate remains unproved.
 

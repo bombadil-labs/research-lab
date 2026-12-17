@@ -1,15 +1,15 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-17T06:21:50.326371+00:00; trusted main: 984f420b1b81bec36a0bb3e6a1d15f46b852dd49; canonical revision: 2304
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/0abf8a8135dbe5bc6fc638791a62b1346bd51886/lab/factory/POOL.json) · state updated 2026-12-17T06:20:40.447531Z
+Observed UTC: 2026-12-17T06:30:40.012687+00:00; trusted main: 984f420b1b81bec36a0bb3e6a1d15f46b852dd49; canonical revision: 2305
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/a76bb4564026834d39573bf37cb5fe2812ab769e/lab/factory/POOL.json) · state updated 2026-12-17T06:24:04.998760Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| RECIPWIDTH26-A1-R-9de1a491-S / reciprocal-sign-minimum-read-support | synthesis / running | Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
+- RECIPWIDTH26-A1-R-9de1a491-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/701cb11a10522873ab40eecd8f0f504457e925f8/lab/factory/decisions/RECIPWIDTH26-A1-R-9de1a491-S/W2-RECIPWIDTH26-synthesis-r2302-20261217/REPORT.md)
 - RECIPWIDTH26-A1-R-9de1a491: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/35717cf320f2ed6c0f32524c3ed1cb59c35e6516/lab/factory/reviews/RECIPWIDTH26-A1-R-9de1a491/b9523822-3abe-48da-ac44-64a1b3a039e0/REPORT.md)
 - RECIPWIDTH26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/9de1a491338417aa1b9195dbfb2cf969583a356c/lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/REPORT.md)
 - ZIGFUT26-A1-R-9ccda55d-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/b861ca1ec55efd7fde44971b6b3a0b3b516003d5/lab/factory/decisions/ZIGFUT26-A1-R-9ccda55d-S/W2-ZIGFUT26-A1S-r2287-20261217/REPORT.md)
@@ -19,7 +19,6 @@ Mode: running; approval gate: approved
 - RINGADDR26-A4-R-ed6fe5af: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/96abbd02a8a20152edaf0adc0bdf05d877da23f0/lab/factory/reviews/RINGADDR26-A4-R-ed6fe5af/V1-RINGADDR26-A4-67efa222/REPORT.md)
 - RINGADDR26-A4: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/ed6fe5af384dd4903b5f2a41f2d37a0d98935c12/lab/factory/work/RINGADDR26-A4/W1-RINGADDR26-A4-20261216-r2265/REPORT.md)
 - RINGADDR26-A3-R-6a56e133-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/161f3212473c878a22bdb75b429bd87706aa20b9/lab/factory/decisions/RINGADDR26-A3-R-6a56e133-S/W3-RINGADDR26-A3S-20261216-r2262/REPORT.md)
-- RINGADDR26-A3-R-6a56e133: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/07e742db7e4433c4a481f306cf78c724b706256e/lab/factory/reviews/RINGADDR26-A3-R-6a56e133/1a15e8da-ecdd-4f69-9fc4-84800bfc70fb/REPORT.md)
 
 ## Pending proposals / opportunity
 Gate: approved
@@ -34,7 +33,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 688, 'cancelled': 4, 'running': 1}.
+Task status counts: {'completed': 689, 'cancelled': 4}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

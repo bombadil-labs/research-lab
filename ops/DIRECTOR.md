@@ -1,15 +1,16 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-17T03:25:35.923215+00:00; trusted main: 984f420b1b81bec36a0bb3e6a1d15f46b852dd49; canonical revision: 2297
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/cd2dadde82aac41745c641e33b831594f6d2096b/lab/factory/POOL.json) · state updated 2026-12-17T03:24:33.869401Z
+Observed UTC: 2026-12-17T03:34:27.950006+00:00; trusted main: 984f420b1b81bec36a0bb3e6a1d15f46b852dd49; canonical revision: 2299
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/24587e2f72c8c8d2b5740343e3f1b5d4a7128de8/lab/factory/POOL.json) · state updated 2026-12-17T03:33:45.743299Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| RECIPWIDTH26-A1 / reciprocal-sign-minimum-read-support | research / running | Prove or refute the frozen de Bruijn native family and signed-value lower bound with exact local controls; compare true minimum read support, target acquisition and coefficient margin costs. | — |
+| RECIPWIDTH26-A1-R-9de1a491 / reciprocal-sign-minimum-read-support | review / ready | Symbolic dynamics, exact linear inequalities, local synthesis | 0h |
 
 ## Recent accepted evidence (not novelty or human peer review)
+- RECIPWIDTH26-A1: proved-with-scope; review pending; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/9de1a491338417aa1b9195dbfb2cf969583a356c/lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/REPORT.md)
 - ZIGFUT26-A1-R-9ccda55d-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/b861ca1ec55efd7fde44971b6b3a0b3b516003d5/lab/factory/decisions/ZIGFUT26-A1-R-9ccda55d-S/W2-ZIGFUT26-A1S-r2287-20261217/REPORT.md)
 - ZIGFUT26-A1-R-9ccda55d: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/3cbafe90159e2ed10984791b0c32b24f91117dd3/lab/factory/reviews/ZIGFUT26-A1-R-9ccda55d/V1-ZIGFUT26-A1-087ff896/REPORT.md)
 - ZIGFUT26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/9ccda55dae7a283c2a403d7e8992f4d36f630ca3/lab/factory/work/ZIGFUT26-A1/W2-ZIGFUT26-A1-20261216-r2280/REPORT.md)
@@ -19,7 +20,6 @@ Mode: running; approval gate: approved
 - RINGADDR26-A3-R-6a56e133-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/161f3212473c878a22bdb75b429bd87706aa20b9/lab/factory/decisions/RINGADDR26-A3-R-6a56e133-S/W3-RINGADDR26-A3S-20261216-r2262/REPORT.md)
 - RINGADDR26-A3-R-6a56e133: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/07e742db7e4433c4a481f306cf78c724b706256e/lab/factory/reviews/RINGADDR26-A3-R-6a56e133/1a15e8da-ecdd-4f69-9fc4-84800bfc70fb/REPORT.md)
 - RINGADDR26-A3: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/6a56e1336e1b52b08d7c133cf8451a6a3bf91e6f/lab/factory/work/RINGADDR26-A3/W2-RINGADDR26-A3-20261216-r2256/REPORT.md)
-- RINGADDR26-A2-R-6fb00e9e-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/46fd20cbe23e74ba3575fe3f76f8f4140863f230/lab/factory/decisions/RINGADDR26-A2-R-6fb00e9e-S/020e463b-7ed9-45df-bbef-b49f5a8e4ee8/REPORT.md)
 
 ## Pending proposals / opportunity
 Gate: approved
@@ -27,14 +27,14 @@ Gate: approved
 - ZIGGAME26-A: Under the strictly weaker promise of an offline compatible nonzero labelled H1 path (not a full-window direct summand), what width of a retained set of candidate lifts or amount of advice suffices and is necessary to choose a viable path without future edits? Distinguish irrevocable single output, s
 
 ## Review economics
-Review requests represented in canonical manifest: 150; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 133, 'approve-with-scope': 13}.
+Review requests represented in canonical manifest: 151; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 133, 'approve-with-scope': 13}.
 Ready to last recorded admission: 31.6 min median (n=149); last recorded admission to accepted verdict: 5.3 min median (n=149).
 Compact archived records may omit attempt timestamps. These are available-record summaries only, not scheduler work time.
 Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).
 
 ## Operational health and decisions
-Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 686, 'cancelled': 4, 'running': 1}.
+Active review debt: 1; unresolved effects: 1.
+Task status counts: {'completed': 687, 'cancelled': 4, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

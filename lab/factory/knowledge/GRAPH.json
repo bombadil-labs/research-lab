@@ -1278,6 +1278,15 @@
       }
     },
     {
+      "id": "artifact:3d684636f4675b02fa1d724d9280ba87c4f8b8a2af9afe90b972c9f505618d89",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "9de1a491338417aa1b9195dbfb2cf969583a356c",
+        "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:3e676178c3b130f18aa3a1f1e17e701ac41bb7b46ab86db14c166df1b8d7e292",
       "kind": "ArtifactRevision",
       "ref": {
@@ -9964,6 +9973,36 @@
       ]
     },
     {
+      "id": "claim:3286de76df7d3a19a002f323bba51ae87ce761542c084bf8162b593878d149d7",
+      "kind": "ClaimRevision",
+      "logical_id": "RECIPWIDTH26-A1-signed-value-obstruction",
+      "statement": "An alternating run of B labels forces B+1 distinct signed values including the initial sentinel; any width-k binary bond table has k>=ceil(log2(B+1))-1, and margin >=1 forces max |x|>=B/2.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Strict real reciprocal nearest-neighbor signs on full binary shift, uniform finite bond table"
+      },
+      "assumptions": [
+        "No phase, bias, or auxiliary state; finite fixed contiguous input support."
+      ],
+      "limitations": [
+        "Full two-sided binary shift, strict reciprocal nearest-neighbor sign consumer, real translation-equivariant bond table, endpoint-containing contiguous window, no bias or hidden state.",
+        "Exact family width and order-of-growth magnitude lower bound only; no general minimum-width classifier, exact normalized coefficient optimum, compressed storage or priority claim.",
+        "Written argument and exact author controls, independent review pending. Exact B=N+1 measured only at w=2..5."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "746c196e9a581b4f60325839a1fc6b82ff1a43bc",
+          "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "215264d04c4bb436f8e1992c3564f34390089089",
+          "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/controls.py"
+        }
+      ]
+    },
+    {
       "id": "claim:333923e12a7483253fb30ad270891f512a12236ff3d5fcb7a065f32bfc495d88",
       "kind": "ClaimRevision",
       "logical_id": "LATCORE26-A1-slope-equality",
@@ -12360,6 +12399,36 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "a00c5134a3f4401c86672ac01f004373ebbf024c",
           "path": "lab/factory/work/MELLIN26-A1/W1-MELLIN26-A1-20261128-r690-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:6125410e1c12cc759a6af429607c4bbad662879faeb1265987df35cd6ff05931",
+      "kind": "ClaimRevision",
+      "logical_id": "RECIPWIDTH26-A1-native-width-separation",
+      "statement": "For every w>=2, a rotated cyclic de Bruijn table gives a globally feasible native target whose minimum bond width is exactly w and B lies in [2^w+1,2^(w+1)-1]; normalized magnitude lies between (2^w+1)/2 and 2^w for the optimum. The target itself has essential extreme coordinates -1,w-1.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "domain": "Specific family X(u_j)=(-1)^j(j+1), u_0=0^w"
+      },
+      "assumptions": [
+        "Full shift and static table; charge endpoint and target acquisition."
+      ],
+      "limitations": [
+        "Full two-sided binary shift, strict reciprocal nearest-neighbor sign consumer, real translation-equivariant bond table, endpoint-containing contiguous window, no bias or hidden state.",
+        "Exact family width and order-of-growth magnitude lower bound only; no general minimum-width classifier, exact normalized coefficient optimum, compressed storage or priority claim.",
+        "Written argument and exact author controls, independent review pending. Exact B=N+1 measured only at w=2..5."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "746c196e9a581b4f60325839a1fc6b82ff1a43bc",
+          "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "215264d04c4bb436f8e1992c3564f34390089089",
+          "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/controls.py"
         }
       ]
     },
@@ -17747,6 +17816,34 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "44f351b0fa6975b06c5777a70c3a8f2eaa2822a8",
           "path": "lab/factory/work/ASYM26-A1/W1-ASYM26-A1-20261129-r770-v1/SOURCE-MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:c584409fb05a837373c3f538e3df3d1e61acc688c71b85206954c7e244e55138",
+      "kind": "ClaimRevision",
+      "logical_id": "RECIPWIDTH26-A1-exact-controls",
+      "statement": "For lexicographic cyclic de Bruijn orders 2..5, exhaustive local words and exact signed graph tests find B=5,9,17,33, width minima 2,3,4,5, and only the proposed offset feasible among 20 tested endpoint-containing intervals. Constant and local 111-event controls are feasible; pure alternating input control is impossible.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "domain": "Four lexicographic de Bruijn orders, three controls"
+      },
+      "assumptions": [
+        "Integer strict-order graph with both mirrored edges; cycle dual or verified rank witness."
+      ],
+      "limitations": [
+        "Author tests; no extrapolation of exact B to all orders."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "746c196e9a581b4f60325839a1fc6b82ff1a43bc",
+          "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "215264d04c4bb436f8e1992c3564f34390089089",
+          "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/controls.py"
         }
       ]
     },
@@ -30954,7 +31051,9 @@
       "assessment_ids": [
         "assessment:5c5cdf7ebb8e9976ab6db28b5870b221f100ffb42c9845db87c04d006d2e2a7b"
       ],
-      "use_ids": [],
+      "use_ids": [
+        "use:608c0122c6c1f208e564dfc2c59ea3568baab465a4ca70c0a8d663b6ad0c29ec"
+      ],
       "projection": "exact-method-view",
       "authority": "advisory-only"
     },
@@ -34875,6 +34974,11 @@
       "id": "question:reciprocal-local-ca-realization",
       "kind": "Question",
       "question_id": "reciprocal-local-ca-realization"
+    },
+    {
+      "id": "question:reciprocal-sign-minimum-read-support",
+      "kind": "Question",
+      "question_id": "reciprocal-sign-minimum-read-support"
     },
     {
       "id": "question:relative-star-refinement-interface",
@@ -39212,6 +39316,79 @@
           "path": "lab/factory/decisions/RH26-C3-R-a9994ab9-S/W2-RH26-C3S-20261125T1430Z-v2/METHODS.json"
         },
         "task_id": "RH26-C3-R-a9994ab9-S",
+        "contributors": [
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "conditions-satisfied",
+        "mismatched": [],
+        "unknown": []
+      }
+    },
+    {
+      "kind": "MethodUse",
+      "id": "use:608c0122c6c1f208e564dfc2c59ea3568baab465a4ca70c0a8d663b6ad0c29ec",
+      "use": {
+        "id": "RECIPWIDTH26-A1-overlap-reference",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "d135903c864659e5b5fdf23fbf5fdeee288cf8ca",
+          "path": "lab/factory/work/RECIPCA26-A1/W1-RECIPCA26-A1-20261214T1559Z/METHODS.json",
+          "method_id": "alternating-overlap-reciprocal-sign",
+          "method_sha256": "0581d6e329d8abf2738724428c77491731925552f46adf2adc62df69606bebf1"
+        },
+        "selection": "selected",
+        "use_mode": "reference",
+        "outcome": "useful-positive",
+        "rationale": "Reference signed overlap DAG for exact B measurement, independently implemented; no claim of minimum-read method or performance gain.",
+        "scope": "Centered padded finite binary target, full shift, strict reciprocal signs.",
+        "context": {
+          "full_binary_shift": true,
+          "finite_local_binary_sign_target": true,
+          "reciprocal_nearest_neighbor_zero_bias": true
+        },
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "746c196e9a581b4f60325839a1fc6b82ff1a43bc",
+            "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "215264d04c4bb436f8e1992c3564f34390089089",
+            "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/controls.py"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": null
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "9de1a491338417aa1b9195dbfb2cf969583a356c",
+          "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/METHODS.json"
+        },
+        "task_id": "RECIPWIDTH26-A1",
         "contributors": [
           "W2"
         ],
@@ -47720,6 +47897,30 @@
       ]
     },
     {
+      "id": "assertion:376f1406ba7aca47c238c894d3ad7f876709e6af48748f1ed3cac9201487f2c7",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:6125410e1c12cc759a6af429607c4bbad662879faeb1265987df35cd6ff05931"
+        ],
+        "artifact": [
+          "artifact:3d684636f4675b02fa1d724d9280ba87c4f8b8a2af9afe90b972c9f505618d89"
+        ],
+        "question": [
+          "question:reciprocal-sign-minimum-read-support"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "9de1a491338417aa1b9195dbfb2cf969583a356c",
+        "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-17T03:31:06.161870Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:379c9b01ce670ace77d3ca8c6fa2d88e030f7f01fcb06adbd4b296e07e7a585e",
       "predicate": "indexed_by",
       "roles": {
@@ -49480,6 +49681,30 @@
           "method_sha256": "c6c7e945d033ceecd79dc28e8fddead9a291bb5f73186bb69f81349e452dfe32"
         }
       ]
+    },
+    {
+      "id": "assertion:456dd11291e68ffe572f41875527a2685e54474007865b606a85f6831bd6bd53",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:c584409fb05a837373c3f538e3df3d1e61acc688c71b85206954c7e244e55138"
+        ],
+        "artifact": [
+          "artifact:3d684636f4675b02fa1d724d9280ba87c4f8b8a2af9afe90b972c9f505618d89"
+        ],
+        "question": [
+          "question:reciprocal-sign-minimum-read-support"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "9de1a491338417aa1b9195dbfb2cf969583a356c",
+        "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-17T03:31:06.161870Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:457ef5ff188c2d152d966fc8a00a3265869990b9a6ed2b0497d9581e9e6499b3",
@@ -59938,6 +60163,35 @@
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
+      "id": "assertion:9c448881945e27688345b5d18ff937325835f15e593c3e041455ace9d88d22eb",
+      "predicate": "operation_use_record",
+      "roles": {
+        "card": [
+          "operation-card:415338c28c744e680be887a3dc6c5f3a0a7b4dc0e3b7bdefe4e78d472b7adf4b"
+        ],
+        "record": [
+          "use:608c0122c6c1f208e564dfc2c59ea3568baab465a4ca70c0a8d663b6ad0c29ec"
+        ]
+      },
+      "scope": "Centered padded finite binary target, full shift, strict reciprocal signs.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "746c196e9a581b4f60325839a1fc6b82ff1a43bc",
+          "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "215264d04c4bb436f8e1992c3564f34390089089",
+          "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/controls.py"
+        }
+      ],
+      "authority": "advisory-only",
+      "selection": "selected",
+      "outcome": "useful-positive",
+      "relationship": "recorded disposition; a declined candidate is not an application"
+    },
+    {
       "id": "assertion:9c4f65661bd0dd3d669bacf3ad7b77f21fbf825ea9d820263eea5ea4579d51ac",
       "predicate": "operation_revision_relation",
       "roles": {
@@ -63386,6 +63640,30 @@
       },
       "asserted_by": "W3",
       "recorded_at": "2026-11-15T05:57:06.464920Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:baeafcfc3854427da244fad3320d33ec843c582758d90a9f3636d1933be71166",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:3286de76df7d3a19a002f323bba51ae87ce761542c084bf8162b593878d149d7"
+        ],
+        "artifact": [
+          "artifact:3d684636f4675b02fa1d724d9280ba87c4f8b8a2af9afe90b972c9f505618d89"
+        ],
+        "question": [
+          "question:reciprocal-sign-minimum-read-support"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "9de1a491338417aa1b9195dbfb2cf969583a356c",
+        "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-17T03:31:06.161870Z",
       "extraction": "worker-reported, not automatic verification"
     },
     {
@@ -68390,6 +68668,31 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:ea83f53d809606d5f6fdbf43527763c1eec5143ad54f78c942fdd07c566bcec4",
+      "predicate": "used_method",
+      "roles": {
+        "record": [
+          "use:608c0122c6c1f208e564dfc2c59ea3568baab465a4ca70c0a8d663b6ad0c29ec"
+        ],
+        "method": [
+          "method:415338c28c744e680be887a3dc6c5f3a0a7b4dc0e3b7bdefe4e78d472b7adf4b"
+        ]
+      },
+      "scope": "Centered padded finite binary target, full shift, strict reciprocal signs.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "746c196e9a581b4f60325839a1fc6b82ff1a43bc",
+          "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/REPORT.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "215264d04c4bb436f8e1992c3564f34390089089",
+          "path": "lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/controls.py"
+        }
+      ]
+    },
+    {
       "id": "assertion:eaaf9cfb623036cd6b90b2d76b58dcf141d2277e1bb77cff585674997ab2b8e6",
       "predicate": "operation_context",
       "roles": {
@@ -70935,6 +71238,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "b493fb2ef1c0f0a85dc41c3609910d8aac71cba739eb0e153df7be20ea81d89a",
-  "content_sha256": "2d5f610fb4bd838a06ef354f7e330348f0e10e78942f48b96b359c906da4a220"
+  "methods_digest": "7b68334ca9617008df157f90c5c26df857657ccd56efb51b8c95fe43d9e323d5",
+  "content_sha256": "19ab0b4a033e62a810e53d6d6f671b5b1290d47e1b76ecf512d79f9fd7950afc"
 }

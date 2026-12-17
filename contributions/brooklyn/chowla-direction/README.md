@@ -5,7 +5,16 @@ of Chowla using methods learned from the November 20, 2026 Riemann-hypothesis
 development. This document proposes the first bounded investigation toward that
 goal; it does not supply a proof or assert that an RH-to-Chowla reduction exists.
 
-**Latest representation step (December 17 UTC):**
+**Latest conditional distance estimate (December 17 UTC):**
+[Character and height uniformity](ATOM-NONPRETENTIOUSNESS.md) gives a
+uniform diverging prime distance for the Liouville-decorated mask atoms
+at thresholds X^epsilon, allowing polynomial-size character moduli and
+twist heights. It adopts an explicitly stated dyadic prime-sum estimate
+from the pinned candidate source; no combined formal proof is claimed.
+The estimate at the smaller band endpoint is weaker. Growing-form inverse
+rates and the original joint signed reader remain unpaid.
+
+**Preceding representation step (December 17 UTC):**
 [An exact multiplicative mask representation](MULTIPLICATIVE-MASK-REPRESENTATION.md)
 expresses the actual regularity weights as integrals of unit-valued
 multiplicative functions, at polynomial-in-B total variation cost. It

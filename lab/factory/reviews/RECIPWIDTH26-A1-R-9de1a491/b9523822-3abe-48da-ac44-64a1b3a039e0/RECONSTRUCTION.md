@@ -1,0 +1,32 @@
+# V1 RECIPWIDTH26-A1 — independent reconstruction, stage 1
+
+Exact review target 9de1a491338417aa1b9195dbfb2cf969583a356c; accepted admission revision 2300, original attempt V1-claim-RECIPWIDTH26-A1-r2299-95d209d8, generation 1. Frozen packet a1c2f742ba6aa810ae7f0dc1c8e6ea7b7615ae13, lab/factory/decisions/plan:reciprocal-sign-minimum-read-support:W3-select-RECIPWIDTH26-A-r2292-20261217/W1-RECIPWIDTH26-plan-r2294-20261217/PACKET-RECIPWIDTH26-A1.md. V1 independently reconstructed from the packet; it exposes the de Bruijn construction and candidate lower bound, so not blind discovery. Target RESULT and METHODS provenance fields were screened; author REPORT and controls.py have not been opened. Prior overlap method credited to W1,W2,W3; V2 prior review; no V1 material contribution identified. Method catalog pinned at 36b1123c47c1d6f25088fb26ea937190f81d78ee; reference only for overlap concept, not an imported solver.
+
+## Decisive sharpening within frozen scope
+
+Let x_i denote the bond contribution and g_i the desired sign. On successive opposite signs the strict inequality g_i(x_(i-1)+x_i)>0 gives y_i>y_(i-1), where y_i=g_i x_i. Thus B consecutive alternating labels imply B distinct signed values. A k-bit fixed translated bond interval has at most 2^k possible x values, hence at most 2^(k+1) y values: B<=2^(k+1), so k>=ceil(log2 B)-1, with k>=2 for endpoint inclusion. This proof does not assume bounded coefficient precision, location of interval, or a target acquisition oracle.
+
+For every w>=2 rotate a cyclic binary de Bruijn sequence of order w so u_0=0^w; N=2^w even. Set x(u_j)=(-1)^j(j+1) with no site-dependent phase. Adjacent distinct words have unequal absolute values, equal words double their nonzero x. Native sign g on the w+1-bit union is defined everywhere and native witness reads w bits, with J_i=x_i s_i s_(i+1) using included endpoints. All sums are nonzero integers, normalized margin at least one, max |x|=N, table has N entries. Distinguish native witness width, explicit table storage and target-table/evaluation cost.
+
+The ordinary non-wrap de Bruijn traversal produces N-1 alternating labels. **However the all-zero word has a legal self-loop.** Follow the edge u_(N-1)->u_0, then u_0->u_0, then u_0->u_1->...->u_(N-1). These are consecutive realizable overlapping blocks of a finite segment of a two-sided full-shift input. The wrap edge has negative sign (dominating x_(N-1)=-N); the self-loop has positive sign (+2); the subsequent N-1 edges have labels (-1)^1,...,(-1)^(N-1). This gives **N+1** consecutive alternating labels, not merely N-1. Therefore k>=ceil(log2(N+1))-1=w. Together with the native witness this proves k_min=w for this rotated all-zero-start family, without any LP or target-support assumption. The general B upper bound still only gives B<=2N; exact B=N+1 is finite-control evidence, not proved for arbitrary w. If a de Bruijn table starts at a different block, its ordering changes; do not silently rotate an already frozen table. This is an explicit legal choice of family.
+
+The finite controls independently use the FKM de Bruijn construction. Exhaustive all local words, every endpoint-containing offset for widths 2..w, and exact alternating-overlap DAG longest path were evaluated. For each local row g(x_a+x_b)>=1 create two arcs -g x_a -> g x_b and -g x_b -> g x_a. A directed cycle sums to 0>=positive (explicit nonnegative integer Farkas certificate; coefficient sum verified zero). If acyclic, topological longest-path rank h gives x_a=h(+x_a)-h(-x_a); summing the two rank inequalities gives margin>=2, verified on every local row. Thus the finite solver is exact, not floating LP. No external optimization package or supplied author code used.
+
+|w|Exact B for chosen table|k_min|essential g offsets|native margin|max |x||fixed intervals|
+|--:|--:|--:|--|--:|--:|--:|
+|2|5|2|-1..1|1|4|1|
+|3|9|3|-1..2|1|8|3|
+|4|17|4|-1..3|1|16|6|
+|5|33|5|-1..4|1|32|10|
+
+20 fixed intervals and 2,088 local rows; 16 infeasible with checked cycle certificates, 4 feasible with checked integer rank witnesses. In each of these finite examples, endpoint-containing width w at offset zero was the only feasible tested interval. This is not a general uniqueness result. Essential support of g measured by exhaustive single-bit flips; f=s_i g target acquisition not measured independently here, and explicit target table size is not computational lower bound. The native x table can be compiled offline; no claim about efficient on-demand evaluation or physical energy.
+
+Controls: constant positive target B=1 and k=2 feasible; isolated positive event g=+ exactly on 0010 (x(001)=x(010)=2, other 3-bit x=-3), B=3, k=2 infeasible and k=3 offset zero feasible; pure alternating periodic target g_i=s_i on alternating spin input is incompatible with a finite translated witness (strict y increases around period), B unbounded, 10 width/offset finite tests all infeasible. Negative control is outside admitted feasible class. Local word graph exactness follows because each overlap path concatenates a realizable word, and any finite binary word extends to full shift.
+
+Changed belief: the prospective one-bit uncertainty can be removed by exploiting a self-loop, not by assuming full target support. Exponential B versus actual read width holds even for optimum width of this explicit family. Contrary evidence: the ordinary cyclic traversal alone is not an exact B measurement, and a large B is not itself proof of universal minimum width or efficient table evaluation. Next: after gateway accepts stage 1, open exact author proof/code and compare the general lower-bound sharpening, finite fixture choice, guard checks, target acquisition and storage accounting; preserve any differing B convention or target ordering rather than treating it as discrepancy automatically.
+
+Evidence:
+- 23d4ba70721b59076aaa5cf674288087260dd2e4 : lab/factory/reviews/RECIPWIDTH26-A1-R-9de1a491/b9523822-3abe-48da-ac44-64a1b3a039e0/reconstruct.cjs
+- 1199607a1266a281a79454210c054b777fd986a8 : lab/factory/reviews/RECIPWIDTH26-A1-R-9de1a491/b9523822-3abe-48da-ac44-64a1b3a039e0/reconstruction.json
+
+Execution: independent JS functions executed in available tool runtime; stored replay source uses ordinary Node-compatible JavaScript but Node replay has not been separately executed. Finite work only, no paid compute. Logical counts above are observed algorithm rows, not CPU or energy measurements. No new scientific result or final review verdict requested at this checkpoint.

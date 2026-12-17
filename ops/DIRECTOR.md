@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-17T02:59:05.395112+00:00; trusted main: 984f420b1b81bec36a0bb3e6a1d15f46b852dd49; canonical revision: 2295
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/af2763878cd06153f09d5226b44b9cd947deccb0/lab/factory/POOL.json) · state updated 2026-12-17T02:57:59.481458Z
+Observed UTC: 2026-12-17T03:07:13.959645+00:00; trusted main: 984f420b1b81bec36a0bb3e6a1d15f46b852dd49; canonical revision: 2296
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/2ed94f82242f527b52bbca651bda09f691dc8223/lab/factory/POOL.json) · state updated 2026-12-17T03:03:07.462973Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| plan:reciprocal-sign-minimum-read-support:W3-select-RECIPWIDTH26-A-r2292-20261217 / reciprocal-sign-minimum-read-support | plan / running | For the already-classified feasible finite binary sign targets g on the full shift, characterize the minimum contiguous input window of a translation-equivariant real reciprocal bond x with strict g_i(x_(i-1)+x_i)&gt;0.  | — |
+| RECIPWIDTH26-A1 / reciprocal-sign-minimum-read-support | research / ready | Prove or refute the frozen de Bruijn native family and signed-value lower bound with exact local controls; compare true minimum read support, target acquisition and coefficient margin costs. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ZIGFUT26-A1-R-9ccda55d-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/b861ca1ec55efd7fde44971b6b3a0b3b516003d5/lab/factory/decisions/ZIGFUT26-A1-R-9ccda55d-S/W2-ZIGFUT26-A1S-r2287-20261217/REPORT.md)
@@ -34,7 +34,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 685, 'cancelled': 4, 'running': 1}.
+Task status counts: {'completed': 686, 'cancelled': 4, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

@@ -28,6 +28,14 @@ this directly. It also identifies the exact relaxed threshold as x_{1,K}(a)
 when all polynomials of degree at most 2K-1 are allowed. Whether the original
 odd-Laguerre certificates attain that relaxation remains open here.
 
+[DUAL-BOUND.md](DUAL-BOUND.md) gives an explicit strictly positive finite
+improvement above the smallest node using the highest odd-Laguerre
+coefficient constraint. It also proves that every fixed-index node has the
+same scaled limit for positive proportional order, and that every scalar
+multiplier of this one constraint is bounded by the second node. Thus this
+entire dual family cannot improve the limiting slope; more constraints or
+an original admissible construction are needed.
+
 [PROOF.md](PROOF.md) defines the optimization problem and proves a sign lemma
 for every real polynomial of bounded degree under the Cardy weight.
 Positive mass near the weight's maximum eventually dominates any negative
@@ -88,6 +96,9 @@ inequalities, strict degree margin, and coefficient-uniform norm lower bound.
 For the matching node limit, check quantile discretization near zeros, the
 degree reserve, lower interval and unbounded first-moment tail. Also assess
 whether this supplies useful rigor or exposition beyond the cited prior art.
+For the dual extension, check the highest-coefficient signs, explicit
+positive-definiteness margin, uniformity over fixed-degree multiplier
+polynomials, min-max argument and rank-one positive-part ceiling.
 A correct but already-known argument should be recorded as such.
 
 ## Attribution and integration
@@ -97,6 +108,8 @@ Brooklyn supplied the broad research direction; /root derived and wrote the
 mass-comparison argument, self-contained interface/cubic checks, quantitative
 interpolation extension, Gaussian-mixture finite-order bound, elliptic
 lower-node estimate and matching quadrature endpoint. No subagent contributed.
+The same author derived the explicit dual bound, fixed-index node limit
+and single-constraint asymptotic ceiling.
 The formulation and earlier results belong to the cited authors,
 including Claude/Anthropic; unspecified individual source contributors remain
 unknown rather than inferred.

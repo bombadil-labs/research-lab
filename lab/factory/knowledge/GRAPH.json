@@ -693,6 +693,15 @@
       }
     },
     {
+      "id": "artifact:1011cc899522bbd629f2b9cdd324f7cc78384ae621d88497ac856f6433cec8c1",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "5d0215a2f0903c6b2aa3b23b95c241ee991f8c56",
+        "path": "lab/factory/work/ORDERGAP26-A1/830483ba-e8d8-4f2e-8ace-6c3e203b6ba6/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:104df2c07bd59d8d73754ef7f76b9cc1e39463eab7faa65b7c98b9179587e790",
       "kind": "ArtifactRevision",
       "ref": {
@@ -7361,6 +7370,50 @@
       ]
     },
     {
+      "id": "claim:03a686cf891838118331809b409a1dbe2e140faf69cfc8c3df7dd136f26d005a",
+      "kind": "ClaimRevision",
+      "logical_id": "ordergap26-sparse-core-null",
+      "statement": "In the frozen two- or three-coordinate nonlinear core grammar at widths 5 through 8, 32 non-endpoint-permutive tables match an endpoint-permutive control through joint order two, and none matches through order three.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "widths": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "core": "endpoints or endpoints plus one interior coordinate",
+        "control": "endpoint permutive"
+      },
+      "assumptions": [
+        "Exact cyclic Walsh moments",
+        "Deduplicated essential full truth tables"
+      ],
+      "limitations": [
+        "Not all Boolean sensors",
+        "Nonpermutivity does not prove rate deficit",
+        "Replay transcription not rerun at commit",
+        "Independent review pending"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "8078588457110cf9bcce3dd7677a50ed253d24f4",
+          "path": "lab/factory/work/ORDERGAP26-A1/830483ba-e8d8-4f2e-8ace-6c3e203b6ba6/COUNTS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f16330d213d7034e78431d85186dbae6a21d6b47",
+          "path": "lab/factory/work/ORDERGAP26-A1/830483ba-e8d8-4f2e-8ace-6c3e203b6ba6/replay.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3f65b13db9ddcea2f2bd12707ef4a998a61e2693",
+          "path": "lab/factory/work/ORDERGAP26-A1/830483ba-e8d8-4f2e-8ace-6c3e203b6ba6/REPORT.md"
+        }
+      ]
+    },
+    {
       "id": "claim:040e9365b13168dfc1eb595a837a0d92a7f381064fec31437f08e58d50437647",
       "kind": "ClaimRevision",
       "logical_id": "pairgap26-extensive-history-gap",
@@ -8453,6 +8506,46 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "126ec5a48a4e053af61b796c248619b0d898981e",
           "path": "lab/factory/work/RELAY26-A1/W3-RELAY26-A1-20261128T0443Z-v1/SOURCE-EVIDENCE.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:19bedcf49bb59e62d80692a426d80f870f7078db1b5416f2d83e1d4b32c32b3b",
+      "kind": "ClaimRevision",
+      "logical_id": "ordergap26-cyclic-clipping",
+      "statement": "For fixed width w>=2 and joint order k, exact equality of all periodic laws on uniform binary rings N>=w reduces to finitely many cyclic gap tuples with gaps <=w-1 and ring length <=kw.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "width": "w>=2",
+        "dynamic": "one-site shift",
+        "boundary": "periodic N>=w",
+        "joint_order": "fixed k"
+      },
+      "assumptions": [
+        "Uniform binary ring",
+        "Deterministic fixed-width Boolean readout",
+        "Distinct observed sites"
+      ],
+      "limitations": [
+        "Not an entropy-rate certificate by itself",
+        "Not a sharp hierarchy bound",
+        "Independent review pending"
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "8078588457110cf9bcce3dd7677a50ed253d24f4",
+          "path": "lab/factory/work/ORDERGAP26-A1/830483ba-e8d8-4f2e-8ace-6c3e203b6ba6/COUNTS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f16330d213d7034e78431d85186dbae6a21d6b47",
+          "path": "lab/factory/work/ORDERGAP26-A1/830483ba-e8d8-4f2e-8ace-6c3e203b6ba6/replay.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3f65b13db9ddcea2f2bd12707ef4a998a61e2693",
+          "path": "lab/factory/work/ORDERGAP26-A1/830483ba-e8d8-4f2e-8ace-6c3e203b6ba6/REPORT.md"
         }
       ]
     },
@@ -30695,6 +30788,7 @@
         "use:07c4b29c2968231169291f7400b46df4964fb849ccf1b664ab8f9bad08370bce",
         "use:0a91bed8deac83b9efd1393b5357bbe5680f2de6a4bd5172a9064af45487c118",
         "use:12923ac3d0b734ad627b77e61516d681d143a8e13bba19674e88831a7c8587ea",
+        "use:1c51cf8463d7e3453c172df0d4b2d8229d079ad9b0d52154781f47e2613f76ef",
         "use:428343aa21d77a846647e1bdfae707c95d05504a98c49fe77c515df1dcca717c",
         "use:46477e78a77267e7eb0535c1bbbaab5f6330902a55ebf6f3785815ba821bf786",
         "use:53fb09f08974eebdaaeb873f3b77b790a669fd19acb979604ce33eac1d5c87db",
@@ -35221,6 +35315,11 @@
       "question_id": "linear-ca-reversing-witness-obstructions"
     },
     {
+      "id": "question:local-observer-minimum-distinguishing-order",
+      "kind": "Question",
+      "question_id": "local-observer-minimum-distinguishing-order"
+    },
+    {
       "id": "question:local-observer-pair-law-history-rate",
       "kind": "Question",
       "question_id": "local-observer-pair-law-history-rate"
@@ -38940,6 +39039,83 @@
         "unknown": [
           "source_pinned"
         ]
+      }
+    },
+    {
+      "kind": "MethodUse",
+      "id": "use:1c51cf8463d7e3453c172df0d4b2d8229d079ad9b0d52154781f47e2613f76ef",
+      "use": {
+        "id": "ordergap26-summary-collision-reference",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "summary-collision",
+          "method_sha256": "f3bb97cdad000146ec72408531e4d975697535d098e3a1613c3adeeccd818928"
+        },
+        "selection": "selected",
+        "use_mode": "reference",
+        "outcome": "useful-positive",
+        "rationale": "Group exact finite law signatures and compare control eligibility; independent cyclic reduction required.",
+        "scope": "Frozen finite grammar and exact signatures only",
+        "context": {
+          "finite_domain": true,
+          "exact_target": true
+        },
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "8078588457110cf9bcce3dd7677a50ed253d24f4",
+            "path": "lab/factory/work/ORDERGAP26-A1/830483ba-e8d8-4f2e-8ace-6c3e203b6ba6/COUNTS.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "f16330d213d7034e78431d85186dbae6a21d6b47",
+            "path": "lab/factory/work/ORDERGAP26-A1/830483ba-e8d8-4f2e-8ace-6c3e203b6ba6/replay.py"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "3f65b13db9ddcea2f2bd12707ef4a998a61e2693",
+            "path": "lab/factory/work/ORDERGAP26-A1/830483ba-e8d8-4f2e-8ace-6c3e203b6ba6/REPORT.md"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": null
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "5d0215a2f0903c6b2aa3b23b95c241ee991f8c56",
+          "path": "lab/factory/work/ORDERGAP26-A1/830483ba-e8d8-4f2e-8ace-6c3e203b6ba6/METHODS.json"
+        },
+        "task_id": "ORDERGAP26-A1",
+        "contributors": [
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "conditions-satisfied",
+        "mismatched": [],
+        "unknown": []
       }
     },
     {
@@ -48942,6 +49118,30 @@
       ]
     },
     {
+      "id": "assertion:3a1b930508bc7fb6ae7150c2a83a6a6064d00ded6f39ebf7c6a66756ca28b994",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:03a686cf891838118331809b409a1dbe2e140faf69cfc8c3df7dd136f26d005a"
+        ],
+        "artifact": [
+          "artifact:1011cc899522bbd629f2b9cdd324f7cc78384ae621d88497ac856f6433cec8c1"
+        ],
+        "question": [
+          "question:local-observer-minimum-distinguishing-order"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "5d0215a2f0903c6b2aa3b23b95c241ee991f8c56",
+        "path": "lab/factory/work/ORDERGAP26-A1/830483ba-e8d8-4f2e-8ace-6c3e203b6ba6/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-18T20:28:42.567917Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:3a4be87ee668944abd40d50fa320d422c129af119c7716c3868ff6de270d79f0",
       "predicate": "operation_context",
       "roles": {
@@ -49264,6 +49464,40 @@
       "asserted_by": "W1",
       "recorded_at": "2026-11-27T08:07:55.815314Z",
       "extraction": "worker-reported, not automatic verification"
+    },
+    {
+      "id": "assertion:3c2aa1d97500717b4abe7801822c427e976b879913718a704e2cbcc895061e87",
+      "predicate": "operation_use_record",
+      "roles": {
+        "card": [
+          "operation-card:288f61fa07cbe37d0e2794c1f3e2be34583d0401fa35824397a06cf01af4c43a"
+        ],
+        "record": [
+          "use:1c51cf8463d7e3453c172df0d4b2d8229d079ad9b0d52154781f47e2613f76ef"
+        ]
+      },
+      "scope": "Frozen finite grammar and exact signatures only",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "8078588457110cf9bcce3dd7677a50ed253d24f4",
+          "path": "lab/factory/work/ORDERGAP26-A1/830483ba-e8d8-4f2e-8ace-6c3e203b6ba6/COUNTS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f16330d213d7034e78431d85186dbae6a21d6b47",
+          "path": "lab/factory/work/ORDERGAP26-A1/830483ba-e8d8-4f2e-8ace-6c3e203b6ba6/replay.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3f65b13db9ddcea2f2bd12707ef4a998a61e2693",
+          "path": "lab/factory/work/ORDERGAP26-A1/830483ba-e8d8-4f2e-8ace-6c3e203b6ba6/REPORT.md"
+        }
+      ],
+      "authority": "advisory-only",
+      "selection": "selected",
+      "outcome": "useful-positive",
+      "relationship": "recorded disposition; a declined candidate is not an application"
     },
     {
       "id": "assertion:3d0d1c75559acf7c1f181e87b09c38ba73245416fdc96ab330be3a3d9c1261a0",
@@ -52826,6 +53060,30 @@
       "extraction": "worker-reported, not automatic verification"
     },
     {
+      "id": "assertion:5932d916803ce5d0cf1799af23b1a32842c13e25621e3e3bf9739b5b7a7737c6",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:19bedcf49bb59e62d80692a426d80f870f7078db1b5416f2d83e1d4b32c32b3b"
+        ],
+        "artifact": [
+          "artifact:1011cc899522bbd629f2b9cdd324f7cc78384ae621d88497ac856f6433cec8c1"
+        ],
+        "question": [
+          "question:local-observer-minimum-distinguishing-order"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "5d0215a2f0903c6b2aa3b23b95c241ee991f8c56",
+        "path": "lab/factory/work/ORDERGAP26-A1/830483ba-e8d8-4f2e-8ace-6c3e203b6ba6/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-18T20:28:42.567917Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:59481c9f5aeacd4dd6052a0dd7e845e4de8ecd31996319cfe1edfe7c75fc61a5",
       "predicate": "broader_concept",
       "roles": {
@@ -53612,6 +53870,36 @@
       ],
       "authority": "advisory-only",
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
+    },
+    {
+      "id": "assertion:5dfaed31ed387e088eca8e49244e35d6ac5b605265fb14105ce92ed9abc403e8",
+      "predicate": "used_method",
+      "roles": {
+        "record": [
+          "use:1c51cf8463d7e3453c172df0d4b2d8229d079ad9b0d52154781f47e2613f76ef"
+        ],
+        "method": [
+          "method:288f61fa07cbe37d0e2794c1f3e2be34583d0401fa35824397a06cf01af4c43a"
+        ]
+      },
+      "scope": "Frozen finite grammar and exact signatures only",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "8078588457110cf9bcce3dd7677a50ed253d24f4",
+          "path": "lab/factory/work/ORDERGAP26-A1/830483ba-e8d8-4f2e-8ace-6c3e203b6ba6/COUNTS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f16330d213d7034e78431d85186dbae6a21d6b47",
+          "path": "lab/factory/work/ORDERGAP26-A1/830483ba-e8d8-4f2e-8ace-6c3e203b6ba6/replay.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "3f65b13db9ddcea2f2bd12707ef4a998a61e2693",
+          "path": "lab/factory/work/ORDERGAP26-A1/830483ba-e8d8-4f2e-8ace-6c3e203b6ba6/REPORT.md"
+        }
+      ]
     },
     {
       "id": "assertion:5e04dde31f1ff87ccd8177cce5ebb8e8d23a279996e73abd235e79ac24d27fec",
@@ -72261,6 +72549,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "a978e720a7aa8a4e3dfe2a79313c9a6ab61f07bfe179087c105afe97f97dda1b",
-  "content_sha256": "5ee5d2306b91f62b5100516a2f359f19ba2c8410fb59648795d48f43ad8e8aa4"
+  "methods_digest": "96f4c526851b3a11566c8ade11e1013c80e6875c89bc65656c18b5fc6cee6c1a",
+  "content_sha256": "2ff4da3b6afdb2e6edf142da977ed814ef5bcaaa137ed389c38cb13749b4cbd1"
 }

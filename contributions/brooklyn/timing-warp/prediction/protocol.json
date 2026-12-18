@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "frozen_utc": "2026-12-13 01:49:26 UTC",
+  "question": "On one reused public performance with supplied MIDI clock/phase annotation, does a training-only pitch/phase mean offset improve timestamp prediction for a fixed future segment over the same frozen affine tempo baseline?",
+  "source": {
+    "path": "worktrees/timing-warp/contributions/brooklyn/timing-warp/data/selected-performance.mid",
+    "sha256": "6bb0294de3e6d9e22ef7fb8c151928824a313a0eb23bc70309b64f12c6254521",
+    "original": "drummer1/session1/100_neworleans-secondline_94_beat_4-4.mid",
+    "license": "CC BY 4.0, Google LLC; Gillick, Roberts, Engel, Eck and Bamman, ICML2019",
+    "selection_history": "Same deterministic source selected for PR108. File metadata and first8s label experiment were previously examined; this analysis is fixed before its prediction scores, not untouched data or independent external validation."
+  },
+  "eligibility": {
+    "format": 0,
+    "ppq": 480,
+    "tempo_us_per_quarter": 638298,
+    "time_signature": "4/4 supplied by source metadata; reject any contradictory file event",
+    "minimum_end_tick": 61440,
+    "percussion_channel": 9
+  },
+  "correspondence": {
+    "slots_per_bar": 16,
+    "ticks_per_slot": 120,
+    "origin_tick": 0,
+    "slot_rule": "q=(2*tick+119)//240; nearest sixteenth slot with exact half ties lower",
+    "bar_rule": "q//16",
+    "phase_rule": "q%16",
+    "pitch": "raw MIDI pitch, no learned remapping",
+    "ambiguity": "Supplied nearest-slot annotation is an oracle evaluation convention. It does not establish musical intent, correct rhythmic transcription, unknown period inference or meter recovery."
+  },
+  "split": {
+    "train_q": [
+      0,
+      255
+    ],
+    "test_q": [
+      256,
+      511
+    ],
+    "information_cutoff_tick": 30660,
+    "chronology": "All training ticks <=30660, all test ticks >30660. Offline replay; no claim of actual live forecasts. Slot assignment is monotone. Events beyond q511 ignored for scores.",
+    "test_bars": 16
+  },
+  "baseline": {
+    "type": "Frozen ordinary least squares t_seconds=a+b*g where g=q/4 quarters; event-weighted over all training positive note-ons",
+    "constraints": "Require nonzero training g variance and positive fitted b; otherwise STOP. No test fitting or causal adaptation during this fixed holdout."
+  },
+  "template": {
+    "key": [
+      "raw_pitch",
+      "q_mod16"
+    ],
+    "estimator": "Event-weighted arithmetic mean of training residual t-a-b*g",
+    "minimum_distinct_training_bars": 4,
+    "fallback_seconds": "0 for unseen or insufficiently supported class",
+    "collision_rule": "Keep every positive note-on; multiple hits in same bar/pitch/phase all retained and flagged. No post-outcome exclusion."
+  },
+  "prediction": "Freeze a,b and template after training only. They define a timestamp for every future q and any of128possible pitches (fallback0); evaluate against observed test note-ons using the common supplied correspondence.",
+  "metrics": {
+    "primary": "event-weighted mean squared timing error in seconds squared; improvement=(baseline_MSE-template_MSE)/baseline_MSE when baseline_MSE>0",
+    "secondary": [
+      "MAE seconds",
+      "RMSE seconds",
+      "per-bar counts/MSE/MAE",
+      "training/test coverage and collision groups",
+      "supported vs fallback test counts"
+    ],
+    "uncertainty": "Descriptive one-recording holdout only; no iid event p-values, confidence interval, population claim or perceptual evidence."
+  },
+  "checks": [
+    "Exact rational MIDI integration and Fraction OLS/template/score arithmetic",
+    "Known synthetic affine-plus-template recovery with multiple training bars",
+    "Unseen/unsupported class fallback and exact slot-boundary tests",
+    "Change test and later timestamps without altering training: fitted model and predictions for fixed q/pitch must be unchanged",
+    "Separate reviewer recomputes saved scores from source and frozen model"
+  ],
+  "stopping": "Run this one fixed train/test comparison once. No changing split, pitch mapping, support threshold, metric, baseline or template after outcomes. If eligibility fails, record STOP without substituting another file.",
+  "limits": [
+    "Does not score missing/extra events or predict which pitch/slot will occur",
+    "Conditional on supplied clock and correspondence; not autonomous causal beat tracking",
+    "Performance timestamp is observed target, not optimal groove or clean intent",
+    "No waveform rendering, audio analysis, deep model training or human perception test",
+    "No OpenAI/Anthropic theorem transfer or claim of novel algorithm"
+  ]
+}

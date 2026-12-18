@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "frozen_utc": "2026-12-13 02:19:08 UTC",
+  "question": "Does a training-only raw-pitch/nominal-phase timing correction outperform a raw-pitch-only correction on deterministically selected other-drummer performances?",
+  "source": {
+    "archive_path": "_review/timing-gmd-20261213/groove-v1.0.0-midionly.zip",
+    "archive_sha256": "651cbc524ffb891be1a3e46d89dc82a1cecb09a57c748c7b45b844c4841dcc1e",
+    "csv_member": "groove/info.csv",
+    "csv_sha256": "3e17eef2f18012c0160c183ad5b106964eb429876cceb1eee1b746def4e6b11b",
+    "url": "https://magenta.tensorflow.org/datasets/groove",
+    "license": "CC BY4.0 Google LLC; Gillick, Roberts, Engel, Eck and Bamman ICML2019",
+    "prior_data": "Prior pilot used drummer1/session1/100 only; metadata archive already available, but no new selected timing outcomes inspected."
+  },
+  "selection": {
+    "exclude_drummers": [
+      "drummer1"
+    ],
+    "population": "Every other drummer ID in source metadata, lexicographic order. Record every ID, including those with zero eligible rows.",
+    "metadata_eligibility": "split exactly train; beat_type exactly beat; time_signature exactly4-4; eval absent from lowercase session; bpm positive; duration >=128*60/bpm +1second, using exact rational parsing",
+    "choice": "First exact midi_filename lexicographically among eligible rows per drummer; one source per drummer",
+    "actual_failure": "Retain selected row with STOP and reason; never replace it. Any selected STOP prevents complete-cohort macro summary, while valid per-record results remain reported.",
+    "selection_receipt": "Record metadata, archive member, per-file bytes/SHA, eligible counts and source pins BEFORE computing model scores; extract only chosen MIDI bytes locally."
+  },
+  "eligibility": {
+    "format": 0,
+    "tracks": 1,
+    "ppq": 480,
+    "tempo": "Positive constant tempo declared at tick0; later identical tempo events allowed, changed tempo rejected",
+    "meter": "4/4 declared at tick0; contradictory later meter rejected",
+    "channel": 9,
+    "end_tick_minimum": 61440,
+    "nondegenerate": "Nonempty train/test, nonzero training grid variance, positive fitted affine slope"
+  },
+  "annotations": {
+    "q": "For nonnegative integer tick t, q=(2*t+119)//240; nearestsixteenth with half ties lower",
+    "bar": "q//16",
+    "phase": "q%16",
+    "pitch": "Raw MIDI note pitch; no remapping or velocity threshold beyond positive note-on",
+    "split": "Trainq0..255; testq256..511; later notes ignored for score; all positive note-ons retained including collisions",
+    "cutoff_tick": 30660,
+    "side_information": "MIDI clock, tick0origin and nearest-slot correspondence are supplied annotations derived from observations. No autonomous occurrence, pitch, meter or phase inference is tested."
+  },
+  "models": {
+    "A": "Per-record training-only event-weighted exact OLS t=a+b*(q/4), frozen across test",
+    "P": "A plus event-weighted mean training residual keyed by rawpitch, only if that pitch occurs in >=4distincttrainingbars; otherwise0",
+    "J": "A plus event-weighted mean training residual keyed by(rawpitch,qmod16) if >=4distincttrainingbars; otherwise use P's offset for that pitch",
+    "support_bars": 4,
+    "interpretation": "J-P tests predictive value of this fitted phase-conditioned refinement relative to this pitch-only model. It does not establish causal musical groove or true instrument delay."
+  },
+  "metrics": {
+    "primary": "Each selected record's (MSE_P-MSE_J)/MSE_P when MSE_P>0, event-weighted within record; report failures/undefined cases",
+    "cohort": "If every selected record passes and MSE_P>0 for each, unweighted arithmetic mean of per-record relative gains and counts positive/zero/negative; otherwise no complete-cohort macro estimate",
+    "secondary": [
+      "MSE/MAE/RMSE forA,P,J",
+      "J vsA and P vsA perrecord",
+      "event counts, supported/fallback counts, collision groups",
+      "each of16testbars counts/MSE with emptybar null"
+    ],
+    "inference": "Descriptive selected cohort only. No iid-event or independent-bar p-values, confidence intervals, population-performance or trained-cross-drummer-transfer claims."
+  },
+  "verification": [
+    "Exact Fraction arithmetic for MIDI, fit, means and losses; decimal RMSE explicitly approximate",
+    "Synthetic recovery with pitch and phase offsets; exact boundary/tie tests; phase fallback to pitch control; no-test-target-leakage controls",
+    "Separate source/model/score recomputation without importing producer; preserve all per-event predictions and metadata",
+    "Hash source/protocol/code; report every selection/failure and no posthoc deletion"
+  ],
+  "stopping": "One frozen selection and comparison; do not tune any split, support, window, mapping, threshold, baseline, arm or data selection after outcomes. No substitution after actual eligibility failure. No follow-up parameter grid in this experiment.",
+  "limits": [
+    "Within-record fitted models; not transfer of a drummer1 model to others",
+    "New chosen recordings but reused public dataset; deterministic convenience sample, not random population sample",
+    "16bar fixed template can fail under nonstationary phrasing; negative result does not prove absence of structured timing",
+    "No waveform, audio, perception, clean intent, iid-noise certificate, novel algorithm or frontier-math theorem transfer"
+  ]
+}

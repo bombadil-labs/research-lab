@@ -1,0 +1,154 @@
+{
+  "schema": "lab-gateway-diagnostics-v1",
+  "started_at": "2026-12-18T13:36:25.126533Z",
+  "run_id": "50306383959",
+  "run_attempt": "1",
+  "event": "push",
+  "status": "success",
+  "stage": "finished",
+  "failures": [],
+  "commands_processed": 1,
+  "updated_at": "2026-12-18T13:38:01.468995Z",
+  "request_phases": {
+    "configuration": 4,
+    "storage-and-frontdesk": 103,
+    "durable-inbox": 50,
+    "state-audit": 8,
+    "projections": 11,
+    "outbox-reconciliation": 6,
+    "display-projections": 116,
+    "discovery": 8,
+    "director-brief": 9
+  },
+  "state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 2325,
+    "observed_at": "2026-12-18T13:37:54.420293Z",
+    "mode": "running",
+    "running_admissions": 1,
+    "running_tasks": 1,
+    "attempt_diagnostics": [
+      {
+        "task_id": "ENT26-A1-closeout-R-04fe6d94",
+        "nonterminal_attempts": 0,
+        "needs_decomposition": false,
+        "checkpoint_count": 0,
+        "running_attempts": 1,
+        "attempts": [
+          {
+            "attempt_id": "V2-claim-ENT26-closeout-r2324-20261218",
+            "worker_id": "V2",
+            "heartbeat_at": "2026-12-18T13:36:56.122357Z",
+            "progress_at": "2026-12-18T13:36:56.122357Z",
+            "heartbeat_age_seconds": 58,
+            "progress_age_seconds": 58
+          }
+        ],
+        "speculation_eligible": false,
+        "process_liveness": "unverified"
+      }
+    ],
+    "ready_tasks": 0,
+    "waiting_for_evidence": 0,
+    "ideation_recovery": [],
+    "canonical_issue_count": 0,
+    "external_effects": {
+      "schema": "lab-effect-audit-v1",
+      "observed_at": "2026-12-18T13:37:54.420293Z",
+      "pending_effect_counts": {
+        "NotifyDelegatedSelection": 1
+      },
+      "issue_count": 1,
+      "truncated": false,
+      "observation_only": true
+    },
+    "issue_count": 1,
+    "issues": [
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W3-select-RECIPWIDTH26-A-r2292-20261217:2",
+        "kind": "NotifyDelegatedSelection",
+        "effect_status": "pending",
+        "age_seconds": 125717,
+        "next_check": "inspect-original-notice-and-obsolescence-without-claiming-delivery",
+        "delivery_verification": "unknown"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true,
+    "verification": "verified",
+    "canonical_head": "fbf6a3971d410376d93a71fa6d86ad4576f9d731",
+    "control_blob_sha": "03d94d8b7882114aa9407202661b5a4482fda912",
+    "observation_started_at": "2026-12-18T13:37:51.319727Z",
+    "state_updated_at": "2026-12-18T13:36:56.122357Z"
+  },
+  "graph_projection": {
+    "mode": "verified-cursor"
+  },
+  "previous_state_audit": {
+    "schema": "lab-state-audit-v1",
+    "revision": 2325,
+    "observed_at": "2026-12-18T13:37:19.448019Z",
+    "mode": "running",
+    "running_admissions": 1,
+    "running_tasks": 1,
+    "attempt_diagnostics": [
+      {
+        "task_id": "ENT26-A1-closeout-R-04fe6d94",
+        "nonterminal_attempts": 0,
+        "needs_decomposition": false,
+        "checkpoint_count": 0,
+        "running_attempts": 1,
+        "attempts": [
+          {
+            "attempt_id": "V2-claim-ENT26-closeout-r2324-20261218",
+            "worker_id": "V2",
+            "heartbeat_at": "2026-12-18T13:36:56.122357Z",
+            "progress_at": "2026-12-18T13:36:56.122357Z",
+            "heartbeat_age_seconds": 23,
+            "progress_age_seconds": 23
+          }
+        ],
+        "speculation_eligible": false,
+        "process_liveness": "unverified"
+      }
+    ],
+    "ready_tasks": 0,
+    "waiting_for_evidence": 0,
+    "ideation_recovery": [],
+    "canonical_issue_count": 0,
+    "external_effects": {
+      "schema": "lab-effect-audit-v1",
+      "observed_at": "2026-12-18T13:37:19.448019Z",
+      "pending_effect_counts": {
+        "NotifyDelegatedSelection": 1
+      },
+      "issue_count": 1,
+      "truncated": false,
+      "observation_only": true
+    },
+    "issue_count": 1,
+    "issues": [
+      {
+        "code": "external-effect-unresolved",
+        "effect_id": "W3-select-RECIPWIDTH26-A-r2292-20261217:2",
+        "kind": "NotifyDelegatedSelection",
+        "effect_status": "pending",
+        "age_seconds": 125682,
+        "next_check": "inspect-original-notice-and-obsolescence-without-claiming-delivery",
+        "delivery_verification": "unknown"
+      }
+    ],
+    "truncated": false,
+    "observation_only": true,
+    "verification": "historical",
+    "canonical_head": "27a7d5c456647ee02533cf2b09f4e72893ca2ff3",
+    "control_blob_sha": "03d94d8b7882114aa9407202661b5a4482fda912",
+    "observation_started_at": "2026-12-18T13:37:16.599421Z",
+    "state_updated_at": "2026-12-18T13:36:56.122357Z"
+  },
+  "completed_at": "2026-12-18T13:38:01.468972Z",
+  "requests": 315,
+  "read_retries": 0,
+  "archive_cache_hits": 269
+}

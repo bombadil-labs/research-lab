@@ -10201,6 +10201,90 @@
       }
     },
     {
+      "id": "use:476c3ddcf27be68162f986d5a3d201172816bae278f4840ba9e0060d8cf5ec62",
+      "use": {
+        "id": "ent26-closeout-memory-capacity-control",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "435bac4a1ebd0f35a483f4a01788808a7846eff6",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f3db2bd6-4d60-832b-81c8-c45585854e0b/f3db2bd6-4d60-832b-81c8-c45585854e0b/METHODS.json",
+          "method_id": "memory-capacity-control",
+          "method_sha256": "d759c5fd88b40294a64f617008065dbb0e058c4968e92794078fc01b182cef2e"
+        },
+        "selection": "declined",
+        "use_mode": "reference",
+        "outcome": "inapplicable",
+        "rationale": "Occupancy is descriptive; no forecast decoder, score or joint prediction target declared, so full method not executed.",
+        "scope": "Finite passive history occupancy only.",
+        "context": {
+          "observed_history_only": true,
+          "fixed_finite_deterministic_model_and_prior": true,
+          "score_decoder_and_action_class_declared": false,
+          "joint_future_target_declared": false
+        },
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "6312840363b07bff17315468b08109b398686659",
+            "path": "lab/factory/decisions/plan:ent26-hidden-distinctions:frontdesk:authorize-ent26-observer-time-20261217-v1/W2-ENT26-plan-r2307-20261217/PACKET-ENT26-A1.md"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "c08b22be44afd0a48ec681a9e7d9350869d90974",
+            "path": "lab/factory/work/ENT26-A1/83584171-83a5-487b-b391-4dffd21cc584/primary-n16-summary.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "ac38ef21a7ecea0b1a2401eafb2a9195551f0b8b",
+            "path": "lab/factory/work/ENT26-A1/83584171-83a5-487b-b391-4dffd21cc584/shifted-n16-summary.json"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": null
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "04fe6d941c28adad06436aebe7c2a425f8ad46e4",
+          "path": "lab/factory/work/ENT26-A1-closeout/ef96d609-f32c-40d1-a8f6-6e8e8b8fe49a/METHODS.json"
+        },
+        "task_id": "ENT26-A1-closeout",
+        "contributors": [
+          "W1",
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "inapplicable",
+        "mismatched": [
+          "score_decoder_and_action_class_declared",
+          "joint_future_target_declared"
+        ],
+        "unknown": [
+          "feature_access_and_capacity_convention_declared"
+        ]
+      }
+    },
+    {
       "id": "use:4f41de5eb22ab37d83e676757751010c140a0d592b107328505158ab4ef26205",
       "use": {
         "id": "ctc26-comparison-8",
@@ -10323,6 +10407,78 @@
         "task_id": "ORDERLAB26-A1",
         "contributors": [
           "W1"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "conditions-satisfied",
+        "mismatched": [],
+        "unknown": []
+      }
+    },
+    {
+      "id": "use:53fb09f08974eebdaaeb873f3b77b790a669fd19acb979604ce33eac1d5c87db",
+      "use": {
+        "id": "ent26-closeout-summary-collision",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "summary-collision",
+          "method_sha256": "f3bb97cdad000146ec72408531e4d975697535d098e3a1613c3adeeccd818928"
+        },
+        "selection": "selected",
+        "use_mode": "reference",
+        "outcome": "useful-negative",
+        "rationale": "Stored calibration gives equal pairwise summary and different history residual; count arithmetic checked without new collision search. Do not claim independently executed method.",
+        "scope": "Finite deterministic calibration and accepted observer history witness interpretation.",
+        "context": {
+          "finite_domain": true,
+          "exact_target": true
+        },
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "f474c88b8dc372e62a1d69ec19b997ddce755685",
+            "path": "lab/factory/work/ENT26-A1/W1-ENT26-A1-recovery-r2312-20261217/checkpoint-1-evidence.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "641d91fb5069e6283254065ee94edc9022ee7dc7",
+            "path": "lab/factory/work/ENT26-A1/W1-ENT26-A1-recovery-r2312-20261217/checkpoints/1.json"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": null
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "04fe6d941c28adad06436aebe7c2a425f8ad46e4",
+          "path": "lab/factory/work/ENT26-A1-closeout/ef96d609-f32c-40d1-a8f6-6e8e8b8fe49a/METHODS.json"
+        },
+        "task_id": "ENT26-A1-closeout",
+        "contributors": [
+          "W1",
+          "W2"
         ],
         "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
       },
@@ -16139,6 +16295,7 @@
           "use:12923ac3d0b734ad627b77e61516d681d143a8e13bba19674e88831a7c8587ea",
           "use:428343aa21d77a846647e1bdfae707c95d05504a98c49fe77c515df1dcca717c",
           "use:46477e78a77267e7eb0535c1bbbaab5f6330902a55ebf6f3785815ba821bf786",
+          "use:53fb09f08974eebdaaeb873f3b77b790a669fd19acb979604ce33eac1d5c87db",
           "use:8daf22ba911e68b7a749e3584c3e50c14efb9cc0f331bfe854580af1276d4cdf",
           "use:99a4431ac1d56cf1a9cc43108573cb357210f4ac1a7c13379c348cfc40b7ed8a",
           "use:b633f98f1878bf5e4c6bfae9d5262375c8fa7a4ec5c1f67b1e171ed9dd759b6e",
@@ -18914,7 +19071,9 @@
         "assessment_ids": [
           "assessment:72565a50a2e59207e4ae8711ba8f1806efdacfd8a4ab7a13d3e9ee9a25aad4ef"
         ],
-        "use_ids": [],
+        "use_ids": [
+          "use:476c3ddcf27be68162f986d5a3d201172816bae278f4840ba9e0060d8cf5ec62"
+        ],
         "projection": "exact-method-view",
         "authority": "advisory-only"
       },
@@ -20477,7 +20636,7 @@
         "authority": "advisory-only"
       }
     ],
-    "content_sha256": "62d90ec5a8b4e841377f860a4597f5f639902d830387b5050c8dd8a3060380ba"
+    "content_sha256": "a104b386e04c70f0bd0f3f1905dda10c1308095e6d49cd6c82c5520b6618532d"
   },
-  "content_sha256": "7b68334ca9617008df157f90c5c26df857657ccd56efb51b8c95fe43d9e323d5"
+  "content_sha256": "50c0605c6ecf4b464bf36c7221b1365bd7aa47f702175398633201d56ba2e040"
 }

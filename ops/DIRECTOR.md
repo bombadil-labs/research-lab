@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-18T13:35:06.993420+00:00; trusted main: 8b735cd7371675a249339bdecd2a920ef9b3cd43; canonical revision: 2324
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/bdcbfbd5514a9b4122ff6784de522f0e37b5d4ad/lab/factory/POOL.json) · state updated 2026-12-18T13:34:09.368061Z
+Observed UTC: 2026-12-18T13:37:58.434961+00:00; trusted main: 8b735cd7371675a249339bdecd2a920ef9b3cd43; canonical revision: 2325
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/fbf6a3971d410376d93a71fa6d86ad4576f9d731/lab/factory/POOL.json) · state updated 2026-12-18T13:36:56.122357Z
 Mode: running; approval gate: superseded-by-explicit-intake
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| ENT26-A1-closeout-R-04fe6d94 / ent26-hidden-distinctions | review / ready | Reversible finite dynamics, observation and information theory | 0h |
+| ENT26-A1-closeout-R-04fe6d94 / ent26-hidden-distinctions | review / running | Reversible finite dynamics, observation and information theory | 0h |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ENT26-A1-closeout: negative primary discriminator; finite alignment-sensitive recoverability; incomplete controls; review pending; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/04fe6d941c28adad06436aebe7c2a425f8ad46e4/lab/factory/work/ENT26-A1-closeout/ef96d609-f32c-40d1-a8f6-6e8e8b8fe49a/REPORT.md)
@@ -32,7 +32,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 1; unresolved effects: 1.
-Task status counts: {'completed': 691, 'cancelled': 6, 'ready': 1}.
+Task status counts: {'completed': 691, 'cancelled': 6, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-18T16:33:34.301970+00:00; trusted main: 36af7ba43e3c67be2c776183f002c436f9ecd3c4; canonical revision: 2339
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/071c95773eaa069f7ecf873ee6645a612fbe80d9/lab/factory/POOL.json) · state updated 2026-12-18T16:32:29.949707Z
+Observed UTC: 2026-12-18T16:49:09.983161+00:00; trusted main: 36af7ba43e3c67be2c776183f002c436f9ecd3c4; canonical revision: 2340
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/8e749fcf43043b445f5f4ded191fb28186406547/lab/factory/POOL.json) · state updated 2026-12-18T16:47:58.924182Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| PAIRGAP26-A1-R-a27a1564 / local-observer-pair-law-history-rate | review / ready | research | 0h |
+| PAIRGAP26-A1-R-a27a1564 / local-observer-pair-law-history-rate | review / running | research | 0h |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - PAIRGAP26-A1: positive scoped separation under frozen contract, independent review pending; review pending; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/a27a1564ea8192287d383d9d8e58eb13d719329c/lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/REPORT.md)
@@ -34,7 +34,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 1; unresolved effects: 1.
-Task status counts: {'completed': 696, 'cancelled': 6, 'ready': 1}.
+Task status counts: {'completed': 696, 'cancelled': 6, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

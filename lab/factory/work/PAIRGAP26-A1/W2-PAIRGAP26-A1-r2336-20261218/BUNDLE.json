@@ -1,0 +1,85 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "local-observer-pair-law-history-rate",
+  "claims": [
+    {
+      "id": "pairgap26-local-pair-law",
+      "statement": "On every uniform binary ring N>=4 under the same one-site shift, full-support width-four truth tables 765 and 1995 have exactly equal ordered two-time laws at every lag, while at N=3 they fail equality.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "w": 4,
+        "N": "all N>=4",
+        "sensors": [
+          765,
+          1995
+        ],
+        "dynamic": "left shift"
+      },
+      "assumptions": [
+        "Uniform full-support binary input",
+        "Truth table index x0+2x1+4x2+8x3"
+      ],
+      "limitations": [
+        "Finite short-ring and open-overlap certificate; proof uses independence of distinct initial bits.",
+        "No claim for all aliased rings or interacting CA.",
+        "Awaiting independent review."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "9be228af01c34c97a5e2b84e99aab63edc6129a9",
+          "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/CENSUS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2f89831b2f433ea15507fb1b03db7b29b1a800ba",
+          "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/census.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "27e67b1e8be02c08e7106ad097d44f3952a5b632",
+          "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/verify_witness.py"
+        }
+      ]
+    },
+    {
+      "id": "pairgap26-extensive-history-gap",
+      "statement": "For the same two sensors liminf (U_1995(N)-U_765(N))/N >= [ (3/8)log2(3/4)+(5/8)log2(5/4) ]/3 >0, since U_765<=3 and the three-output block of 1995 has counts [6,10,10,6,10,6,6,10] over 64 inputs.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "w": 4,
+        "dynamic": "left shift",
+        "measure": "uniform binary rings",
+        "gap_lower_bits_per_site": 0.01518866569167828
+      },
+      "assumptions": [
+        "Shannon entropy base two",
+        "Deterministic histories and uniform input",
+        "Subadditivity, not independence of blocks"
+      ],
+      "limitations": [
+        "Lower bound only, not exact entropy rate.",
+        "No novelty, thermodynamic or interacting dynamics claim.",
+        "Awaiting independent proof and count review."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "9be228af01c34c97a5e2b84e99aab63edc6129a9",
+          "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/CENSUS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2f89831b2f433ea15507fb1b03db7b29b1a800ba",
+          "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/census.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "27e67b1e8be02c08e7106ad097d44f3952a5b632",
+          "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/verify_witness.py"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

@@ -1,12 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-18T19:41:14.776017+00:00; trusted main: 36af7ba43e3c67be2c776183f002c436f9ecd3c4; canonical revision: 2347
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/56f66b7aa8738d1fd6c0fb172308ce0558e9a375/lab/factory/POOL.json) · state updated 2026-12-18T19:40:04.208904Z
-Mode: running; approval gate: awaiting_selection
+Observed UTC: 2026-12-18T19:44:01.017961+00:00; trusted main: 36af7ba43e3c67be2c776183f002c436f9ecd3c4; canonical revision: 2349
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/af72c281037531d28201a427103dd2583d56ce21/lab/factory/POOL.json) · state updated 2026-12-18T19:43:18.131424Z
+Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
+| plan:local-observer-minimum-distinguishing-order:W3-select-ORDERGAP26-A-r2347-20261218 / local-observer-minimum-distinguishing-order | plan / ready | Under a common one-site reversible binary shift with uniform periodic input, two fixed width-w Boolean sensors may agree on all k-time laws while differing in asymptotic retained history entropy. Can the smallest disting | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - PAIRGAP26-A1-R-a27a1564-S: terminal positive scoped existence: fixed-width local sensors with exact all-lag pair laws and positive asymptotic residual entropy gap on the same uniform binary shift; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/ae58197df106cc47b20124bba116dac81be5ee37/lab/factory/decisions/PAIRGAP26-A1-R-a27a1564-S/W2-PAIRGAP26-S-2a527b9a/REPORT.md)
@@ -21,7 +22,7 @@ Mode: running; approval gate: awaiting_selection
 - ZIGFUT26-A1-R-9ccda55d-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/b861ca1ec55efd7fde44971b6b3a0b3b516003d5/lab/factory/decisions/ZIGFUT26-A1-R-9ccda55d-S/W2-ZIGFUT26-A1S-r2287-20261217/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: awaiting_selection
+Gate: approved
 - ORDERGAP26-A: Under a common one-site reversible binary shift with uniform periodic input, two fixed width-w Boolean sensors may agree on all k-time laws while differing in asymptotic retained history entropy. Can the smallest distinguishing joint order grow unboundedly with width, or does the native binary slidi
 - GUARDVALUE26-B: Does exposing typed method preconditions and failure witnesses before a mathematical operation is attempted improve exact apply/refuse/repair decisions over ordinary retrieval of identical source facts? Test with matched evidence, exact counterexamples and identical final verification. This is not a
 
@@ -32,8 +33,8 @@ Compact archived records may omit attempt timestamps. These are available-record
 Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).
 
 ## Operational health and decisions
-Active review debt: 0; unresolved effects: 2.
-Task status counts: {'completed': 699, 'cancelled': 6}.
+Active review debt: 0; unresolved effects: 1.
+Task status counts: {'completed': 699, 'cancelled': 6, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

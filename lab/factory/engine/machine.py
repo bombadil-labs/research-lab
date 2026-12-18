@@ -758,7 +758,11 @@ def apply(old,c,p,f):
             child['parent_result_commits']=sorted(set(child.get('parent_result_commits',[]))|{f.artifact['ref']['commit']})
         return result
 
-    if typ=='install_cultivation':
+    if typ=='decompose_ent26':
+        human()
+        from ent26_resolution import resolve
+        response=resolve(s,c,f,enqueue_descendants)
+    elif typ=='install_cultivation':
         from cultivation import install
         human()
         response=install(s,c,p,f)

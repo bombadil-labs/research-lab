@@ -27,7 +27,7 @@ def admit(api,auth,commit,path,blob_sha):
         control,_=api.json('main','lab/factory/CONTROL.json')
         pinned=(api.head(COORD) if (enabled(control) and command.get('type') in
                 {'authorize_portfolio','supersede_ideation'}) or
-                command.get('type') in {'fence_partial_planner','fence_partial_ideation','wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis','recover_proposal'} else None)
+                command.get('type') in {'decompose_ent26','fence_partial_planner','fence_partial_ideation','wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis','recover_proposal'} else None)
         pool,sha=api.json(pinned or COORD,POOL)
         recorded_now=datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
         try:
@@ -155,7 +155,7 @@ def run(api):
             require(prior.get('authorization_blob')==item['sha'],'Consumed authorization changed')
             continue
         command=auth.get('command',{})
-        require(command.get('id')=='frontdesk:'+aid and command.get('type') in {'approve','pause','resume','migrate_v4','arm_followon','authorize_intake','authorize_portfolio','supersede_ideation','fence_partial_planner','fence_partial_ideation','wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis','recover_proposal','reconcile_external_effect','install_cultivation','cultivation_register_scheduler'},'Unsupported admin command')
+        require(command.get('id')=='frontdesk:'+aid and command.get('type') in {'decompose_ent26','approve','pause','resume','migrate_v4','arm_followon','authorize_intake','authorize_portfolio','supersede_ideation','fence_partial_planner','fence_partial_ideation','wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis','recover_proposal','reconcile_external_effect','install_cultivation','cultivation_register_scheduler'},'Unsupported admin command')
         require(isinstance(auth.get('user_decision_ref'),str) and auth['user_decision_ref'],'Real user decision reference required')
         require(isinstance(auth.get('user_words'),str) and auth['user_words'],'Preserve actual user wording')
         receipt=admit(api,auth,commit,path,item['sha'])

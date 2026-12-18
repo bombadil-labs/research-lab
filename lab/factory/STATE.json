@@ -1,11 +1,11 @@
 {
   "schema": "research-factory-state-v1",
-  "revision": 2347,
-  "updated_at": "2026-12-18T19:40:04.208904Z",
+  "revision": 2349,
+  "updated_at": "2026-12-18T19:43:18.131424Z",
   "status": "running",
   "authority": "Display projection only; POOL transitions are admitted by code.",
   "pool_ref": "research/project-coordination:lab/factory/POOL.json",
-  "summary": "New research awaits explicit selection of proposal options: ORDERGAP26-A, GUARDVALUE26-B. Authorized work, cultivation and independent visitors continue; no new agenda is activated.",
+  "summary": "Admissions: 0 ordinary, 0 maintenance, 0 visitors; 1 ready. 0 held admissions have accepted checkpoints. Admission and heartbeat do not establish current execution or scientific progress.",
   "active_assignment": null,
   "questions": [
     {
@@ -3140,6 +3140,25 @@
         "repository": "bombadil-labs/research-lab"
       },
       "status": "stopped"
+    },
+    {
+      "approved_option_id": "ORDERGAP26-A",
+      "domain": "research",
+      "id": "local-observer-minimum-distinguishing-order",
+      "origin": "delegated-proposal-selection",
+      "research_units_consumed": 0,
+      "round": 1,
+      "standing_question_ids": [
+        "SQ-GROOVY-DYNAMICS",
+        "SQ-CAPACITY-REPRESENTATION",
+        "SQ-CONSTRUCTIVE-TRANSFER"
+      ],
+      "standing_questions_ref": {
+        "commit": "36af7ba43e3c67be2c776183f002c436f9ecd3c4",
+        "path": "lab/factory/STANDING_QUESTIONS.json",
+        "repository": "bombadil-labs/research-lab"
+      },
+      "status": "ready"
     }
   ],
   "dashboard_projects": [
@@ -3179,10 +3198,10 @@
   "last_daily_scan": "2026-12-13T13:13:03.920161Z",
   "latest_synthesis_url": "https://github.com/bombadil-labs/research-lab/blob/ae58197df106cc47b20124bba116dac81be5ee37/lab/factory/decisions/PAIRGAP26-A1-R-a27a1564-S/W2-PAIRGAP26-S-2a527b9a/REPORT.md",
   "outbox_status_counts": {
-    "not-required": 81,
-    "pending": 2,
-    "superseded": 164,
-    "verified": 351
+    "not-required": 82,
+    "pending": 1,
+    "superseded": 166,
+    "verified": 352
   },
   "legacy_pointer_note": "assignment_history, dashboard_projects and last_review_consumed are legacy historical fields; current questions and latest_synthesis_url are projected from POOL.",
   "admission_summary": {
@@ -3190,11 +3209,11 @@
     "maintenance": 0,
     "visitor": 0,
     "with_accepted_checkpoints": 0,
-    "ready_tasks": 0,
+    "ready_tasks": 1,
     "admissions": []
   },
   "proposal_gate": {
-    "status": "awaiting_selection",
+    "status": "approved",
     "scope": "new-research",
     "proposal_commit": "2565fc40aa7d44de7125a60e70eee398d0383ce1",
     "proposed_ids": [

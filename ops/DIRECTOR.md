@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-18T15:46:09.375239+00:00; trusted main: 8b735cd7371675a249339bdecd2a920ef9b3cd43; canonical revision: 2334
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/fb2c12e7b39a5893cf89cb4f61a3703ac4c80025/lab/factory/POOL.json) · state updated 2026-12-18T15:45:19.343529Z
+Observed UTC: 2026-12-18T16:04:05.298115+00:00; trusted main: 36af7ba43e3c67be2c776183f002c436f9ecd3c4; canonical revision: 2335
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/eec87fa9dd634da612cdde50f82629ea2fa49389/lab/factory/POOL.json) · state updated 2026-12-18T16:02:57.314697Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| plan:local-observer-pair-law-history-rate:W3-select-PAIRGAP26-A-r2332-20261218 / local-observer-pair-law-history-rate | plan / ready | For one common translation-equivariant reversible binary cellular automaton on periodic rings with the uniform initial measure, can two fixed bounded-width binary local sensors have exactly the same ordered two-time laws | — |
+| plan:local-observer-pair-law-history-rate:W3-select-PAIRGAP26-A-r2332-20261218 / local-observer-pair-law-history-rate | plan / running | For one common translation-equivariant reversible binary cellular automaton on periodic rings with the uniform initial measure, can two fixed bounded-width binary local sensors have exactly the same ordered two-time laws | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ENT26-A1-closeout-R-04fe6d94-S: terminal negative scalar rescaling discriminator; scoped alignment-sensitive history recoverability corroborated; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/2fcb4a615d81da39385b3fb8ad338f0e0a4a3ccf/lab/factory/decisions/ENT26-A1-closeout-R-04fe6d94-S/4a2ce9ec-78f9-4c27-a114-92db8cc9643a/REPORT.md)
@@ -34,7 +34,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 694, 'cancelled': 6, 'ready': 1}.
+Task status counts: {'completed': 694, 'cancelled': 6, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

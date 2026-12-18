@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-18T16:13:03.665708+00:00; trusted main: 36af7ba43e3c67be2c776183f002c436f9ecd3c4; canonical revision: 2336
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/7ebf857a0d92257fff6ab4c051f4648df2da2187/lab/factory/POOL.json) · state updated 2026-12-18T16:08:20.586870Z
+Observed UTC: 2026-12-18T16:21:06.532725+00:00; trusted main: 36af7ba43e3c67be2c776183f002c436f9ecd3c4; canonical revision: 2337
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/fba702d9df34dbfdfaf52bc67458d3630f90fcc1/lab/factory/POOL.json) · state updated 2026-12-18T16:20:07.639990Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| PAIRGAP26-A1 / local-observer-pair-law-history-rate | research / ready | Execute the frozen bounded shift-factor grammar and certify a native same-pair-law extensive history residual separation or a precise bounded obstruction. | — |
+| PAIRGAP26-A1 / local-observer-pair-law-history-rate | research / running | Execute the frozen bounded shift-factor grammar and certify a native same-pair-law extensive history residual separation or a precise bounded obstruction. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ENT26-A1-closeout-R-04fe6d94-S: terminal negative scalar rescaling discriminator; scoped alignment-sensitive history recoverability corroborated; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/2fcb4a615d81da39385b3fb8ad338f0e0a4a3ccf/lab/factory/decisions/ENT26-A1-closeout-R-04fe6d94-S/4a2ce9ec-78f9-4c27-a114-92db8cc9643a/REPORT.md)
@@ -34,7 +34,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 695, 'cancelled': 6, 'ready': 1}.
+Task status counts: {'completed': 695, 'cancelled': 6, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

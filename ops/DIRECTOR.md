@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-18T20:45:13.441544+00:00; trusted main: 51806545fc57b08bc79132a86c191a4c5f15b200; canonical revision: 2356
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/8acbb0a98b005a42f6bd5a1e7d7324c84013da7a/lab/factory/POOL.json) · state updated 2026-12-18T20:44:06.969671Z
+Observed UTC: 2026-12-18T21:41:30.224714+00:00; trusted main: 51806545fc57b08bc79132a86c191a4c5f15b200; canonical revision: 2357
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/08eda4cc36a59462bde17938d9b33e86a2caa93c/lab/factory/POOL.json) · state updated 2026-12-18T21:40:42.785270Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| ORDERGAP26-A1-R-5d0215a2 / local-observer-minimum-distinguishing-order | review / running | research | 0h |
+| ORDERGAP26-A1-R-5d0215a2 / local-observer-minimum-distinguishing-order | review / running | research | 1h |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ORDERGAP26-A1: positive cyclic law reduction; scoped negative third-order grammar search; independent review pending; review pending; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/5d0215a2f0903c6b2aa3b23b95c241ee991f8c56/lab/factory/work/ORDERGAP26-A1/830483ba-e8d8-4f2e-8ace-6c3e203b6ba6/REPORT.md)

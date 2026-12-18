@@ -1,7 +1,7 @@
 {
   "schema": "lab-cultivation-view-v1",
   "authority": "projection-only",
-  "revision": 2322,
+  "revision": 2324,
   "project_id": "graph-validation",
   "automation_id": "Automation_9f9266668fa8819182d7bc2512642bf6",
   "scheduler": {
@@ -85,9 +85,9 @@
   "pending_effect": null,
   "inventory": {
     "inventory_policy_version": 2,
-    "epoch": "6f1ca52c6944f48a3faacac47ae730b241cff573c3f11c7d7520b4c010ceb683",
-    "evidence_epoch": "5c1d8a68c7a4a8fad3433c3d9d6d13b9d383a78a5e9971c85d89a1a8f201bbe5",
-    "catalog_digest": "7b68334ca9617008df157f90c5c26df857657ccd56efb51b8c95fe43d9e323d5",
+    "epoch": "9b3e7ada4e192e08cae9fc05ed0002aa7ed488b9ac433a1897095fcad3d400e1",
+    "evidence_epoch": "521ef675aabce379a99375fb1d1912b62fae1844317666a1ea99be0b49cadecf",
+    "catalog_digest": "50c0605c6ecf4b464bf36c7221b1365bd7aa47f702175398633201d56ba2e040",
     "items": [
       {
         "id": "prospect:method:8ab5edc3f13db910a6b676332dc8867a1c2802ab9c54152699d503bbdf08f78b",
@@ -292,6 +292,60 @@
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
+        "id": "prospect:method:288f61fa07cbe37d0e2794c1f3e2be34583d0401fa35824397a06cf01af4c43a",
+        "mode": "prospect",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "summary-collision",
+          "method_sha256": "f3bb97cdad000146ec72408531e4d975697535d098e3a1613c3adeeccd818928"
+        },
+        "scope": "A supplied finite state collection with deterministic exact summaries and deterministic exact target answers. Exhaustive adequacy applies only if the collection exhausts the declared domain.",
+        "review_state": "supported-within-scope",
+        "contributors": [
+          "W2"
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "02cdfb8547ccb3fadb9a944f5103c5d84c7b38e1",
+            "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "5df8c5d5f814b7384c6e84f35e328b1a55f01b87",
+            "path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/REVIEW.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "66eec7540fc167afd4424c956d320aae8b91b785",
+            "path": "lab/factory/work/IG26-A-U1/W1-IG26A-U1-20261117T0311Z-p9n4/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "a2007394fce62d7caabab68682f61fa364586fb6",
+            "path": "lab/factory/reviews/IG26-A-U1-R-66eec754/W3-IG26A-review-20261117T0845Z-m4q8n2/REVIEW.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "9d0807ae5acc201d2a2069a97f7494dbd688c0b5",
+            "path": "lab/factory/work/RH26-B3/W2-RH26-B3-20261124T2225Z-v1/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "c9a0cf4e3a96cb9a972f5a8455ebeeb6db3f4f7d",
+            "path": "lab/factory/reviews/RH26-B3-R-9d0807ae/W3-RH26-B3R-20261124T2345Z-v1/REVIEW.md"
+          }
+        ],
+        "priority": 120,
+        "inspection_fingerprint": "2021152a2c2d13db47ea2503c4477fc6cfa7636b24f2271e5aeec4f96ad33bac",
+        "previously_inspected": true,
+        "status": "eligible",
+        "falsifier": "Contrary existing evidence or an unstated guard invalidates the stated scope.",
+        "stop": "No trials. New evidence needed -> bounded Graph Validation request."
+      },
+      {
         "id": "prospect:method:284257c011f008f43e967e01608d44a383292ef443f06fdb9b78e9e612621a5f",
         "mode": "prospect",
         "method_ref": {
@@ -365,6 +419,51 @@
         "stop": "No trials. New evidence needed -> bounded Graph Validation request."
       },
       {
+        "id": "prospect:method:a2591ccf48feb5b22d4054377f8f9596932da2d36e3b90230c6c95a94611f7c8",
+        "mode": "prospect",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "435bac4a1ebd0f35a483f4a01788808a7846eff6",
+          "path": "lab/factory/cultivation/runs/maint:CURATOR-open-f3db2bd6-4d60-832b-81c8-c45585854e0b/f3db2bd6-4d60-832b-81c8-c45585854e0b/METHODS.json",
+          "method_id": "memory-capacity-control",
+          "method_sha256": "d759c5fd88b40294a64f617008065dbb0e058c4968e92794078fc01b182cef2e"
+        },
+        "scope": "A frozen finite deterministic dynamical model, fixed initial prior and declared joint finite horizons, comparing a fixed present-state coarse representation and declared observer-accessible history features under a specified decoder and score or decision action; the existing evidence is the Rule 54 census and the four-state restricted-prior diagnostic.",
+        "review_state": "supported-within-scope",
+        "contributors": [
+          "CURATOR",
+          "W2"
+        ],
+        "evidence": [
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "2411bc6db6be390d0dadfaa123d76178da383735",
+            "path": "lab/factory/work/IG26-B-U1/W1-IG26B-U1-20261117T1206Z-k6n8p2/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "f1a2fc0361793fa620d66b8b3bde3e10f13cf542",
+            "path": "lab/factory/reviews/IG26-B-U1-R-2411bc6d/W2-IG26B-U1R-r50-n7k4t2/REVIEW.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "02cdfb8547ccb3fadb9a944f5103c5d84c7b38e1",
+            "path": "lab/factory/work/IG26-D-U1/W2-IG26D-U1-20261119T032956Z-5fdab41a/REPORT.md"
+          },
+          {
+            "repository": "bombadil-labs/ym-frontier-lab",
+            "commit": "5df8c5d5f814b7384c6e84f35e328b1a55f01b87",
+            "path": "lab/factory/reviews/IG26-D-U1-R-02cdfb85/W3-IG26D-U1R-20261119T0448Z-r8n3k/REVIEW.md"
+          }
+        ],
+        "priority": 10,
+        "inspection_fingerprint": "f7855c07bc226054f470f3364a67ab97590d153e0a1e943383294dadef2e28f9",
+        "previously_inspected": true,
+        "status": "eligible",
+        "falsifier": "Contrary existing evidence or an unstated guard invalidates the stated scope.",
+        "stop": "No trials. New evidence needed -> bounded Graph Validation request."
+      },
+      {
         "id": "audit:method:8baa3c87f16a1a4d58443df15c93f90202a0d61c1c9ca9ec08c48c43a18d4c52",
         "mode": "audit",
         "method_ref": {
@@ -395,7 +494,7 @@
       }
     ],
     "research_obligations": [
-      "ENT26-A1-closeout"
+      "ENT26-A1-closeout-R-04fe6d94"
     ],
     "unresolved_references": 0
   },
@@ -647,6 +746,6 @@
   "noops": [],
   "admissions": [],
   "inventory_status": "current",
-  "inventory_source_revision": 2322,
-  "inventory_catalog_sha256": "7b68334ca9617008df157f90c5c26df857657ccd56efb51b8c95fe43d9e323d5"
+  "inventory_source_revision": 2324,
+  "inventory_catalog_sha256": "50c0605c6ecf4b464bf36c7221b1365bd7aa47f702175398633201d56ba2e040"
 }

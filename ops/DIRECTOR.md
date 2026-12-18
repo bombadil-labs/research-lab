@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-18T20:08:29.493464+00:00; trusted main: 36af7ba43e3c67be2c776183f002c436f9ecd3c4; canonical revision: 2350
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/65ce4884c27131f4f421666ac34dda37701a2c1b/lab/factory/POOL.json) · state updated 2026-12-18T20:07:38.281702Z
+Observed UTC: 2026-12-18T20:15:57.312867+00:00; trusted main: 36af7ba43e3c67be2c776183f002c436f9ecd3c4; canonical revision: 2351
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/1b9f0499c79c0398fb674d5c05cbef203e1cd9fd/lab/factory/POOL.json) · state updated 2026-12-18T20:12:43.671888Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| plan:local-observer-minimum-distinguishing-order:W3-select-ORDERGAP26-A-r2347-20261218 / local-observer-minimum-distinguishing-order | plan / running | Under a common one-site reversible binary shift with uniform periodic input, two fixed width-w Boolean sensors may agree on all k-time laws while differing in asymptotic retained history entropy. Can the smallest disting | — |
+| ORDERGAP26-A1 / local-observer-minimum-distinguishing-order | research / ready | Execute frozen all-gap weighted automata/periodic trace certificate and bounded k=3 structural route, distinguish sparse cardinality and contiguous word length. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - PAIRGAP26-A1-R-a27a1564-S: terminal positive scoped existence: fixed-width local sensors with exact all-lag pair laws and positive asymptotic residual entropy gap on the same uniform binary shift; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/ae58197df106cc47b20124bba116dac81be5ee37/lab/factory/decisions/PAIRGAP26-A1-R-a27a1564-S/W2-PAIRGAP26-S-2a527b9a/REPORT.md)
@@ -34,7 +34,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 699, 'cancelled': 6, 'running': 1}.
+Task status counts: {'completed': 700, 'cancelled': 6, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

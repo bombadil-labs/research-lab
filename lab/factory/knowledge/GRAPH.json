@@ -3645,6 +3645,15 @@
       }
     },
     {
+      "id": "artifact:d973f6888e5de1fc85cb30595f88796871b98978564ac0cd8a92270f775771b9",
+      "kind": "ArtifactRevision",
+      "ref": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "a27a1564ea8192287d383d9d8e58eb13d719329c",
+        "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/BUNDLE.json"
+      }
+    },
+    {
       "id": "artifact:d9a515dc8303f100781f3ed839048a180a301ef62cdc741cd577bf0e81bcd383",
       "kind": "ArtifactRevision",
       "ref": {
@@ -7330,6 +7339,46 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "02812c1dcd9f7f66b4470b73793673ebc68c1713",
           "path": "lab/factory/work/HP26-L1/W2-HP26-L1-20261126T0425Z-v1/DEPENDENCIES.json"
+        }
+      ]
+    },
+    {
+      "id": "claim:040e9365b13168dfc1eb595a837a0d92a7f381064fec31437f08e58d50437647",
+      "kind": "ClaimRevision",
+      "logical_id": "pairgap26-extensive-history-gap",
+      "statement": "For the same two sensors liminf (U_1995(N)-U_765(N))/N >= [ (3/8)log2(3/4)+(5/8)log2(5/4) ]/3 >0, since U_765<=3 and the three-output block of 1995 has counts [6,10,10,6,10,6,6,10] over 64 inputs.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "w": 4,
+        "dynamic": "left shift",
+        "measure": "uniform binary rings",
+        "gap_lower_bits_per_site": 0.01518866569167828
+      },
+      "assumptions": [
+        "Shannon entropy base two",
+        "Deterministic histories and uniform input",
+        "Subadditivity, not independence of blocks"
+      ],
+      "limitations": [
+        "Lower bound only, not exact entropy rate.",
+        "No novelty, thermodynamic or interacting dynamics claim.",
+        "Awaiting independent proof and count review."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "9be228af01c34c97a5e2b84e99aab63edc6129a9",
+          "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/CENSUS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2f89831b2f433ea15507fb1b03db7b29b1a800ba",
+          "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/census.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "27e67b1e8be02c08e7106ad097d44f3952a5b632",
+          "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/verify_witness.py"
         }
       ]
     },
@@ -16773,6 +16822,48 @@
           "repository": "bombadil-labs/research-lab",
           "commit": "11f4b56edac230e840763bb7632473baa0fe167f",
           "path": "lab/factory/decisions/COVERLAB26-A1-R-d46fd889-S/W2-COVERLAB26-synthesis-20261203-r1131-v1/REPORT.md"
+        }
+      ]
+    },
+    {
+      "id": "claim:ad9e447a81cfb844d9ed29ae4a20bd1519a26eb7be56c6f11e77067448a1c843",
+      "kind": "ClaimRevision",
+      "logical_id": "pairgap26-local-pair-law",
+      "statement": "On every uniform binary ring N>=4 under the same one-site shift, full-support width-four truth tables 765 and 1995 have exactly equal ordered two-time laws at every lag, while at N=3 they fail equality.",
+      "evidence_level": "written-argument",
+      "scope": {
+        "w": 4,
+        "N": "all N>=4",
+        "sensors": [
+          765,
+          1995
+        ],
+        "dynamic": "left shift"
+      },
+      "assumptions": [
+        "Uniform full-support binary input",
+        "Truth table index x0+2x1+4x2+8x3"
+      ],
+      "limitations": [
+        "Finite short-ring and open-overlap certificate; proof uses independence of distinct initial bits.",
+        "No claim for all aliased rings or interacting CA.",
+        "Awaiting independent review."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "9be228af01c34c97a5e2b84e99aab63edc6129a9",
+          "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/CENSUS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2f89831b2f433ea15507fb1b03db7b29b1a800ba",
+          "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/census.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "27e67b1e8be02c08e7106ad097d44f3952a5b632",
+          "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/verify_witness.py"
         }
       ]
     },
@@ -30588,6 +30679,7 @@
         "use:428343aa21d77a846647e1bdfae707c95d05504a98c49fe77c515df1dcca717c",
         "use:46477e78a77267e7eb0535c1bbbaab5f6330902a55ebf6f3785815ba821bf786",
         "use:53fb09f08974eebdaaeb873f3b77b790a669fd19acb979604ce33eac1d5c87db",
+        "use:7bb89b4ca0b6c120c59b33622f2d45e5327a8a19853021f27b6a1a7baa4671f4",
         "use:8daf22ba911e68b7a749e3584c3e50c14efb9cc0f331bfe854580af1276d4cdf",
         "use:99a4431ac1d56cf1a9cc43108573cb357210f4ac1a7c13379c348cfc40b7ed8a",
         "use:b633f98f1878bf5e4c6bfae9d5262375c8fa7a4ec5c1f67b1e171ed9dd759b6e",
@@ -35108,6 +35200,11 @@
       "id": "question:linear-ca-reversing-witness-obstructions",
       "kind": "Question",
       "question_id": "linear-ca-reversing-witness-obstructions"
+    },
+    {
+      "id": "question:local-observer-pair-law-history-rate",
+      "kind": "Question",
+      "question_id": "local-observer-pair-law-history-rate"
     },
     {
       "id": "question:multiplication-constrained-braid-lifting",
@@ -40068,6 +40165,83 @@
           "finite_one_sided_action_limit_justified",
           "anchored_exact_cover_bound_available"
         ]
+      }
+    },
+    {
+      "kind": "MethodUse",
+      "id": "use:7bb89b4ca0b6c120c59b33622f2d45e5327a8a19853021f27b6a1a7baa4671f4",
+      "use": {
+        "id": "pairgap26-summary-collision-reference",
+        "method_ref": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "c1ddca26b7985f4fd7bcaeccb56d2bb8545568a1",
+          "path": "lab/factory/knowledge/methods/seeds/20261125.json",
+          "method_id": "summary-collision",
+          "method_sha256": "f3bb97cdad000146ec72408531e4d975697535d098e3a1613c3adeeccd818928"
+        },
+        "selection": "selected",
+        "use_mode": "reference",
+        "outcome": "useful-positive",
+        "rationale": "Hash exact pair count signatures and test target separation; independent implementation, exact finite witness plus rate proof; no generic method novelty or measured cost advantage.",
+        "scope": "Frozen finite local Boolean tables, exact signature groups, exact block-count discriminator.",
+        "context": {
+          "finite_domain": true,
+          "exact_target": true
+        },
+        "evidence": [
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "9be228af01c34c97a5e2b84e99aab63edc6129a9",
+            "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/CENSUS.json"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "2f89831b2f433ea15507fb1b03db7b29b1a800ba",
+            "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/census.py"
+          },
+          {
+            "repository": "bombadil-labs/research-lab",
+            "commit": "27e67b1e8be02c08e7106ad097d44f3952a5b632",
+            "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/verify_witness.py"
+          }
+        ],
+        "costs": {
+          "discovery": {
+            "seconds": null
+          },
+          "retrieval": {
+            "seconds": null
+          },
+          "adaptation": {
+            "seconds": null
+          },
+          "execution": {
+            "seconds": 0.3447878659999901
+          },
+          "validation": {
+            "seconds": null
+          }
+        }
+      },
+      "origin": {
+        "artifact": {
+          "repository": "bombadil-labs/ym-frontier-lab",
+          "commit": "a27a1564ea8192287d383d9d8e58eb13d719329c",
+          "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/METHODS.json"
+        },
+        "task_id": "PAIRGAP26-A1",
+        "contributors": [
+          "W2"
+        ],
+        "attribution": "accepted task artifact; assessment remains a separate scoped assertion"
+      },
+      "cost_totals": {
+        "seconds": null
+      },
+      "precondition_check": {
+        "state": "conditions-satisfied",
+        "mismatched": [],
+        "unknown": []
       }
     },
     {
@@ -45844,6 +46018,30 @@
           "method_sha256": "3db28a87d161cf91d6f4376c70bffc477149bb084c40020d882e7492c94b4c74"
         }
       ]
+    },
+    {
+      "id": "assertion:22a9c18f15cb86110371009bccce701976ea55a589d0675269dadd37860e1837",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:040e9365b13168dfc1eb595a837a0d92a7f381064fec31437f08e58d50437647"
+        ],
+        "artifact": [
+          "artifact:d973f6888e5de1fc85cb30595f88796871b98978564ac0cd8a92270f775771b9"
+        ],
+        "question": [
+          "question:local-observer-pair-law-history-rate"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "a27a1564ea8192287d383d9d8e58eb13d719329c",
+        "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-18T16:27:55.665637Z",
+      "extraction": "worker-reported, not automatic verification"
     },
     {
       "id": "assertion:22c13151c16aec876535575d2751c2230af0396ea649b43ed1d324b9ae6cd9b1",
@@ -51957,6 +52155,40 @@
       "membership": "non-exclusive retrieval context; no domain ownership or applicability claim"
     },
     {
+      "id": "assertion:547c3a0813a01df754a8dbfd5738230489e6087bd868c15c51d66005865c3494",
+      "predicate": "operation_use_record",
+      "roles": {
+        "card": [
+          "operation-card:288f61fa07cbe37d0e2794c1f3e2be34583d0401fa35824397a06cf01af4c43a"
+        ],
+        "record": [
+          "use:7bb89b4ca0b6c120c59b33622f2d45e5327a8a19853021f27b6a1a7baa4671f4"
+        ]
+      },
+      "scope": "Frozen finite local Boolean tables, exact signature groups, exact block-count discriminator.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "9be228af01c34c97a5e2b84e99aab63edc6129a9",
+          "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/CENSUS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2f89831b2f433ea15507fb1b03db7b29b1a800ba",
+          "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/census.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "27e67b1e8be02c08e7106ad097d44f3952a5b632",
+          "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/verify_witness.py"
+        }
+      ],
+      "authority": "advisory-only",
+      "selection": "selected",
+      "outcome": "useful-positive",
+      "relationship": "recorded disposition; a declined candidate is not an application"
+    },
+    {
       "id": "assertion:54c1d8005cf7d597ac24d0fd899411848592fed91b7d541afa50f2ac3bc7fc5c",
       "predicate": "operation_use_record",
       "roles": {
@@ -52092,6 +52324,36 @@
           "path": "lab/factory/knowledge/methods/seeds/20261125.json",
           "method_id": "lift-class-quotient",
           "method_sha256": "a27ca21534f83562586fefc7e2aa7abe2b01da040f56d5addca83cecd30aed5e"
+        }
+      ]
+    },
+    {
+      "id": "assertion:55c7c5db5382af689c15fd7a5be8d5bf76a4d53495761b4f9a619d2bfa8b4d91",
+      "predicate": "used_method",
+      "roles": {
+        "record": [
+          "use:7bb89b4ca0b6c120c59b33622f2d45e5327a8a19853021f27b6a1a7baa4671f4"
+        ],
+        "method": [
+          "method:288f61fa07cbe37d0e2794c1f3e2be34583d0401fa35824397a06cf01af4c43a"
+        ]
+      },
+      "scope": "Frozen finite local Boolean tables, exact signature groups, exact block-count discriminator.",
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "9be228af01c34c97a5e2b84e99aab63edc6129a9",
+          "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/CENSUS.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "2f89831b2f433ea15507fb1b03db7b29b1a800ba",
+          "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/census.py"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "27e67b1e8be02c08e7106ad097d44f3952a5b632",
+          "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/verify_witness.py"
         }
       ]
     },
@@ -63655,6 +63917,30 @@
       ]
     },
     {
+      "id": "assertion:b64ac9f6ec9e8229a7d97c4dcc0a6d1f27178c757218b6211bf97ebd709e626d",
+      "predicate": "reported_in",
+      "roles": {
+        "claim": [
+          "claim:ad9e447a81cfb844d9ed29ae4a20bd1519a26eb7be56c6f11e77067448a1c843"
+        ],
+        "artifact": [
+          "artifact:d973f6888e5de1fc85cb30595f88796871b98978564ac0cd8a92270f775771b9"
+        ],
+        "question": [
+          "question:local-observer-pair-law-history-rate"
+        ]
+      },
+      "scope": "reported claim; no truth promotion",
+      "artifact": {
+        "repository": "bombadil-labs/ym-frontier-lab",
+        "commit": "a27a1564ea8192287d383d9d8e58eb13d719329c",
+        "path": "lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/BUNDLE.json"
+      },
+      "asserted_by": "W2",
+      "recorded_at": "2026-12-18T16:27:55.665637Z",
+      "extraction": "worker-reported, not automatic verification"
+    },
+    {
       "id": "assertion:b64db2389e46d0bc39bfdf47db063acde43748f2fd3ec3e02f12ca0863ec3814",
       "predicate": "operation_context",
       "roles": {
@@ -71810,6 +72096,6 @@
   "identity_conflicts": [],
   "authority": "none",
   "inference": "none",
-  "methods_digest": "50c0605c6ecf4b464bf36c7221b1365bd7aa47f702175398633201d56ba2e040",
-  "content_sha256": "86c088446ea1bc833c1cde1231631d7a20594a2941e48549c0f5346ae74601b8"
+  "methods_digest": "397b04d597826915dc3da65acfb61781e7c5602a2bed992804a10dbd7e800f47",
+  "content_sha256": "0dbc4df73cb4db4e7b52ff22a1c1301493426cacf5d101b3bc0a757380a4223b"
 }

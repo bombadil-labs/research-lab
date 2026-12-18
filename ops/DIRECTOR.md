@@ -1,16 +1,17 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-18T21:41:30.224714+00:00; trusted main: 51806545fc57b08bc79132a86c191a4c5f15b200; canonical revision: 2357
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/08eda4cc36a59462bde17938d9b33e86a2caa93c/lab/factory/POOL.json) · state updated 2026-12-18T21:40:42.785270Z
+Observed UTC: 2026-12-18T21:48:07.917678+00:00; trusted main: 51806545fc57b08bc79132a86c191a4c5f15b200; canonical revision: 2359
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/b94cfaec1d84154fffa9cb931f17c1a374bb0ae9/lab/factory/POOL.json) · state updated 2026-12-18T21:47:23.861834Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| ORDERGAP26-A1-R-5d0215a2 / local-observer-minimum-distinguishing-order | review / running | research | 1h |
+| ORDERGAP26-A1-R-5d0215a2-S / local-observer-minimum-distinguishing-order | synthesis / ready | Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
-- ORDERGAP26-A1: positive cyclic law reduction; scoped negative third-order grammar search; independent review pending; review pending; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/5d0215a2f0903c6b2aa3b23b95c241ee991f8c56/lab/factory/work/ORDERGAP26-A1/830483ba-e8d8-4f2e-8ace-6c3e203b6ba6/REPORT.md)
+- ORDERGAP26-A1-R-5d0215a2: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/e59194ca6a7292a7f9d1eaf428e433e7bc9e76e4/lab/factory/reviews/ORDERGAP26-A1-R-5d0215a2/a8e1bebd-6d71-4df7-b605-31d4531692bb/REPORT.md)
+- ORDERGAP26-A1: positive cyclic law reduction; scoped negative third-order grammar search; independent review pending; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/5d0215a2f0903c6b2aa3b23b95c241ee991f8c56/lab/factory/work/ORDERGAP26-A1/830483ba-e8d8-4f2e-8ace-6c3e203b6ba6/REPORT.md)
 - PAIRGAP26-A1-R-a27a1564-S: terminal positive scoped existence: fixed-width local sensors with exact all-lag pair laws and positive asymptotic residual entropy gap on the same uniform binary shift; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/ae58197df106cc47b20124bba116dac81be5ee37/lab/factory/decisions/PAIRGAP26-A1-R-a27a1564-S/W2-PAIRGAP26-S-2a527b9a/REPORT.md)
 - PAIRGAP26-A1-R-a27a1564: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/154ed16dfe4e503960cbc0fe657fc45f4ec49712/lab/factory/reviews/PAIRGAP26-A1-R-a27a1564/V3-PAIRGAP-2a585be4/REPORT.md)
 - PAIRGAP26-A1: positive scoped separation under frozen contract, independent review pending; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/a27a1564ea8192287d383d9d8e58eb13d719329c/lab/factory/work/PAIRGAP26-A1/W2-PAIRGAP26-A1-r2336-20261218/REPORT.md)
@@ -19,7 +20,6 @@ Mode: running; approval gate: approved
 - ENT26-A1-closeout: negative primary discriminator; finite alignment-sensitive recoverability; incomplete controls; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/04fe6d941c28adad06436aebe7c2a425f8ad46e4/lab/factory/work/ENT26-A1-closeout/ef96d609-f32c-40d1-a8f6-6e8e8b8fe49a/REPORT.md)
 - RECIPWIDTH26-A1-R-9de1a491-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/701cb11a10522873ab40eecd8f0f504457e925f8/lab/factory/decisions/RECIPWIDTH26-A1-R-9de1a491-S/W2-RECIPWIDTH26-synthesis-r2302-20261217/REPORT.md)
 - RECIPWIDTH26-A1-R-9de1a491: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/35717cf320f2ed6c0f32524c3ed1cb59c35e6516/lab/factory/reviews/RECIPWIDTH26-A1-R-9de1a491/b9523822-3abe-48da-ac44-64a1b3a039e0/REPORT.md)
-- RECIPWIDTH26-A1: proved-with-scope; review correct-with-scope; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/9de1a491338417aa1b9195dbfb2cf969583a356c/lab/factory/work/RECIPWIDTH26-A1/5bf47e21-49ac-4521-837a-a5acddd0d6fe/REPORT.md)
 
 ## Pending proposals / opportunity
 Gate: approved
@@ -27,14 +27,14 @@ Gate: approved
 - GUARDVALUE26-B: Does exposing typed method preconditions and failure witnesses before a mathematical operation is attempted improve exact apply/refuse/repair decisions over ordinary retrieval of identical source facts? Test with matched evidence, exact counterexamples and identical final verification. This is not a
 
 ## Review economics
-Review requests represented in canonical manifest: 154; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 136, 'approve-with-scope': 13}.
-Ready to last recorded admission: 31.6 min median (n=152); last recorded admission to accepted verdict: 5.4 min median (n=152).
+Review requests represented in canonical manifest: 154; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 137, 'approve-with-scope': 13}.
+Ready to last recorded admission: 31.5 min median (n=153); last recorded admission to accepted verdict: 5.4 min median (n=153).
 Compact archived records may omit attempt timestamps. These are available-record summaries only, not scheduler work time.
 Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).
 
 ## Operational health and decisions
-Active review debt: 1; unresolved effects: 1.
-Task status counts: {'completed': 701, 'cancelled': 6, 'running': 1}.
+Active review debt: 0; unresolved effects: 1.
+Task status counts: {'completed': 702, 'cancelled': 6, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

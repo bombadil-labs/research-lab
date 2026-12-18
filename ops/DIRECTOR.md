@@ -1,12 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-18T18:34:14.136054+00:00; trusted main: 36af7ba43e3c67be2c776183f002c436f9ecd3c4; canonical revision: 2345
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/b2e963d19669070f4cf04f3255442be9b8099cd3/lab/factory/POOL.json) · state updated 2026-12-18T18:28:05.265292Z
-Mode: running; approval gate: approved
+Observed UTC: 2026-12-18T18:41:36.429053+00:00; trusted main: 36af7ba43e3c67be2c776183f002c436f9ecd3c4; canonical revision: 2346
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/25e4b782fe95514f693e31d3b6a685650d8fe170/lab/factory/POOL.json) · state updated 2026-12-18T18:40:48.116954Z
+Mode: running; approval gate: preparing_proposal
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
+| ideate:W3-ideate-post-PAIRGAP26-r2345-20261218 /  | ideate / running | Exact scoped review | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - PAIRGAP26-A1-R-a27a1564-S: terminal positive scoped existence: fixed-width local sensors with exact all-lag pair laws and positive asymptotic residual entropy gap on the same uniform binary shift; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/ae58197df106cc47b20124bba116dac81be5ee37/lab/factory/decisions/PAIRGAP26-A1-R-a27a1564-S/W2-PAIRGAP26-S-2a527b9a/REPORT.md)
@@ -21,9 +22,7 @@ Mode: running; approval gate: approved
 - ZIGFUT26-A1-R-9ccda55d-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/b861ca1ec55efd7fde44971b6b3a0b3b516003d5/lab/factory/decisions/ZIGFUT26-A1-R-9ccda55d-S/W2-ZIGFUT26-A1S-r2287-20261217/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: approved
-- PAIRGAP26-A: For one common translation-equivariant reversible binary cellular automaton on periodic rings with the uniform initial measure, can two fixed bounded-width binary local sensors have exactly the same ordered two-time laws at every lag and yet differ by a positive asymptotic density of unrecoverable i
-- GUARDVALUE26-A: Does a frozen method repertoire with explicit directional applicability and information-loss guards reduce incorrect applications and needless proof attempts on unfamiliar paired mathematical consumers, compared with matched ordinary retrieval of the same evidence? Target error avoidance, not generi
+Gate: preparing_proposal
 
 ## Review economics
 Review requests represented in canonical manifest: 153; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 136, 'approve-with-scope': 13}.
@@ -33,7 +32,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 698, 'cancelled': 6}.
+Task status counts: {'completed': 698, 'cancelled': 6, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

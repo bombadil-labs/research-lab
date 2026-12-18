@@ -1,12 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-18T15:43:27.711809+00:00; trusted main: 8b735cd7371675a249339bdecd2a920ef9b3cd43; canonical revision: 2332
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/9d5ef604e4a69c879183171e3742d5fe5cb7160c/lab/factory/POOL.json) · state updated 2026-12-18T15:42:21.368089Z
-Mode: running; approval gate: awaiting_selection
+Observed UTC: 2026-12-18T15:46:09.375239+00:00; trusted main: 8b735cd7371675a249339bdecd2a920ef9b3cd43; canonical revision: 2334
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/fb2c12e7b39a5893cf89cb4f61a3703ac4c80025/lab/factory/POOL.json) · state updated 2026-12-18T15:45:19.343529Z
+Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
+| plan:local-observer-pair-law-history-rate:W3-select-PAIRGAP26-A-r2332-20261218 / local-observer-pair-law-history-rate | plan / ready | For one common translation-equivariant reversible binary cellular automaton on periodic rings with the uniform initial measure, can two fixed bounded-width binary local sensors have exactly the same ordered two-time laws | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ENT26-A1-closeout-R-04fe6d94-S: terminal negative scalar rescaling discriminator; scoped alignment-sensitive history recoverability corroborated; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/2fcb4a615d81da39385b3fb8ad338f0e0a4a3ccf/lab/factory/decisions/ENT26-A1-closeout-R-04fe6d94-S/4a2ce9ec-78f9-4c27-a114-92db8cc9643a/REPORT.md)
@@ -21,7 +22,7 @@ Mode: running; approval gate: awaiting_selection
 - RINGADDR26-A4-R-ed6fe5af-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/bf342ae23b793b696ffe92f6fb12537a910b00ed/lab/factory/decisions/RINGADDR26-A4-R-ed6fe5af-S/8ba5ebd9-9a4c-449c-89c9-639f7c19f78a/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: awaiting_selection
+Gate: approved
 - PAIRGAP26-A: For one common translation-equivariant reversible binary cellular automaton on periodic rings with the uniform initial measure, can two fixed bounded-width binary local sensors have exactly the same ordered two-time laws at every lag and yet differ by a positive asymptotic density of unrecoverable i
 - GUARDVALUE26-A: Does a frozen method repertoire with explicit directional applicability and information-loss guards reduce incorrect applications and needless proof attempts on unfamiliar paired mathematical consumers, compared with matched ordinary retrieval of the same evidence? Target error avoidance, not generi
 
@@ -32,8 +33,8 @@ Compact archived records may omit attempt timestamps. These are available-record
 Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).
 
 ## Operational health and decisions
-Active review debt: 0; unresolved effects: 2.
-Task status counts: {'completed': 694, 'cancelled': 6}.
+Active review debt: 0; unresolved effects: 1.
+Task status counts: {'completed': 694, 'cancelled': 6, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

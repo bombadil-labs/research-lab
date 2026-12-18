@@ -1,13 +1,13 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-18T18:00:35.653623+00:00; trusted main: 36af7ba43e3c67be2c776183f002c436f9ecd3c4; canonical revision: 2343
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/929abdae3a96a625cfc2ff0409c76bbe9c36f27c/lab/factory/POOL.json) · state updated 2026-12-18T17:59:46.736762Z
+Observed UTC: 2026-12-18T18:24:46.117654+00:00; trusted main: 36af7ba43e3c67be2c776183f002c436f9ecd3c4; canonical revision: 2344
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/d023eb0798addf053dba0787030992da7c3fc7e4/lab/factory/POOL.json) · state updated 2026-12-18T18:23:41.620957Z
 Mode: running; approval gate: approved
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| PAIRGAP26-A1-R-a27a1564-S / local-observer-pair-law-history-rate | synthesis / ready | Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop. | — |
+| PAIRGAP26-A1-R-a27a1564-S / local-observer-pair-law-history-rate | synthesis / running | Read this exact reviewed result, preserve qualifications, decide distinct within-scope follow-up or stop. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - PAIRGAP26-A1-R-a27a1564: correct-with-scope; review not-applicable; leverage meaningful; [report](https://github.com/bombadil-labs/research-lab/blob/154ed16dfe4e503960cbc0fe657fc45f4ec49712/lab/factory/reviews/PAIRGAP26-A1-R-a27a1564/V3-PAIRGAP-2a585be4/REPORT.md)
@@ -34,7 +34,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 697, 'cancelled': 6, 'ready': 1}.
+Task status counts: {'completed': 697, 'cancelled': 6, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

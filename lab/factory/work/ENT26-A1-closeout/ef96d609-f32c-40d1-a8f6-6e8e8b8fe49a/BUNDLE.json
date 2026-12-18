@@ -1,0 +1,132 @@
+{
+  "schema": "research-finding-bundle-v1",
+  "question_id": "ent26-hidden-distinctions",
+  "claims": [
+    {
+      "id": "ent26-closeout-primary-negative",
+      "statement": "On the frozen N16 nonlinear origin-zero cells, z=0 minimizes training MAE and held-out MAE 0.2892048641 fails the precommitted 0.10 and improvement criteria.",
+      "evidence_level": "numeric-diagnostic",
+      "scope": {
+        "N": 16,
+        "origin": 0,
+        "rule": "frozen nonlinear",
+        "widths": [
+          2,
+          4,
+          8
+        ],
+        "lag_window": "1..16"
+      },
+      "assumptions": [
+        "Uniform complete initial support and stored count fidelity."
+      ],
+      "limitations": [
+        "Accepted checkpoint computations; closeout recomputed entropy/fit from stored counts, not dynamics.",
+        "Incomplete 18/80 cells; no N16 executed rotation or missing controls.",
+        "N16 full raw shard and canonical closure not independently verified."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "6312840363b07bff17315468b08109b398686659",
+          "path": "lab/factory/decisions/plan:ent26-hidden-distinctions:frontdesk:authorize-ent26-observer-time-20261217-v1/W2-ENT26-plan-r2307-20261217/PACKET-ENT26-A1.md"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "38085db8f5725216db2166ba5f90fdac3167c851",
+          "path": "lab/factory/work/ENT26-A1/83584171-83a5-487b-b391-4dffd21cc584/checkpoints/1.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c08b22be44afd0a48ec681a9e7d9350869d90974",
+          "path": "lab/factory/work/ENT26-A1/83584171-83a5-487b-b391-4dffd21cc584/primary-n16-summary.json"
+        }
+      ]
+    },
+    {
+      "id": "ent26-closeout-alignment",
+      "statement": "In the stored nonlinear finite enumerations, a one-site observation origin shift reduces residual hidden information at width two from 1.34375 to 0.3946076172 bits for N8 and from 2.666748046875 to 0.7423667367 bits for N16, at the same reported closure time.",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "N": [
+          8,
+          16
+        ],
+        "origins": [
+          0,
+          1
+        ],
+        "width": 2,
+        "rule": "frozen nonlinear"
+      },
+      "assumptions": [
+        "Uniform prior; closure and count fidelity as asserted by accepted manifests."
+      ],
+      "limitations": [
+        "Accepted checkpoint computations; closeout recomputed entropy/fit from stored counts, not dynamics.",
+        "Incomplete 18/80 cells; no N16 executed rotation or missing controls.",
+        "N16 full raw shard and canonical closure not independently verified."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f474c88b8dc372e62a1d69ec19b997ddce755685",
+          "path": "lab/factory/work/ENT26-A1/W1-ENT26-A1-recovery-r2312-20261217/checkpoint-1-evidence.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "c08b22be44afd0a48ec681a9e7d9350869d90974",
+          "path": "lab/factory/work/ENT26-A1/83584171-83a5-487b-b391-4dffd21cc584/primary-n16-summary.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "ac38ef21a7ecea0b1a2401eafb2a9195551f0b8b",
+          "path": "lab/factory/work/ENT26-A1/83584171-83a5-487b-b391-4dffd21cc584/shifted-n16-summary.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "641d91fb5069e6283254065ee94edc9022ee7dc7",
+          "path": "lab/factory/work/ENT26-A1/W1-ENT26-A1-recovery-r2312-20261217/checkpoints/1.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "38085db8f5725216db2166ba5f90fdac3167c851",
+          "path": "lab/factory/work/ENT26-A1/83584171-83a5-487b-b391-4dffd21cc584/checkpoints/1.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "a4d7f09cd8a18248f51de2344cdd05899a92de59",
+          "path": "lab/factory/work/ENT26-A1/83584171-83a5-487b-b391-4dffd21cc584/checkpoints/2.json"
+        }
+      ]
+    },
+    {
+      "id": "ent26-closeout-calibration",
+      "statement": "Stored direct and XOR calibration observations have identical nine phase-pair histograms and different full-history residuals (zero versus one bit).",
+      "evidence_level": "exact-finite-test",
+      "scope": {
+        "N": 3,
+        "calibration": "direct versus XOR under rotation"
+      },
+      "assumptions": [
+        "Uniform eight-state prior; stored history counts."
+      ],
+      "limitations": [
+        "Cross-sensor calibration, not a nested native pair-curve witness; no new run."
+      ],
+      "evidence": [
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "f474c88b8dc372e62a1d69ec19b997ddce755685",
+          "path": "lab/factory/work/ENT26-A1/W1-ENT26-A1-recovery-r2312-20261217/checkpoint-1-evidence.json"
+        },
+        {
+          "repository": "bombadil-labs/research-lab",
+          "commit": "641d91fb5069e6283254065ee94edc9022ee7dc7",
+          "path": "lab/factory/work/ENT26-A1/W1-ENT26-A1-recovery-r2312-20261217/checkpoints/1.json"
+        }
+      ]
+    }
+  ],
+  "relations": []
+}

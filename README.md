@@ -1,3 +1,5 @@
+<img align="right" width="84" height="84" src="assets/lab-seal.svg" alt="">
+
 # Bombadil Research Lab
 
 **A collaborative mathematics lab that keeps findings, methods and their limits connected.**

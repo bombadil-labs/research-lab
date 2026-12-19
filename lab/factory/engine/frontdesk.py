@@ -27,7 +27,7 @@ def admit(api,auth,commit,path,blob_sha):
         control,_=api.json('main','lab/factory/CONTROL.json')
         pinned=(api.head(COORD) if (enabled(control) and command.get('type') in
                 {'authorize_portfolio','supersede_ideation'}) or
-                command.get('type') in {'decompose_ent26','fence_partial_planner','fence_partial_ideation','wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis','recover_proposal'} else None)
+                command.get('type') in {'decompose_ent26','fence_empty_planner','fence_partial_planner','fence_partial_ideation','wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis','recover_proposal'} else None)
         pool,sha=api.json(pinned or COORD,POOL)
         recorded_now=datetime.now(timezone.utc).isoformat().replace('+00:00','Z')
         try:
@@ -47,7 +47,7 @@ def admit(api,auth,commit,path,blob_sha):
                                     followon_policy=data['followon_policy'])
                 if command.get('type')=='authorize_intake':
                     decision['question_id']=data.get('question_id')
-                if command.get('type') in {'fence_partial_planner','fence_partial_ideation','wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis','recover_proposal'}:
+                if command.get('type') in {'fence_empty_planner','fence_partial_planner','fence_partial_ideation','wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis','recover_proposal'}:
                     decision.update(task_id=command.get('task_id'),
                                     source_run_id=data.get('source_run_id'),
                                     source_generation=data.get('source_generation'))
@@ -89,6 +89,9 @@ def admit(api,auth,commit,path,blob_sha):
                     packet,_=api.read(ref['commit'],packet_path)
                     require(isinstance(packet,str) and packet.strip(),'Missing immutable portfolio packet')
                     artifact={'program_packet_ref':ref}
+                if command.get('type') == 'fence_empty_planner':
+                    from planner_partial_host import snapshot
+                    artifact = snapshot(api, pool, command, pinned)
                 if command.get('type') in {'fence_partial_planner','wait_for_evidence'}:
                     from planner_partial_host import snapshot
                     observation=snapshot(api,pool,command,pinned)
@@ -155,7 +158,7 @@ def run(api):
             require(prior.get('authorization_blob')==item['sha'],'Consumed authorization changed')
             continue
         command=auth.get('command',{})
-        require(command.get('id')=='frontdesk:'+aid and command.get('type') in {'decompose_ent26','approve','pause','resume','migrate_v4','arm_followon','authorize_intake','authorize_portfolio','supersede_ideation','fence_partial_planner','fence_partial_ideation','wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis','recover_proposal','reconcile_external_effect','install_cultivation','cultivation_register_scheduler'},'Unsupported admin command')
+        require(command.get('id')=='frontdesk:'+aid and command.get('type') in {'decompose_ent26','approve','pause','resume','migrate_v4','arm_followon','authorize_intake','authorize_portfolio','supersede_ideation','fence_empty_planner','fence_partial_planner','fence_partial_ideation','wait_for_evidence','resume_evidence_wait','recover_terminal_synthesis','recover_proposal','reconcile_external_effect','install_cultivation','cultivation_register_scheduler'},'Unsupported admin command')
         require(isinstance(auth.get('user_decision_ref'),str) and auth['user_decision_ref'],'Real user decision reference required')
         require(isinstance(auth.get('user_words'),str) and auth['user_words'],'Preserve actual user wording')
         receipt=admit(api,auth,commit,path,item['sha'])

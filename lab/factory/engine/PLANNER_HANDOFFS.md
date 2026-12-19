@@ -212,7 +212,7 @@ canary, independent scientific review, or new research finding.
 ## Empty expired planner (November 25, user-authorized)
 
 When recovery is impossible because no original handoff or artifact was
-committed, HEALTH alone may issue `fence_empty_planner` in v4 running mode.
+committed, HEALTH or the front desk with an explicit main-branch decision pinned to the exact task, run and generation may issue `fence_empty_planner` in v4 running mode.
 Use the current revision, actual task ID, unique command ID and
 `data: {source_run_id, source_generation}`. Require an expired lease,
 three hours without heartbeat, active authorization, no accepted handoff,

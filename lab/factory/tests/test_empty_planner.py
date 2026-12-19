@@ -59,3 +59,28 @@ class EmptyPlanner(TestCase):
             self.assertIn('ref='+'a'*40,request.call_args.args[1])
         with patch.object(api,'request',return_value=[{'name':'RESULT.json'}]):
             with self.assertRaises(Rejected): runner.host_facts(api,fence(s),s,CONTROL,source)
+
+    def test_director_inventory_and_authority(self):
+        from planner_partial_host import snapshot
+        from unittest.mock import Mock
+        s=claimed()
+        c=fence(s)
+        api=Mock()
+        listing={'truncated':False,'tree':[]}
+        api.request.return_value=listing
+        self.assertEqual(snapshot(api,s,c,'a'*40),OBS)
+        listing['truncated']=True
+        with self.assertRaises(Rejected): snapshot(api,s,c,'a'*40)
+        listing.update(truncated=False,tree=[{'path':f'lab/factory/decisions/{TID}/{RUN}/draft'}])
+        with self.assertRaises(Rejected): snapshot(api,s,c,'a'*40)
+        p=Principal('FRONT_DESK','front_desk','main:authorization')
+        for branch,generation in [('main',2),('other',1),('main',1)]:
+            f=facts(AT,artifact=OBS,command_ref={'branch':branch},
+                    user_decision=dict(decision_ref='standing',task_id=TID,
+                                       source_run_id=RUN,source_generation=generation))
+            if generation!=1 or branch!='main':
+                with self.assertRaises(Rejected): apply(s,c,p,f)
+            else:
+                out,r=apply(s,c,p,f)
+                self.assertEqual(task(out,TID)['status'],'ready')
+                self.assertEqual(replay(initial(),out['_engine']['journal'],out['_engine']['contexts']),out)

@@ -38,6 +38,10 @@ def snapshot(api, state, command, pinned):
         require(isinstance(entry, dict) and isinstance(entry.get('path'), str),
                 'Invalid coordination tree entry')
         path = entry['path']
+        if command.get('type') == 'fence_empty_planner':
+            require(path != namespace and not path.startswith(namespace + '/'),
+                    'Original planner namespace exists')
+            continue
         if path == namespace:
             require(entry.get('type') == 'tree' and entry.get('mode') == '040000',
                     'Partial planner namespace must be a directory')
@@ -60,6 +64,10 @@ def snapshot(api, state, command, pinned):
                 'Final planner result exists; use completed-handoff reconciliation')
         has_report = has_report or name == 'REPORT.md'
         contents.append({k:entry[k] for k in ('path','sha','size','mode','type')})
+    if command.get('type') == 'fence_empty_planner':
+        return {'empty_planner_namespace': {'task_id': t['id'], 'run_id': owner['run_id'],
+                                            'generation': owner['generation']},
+                'observed_commit': pinned}
     contents.sort(key=lambda item:item['path'])
     require(0 < len(contents) <= 128, 'Original partial evidence required')
     return {'task_id':t['id'], 'worker_id':owner['worker_id'],

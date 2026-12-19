@@ -1152,6 +1152,8 @@ def apply(old,c,p,f):
         response=resume(s,c,p,f)
     elif typ=='fence_empty_planner':
         from handoffs import fence_empty_planner
+        if p.role == "front_desk":
+            human()
         response=fence_empty_planner(s,c,p,f)
     elif typ=='fence_empty_ideation':
         from handoffs import fence_empty_ideation

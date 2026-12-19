@@ -166,7 +166,16 @@ def fence_empty_planner(state, command, principal, facts):
     require(state['_engine'].get('attempt_mode') == 'v4'
             and state['_engine']['mode'] == 'running'
             and facts.control.get('enabled') is True
-            and principal.role == 'health', 'Empty planner fencing requires active HEALTH')
+            and principal.role in {'health', 'front_desk'}, 'Active recovery authority required')
+    if principal.role == 'front_desk':
+        decision = facts.user_decision or {}
+        data = command.get('data', {})
+        require((facts.command_ref or {}).get('branch') == 'main'
+                and decision.get('decision_ref')
+                and decision.get('task_id') == command.get('task_id')
+                and decision.get('source_run_id') == data.get('source_run_id')
+                and decision.get('source_generation') == data.get('source_generation'),
+                'Exact main-branch recovery decision required')
     require((state.get('approval_gate') or {}).get('status') not in
             {'paused', 'awaiting_approval', 'ideating'}, 'Approval gate blocks fencing')
     t = get_task(state, command.get('task_id'))

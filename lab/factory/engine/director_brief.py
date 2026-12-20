@@ -64,7 +64,7 @@ def render(state,coord,main,observed):
         'Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.',
         'Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.',
         'Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).',
-        'Portfolio targets 50/30/20 continuation/exploration/obstacles; classify from recorded work, not fabricated counters.']
+        'See Dispatch priorities.json for the current discretionary mix; classify from recorded work, not fabricated counters.']
     return '\n'.join(lines)+'\n'
 
 def refresh(api):
@@ -76,7 +76,15 @@ def refresh(api):
     state,_=api.json(coord,'lab/factory/POOL.json')
     if not state:
         raise ValueError('Director source unavailable')
-    text=render(state,coord,main,datetime.now(timezone.utc).isoformat())
+    observed=datetime.now(timezone.utc).isoformat()
+    text=render(state,coord,main,observed)
+    try:
+        from worker_brief import render_mailboxes
+        guidance=render_mailboxes(api,state,main,coord,observed)
+    except Exception:
+        # Missing hints must neither stop the existing projection nor suggest admission.
+        guidance='## Research mailboxes unavailable · use the normal home procedure'
+    text=text.replace('## Active portfolio and review debt',guidance+'\n\n## Active portfolio and review debt',1)
     parent=api.request('GET','git/commits/'+coord)
     tree=api.request('POST','git/trees',{'base_tree':parent['tree']['sha'],'tree':[
         {'path':'ops/DIRECTOR.md','mode':'100644','type':'blob','content':text}]})

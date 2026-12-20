@@ -1,8 +1,17 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-20T18:23:45.554001+00:00; trusted main: e6396742c8dd88508eeeeefe7290c49e489bcea0; canonical revision: 2365
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/8b0303fe9d766d8ef02693bea8e037f0672d2372/lab/factory/POOL.json) · state updated 2026-12-20T13:31:47.827366Z
+Observed UTC: 2026-12-20T20:29:36.834518+00:00; trusted main: 6a772f2d83daa4a7ef7e50e68c9e5053b92eeb80; canonical revision: 2365
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/6587fdf6b730a1cf0406535cd7f0e953b18e77c2/lab/factory/POOL.json) · state updated 2026-12-20T13:31:47.827366Z
 Mode: running; approval gate: approved
+
+## Research mailboxes · advisory only
+
+Match the main pin and POOL revision above. Reconcile personal receipts first. Check live controls, artifacts and exclusions. Only a gateway receipt admits work.
+
+Director inventory matches all four artifact trees at observation. Check changes since the pins in ops/RESEARCH_INVENTORY.json. One slate only. Rotate first choice W1/W2/W3 by UTC hour modulo 3 (0/1/2).
+- W1 · **EXPLORE** · Pool exhaustion checks pass. Check artifact inventory before requesting ideate.
+- W2 · **EXPLORE** · Pool exhaustion checks pass. Check artifact inventory before requesting ideate.
+- W3 · **EXPLORE** · Pool exhaustion checks pass. Check artifact inventory before requesting ideate.
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
@@ -37,4 +46,4 @@ Task status counts: {'completed': 703, 'cancelled': 6}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).
-Portfolio targets 50/30/20 continuation/exploration/obstacles; classify from recorded work, not fabricated counters.
+See Dispatch priorities.json for the current discretionary mix; classify from recorded work, not fabricated counters.

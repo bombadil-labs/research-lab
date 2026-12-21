@@ -1,20 +1,21 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-21T16:07:12.158537+00:00; trusted main: 431604f2617a4b9a1a72618f7ebeef6d368d47e7; canonical revision: 2367
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/01850d3e93ad14eadc7d8d56957b768849ef705f/lab/factory/POOL.json) · state updated 2026-12-21T16:06:13.016959Z
-Mode: running; approval gate: awaiting_selection
+Observed UTC: 2026-12-21T18:06:23.529861+00:00; trusted main: 7aa798b9aa50f6d3163d3e5fda00ae3e24cec602; canonical revision: 2369
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/695593e40e32ddb0370985f23e0e44635e50b7f8/lab/factory/POOL.json) · state updated 2026-12-21T18:05:38.475016Z
+Mode: running; approval gate: approved
 
 ## Research mailboxes · advisory only
 
 Match the main pin and POOL revision above. Reconcile personal receipts first. Check live controls, artifacts and exclusions. Only a gateway receipt admits work.
 
-- W1 · **CHOOSE** · Check delegated selection of frozen options only.
-- W2 · **CHOOSE** · Check delegated selection of frozen options only.
-- W3 · **CHOOSE** · Check delegated selection of frozen options only.
+- W1 · **CHOOSE** · Check live dependencies, priority and capacity. plan:online-compatible-path-viability-memory:W1-select-ZIGGAME26-B-r2367-20261221
+- W2 · **CHOOSE** · Check live dependencies, priority and capacity. plan:online-compatible-path-viability-memory:W1-select-ZIGGAME26-B-r2367-20261221
+- W3 · **CHOOSE** · Check live dependencies, priority and capacity. plan:online-compatible-path-viability-memory:W1-select-ZIGGAME26-B-r2367-20261221
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
+| plan:online-compatible-path-viability-memory:W1-select-ZIGGAME26-B-r2367-20261221 / online-compatible-path-viability-memory | plan / ready | For a fixed finite simplicial 1-skeleton over F2 with one maximal-triangle insertion or deletion per step, a supplied initial nonzero H1 class, and a declared horizon promised to admit some compatible nonzero labelled pa | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ORDERGAP26-A1-R-5d0215a2-S: reviewed correct-with-scope positive finite cyclic certificate and scoped negative grammar; broader hierarchy unresolved; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/36d3160c4fb59596ca69e00caaa0c141163b6196/lab/factory/decisions/ORDERGAP26-A1-R-5d0215a2-S/W2-ORDERGAP26-synthesis-69aee40f-6b65-43c8-b4fb-9eb50954af7b/REPORT.md)
@@ -29,7 +30,7 @@ Match the main pin and POOL revision above. Reconcile personal receipts first. C
 - RECIPWIDTH26-A1-R-9de1a491-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/701cb11a10522873ab40eecd8f0f504457e925f8/lab/factory/decisions/RECIPWIDTH26-A1-R-9de1a491-S/W2-RECIPWIDTH26-synthesis-r2302-20261217/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: awaiting_selection
+Gate: approved
 - ZIGGAME26-B: For a fixed finite simplicial 1-skeleton over F2 with one maximal-triangle insertion or deletion per step, a supplied initial nonzero H1 class, and a declared horizon promised to admit some compatible nonzero labelled path, what is the minimal information needed to maintain exact prefix viability an
 
 ## Review economics
@@ -39,8 +40,8 @@ Compact archived records may omit attempt timestamps. These are available-record
 Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).
 
 ## Operational health and decisions
-Active review debt: 0; unresolved effects: 2.
-Task status counts: {'completed': 704, 'cancelled': 6}.
+Active review debt: 0; unresolved effects: 1.
+Task status counts: {'completed': 704, 'cancelled': 6, 'ready': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

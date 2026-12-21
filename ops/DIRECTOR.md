@@ -1,21 +1,21 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-21T08:55:24.936060+00:00; trusted main: 431604f2617a4b9a1a72618f7ebeef6d368d47e7; canonical revision: 2365
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/5ce7cfe8652433884bfe569056c86195f3cbe7a6/lab/factory/POOL.json) · state updated 2026-12-20T13:31:47.827366Z
-Mode: running; approval gate: approved
+Observed UTC: 2026-12-21T15:09:01.603014+00:00; trusted main: 431604f2617a4b9a1a72618f7ebeef6d368d47e7; canonical revision: 2366
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/cd213d23d3108d8189efdc6ab9e95efe47d8c5bc/lab/factory/POOL.json) · state updated 2026-12-21T15:08:02.782993Z
+Mode: running; approval gate: preparing_proposal
 
 ## Research mailboxes · advisory only
 
 Match the main pin and POOL revision above. Reconcile personal receipts first. Check live controls, artifacts and exclusions. Only a gateway receipt admits work.
 
-Director inventory matches all four artifact trees at observation. Check changes since the pins in ops/RESEARCH_INVENTORY.json. One slate only. Rotate first choice W1/W2/W3 by UTC hour modulo 3 (0/1/2).
-- W1 · **EXPLORE** · Pool exhaustion checks pass. Check artifact inventory before requesting ideate.
-- W2 · **EXPLORE** · Pool exhaustion checks pass. Check artifact inventory before requesting ideate.
-- W3 · **EXPLORE** · Pool exhaustion checks pass. Check artifact inventory before requesting ideate.
+- W1 · **RESUME** · Check current owner, attempt, lease and previous invocation. ideate:W1-ideate-r2365-20261221-bd078f09
+- W2 · **IDLE** · Slate already in preparation. No second ideator.
+- W3 · **IDLE** · Slate already in preparation. No second ideator.
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
+| ideate:W1-ideate-r2365-20261221-bd078f09 /  | ideate / running | Exact scoped review | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ORDERGAP26-A1-R-5d0215a2-S: reviewed correct-with-scope positive finite cyclic certificate and scoped negative grammar; broader hierarchy unresolved; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/36d3160c4fb59596ca69e00caaa0c141163b6196/lab/factory/decisions/ORDERGAP26-A1-R-5d0215a2-S/W2-ORDERGAP26-synthesis-69aee40f-6b65-43c8-b4fb-9eb50954af7b/REPORT.md)
@@ -30,9 +30,7 @@ Director inventory matches all four artifact trees at observation. Check changes
 - RECIPWIDTH26-A1-R-9de1a491-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/701cb11a10522873ab40eecd8f0f504457e925f8/lab/factory/decisions/RECIPWIDTH26-A1-R-9de1a491-S/W2-RECIPWIDTH26-synthesis-r2302-20261217/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: approved
-- ORDERGAP26-A: Under a common one-site reversible binary shift with uniform periodic input, two fixed width-w Boolean sensors may agree on all k-time laws while differing in asymptotic retained history entropy. Can the smallest distinguishing joint order grow unboundedly with width, or does the native binary slidi
-- GUARDVALUE26-B: Does exposing typed method preconditions and failure witnesses before a mathematical operation is attempted improve exact apply/refuse/repair decisions over ordinary retrieval of identical source facts? Test with matched evidence, exact counterexamples and identical final verification. This is not a
+Gate: preparing_proposal
 
 ## Review economics
 Review requests represented in canonical manifest: 154; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 137, 'approve-with-scope': 13}.
@@ -42,7 +40,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 703, 'cancelled': 6}.
+Task status counts: {'completed': 703, 'cancelled': 6, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

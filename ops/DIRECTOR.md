@@ -1,21 +1,20 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-21T15:09:01.603014+00:00; trusted main: 431604f2617a4b9a1a72618f7ebeef6d368d47e7; canonical revision: 2366
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/cd213d23d3108d8189efdc6ab9e95efe47d8c5bc/lab/factory/POOL.json) · state updated 2026-12-21T15:08:02.782993Z
-Mode: running; approval gate: preparing_proposal
+Observed UTC: 2026-12-21T16:07:12.158537+00:00; trusted main: 431604f2617a4b9a1a72618f7ebeef6d368d47e7; canonical revision: 2367
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/01850d3e93ad14eadc7d8d56957b768849ef705f/lab/factory/POOL.json) · state updated 2026-12-21T16:06:13.016959Z
+Mode: running; approval gate: awaiting_selection
 
 ## Research mailboxes · advisory only
 
 Match the main pin and POOL revision above. Reconcile personal receipts first. Check live controls, artifacts and exclusions. Only a gateway receipt admits work.
 
-- W1 · **RESUME** · Check current owner, attempt, lease and previous invocation. ideate:W1-ideate-r2365-20261221-bd078f09
-- W2 · **IDLE** · Slate already in preparation. No second ideator.
-- W3 · **IDLE** · Slate already in preparation. No second ideator.
+- W1 · **CHOOSE** · Check delegated selection of frozen options only.
+- W2 · **CHOOSE** · Check delegated selection of frozen options only.
+- W3 · **CHOOSE** · Check delegated selection of frozen options only.
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| ideate:W1-ideate-r2365-20261221-bd078f09 /  | ideate / running | Exact scoped review | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ORDERGAP26-A1-R-5d0215a2-S: reviewed correct-with-scope positive finite cyclic certificate and scoped negative grammar; broader hierarchy unresolved; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/36d3160c4fb59596ca69e00caaa0c141163b6196/lab/factory/decisions/ORDERGAP26-A1-R-5d0215a2-S/W2-ORDERGAP26-synthesis-69aee40f-6b65-43c8-b4fb-9eb50954af7b/REPORT.md)
@@ -30,7 +29,8 @@ Match the main pin and POOL revision above. Reconcile personal receipts first. C
 - RECIPWIDTH26-A1-R-9de1a491-S: correct-with-scope; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/701cb11a10522873ab40eecd8f0f504457e925f8/lab/factory/decisions/RECIPWIDTH26-A1-R-9de1a491-S/W2-RECIPWIDTH26-synthesis-r2302-20261217/REPORT.md)
 
 ## Pending proposals / opportunity
-Gate: preparing_proposal
+Gate: awaiting_selection
+- ZIGGAME26-B: For a fixed finite simplicial 1-skeleton over F2 with one maximal-triangle insertion or deletion per step, a supplied initial nonzero H1 class, and a declared horizon promised to admit some compatible nonzero labelled path, what is the minimal information needed to maintain exact prefix viability an
 
 ## Review economics
 Review requests represented in canonical manifest: 154; completed verdicts with result metadata: {'narrow': 4, 'correct-with-scope': 137, 'approve-with-scope': 13}.
@@ -39,8 +39,8 @@ Compact archived records may omit attempt timestamps. These are available-record
 Review isolation: standing contexts, no verified automated fresh reviewer primitive. See [review service](https://github.com/bombadil-labs/research-lab/blob/main/ops/REVIEW_SERVICE.md).
 
 ## Operational health and decisions
-Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 703, 'cancelled': 6, 'running': 1}.
+Active review debt: 0; unresolved effects: 2.
+Task status counts: {'completed': 704, 'cancelled': 6}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

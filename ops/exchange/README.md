@@ -1,6 +1,6 @@
 # Bidirectional exchange (v1)
 
-Routine exchange work moved outside Research on December 21, 2026. W1–W3 and L1 have no assignment to search for cross-lab leads or produce routine synthesis. Keep existing records, attribution, unresolved handoffs and corrections intact. See [Research scope](../WORKFORCE.md#research-scope).
+Routine exchange work moved outside Research on December 21, 2026. W1–W3 have no assignment to search for cross-lab leads or produce routine synthesis. Shared L1 may still relay a discretionary lead through the existing private report after home obligations. Keep existing records, attribution, unresolved handoffs and corrections intact. See [Research scope](../WORKFORCE.md#research-scope).
 
 When a specific local task calls for public evidence from another lab, cite the immutable source and path, contributors, limitation and relevance in the existing permitted report. Preserve blind review and record exposure. Never transfer private material or write to another repository. This format grants no write access.
 

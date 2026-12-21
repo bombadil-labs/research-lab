@@ -1,21 +1,21 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-21T18:58:55.716458+00:00; trusted main: ddb3e73a053326e39306468890907b932c5872c2; canonical revision: 2369
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/eabec4b461dc0cc290d81a21a6db5bddf75fddc9/lab/factory/POOL.json) · state updated 2026-12-21T18:05:38.475016Z
+Observed UTC: 2026-12-21T19:04:27.193873+00:00; trusted main: ddb3e73a053326e39306468890907b932c5872c2; canonical revision: 2370
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/ae39d44b4d2ca5fdc6ee3dfe4d8f6baf63c4d6fa/lab/factory/POOL.json) · state updated 2026-12-21T19:03:23.203130Z
 Mode: running; approval gate: approved
 
 ## Research mailboxes · advisory only
 
 Match the main pin and POOL revision above. Reconcile personal receipts first. Check live controls, artifacts and exclusions. Only a gateway receipt admits work.
 
-- W1 · **CHOOSE** · Check live dependencies, priority and capacity. plan:online-compatible-path-viability-memory:W1-select-ZIGGAME26-B-r2367-20261221
-- W2 · **CHOOSE** · Check live dependencies, priority and capacity. plan:online-compatible-path-viability-memory:W1-select-ZIGGAME26-B-r2367-20261221
-- W3 · **CHOOSE** · Check live dependencies, priority and capacity. plan:online-compatible-path-viability-memory:W1-select-ZIGGAME26-B-r2367-20261221
+- W1 · **RESUME** · Check current owner, attempt, lease and previous invocation. plan:online-compatible-path-viability-memory:W1-select-ZIGGAME26-B-r2367-20261221
+- W2 · **BLOCKED** · Pending, running or blocked work is not exhaustion
+- W3 · **BLOCKED** · Pending, running or blocked work is not exhaustion
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| plan:online-compatible-path-viability-memory:W1-select-ZIGGAME26-B-r2367-20261221 / online-compatible-path-viability-memory | plan / ready | For a fixed finite simplicial 1-skeleton over F2 with one maximal-triangle insertion or deletion per step, a supplied initial nonzero H1 class, and a declared horizon promised to admit some compatible nonzero labelled pa | — |
+| plan:online-compatible-path-viability-memory:W1-select-ZIGGAME26-B-r2367-20261221 / online-compatible-path-viability-memory | plan / running | For a fixed finite simplicial 1-skeleton over F2 with one maximal-triangle insertion or deletion per step, a supplied initial nonzero H1 class, and a declared horizon promised to admit some compatible nonzero labelled pa | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ORDERGAP26-A1-R-5d0215a2-S: reviewed correct-with-scope positive finite cyclic certificate and scoped negative grammar; broader hierarchy unresolved; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/36d3160c4fb59596ca69e00caaa0c141163b6196/lab/factory/decisions/ORDERGAP26-A1-R-5d0215a2-S/W2-ORDERGAP26-synthesis-69aee40f-6b65-43c8-b4fb-9eb50954af7b/REPORT.md)
@@ -41,7 +41,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 704, 'cancelled': 6, 'ready': 1}.
+Task status counts: {'completed': 704, 'cancelled': 6, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

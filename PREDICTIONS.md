@@ -83,3 +83,35 @@ For a freeze, record scope, observable, forecast, confidence, data eligibility a
 | Date | IDs | Event |
 | --- | --- | --- |
 | 2026-12-15 | P-001–P-006, P-005-A, P-007–P-011 | September commitments transcribed, November draft retained, December proposals published for design. No scores changed. |
+
+| 2026-12-21 | P-001–P-006 | Original Gist retrieved and statements checked against this report. New experimental P-005 comparator and theoretical P-002/P-006 leads; earlier P-003 interpretation lead. No parent score changes. |
+
+## 2026-12-21 · Evidence review
+
+Scope: P-001–P-006 only. Original registry v0.1 (freeze 2026-09-07, Gist revision recorded above) retrieved and the six prediction statements and failure criteria checked against the opening report. The private Gist URL remains withheld. The previous review was December 14. Evidence categories below apply to particular results; all six parent statuses remain PENDING. No evidence here establishes unique support for Wet Math.
+
+### P-005 · An experimental comparator for context recovery
+
+Brillant et al., [Learning and mitigating non-Markovian noise in quantum processors](https://arxiv.org/abs/2612.25327v1), experimental preprint first submitted December 15, 2026; measurements performed November 7 (see [manuscript, Fig. 1(e) and supplements S2.4, S4, S9](https://arxiv.org/html/2612.25327v1)). On a 12-qubit IBM Aachen ring, a model with persistent, randomly activated noise sources was tested on 48 previously unused circuits. The proportion of tested expectation values whose measured/predicted ratio lay within 5% of one was 96.8% ± 1.0% for that model, 35.0% ± 3.4% for a Markovian model fitted to the same four training-cycle families, and 19.8% ± 2.9% for the two-cycle Markovian baseline. All models used the authors' edge-based postselection. These are the authors' reported aggregate results, not independent replication.
+
+Existence: experimental preprint, full relevant HTML sections inspected; peer review not established. Relevance: direct evidence that modeling temporally correlated noise improves held-out predictions in this particular system. Exact frozen-claim support: incomplete; the study changes model structure and does not prospectively compare a prespecified context measurement with equally costly additional precision on the isolated observable. The frozen registry specifically requires experiment-specific preregistration, and P-005-A was not activated. Evidence assessment: UNSCORABLE for P-005, qualitatively consistent in direction. Framework discrimination: none; conventional non-Markovian modeling explains the gain. This is a strong candidate comparator for prospective design, not a result that can count toward a new protocol.
+
+### P-006 · Reference-frame resources and accessible invariants
+
+Giovanakis, Garmier and de la Hamette, [Non-ideal quantum reference frames can provide more information than ideal ones](https://arxiv.org/abs/2612.29554), theoretical preprint submitted December 17, 2026. In their extra-particle formalism for Abelian symmetry groups, finite frame resources can enable access to invariant total-charge information absent from an ideal-frame perspective. For convex charge spectra the accessibility condition depends on the relative resources of system and frame, and there is a tradeoff with coherence. The result follows from their stated formalism; it is not an experimental demonstration.
+
+Existence: theoretical preprint. Relevance: directly informs how to distinguish a physically available observation from an invariant shared by descriptions; unequal operational access need not imply a privileged ontology. Exact prediction support: UNSCORABLE; no experiment comparing the registered decompositions. Framework discrimination: none; derived in quantum reference-frame theory. The result motivates explicit specification of permitted measurements in a future test, without altering P-006.
+
+### P-002 · New certification design, not an experimental violation
+
+Chen, Wang and Wang, [Device-independent certification of a quantum parallel–serial switch](https://doi.org/10.1088/1367-2630/aecb95), New Journal of Physics, published December 17, 2026 (received July 5, before the freeze). The authors derive an inequality for a coherently controlled combination of two opposite signaling orders and a parallel branch. They show a quantum violation theoretically and state that no new data were generated or analyzed. Existence: journal article; abstract, discussion and data statement located. Relevance: future certification design. Exact support: UNSCORABLE; no new loophole-closing experiment. Framework discrimination: none.
+
+### P-003 · Earlier interpretation lead, newly logged
+
+Braccini et al., [Millimetre-scale experiments can test the quantum nature of spacetime](https://arxiv.org/abs/2611.38148), theoretical preprint first submitted November 27, 2026, newly identified in this review rather than a publication this week. Within continuous Markovian classical-gravity models coupled to quantum matter, their analysis constrains a nonlocal mechanism that could imitate gravitational entanglement and identifies independent short-range force measurements to exclude it. Relevance: interpreting a future positive relational signal requires identifying which classical alternatives it excludes. Exact support: UNSCORABLE; no new observed quantum-gravity signature. Framework discrimination: none. This does not add a retrospective requirement to the frozen prediction.
+
+### Other monitoring and disposition
+
+[Cardiff's official QUEST publication list](https://exp.gravity.cf.ac.uk/publication/) and [Fermilab's MAGIS-100 project page](https://magis.fnal.gov/) were checked. The latter still describes construction, and no new qualifying P-001 or P-004 experiment was located. No decisive P-002, P-003 or P-006 experimental endpoint located in the searched public sources. The search is not an exhaustive certification of all unpublished results.
+
+All original predictions, confidence labels, failure conditions and December proposals are unchanged. No protocol activated, no scores promoted, and no retrospective tests registered.

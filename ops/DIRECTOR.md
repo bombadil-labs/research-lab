@@ -1,21 +1,21 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-22T22:21:01.190587+00:00; trusted main: 2b82458eb99a17095870ba5af2407d17eac87d8a; canonical revision: 2378
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/7099f460072609b90b85bbf175b2deda0a81b529/lab/factory/POOL.json) · state updated 2026-12-22T22:19:32.878420Z
+Observed UTC: 2026-12-22T23:05:23.784949+00:00; trusted main: 2b82458eb99a17095870ba5af2407d17eac87d8a; canonical revision: 2379
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/845e190d906f8ac72cff7ff35d15771d41c3a8e9/lab/factory/POOL.json) · state updated 2026-12-22T23:04:27.922315Z
 Mode: running; approval gate: approved
 
 ## Research mailboxes · advisory only
 
 Match the main pin and POOL revision above. Reconcile personal receipts first. Check live controls, artifacts and exclusions. Only a gateway receipt admits work.
 
-- W1 · **BLOCKED** · Pending, running or blocked work is not exhaustion
+- W1 · **RESUME** · Check current owner, attempt, lease and previous invocation. ZIGGAME26-B1
 - W2 · **BLOCKED** · Pending, running or blocked work is not exhaustion
 - W3 · **BLOCKED** · Pending, running or blocked work is not exhaustion
 
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| ZIGGAME26-B1 / online-compatible-path-viability-memory | research / needs_recovery | Audit the source representative algorithms and test the exact nested-subspace-difference viability invariant and delayed witness information interface under the frozen native fixed-skeleton packet. | — |
+| ZIGGAME26-B1 / online-compatible-path-viability-memory | research / running | Audit the source representative algorithms and test the exact nested-subspace-difference viability invariant and delayed witness information interface under the frozen native fixed-skeleton packet. | — |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ORDERGAP26-A1-R-5d0215a2-S: reviewed correct-with-scope positive finite cyclic certificate and scoped negative grammar; broader hierarchy unresolved; review not-applicable; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/36d3160c4fb59596ca69e00caaa0c141163b6196/lab/factory/decisions/ORDERGAP26-A1-R-5d0215a2-S/W2-ORDERGAP26-synthesis-69aee40f-6b65-43c8-b4fb-9eb50954af7b/REPORT.md)
@@ -41,7 +41,7 @@ Review isolation: standing contexts, no verified automated fresh reviewer primit
 
 ## Operational health and decisions
 Active review debt: 0; unresolved effects: 1.
-Task status counts: {'completed': 705, 'cancelled': 6, 'needs_recovery': 1}.
+Task status counts: {'completed': 705, 'cancelled': 6, 'running': 1}.
 Completion counts are not scheduler-wake counts or measured intellectual progress. Scheduler time, idle wakes, coordination overhead and cross-lab transfers require actual observations; not inferred here.
 Explicit holds, unavailable evidence and unresolved recovery remain binding. No human decision is implied by a parallel delegated proposal gate.
 Cross-lab exchange: [protocol](https://github.com/bombadil-labs/research-lab/blob/main/ops/exchange/README.md). [Engineering director](https://github.com/bombadil-labs/engineering-lab/blob/main/ops/DIRECTOR.md).

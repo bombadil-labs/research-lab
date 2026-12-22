@@ -2,11 +2,11 @@
   "schema": "bombadil-observatory-v1",
   "meta": {
     "repository": "bombadil-labs/research-lab",
-    "coordination_commit": "53b48ea6483d329aba18361ae3f2977a9096a899",
+    "coordination_commit": "2d9f9c505dcf3d4022e6d0ac62a66ee9aff848d0",
     "main_commit": "8032043cb78dd06da623fc04910a3d1a3dbbe68f",
-    "revision": 2372,
-    "snapshot_at": "2026-12-22T08:55:33Z",
-    "state_updated_at": "2026-12-21T20:11:06.327835Z",
+    "revision": 2373,
+    "snapshot_at": "2026-12-22T12:10:45Z",
+    "state_updated_at": "2026-12-22T12:06:26.903375Z",
     "evidence_at": "2026-12-20T13:31:47.827366Z",
     "last_result_at": "2026-12-21T20:11:06.327835Z",
     "feed_total": 617,
@@ -15,24 +15,24 @@
     "sources": [
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "53b48ea6483d329aba18361ae3f2977a9096a899",
+        "commit": "2d9f9c505dcf3d4022e6d0ac62a66ee9aff848d0",
         "path": "lab/factory/POOL.json",
         "label": "Canonical queue",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/53b48ea6483d329aba18361ae3f2977a9096a899/lab/factory/POOL.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/2d9f9c505dcf3d4022e6d0ac62a66ee9aff848d0/lab/factory/POOL.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "53b48ea6483d329aba18361ae3f2977a9096a899",
+        "commit": "2d9f9c505dcf3d4022e6d0ac62a66ee9aff848d0",
         "path": "lab/factory/knowledge/METHODS.json",
         "label": "Method catalog",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/53b48ea6483d329aba18361ae3f2977a9096a899/lab/factory/knowledge/METHODS.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/2d9f9c505dcf3d4022e6d0ac62a66ee9aff848d0/lab/factory/knowledge/METHODS.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
-        "commit": "53b48ea6483d329aba18361ae3f2977a9096a899",
+        "commit": "2d9f9c505dcf3d4022e6d0ac62a66ee9aff848d0",
         "path": "lab/factory/knowledge/GRAPH.json",
         "label": "Knowledge graph",
-        "url": "https://github.com/bombadil-labs/research-lab/blob/53b48ea6483d329aba18361ae3f2977a9096a899/lab/factory/knowledge/GRAPH.json"
+        "url": "https://github.com/bombadil-labs/research-lab/blob/2d9f9c505dcf3d4022e6d0ac62a66ee9aff848d0/lab/factory/knowledge/GRAPH.json"
       },
       {
         "repository": "bombadil-labs/research-lab",
@@ -57,8 +57,8 @@
       "programs_total": 108,
       "programs_open": 1,
       "tasks_total": 712,
-      "tasks_ready": 1,
-      "tasks_admitted": 0,
+      "tasks_ready": 0,
+      "tasks_admitted": 1,
       "tasks_blocked": 0,
       "tasks_completed": 705,
       "review_pending": 0,
@@ -68,11 +68,11 @@
     "checkpoint_coverage": "current-admissions",
     "pools": {
       "ordinary": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 3
       },
       "scientific": {
-        "admitted": 0,
+        "admitted": 1,
         "capacity": 2
       },
       "maintenance": {
@@ -205,11 +205,11 @@
       {
         "id": "W1",
         "role": "research",
-        "state": "unassigned",
-        "task_id": null,
+        "state": "admitted",
+        "task_id": "ZIGGAME26-B1",
         "runtime": "unknown",
-        "progress_at": null,
-        "checkpoint_count": null
+        "progress_at": "2026-12-22T12:06:26.903375Z",
+        "checkpoint_count": 0
       },
       {
         "id": "W2",
@@ -254,7 +254,7 @@
       "domain": "research",
       "status": "ready",
       "standing_project": false,
-      "phase": "Research ready",
+      "phase": "Research admitted",
       "summary": "not-applicable: frozen design checkpoint only",
       "task_ids": [
         "plan:online-compatible-path-viability-memory:W1-select-ZIGGAME26-B-r2367-20261221",
@@ -263,7 +263,7 @@
       "active_tasks": [
         "ZIGGAME26-B1"
       ],
-      "latest_at": "2026-12-21T20:11:06.327835Z",
+      "latest_at": "2026-12-22T12:06:26.903375Z",
       "latest_finding": {
         "title": "For a fixed finite simplicial 1-skeleton over F2 with one maximal-triangle insertion or deletion per step, a supplied initial nonzero H1 class, and a declared horizon promised to admit some compatible nonzero labelled path, what is the minimal information needed to maintain exact prefix viability and eventually output a compatible path? Distinguish exact feasibility state, retrospective witness recovery with allowed delayed output, and irrevocable single-path output with advice or lookahead. Can",
         "summary": "not-applicable: frozen design checkpoint only",
@@ -284,7 +284,7 @@
         {
           "id": "research",
           "label": "Investigate",
-          "state": "pending"
+          "state": "admitted"
         },
         {
           "id": "review",
@@ -53768,17 +53768,19 @@
       "question_id": "online-compatible-path-viability-memory",
       "title": "Audit the source representative algorithms and test the exact nested-subspace-difference viability invariant and delayed witness information interface under the frozen native fixed-skeleton packet.",
       "kind": "research",
-      "status": "ready",
-      "canonical_status": "ready",
-      "owner": null,
-      "recorded_owner": null,
-      "admitted_workers": [],
-      "active_attempt_count": 0,
+      "status": "admitted",
+      "canonical_status": "running",
+      "owner": "W1",
+      "recorded_owner": "W1",
+      "admitted_workers": [
+        "W1"
+      ],
+      "active_attempt_count": 1,
       "runtime": "unknown",
       "created_at": "2026-12-21T20:11:06.327835Z",
-      "admitted_at": null,
+      "admitted_at": "2026-12-22T12:06:26.903375Z",
       "completed_at": null,
-      "progress_at": null,
+      "progress_at": "2026-12-22T12:06:26.903375Z",
       "checkpoint_count": 0,
       "admitted_checkpoint_count": 0,
       "summary": "Audit the source representative algorithms and test the exact nested-subspace-difference viability invariant and delayed witness information interface under the frozen native fixed-skeleton packet.",
@@ -255146,7 +255148,7 @@
     "backlog_at": "2026-12-13T14:09:14.044682Z",
     "approval_gate": "approved",
     "authority": "Literature leads and standing questions are proposal material; they do not authorize research.",
-    "url": "https://github.com/bombadil-labs/research-lab/blob/53b48ea6483d329aba18361ae3f2977a9096a899/lab/factory/discovery/BACKLOG.json"
+    "url": "https://github.com/bombadil-labs/research-lab/blob/2d9f9c505dcf3d4022e6d0ac62a66ee9aff848d0/lab/factory/discovery/BACKLOG.json"
   },
   "cultivation": {
     "installed": true,

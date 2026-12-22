@@ -1,7 +1,7 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-22T01:26:35.458971+00:00; trusted main: d6dbc40547e4c13842754ac357b7ec59bbb8f54b; canonical revision: 2372
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/5cc8be308fb2a6c17077fd3389eb3c762ebb5c2b/lab/factory/POOL.json) · state updated 2026-12-21T20:11:06.327835Z
+Observed UTC: 2026-12-22T08:55:29.396684+00:00; trusted main: 13592d64ce29e00770b90597d72946bee7dda08b; canonical revision: 2372
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/029c5acae1419c79142c3d40a9c63c033ddfe84f/lab/factory/POOL.json) · state updated 2026-12-21T20:11:06.327835Z
 Mode: running; approval gate: approved
 
 ## Research mailboxes · advisory only

@@ -123,6 +123,23 @@ class Visitors(unittest.TestCase):
         with self.assertRaises(Rejected): admit(st,f)
         st,f=setup(); f.control['visitor_policy']['assignments']['VISITOR-pilot-02']['runtime_ref']['conversation_id']='new-conversation'
         with self.assertRaises(Rejected): admit(st,f)
+    def test_migrated_resident_exclusions_are_additive(self):
+        from hashlib import sha256
+        digest = sha256(b'research-visitor-exclusion-v1:current').hexdigest()
+        for context in ('current', ' CURRENT ', 'conversation-W1', 'new-conversation'):
+            st,f=setup()
+            f.control['visitor_policy']['additional_exclusion_sha256']=[digest]
+            f.control['visitor_policy']['assignments'][V]['runtime_ref']['conversation_id']=context
+            if context == 'new-conversation':
+                admit(st,f)
+            else:
+                with self.assertRaisesRegex(Rejected, 'Resident automation'):
+                    admit(st,f)
+        st,f=setup()
+        f.control['visitor_policy']['additional_exclusion_sha256']=['bad']
+        with self.assertRaisesRegex(Rejected, 'Malformed visitor exclusions'):
+            admit(st,f)
+
     def test_disabled_paused_and_stale(self):
         st,f=setup();f.control['visitor_policy']['enabled']=False
         with self.assertRaises(Rejected): admit(st,f)

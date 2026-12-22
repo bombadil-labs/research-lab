@@ -5,6 +5,7 @@ cooperative provenance boundary, not a cryptographic identity or a claim of
 model-family independence. All review, lease, artifact, and hold gates apply.
 """
 import re
+from hashlib import sha256
 from copy import deepcopy
 from machine import require, Rejected
 
@@ -143,6 +144,15 @@ def runtime_record(control, grant):
         require(all(isinstance(runtime.get(k), str) and runtime[k]
                     for k in ('automation_id', 'conversation_id')),
                 'Visitor requires a recorded separate execution')
+        # Preserve prior exclusions across scheduler migrations. Never publish
+        # new private conversation IDs. A non-match grants no authority.
+        exclusions = policy(control).get('additional_exclusion_sha256', [])
+        require(isinstance(exclusions, list) and all(
+            isinstance(h, str) and re.fullmatch('[0-9a-f]{64}', h) for h in exclusions),
+            'Malformed visitor exclusions')
+        context = runtime['conversation_id'].strip().lower()
+        digest = sha256(('research-visitor-exclusion-v1:' + context).encode()).hexdigest()
+        require(digest not in exclusions, 'Resident automation/conversation cannot serve as visitor')
         require(runtime['automation_id'] not in control['workers'].values()
                 and runtime['conversation_id'] not in resident_contexts.values(),
                 'Resident automation/conversation cannot serve as visitor')

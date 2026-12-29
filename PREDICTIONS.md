@@ -85,6 +85,7 @@ For a freeze, record scope, observable, forecast, confidence, data eligibility a
 | 2026-12-15 | P-001–P-006, P-005-A, P-007–P-011 | September commitments transcribed, November draft retained, December proposals published for design. No scores changed. |
 
 | 2026-12-21 | P-001–P-006 | Original Gist retrieved and statements checked against this report. New experimental P-005 comparator and theoretical P-002/P-006 leads; earlier P-003 interpretation lead. No parent score changes. |
+| 2026-12-28 | P-001–P-006 | New P-005 composition-prediction and gate-context experimental leads; theoretical bath-correlation repair. UNSCORABLE as frozen tests. No parent score changes. |
 
 ## 2026-12-21 · Evidence review
 
@@ -115,3 +116,32 @@ Braccini et al., [Millimetre-scale experiments can test the quantum nature of sp
 [Cardiff's official QUEST publication list](https://exp.gravity.cf.ac.uk/publication/) and [Fermilab's MAGIS-100 project page](https://magis.fnal.gov/) were checked. The latter still describes construction, and no new qualifying P-001 or P-004 experiment was located. No decisive P-002, P-003 or P-006 experimental endpoint located in the searched public sources. The search is not an exhaustive certification of all unpublished results.
 
 All original predictions, confidence labels, failure conditions and December proposals are unchanged. No protocol activated, no scores promoted, and no retrospective tests registered.
+
+
+## 2026-12-28 · Evidence review
+
+Scope: P-001–P-006; original registry v0.1 retrieved and checked against the existing report. Prior review December 21. All parent statuses remain PENDING, with the original qualifications. The following newly identified work materially informs P-005; it does not constitute a prospective test registered under Wet Math.
+
+### P-005 · Selecting observations that resolve a compositional ambiguity
+
+Gasparini and Iacopetta, [Which Local Measurements Make Unseen Compositions Predictable?](https://arxiv.org/abs/2612.34942v1), submitted December 21, 2026, and newly located this cycle. [Manuscript](https://arxiv.org/html/2612.34942v1), Sections IV–VII and Appendix D. For acyclic hopping-network fragments and phase-covariant noise, the authors derive a necessary-and-sufficient measurement-menu criterion for generic phase configurations. In their diamond example with uniformly distributed phases, population observations cannot reduce the ideal contrast-normalized mean absolute prediction error below 2/pi by additional shots. One quadrature per fragment leaves a (2/pi)^2 floor; both port quadratures resolve the ambiguity.
+
+Two four-qubit hardware pilots on ibm_fez and Tuna-17 report contrast-normalized mean absolute errors of 0.642 and 0.520 (populations), 0.153 and 0.150 (all links), and 0.035 and 0.064 (ports). The port design uses half as many settings as the link design, with the same local shots in the test worlds. The authors report criteria fixed before the runs; three reference compositions calibrate the response, and 8 and 12 test worlds are held out. The phases are programmed and hidden from the estimators, which know the network structure. The favorable coupling regime is selected in advance; a pilot of the opposite regime is inconclusive, and a net cost saving over directly measuring compositions is not established. The two predictions in each test world share local data.
+
+Existence: experimental/theoretical preprint, not verified peer-reviewed or independently replicated. Relevance: directly demonstrates a structural limit of local precision and a principled choice of complementary measurements; also motivates future designs for P-007/P-008 without scoring them. Exact P-005 support: UNSCORABLE, strongly consistent in direction; no Wet Math experiment-specific protocol was frozen, and composition prediction is not identical to the registered dynamical forecasting task. Framework discrimination: none; conventional phase symmetry and identifiability account for the result.
+
+### P-005 · Context-dependent gate errors and residuals
+
+Pérez Uribe and Moreno Fdz de Leceta, [Context-dependent coherent errors of CZ gates and their correction with virtual Z rotations](https://arxiv.org/abs/2612.40853v1), submitted December 24, 2026. [Manuscript](https://arxiv.org/html/2612.40853v1), Sections III–V and Appendix H. On an IBM Heron device the error of a CZ gate changes with neighboring gate history, even reversing sign. A four-context model predicts deeper circuits; same-calibration corrections remove about 92% of the one-body and 85–87% of the two-body mean squared error above the shot-noise floor in the strongest-effect region. Isolated-gate corrections can worsen performance. Cross-calibration performance is weaker, and conditional two-qubit phases remain after local rotations. The authors report pre-execution prediction records; the November 25 verification record is self-timestamped, and a correction-job hash was emailed to their own account before job completion.
+
+Existence: experimental preprint. Relevance: direct evidence of temporal context and its limitations in calibration. Exact support: UNSCORABLE; the authors' prospective predictions are not our frozen P-005-A comparison, and physical correction is distinct from predictive loss at matched measurement cost. Framework discrimination: none.
+
+### P-005 · A theoretical blind spot and a designed repair
+
+Wang, Zhang and Yin, [Hiding and Revealing Spatial Bath Correlations in Local Spectra via Quantum Interference](https://arxiv.org/abs/2612.41205v1), submitted December 24, 2026. [Manuscript](https://arxiv.org/html/2612.41205v1), main text and supplement S1. In their real-hopping network model, a local spectrum cannot distinguish spatial bath correlations when bare transfer between accessible arms vanishes identically. A static gate restores transfer in their cage example; under the specified harmonic-bath assumptions a complete gated spectrum determines the cross spectrum and predicts path visibility. Existence: theoretical preprint and proposed readout, not an experimental observation. Relevance: a constructive example of a blind spot that cannot be removed by measuring the same spectrum more precisely. Exact support: UNSCORABLE; the gate changes the probe dynamics, and no registered physical resource comparison is supplied. Framework discrimination: none.
+
+### Other monitoring
+
+Checked [Cardiff QUEST publications](https://exp.gravity.cf.ac.uk/publication/), the [SPI-QG grant record](https://cordis.europa.eu/project/id/101265449), [MAGIS-100](https://magis.fnal.gov/), recent arXiv quantum-physics listings and targeted publisher/project searches. No newly qualifying P-001, P-002, P-003, P-004 or P-006 endpoint was identified. The December 21 [atom-interferometer network forecast](https://arxiv.org/abs/2612.35281) concerns sensitivity to gravitational-wave background polarization, not a measured quantum-spacetime anomaly or preferred background. It is not scored as evidence for either. Searches are not an exhaustive audit of unpublished work.
+
+No original wording, confidence labels, failure criteria, scores or December proposals changed. No protocol activated or scientific work admitted.

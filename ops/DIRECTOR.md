@@ -1,7 +1,7 @@
 # Research Lab · director briefing
 
-Observed UTC: 2026-12-31T18:46:39.149753+00:00; trusted main: 5e188c7e0ddc7fdf224381ac496dac831783a22e; canonical revision: 2382
-[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/36c6c87e0e094b57c72c314b1bb6680ed750490d/lab/factory/POOL.json) · state updated 2026-12-23T00:06:22.705340Z
+Observed UTC: 2027-01-01T00:37:21.741649+00:00; trusted main: 69f89f7713ddb36d4ead5ba39d6e9540619c5ca9; canonical revision: 2382
+[Pinned POOL](https://github.com/bombadil-labs/research-lab/blob/f3ac93829fc33d9794e5a229a2000f2191ef8ee2/lab/factory/POOL.json) · state updated 2026-12-23T00:06:22.705340Z
 Mode: running; approval gate: approved
 
 ## Research mailboxes · advisory only
@@ -15,7 +15,7 @@ Match the main pin and POOL revision above. Reconcile personal receipts first. C
 ## Active portfolio and review debt
 | Task / question | Kind / status | Ambition / exact next obligation | Age (review) |
 |---|---|---|---|
-| ZIGGAME26-B1-R-745e8ff1 / online-compatible-path-viability-memory | review / ready | research | 210h |
+| ZIGGAME26-B1-R-745e8ff1 / online-compatible-path-viability-memory | review / ready | research | 216h |
 
 ## Recent accepted evidence (not novelty or human peer review)
 - ZIGGAME26-B1: proved-with-scope; review pending; leverage not recorded; [report](https://github.com/bombadil-labs/research-lab/blob/745e8ff1a3c3672c31edbe2802fb8f6d7aebefcd/lab/factory/work/ZIGGAME26-B1/b6a8528e-135b-47ae-a5c3-1e2a85c925be/REPORT.md)
